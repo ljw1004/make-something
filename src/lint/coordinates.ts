@@ -16,6 +16,7 @@ export function coordinateEntries(story: Story): CoordinateEntry[] {
       if (h.x !== undefined && h.y !== undefined) entries.push({chapter,source:h.source,code:'hotspot-position',point:{x:h.x,y:h.y}});
       if (h.hitbox) entries.push({chapter,source:h.hitbox.source,code:'hitbox-position',point:h.hitbox,size:h.hitbox});
       for (const place of h.placements ?? []) entries.push({chapter,source:place.source,code:'place-position',point:place});
+      for (const point of h.creations ?? []) entries.push({chapter,source:point.source,code:'create-position',point});
     }
     for (const id of positioned.size ? chapterNeeds(story,uncreated,chapter) : []) {
       const icon = story.items[id]?.icon;

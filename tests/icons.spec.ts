@@ -571,7 +571,7 @@ test('Settlement carries exact placements into chapter two when no primitives ar
 
 const placedCellar = cellarManuscript.replace('  - icon: ![cellar](assets/location.svg)', `  - icon: ![cellar](assets/location-empty.svg)
   - place: Dough (center 273px, 548.6px)
-  - place: Risen dough (center 304.2px, 548.6px)`);
+  - create: Risen dough (center 304.2px, 548.6px)`);
 
 async function dragToPoint(page: Page, item: ReturnType<Page['locator']>, x: number, y: number) {
   const box = (await item.boundingBox())!;
@@ -606,6 +606,23 @@ for (const onto of ['hotspot','occupant']) test(`authored placement snaps a cont
   await page.setViewportSize({width:320,height:740});
   await expect.poll(async () => (await risen.boundingBox())!.width).toBeCloseTo(56*740/844,1);
   expect(await itemCentre(page,'Risen dough')).toEqual(result);
+});
+
+test('a creation point preserves the recipe’s hotspot membership when the receiving item survives', async ({page}) => {
+  const text = placedCellar.replace('Dough [transform] @', 'Dough [preserve] @')
+    .replace('create: Risen dough (center 304.2px, 548.6px)', 'create: Risen dough (center 160px, 548.6px)')
+    .replace('Let the dough rise -- Risen dough', 'Put risen dough in the cellar -- Risen dough @ Warm cellar');
+  await openFixture(page, text);
+  const dough = page.locator('[data-item="name:Dough"]'), starter = page.locator('[data-item="name:Wild starter"]');
+  const cellar = page.locator('[data-hotspot="name:Warm cellar"]'), result = page.locator('[data-item="name:Risen dough"]');
+  await dough.dragTo(cellar);
+  await starter.dragTo(dough);
+  await expect(result).toBeVisible();
+  expect((await itemCentre(page, 'Risen dough')).x).toBeCloseTo(160, 0);
+  await page.reload();
+  await expect(result).toBeVisible();
+  await expect(result).not.toHaveClass(/goal-met/);
+  await expect(page.getByRole('button', {name: 'Continue story'})).toHaveCount(0);
 });
 
 test('rearranging an occupant preserves its released position and hotspot membership across reload', async ({page}) => {
@@ -695,19 +712,25 @@ Choose an ingredient.
 
 test('live placement diagnostics report an outside centre and undefined references', async ({page}) => {
   await page.setViewportSize({width:1100,height:900});
-  await openFixture(page,placedCellar.replace('place: Risen dough (center 304.2px, 548.6px)','place: Typo (center 39px, 84.4px)'));
+  await openFixture(page,placedCellar.replace('create: Risen dough (center 304.2px, 548.6px)','create: Typo (center 39px, 84.4px)'));
   await openDebugPanel(page);
   await expect(page.locator('.editor-diagnostics')).toContainText('undeclared-item');
-  await expect(page.locator('.editor-diagnostics')).toContainText('place-outside-hotspot');
+  await expect(page.locator('.editor-diagnostics')).toContainText('create-outside-hotspot');
 });
 
-test('single-item hotspot operations place the result at its authored centre using its measured icon size', async ({page}) => {
+test('one place point positions a new result and snaps it back on a later drop', async ({page}) => {
   const text = hotspotManuscript.replace('  - icon: ![landing](assets/location.svg)', '  - icon: ![landing](assets/location.svg)\n  - place: Marker (center 319.8px, 548.6px)').replace('- Stone\n', '- Stone\n  - icon: ![stone](assets/stone.svg)\n- Marker\n  - icon: ![marker](assets/marker.svg)\n');
   await openFixture(page,text);
-  await page.locator('[data-item="name:Stone"]').dragTo(page.locator('[data-hotspot="name:Landing"]'));
+  const marker = page.locator('[data-item="name:Marker"]'), landing = page.locator('[data-hotspot="name:Landing"]');
+  await page.locator('[data-item="name:Stone"]').dragTo(landing);
   const centre = await itemCentre(page,'Marker');
-  expect(centre.x).toBeCloseTo(390*.82,0); expect(centre.y).toBeCloseTo(844*.65,0);
+  expect(centre.x).toBeCloseTo(319.8,0); expect(centre.y).toBeCloseTo(548.6,0);
+  await expect(marker).toHaveClass(/goal-met/);
   await page.reload(); expect(await itemCentre(page,'Marker')).toEqual(centre);
+  const board = (await page.locator('.chapter-panel').boundingBox())!;
+  await dragToPoint(page, marker, board.x + 100, board.y + 400);
+  await marker.dragTo(landing);
+  expect((await itemCentre(page,'Marker')).x).toBeCloseTo(319.8,0);
 });
 
 test('a touch drop on the bare hotspot combines with its snapped occupant on a narrow screen', async ({browser}) => {

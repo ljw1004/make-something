@@ -55,14 +55,52 @@ test('placement syntax, conflicts and coordinates have source-located errors wit
   assert.equal(parsed.hotspots['name:H'].x, 195); assert.equal(parsed.hotspots['name:H'].y, 422);
 });
 
-test('geometry lint accepts the centre on a boundary and rejects an outside centre, including transparent hit areas', () => {
+test('geometry lint accepts centres on a boundary and warns about outside centres, including transparent hit areas', () => {
   const story = parseStory(source.replace('175.5px', '156px').replace('214.5px', '234px'));
   const measurements = [{id:'name:H', chapter:0, width:78, height:80}];
   assert.deepEqual(lintPlacementGeometry(story, measurements), []);
   const invalid = parseStory(source.replace('214.5px', '234.039px'));
   const diagnostics = lintPlacementGeometry(invalid, measurements);
   assert.equal(diagnostics.length,1); assert.equal(diagnostics[0].code,'place-outside-hotspot');
+  assert.equal(diagnostics[0].severity,'warning');
   assert.equal(diagnostics[0].source.line,9);
+});
+
+test('move and creation destinations at the same hotspot can refer to different items', () => {
+  const text = source.replace('place: C (center 214.5px, 422px)', 'create: C (center 320px, 422px)');
+  const story = parseStory(text);
+  assert.deepEqual(errors(text), []);
+  assert.deepEqual(story.hotspots['name:H'].placements?.map(p => p.item.id), ['name:A']);
+  assert.equal(story.hotspots['name:H'].creations?.[0].x, 320);
+  const reference = story.sourceReferences.find(ref => ref.role === 'creation')!;
+  assert.equal(text.slice(reference.source.span.from, reference.source.span.to), 'C');
+  assert.deepEqual(lintPlacementGeometry(story, [{id:'name:H', chapter:0, width:78, height:80}]).map(d => [d.code, d.severity]), [
+    ['create-outside-hotspot', 'warning'],
+  ]);
+  for (const [before, after, code] of [
+    ['create: C (center 320px', 'create: Typo (center 320px', 'undeclared-item'],
+    ['create: C (center 320px', 'create: C (center 391px', 'create-position'],
+    ['create: C (center 320px, 422px)', 'create: C (at 10%, 20%)', 'create-syntax'],
+    ['create: C (center 320px, 422px)', 'create: C (center 320px, 422px)\n  - create: C (center 335px, 440px)', 'conflicting-create'],
+  ]) assert(errors(text.replace(before,after)).some(d => d.code === code), code);
+  assert(errors(text.replace('- A\n', '- A\n  - create: C (center 320px, 422px)\n')).some(d => d.code === 'create-context'));
+});
+
+test('the same item at one hotspot cannot declare both place and create', () => {
+  const move = '  - place: C (center 214.5px, 422px)';
+  const create = '  - create: C (center 214.5px, 422px)';
+  for (const [first, second] of [[move, create], [create, move], [move, create.replace('214.5px', '320px')]]) {
+    const text = source.replace(move, `${first}\n${second}`);
+    const [diagnostic, ...rest] = errors(text);
+    assert.deepEqual(rest, []);
+    assert.equal(diagnostic.code, 'mixed-hotspot-destinations');
+    assert.equal(diagnostic.severity, 'error');
+    assert.equal(text.slice(diagnostic.span.from, diagnostic.span.to), second.trim().slice(2));
+    const related = diagnostic.related![0];
+    assert.equal(text.slice(related.span.from, related.span.to), first.trim().slice(2));
+  }
+  const later = source + '\n## Later\nbackground: ![room](room.svg)\n**Hotspots**\n- H\n' + create;
+  assert.deepEqual(errors(later), []);
 });
 
 test('a bare hotspot resolves its unique occupant, prefers it to a unary operation, and rejects ambiguous choices', () => {
@@ -88,7 +126,7 @@ test('repeated hotspot surfaces only accept occupants on the selected chapter pa
   assert.throws(() => act(story,state,{type:'combine',a:'name:B',b:'name:A',hotspot:'name:H',chapter:0}));
 });
 
-test('result snapping records hotspot membership and exact replay even when the receiver survives', () => {
+test('legacy result placement actions replay their membership even after a destination is migrated', () => {
   const story = parseStory(source.replace('A [transform]','A [preserve]'));
   let state = act(story,newGame(story),{type:'move',item:'name:A',chapter:0,x:120,y:400,hotspot:'name:H'});
   state = act(story,state,{type:'combine',a:'name:B',b:'name:A',hotspot:'name:H',resultPlacement:{x:200,y:410}});
@@ -97,6 +135,8 @@ test('result snapping records hotspot membership and exact replay even when the 
   assert.equal(state.tokens['name:C'].x,200);
   assert(state.achieved.includes(story.chapters[0].goals[0].id));
   assert.deepEqual(replay(story,state.actions),state);
+  const migrated = parseStory(source.replace('A [transform]','A [preserve]').replace('place: C', 'create: C'));
+  assert.deepEqual(replay(migrated,state.actions),state);
 });
 
 test('an authored centre uses measured rectangles, falls back for occupied or off-board destinations, and allows touching edges', () => {

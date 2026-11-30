@@ -1,3 +1,8 @@
+:root {
+  --drop-highlight-edge: #fff1b5;
+  --drop-highlight-ring: #a75a0e;
+  --drop-highlight-glow: #ffce65;
+}
 /* Artwork supplies its own silhouette, border and backdrop. */
 .chapter-panel .thing.icon-thing {
   width: var(--icon-width); height: var(--icon-height); min-height: 0;
@@ -15,7 +20,8 @@
   border: 2px dotted #fffaf0; box-shadow: 0 0 0 1px #142a36bf, 0 0 6px #142a36;
 }
 .icon-thing:is(.will-create, .will-place)::after {
-  border: 3px dotted #fff1b5; box-shadow: 0 0 0 2px #a75a0e, 0 0 14px 4px #ffce65;
+  border: 3px dotted var(--drop-highlight-edge);
+  box-shadow: 0 0 0 2px var(--drop-highlight-ring), 0 0 14px 4px var(--drop-highlight-glow);
 }
 .icon-thing.goal-met .icon-stack { filter: drop-shadow(0 0 4px #e0b54d); }
 .icon-thing .icon-name, .hotspot-icon .icon-name {
@@ -62,5 +68,8 @@
 .hotspot-icon:is(:hover, :active, .pressed, .possible, .will-create, .will-place)::after {
   border: 2px dotted #000; box-shadow: none;
 }
-.hotspot-icon:is(.will-create, .will-place)::after { border: 3px solid #fff1b5; box-shadow: 0 0 0 2px #a75a0e, 0 0 14px 4px #ffce65; }
+.hotspot-icon:is(.will-create, .will-place)::after {
+  border: 3px solid var(--drop-highlight-edge);
+  box-shadow: 0 0 0 2px var(--drop-highlight-ring), 0 0 14px 4px var(--drop-highlight-glow);
+}
 .hotspot-icon:is(:hover, :active, .pressed, .possible, .will-create, .will-place) .icon-name { display: block; }

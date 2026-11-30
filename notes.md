@@ -2470,3 +2470,39 @@ The production build, 53 focused Chromium tests, four focused WebKit tests, 11 u
 The carousel panel now follows the story editor’s 900px breakpoint. Tutorial display tracking begins with this revision because earlier saves record completed actions only. The production build, 31 Chromium tests, five WebKit tests, eight unit tests and three native simulator tests passed. Checks covered resizing an open panel, navigating alongside it, recording an actual hint and resetting the count.
 
 Home now carries an open story editor sidebar over to the carousel’s debug pane. The production build, 30 Chromium checks and two focused WebKit checks passed, including Home after a story reload with reduced motion enabled.
+
+## 29 November 2026 — Opening drag tooltip
+
+Players were missing that dragging reveals compatible targets. The opening demonstration now labels its drop target using the [tutorial placement and interaction rules](docs/ux.md#contextual-tutorials).
+
+The production build and all 14 opening tutorial browser tests passed. Geometry checks covered item and hotspot targets in Settlement, Cookbook, Mars and Creation at two portrait sizes, a short landscape size and a desktop size. Two hotspot tutorial tests also failed with the prior overlay because their storage assertions expected `false` for absent completion flags. Fresh-player comprehension remains untested.
+
+The user's Creation screenshot showed the label too far from the arrow because the hotspot spans much of the scene. The refined placement uses the landing point, with the requested tighter gap. A new regression check measures the label against the actual arrow endpoint in Creation. The production build and all 15 opening tutorial tests passed. The portrait preview measured 20.5 CSS pixels between the label and the arrow tip.
+
+## 29 November 2026 — Creation's opening Waters receiver
+
+The user asked for a smaller first target that expands when Void appears. They chose to make outside-hotspot placement diagnostics [warnings](docs/story-format-spec.md#lint-rules) and accepted both warnings for Creation's compact Waters. The [design brief](stories/creation/design-brief.md#adopted-visual-language-ravilious-inspired-painted-landscapes) records the geometry and intended fallback.
+
+The production build, 18 focused unit tests and 25 Chromium tests passed. Creation lint completed with zero errors and two expected placement warnings among ten warnings. Chromium and WebKit confirmed that Waters expands from about 92 to 367 CSS pixels at the reference width and that Stars and Asteroids then use their authored landing spots. A Chromium check also confirmed ordinary Stars placement before Void.
+
+The user reproduced Asteroids and Stars stacking at the centre before Void and requested an occupancy check for single-item hotspot results. The [result placement rules](docs/ux.md#result-placement) now cover the fallback. The production build, 22 unit tests and 49 Chromium tests passed. The Creation regression covers restart and reload, and a short portrait WebKit check confirmed that both early results stay visible.
+
+## 29 November 2026 — Move and creation destinations
+
+The user chose to give manual drops and newly created results separate directives. Where an item needs both, authors can give it one line of each kind. A creation point can lie away from the receiving hitbox. The [format specification](docs/story-format-spec.md#specification) owns the syntax and the [result placement rules](docs/ux.md#result-placement) describe how the player uses it.
+
+The audit checked the recipes, goals and design briefs for all 44 destination entries across the seven current manuscripts. Cookbook's 29 oven and hob destinations are creation points. Mars's two examined slides, two Empty tank positions and separate hydrogen and oxygen cylinder positions are results of their respective processes. Settlement's Tower is placed on the headland before the lantern is fitted. The completed Lighthouse can appear and be set back on its authored foundation. Creation's Stars, Asteroids, Sun and the newly made Moon use creation points. The Moon can be placed beside the already Steadied world. Light has both directives on each world state to keep its peripheral position on creation and re-entry. That makes 39 creation-only entries, two move-only entries and three that serve both.
+
+An automated comparison found the same coordinates, recipes, supplies and goals in the migrated manuscripts. The production build and 58 focused Chromium tests passed. WebKit checked the actual early Waters results, Croutons in Cookbook, the examined sludge slide in Mars, and the Tower and Lighthouse on Settlement’s headland. The full Node suite passed 344 of 346, with the existing Settlement bread chapter lookup and Theology icon failures. Full lint passed for all four migrated manuscripts. Creation has two expected outside-hitbox warnings, and Theology's existing missing item icons still fail the all-story lint command.
+
+The follow-up audit confirmed that every paired destination used identical coordinates. The move-only Moon entry on Steadied world has no corresponding creation route. Tower can also be created on the headland by combining Brick with a Window placed there, and the same foundation works for either action. Applying the user's proposed `place:` creation default reduced the current manuscripts to five `place:` and 39 `create:` entries with zero pairs. A stricter rule rejecting both directives for the same item at the same hotspot would therefore accept all seven manuscripts. The build, 15 focused Chromium checks, and structure and geometry lint for Creation and Settlement passed with the default in place.
+
+The user adopted the stricter rule. All seven manuscripts pass the new conflict check. Creation's opening uses creation points for Stars, Asteroids, Sun and the newly made Moon. Light shares one point for creation and manual return at each world state. Full Creation lint passed with zero errors and the two expected destination warnings. WebKit verified Light’s creation and return at both world states. The production build and nine placement unit tests passed. Fourteen Chromium checks passed on the first run, and the remaining arrival-layout check passed on an isolated rerun.
+
+## 29 November 2026 — Opening drag feedback
+
+The user requested a jiggle on the demonstrated target’s outline and the same gold cue as a real drop when the demonstration reaches it. The [tutorial UX](docs/ux.md#contextual-tutorials) owns the timing. The production build and 22 Chromium checks passed. A WebKit check in Creation confirmed the rotating outline, gold cue and static reduced-motion presentation.
+
+The user chose the wording “Drag and drop. It highlights possibilities.” to name the action and invite exploration. The jiggle now starts on the first visible frame, repeats every 220 ms, and continues through the full gold fade. The production build, all 18 opening tutorial tests and the paired hotspot animation test passed. WebKit confirmed the opening frame, speed and release timing in Creation.
+
+The user revised the tooltip’s second sentence to “It highlights what you can do.” The production build and three focused Chromium checks passed.

@@ -100,7 +100,7 @@ Use the paper at the machine.
     expect(await receiver.boundingBox()).toEqual(before);
   });
 
-for (const authored of [false,true]) test(`a transformed result stays at ${authored ? 'its authored hotspot position' : 'the receiving hotspot centre'}`, async ({page}) => {
+for (const directive of ['place', 'create'] as const) test(`a transformed result uses the authored ${directive}: point`, async ({page}) => {
   await page.setViewportSize({width:390,height:664});
   await page.emulateMedia({reducedMotion:'reduce'});
   const manuscript=`# Baking
@@ -110,7 +110,7 @@ background: ![page](page.svg)
 - Bake -- Bread
 **Hotspots**
 - Oven (center 280px, 200px)
-${authored ? '  - place: Bread (center 300px, 220px)' : ''}
+  - ${directive}: Bread (center 300px, 220px)
 **Items**
 - Oven
 - Dough
@@ -132,9 +132,9 @@ ${authored ? '  - place: Bread (center 300px, 220px)' : ''}
   const result=page.locator('[data-item="name:Bread"]');
   await expect(result).toBeVisible();
   await expect(page.locator('[data-item="name:Dough"]')).toHaveCount(0);
-  const bounds=(await result.boundingBox())!,offset=authored?20:0;
-  expect(bounds.x+bounds.width/2).toBeCloseTo(target.x+target.width/2+offset,1);
-  expect(bounds.y+bounds.height/2).toBeCloseTo(target.y+target.height/2+offset,1);
+  const bounds=(await result.boundingBox())!;
+  expect(bounds.x+bounds.width/2).toBeCloseTo(target.x+target.width/2+20,1);
+  expect(bounds.y+bounds.height/2).toBeCloseTo(target.y+target.height/2+20,1);
   expect(await oven.boundingBox()).toEqual(target);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.reload();await expect(result).toBeVisible();expect(await result.boundingBox()).toEqual(bounds);

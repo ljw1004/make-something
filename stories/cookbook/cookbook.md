@@ -110,7 +110,7 @@ What could be nicer than freshly baked bread with butter?
   - icon: ![Proofing shelf receiving area](assets/cooks-pen/hotspots/proofing-shelf.png)
 - `bakehouse-oven-bread` Oven (center 582.000003px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/bakehouse-oven-bread.png)
-  - place: Bread (center 582.000003px, 327.76000656px)
+  - create: Bread (center 582.000003px, 327.76000656px)
 
 **Items**
 - Proofing shelf
@@ -231,7 +231,7 @@ background: ![Toast and warm apples](assets/cooks-pen/backgrounds/warm-apples-co
   - icon: ![Grill receiving area](assets/cooks-pen/hotspots/grill.png)
 - `orchard-stove-orchard-lunch` Hob (center 569.9999994px, 293.0000016px)
   - icon: ![Stove receiving area](assets/cooks-pen/hotspots/orchard-stove-orchard-lunch.png)
-  - place: Apple compote (center 569.9999994px, 242.3600016px)
+  - create: Apple compote (center 569.9999994px, 242.3600016px)
 
 **Items**
 - Grill
@@ -269,8 +269,8 @@ background: ![A pot of broth](assets/cooks-pen/backgrounds/onions-and-a-bowl-of-
 **Hotspots**
 - `soup-stove-soup` Hob (center 390px, 293.0000016px)
   - icon: ![Stove receiving area](assets/cooks-pen/hotspots/soup-stove-soup.png)
-  - place: Vegetable broth (center 390px, 242.3600016px)
-  - place: Softened onions (center 390px, 242.3600016px)
+  - create: Vegetable broth (center 390px, 242.3600016px)
+  - create: Softened onions (center 390px, 242.3600016px)
 
 **Items**
 - `soup-stove-soup` Hob
@@ -315,8 +315,8 @@ background: ![Roots, beans and crisp edges](assets/cooks-pen/backgrounds/roasted
 **Hotspots**
 - `roasting-oven-roast` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/roasting-oven-roast.png)
-  - place: Roasted roots (center 390px, 327.76000656px)
-  - place: Croutons (center 390px, 327.76000656px)
+  - create: Roasted roots (center 390px, 327.76000656px)
+  - create: Croutons (center 390px, 327.76000656px)
 
 **Items**
 - `roasting-oven-roast` Oven
@@ -440,8 +440,8 @@ background: ![Cake lightened with air](assets/cooks-pen/backgrounds/air-in-the-s
 **Hotspots**
 - `choux-oven-sponge` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/choux-oven-sponge.png)
-  - place: Sponge cake (center 390px, 327.76000656px)
-  - place: Chocolate sponge (center 390px, 327.76000656px)
+  - create: Sponge cake (center 390px, 327.76000656px)
+  - create: Chocolate sponge (center 390px, 327.76000656px)
 
 **Items**
 - `choux-oven-sponge` Oven
@@ -484,8 +484,8 @@ background: ![Scones for tea](assets/cooks-pen/backgrounds/scones-jam-and-cream.
 **Hotspots**
 - `tea-oven-tea` Oven (center 210.0000006px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/tea-oven-tea.png)
-  - place: Scones (center 210.0000006px, 327.76000656px)
-  - place: Brown-butter biscuits (center 210.0000006px, 327.76000656px)
+  - create: Scones (center 210.0000006px, 327.76000656px)
+  - create: Brown-butter biscuits (center 210.0000006px, 327.76000656px)
 - `chocolate-pan-tea` Saucepan (center 569.9999994px, 328.0000064px)
   - icon: ![Saucepan receiving area](assets/cooks-pen/hotspots/chocolate-pan-tea.png)
 
@@ -722,10 +722,10 @@ background: ![What pastry can hold](assets/cooks-pen/backgrounds/pastry-shells-a
 **Hotspots**
 - `pastry-oven-pastry` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/pastry-oven-pastry.png)
-  - place: Fruit tart (center 390px, 327.76000656px)
-  - place: Puff pastry (center 390px, 327.76000656px)
-  - place: Bean pie (center 390px, 327.76000656px)
-  - place: Cheese straws (center 390px, 327.76000656px)
+  - create: Fruit tart (center 390px, 327.76000656px)
+  - create: Puff pastry (center 390px, 327.76000656px)
+  - create: Bean pie (center 390px, 327.76000656px)
+  - create: Cheese straws (center 390px, 327.76000656px)
 
 **Items**
 - `pastry-oven-pastry` Oven
@@ -804,8 +804,8 @@ background: ![A vegetable supper](assets/cooks-pen/backgrounds/cauliflower-to-gr
   - icon: ![Steamer receiving area](assets/cooks-pen/hotspots/steamer.png)
 - `supper-oven-gratin` Oven (center 569.9999994px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/supper-oven-gratin.png)
-  - place: Cauliflower gratin (center 569.9999994px, 327.76000656px)
-  - place: Baked cheese noodles (center 569.9999994px, 327.76000656px)
+  - create: Cauliflower gratin (center 569.9999994px, 327.76000656px)
+  - create: Baked cheese noodles (center 569.9999994px, 327.76000656px)
 
 **Items**
 - Steamer
@@ -897,8 +897,8 @@ background: ![Tarts from earlier pages](assets/cooks-pen/backgrounds/jam-tart-an
 **Hotspots**
 - `supper-oven-fruit-baking` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/supper-oven-fruit-baking.png)
-  - place: Jam tart (center 390px, 327.76000656px)
-  - place: Fruit crumble (center 390px, 327.76000656px)
+  - create: Jam tart (center 390px, 327.76000656px)
+  - create: Fruit crumble (center 390px, 327.76000656px)
 
 **Items**
 - `supper-oven-fruit-baking` Oven
@@ -1060,8 +1060,8 @@ background: ![Bread soaked, pastry filled](assets/cooks-pen/backgrounds/bread-pu
 **Hotspots**
 - `custard-oven-custard-baking` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/custard-oven-custard-baking.png)
-  - place: Baked tart case (center 390px, 327.76000656px)
-  - place: Bread pudding (center 390px, 327.76000656px)
+  - create: Baked tart case (center 390px, 327.76000656px)
+  - create: Bread pudding (center 390px, 327.76000656px)
 
 **Items**
 - `custard-oven-custard-baking` Oven
@@ -1121,8 +1121,8 @@ background: ![Steam does the lifting](assets/cooks-pen/backgrounds/the-hollow-ch
   - icon: ![Saucepan receiving area](assets/cooks-pen/hotspots/choux-pan-choux.png)
 - `choux-oven-choux` Oven (center 569.9999994px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/choux-oven-choux.png)
-  - place: Hollow choux buns (center 569.9999994px, 327.76000656px)
-  - place: Cheese puffs (center 569.9999994px, 327.76000656px)
+  - create: Hollow choux buns (center 569.9999994px, 327.76000656px)
+  - create: Cheese puffs (center 569.9999994px, 327.76000656px)
 
 **Items**
 - `choux-pan-choux` Saucepan
@@ -1303,8 +1303,8 @@ background: ![Bread without waiting](assets/cooks-pen/backgrounds/soda-bread-and
 **Hotspots**
 - `tea-oven-crew-baking` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/tea-oven-crew-baking.png)
-  - place: Fruit muffins (center 390px, 327.76000656px)
-  - place: Soda bread (center 390px, 327.76000656px)
+  - create: Fruit muffins (center 390px, 327.76000656px)
+  - create: Soda bread (center 390px, 327.76000656px)
 
 **Items**
 - `tea-oven-crew-baking` Oven
@@ -1397,8 +1397,8 @@ background: ![The egg-white pages](assets/cooks-pen/backgrounds/egg-whites-almon
 **Hotspots**
 - `meringue-oven-meringue` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/meringue-oven-meringue.png)
-  - place: Meringue nests (center 390px, 327.76000656px)
-  - place: Macaron shells (center 390px, 327.76000656px)
+  - create: Meringue nests (center 390px, 327.76000656px)
+  - create: Macaron shells (center 390px, 327.76000656px)
 
 **Items**
 - `meringue-oven-meringue` Oven
@@ -1452,7 +1452,7 @@ background: ![Ice cream dressed for dinner](assets/cooks-pen/backgrounds/baked-a
 **Hotspots**
 - `meringue-oven-dessert-service` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/meringue-oven-dessert-service.png)
-  - place: Baked Alaska (center 390px, 327.76000656px)
+  - create: Baked Alaska (center 390px, 327.76000656px)
 
 **Items**
 - `meringue-oven-dessert-service` Oven
@@ -1498,10 +1498,10 @@ Beef and mushrooms in puff pastry.
 **Hotspots**
 - `wellington-hob` Hob (center 210.6px, 295.4px)
   - icon: ![Hob](assets/rework/stations/receiving-area.png)
-  - place: Seared beef fillet (center 210.6px, 244.76px)
+  - create: Seared beef fillet (center 210.6px, 244.76px)
 - `wellington-oven` Oven (center 569.4px, 295.4px)
   - icon: ![Oven](assets/rework/stations/receiving-area.png)
-  - place: Beef Wellington (center 569.4px, 329.16px)
+  - create: Beef Wellington (center 569.4px, 329.16px)
 
 **Items**
 - `wellington-hob` Hob

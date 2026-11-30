@@ -112,12 +112,23 @@ export function lintStory(story: Story, options: LintOptions = {}): Diagnostic[]
       if (circular) error('hitbox-circular', 'An explicit rectangular hitbox cannot be combined with circular hotspot artwork.', hotspot.hitbox.source);
     }
     if (hotspot.x!==undefined && hotspot.y!==undefined && !validCentre({x:hotspot.x,y:hotspot.y})) error('hotspot-position','Hotspot centers must be finite, nonnegative background-pixel coordinates.',hotspot.source);
-    for (const [i, placement] of (hotspot.placements ?? []).entries()) {
-      const {item, x, y, source} = placement;
-      if ([item.id, ...item.slots].every(id => story.items[id])) checkRef(item, source);
-      if (!validCentre({x,y})) error('place-position', 'Placement centers must be finite, nonnegative background-pixel coordinates.', source);
-      const previous = hotspot.placements!.slice(0, i).find(p => p.item.id === item.id && (p.x !== x || p.y !== y));
-      if (previous) add('error', 'conflicting-place', `${name(item.id)} has conflicting destinations at ${hotspot.name}.`, source, [related(previous.source, 'Previous destination for this item.')]);
+    for (const [directive, destinations] of [['place', hotspot.placements ?? []], ['create', hotspot.creations ?? []]] as const) {
+      for (const [i, {item, x, y, source}] of destinations.entries()) {
+        if ([item.id, ...item.slots].every(id => story.items[id])) checkRef(item, source);
+        if (!validCentre({x,y})) error(`${directive}-position`, `${directive}: centers must be finite, nonnegative background-pixel coordinates.`, source);
+        const previous = destinations.slice(0, i).find(p => p.item.id === item.id && (p.x !== x || p.y !== y));
+        if (previous) add('error', `conflicting-${directive}`, `${name(item.id)} has conflicting ${directive}: destinations at ${hotspot.name}.`, source, [related(previous.source, 'Previous destination for this item.')]);
+      }
+    }
+    const mixedItems = new Set<string>();
+    for (const creation of hotspot.creations ?? []) {
+      const id = creation.item.id;
+      const placement = hotspot.placements?.find(point => point.item.id === id);
+      if (!placement || mixedItems.has(id)) continue;
+      mixedItems.add(id);
+      const [first, second] = placement.source.line <= creation.source.line ? [placement, creation] : [creation, placement];
+      add('error', 'mixed-hotspot-destinations', `Choose either place: or create: for ${name(id)} at ${hotspot.name}.`,
+        second.source, [related(first.source, 'Other destination for this item at the same hotspot.')]);
     }
   }
   for (let i=0;i<story.chapters.length;i++) {

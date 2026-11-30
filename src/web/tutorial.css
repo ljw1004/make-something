@@ -12,6 +12,20 @@
 .tutorial-arrow{stroke:#305b59;stroke-width:2.5;filter:drop-shadow(0 0 2px #fffaf0)}
 .tutorial-target{stroke:#305b59;stroke-width:2;fill:none;filter:drop-shadow(0 0 2px #fffaf0)}
 .tutorial-overlay:not([data-tutorial="drag"]) .tutorial-target{stroke:#946918}
+@media(prefers-reduced-motion:no-preference){
+  .tutorial-target-jiggling{
+    transform-box:fill-box;transform-origin:center;animation:tutorial-target-jiggle .22s ease-in-out infinite;
+  }
+}
+@keyframes tutorial-target-jiggle{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-1.6deg)}
+  75%{transform:rotate(1.6deg)}
+}
+.tutorial-target-gold{
+  stroke:var(--drop-highlight-edge);stroke-width:3;
+  filter:drop-shadow(0 0 1px var(--drop-highlight-ring)) drop-shadow(0 0 6px var(--drop-highlight-glow)) drop-shadow(0 0 9px var(--drop-highlight-glow));
+}
 .tutorial-goals-target .objective-line{animation:tutorial-goals-pulse 2.6s ease-in-out infinite}
 @keyframes tutorial-goals-pulse{0%,35%,100%{background-color:#fffaf0e8;box-shadow:0 0 10px #fffaf000}12%{background-color:#fff;box-shadow:0 0 10px #fffaf066}}
 .tutorial-ghost{position:absolute;left:0;top:0;filter:drop-shadow(0 3px 5px #17312a55)}

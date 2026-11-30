@@ -76,8 +76,16 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     story.sourceReferences.push(reference);
     options.onReference?.(reference);
   }
-  function ref(raw: string, line: number, kind: 'item' | 'hotspot' = 'item', mode: 'reference' | 'hotspot-declaration' | 'placement' | 'appearance' = 'reference', role: ReferenceRole = 'reference', from = startOf(raw, line)): Ref {
-    const referenceOnly = mode === 'placement' || mode === 'appearance';
+  type DestinationDirective = 'place' | 'create';
+  const destinationDirective = (text: string) => /^(place|create)\s*:/.exec(text)?.[1] as DestinationDirective | undefined;
+  function misplacedDestination(text: string, line: number) {
+    const directive = destinationDirective(text);
+    if (!directive) return false;
+    error(`${directive}-context`, `${directive}: belongs directly beneath a Hotspots declaration.`, line, text);
+    return true;
+  }
+  function ref(raw: string, line: number, kind: 'item' | 'hotspot' = 'item', mode: 'reference' | 'hotspot-declaration' | DestinationDirective | 'appearance' = 'reference', role: ReferenceRole = 'reference', from = startOf(raw, line)): Ref {
+    const referenceOnly = mode === 'place' || mode === 'create' || mode === 'appearance';
     let text = unquote(raw.trim()), exclusive: string | undefined, compound = false;
     from += Math.max(0, raw.indexOf(text));
     let exclusiveFrom = from;
@@ -91,7 +99,7 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     const coordinate = /\s+\(center (-?\d+(?:\.\d+)?)px,\s*(-?\d+(?:\.\d+)?)px\)$/.exec(text);
     if (coordinate) {
       text = text.slice(0, coordinate.index);
-      if (mode !== 'hotspot-declaration') error('coordinate-context', 'Hotspot coordinates belong on its Hotspots declaration; item destinations belong in a place: child.', line, raw);
+      if (mode !== 'hotspot-declaration') error('coordinate-context', 'Hotspot coordinates belong on its Hotspots declaration. Item destinations belong in a place: or create: child.', line, raw);
     } else {
       const invalid = /\s+\((?:at|center)\b[^)]*\)$/.exec(text);
       if (invalid) {
@@ -112,7 +120,10 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     record(id, kind, role === 'declaration' && !declaration ? 'reference' : role, from, from + text.length, declaration);
     if (!text) error('empty-reference', 'Expected a named item or hotspot.', line);
     if (referenceOnly) {
-      if (named?.[2] || exclusive || compound) error(mode === 'placement' ? 'place-syntax' : 'conditional-icon-syntax', `${mode === 'placement' ? 'place:' : 'icon after creating'} accepts an item reference, not an item declaration or qualifier.`, line, raw);
+      if (named?.[2] || exclusive || compound) {
+        const directive = mode === 'appearance' ? 'icon after creating' : `${mode}:`;
+        error(mode === 'appearance' ? 'conditional-icon-syntax' : `${mode}-syntax`, `${directive} requires a reference to an existing item.`, line, raw);
+      }
       return {id, slots};
     }
     if (named?.[2]) {
@@ -306,10 +317,7 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     if (/^\(three hotspots\b/i.test(node.text)) {
       error('hotspot-acknowledgment-syntax', 'A three-hotspot acknowledgment belongs at the top level of a Hotspots section.', node.line);return;
     }
-    if (/^place\s*:/.test(node.text)) {
-      error('place-context', 'place: belongs directly beneath a Hotspots declaration.', node.line, node.text);
-      return;
-    }
+    if (misplacedDestination(node.text, node.line)) return;
     if (/^icon\s*:/.test(node.text)) {
       error('icon-placement', 'An item icon belongs directly beneath a top-level Items declaration.', node.line, node.text);
       return;
@@ -358,10 +366,7 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
       error('goal-syntax', 'A three-goal acknowledgment belongs at the top level of Goals, not among a goal\'s conditions.', line, raw);
       return;
     }
-    if (/^place\s*:/.test(raw)) {
-      error('place-context', 'place: belongs directly beneath a Hotspots declaration.', line, raw);
-      return;
-    }
+    if (misplacedDestination(raw, line)) return;
     if (splitOutside(raw, '->').length > 1) { const result = rule(raw, line)?.result ?? ref('', line); return { item: result, source: source(line) }; }
     const parts = splitLocated(raw, '@');
     if (parts.length > 2 || (parts.length === 2 && !parts[1].text)) error('goal-syntax', 'A placement condition needs one item and one hotspot separated by @.', line, raw);
@@ -452,6 +457,7 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     const goalNodes = bullets(goalLines);
     if (chapter.goalsInsertion && goalNodes.length) chapter.goalsInsertion.indent = /^[\t ]*/.exec(originalLines[goalNodes[0].line - 1])![0];
     for (const node of goalNodes) {
+      if (misplacedDestination(node.text, node.line)) continue;
       const acknowledgment = /^[\t ]*-[\t ]+\(three goals are a lot but okay here because (.*)\)$/.exec(originalLines[node.line - 1]);
       if (acknowledgment) {
         if (node.children.length || node.prose.some(part => part.text.trim())) {
@@ -507,7 +513,7 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
       if (/^\(three\b/i.test(node.text)) {
         error('hotspot-acknowledgment-syntax', 'Use the exact three-hotspot acknowledgment wording and a top-level hyphen bullet.', node.line);continue;
       }
-      if (/^place\s*:/.test(node.text)) { error('place-context', 'place: belongs directly beneath a Hotspots declaration.', node.line, node.text); continue; }
+      if (misplacedDestination(node.text, node.line)) continue;
       if (/^hitbox\s*:/.test(node.text)) { error('hitbox-context', 'hitbox: belongs directly beneath a Hotspots declaration.', node.line, node.text); continue; }
       if (/^icon\s+after\b/.test(node.text)) { error('conditional-icon-context', 'icon after creating belongs directly beneath a Hotspots declaration.', node.line, node.text); continue; }
       if (/^(?:from|after)\s+chapter\b/.test(node.text)) { error('from-chapter-context', 'from chapter belongs directly beneath a standalone item declaration.', node.line, node.text); continue; }
@@ -519,6 +525,19 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
         ...(coordinate ? {x: +coordinate[1], y: +coordinate[2]} : {})};
       wonder(story.items[h.id], node.prose, node.line);
       for (const child of node.children) {
+        const directive = destinationDirective(child.text);
+        if (directive) {
+          const match = /^(?:place|create):\s*(.+?)\s+\(center (-?\d+(?:\.\d+)?)px,\s*(-?\d+(?:\.\d+)?)px\)$/.exec(child.text);
+          if (!match || child.children.length || child.prose.some(part => part.text.trim())) {
+            error(`${directive}-syntax`, `Use ${directive}: Item (center Xpx, Ypx) without nested content.`, child.line, child.text);
+            continue;
+          }
+          const from = startOf(child.text, child.line) + child.text.indexOf(match[1], directive.length + 1);
+          const item = ref(match[1], child.line, 'item', directive, directive === 'place' ? 'placement' : 'creation', from);
+          const key = directive === 'place' ? 'placements' : 'creations';
+          (definition[key] ??= []).push({item, x: +match[2], y: +match[3], source: source(child.line, child.text)});
+          continue;
+        }
         if (/^icon\s+after\b/.test(child.text)) {
           const prefix = 'icon after creating ', rest = child.text.slice(prefix.length), parts = splitLocated(rest, ':');
           if (!child.text.startsWith(prefix) || parts.length !== 2 || !parts[0].text || !parts[1].text || child.children.length || child.prose.some(part => part.text.trim())) {
@@ -546,15 +565,6 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
           if (definition.hitbox && (['x','y','width','height'] as const).some(key => definition.hitbox![key] !== box[key])) {
             error('conflicting-hitbox', 'The same fixed item has different receiving rectangles in this chapter.', child.line, child.text);
           } else definition.hitbox ??= box;
-        }
-        else if (/^place\s*:/.test(child.text)) {
-          const match = /^place:\s*(.+?)\s+\(center (-?\d+(?:\.\d+)?)px,\s*(-?\d+(?:\.\d+)?)px\)$/.exec(child.text);
-          if (!match || child.children.length || child.prose.some(part => part.text.trim())) {
-            error('place-syntax', 'Use place: Item (center Xpx, Ypx) without nested content.', child.line, child.text);
-            continue;
-          }
-          const item = ref(match[1], child.line, 'item', 'placement', 'placement', startOf(child.text, child.line) + child.text.indexOf(match[1], 'place:'.length));
-          (definition.placements ??= []).push({item, x: +match[2], y: +match[3], source: source(child.line, child.text)});
         }
         else itemNode(child, undefined, h.id);
       }

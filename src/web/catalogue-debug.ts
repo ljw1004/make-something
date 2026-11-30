@@ -1,9 +1,10 @@
 import {previewDevices, selectDevice, selectedDevice} from './device-preview.ts';
 import {browserDebugAvailable, debugGlyph, desktopDebug} from './debug-control.ts';
 import {standaloneDisplay} from './home-screen.ts';
+import {legacyProgressKey, storyProgressKey} from './progress-keys.ts';
 import {catalogueTutorialCount, resetCatalogueTutorials} from './tutorial-progress.ts';
 
-export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalogue: string, manuscripts: string[]) {
+export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalogue: string, manuscripts: string[], refreshLinks: () => void) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'debug-button catalogue-debug';
@@ -20,7 +21,7 @@ export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalo
   panel.innerHTML = `<form method="dialog">
     <header><h2 id="carousel-debug-title">Carousel debug</h2><button aria-label="Close debug panel">×</button></header>
     <label class="device-preview-choice">Screen dimensions <select></select></label>
-    <div class="tutorial-count-row"><span role="status"></span><button type="button" class="reset-tutorials">Reset</button></div>
+    <div class="tutorial-count-row"><span role="status"></span><button type="button" class="reset-catalogue">Reset tutorials and stories</button></div>
     <p role="alert"></p>
     <footer><button autofocus>Close</button></footer>
   </form>`;
@@ -37,14 +38,20 @@ export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalo
       count.textContent = 'Tutorial count unavailable';
     }
   }
-  panel.querySelector('.reset-tutorials')!.addEventListener('click', () => {
+  panel.querySelector('.reset-catalogue')!.addEventListener('click', () => {
     try {
       resetCatalogueTutorials(catalogue, manuscripts);
+      for (const manuscript of manuscripts) {
+        const legacy = legacyProgressKey(manuscript);
+        if (legacy) localStorage.removeItem(legacy);
+        localStorage.removeItem(storyProgressKey(manuscript));
+      }
       error.textContent = '';
     } catch {
-      error.textContent = 'Could not finish resetting tutorials in browser storage.';
+      error.textContent = 'Could not finish resetting tutorials and stories in browser storage.';
     }
     refreshCount();
+    refreshLinks();
   });
   function show() {
     // A dialog must be closed before switching between modal and nonmodal presentation.

@@ -192,7 +192,7 @@ export function mountCatalogue(app: HTMLDivElement) {
     if (returning?.animate) frame.dataset.homeSlide = 'waiting';
     restoreSlide();
     const debug = mountCatalogueDebug(app, frame, new URL('index.html', root).href,
-      storyLinks.map(link => new URL(link.dataset.story!, root).href));
+      storyLinks.map(link => new URL(link.dataset.story!, root).href), refreshLinks);
     if (returning?.sidebarOpen) debug.openSidebar();
     const player = connectCataloguePlayer(app, carousel, storyLinks, debug, link => {
       if (link) show(storyLinks.indexOf(link));

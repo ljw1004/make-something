@@ -50,7 +50,8 @@ export class ArtworkBrowser {
   }
 
   private async lintGeometry(story: Story): Promise<Diagnostic[]> {
-    const placements = story.chapters.flatMap(chapter=>Object.values(chapter.hotspotDefinitions??{})).flatMap(h => h.placements ?? []);
+    const placements = story.chapters.flatMap(chapter=>Object.values(chapter.hotspotDefinitions??{}))
+      .flatMap(h => [...h.placements ?? [], ...h.creations ?? []]);
     const coordinates = coordinateEntries(story);
     if (!placements.length && !coordinates.length) return [];
     const failure = (message: string, code = 'coordinate-geometry'): Diagnostic[] => (code === 'place-geometry' ? placements : coordinates).map(p => ({severity: 'error', code, message, source: p.source, span: p.source.span!, stage: 'fast'}));

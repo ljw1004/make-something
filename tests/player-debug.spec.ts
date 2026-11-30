@@ -27,7 +27,7 @@ async function serveBuild(page: Page) {
   await page.route('**/' + storyPath, route => route.fulfill({contentType:'text/markdown', body:manuscript}));
 }
 
-test('carousel debug resets only this catalogue’s tutorials without opening a story', async ({page}) => {
+test('carousel debug resets this catalogue’s tutorials and all listed stories without opening them', async ({page}) => {
   await serveBuild(page);
   const fetched: string[] = [];
   page.on('request', request => { if (request.url().endsWith('.md')) fetched.push(request.url()); });
@@ -39,23 +39,34 @@ test('carousel debug resets only this catalogue’s tutorials without opening a 
     const clear = [prefix + url('index.html'), prefix + url(path),
       'combination-tutorial-drag-v2:' + url('stories/cookbook/cookbook.md')];
     const keep = [prefix + url('another-site/index.html'), 'combination-draft-v1:' + url(path),
-      'combination-progress-v2:' + url(path)];
+      'combination-progress-v2:' + url('another-site/story.md')];
     for (const key of [...clear, ...keep]) localStorage.setItem(key, 'saved');
+    const progress = [...document.querySelectorAll<HTMLAnchorElement>('a[data-story]')].map(link => {
+      const key = 'combination-progress-v2:' + url(link.dataset.story!);
+      localStorage.setItem(key, JSON.stringify({state:{chapter:0}, chapterSession:{combined:true}}));
+      return key;
+    });
     for (const [story, kind] of [[path, 'drag'], [path, 'goals'], ['stories/cookbook/cookbook.md', 'goals'], [path, 'hotspot']]) {
-      localStorage.setItem('combination-tutorial-shown-v1:' + url(story) + ':' + kind, 'true');
+      const key = 'combination-tutorial-shown-v1:' + url(story) + ':' + kind;
+      localStorage.setItem(key, 'true');
+      clear.push(key);
     }
-    return {clear, keep};
+    return {clear:[...clear, ...progress], keep, storyCount:progress.length};
   }, storyPath);
+  await page.reload();
+  const launchLabels = page.locator('[data-launch-label]');
+  await expect(launchLabels).toHaveText(Array(keys.storyCount).fill('Continue'));
   const open = page.getByRole('button', {name:'Toggle carousel debug panel'});
   await open.click();
   const panel = page.getByRole('dialog', {name:'Carousel debug'});
   await expect(panel.getByRole('status')).toHaveText('3/4 tutorials shown');
   const close = panel.getByRole('button', {name:'Close', exact:true});
   await expect(close).toBeFocused();
-  const reset = panel.getByRole('button', {name:'Reset', exact:true});
+  const reset = panel.getByRole('button', {name:'Reset tutorials and stories', exact:true});
   expect((await close.boundingBox())!.y).toBeGreaterThan((await reset.boundingBox())!.y);
   await reset.click();
   await expect(panel.getByRole('status')).toHaveText('0/4 tutorials shown');
+  await expect(launchLabels).toHaveText(Array(keys.storyCount).fill('Start'));
   expect(await page.evaluate(({clear, keep}) => ({
     cleared:clear.every(key => localStorage.getItem(key) === null),
     preserved:keep.every(key => localStorage.getItem(key) === 'saved'),
@@ -64,6 +75,8 @@ test('carousel debug resets only this catalogue’s tutorials without opening a 
   await expect(open).toBeFocused();
   await expect(page.locator('.carousel-slide:visible h2')).toHaveText('History of ideas');
   await expect(page).toHaveURL('/index.html');
+  await page.reload();
+  await expect(launchLabels).toHaveText(Array(keys.storyCount).fill('Start'));
   expect(fetched).toEqual([]);
 });
 
@@ -112,7 +125,7 @@ for (const reload of [false, true]) {
     await page.getByRole('link', {name:'Home', exact:true}).click();
     await expect(page).toHaveURL('/index.html');
     const sidebar = page.getByRole('dialog', {name:'Carousel debug'});
-    await expect(sidebar.getByRole('button', {name:'Reset'})).toBeVisible();
+    await expect(sidebar.getByRole('button', {name:'Reset tutorials and stories', exact:true})).toBeVisible();
     await expect(page.locator('.story-carousel')).toHaveCSS('width','390px');
     await expect(page.locator('.carousel-slide:visible h2')).toHaveText('History of ideas');
   });

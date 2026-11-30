@@ -146,10 +146,13 @@ export function act(story: Story, original: State, action: Action, retirementChe
       // result at its measured receiver after decoding background-pixel anchors.
       state.tokens[recipe.result.id] = { id:recipe.result.id, firstSeen:nextEncounter(state), status:'available', slots:[...recipe.result.slots], chapter:destination, x:hotspot?(.19+(index%3)*.31)*390-56:receiver.x+12, y:hotspot?(.70+Math.floor(index/3)*.13)*844-22:receiver.y+42, ...(hotspot ? { hotspot } : {}) };
     }
+    // Older browser saves recorded result snaps in the action and established @ H.
     if (action.resultPlacement) {
       const hotspot = action.hotspot ?? (receiverFixed?receiver.id:receiver.hotspot), result = state.tokens[recipe.result.id];
+      const definition = hotspot && hotspotDefinition(story,result.chapter,hotspot);
+      const destinations = definition ? [...definition.placements ?? [], ...definition.creations ?? []] : [];
       if (recipe.installation || !hotspot || ![action.resultPlacement.x, action.resultPlacement.y].every(Number.isFinite) ||
-        !hotspotDefinition(story,result.chapter,hotspot)?.placements?.some(p => p.item.id === result.id && p.item.slots.every(id => result.slots.includes(id)))) throw new Error('Invalid authored result placement.');
+        !destinations.some(p => p.item.id === result.id && matches(result, p.item))) throw new Error('Invalid authored result placement.');
       result.x = action.resultPlacement.x; result.y = action.resultPlacement.y; result.hotspot = hotspot;
     }
     const excluded = story.items[recipe.result.id]?.exclusiveWith;

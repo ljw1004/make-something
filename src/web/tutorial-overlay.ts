@@ -1,4 +1,5 @@
 import {layoutRect, previewScale} from './device-preview.ts';
+import {containsPoint} from './hotspot-view.ts';
 import './tutorial.css';
 
 type Modality = 'mouse' | 'touch' | 'pen' | 'unknown';
@@ -7,12 +8,16 @@ type Cue = {kind: 'drag'; source: HTMLElement; target: HTMLElement}
   | {kind: 'goals' | 'encyclopedia'; target: HTMLElement};
 const tapRippleRadius = 26;
 const dragContactRadius = 12;
+const travelStart = .18;
+const travelDuration = .4;
+const fadeStart = .65;
+const fadeEnd = .78;
 interface Point {x: number; y: number}
 interface Track {ghost: HTMLDivElement; path: SVGPathElement; edging: SVGPathElement; arrow: SVGPathElement}
 const svgNS = 'http://www.w3.org/2000/svg';
 const sources = (cue?: Cue): HTMLElement[] => cue?.kind === 'drag' ? [cue.source] : cue?.kind === 'hotspot' ? cue.sources : [];
 const receiver = (cue: Cue) => cue.kind === 'hotspot' ? cue.receiver ?? cue.target : cue.target;
-const opacityAt = (phase: number) => phase < .1 ? Math.max(0, phase / .1) : phase > .65 ? Math.max(0, 1 - (phase - .65) / .13) : 1;
+const opacityAt = (phase: number) => phase < .1 ? Math.max(0, phase / .1) : phase > fadeStart ? Math.max(0, (fadeEnd - phase) / (fadeEnd - fadeStart)) : 1;
 
 /** Decorative only: no focus targets, game identities, pointer handlers or state mutations. */
 export class TutorialOverlay {
@@ -61,13 +66,12 @@ export class TutorialOverlay {
   private updateLabel(kind: Cue['kind']) {
     const mouse = this.root.dataset.modality === 'mouse';
     const labels = {
-      drag: '',
+      drag: 'Drag and drop. It highlights what you can do.',
       hotspot: 'Some combinations happen at a hotspot',
       goals: mouse ? 'Click for chapter instructions' : 'Tap for chapter instructions',
       encyclopedia: mouse ? 'Double-click for encyclopedia' : 'Double-tap for encyclopedia',
     };
     this.label.textContent = labels[kind];
-    this.label.hidden = !labels[kind];
   }
 
   dragging(active: boolean) {
@@ -97,8 +101,7 @@ export class TutorialOverlay {
     this.appearance = appearance; this.cue = cue; this.root.dataset.tutorial = cue.kind;
     this.root.classList.toggle('tutorial-tapping', cue.kind === 'goals' || cue.kind === 'encyclopedia');
     if (changed) this.updateLabel(cue.kind);
-    if (this.label.hidden) cue.target.removeAttribute('aria-describedby');
-    else cue.target.setAttribute('aria-describedby', this.label.id);
+    cue.target.setAttribute('aria-describedby', this.label.id);
     if (cue.kind === 'goals') cue.target.classList.add('tutorial-goals-target');
     if (changed) {
       this.epoch = performance.now(); this.clearTracks();
@@ -163,7 +166,7 @@ export class TutorialOverlay {
     return panel ? this.rect(panel) : host;
   }
 
-  private positionLabel(cue: Cue, host: DOMRect, scene: DOMRect, point: Point) {
+  private positionLabel(cue: Cue, host: DOMRect, scene: DOMRect, point: Point, target: DOMRect) {
     const margin = 8, gap = 9;
     const xMin = Math.max(host.left, scene.left) - host.left + margin;
     const xMax = Math.min(host.right, scene.right) - host.left - margin;
@@ -173,10 +176,19 @@ export class TutorialOverlay {
     this.label.style.setProperty('--label-room', `${Math.max(0, xMax - xMin)}px`);
     const {width, height} = this.rect(this.label);
     const left = Math.max(xMin, Math.min(xMax - width, point.x - width / 2));
-    const clearance = cue.kind === 'hotspot' ? dragContactRadius + 2 : tapRippleRadius;
-    const above = point.y - clearance - height;
-    const below = point.y + 44 + gap;
+    let aboveClearance = cue.kind === 'hotspot' ? dragContactRadius + 2 : tapRippleRadius;
+    let belowClearance = 44 + gap;
+    if (cue.kind === 'drag') {
+      // Large hotspot hitboxes can span much of the scene. Keep the label close to the landing point.
+      const clearance = cue.target.hasAttribute('data-hotspot')
+        ? (Math.max(dragContactRadius, this.rect(cue.source).height / 2) + gap) / 2
+        : target.height / 2 + gap;
+      aboveClearance = belowClearance = clearance;
+    }
+    const above = point.y - aboveClearance - height;
+    const below = point.y + belowClearance;
     const placeBelow = cue.kind !== 'hotspot' && above < yMin && below + height <= yMax;
+    this.label.style.visibility = cue.kind === 'drag' && above < yMin && !placeBelow ? 'hidden' : '';
     const top = Math.max(yMin, Math.min(yMax - height, placeBelow ? below : above));
     this.label.style.transform = `translate(${left}px, ${top}px)`;
   }
@@ -222,11 +234,11 @@ export class TutorialOverlay {
         const angle = Math.atan2(end.y - control.y, end.x - control.x), wing = 8;
         track.arrow.setAttribute('d', `M${end.x-wing*Math.cos(angle-.55)} ${end.y-wing*Math.sin(angle-.55)} L${end.x} ${end.y} L${end.x-wing*Math.cos(angle+.55)} ${end.y-wing*Math.sin(angle+.55)}`);
         const localPhase = (elapsed - index * 2800) / 3400;
-        const travel = Math.max(0, Math.min(1, (localPhase - .18) / .4));
+        const travel = Math.max(0, Math.min(1, (localPhase - travelStart) / travelDuration));
         const position = point(travel * travel * (3 - 2 * travel));
         if (index === active) gesturePosition = position;
         const ghostOpacity = paired && index === 0
-          ? Math.min(1, elapsed / 340) * (active === 1 && phase > .65 ? opacity : 1)
+          ? Math.min(1, elapsed / 340) * (active === 1 && phase > fadeStart ? opacity : 1)
           : opacityAt(localPhase);
         track.ghost.style.transform = `translate(${position.x-source.width/2}px,${position.y-source.height/2}px)`;
         track.ghost.style.opacity = String(ghostOpacity * .48);
@@ -234,12 +246,22 @@ export class TutorialOverlay {
         copy.style.transform = `scale(${source.width / parseFloat(copy.style.width)},${source.height / parseFloat(copy.style.height)})`;
       });
       this.gesture.style.transform = `translate(${gesturePosition.x}px,${gesturePosition.y}px)`;
-      // The hotspot caption describes the destination, not the moving demonstration.
-      if (!this.label.hidden && !this.interacting) this.positionLabel(cue, host, scene, end);
+      if (!this.interacting) this.positionLabel(cue, host, scene, end, target);
       const tapping = cue.kind === 'goals' || cue.kind === 'encyclopedia';
       this.gesture.style.opacity = String(tapping ? 1 : opacity);
       this.gesture.classList.toggle('tutorial-press', !tapping && phase >= .12 && phase < .6);
-      this.outline.style.opacity = String(reduced || this.interacting || tapping ? .65 : .45 + opacity * .4);
+      const openingDrag = cue.kind === 'drag' && !reduced && !this.interacting && phase < fadeEnd;
+      this.outline.classList.toggle('tutorial-target-jiggling', openingDrag);
+      let gold = false;
+      if (openingDrag && phase >= travelStart) {
+        // The tutorial grabs the centre of the copy, so its pointer is the drop point.
+        const circular = cue.target.classList.contains('hotspot-circular');
+        const diameter = Math.min(target.width, target.height);
+        const width = circular ? diameter : target.width, height = circular ? diameter : target.height;
+        gold = containsPoint({x: end.x - width / 2, y: end.y - height / 2, width, height, circular}, gesturePosition);
+      }
+      this.outline.classList.toggle('tutorial-target-gold', gold);
+      this.outline.style.opacity = String(reduced || this.interacting || tapping ? .65 : .45 + opacity * (gold ? .55 : .4));
     }
     this.frame = requestAnimationFrame(this.draw);
   };

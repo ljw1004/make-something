@@ -7,7 +7,7 @@ import './style.css';
 import './workspace.css';
 import './item-artwork.css';
 import { parseStory } from '../story/parser.ts';
-import type { Story } from '../story/types.ts';
+import type { Placement, Story } from '../story/types.ts';
 import { newGame, act, availableTokens, label, chapterComplete, matches, recipeFor } from '../engine/game.ts';
 import {isFixed, presentHotspots} from '../engine/fixed-items.ts';
 import { activeHotspots, background, indexStory } from '../engine/analysis.ts';
@@ -37,7 +37,7 @@ import { ItemArtwork } from './item-artwork.ts';
 import { IconNames } from './icon-names.ts';
 import {coverArtwork, currentArtwork, changedHotspotArtwork, lookaheadArtwork, placementArtwork, readingImages, scrollbackArtwork, resultArtwork} from './artwork-plan.ts';
 import { arrivalLayout } from './arrival-layout.ts';
-import { fitOnBoard, placeCreation, placeHotspotCreation, placeAtCentre, viewportBoard, sceneSize, scenePoint } from './board-geometry.ts';
+import { fitOnBoard, placeCreation, placeHotspotCreation, placeSingleItemHotspotCreation, placeAtCentre, viewportBoard, sceneSize, scenePoint } from './board-geometry.ts';
 import { partnerHints } from './partner-hints.ts';
 import {createDropResolver, type DropResolution, type DropTarget} from './drop-target.ts';
 import {DragTrace} from './drag-trace.ts';
@@ -1017,23 +1017,29 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const style = getComputedStyle(element);
     return {width: parseFloat(style.width), height: parseFloat(style.height)};
   }
-  function preferredPosition(id: string, hotspot: string | undefined, chapter: number) {
-    if (!hotspot) return;
-    const h = fixedPresentation(chapter,hotspot), token = state.tokens[id], el = tile(id);
-    const place = h?.placements?.find(p => p.item.id === id && matches(token, p.item));
-    const location = [...(panel(chapter)?.querySelectorAll<HTMLElement>('[data-hotspot]') ?? [])].find(el => el.dataset.hotspot === hotspot);
-    if (!place || !el || !location) return;
-    const geometry = boardGeometry(chapter);
-    if (!validCentre(place, geometry.scene.image)) return;
-    const centre = scenePoint(place, geometry.scene);
-    const rect = hotspotRect(h, activeHotspots(story, chapter).indexOf(hotspot), {...layoutSize(location), circular: location.classList.contains('hotspot-circular')}, geometry.bounds, geometry.scene);
-    // Invalid live drafts use ordinary placement; never attach an outside authored point.
-    if (!containsPoint(rect, centre)) return;
-    const occupied = availableTokens(state).filter(t => t.id !== id && t.chapter === chapter).flatMap(t => {
+  function chapterItemRects(chapter: number, ...excluded: string[]) {
+    return availableTokens(state).filter(t => t.chapter === chapter && !excluded.includes(t.id)).flatMap(t => {
       const element = tile(t.id);
       return element ? [tileRect(element)] : [];
     });
-    return placeAtCentre(centre, {width: el.offsetWidth, height: el.offsetHeight}, occupied, geometry.bounds);
+  }
+  function authoredPosition(kind: 'place' | 'create', id: string, hotspot: string | undefined, chapter: number) {
+    if (!hotspot) return;
+    const h = fixedPresentation(chapter,hotspot), token = state.tokens[id], el = tile(id);
+    const applies = (point: Placement) => point.item.id === id && matches(token, point.item);
+    const creation = kind === 'create' ? h?.creations?.find(applies) : undefined;
+    const point = creation ?? h?.placements?.find(applies);
+    if (!point || !el) return;
+    const geometry = boardGeometry(chapter);
+    if (!validCentre(point, geometry.scene.image)) return;
+    const centre = scenePoint(point, geometry.scene);
+    if (kind === 'place') {
+      const location = panel(chapter)?.querySelector<HTMLElement>(`[data-hotspot="${CSS.escape(hotspot)}"]`);
+      if (!location) return;
+      const rect = hotspotRect(h, activeHotspots(story, chapter).indexOf(hotspot), {...layoutSize(location), circular: location.classList.contains('hotspot-circular')}, geometry.bounds, geometry.scene);
+      if (!containsPoint(rect, centre)) return;
+    }
+    return placeAtCentre(centre, {width: el.offsetWidth, height: el.offsetHeight}, chapterItemRects(chapter, id), geometry.bounds);
   }
   function commit(action: Action, swipeFrom?: number) { try {
     if (!committed || pendingArtwork || (chapterSlide && !(action.type === 'dismiss' && dialogContext?.kind === 'pending' && state.pending[0]?.kind === 'chapter'))) return;
@@ -1043,7 +1049,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const token = state.tokens[action.item];
       // Apply authored positions on entry; let existing occupants be rearranged.
       if (token?.hotspot !== action.hotspot || token?.chapter !== action.chapter) {
-        const position = preferredPosition(action.item, action.hotspot, action.chapter);
+        const position = authoredPosition('place', action.item, action.hotspot, action.chapter);
         if (position) action = {...action, ...position};
       }
     }
@@ -1075,26 +1081,17 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       render(previous !== state.chapter, true, false, before);
       if (action.type === 'advance') animateChapterSlide();
       if (born) {
-        let token=state.tokens[born],element=tile(born);
+        const token=state.tokens[born],element=tile(born);
         if(element){
           const station = action.type === 'combine' ? action.hotspot : undefined;
           const hotspot = station ?? (receiver && isFixed(story, receiver) ? receiver.id : receiver?.hotspot);
-          const preferred = preferredPosition(born, hotspot, token.chapter);
-          if (preferred && action.type === 'combine') {
-            // Record the successful authored placement in the same action so @H goals
-            // and saves replay exactly, including when the receiving ingredient survives.
-            action = {...action, resultPlacement: preferred};
-            state = act(story, before, action); render(false, false);
-            token = state.tokens[born]; element = tile(born)!;
-          }
           const geometry = boardGeometry(token.chapter);
           const size = {width: element.offsetWidth, height: element.offsetHeight};
           const bounds = iconNames.creationBounds(element, geometry.bounds);
-          let position = preferred;
+          let position = authoredPosition('create', born, hotspot, token.chapter);
           if (!position && receivingRect && receiver) {
             const survives = state.tokens[receiver.id].status === 'available';
-            const items = availableTokens(state).filter(t => t.id !== born && t.id !== receiver.id && t.chapter === token.chapter)
-              .flatMap(t => { const el = tile(t.id); return el ? [tileRect(el)] : []; });
+            const items = chapterItemRects(token.chapter, born, receiver.id);
             const otherHotspots = survives ? chapterObstacles(token.chapter, station) : [];
             position = survives && station
               ? placeHotspotCreation(receivingRect, size, {board: geometry.bounds, bounds, items, otherHotspots})
@@ -1104,7 +1101,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
             const centre = hotspot && (!receiver || isFixed(story, receiver))
               ? hotspotCentre(fixedPresentation(token.chapter, hotspot), activeHotspots(story, token.chapter).indexOf(hotspot), geometry.bounds, geometry.scene)
               : undefined;
-            position = fitOnBoard(centre ? centre.x - size.width / 2 : token.x, centre ? centre.y - size.height / 2 : token.y, size.width, size.height, bounds);
+            position = centre && station && !receiver
+              ? placeSingleItemHotspotCreation(centre, size, chapterItemRects(token.chapter, born), bounds)
+              : fitOnBoard(centre ? centre.x - size.width / 2 : token.x, centre ? centre.y - size.height / 2 : token.y, size.width, size.height, bounds);
           }
           token.x=position.x;token.y=position.y;positionTile(element,token);element.classList.add('born');
           scheduleTutorialUpdate();

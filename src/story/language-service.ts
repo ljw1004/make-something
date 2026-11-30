@@ -131,6 +131,7 @@ export class StoryLanguageDocument implements StoryLanguageService {
     if (hotspot) {
       if (hotspot.x !== undefined && hotspot.y !== undefined) properties.push(`Center: ${hotspot.x}px, ${hotspot.y}px (background pixels)`);
       for (const placement of hotspot.placements ?? []) properties.push(`Places ${label(placement.item)} with center ${placement.x}px, ${placement.y}px (background pixels)`);
+      for (const point of hotspot.creations ?? []) properties.push(`Creates ${label(point.item)} with center ${point.x}px, ${point.y}px (background pixels)`);
       if (hotspot.icon) properties.push(`Icon: ${hotspot.icon.url}`);
       for (const change of hotspot.iconChanges ?? []) properties.push(`Icon after creating ${label(change.after)}: ${change.icon.url}`);
     }

@@ -1,4 +1,4 @@
-import {test, expect, type Page} from '@playwright/test';
+import {test, expect, type Locator, type Page} from '@playwright/test';
 import {jumpToChapter} from './debug-helpers.ts';
 
 const story = `# Tutorial fixture
@@ -41,11 +41,12 @@ async function open(page: Page, text = story) {
 }
 const tile = (page: Page, name: string) => page.locator(`[data-item="name:${name}"]`);
 const cue = (page: Page, kind: string) => page.locator(`.tutorial-overlay[data-tutorial="${kind}"]`);
-async function combine(page: Page, a: string, b: string) {
-  const source = (await tile(page, a).boundingBox())!, target = (await tile(page, b).boundingBox())!;
+async function drag(page: Page, from: Locator, to: Locator) {
+  const source = (await from.boundingBox())!, target = (await to.boundingBox())!;
   await page.mouse.move(source.x + source.width / 2, source.y + source.height / 2); await page.mouse.down();
   await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, {steps: 5}); await page.mouse.up();
 }
+const combine = (page: Page, a: string, b: string) => drag(page, tile(page, a), tile(page, b));
 
 const alignmentCases = [
   {name: 'text card', item: 'Broken radio', declaration: '- Broken radio'},
@@ -91,11 +92,22 @@ test('drag demonstration follows both operands and yields to any real drag, canc
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await open(page); await expect(cue(page, 'drag')).toBeVisible();
   await expect(cue(page, 'drag')).toHaveAttribute('data-modality', 'mouse');
-  await expect(cue(page, 'drag').locator('.tutorial-label')).toBeHidden();
+  const label = cue(page, 'drag').locator('.tutorial-label');
+  await expect(label).toHaveText('Drag and drop. It highlights what you can do.');
+  await expect(label).toBeVisible();
+  await expect(tile(page, 'B')).toHaveAttribute('aria-describedby', 'tutorial-instruction');
+  const initialLabel = (await label.boundingBox())!, target = (await tile(page, 'B').boundingBox())!;
+  expect(initialLabel.x + initialLabel.width / 2).toBeCloseTo(target.x + target.width / 2, 0);
+  expect(initialLabel.y + initialLabel.height).toBeCloseTo(target.y - 9, 0);
+  const gesture = page.locator('.tutorial-gesture');
+  const start = await gesture.evaluate(element => element.style.transform);
+  await expect.poll(() => gesture.evaluate(element => element.style.transform)).not.toBe(start);
+  expect(await label.boundingBox()).toEqual(initialLabel);
   expect(await page.locator('.tutorial-overlay [data-item],.tutorial-overlay button').count()).toBe(0);
   for (const item of ['A', 'B', 'D']) {
     const before = await page.locator('.tutorial-path').getAttribute('d'), box = (await tile(page, item).boundingBox())!;
     await page.mouse.move(box.x + 15, box.y + 15); await page.mouse.down();
+    await expect(label).toBeHidden();
     await expect(page.locator('.tutorial-ghost')).toBeHidden();
     await page.mouse.move(box.x + 15, box.y + 120, {steps: 4});
     await expect(page.locator('.tutorial-path')).toBeHidden();
@@ -103,6 +115,7 @@ test('drag demonstration follows both operands and yields to any real drag, canc
     await expect(page.locator('.tutorial-target')).toBeHidden();
     if (item !== 'D') await expect(page.locator('.tutorial-path')).not.toHaveAttribute('d', before!);
     await page.mouse.up(); await expect(cue(page, 'drag')).toBeVisible();
+    await expect(label).toBeVisible();
     await expect(page.locator('.tutorial-ghost')).toBeVisible();
     await expect(page.locator('.tutorial-path')).toBeVisible();
   }
@@ -115,6 +128,150 @@ test('drag demonstration follows both operands and yields to any real drag, canc
   await page.setViewportSize({width: 320, height: 740}); await expect(cue(page, 'drag')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
+});
+
+test('the opening drag jiggles from the first outline through the gold drop cue', async ({page}) => {
+  await page.goto('/index.html?story=stories/creation/creation.md');
+  await page.getByRole('button', {name: 'Start', exact: true}).click();
+  await page.locator('.tutorial-overlay').evaluate(root => {
+    const outline = root.querySelector('.tutorial-target')!;
+    const observer = new MutationObserver(() => {
+      if (root.hasAttribute('hidden') || root.dataset.tutorial !== 'drag') return;
+      root.dataset.firstTargetAnimation ??= getComputedStyle(outline).animationName;
+      if (outline.classList.contains('tutorial-target-gold') && !outline.classList.contains('tutorial-target-jiggling')) {
+        root.dataset.goldWithoutJiggle = 'true';
+      }
+    });
+    observer.observe(root, {subtree: true, attributes: true, attributeFilter: ['hidden', 'class']});
+  });
+  await page.getByRole('button', {name: 'Begin', exact: true}).click();
+
+  const opening = cue(page, 'drag');
+  const outline = opening.locator('.tutorial-target');
+  await expect(opening).toHaveAttribute('data-first-target-animation', 'tutorial-target-jiggle');
+  await expect(outline).toHaveCSS('animation-name', 'tutorial-target-jiggle');
+  await expect(outline).toHaveCSS('animation-duration', '0.22s');
+  await expect(outline).toHaveCSS('stroke', 'rgb(48, 91, 89)');
+  await expect(outline).toHaveCSS('stroke', 'rgb(255, 241, 181)');
+  const waters = (await page.locator('[data-hotspot="name:Waters of the deep"]').boundingBox())!;
+  const contact = (await cue(page, 'drag').locator('.tutorial-gesture').boundingBox())!;
+  expect(contact.y).toBeGreaterThanOrEqual(waters.y);
+  expect(contact.y).toBeLessThanOrEqual(waters.y + waters.height);
+  await expect(outline).toHaveCSS('animation-name', 'none');
+  await expect(outline).toHaveCSS('stroke', 'rgb(48, 91, 89)');
+  await expect(opening).not.toHaveAttribute('data-gold-without-jiggle', 'true');
+  await expect(page.locator('[data-hotspot="name:Void"]')).toHaveCount(0);
+
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await expect(outline).toBeVisible();
+  await expect(outline).toHaveCSS('animation-name', 'none');
+  await expect(cue(page, 'drag').locator('.tutorial-ghost')).toBeHidden();
+});
+
+test('Creation cues the compact Waters and expands it to receive Stars and Asteroids after Void', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('/index.html?story=stories/creation/creation.md');
+  for (const name of ['Start', 'Begin']) await page.getByRole('button', {name, exact: true}).click();
+
+  const label = cue(page, 'drag').locator('.tutorial-label');
+  await expect(label).toBeVisible();
+  const bounds = (await label.boundingBox())!;
+  const source = (await tile(page, 'Air').boundingBox())!;
+  const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
+  const opening = (await waters.boundingBox())!;
+  const endpoint = await cue(page, 'drag').locator('.tutorial-path').evaluate((path: SVGPathElement) => {
+    const point = path.getPointAtLength(path.getTotalLength()).matrixTransform(path.getScreenCTM()!);
+    return {x: point.x, y: point.y};
+  });
+  expect(bounds.x + bounds.width / 2).toBeCloseTo(endpoint.x, 0);
+  expect(endpoint.y - bounds.y - bounds.height).toBeCloseTo((source.height / 2 + 9) / 2, 0);
+  expect(opening.width).toBeCloseTo(91.5, 1);
+
+  await tile(page, 'Air').dragTo(waters);
+  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  const expanded = (await waters.boundingBox())!;
+  expect(expanded.width / opening.width).toBeCloseTo(4, 1);
+  const voidReceiver = page.locator('[data-hotspot="name:Void"]');
+  expect((await voidReceiver.boundingBox())!.width).toBeCloseTo(241.8, 1);
+
+  for (const {input, result, x, y} of [
+    {input: 'Fire', result: 'Stars', x: 331.5, y: 118.16},
+    {input: 'Earth', result: 'Asteroids', x: 58.5, y: 303.84},
+  ]) {
+    await tile(page, input).dragTo(waters, {targetPosition: {x: x - expanded.x, y: y - expanded.y}});
+    const placed = tile(page, result);
+    await expect(placed).toBeVisible();
+    const box = (await placed.boundingBox())!;
+    expect(box.x + box.width / 2).toBeCloseTo(x, 0);
+    expect(box.y + box.height / 2).toBeCloseTo(y, 0);
+  }
+
+  await page.reload();
+  await expect(waters).toBeVisible();
+  expect((await waters.boundingBox())!.width).toBeCloseTo(expanded.width, 1);
+});
+
+test('Creation uses the authored points outside compact Waters before Void', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('/index.html?story=stories/creation/creation.md');
+  for (const name of ['Start', 'Begin']) await page.getByRole('button', {name, exact: true}).click();
+  const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
+  const hotspot = (await waters.boundingBox())!;
+  for (const {input, result, x, y} of [
+    {input: 'Earth', result: 'Asteroids', x: 58.5, y: 303.84},
+    {input: 'Fire', result: 'Stars', x: 331.5, y: 118.16},
+  ]) {
+    await drag(page, tile(page, input), waters);
+    const output = tile(page, result);
+    await expect(output).toBeVisible();
+    const box = (await output.boundingBox())!;
+    expect(box.x + box.width / 2).toBeCloseTo(x, 0);
+    expect(box.y + box.height / 2).toBeCloseTo(y, 0);
+  }
+  expect(await waters.boundingBox()).toEqual(hotspot);
+  const stars = await tile(page, 'Stars').boundingBox();
+  await page.reload();
+  await expect(tile(page, 'Stars')).toBeVisible();
+  expect(await tile(page, 'Stars').boundingBox()).toEqual(stars);
+});
+
+test('Creation keeps both early Waters results visible when their creation points are occupied', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('/index.html?story=stories/creation/creation.md');
+  const button = (name: string) => page.getByRole('button', {name, exact: true});
+  for (const name of ['Start', 'Begin']) await button(name).click();
+  const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
+  await drag(page, tile(page, 'Air'), waters);
+  for (const name of ['Continue', 'Read this chapter', 'Restart chapter', 'Begin']) await button(name).click();
+
+  const moveTo = async (name: string, x: number, y: number) => {
+    const from = (await tile(page, name).boundingBox())!;
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x, y, {steps: 5});
+    await page.mouse.up();
+  };
+  await moveTo('Air', 58.5, 303.84);
+  await drag(page, tile(page, 'Earth'), waters);
+  const asteroids = tile(page, 'Asteroids');
+  await expect(asteroids).toBeVisible();
+  const hotspot = (await waters.boundingBox())!, first = (await asteroids.boundingBox())!;
+  expect(first.x + first.width / 2).toBeCloseTo(hotspot.x + hotspot.width / 2, 0);
+  expect(first.y + first.height / 2).toBeCloseTo(hotspot.y + hotspot.height / 2, 0);
+
+  await moveTo('Earth', 331.5, 118.16);
+  await drag(page, tile(page, 'Fire'), waters);
+  const stars = tile(page, 'Stars');
+  await expect(stars).toBeVisible();
+  const second = (await stars.boundingBox())!;
+  const xOverlap = Math.min(first.x + first.width, second.x + second.width) - Math.max(first.x, second.x);
+  const yOverlap = Math.min(first.y + first.height, second.y + second.height) - Math.max(first.y, second.y);
+  expect(Math.min(xOverlap, yOverlap)).toBeLessThanOrEqual(.1);
+  expect(await asteroids.boundingBox()).toEqual(first);
+
+  await page.reload();
+  await expect(stars).toBeVisible();
+  expect(await stars.boundingBox()).toEqual(second);
 });
 
 test('any combination completes dragging; lessons survive chapter restart and reload but a new story has its own opening drag', async ({page}) => {
@@ -213,8 +370,13 @@ test('touch Start selects a contact ring and a real touch drag remains unobstruc
   await page.getByRole('button', {name: 'Begin', exact: true}).tap();
   await expect(cue(page, 'drag')).toHaveAttribute('data-modality', 'touch');
   await expect(page.locator('.tutorial-cursor')).toBeHidden();
+  const dragLabel = cue(page, 'drag').locator('.tutorial-label');
+  await expect(dragLabel).toBeVisible();
   const session = await context.newCDPSession(page), a = (await tile(page, 'A').boundingBox())!, b = (await tile(page, 'B').boundingBox())!;
   await session.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: a.x + 20, y: a.y + 20}]});
+  await expect(dragLabel).toBeHidden();
+  await expect(tile(page, 'B')).toHaveClass(/\bpossible\b/);
+  await expect(tile(page, 'D')).toHaveClass(/\bpossible\b/);
   await expect(page.locator('.tutorial-ghost')).toBeHidden();
   await session.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: b.x + 20, y: b.y + 20}]});
   await expect(page.locator('.tutorial-path')).toBeHidden();
@@ -247,6 +409,7 @@ test('keyboard Start, old saves and changed manuscripts preserve evidence withou
   await page.getByRole('button', {name: 'Begin', exact: true}).focus(); await page.keyboard.press('Enter');
   await page.emulateMedia({reducedMotion: 'reduce'});
   await expect(cue(page, 'drag')).toBeVisible(); await expect(page.locator('.tutorial-ghost')).toBeHidden();
+  await expect(cue(page, 'drag').locator('.tutorial-label')).toBeVisible();
   await combine(page, 'A', 'B'); await page.getByRole('button', {name: 'Continue', exact: true}).click();
   // Emulate a pre-tutorial save: only the actual game actions remain.
   await page.evaluate(() => { for (const key of Object.keys(localStorage)) if (key.startsWith('combination-tutorial-')) localStorage.removeItem(key); });

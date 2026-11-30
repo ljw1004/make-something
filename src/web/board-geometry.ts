@@ -68,6 +68,32 @@ function overlapArea(position: Point, size: ImageSize, obstacle: BoardRect) {
   return width * height;
 }
 
+export function placeSingleItemHotspotCreation(centre: Point, result: ImageSize, occupied: BoardRect[], bounds: BoardRect): Point {
+  const fit = (x: number, y: number) => fitOnBoard(x, y, result.width, result.height, bounds);
+  const origin = fit(centre.x - result.width / 2, centre.y - result.height / 2);
+  const overlap = (position: Point) => occupied.reduce((sum, obstacle) => sum + overlapArea(position, result, obstacle), 0);
+  const epsilon = 1e-6;
+  let best = origin, bestOverlap = overlap(origin), bestDistance = 0;
+  if (bestOverlap <= epsilon) return origin;
+
+  // A clear position closest to the origin can be reached by aligning with item edges.
+  const xs = new Set([origin.x]), ys = new Set([origin.y]);
+  for (const item of occupied) {
+    const before = fit(item.x - result.width, item.y - result.height);
+    const after = fit(item.x + item.width, item.y + item.height);
+    xs.add(before.x); xs.add(after.x);
+    ys.add(before.y); ys.add(after.y);
+  }
+  for (const x of xs) for (const y of ys) {
+    const position = {x, y};
+    const area = overlap(position), distance = (x - origin.x) ** 2 + (y - origin.y) ** 2;
+    if (area < bestOverlap - epsilon || (Math.abs(area - bestOverlap) <= epsilon && distance < bestDistance)) {
+      best = position; bestOverlap = area; bestDistance = distance;
+    }
+  }
+  return best;
+}
+
 /** Fill a retired receiver's space, or overlap a surviving receiver's corner.
  * Occupied rectangles exclude the receiver, whose small overlap is deliberate. */
 export function placeCreation(receiver:BoardRect,result:{width:number;height:number},replace:boolean,bounds=referenceBoard,occupied:BoardRect[]=[]){

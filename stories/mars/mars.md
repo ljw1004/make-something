@@ -708,7 +708,7 @@ After the first harvest, I bring in another pot of meltwater. Brown sludge has c
   - icon: ![Clogged filter on the galley pot](assets/live-feedback/pot-filter-clogged.png)
 - `laboratory-microscope` (center 560.04px, 271.768px)
   - icon: ![Laboratory microscope](assets/live-feedback/lab-microscope-hit.png)
-  - place: `examined-sludge-slide` (center 560.04px, 324.096px)
+  - create: `examined-sludge-slide` (center 560.04px, 324.096px)
 
 **Items**
 - `water-filter`
@@ -859,7 +859,7 @@ The remote core is back in laboratory cooling. A small shaving on a glass slide 
 **Hotspots**
 - `laboratory-microscope` (center 560.04px, 271.768px)
   - icon: ![Laboratory microscope](assets/live-feedback/lab-microscope-hit.png)
-  - place: `examined-ice-core` (center 560.04px, 324.096px)
+  - create: `examined-ice-core` (center 560.04px, 324.096px)
 
 **Items**
 - `laboratory-microscope`
@@ -989,16 +989,16 @@ The iron gives me something to build with. A divided cell will supply hydrogen f
 **Hotspots**
 - `water-electrolysis-cell` (center 296.000016px, 550.9999984px)
   - icon: ![Empty water cell](assets/live-feedback/fuel/cell-empty.png)
-  - place: `empty-gas-tank` (center 427.44px, 506.4px)
+  - create: `empty-gas-tank` (center 427.44px, 506.4px)
 - `hydrogen-cell` (center 296.000016px, 550.9999984px)
   - icon: ![Hydrogen side](assets/live-feedback/fuel/cell-hydrogen.png)
   - hitbox: (center 296.000016px, 550.9999984px) (size 300.000012px, 240.0000088px)
-  - place: `empty-gas-tank` (center 163.999992px, 645.9999632px)
-  - place: `hydrogen-cylinder` (center 156px, 506.4px)
+  - create: `empty-gas-tank` (center 163.999992px, 645.9999632px)
+  - create: `hydrogen-cylinder` (center 156px, 506.4px)
 - `oxygen-outlet` (center 364.999986px, 549.000056px)
   - icon: ![Oxygen side](assets/live-feedback/fuel/cell-oxygen-outlet.png)
   - hitbox: (center 370.99998px, 550.9999984px) (size 150.000006px, 240.0000088px)
-  - place: `oxygen-cylinder` (center 430.000038px, 506.4px)
+  - create: `oxygen-cylinder` (center 430.000038px, 506.4px)
 
 **Items**
 - `salvaged-cell-internals` Reclaimed electrolyzer insert

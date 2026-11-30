@@ -66,8 +66,9 @@ export function hotspotHTML(h: Hotspot, index: number, visual: HotspotVisual, bo
 
 /** All declared surfaces and artwork variants at the canonical 390px width. */
 export function hotspotProbeHTML(story: Story, visual: (h: Hotspot) => HotspotVisual, size: (chapter:number) => SceneSize = () => referenceBoard) {
-  return story.chapters.map((chapter, i) => `<section class="chapter-panel" data-chapter="${i}" data-scene-height="${size(i).height}" data-image-width="${size(i).image?.width ?? ''}" data-image-height="${size(i).image?.height ?? ''}">${[...new Set(chapter.hotspots)].filter(id => hotspotDefinition(story,i,id).placements?.length).map(id => {
+  return story.chapters.map((chapter, i) => `<section class="chapter-panel" data-chapter="${i}" data-scene-height="${size(i).height}" data-image-width="${size(i).image?.width ?? ''}" data-image-height="${size(i).image?.height ?? ''}">${[...new Set(chapter.hotspots)].map(id => {
     const definition=hotspotDefinition(story,i,id), item=itemPresentation(story,i,id);
+    if (!definition.placements?.length && !definition.creations?.length) return '';
     return hotspotIconVariants(story,i,id).map((icon, variant) => {
       const h={...definition,name:item.name,icon};
       return `<div data-icon-variant="${variant}">${hotspotHTML(h, activeHotspots(story,i).indexOf(id), visual(h), {...referenceBounds,...size(i)}, size(i))}</div>`;

@@ -42,6 +42,7 @@ ${icon ? `  - icon: ![area](${icon})\n` : ''}  - place: A (center ${x*780/100}px
     conditional.hotspots['name:H'].iconChanges = [{after:{id:'name:A',slots:[]},icon:{url:'tiny.svg',circular:false,source},source}];
     const conditionalDiagnostics = await checker.lint(conditional);
     expect(conditionalDiagnostics.map(d=>d.code)).toEqual(['place-outside-hotspot']);
+    expect(conditionalDiagnostics[0].severity).toBe('warning');
     expect(conditionalDiagnostics[0].message).toContain('tiny.svg');
     // A wide scene has a shorter coordinate space; vertical placement lint
     // must use its natural aspect ratio, just like the visible receiver.

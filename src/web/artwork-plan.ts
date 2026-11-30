@@ -91,6 +91,6 @@ export function scrollbackArtwork(story: Story, state: State): string[] {
 export function placementArtwork(story: Story): string[] {
   return story.chapters.flatMap((c, chapter) => c.hotspots.flatMap(id => {
     const h = hotspotDefinition(story,chapter,id);
-    return h.placements?.length ? [background(story,chapter), ...hotspotIconVariants(story,chapter,id).map(icon => icon?.url)].filter((url):url is string=>!!url) : [];
+    return (h.placements?.length || h.creations?.length) ? [background(story,chapter), ...hotspotIconVariants(story,chapter,id).map(icon => icon?.url)].filter((url):url is string=>!!url) : [];
   }));
 }
