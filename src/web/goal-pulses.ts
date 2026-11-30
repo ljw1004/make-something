@@ -126,10 +126,19 @@ export class GoalPulses {
       // Long goals stay inside the game pane at full expansion; no text reflows.
       const room = Math.max(0,Math.min(bounds.left-host.left,host.right-bounds.right)-4);
       const scale = Math.min(1.2,1+2*room/Math.max(1,bounds.width));
-      const rest: Keyframe = {backgroundColor:style.backgroundColor,color:style.color,boxShadow:style.boxShadow};
-      const peak: Keyframe = {backgroundColor:'#ffd24a',color:'#302000',boxShadow:'0 0 18px 5px #ffc94d99'};
+      const restTone = {backgroundColor:style.backgroundColor,color:style.color};
+      const peakTone = {backgroundColor:'#ffd24a',color:'#302000'};
+      const rest: Keyframe = {...restTone,boxShadow:style.boxShadow};
+      const peak: Keyframe = {...peakTone,boxShadow:'0 0 18px 5px #ffc94d99'};
       if (!reduced) {rest.transform = 'scale(1)'; peak.transform = `scale(${scale})`;}
-      const animation = row.animate([{...rest,offset:0,easing:'ease-out'},{...peak,offset:.22,easing:'ease-in-out'},{...rest,offset:1}],{duration:goalPulseDuration});
+      const start = {...rest,offset:0,easing:'ease-out'}, flash = {...peak,offset:.22,easing:'ease-in-out'};
+      const end = {...rest,offset:1};
+      // Switch light ink and its backing together while the glow and scale ease.
+      const frames = this.root.dataset.goalInk === 'dark' ? [start,flash,end] : [
+        start,{...restTone,offset:.08},{...peakTone,offset:.08},flash,
+        {...peakTone,offset:.52},{...restTone,offset:.52},end,
+      ];
+      const animation = row.animate(frames,{duration:goalPulseDuration});
       animation.id = 'goal-pulse'; this.animations.set(index,{animation,changed});
       void animation.finished.then(() => {
         if (this.animations.get(index)?.animation !== animation) return;

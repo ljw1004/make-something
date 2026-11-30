@@ -26,8 +26,8 @@
   stroke:var(--drop-highlight-edge);stroke-width:3;
   filter:drop-shadow(0 0 1px var(--drop-highlight-ring)) drop-shadow(0 0 6px var(--drop-highlight-glow)) drop-shadow(0 0 9px var(--drop-highlight-glow));
 }
-.tutorial-goals-target .objective-line{animation:tutorial-goals-pulse 2.6s ease-in-out infinite}
-@keyframes tutorial-goals-pulse{0%,35%,100%{background-color:#fffaf0e8;box-shadow:0 0 10px #fffaf000}12%{background-color:#fff;box-shadow:0 0 10px #fffaf066}}
+.tutorial-goals-target .objective-backdrop{animation:tutorial-goals-pulse 2.6s ease-in-out infinite}
+@keyframes tutorial-goals-pulse{0%,35%,100%{filter:brightness(1)}12%{filter:brightness(1.02)}}
 .tutorial-ghost{position:absolute;left:0;top:0;filter:drop-shadow(0 3px 5px #17312a55)}
 /* Match the source button's vertically centered contents without cloning an interactive control. */
 .tutorial-overlay .tutorial-copy{display:flex;flex-direction:column;justify-content:center;position:static!important;margin:0!important;transform-origin:0 0;animation:none!important;transition:none!important;outline:none!important}
@@ -90,4 +90,4 @@
   39%,100%{opacity:0;transform:scale(1)}
 }
 .tutorial-interacting .tutorial-label,.tutorial-interacting>svg,.tutorial-interacting .tutorial-ghost,.tutorial-interacting .tutorial-gesture,.tutorial-still .tutorial-ghost,.tutorial-still .tutorial-gesture{display:none}
-@media(prefers-reduced-motion:reduce){.tutorial-gesture *{animation:none!important;transition:none!important}.tutorial-goals-target .objective-line{animation:none;background-color:#fff}}
+@media(prefers-reduced-motion:reduce){.tutorial-gesture *{animation:none!important;transition:none!important}.tutorial-goals-target .objective-backdrop{animation:none}}

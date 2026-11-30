@@ -2506,3 +2506,9 @@ The user requested a jiggle on the demonstrated target’s outline and the same 
 The user chose the wording “Drag and drop. It highlights possibilities.” to name the action and invite exploration. The jiggle now starts on the first visible frame, repeats every 220 ms, and continues through the full gold fade. The production build, all 18 opening tutorial tests and the paired hotspot animation test passed. WebKit confirmed the opening frame, speed and release timing in Creation.
 
 The user revised the tooltip’s second sentence to “It highlights what you can do.” The production build and three focused Chromium checks passed.
+
+## 29 November 2026 — Goal panel readability
+
+The user asked for larger goal text, a backdrop that adapts like the carousel subtitle and checked goals that stay readable. They chose regular weight and asked to review a rounded panel defined by its tint.
+
+The production build, 37 focused Chromium tests and the opposing-artwork regression in WebKit passed. A phone-width comparison used real goal wording and 28 chapter backgrounds across the seven catalogue stories, with a fixture completing one row on each background. The lowest measured contrast on the painted backing was 5.15:1 for a checked row.

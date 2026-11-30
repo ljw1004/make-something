@@ -1,13 +1,8 @@
 import {previewScale} from './device-preview.ts';
+import {blurBackdrop, clampLuminance, luminance, type Ink} from './backdrop-contrast.ts';
 
 const normalTextContrast = 4.5;
-const linear = Float64Array.from({length: 256}, (_, byte) => {
-  const value = byte / 255;
-  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-});
-
 interface Box { left: number; top: number; right: number; bottom: number }
-type Ink = 'dark' | 'light';
 
 function visibleText(element: HTMLElement, clip: DOMRect, image: DOMRect): Box[] {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
@@ -26,50 +21,6 @@ function visibleText(element: HTMLElement, clip: DOMRect, image: DOMRect): Box[]
     }
   }
   return boxes;
-}
-
-// A summed-area table lets every background pixel contribute to the blur
-// estimate while keeping the cost per text pixel independent of blur radius.
-function colorSums(pixels: ImageData): Uint32Array {
-  const {data, width, height} = pixels;
-  const stride = (width + 1) * 3;
-  const sums = new Uint32Array(stride * (height + 1));
-  for (let y = 0; y < height; y++) {
-    let red = 0, green = 0, blue = 0;
-    for (let x = 0; x < width; x++) {
-      const source = (y * width + x) * 4;
-      const target = (y + 1) * stride + (x + 1) * 3;
-      red += data[source]; green += data[source + 1]; blue += data[source + 2];
-      sums[target] = red + sums[target - stride];
-      sums[target + 1] = green + sums[target + 1 - stride];
-      sums[target + 2] = blue + sums[target + 2 - stride];
-    }
-  }
-  return sums;
-}
-
-// Paint and measure the same softened cover pixels so the contrast decision
-// also holds at boundaries between bright and dark artwork.
-function blurCover(pixels: ImageData, radius: number) {
-  const {width, height, data} = pixels;
-  const sums = colorSums(pixels);
-  const stride = (width + 1) * 3;
-  for (let y = 0; y < height; y++) {
-    const top = Math.max(0, y - radius), bottom = Math.min(height, y + radius + 1);
-    for (let x = 0; x < width; x++) {
-      const left = Math.max(0, x - radius), right = Math.min(width, x + radius + 1);
-      const area = (bottom - top) * (right - left);
-      const offset = (y * width + x) * 4;
-      for (let i = 0; i < 3; i++) {
-        data[offset + i] = (sums[bottom * stride + right * 3 + i] - sums[top * stride + right * 3 + i]
-          - sums[bottom * stride + left * 3 + i] + sums[top * stride + left * 3 + i]) / area;
-      }
-    }
-  }
-}
-
-function luminance(data: Uint8ClampedArray, i: number) {
-  return 0.2126 * linear[data[i]] + 0.7152 * linear[data[i + 1]] + 0.0722 * linear[data[i + 2]];
 }
 
 const floorForBlack = normalTextContrast * 0.05 - 0.05;
@@ -95,17 +46,7 @@ function chooseInk({width, data}: ImageData, lines: Box[]): Ink {
 function correctContrast({data}: ImageData, ink: Ink) {
   for (let i = 0; i < data.length; i += 4) {
     data[i + 3] = 0; // The line footprints below supply the opacity.
-    const value = luminance(data, i);
-    const lift = ink === 'dark';
-    if (lift ? value >= floorForBlack : value <= ceilingForWhite) continue;
-    // Mix toward white or black in linear light. Round toward the safe side
-    // of the threshold when encoding the corrected colour back into sRGB.
-    const keep = lift ? (1 - floorForBlack) / (1 - value) : ceilingForWhite / value;
-    for (let channel = i; channel < i + 3; channel++) {
-      const adjusted = linear[data[channel]] * keep + (lift ? 1 - keep : 0);
-      const srgb = adjusted <= 0.0031308 ? 12.92 * adjusted : 1.055 * adjusted ** (1 / 2.4) - 0.055;
-      data[channel] = lift ? Math.ceil(srgb * 255) : Math.floor(srgb * 255);
-    }
+    clampLuminance(data, i, ink, ink === 'dark' ? floorForBlack : ceilingForWhite);
   }
 }
 
@@ -154,7 +95,7 @@ function paintBackdrop(context: CanvasRenderingContext2D, art: HTMLImageElement,
   const localLines = lines.map(box => ({
     left: box.left - left, top: box.top - top, right: box.right - left, bottom: box.bottom - top,
   }));
-  blurCover(pixels, radius);
+  blurBackdrop(pixels, radius);
   const ink = chooseInk(pixels, localLines);
   correctContrast(pixels, ink);
   featherLines(pixels, localLines, feather);

@@ -46,7 +46,9 @@ for (const icons of [false, true]) test(`${icons ? 'icons' : 'cards'} stay above
   const goals = page.getByRole('button', {name: 'Read this chapter'}), tile = page.locator('[data-item="name:A"]');
   const dock = (await goals.boundingBox())!, source = (await tile.boundingBox())!;
   const line = (await page.locator('.objective-line').boundingBox())!;
-  const clearGoals = await page.screenshot({clip: line});
+  // The tutorial label deliberately hides its own shadow during a drag.
+  const goalsScreenshot = () => page.screenshot({clip: line, style: '.tutorial-overlay {visibility:hidden}'});
+  const clearGoals = await goalsScreenshot();
   const pickup = {x: source.x + source.width / 2, y: source.y + source.height / 2};
   const destination = {x: dock.x + dock.width / 2, y: dock.y + dock.height / 2};
   await page.mouse.move(pickup.x, pickup.y); await page.mouse.down();
@@ -67,9 +69,9 @@ for (const icons of [false, true]) test(`${icons ? 'icons' : 'cards'} stay above
   await page.mouse.move(destination.x, destination.y); await page.mouse.down();
   await page.mouse.move(pickup.x, pickup.y, {steps: 4});
   await expect(tile).toHaveClass(/dragging/);
-  expect(await pixelDifference(page, clearGoals, await page.screenshot({clip: line}))).toBeLessThanOrEqual(1);
+  expect(await pixelDifference(page, clearGoals, await goalsScreenshot())).toBeLessThanOrEqual(1);
   await page.mouse.up();
-  expect(await pixelDifference(page, clearGoals, await page.screenshot({clip: line}))).toBeLessThanOrEqual(1);
+  expect(await pixelDifference(page, clearGoals, await goalsScreenshot())).toBeLessThanOrEqual(1);
 
   // The fixed workbench also sits over the goals and owns the overlapping input.
   const station = (await page.locator('[data-hotspot="name:Bench"]').boundingBox())!;
@@ -77,6 +79,104 @@ for (const icons of [false, true]) test(`${icons ? 'icons' : 'cards'} stay above
   expect(await page.evaluate(({x,y}) => document.elementFromPoint(x,y)?.closest<HTMLElement>('[data-hotspot]')?.dataset.hotspot, point)).toBe('name:Bench');
   await goals.click({position: {x: 12, y: dock.height / 2}});
   await expect(page.getByRole('button', {name: 'Close', exact: true})).toBeVisible();
+});
+
+test('unfinished and checked goals keep contrast across opposing artwork and chapter scrollback', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.route('**/goal-contrast/story.md', route => route.fulfill({contentType: 'text/markdown', body: `# Goal contrast
+## Workshop
+background: ![Dark room](dark.svg)
+
+Make a kit.
+**Goals**
+- Make the spacer -- Part
+- Assemble the finished kit -- Kit
+**Items**
+- A
+- B
+**Combinations**
+- A [preserve] + B [preserve] -> Part
+- Part [preserve] + B [preserve] -> Kit
+## Outside
+background: ![Bright yard](light.svg)
+
+Make a housing.
+**Goals**
+- Fit the inner panel -- Cover
+- Finish the housing -- Case
+**Items**
+- Tool
+**Combinations**
+- Kit [preserve] + Tool [preserve] -> Cover
+- Cover [preserve] + Tool [preserve] -> Case
+`}));
+  await page.route('**/goal-contrast/*.svg', route => {
+    const dark = route.request().url().endsWith('dark.svg');
+    return route.fulfill({contentType: 'image/svg+xml', body: `<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844">
+      <rect width="390" height="844" fill="${dark ? '#161a24' : '#fff6da'}"/>
+      <rect x="160" width="35" height="844" fill="${dark ? 'white' : 'black'}"/>
+    </svg>`});
+  });
+  const tile = (name: string) => page.getByRole('button', {name, exact: true});
+  const surface = page.locator('.game-surface');
+  const canvas = page.locator('.objective-backdrop');
+  const checkContrast = async (ink: 'light' | 'dark') => {
+    await expect(surface).toHaveAttribute('data-goal-ink', ink);
+    await expect(page.locator('.objective-line.done .goal-checkbox')).toHaveText('✓');
+    await expect.poll(() => page.locator('.objective-line.done').evaluate(row =>
+      row.getAnimations().some(animation => animation.id === 'goal-pulse'))).toBe(false);
+    const {ratios, font, weight} = await canvas.evaluate((backdrop: HTMLCanvasElement, ink) => {
+      const luminance = (r: number, g: number, b: number) => {
+        const [red, green, blue] = [r,g,b].map(byte => {
+          const srgb = byte / 255;
+          return srgb <= .04045 ? srgb / 12.92 : ((srgb + .055) / 1.055) ** 2.4;
+        });
+        return .2126*red + .7152*green + .0722*blue;
+      };
+      const {width,height} = backdrop;
+      const pixels = backdrop.getContext('2d')!.getImageData(0,0,width,height).data;
+      const bounds = backdrop.getBoundingClientRect();
+      const dock = backdrop.closest('button')!;
+      const range = document.createRange();
+      const ratios = [...dock.querySelectorAll('.objective-line')].map(row => {
+        range.selectNodeContents(row.querySelector('.goal-text')!);
+        const boxes = [...range.getClientRects(), row.querySelector('.goal-checkbox')!.getBoundingClientRect()];
+        let limit = ink === 'light' ? 0 : 1;
+        for (const box of boxes) {
+          const left = Math.floor((box.left - bounds.left) * width / bounds.width);
+          const right = Math.ceil((box.right - bounds.left) * width / bounds.width);
+          const top = Math.floor((box.top - bounds.top) * height / bounds.height);
+          const bottom = Math.ceil((box.bottom - bounds.top) * height / bounds.height);
+          for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
+            const i = (y * width + x) * 4;
+            const value = luminance(pixels[i], pixels[i+1], pixels[i+2]);
+            limit = ink === 'light' ? Math.max(value, limit) : Math.min(value, limit);
+          }
+        }
+        const [r,g,b] = getComputedStyle(row).color.match(/\d+/g)!.map(Number);
+        const foreground = luminance(r,g,b);
+        return ink === 'light' ? (foreground+.05)/(limit+.05) : (limit+.05)/(foreground+.05);
+      });
+      return {ratios, font:parseFloat(getComputedStyle(dock).fontSize), weight:getComputedStyle(dock).fontWeight};
+    }, ink);
+    expect(ratios).toHaveLength(2);
+    expect(Math.min(...ratios)).toBeGreaterThanOrEqual(4.5);
+    expect(font).toBeGreaterThanOrEqual(16);
+    expect(weight).toBe('400');
+  };
+
+  await page.goto('/index.html?story=goal-contrast/story.md');
+  await tile('Start').click();
+  await tile('Begin').click();
+  await tile('A').dragTo(tile('B'));
+  await checkContrast('light');
+  await tile('Part').dragTo(tile('B'));
+  await tile('Continue story').click();
+  await tile('Begin').click();
+  await tile('Kit').dragTo(tile('Tool'));
+  await checkContrast('dark');
+  await page.locator('.viewport').evaluate(viewport => { viewport.scrollLeft = 0; });
+  await checkContrast('light');
 });
 
 test('bug and red pencil remain visible during dragging and usable above overlapping items', async ({page}) => {
