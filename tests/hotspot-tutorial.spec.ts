@@ -110,6 +110,17 @@ test('paired animation parks its first ghost through the second gesture, yields 
   const label = cue(page, 'hotspot').locator('.tutorial-label');
   const stationBox = (await station(page, 'Bench').boundingBox())!;
   const initialLabel = (await label.boundingBox())!;
+  const {lines, textWidth, bordersAndPadding} = await label.evaluate(element => {
+    const text = document.createRange();
+    text.selectNodeContents(element);
+    const style = getComputedStyle(element);
+    const bordersAndPadding = [style.paddingLeft, style.paddingRight, style.borderLeftWidth, style.borderRightWidth]
+      .reduce((total, edge) => total + parseFloat(edge), 0);
+    return {lines: text.getClientRects().length, textWidth: text.getBoundingClientRect().width, bordersAndPadding};
+  });
+  expect(lines).toBe(2);
+  expect(initialLabel.width).toBeGreaterThanOrEqual(textWidth + bordersAndPadding - .1);
+  expect(initialLabel.width).toBeLessThan(textWidth + bordersAndPadding + 1.1);
   expect(initialLabel.x + initialLabel.width / 2).toBeCloseTo(stationBox.x + stationBox.width / 2);
   expect(initialLabel.y + initialLabel.height).toBeLessThan(stationBox.y + stationBox.height / 2);
   // Pause in the second drag: the first ghost has arrived and remains visible.

@@ -25,6 +25,7 @@ export class TutorialOverlay {
   private svg = document.createElementNS(svgNS, 'svg');
   private gesture = document.createElement('div');
   private label = document.createElement('div');
+  private labelFit?: {room: number; fontSize: string; width: number; height: number};
   private tracks: Track[] = [];
   private cue?: Cue;
   private visibleKind?: Cue['kind'];
@@ -66,12 +67,15 @@ export class TutorialOverlay {
   private updateLabel(kind: Cue['kind']) {
     const mouse = this.root.dataset.modality === 'mouse';
     const labels = {
-      drag: 'Drag and drop. It highlights what you can do.',
+      drag: 'Drag and drop. It highlights what you can combine.',
       hotspot: 'Some combinations happen at a hotspot',
       goals: mouse ? 'Click for chapter instructions' : 'Tap for chapter instructions',
       encyclopedia: mouse ? 'Double-click for encyclopedia' : 'Double-tap for encyclopedia',
     };
-    this.label.textContent = labels[kind];
+    if (this.label.textContent !== labels[kind]) {
+      this.label.textContent = labels[kind];
+      this.labelFit = undefined;
+    }
   }
 
   dragging(active: boolean) {
@@ -166,6 +170,23 @@ export class TutorialOverlay {
     return panel ? this.rect(panel) : host;
   }
 
+  private fitLabel(room: number) {
+    const style = getComputedStyle(this.label), fontSize = style.fontSize;
+    if (this.labelFit?.room === room && this.labelFit.fontSize === fontSize) return this.labelFit;
+
+    // Let the browser wrap and balance the text, then shrink the frame to the rendered lines.
+    this.label.style.setProperty('--label-room', `${room}px`);
+    this.label.style.removeProperty('width');
+    const text = document.createRange();
+    text.selectNodeContents(this.label);
+    const textWidth = text.getBoundingClientRect().width / previewScale(this.host);
+    const bordersAndPadding = [style.paddingLeft, style.paddingRight, style.borderLeftWidth, style.borderRightWidth]
+      .reduce((total, edge) => total + parseFloat(edge), 0);
+    this.label.style.width = `${Math.ceil(textWidth + bordersAndPadding)}px`;
+    const {width, height} = this.rect(this.label);
+    return this.labelFit = {room, fontSize, width, height};
+  }
+
   private positionLabel(cue: Cue, host: DOMRect, scene: DOMRect, point: Point, target: DOMRect) {
     const margin = 8, gap = 9;
     const xMin = Math.max(host.left, scene.left) - host.left + margin;
@@ -173,8 +194,7 @@ export class TutorialOverlay {
     const sceneTop = scene.top - host.top;
     const yMin = Math.max(0, sceneTop) + margin;
     const yMax = Math.min(host.height, sceneTop + scene.height) - margin;
-    this.label.style.setProperty('--label-room', `${Math.max(0, xMax - xMin)}px`);
-    const {width, height} = this.rect(this.label);
+    const {width, height} = this.fitLabel(Math.max(0, Math.floor(xMax - xMin)));
     const left = Math.max(xMin, Math.min(xMax - width, point.x - width / 2));
     let aboveClearance = cue.kind === 'hotspot' ? dragContactRadius + 2 : tapRippleRadius;
     let belowClearance = 44 + gap;

@@ -24,7 +24,8 @@ export class IconNames {
     this.measurements.get(element)?.label.removeAttribute('style');
   }
 
-  position(element: HTMLElement, boardWidth: number) {
+  /** Position the resting badge and return its rectangle in panel coordinates. */
+  position(element: HTMLElement, boardWidth: number): BoardRect | undefined {
     const measured = this.measurements.get(element); if (!measured) return;
     // Item left is its edge; a hotspot's authored left is its centre.
     const x = parseFloat(element.style.left) - (element.dataset.hotspot ? measured.ownerWidth / 2 : 0);
@@ -36,5 +37,6 @@ export class IconNames {
     const y = parseFloat(element.style.top) - (element.dataset.hotspot ? measured.ownerHeight / 2 : 0);
     measured.label.style.top = y < measured.height ? `${-y}px` : 'auto';
     measured.label.style.bottom = y < measured.height ? 'auto' : '100%';
+    return {x: x + left, y: Math.max(0, y - measured.height), width: measured.width, height: measured.height};
   }
 }

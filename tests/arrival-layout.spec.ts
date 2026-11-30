@@ -82,6 +82,61 @@ test('circular hotspot corners reject pointer hits and drops; inherited occupant
   expect(Math.hypot(cx-Math.max(moved.x,Math.min(moved.x+moved.width,cx)),cy-Math.max(moved.y,Math.min(moved.y+moved.height,cy)))).toBeGreaterThanOrEqual(40-.01);
 });
 
+test('chapter arrival moves carried artwork clear of the name above a hotspot',async({page})=>{
+  const story=`# Badge clearance
+## First
+background: ![room](room.svg)
+Prepare the equipment.
+**Goals**
+- Build -- Mixture
+**Items**
+- Bowl
+  - icon: ![bowl](tile.svg) (center 195px, 392px)
+- Spoon
+  - icon: ![spoon](tile.svg) (center 80px, 280px)
+**Combinations**
+- Mixture
+- Bowl [preserve] + Spoon [consume] -> Mixture (tutorial)
+## Second
+background: ![room](room.svg)
+Use the station.
+**Goals**
+- Finish -- Sample
+**Hotspots**
+- Pressure regulating station (center 195px, 420px)
+  - icon: ![station](station.svg)
+**Items**
+- Pressure regulating station
+**Combinations**
+- Sample
+- Bowl [preserve] @ Pressure regulating station -> Sample`;
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('**/arrival-badge/story.md',route=>route.fulfill({contentType:'text/markdown',body:story}));
+  await page.route('**/arrival-badge/*.svg',route=>{
+    const url=route.request().url();
+    const [width,height]=url.endsWith('/room.svg')?[390,844]:url.endsWith('/station.svg')?[80,80]:[120,120];
+    return route.fulfill({contentType:'image/svg+xml',body:`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="tan"/></svg>`});
+  });
+  await page.goto('/index.html?story=arrival-badge/story.md');
+  await page.getByRole('button',{name:'Start',exact:true}).click();
+  await page.getByRole('button',{name:'Begin',exact:true}).click();
+  const bowl=page.locator('[data-item="name:Bowl"]');
+  const before=(await bowl.boundingBox())!;
+  await page.locator('[data-item="name:Spoon"]').dragTo(bowl);
+  await page.getByRole('button',{name:'Continue story'}).click();
+  await page.getByRole('button',{name:'Begin',exact:true}).click();
+  const station=page.locator('[data-hotspot="name:Pressure regulating station"]');
+  await station.hover();
+  const receiver=(await station.boundingBox())!,badge=(await station.locator('.icon-name').boundingBox())!;
+  const overlapDepth=(box:typeof badge)=>Math.min(
+    Math.min(box.x+box.width,badge.x+badge.width)-Math.max(box.x,badge.x),
+    Math.min(box.y+box.height,badge.y+badge.height)-Math.max(box.y,badge.y),
+  );
+  expect(before.y+before.height).toBeLessThan(receiver.y);
+  expect(overlapDepth(before)).toBeGreaterThan(1);
+  expect(overlapDepth((await bowl.boundingBox())!)).toBeLessThanOrEqual(.5);
+});
+
 test('short viewport arrivals keep measured text cards above multi-line goals and remain stable on reload',async({page})=>{
   await page.setViewportSize({width:320,height:550});
   await open(page);

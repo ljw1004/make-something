@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {parseStory} from '../src/story/parser.ts';
 import {act,newGame,replay} from '../src/engine/game.ts';
-import {placeCreation, placeSingleItemHotspotCreation} from '../src/web/board-geometry.ts';
+import {placeCreation, placeNearCentre} from '../src/web/board-geometry.ts';
 
 test('all nine dispositions follow the drop receiver across chapters and recipe operand orders',()=>{
   for(const a of ['preserve','transform','consume'])for(const b of ['preserve','transform','consume'])for(const reverse of [false,true])for(const contextual of [false,true]){
@@ -141,13 +141,13 @@ test('a single-item hotspot result uses its fitted centre or moves to the neares
   const centre = {x:100, y:40};
   const result = {width:30, height:20};
   const occupant = {x:100, y:30, ...result};
-  assert.deepEqual(placeSingleItemHotspotCreation(centre, result, [], bounds), {x:100, y:30});
-  assert.deepEqual(placeSingleItemHotspotCreation(centre, result, [occupant], bounds), {x:100, y:50});
-  assert.deepEqual(placeSingleItemHotspotCreation(centre, result, [occupant, {...occupant, y:50}], bounds), {x:130, y:30});
+  assert.deepEqual(placeNearCentre(centre, result, [], bounds), {x:100, y:30});
+  assert.deepEqual(placeNearCentre(centre, result, [occupant], bounds), {x:100, y:50});
+  assert.deepEqual(placeNearCentre(centre, result, [occupant, {...occupant, y:50}], bounds), {x:130, y:30});
 });
 
 test('a single-item hotspot result reduces overlap when no clear position fits', () => {
   const bounds = {x:0, y:0, width:50, height:30};
   const occupied = [{x:0, y:0, width:25, height:30}];
-  assert.deepEqual(placeSingleItemHotspotCreation({x:10, y:15}, {width:30, height:30}, occupied, bounds), {x:20, y:0});
+  assert.deepEqual(placeNearCentre({x:10, y:15}, {width:30, height:30}, occupied, bounds), {x:20, y:0});
 });

@@ -32,12 +32,13 @@
 /* Match the source button's vertically centered contents without cloning an interactive control. */
 .tutorial-overlay .tutorial-copy{display:flex;flex-direction:column;justify-content:center;position:static!important;margin:0!important;transform-origin:0 0;animation:none!important;transition:none!important;outline:none!important}
 .tutorial-label{
-  position:absolute;top:0;left:0;width:max-content;max-width:min(18rem,var(--label-room,calc(100% - 16px)));
+  position:absolute;top:0;left:0;width:max-content;max-width:min(var(--label-max-width,18rem),var(--label-room,calc(100% - 16px)));
   padding:4px 8px;border:1px solid #ae812c;border-inline-start:3px solid #dba32d;border-radius:3px;
   --label-shadow:0 0 5px 1px rgb(0 0 0 / 32%);
   background:#fff3d1;color:#302000;box-shadow:var(--label-shadow);
-  font-size:12px;line-height:1.4;text-align:center;text-wrap:balance;
+  font-size:var(--goal-font-size);line-height:1.4;text-align:center;text-wrap:balance;
 }
+.tutorial-overlay[data-tutorial="drag"]{--label-max-width:14em}
 @media(prefers-reduced-motion:no-preference){
   .tutorial-label{animation:tutorial-label-pulse 5.2s ease-in-out infinite}
 }

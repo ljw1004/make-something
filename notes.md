@@ -2512,3 +2512,29 @@ The user revised the tooltip’s second sentence to “It highlights what you ca
 The user asked for larger goal text, a backdrop that adapts like the carousel subtitle and checked goals that stay readable. They chose regular weight and asked to review a rounded panel defined by its tint.
 
 The production build, 37 focused Chromium tests and the opposing-artwork regression in WebKit passed. A phone-width comparison used real goal wording and 28 chapter backgrounds across the seven catalogue stories, with a fixture completing one row on each background. The lowest measured contrast on the painted backing was 5.15:1 for a checked row.
+
+## 29 November 2026 — Compact Void target
+
+Void’s hitbox now matches opening Waters at about 92 × 102 CSS pixels on the reference board. The focused browser check made Sun through the smaller target. Structure and geometry checks passed with the expected warnings for Sun, Stars and Asteroids appearing outside their receiving areas.
+
+Proto-Earth and Steadied world now share a hitbox of the same size. The focused browser check created both world states and verified their bounds. Structure and geometry passed with warnings for Light’s manual placement point, which falls outside the compact hitboxes and remains valid for creation.
+
+Void’s hitbox widened around its horizontal centre and extended down from its previous top edge at the user’s request. The focused browser check verified the new bounds and the compact world targets. Geometry lint confirmed that Sun’s prescribed point now falls inside Void.
+
+## 29 November 2026 — Occupied creation points
+
+The iPad portrait opening can put an element across Sun’s authored landing point. The user chose to search near that point when it is occupied. The [result placement rules](docs/ux.md#result-placement) record the fallback. The iPad portrait browser regression confirmed that Sun lands beside Air near the authored point. The production build, 11 placement unit tests and 10 focused Chromium checks passed.
+
+## 29 November 2026 — Hotspot name clearance on arrival
+
+The [chapter arrival layout](docs/ux.md#chapter-arrival-layout) now reserves the measured name badge above illustrated hotspots. The production build and the Chromium checks for label clearance, inherited occupants and the iPad Creation opening passed. The short-phone goal spacing and edge-drag badge checks failed identically with the prior arrival code.
+
+## 29 November 2026 — Tutorial label readability
+
+Tutorial labels share the goals’ responsive font size. The production build and three focused Chromium checks passed. The Creation opening label fit inside the scene at 16px on a narrow phone viewport and 18px on an iPad portrait viewport.
+
+The opening drag label is narrower to trim space around its two lines. The production build and two focused Chromium checks passed. Settlement’s label measured 224px wide on a narrow phone viewport and 252px in iPad portrait, with two lines at both sizes.
+
+The user chose “Drag and drop. It highlights what you can combine.” to name the action more precisely. The production build and two focused Chromium checks passed. The revised label fit on two lines at phone and iPad portrait widths.
+
+All tutorial label frames now fit the rendered text plus their padding and border. The production build and five focused Chromium checks passed, including a two-line hotspot label measured against its text. WebKit verified the same fit on phone and iPad portrait viewports. The older hotspot priority test still expects an explicit `false` for an unset completion flag and fails with the prior sizing code as well.

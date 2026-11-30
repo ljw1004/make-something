@@ -93,12 +93,17 @@ test('drag demonstration follows both operands and yields to any real drag, canc
   await open(page); await expect(cue(page, 'drag')).toBeVisible();
   await expect(cue(page, 'drag')).toHaveAttribute('data-modality', 'mouse');
   const label = cue(page, 'drag').locator('.tutorial-label');
-  await expect(label).toHaveText('Drag and drop. It highlights what you can do.');
+  await expect(label).toHaveText('Drag and drop. It highlights what you can combine.');
   await expect(label).toBeVisible();
   await expect(tile(page, 'B')).toHaveAttribute('aria-describedby', 'tutorial-instruction');
   const initialLabel = (await label.boundingBox())!, target = (await tile(page, 'B').boundingBox())!;
+  const scene = (await page.locator('.chapter-panel').boundingBox())!;
   expect(initialLabel.x + initialLabel.width / 2).toBeCloseTo(target.x + target.width / 2, 0);
-  expect(initialLabel.y + initialLabel.height).toBeCloseTo(target.y - 9, 0);
+  if (target.y - 9 - initialLabel.height >= Math.max(0, scene.y) + 8) {
+    expect(initialLabel.y + initialLabel.height).toBeCloseTo(target.y - 9, 0);
+  } else {
+    expect(initialLabel.y).toBeCloseTo(target.y + target.height + 9, 0);
+  }
   const gesture = page.locator('.tutorial-gesture');
   const start = await gesture.evaluate(element => element.style.transform);
   await expect.poll(() => gesture.evaluate(element => element.style.transform)).not.toBe(start);
@@ -126,6 +131,13 @@ test('drag demonstration follows both operands and yields to any real drag, canc
   await expect(page.locator('.tutorial-ghost')).toBeVisible();
   expect((await tile(page, 'A').boundingBox())!.y).toBeCloseTo(box.y);
   await page.setViewportSize({width: 320, height: 740}); await expect(cue(page, 'drag')).toBeVisible();
+  await expect(label).toBeVisible();
+  const goalFontSize = await page.locator('.objective-line').first().evaluate(line => getComputedStyle(line).fontSize);
+  await expect(label).toHaveCSS('font-size', goalFontSize);
+  await expect.poll(async () => {
+    const box = await label.boundingBox();
+    return !!box && box.x >= 0 && box.x + box.width <= 320 && box.y >= 0 && box.y + box.height <= 740;
+  }).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -192,7 +204,12 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   const expanded = (await waters.boundingBox())!;
   expect(expanded.width / opening.width).toBeCloseTo(4, 1);
   const voidReceiver = page.locator('[data-hotspot="name:Void"]');
-  expect((await voidReceiver.boundingBox())!.width).toBeCloseTo(241.8, 1);
+  const voidBounds = (await voidReceiver.boundingBox())!;
+  const board = (await page.locator('.chapter-panel').boundingBox())!;
+  expect(voidBounds.width).toBeCloseTo(opening.width * 1.6, 1);
+  expect(voidBounds.height).toBeCloseTo(opening.height * 1.5, 1);
+  expect(voidBounds.x + voidBounds.width / 2).toBeCloseTo(opening.x + opening.width / 2, 1);
+  expect(voidBounds.y - board.y).toBeCloseTo(210.64, 1);
 
   for (const {input, result, x, y} of [
     {input: 'Fire', result: 'Stars', x: 331.5, y: 118.16},
@@ -205,6 +222,26 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
     expect(box.x + box.width / 2).toBeCloseTo(x, 0);
     expect(box.y + box.height / 2).toBeCloseTo(y, 0);
   }
+
+  await drag(page, tile(page, 'Fire'), voidReceiver);
+  await expect(tile(page, 'Sun')).toBeVisible();
+  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+
+  await drag(page, tile(page, 'Earth'), voidReceiver);
+  const world = page.locator('[data-hotspot="id:primordial-world"]');
+  await expect(world).toBeVisible();
+  const worldBounds = (await world.boundingBox())!;
+  expect(worldBounds.width).toBeCloseTo(opening.width, 1);
+  expect(worldBounds.height).toBeCloseTo(opening.height, 1);
+  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+
+  await drag(page, tile(page, 'Asteroids'), world);
+  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await drag(page, tile(page, 'Moon'), world);
+  const steadied = page.locator('[data-hotspot="name:Steadied world"]');
+  await expect(steadied).toBeVisible();
+  expect(await steadied.boundingBox()).toEqual(worldBounds);
+  await page.getByRole('button', {name: 'Continue', exact: true}).click();
 
   await page.reload();
   await expect(waters).toBeVisible();
@@ -235,7 +272,7 @@ test('Creation uses the authored points outside compact Waters before Void', asy
   expect(await tile(page, 'Stars').boundingBox()).toEqual(stars);
 });
 
-test('Creation keeps both early Waters results visible when their creation points are occupied', async ({page}) => {
+test('Creation places both early Waters results near their occupied creation points', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/index.html?story=stories/creation/creation.md');
   const button = (name: string) => page.getByRole('button', {name, exact: true});
@@ -255,15 +292,15 @@ test('Creation keeps both early Waters results visible when their creation point
   await drag(page, tile(page, 'Earth'), waters);
   const asteroids = tile(page, 'Asteroids');
   await expect(asteroids).toBeVisible();
-  const hotspot = (await waters.boundingBox())!, first = (await asteroids.boundingBox())!;
-  expect(first.x + first.width / 2).toBeCloseTo(hotspot.x + hotspot.width / 2, 0);
-  expect(first.y + first.height / 2).toBeCloseTo(hotspot.y + hotspot.height / 2, 0);
+  const first = (await asteroids.boundingBox())!;
+  expect(Math.hypot(first.x + first.width / 2 - 58.5, first.y + first.height / 2 - 303.84)).toBeCloseTo(64, 0);
 
   await moveTo('Earth', 331.5, 118.16);
   await drag(page, tile(page, 'Fire'), waters);
   const stars = tile(page, 'Stars');
   await expect(stars).toBeVisible();
   const second = (await stars.boundingBox())!;
+  expect(Math.hypot(second.x + second.width / 2 - 331.5, second.y + second.height / 2 - 118.16)).toBeCloseTo(64, 0);
   const xOverlap = Math.min(first.x + first.width, second.x + second.width) - Math.max(first.x, second.x);
   const yOverlap = Math.min(first.y + first.height, second.y + second.height) - Math.max(first.y, second.y);
   expect(Math.min(xOverlap, yOverlap)).toBeLessThanOrEqual(.1);
@@ -272,6 +309,31 @@ test('Creation keeps both early Waters results visible when their creation point
   await page.reload();
   await expect(stars).toBeVisible();
   expect(await stars.boundingBox()).toEqual(second);
+});
+
+test('in iPad portrait, Sun lands beside the item blocking its authored point', async ({page}) => {
+  await page.setViewportSize({width:1024, height:1366});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/index.html?story=stories/creation/creation.md');
+  const button = (name: string) => page.getByRole('button', {name, exact: true});
+  for (const name of ['Start','Begin']) await button(name).click();
+
+  await drag(page, tile(page, 'Air'), page.locator('[data-hotspot="name:Waters of the deep"]'));
+  await button('Continue').click();
+  const voidReceiver = page.locator('[data-hotspot="name:Void"]');
+  await drag(page, tile(page, 'Earth'), voidReceiver);
+  await button('Continue').click();
+  const air = (await tile(page, 'Air').boundingBox())!;
+  const board = (await page.locator('.chapter-panel').boundingBox())!;
+  const authoredX = board.x + 128.7 * board.width / 390;
+
+  await drag(page, tile(page, 'Fire'), page.locator('[data-hotspot="id:primordial-world"]'));
+  const sun = tile(page, 'Sun');
+  await expect(sun).toBeVisible();
+  const landing = (await sun.boundingBox())!;
+  expect(Math.abs(landing.x + landing.width / 2 - authoredX)).toBeLessThan(2);
+  expect(Math.abs(landing.y - (air.y + air.height))).toBeLessThan(2);
+  expect(await tile(page, 'Air').boundingBox()).toEqual(air);
 });
 
 test('any combination completes dragging; lessons survive chapter restart and reload but a new story has its own opening drag', async ({page}) => {

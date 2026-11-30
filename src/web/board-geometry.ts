@@ -68,7 +68,7 @@ function overlapArea(position: Point, size: ImageSize, obstacle: BoardRect) {
   return width * height;
 }
 
-export function placeSingleItemHotspotCreation(centre: Point, result: ImageSize, occupied: BoardRect[], bounds: BoardRect): Point {
+export function placeNearCentre(centre: Point, result: ImageSize, occupied: BoardRect[], bounds: BoardRect): Point {
   const fit = (x: number, y: number) => fitOnBoard(x, y, result.width, result.height, bounds);
   const origin = fit(centre.x - result.width / 2, centre.y - result.height / 2);
   const overlap = (position: Point) => occupied.reduce((sum, obstacle) => sum + overlapArea(position, result, obstacle), 0);

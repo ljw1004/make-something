@@ -37,7 +37,7 @@ import { ItemArtwork } from './item-artwork.ts';
 import { IconNames } from './icon-names.ts';
 import {coverArtwork, currentArtwork, changedHotspotArtwork, lookaheadArtwork, placementArtwork, readingImages, scrollbackArtwork, resultArtwork} from './artwork-plan.ts';
 import { arrivalLayout } from './arrival-layout.ts';
-import { fitOnBoard, placeCreation, placeHotspotCreation, placeSingleItemHotspotCreation, placeAtCentre, viewportBoard, sceneSize, scenePoint } from './board-geometry.ts';
+import { fitOnBoard, placeCreation, placeHotspotCreation, placeNearCentre, placeAtCentre, viewportBoard, sceneSize, scenePoint, type BoardRect } from './board-geometry.ts';
 import { partnerHints } from './partner-hints.ts';
 import {createDropResolver, type DropResolution, type DropTarget} from './drop-target.ts';
 import {DragTrace} from './drag-trace.ts';
@@ -1042,7 +1042,10 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const rect = hotspotRect(h, activeHotspots(story, chapter).indexOf(hotspot), {...layoutSize(location), circular: location.classList.contains('hotspot-circular')}, geometry.bounds, geometry.scene);
       if (!containsPoint(rect, centre)) return;
     }
-    return placeAtCentre(centre, {width: el.offsetWidth, height: el.offsetHeight}, chapterItemRects(chapter, id), geometry.bounds);
+    const size = {width: el.offsetWidth, height: el.offsetHeight};
+    const occupied = chapterItemRects(chapter, id);
+    if (kind === 'place') return placeAtCentre(centre, size, occupied, geometry.bounds);
+    if (placeAtCentre(centre, size, [], geometry.bounds)) return placeNearCentre(centre, size, occupied, geometry.bounds);
   }
   function commit(action: Action, swipeFrom?: number) { try {
     if (!committed || pendingArtwork || (chapterSlide && !(action.type === 'dismiss' && dialogContext?.kind === 'pending' && state.pending[0]?.kind === 'chapter'))) return;
@@ -1105,7 +1108,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
               ? hotspotCentre(fixedPresentation(token.chapter, hotspot), activeHotspots(story, token.chapter).indexOf(hotspot), geometry.bounds, geometry.scene)
               : undefined;
             position = centre && station && !receiver
-              ? placeSingleItemHotspotCreation(centre, size, chapterItemRects(token.chapter, born), bounds)
+              ? placeNearCentre(centre, size, chapterItemRects(token.chapter, born), bounds)
               : fitOnBoard(centre ? centre.x - size.width / 2 : token.x, centre ? centre.y - size.height / 2 : token.y, size.width, size.height, bounds);
           }
           token.x=position.x;token.y=position.y;positionTile(element,token);element.classList.add('born');
@@ -1157,7 +1160,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       return hotspotRect(fixedPresentation(chapter,id),activeHotspots(story,chapter).indexOf(id),{...layoutSize(el),circular:el.classList.contains('hotspot-circular')},geometry.bounds,geometry.scene);
     });
   }
-  function packArrival(checkpointLayout=false, source?: State){
+  function packArrival(checkpointLayout: boolean, source: State | undefined, hotspotBadges: BoardRect[]){
     const tokens=availableTokens(state).filter(t=>t.chapter===state.chapter&&!isFixed(story,t)),fresh=new Set(state.newItems);
     const geometry=boardGeometry(),primitives=indexStory(story).primitives;
     const previousChapter=source?.chapter??state.visited.at(-2);
@@ -1170,7 +1173,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         fresh:fresh.has(t.id),start,fromChapter:source?.tokens[t.id]?.chapter??previousChapter,
         fixed:!!t.hotspot&&!story.chapters[state.chapter].image};
     });
-    const hotspots=chapterObstacles(state.chapter);
+    const hotspots=[...chapterObstacles(state.chapter), ...hotspotBadges];
     const goals=app.querySelector<HTMLElement>('.hud-stack,.chapter-next');
     const goalsTop=goals?(measuredRect(goals).top-measuredRect(panel(state.chapter)!).top)/geometry.scale:geometry.bounds.height;
     const layout=arrivalLayout(descriptions,{bounds:geometry.bounds,scene:geometry.scene,goalsTop,previousChapter,hotspots,checkpoint:checkpointLayout});
@@ -1265,9 +1268,15 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     else if (drag?.edgePosition !== undefined) positionChapterMotion(drag.edgePosition, true);
     else setScroll(scroll);
     for(const element of surface.querySelectorAll<HTMLElement>('.icon-thing,.hotspot-icon'))iconNames.measure(element);
-    if(arrival){packArrival(checkpointLayout,arrivalSource);if(finish)chapterSession=captureChapter(state,itemOrder);}
+    const hotspotBadges: BoardRect[] = [];
+    const arrivalPanel = arrival ? panel(state.chapter) : undefined;
+    for (const element of surface.querySelectorAll<HTMLElement>('.hotspot-icon')) {
+      const {bounds} = elementGeometry(element);
+      const badge = iconNames.position(element, bounds.width);
+      if (badge && arrivalPanel?.contains(element)) hotspotBadges.push({...badge, x: bounds.x + badge.x});
+    }
+    if(arrival){packArrival(checkpointLayout,arrivalSource,hotspotBadges);if(finish)chapterSession=captureChapter(state,itemOrder);}
     for(const token of availableTokens(state)){const element=tile(token.id);if(element)positionTile(element,token);}
-    for(const element of surface.querySelectorAll<HTMLElement>('.hotspot-icon'))iconNames.position(element,elementGeometry(element).bounds.width);
     if (drag?.moved) previewDrag(drag);
     if(changedView&&leaving)animateGoalEntrance();if(finish)showPending();
     updateEditingIndicators();
