@@ -1700,6 +1700,10 @@ We'll compile all that we've learned into an encyclopedia.
 
 ## The End
 
-background: ![The settlement's record](assets/backgrounds/settlement-record-v4.webp)
+background: ![A wooden table and chair overlooking the settlement](assets/backgrounds/settlement-record-v5.webp)
 
 We have founded a settlement. We leave this record for our descendants.
+
+**Items**
+- `settlement-record` Encyclopedia
+  - icon: ![Open encyclopedia](assets/icons/encyclopedia-v3.png) (center 293px, 857px)

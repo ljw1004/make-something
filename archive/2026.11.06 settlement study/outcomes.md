@@ -2,7 +2,9 @@
 
 9 November 2026. Scope: the story's progression from basic provision through shared infrastructure, culture and inquiry to a library encyclopedia. Departure remains part of the earlier, superseded versions below. Earlier sections below describe their own tested versions. The [live brief](../../stories/settlement/design-brief.md) owns the accepted direction; the [treatment](narrative-treatment.md) describes the resulting arc.
 
+## 2 December 2026 — Final room and movable encyclopedia
 
+The tabletop redraws failed perspective review. The final edit returns to the original room and furniture with the painted book removed. Chromium confirmed the transition after binding and tabletop placement at 390 × 844 and 1024 × 1366. Earlier checks confirmed touch dragging and position retention on reload at both sizes. Resuming a save already on the old ending introduces the book at the editor's default new-item position. The authored centre applies on chapter entry. Story lint reported zero errors and 23 warnings before the final artwork revision, including the intentionally unused ending item and the existing fixed-analysis limit. Fast and artwork lint reported zero errors after the revision. [Artwork and placement](artwork/night-and-record/README.md#2-december-2026--moving-the-encyclopedia)
 
 
 ## Reference depth and popup-only status messages

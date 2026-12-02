@@ -2,6 +2,7 @@
 
 The user declared Settlement complete on **9 November 2026** and requested archiving and pushing the finished work. This is the single archive home, retaining the date of the first background study. The live [manuscript](../../stories/settlement/settlement.md), runtime artwork and [design brief](../../stories/settlement/design-brief.md) remain under `stories/settlement/`.
 
+- **2 December — movable encyclopedia:** [final room artwork and placement](artwork/night-and-record/README.md#2-december-2026--moving-the-encyclopedia).
 - **9 November — completed narrative, art and reference reading:** [study record](narrative-study.md), [accepted narrative treatment](narrative-treatment.md), [outcomes](outcomes.md), [production art and exact requests](artwork/README.md), and the requested timestamped [playtest reports and response arrays](playtests/).
 - **6 November — background comparison:** the retained comparison, accepted trial and eight requested contact-sheet images are documented below.
 

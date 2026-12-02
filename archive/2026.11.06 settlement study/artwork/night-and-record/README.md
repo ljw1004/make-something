@@ -13,3 +13,15 @@ Selected built-in imagegen edits; exact prompts and input references are retaine
 Plant returns to the existing `icons/plant.png` at 224×224. The binding-table target is authored in the manuscript as a 320×213 background-pixel rectangle centred at (330,430), exactly matching the binding boards; the book's tabletop position is unchanged.
 
 See [references.json](references.json), the matching `.prompt.txt` files, [astronomy metadata](astronomy-night-v2.metadata.json) and [stove request](stove-pot-v3.request.json) for generation provenance. No CLI/API image-generation fallback was used. Browser captures and verification scripts are disposable; concise results belong in [outcomes](../../outcomes.md).
+
+## 2 December 2026 — Moving the encyclopedia
+
+The tabletop redraws failed the perspective review. The selected built-in ImageGen edit returns to the original composition and lifts the painted book from the original table. [v4 input](../../../../stories/settlement/assets/backgrounds/settlement-record-v4.webp), [exact prompt](settlement-record-v5.prompt.txt), [selected master](settlement-record-v5.master.png)
+
+From this directory, export the production background with the master's colours.
+
+```sh
+cwebp -q 95 -resize 780 1688 settlement-record-v5.master.png -o ../../../../stories/settlement/assets/backgrounds/settlement-record-v5.webp
+```
+
+The ending supplies the original encyclopedia artwork at (293, 857) in background pixels. The binding chapter and its encyclopedia reading use the original result. [Manuscript](../../../../stories/settlement/settlement.md)
