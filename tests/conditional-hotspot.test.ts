@@ -6,7 +6,7 @@ import {lintStory} from '../src/lint/lint.ts';
 import {lintStoryImages} from '../src/lint/images.ts';
 import {act, newGame, replay} from '../src/engine/game.ts';
 import {hasCreated, hotspotPresentation} from '../src/engine/presentation.ts';
-import {changedHotspotArtwork, currentArtwork, lookaheadArtwork, placementArtwork, resultArtwork} from '../src/web/artwork-plan.ts';
+import {changedArtwork, currentArtwork, lookaheadArtwork, placementArtwork, resultArtwork} from '../src/web/artwork-plan.ts';
 import {reconcileLiveStory} from '../src/web/live-story.ts';
 import {conditionalWorld} from './fixtures/conditional-hotspot.ts';
 
@@ -84,7 +84,7 @@ test('conditional icon lint rejects misplaced, malformed and unordered directive
     [conditionalWorld.replace(line,'  - icon after creating `moon`: ![after impact](impact.svg) (center 195px, 422px)'), 'icon-position'],
     [conditionalWorld.replace('  - icon: ![before](before.svg)\n','').replace(line,line+'\n  - icon: ![before](before.svg)'), 'hotspot-icon-order'],
     [conditionalWorld.replace('  - icon: ![before](before.svg)\n','').replace(line,line+'\n- `world`\n  - icon: ![before](before.svg)'), 'hotspot-icon-order'],
-    [conditionalWorld.replace('  - icon: ![world](default.svg)','  - icon: ![world](default.svg)\n'+line), 'conditional-icon-context'],
+    [conditionalWorld.replace(line,line+'\n  - name after creating `moon`: Shattered Earth'), 'conditional-name-context'],
     [conditionalWorld.replace(line,line.trimStart()), 'conditional-icon-context'],
     [conditionalWorld.replace(line,line+'\n  - hitbox: (center 195px, 253.2px) (size 78px, 168.8px)'), 'hitbox-circular'],
     [conditionalWorld.replace('after creating `moon`:', 'after creating `moon`[`sun`]:'), 'unknown-slot'],
@@ -111,5 +111,5 @@ test('later supplies prepare conditional artwork on an earlier fixed board', () 
   const before = newGame(story), after = act(story,before,{type:'advance'});
   assert.equal(before.tokens['name:Later'],undefined);
   assert.equal(after.tokens['name:H'].chapter,0);
-  assert.deepEqual(changedHotspotArtwork(story,before,after),['after.svg']);
+  assert.deepEqual(changedArtwork(story,before,after),['after.svg']);
 });

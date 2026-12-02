@@ -19,11 +19,10 @@ In the beginning, the Earth was without form, and void.
 - next: Let the dry ground appear -- `primordial-world`
 - next: Let daylight shine upon the earth -- Light
 - next: Let there be a moon to rule the night -- Moon
-- next: Let the Moon steady the shattered Earth -- Steadied world
+- next: Let the Moon steady the shattered Earth -- `steadied-world`
 - Let the skies be filled with stars -- Stars
 
 **Hotspots**
-- (three hotspots are a lot but okay here because the surrounding waters, opened sky and world are distinct parts of one creation scene)
 - Waters of the deep (center 390px, 597px)
   - icon: ![The primordial waters](assets/hotspots/c01-waters-opening.png)
   - icon after creating Void: ![The primordial waters](assets/hotspots/c01-waters-expanded.png)
@@ -33,17 +32,7 @@ In the beginning, the Earth was without form, and void.
   - icon: ![The open void](assets/hotspots/c01-void.webp)
   - hitbox: (center 430px, 625px) (size 456px, 256px)
   - create: Sun (center 394px, 625px)
-- `primordial-world` (center 566px, 679px)
-  - icon: ![Proto-Earth before the impact](assets/hotspots/c01-world.png)
-  - icon after creating Moon: ![Shattered Earth after the impact](assets/hotspots/c01-impact-world.png)
-  - hitbox: (center 566px, 679px) (size 183px, 204px)
-  - create: Moon (center 646.7px, 579px)
-  - place: Light (center 428.3px, 749.13px)
-- Steadied world (center 566px, 679px)
-  - icon: ![The steadied molten world](assets/hotspots/c01-steady-world.png)
-  - hitbox: (center 566px, 679px) (size 183px, 204px)
-  - place: Moon (center 646.7px, 579px)
-  - place: Light (center 428.3px, 749.13px)
+  - create: `primordial-world` (center 566px, 679px)
 
 **Items**
 - Earth
@@ -60,7 +49,9 @@ In the beginning, the Earth was without form, and void.
 
   ---
 - `primordial-world` Proto-Earth
-  - icon: ![Proto-Earth](assets/icons/large-rocky-world.webp) (circular)
+  - icon: ![Proto-Earth](assets/icons/proto-earth.webp) (circular)
+  - name after creating Moon: Shattered Earth
+  - icon after creating Moon: ![Shattered Earth](assets/icons/shattered-earth.webp) (circular)
   *Let daylight shine upon the earth*
   ---
 
@@ -109,8 +100,10 @@ In the beginning, the Earth was without form, and void.
   The leading explanation for the Moon's origin is a giant impact between the young Earth and another body, possibly about the size of Mars. Material thrown into orbit then gathered into the Moon. Lunar rocks and computer simulations help researchers investigate the details.
 
   The Moon shines by reflecting sunlight. Its gravity helps produce tides and moderate changes in Earth's tilt. [NASA: evidence for the Moon's formation](https://science.nasa.gov/moon/formation/).
-- Steadied world
-  - icon: ![Steadied world](assets/icons/large-rocky-world.webp) (circular)
+- `steadied-world` Steadied world
+  - icon: ![Steadied world](assets/icons/steadied-world.webp) (circular)
+  - from chapter "Rain, oceans and tides": Proto-Earth
+  - from chapter "Rain, oceans and tides" icon: ![Proto-Earth](assets/icons/large-rocky-world.webp) (circular)
   The Moon's gravity helps steady the Earth's tilt.
 
   ---
@@ -143,11 +136,11 @@ In the beginning, the Earth was without form, and void.
 - Earth @ Void [preserve] -> `primordial-world`
 - Fire @ Void [preserve] -> Sun
 - Earth @ Waters of the deep [preserve] -> Asteroids
-- Asteroids [transform] @ `primordial-world` [preserve] -> Moon
+- Asteroids [transform] + `primordial-world` [preserve] -> Moon
 - Fire @ Waters of the deep [preserve] -> Stars
 - Sun [transform] + `primordial-world` [preserve] -> Light
-- Sun [transform] + Steadied world [preserve] -> Light
-- Moon [transform] + `primordial-world` [transform] -> Steadied world
+- Sun [transform] + `steadied-world` [preserve] -> Light
+- Moon [transform] + `primordial-world` [transform] -> `steadied-world`
 
 ## Rain, oceans and tides
 
@@ -162,15 +155,12 @@ The Earth is a fiery ball of magma. Rain cools it, and pools into the oceans.
 - next: Fill the oceans -- Ocean
 - Make coastal shores from ocean tides -- Tidal shore
 
-> NOTE: Water and Proto-Earth are separate primitive identities supplied here. They represent the same water and world seen in the creation scene, now as movable symbols. The three opening hotspots remain in that scene; no identity needs to become unfixed.
+> NOTE: The steadied world carries into this chapter as Proto-Earth. Water is supplied here while Waters of the deep and Void stay in the opening scene.
 
 **Items**
 - Water
   - icon: ![Water](assets/icons/water.webp) (circular)
-- Proto-Earth
-  - icon: ![Proto-Earth](assets/icons/large-rocky-world.webp) (circular)
-  The world you gathered within the void, still molten from its making. Bring water to its hot surface.
-
+- `steadied-world`
   ---
 
   **Proto-Earth**
@@ -222,7 +212,7 @@ The Earth is a fiery ball of magma. Rain cools it, and pools into the oceans.
   Movements within the crust, erosion and sediment deposition all change the shape of basins. A lake's depth and extent depend on both the landscape and the balance between water arriving and leaving.
 - Ocean
   - icon: ![Ocean](assets/icons/ocean.webp) (circular)
-  As more water fills the low basins, separate pools join into a continuous ocean.
+  As the rain continues, water rises in the low basins until separate pools join into an ocean.
 
   ---
 
@@ -255,12 +245,11 @@ The Earth is a fiery ball of magma. Rain cools it, and pools into the oceans.
 
 
 **Combinations**
-- Proto-Earth [transform] + Water -> Stone crust
+- `steadied-world` [transform] + Water -> Stone crust
 - Water + Stone crust [transform] -> Steam cloud
 - Steam cloud [transform] + Air -> First rain
-- First rain [transform] + Stone crust [transform] -> Rain-filled hollows
-- Rain-filled hollows [transform] + Water -> Ocean
-- Moon [transform] + Water -> Tides
+- First rain [preserve] + Stone crust [transform] -> Rain-filled hollows
+- First rain [transform] + Rain-filled hollows [transform] -> Ocean
 - Moon [transform] + Ocean [transform] -> Tides
 - Ocean [transform] + Tides [transform] -> Tidal shore
 

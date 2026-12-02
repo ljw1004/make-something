@@ -239,6 +239,8 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   const sun = tile(page, 'Sun');
   await expect(sun).toBeVisible();
   const sunBounds = (await sun.boundingBox())!;
+  expect(sunBounds.width).toBeCloseTo(96, 1);
+  expect(sunBounds.height).toBeCloseTo(96, 1);
   expect(sunBounds.x + sunBounds.width / 2 - board.x).toBeCloseTo(creationSunPoint.x, 1);
   expect(sunBounds.y + sunBounds.height / 2 - board.y).toBeCloseTo(creationSunPoint.y, 1);
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
@@ -247,24 +249,51 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   await tile(page, 'Earth').dragTo(voidReceiver, {
     targetPosition: {x: voidBounds.width - 10, y: voidBounds.height / 2},
   });
-  const world = page.locator('[data-hotspot="id:primordial-world"]');
+  const world = page.locator('[data-item="id:primordial-world"]');
   await expect(world).toBeVisible();
+  await expect(world).toHaveAccessibleName('Proto-Earth');
   const worldBounds = (await world.boundingBox())!;
-  expect(worldBounds.width).toBeCloseTo(opening.width, 1);
-  expect(worldBounds.height).toBeCloseTo(opening.height, 1);
+  expect(worldBounds.x + worldBounds.width / 2).toBeCloseTo(283, 1);
+  expect(worldBounds.y + worldBounds.height / 2).toBeCloseTo(339.5, 1);
+  expect(worldBounds.width).toBeCloseTo(64, 1);
+  expect(worldBounds.height).toBeCloseTo(64, 1);
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
 
   await drag(page, tile(page, 'Asteroids'), world);
+  await expect(world).toHaveAccessibleName('Shattered Earth');
+  await expect(world.locator('img')).toHaveAttribute('src', /\/shattered-earth\.webp$/);
+  expect(await world.boundingBox()).toEqual(worldBounds);
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await page.reload();
+  await expect(world).toHaveAccessibleName('Shattered Earth');
+  await expect(world.locator('img')).toHaveAttribute('src', /\/shattered-earth\.webp$/);
+  await page.mouse.move(worldBounds.x + worldBounds.width / 2, worldBounds.y + worldBounds.height / 2);
+  await page.mouse.down(); await page.mouse.move(283, 465, {steps: 5}); await page.mouse.up();
+  const moved = (await world.boundingBox())!;
+  expect(moved.y).toBeGreaterThan(worldBounds.y + 80);
   await drag(page, tile(page, 'Moon'), world);
-  const steadied = page.locator('[data-hotspot="name:Steadied world"]');
+  const steadied = page.locator('[data-item="id:steadied-world"]');
   await expect(steadied).toBeVisible();
-  expect(await steadied.boundingBox()).toEqual(worldBounds);
+  await expect(steadied).toHaveAccessibleName('Steadied world');
+  expect(await steadied.boundingBox()).toEqual(moved);
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
 
   await page.reload();
   await expect(waters).toBeVisible();
   expect((await waters.boundingBox())!.width).toBeCloseTo(expanded.width, 1);
+
+  await drag(page, sun, steadied);
+  await page.getByRole('button', {name: 'Continue story', exact: true}).click();
+  await expect(page.getByText('The Earth is a fiery ball of magma.', {exact: false})).toBeVisible();
+  await page.getByRole('button', {name: 'Begin', exact: true}).click();
+  const secondScene = page.locator('.chapter-panel[data-chapter="1"]');
+  const protoEarth = secondScene.locator('[data-item="id:steadied-world"]');
+  await expect(protoEarth).toHaveAccessibleName('Proto-Earth');
+  await expect(protoEarth.locator('img')).toHaveAttribute('src', /\/large-rocky-world\.webp$/);
+  await expect(steadied).toHaveCount(1);
+  expect((await protoEarth.boundingBox())!.width).toBeCloseTo(96, 1);
+  await drag(page, tile(page, 'Water'), protoEarth);
+  await expect(secondScene.locator('[data-item="name:Stone crust"]')).toBeVisible();
 });
 
 test('Creation uses the authored points outside compact Waters before Void', async ({page}) => {

@@ -4,12 +4,12 @@ import {activeHotspots, background, chapterNeeds, indexStory} from '../engine/an
 import {availableTokens, chapterComplete, legalActions, recipeFor} from '../engine/game.ts';
 import {hotspotIconVariants, hotspotPresentation, itemPresentation} from '../engine/presentation.ts';
 import {markdown} from './markdown.ts';
-import {hotspotDefinition, presentHotspots} from '../engine/fixed-items.ts';
+import {hotspotDefinition, isFixed, presentHotspots} from '../engine/fixed-items.ts';
 import {browserItemText} from '../story/text-only.ts';
 
-function itemImages(story: Story, chapter: number, ref: Ref): string[] {
+function itemImages(story: Story, state: State, ref: Ref): string[] {
   const item = story.items[ref.id];
-  return [itemPresentation(story, chapter, ref.id).icon?.url, ...(item?.slots.filter(slot => ref.slots.includes(slot.accepts)).map(slot => slot.icon?.url) ?? [])].filter((url): url is string => !!url);
+  return [itemPresentation(story, state.chapter, ref.id, state).icon?.url, ...(item?.slots.filter(slot => ref.slots.includes(slot.accepts)).map(slot => slot.icon?.url) ?? [])].filter((url): url is string => !!url);
 }
 export function readingImages(text: string): string[] {
   const paths: string[] = [];
@@ -30,16 +30,23 @@ export function coverArtwork(story: Story): string[] {
 export function currentArtwork(story: Story, state: State): string[] {
   const notice=state.pending.find(n=>n.kind==='chapter'||browserItemText(n.markdown));
   return [...sceneImages(story, state.chapter, state),
-    ...availableTokens(state).filter(token => token.chapter === state.chapter).flatMap(token => itemImages(story, state.chapter, token)),
+    ...availableTokens(state).filter(token => token.chapter === state.chapter).flatMap(token => itemImages(story, state, token)),
     ...readingImages(notice?.kind==='wonder'?browserItemText(notice.markdown):notice?.markdown??'')];
 }
 
 /** A discovery or newly supplied primitive can change an earlier board too. */
-export function changedHotspotArtwork(story: Story, before: State, after: State): string[] {
-  return after.visited.flatMap(chapter => presentHotspots(story,after,chapter).flatMap(id => {
+export function changedArtwork(story: Story, before: State, after: State): string[] {
+  const paths = after.visited.flatMap(chapter => presentHotspots(story,after,chapter).flatMap(id => {
     const previous = hotspotPresentation(story,before,chapter,id).icon?.url, next = hotspotPresentation(story,after,chapter,id).icon?.url;
     return next && next !== previous ? [next] : [];
   }));
+  for (const token of availableTokens(after)) {
+    if (isFixed(story, token) || !story.items[token.id]?.discoveryPresentations?.some(change => change.icon)) continue;
+    const previous = itemPresentation(story, before.chapter, token.id, before).icon?.url;
+    const next = itemPresentation(story, after.chapter, token.id, after).icon?.url;
+    if (next && next !== previous) paths.push(next);
+  }
+  return paths;
 }
 
 export function lookaheadArtwork(story: Story, state: State, started: boolean): string[] {
@@ -50,14 +57,18 @@ export function lookaheadArtwork(story: Story, state: State, started: boolean): 
   if (chapter < story.chapters.length) {
     const primitives = indexStory(story).primitives;
     const arriving = {...state, chapter, tokens: {...state.tokens}};
-    for (const id of chapterNeeds(story, state, chapter)) {
+    const needs = chapterNeeds(story, state, chapter);
+    for (const id of needs) {
       if (primitives.has(id) && !state.tokens[id] && !state.excluded.includes(id)) {
-        paths.push(...itemImages(story, chapter, {id, slots: []}));
         arriving.tokens[id] = {id, slots: [], chapter, status: 'available', x: 0, y: 0};
       }
-      const token = state.tokens[id];
-      if (token?.status === 'available' && itemPresentation(story, chapter, id).icon?.url !== itemPresentation(story, state.chapter, id).icon?.url) paths.push(...itemImages(story, chapter, token));
     }
+    for (const id of needs) {
+      const token = arriving.tokens[id];
+      if (token?.status === 'available' && (!state.tokens[id] ||
+        itemPresentation(story, chapter, id, arriving).icon?.url !== itemPresentation(story, state.chapter, id, state).icon?.url)) paths.push(...itemImages(story, arriving, token));
+    }
+    paths.push(...changedArtwork(story, state, arriving));
     paths.push(...sceneImages(story, chapter, arriving, true), ...readingImages(story.chapters[chapter].intro));
   }
   return paths;
@@ -75,8 +86,8 @@ export function resultArtwork(story: Story, state: State, action: Action): strin
     ...(recipe.installation ? state.tokens[ref.id] : {chapter: receivingChapter, x: 0, y: 0}), ...ref, status: 'available' as const,
   }}};
   const fixedIcon=activeHotspots(story,receivingChapter).includes(ref.id)?hotspotPresentation(story,after,receivingChapter,ref.id).icon?.url:undefined;
-  const changed = changedHotspotArtwork(story,state,after);
-  return [...changed, ...(fixedIcon?[fixedIcon]:[]), ...itemImages(story, state.chapter, ref), ...story.items[ref.id].wonders
+  const changed = changedArtwork(story,state,after);
+  return [...changed, ...(fixedIcon?[fixedIcon]:[]), ...itemImages(story, after, ref), ...story.items[ref.id].wonders
     .filter(wonder => wonder.requires.every(slot => ref.slots.includes(slot)) && !state.seen.includes(`wonder:${ref.id}:${wonder.source.line}`))
     .flatMap(wonder => readingImages(browserItemText(wonder.popup)))];
 }
@@ -84,7 +95,7 @@ export function resultArtwork(story: Story, state: State, action: Action): strin
 /** Restored scrollback sizes are filled in after the current chapter is usable. */
 export function scrollbackArtwork(story: Story, state: State): string[] {
   return [...state.visited.filter(chapter => chapter !== state.chapter).flatMap(chapter => sceneImages(story, chapter, state)),
-    ...availableTokens(state).filter(token => token.chapter !== state.chapter).flatMap(token => itemImages(story, state.chapter, token))];
+    ...availableTokens(state).filter(token => token.chapter !== state.chapter).flatMap(token => itemImages(story, state, token))];
 }
 
 /** Geometry lint only needs declared placement surfaces, and runs when the editor is open. */

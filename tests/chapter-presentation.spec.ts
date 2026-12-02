@@ -24,7 +24,7 @@ test('chapter changes update names and icons on current and old boards, survive 
   await expect(array.locator('.item-icon')).toHaveAttribute('src', /\/dusty.svg$/);
   await expect(array).toHaveClass(/icon-circular/);
   await expect(spare.locator('.item-icon')).toHaveAttribute('src', /\/dusty.svg$/);
-  await expect(spare.locator('..')).toHaveAttribute('data-chapter', '0');
+  await expect(page.locator('.chapter-panel[data-chapter="0"]').locator('[data-item="id:relic"]')).toHaveCount(1);
   expect(await array.evaluate(element => [element.clientWidth, element.clientHeight])).toEqual([80,60]);
   await page.reload();
   await expect(array).toHaveAttribute('aria-label', 'Dust-covered solar array');

@@ -84,8 +84,9 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     error(`${directive}-context`, `${directive}: belongs directly beneath a Hotspots declaration.`, line, text);
     return true;
   }
-  function ref(raw: string, line: number, kind: 'item' | 'hotspot' = 'item', mode: 'reference' | 'hotspot-declaration' | DestinationDirective | 'appearance' = 'reference', role: ReferenceRole = 'reference', from = startOf(raw, line)): Ref {
-    const referenceOnly = mode === 'place' || mode === 'create' || mode === 'appearance';
+  function ref(raw: string, line: number, kind: 'item' | 'hotspot' = 'item', mode: 'reference' | 'hotspot-declaration' | DestinationDirective | 'appearance' | 'appearance-name' = 'reference', role: ReferenceRole = 'reference', from = startOf(raw, line)): Ref {
+    const field = mode === 'appearance' ? 'icon' : mode === 'appearance-name' ? 'name' : undefined;
+    const referenceOnly = mode === 'place' || mode === 'create' || !!field;
     let text = unquote(raw.trim()), exclusive: string | undefined, compound = false;
     from += Math.max(0, raw.indexOf(text));
     let exclusiveFrom = from;
@@ -121,8 +122,8 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     if (!text) error('empty-reference', 'Expected a named item or hotspot.', line);
     if (referenceOnly) {
       if (named?.[2] || exclusive || compound) {
-        const directive = mode === 'appearance' ? 'icon after creating' : `${mode}:`;
-        error(mode === 'appearance' ? 'conditional-icon-syntax' : `${mode}-syntax`, `${directive} requires a reference to an existing item.`, line, raw);
+        const directive = field ? `${field} after creating` : `${mode}:`;
+        error(field ? `conditional-${field}-syntax` : `${mode}-syntax`, `${directive} requires a reference to an existing item.`, line, raw);
       }
       return {id, slots};
     }
@@ -301,11 +302,33 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
       item.presentations.push({chapter, name, source: source(node.line, node.text)});
     }
   }
-  function itemNode(node: Bullet, parent?: Ref, at?: string, topLevelItem = false): Ref | undefined {
-    if (/^icon\s+after\b/.test(node.text)) {
-      error('conditional-icon-context', 'icon after creating belongs directly beneath a Hotspots declaration.', node.line, node.text);
+  const discoveryField = (text: string) => /^(icon|name)\s+after\b/.exec(text)?.[1] as 'icon' | 'name' | undefined;
+  function misplacedDiscovery(node: Bullet, field: 'icon' | 'name') {
+    const target = field === 'icon' ? 'a top-level Items or Hotspots declaration' : 'a top-level Items declaration';
+    error(`conditional-${field}-context`, `${field} after creating belongs directly beneath ${target}.`, node.line, node.text);
+  }
+  function discoveryDirective(node: Bullet, field: 'icon' | 'name') {
+    const prefix = `${field} after creating `, rest = node.text.slice(prefix.length), parts = splitLocated(rest, ':');
+    const body = parts.length > 1 ? rest.slice(rest.indexOf(':', parts[0].to) + 1).trim() : '';
+    const example = field === 'icon' ? '![icon](path), optionally followed by (circular)' : 'Display name';
+    if (!node.text.startsWith(prefix) || !parts[0].text || !body || (field === 'icon' && parts.length !== 2) || node.children.length || node.prose.some(part => part.text.trim())) {
+      error(`conditional-${field}-syntax`, `Use ${field} after creating Reference: ${example} without nested content.`, node.line, node.text);
       return;
     }
+    const after = ref(parts[0].text, node.line, 'item', field === 'icon' ? 'appearance' : 'appearance-name', 'appearance', startOf(node.text, node.line) + prefix.length + parts[0].from);
+    return {after, body, source: source(node.line, node.text)};
+  }
+  function discoveryIcon(node: Bullet) {
+    const parsed = discoveryDirective(node, 'icon');
+    if (!parsed) return;
+    const value = icon(`icon: ${parsed.body}`, node.line);
+    if (!value) return;
+    value.source = parsed.source;
+    return {after: parsed.after, icon: value, source: parsed.source};
+  }
+  function itemNode(node: Bullet, parent?: Ref, at?: string, topLevelItem = false): Ref | undefined {
+    const field = discoveryField(node.text);
+    if (field) { misplacedDiscovery(node, field); return; }
     if (/^hitbox\s*:/.test(node.text)) {
       error('hitbox-context', 'hitbox: belongs directly beneath a Hotspots declaration.', node.line, node.text);
       return;
@@ -327,6 +350,21 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     if (!result) return;
     const item = story.items[result.id]; wonder(item, node.prose, node.line);
     for (const child of node.children) {
+      const field = discoveryField(child.text);
+      if (field) {
+        if (!topLevelItem || isRule || result.slots.length) misplacedDiscovery(child, field);
+        else if (field === 'icon') {
+          const change = discoveryIcon(child);
+          if (change) (item.discoveryPresentations ??= []).push(change);
+        } else {
+          const change = discoveryDirective(child, field);
+          if (change) {
+            if (!item.id.startsWith('id:')) error('conditional-name-item-id', 'An item with a discovery-triggered name must have a backtick identifier, used by every authored reference.', child.line, child.text);
+            (item.discoveryPresentations ??= []).push({after: change.after, name: unquote(change.body), source: change.source});
+          }
+        }
+        continue;
+      }
       if (/^(?:from|after)\s+chapter\b/.test(child.text)) {
         if (isRule || result.slots.length) error('from-chapter-context', 'from chapter belongs directly beneath a standalone item declaration without fitted-slot qualifiers.', child.line, child.text);
         else presentation(item, child);
@@ -515,7 +553,8 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
       }
       if (misplacedDestination(node.text, node.line)) continue;
       if (/^hitbox\s*:/.test(node.text)) { error('hitbox-context', 'hitbox: belongs directly beneath a Hotspots declaration.', node.line, node.text); continue; }
-      if (/^icon\s+after\b/.test(node.text)) { error('conditional-icon-context', 'icon after creating belongs directly beneath a Hotspots declaration.', node.line, node.text); continue; }
+      const field = discoveryField(node.text);
+      if (field) { misplacedDiscovery(node, field); continue; }
       if (/^(?:from|after)\s+chapter\b/.test(node.text)) { error('from-chapter-context', 'from chapter belongs directly beneath a standalone item declaration.', node.line, node.text); continue; }
       const h = ref(node.text, node.line, 'hotspot', 'hotspot-declaration', 'declaration'); chapter.hotspots.push(h.id);
       const coordinate = /\(center (-?\d+(?:\.\d+)?)px,\s*(-?\d+(?:\.\d+)?)px\)$/.exec(node.text);
@@ -538,18 +577,11 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
           (definition[key] ??= []).push({item, x: +match[2], y: +match[3], source: source(child.line, child.text)});
           continue;
         }
-        if (/^icon\s+after\b/.test(child.text)) {
-          const prefix = 'icon after creating ', rest = child.text.slice(prefix.length), parts = splitLocated(rest, ':');
-          if (!child.text.startsWith(prefix) || parts.length !== 2 || !parts[0].text || !parts[1].text || child.children.length || child.prose.some(part => part.text.trim())) {
-            error('conditional-icon-syntax', 'Use icon after creating Reference: ![icon](path), optionally followed by (circular), without nested content.', child.line, child.text);
-            continue;
-          }
-          const after = ref(parts[0].text, child.line, 'item', 'appearance', 'appearance', startOf(child.text, child.line) + prefix.length + parts[0].from);
-          const value = icon(`icon: ${parts[1].text}`, child.line);
-          if (value) {
-            value.source = source(child.line, child.text);
-            (definition.iconChanges ??= []).push({after, icon: value, source: value.source});
-          }
+        const field = discoveryField(child.text);
+        if (field === 'name') misplacedDiscovery(child, field);
+        else if (field === 'icon') {
+          const change = discoveryIcon(child);
+          if (change) (definition.iconChanges ??= []).push(change);
         }
         else if (/^icon\s*:/.test(child.text)) {
           if (definition.iconChanges?.length) error('hotspot-icon-order', 'The ordinary hotspot icon must precede its conditional icons, including across repeated declarations in this chapter.', child.line, child.text);

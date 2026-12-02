@@ -35,7 +35,7 @@ import { MobileDebug } from './mobile-debug.ts';
 import { recoverPreviewStory, reconcileLiveStory, restoreLiveState } from './live-story.ts';
 import { ItemArtwork } from './item-artwork.ts';
 import { IconNames } from './icon-names.ts';
-import {coverArtwork, currentArtwork, changedHotspotArtwork, lookaheadArtwork, placementArtwork, readingImages, scrollbackArtwork, resultArtwork} from './artwork-plan.ts';
+import {coverArtwork, currentArtwork, changedArtwork, lookaheadArtwork, placementArtwork, readingImages, scrollbackArtwork, resultArtwork} from './artwork-plan.ts';
 import { arrivalLayout } from './arrival-layout.ts';
 import { fitOnBoard, placeCreation, placeHotspotCreation, placeNearCentre, placeAtCentre, viewportBoard, sceneSize, scenePoint, type BoardRect } from './board-geometry.ts';
 import { partnerHints } from './partner-hints.ts';
@@ -1062,7 +1062,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (isNoopMove(state, action)) { inputTrace?.record('commit:noop',{action}); render(); return; }
     const before = state, previous = state.chapter, next = act(story, state, action);
     const advanceFrom = swipeFrom ?? expectedScroll / app.clientWidth;
-    withArtwork([...currentArtwork(story, next), ...resultArtwork(story, before, action), ...changedHotspotArtwork(story, before, next)], () => {
+    withArtwork([...currentArtwork(story, next), ...resultArtwork(story, before, action), ...changedArtwork(story, before, next)], () => {
       const receiver=action.type==='combine'&&action.b?state.tokens[action.b]:undefined,receivingTile=receiver?tile(receiver.id):undefined;
       const receivingRect=receiver&&receivingTile?tileRect(receivingTile):undefined;
       state = next; noteChapterAction(chapterSession, action);
@@ -1255,7 +1255,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     reconcile(surface,`<div class="viewport">${worldHTML(state.visited.map((chapter,position)=>{
       const geometry=boardGeometry(chapter);
       return {chapter,image:background(story,chapter),label:`${story.title} scene ${position+1}`,content:`${presentHotspots(story,state,chapter).map(id=>fixedHTML(chapter,id)).join('')}${availableTokens(state).filter(t=>t.chapter===chapter&&!isFixed(story,t)).map(t=>{
-        const item=story.items[t.id],appearance=itemPresentation(story,state.chapter,t.id),applicable=browserReadings(story,state,t.id).some(reading=>reading.encyclopedia.trim()),selected=tile(t.id)?.classList.contains('reading-selected'),visual=itemArtwork.visual(item,t.slots,name,asset,geometry,appearance.icon);
+        const item=story.items[t.id],appearance=itemPresentation(story,state.chapter,t.id,state),applicable=browserReadings(story,state,t.id).some(reading=>reading.encyclopedia.trim()),selected=tile(t.id)?.classList.contains('reading-selected'),visual=itemArtwork.visual(item,t.slots,name,asset,geometry,appearance.icon);
         return `<button class="thing ${visual.className} ${creationLabels.has(t.id)?'newly-created':''} ${selected?'reading-selected pressed':''} ${chapter===state.chapter&&gold.has(t.id)?'goal-met':''}" data-item="${escape(t.id)}" style="left:${t.x}px;top:${t.y}px;z-index:${3+itemOrder.indexOf(t.id)};${visual.style}" aria-label="${escape(name(t.id))}" ${applicable?'title="Double-click or double-tap to read"':''}>${visual.html}${applicable?'<span class="reading-indicator" aria-hidden="true">' + openBook + '</span>':''}</button>`;
       }).join('')}${chapter===state.chapter&&state.arrivalDivider&&state.newItems.length?`<div class="arrival-divider" style="top:${Math.max(65,Math.min(...state.newItems.map(id=>state.tokens[id]?.y??844))-18)}px"><span>new items</span></div>`:''}`};
     }))}</div>${showGoals?`<div class="hud-stack location-hud ${leaving?'goals-leaving':''}" style="--goal-exit-duration:${goalPulseDuration}ms" ${leaving?'aria-hidden="true"':''}><button class="objective-overlay" ${leaving?'disabled':''} data-command="story" aria-label="Read this chapter"><canvas class="objective-backdrop" aria-hidden="true"></canvas><span class="objectives">${goals.map(({goal,done},index)=>`<span class="objective-line ${done?'done':''}" data-goal-row="${index}"><span class="goal-checkbox" aria-hidden="true">${done?'✓':''}</span><span class="goal-text">${escape(goal.text)}</span><span class="sr-only">${done?'Completed':'Not completed'}</span></span>`).join('')}${state.completed?'<span class="objective-line ending">The End</span>':''}</span></button></div>`:''}${goalView?.phase!=='goals'&&!state.completed?`<button class="chapter-next ${leaving?'entering':''}" data-command="advance" aria-label="Continue story"><span>→</span></button>`:''}`);
@@ -1389,7 +1389,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (d.sizeChapter === chapter) return;
     d.sizeChapter = chapter;
     const geometry = boardGeometry(chapter);
-    const icon = itemPresentation(story, state.chapter, d.id).icon;
+    const icon = itemPresentation(story, state.chapter, d.id, state).icon;
     if (icon && d.el.classList.contains('icon-thing')) {
       const {width, height} = itemArtwork.displaySize(icon, asset, geometry);
       d.el.style.setProperty('--icon-width', width + 'px');

@@ -2546,3 +2546,15 @@ The user chose Chamaeleon I because its blue veils evoke the waters of the deep.
 Six focused Chromium tests passed, and the live story played through the opening into Rain, oceans and tides. The phone-width reveal left all scenery outside the void pixel-identical. Story lint reported zero errors and reached its whole-story fixed-item analysis limit.
 
 The user put the Sun goal immediately after Void and named the later Light goal “Let daylight shine upon the earth.” Centered the Sun in the dark opening and registered all three Earth graphics to the same point beside it. Expanded Waters now has equal side insets and retains its prior right edge. The Stars and Asteroids land in the upper left and upper right. Six focused Chromium tests passed, and the full opening sequence played into Chapter 2.
+
+## 1 December 2026 — Movable worlds in Creation
+
+The asteroids create the Moon and change the movable Proto-Earth into Shattered Earth in place. The Moon then makes a movable Steadied world. The three world icons use the standard diameter, with the Sun alone at the larger size in the opening. The [item presentation rules](docs/story-format-spec.md#specification) cover discovery-triggered changes.
+
+The production build and focused browser checks passed. Fresh play and a save from the hotspot version both reached Chapter 2. Earth resumed lower on the board in the older save. The unit suite passed 348 of 350 checks, with the previously recorded Settlement and Theology failures.
+
+Steadied world now carries into Rain, oceans and tides as the larger Proto-Earth. The focused browser check confirmed a single tile across both chapters and made Stone crust with Water. Creation lint reported zero errors. Its new mixed-fates warning reflects the world surviving illumination and transforming when cooled. A Chapter 2 save made before the identity merge did not recover the world token.
+
+Tides now require the Moon and Ocean, so the player forms the oceans before making Tides and Tidal shore. The revised manuscript completed and replayed through the ending. A save that had already made Tides with Water retained them and could still complete.
+
+First rain remains available after filling the hollows and then combines with them to make Ocean. The Ocean discovery describes the continued rainfall. The revised sequence completed and replayed through the ending.

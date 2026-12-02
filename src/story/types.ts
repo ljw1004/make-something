@@ -22,9 +22,10 @@ export interface Slot { name?: string; accepts: string; icon?: Icon; source: Sou
 export interface Wonder { popup: string; encyclopedia: string; requires: string[]; source: Source }
 export interface ChapterReference { kind: 'id' | 'name'; value: string; source: Source }
 export interface ItemPresentation { chapter: ChapterReference; name?: string; icon?: Icon; source: Source }
+export interface DiscoveryPresentation { after: Ref; name?: string; icon?: Icon; source: Source }
 export interface Item {
   id: string; name: string; compound: boolean; slots: Slot[]; wonders: Wonder[];
-  icon?: Icon; exclusiveWith?: string; presentations: ItemPresentation[]; source: Source;
+  icon?: Icon; exclusiveWith?: string; presentations: ItemPresentation[]; discoveryPresentations?: DiscoveryPresentation[]; source: Source;
 }
 export interface Placement { item: Ref; x: number; y: number; source: Source }
 /** A receiving rectangle in background-image pixels, independent of artwork. */

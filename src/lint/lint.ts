@@ -37,7 +37,8 @@ export function lintStory(story: Story, options: LintOptions = {}): Diagnostic[]
   const index = indexStory(story), uses = new Map<string,{fate:Fate; explicit:boolean; implicit:boolean; source:Source; location:RelatedLocation}[]>();
   const name = (id: string) => story.items[id]?.name ?? story.hotspots[id]?.name ?? id;
   const reference = (ref: Ref) => `${name(ref.id)}${ref.slots.length ? `[${ref.slots.map(name).join(', ')}]` : ''}`;
-  const usesIcons = Object.values(story.items).some(item => item.icon || item.presentations.some(change => change.icon) || item.slots.some(slot => slot.icon));
+  const usesIcons = Object.values(story.items).some(item => item.icon || item.presentations.some(change => change.icon) ||
+    item.discoveryPresentations?.some(change => change.icon) || item.slots.some(slot => slot.icon));
   function checkRef(ref: Ref,source:Source) {
     const item = story.items[ref.id];
     for (const slot of ref.slots) if (!item?.slots.some(s=>s.accepts===slot)) error('unknown-slot',`${item?.name ?? ref.id} has no slot accepting ${story.items[slot]?.name ?? slot}.`,source);
@@ -60,6 +61,7 @@ export function lintStory(story: Story, options: LintOptions = {}): Diagnostic[]
       accepted.add(slot.accepts);
     }
     for (const wonder of item.wonders) checkRef({id:item.id,slots:wonder.requires},wonder.source);
+    for (const change of item.discoveryPresentations ?? []) checkRef(change.after, change.source);
   }
   for (const recipe of story.recipes) {
     if (recipe.b?.ref.id===recipe.a.ref.id) error('self-combination','A single item cannot combine with itself; author distinct item identities.',recipe.source);

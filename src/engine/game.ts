@@ -7,7 +7,7 @@ import {fixedCentre, hotspotDefinition, isFixed, presentHotspots, recipeIngredie
 export type { State, Token, Action } from './types.ts';
 
 export function label(story: Story, state: State, id: string): string {
-  return itemPresentation(story, state.chapter, id).name;
+  return itemPresentation(story, state.chapter, id, state).name;
 }
 export function matches(token: Token | undefined, ref: Ref): boolean { return !!token && token.status === 'available' && ref.slots.every(s => token.slots.includes(s)); }
 function conditionMet(state: State, c: Condition): boolean { return matches(state.tokens[c.item.id], c.item) && (!c.hotspot || state.tokens[c.item.id].hotspot === c.hotspot); }

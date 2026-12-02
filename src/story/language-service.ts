@@ -126,6 +126,7 @@ export class StoryLanguageDocument implements StoryLanguageService {
       for (const slot of item.slots) properties.push(`${slot.name ? `Slot ${slot.name}` : 'Unnamed slot'}: accepts ${name(slot.accepts)}`);
       if (item.exclusiveWith) properties.push(`Exclusive with ${name(item.exclusiveWith)}`);
       for (const change of item.presentations) properties.push(`${change.icon ? `Icon: ${change.icon.url}` : `Named ${change.name}`} from chapter ${change.chapter.kind === 'id' ? `\`${change.chapter.value}\`` : change.chapter.value}`);
+      for (const change of item.discoveryPresentations ?? []) properties.push(`${change.icon ? `Icon: ${change.icon.url}` : `Named ${change.name}`} after creating ${label(change.after)}`);
       if (item.icon) properties.push(`Icon: ${item.icon.url}`);
     }
     if (hotspot) {

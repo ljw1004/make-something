@@ -14,6 +14,8 @@ export function declarationDiagnostics(story: Story): Diagnostic[] {
   const diagnostics: Diagnostic[] = [];
   const changingNames = new Map(Object.values(story.items).filter(item => item.id.startsWith('id:') && item.presentations.length)
     .flatMap(item => [item.name, ...item.presentations.flatMap(change => change.name === undefined ? [] : [change.name])].map(name => [name, item.id] as const)));
+  const discoveryNames = new Map(Object.values(story.items).filter(item => item.id.startsWith('id:') && item.discoveryPresentations?.some(change => change.name !== undefined))
+    .flatMap(item => [item.name, ...item.discoveryPresentations!.flatMap(change => change.name === undefined ? [] : [change.name])].map(name => [name, item.id] as const)));
   for (const references of groups.values()) {
     references.sort((a, b) => a.source.span.from - b.source.span.from);
     const {id, kind} = references[0];
@@ -21,9 +23,11 @@ export function declarationDiagnostics(story: Story): Diagnostic[] {
     const declarations = references.filter(reference => reference.declaration && reference.kind === 'item');
     const name = (kind === 'item' ? story.items[id] : story.hotspots[id])?.name ?? id.replace(/^(?:id|name):/, '');
     let code: string | undefined, message = '';
-    const changingItem = kind === 'item' && id.startsWith('name:') ? changingNames.get(id.slice(5)) : undefined;
+    const changingItem = id.startsWith('name:') && kind === 'item'
+      ? changingNames.get(name) ?? (!declarations.length ? discoveryNames.get(name) : undefined)
+      : undefined;
     if (changingItem) {
-      code = 'presentation-item-reference'; message = `${name} has chapter-dependent presentation. Refer to it by its backtick identifier \`${changingItem.slice(3)}\`.`;
+      code = 'presentation-item-reference'; message = `${name} has a changing presentation. Refer to it by its backtick identifier \`${changingItem.slice(3)}\`.`;
     } else if (references.some(reference => reference.kind === 'hotspot') && !hotspots.has(id)) {
       code = 'undeclared-hotspot'; message = `${name} has no Hotspots declaration. Check its spelling or declare it on the intended chapter surface.`;
     } else if (!declarations.length) {

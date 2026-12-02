@@ -18,7 +18,8 @@ export function lintStoryImages(story: Story, markdown: string): Diagnostic[] {
     ...(story.dialogs ? [story.dialogs] : []),
     ...story.chapters.flatMap(chapter => chapter.image ? [chapter.image] : []),
     ...prose.flatMap(text => [...text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(match => match[1])),
-    ...items.flatMap(item => [item.icon, ...item.presentations.map(change => change.icon), ...item.slots.map(slot => slot.icon)].flatMap(icon => icon ? [icon.url] : [])),
+    ...items.flatMap(item => [item.icon, ...item.presentations.map(change => change.icon),
+      ...(item.discoveryPresentations ?? []).map(change => change.icon), ...item.slots.map(slot => slot.icon)].flatMap(icon => icon ? [icon.url] : [])),
     ...story.chapters.flatMap(chapter => Object.values(chapter.hotspotDefinitions ?? {})).flatMap(hotspot =>
       [hotspot.icon, ...(hotspot.iconChanges ?? []).map(change => change.icon)].flatMap(icon => icon ? [icon.url] : [])),
   ]);
