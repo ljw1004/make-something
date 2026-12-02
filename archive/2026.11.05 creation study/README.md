@@ -20,6 +20,7 @@ On 10 November, the user selected [the simpler light-and-wave icon](production/2
 | 6 November 2026 | [Catalogue-icon comparison](production/2026.11.06-catalogue-icon/README.md): requested Ravilious-style alternatives; the user retained the mosaic from the shared [story-icon project](<../2026.11.06 story icons/README.md>). |
 | 10 November 2026 | [Simpler identity and Song of creation](production/2026.11.10-icons/README.md): selected light-and-wave master, closer-composition comparison, exact requests, original-mosaic preservation and item reuse. |
 | 10 November 2026 | [Richer ending colour](production/2026.11.10-ending-colour/README.md): accepted saturation preview, full-resolution master, exact request and matching full-page export geometry. |
+| 1 December 2026 | [Opening nebula](production/2026.12.01-opening-nebula/README.md) retains the astronomical candidates, Sun-in-void comparisons and requests. Chamaeleon I became the live cover and Chapter 1 backdrop. |
 
 The original and revised campaigns share [playtests/](playtests/) and [art-review/](art-review/), retaining their existing timestamped directories. [Original runner instructions](tools/README.md) and [revision runner instructions](tools/2026.11.05-revision/README.md) describe their respective historical versions. The retained [revision manuscript](creation.md) and adjacent `assets/` are the completed 5 November study reference; edit the live story for subsequent changes.
 

@@ -15,34 +15,35 @@ In the beginning, the Earth was without form, and void.
 
 **Goals**
 - Let there be a vault in the heavens -- Void
+- next: Let there be light -- Sun
 - next: Let the dry ground appear -- `primordial-world`
-- next: Let there be light upon the earth -- Light
+- next: Let daylight shine upon the earth -- Light
 - next: Let there be a moon to rule the night -- Moon
 - next: Let the Moon steady the shattered Earth -- Steadied world
 - Let the skies be filled with stars -- Stars
 
 **Hotspots**
 - (three hotspots are a lot but okay here because the surrounding waters, opened sky and world are distinct parts of one creation scene)
-- Waters of the deep (center 397.8px, 555.28px)
+- Waters of the deep (center 390px, 597px)
   - icon: ![The primordial waters](assets/hotspots/c01-waters-opening.png)
   - icon after creating Void: ![The primordial waters](assets/hotspots/c01-waters-expanded.png)
-  - create: Stars (center 663px, 236.32px)
-  - create: Asteroids (center 117px, 607.68px)
-- Void (center 390px, 844px)
+  - create: Stars (center 220.75px, 407.5px)
+  - create: Asteroids (center 563.25px, 407.5px)
+- Void (center 394px, 626px)
   - icon: ![The open void](assets/hotspots/c01-void.webp)
-  - hitbox: (center 397.8px, 574.28px) (size 292.8px, 306px)
-  - create: Sun (center 257.4px, 430.44px)
-- `primordial-world` (center 396.396px, 552.3136px)
+  - hitbox: (center 430px, 625px) (size 456px, 256px)
+  - create: Sun (center 394px, 625px)
+- `primordial-world` (center 566px, 679px)
   - icon: ![Proto-Earth before the impact](assets/hotspots/c01-world.png)
-  - icon after creating Moon: ![Molten world displaced by the impact](assets/hotspots/c01-impact-world.png)
-  - hitbox: (center 425.1px, 565.48px) (size 183px, 204px)
-  - create: Moon (center 503.1px, 467.576px)
-  - place: Light (center 284.7px, 641.44px)
-- Steadied world (center 396.396px, 552.3136px)
+  - icon after creating Moon: ![Shattered Earth after the impact](assets/hotspots/c01-impact-world.png)
+  - hitbox: (center 566px, 679px) (size 183px, 204px)
+  - create: Moon (center 646.7px, 579px)
+  - place: Light (center 428.3px, 749.13px)
+- Steadied world (center 566px, 679px)
   - icon: ![The steadied molten world](assets/hotspots/c01-steady-world.png)
-  - hitbox: (center 425.1px, 565.48px) (size 183px, 204px)
-  - place: Moon (center 503.1px, 467.576px)
-  - place: Light (center 284.7px, 641.44px)
+  - hitbox: (center 566px, 679px) (size 183px, 204px)
+  - place: Moon (center 646.7px, 579px)
+  - place: Light (center 428.3px, 749.13px)
 
 **Items**
 - Earth
@@ -55,12 +56,12 @@ In the beginning, the Earth was without form, and void.
   - icon: ![Water](assets/icons/water.webp) (circular)
 - Void
   - icon: ![Void](assets/icons/air.webp) (circular)
-  *Let the dry ground appear*
+  *Let there be light*
 
   ---
 - `primordial-world` Proto-Earth
   - icon: ![Proto-Earth](assets/icons/large-rocky-world.webp) (circular)
-  *Let there be light upon the earth*
+  *Let daylight shine upon the earth*
   ---
 
   **Proto-Earth**

@@ -189,7 +189,8 @@ test('the iPad Creation opening caps the movable elements and keeps a row clear 
   const items = page.locator('.chapter-panel [data-item]');
   await expect(items).toHaveCount(3);
   const row = await items.evaluateAll(elements => elements.map(el => el.getBoundingClientRect().toJSON()));
-  const water = (await page.locator('[data-hotspot="name:Waters of the deep"]').boundingBox())!;
+  const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
+  const water = (await waters.boundingBox())!;
   const goals = (await page.locator('.hud-stack').boundingBox())!;
   for (const item of row) {
     expect(item.width).toBeCloseTo(128,1);
@@ -198,6 +199,11 @@ test('the iPad Creation opening caps the movable elements and keeps a row clear 
     expect(item.bottom).toBeLessThanOrEqual(water.y + 1);
     expect(item.bottom).toBeLessThan(goals.y);
   }
+  await page.locator('[data-item="name:Air"]').dragTo(waters);
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  const expanded = (await waters.boundingBox())!;
+  const panel = (await page.locator('.objective-overlay').boundingBox())!;
+  expect(expanded.y + expanded.height).toBeLessThan(panel.y);
   await page.setViewportSize({width:390,height:844});
   await expect.poll(async () => (await items.first().boundingBox())!.width).toBeCloseTo(64,1);
 });

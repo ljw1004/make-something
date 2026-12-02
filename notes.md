@@ -2538,3 +2538,11 @@ The opening drag label is narrower to trim space around its two lines. The produ
 The user chose “Drag and drop. It highlights what you can combine.” to name the action more precisely. The production build and two focused Chromium checks passed. The revised label fit on two lines at phone and iPad portrait widths.
 
 All tutorial label frames now fit the rendered text plus their padding and border. The production build and five focused Chromium checks passed, including a two-line hotspot label measured against its text. WebKit verified the same fit on phone and iPad portrait viewports. The older hotspot priority test still expects an explicit `false` for an unset completion flag and fails with the prior sizing code as well.
+
+## 1 December 2026 — Creation's opening nebula
+
+The user chose Chamaeleon I because its blue veils evoke the waters of the deep. Promoted the selected background and registered void overlay at Creation's existing cover and Chapter 1 asset paths, with the Sun at the void's center and Proto-Earth down and to its right. The [dated artwork pass](<archive/2026.11.05 creation study/production/2026.12.01-opening-nebula/README.md>) retains the candidate art, comparison drafts, requested comparison sheets and prompts. The [live design brief](stories/creation/design-brief.md) records the adopted direction.
+
+Six focused Chromium tests passed, and the live story played through the opening into Rain, oceans and tides. The phone-width reveal left all scenery outside the void pixel-identical. Story lint reported zero errors and reached its whole-story fixed-item analysis limit.
+
+The user put the Sun goal immediately after Void and named the later Light goal “Let daylight shine upon the earth.” Centered the Sun in the dark opening and registered all three Earth graphics to the same point beside it. Expanded Waters now has equal side insets and retains its prior right edge. The Stars and Asteroids land in the upper left and upper right. Six focused Chromium tests passed, and the full opening sequence played into Chapter 2.

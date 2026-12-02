@@ -47,6 +47,9 @@ async function drag(page: Page, from: Locator, to: Locator) {
   await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, {steps: 5}); await page.mouse.up();
 }
 const combine = (page: Page, a: string, b: string) => drag(page, tile(page, a), tile(page, b));
+const creationSunPoint = {x: 197, y: 312.5};
+const creationStarPoint = {x: 110.375, y: 203.75};
+const creationAsteroidPoint = {x: 281.625, y: 203.75};
 
 const alignmentCases = [
   {name: 'text card', item: 'Broken radio', declaration: '- Broken radio'},
@@ -202,18 +205,27 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   await tile(page, 'Air').dragTo(waters);
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
   const expanded = (await waters.boundingBox())!;
-  expect(expanded.width / opening.width).toBeCloseTo(4, 1);
+  const board = (await page.locator('.chapter-panel').boundingBox())!;
+  expect(expanded.x - board.x).toBeCloseTo(board.x + board.width - expanded.x - expanded.width, 1);
+  expect(expanded.x + expanded.width - board.x).toBeCloseTo(366.25, 1);
+  expect(expanded.y - board.y).toBeCloseTo(117, 1);
+  expect(expanded.height).toBeCloseTo(363, 1);
   const voidReceiver = page.locator('[data-hotspot="name:Void"]');
   const voidBounds = (await voidReceiver.boundingBox())!;
-  const board = (await page.locator('.chapter-panel').boundingBox())!;
-  expect(voidBounds.width).toBeCloseTo(opening.width * 1.6, 1);
-  expect(voidBounds.height).toBeCloseTo(opening.height * 1.5, 1);
-  expect(voidBounds.x + voidBounds.width / 2).toBeCloseTo(opening.x + opening.width / 2, 1);
-  expect(voidBounds.y - board.y).toBeCloseTo(210.64, 1);
+  const voidArt = (await voidReceiver.locator('.item-icon').boundingBox())!;
+  expect(voidArt.x).toBeGreaterThan(expanded.x);
+  expect(voidArt.x + voidArt.width).toBeLessThan(expanded.x + expanded.width);
+  expect(voidArt.y).toBeGreaterThan(expanded.y);
+  expect(voidArt.y + voidArt.height).toBeLessThan(expanded.y + expanded.height);
+  expect(voidBounds.width).toBeCloseTo(228, 1);
+  expect(voidBounds.height).toBeCloseTo(128, 1);
+  expect(voidBounds.x + voidBounds.width / 2 - board.x).toBeCloseTo(215, 1);
+  expect(voidBounds.y + voidBounds.height / 2 - board.y).toBeCloseTo(312.5, 1);
+  await expect(page.locator('.objective-line').first()).toContainText('Let there be light');
 
   for (const {input, result, x, y} of [
-    {input: 'Fire', result: 'Stars', x: 331.5, y: 118.16},
-    {input: 'Earth', result: 'Asteroids', x: 58.5, y: 303.84},
+    {input: 'Fire', result: 'Stars', ...creationStarPoint},
+    {input: 'Earth', result: 'Asteroids', ...creationAsteroidPoint},
   ]) {
     await tile(page, input).dragTo(waters, {targetPosition: {x: x - expanded.x, y: y - expanded.y}});
     const placed = tile(page, result);
@@ -224,10 +236,17 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   }
 
   await drag(page, tile(page, 'Fire'), voidReceiver);
-  await expect(tile(page, 'Sun')).toBeVisible();
+  const sun = tile(page, 'Sun');
+  await expect(sun).toBeVisible();
+  const sunBounds = (await sun.boundingBox())!;
+  expect(sunBounds.x + sunBounds.width / 2 - board.x).toBeCloseTo(creationSunPoint.x, 1);
+  expect(sunBounds.y + sunBounds.height / 2 - board.y).toBeCloseTo(creationSunPoint.y, 1);
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await expect(page.locator('.objective-line').first()).toContainText('Let the dry ground appear');
 
-  await drag(page, tile(page, 'Earth'), voidReceiver);
+  await tile(page, 'Earth').dragTo(voidReceiver, {
+    targetPosition: {x: voidBounds.width - 10, y: voidBounds.height / 2},
+  });
   const world = page.locator('[data-hotspot="id:primordial-world"]');
   await expect(world).toBeVisible();
   const worldBounds = (await world.boundingBox())!;
@@ -255,8 +274,8 @@ test('Creation uses the authored points outside compact Waters before Void', asy
   const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
   const hotspot = (await waters.boundingBox())!;
   for (const {input, result, x, y} of [
-    {input: 'Earth', result: 'Asteroids', x: 58.5, y: 303.84},
-    {input: 'Fire', result: 'Stars', x: 331.5, y: 118.16},
+    {input: 'Earth', result: 'Asteroids', ...creationAsteroidPoint},
+    {input: 'Fire', result: 'Stars', ...creationStarPoint},
   ]) {
     await drag(page, tile(page, input), waters);
     const output = tile(page, result);
@@ -288,19 +307,19 @@ test('Creation places both early Waters results near their occupied creation poi
     await page.mouse.move(x, y, {steps: 5});
     await page.mouse.up();
   };
-  await moveTo('Air', 58.5, 303.84);
+  await moveTo('Air', creationAsteroidPoint.x, creationAsteroidPoint.y);
   await drag(page, tile(page, 'Earth'), waters);
   const asteroids = tile(page, 'Asteroids');
   await expect(asteroids).toBeVisible();
   const first = (await asteroids.boundingBox())!;
-  expect(Math.hypot(first.x + first.width / 2 - 58.5, first.y + first.height / 2 - 303.84)).toBeCloseTo(64, 0);
+  expect(Math.hypot(first.x + first.width / 2 - creationAsteroidPoint.x, first.y + first.height / 2 - creationAsteroidPoint.y)).toBeCloseTo(64, 0);
 
-  await moveTo('Earth', 331.5, 118.16);
+  await moveTo('Earth', creationStarPoint.x, creationStarPoint.y);
   await drag(page, tile(page, 'Fire'), waters);
   const stars = tile(page, 'Stars');
   await expect(stars).toBeVisible();
   const second = (await stars.boundingBox())!;
-  expect(Math.hypot(second.x + second.width / 2 - 331.5, second.y + second.height / 2 - 118.16)).toBeCloseTo(64, 0);
+  expect(Math.hypot(second.x + second.width / 2 - creationStarPoint.x, second.y + second.height / 2 - creationStarPoint.y)).toBeCloseTo(64, 0);
   const xOverlap = Math.min(first.x + first.width, second.x + second.width) - Math.max(first.x, second.x);
   const yOverlap = Math.min(first.y + first.height, second.y + second.height) - Math.max(first.y, second.y);
   expect(Math.min(xOverlap, yOverlap)).toBeLessThanOrEqual(.1);
@@ -323,16 +342,24 @@ test('in iPad portrait, Sun lands beside the item blocking its authored point', 
   const voidReceiver = page.locator('[data-hotspot="name:Void"]');
   await drag(page, tile(page, 'Earth'), voidReceiver);
   await button('Continue').click();
+  const cavity = (await voidReceiver.boundingBox())!;
+  const scene = (await page.locator('.scene-art').boundingBox())!;
+  const authoredX = scene.x + creationSunPoint.x * scene.width / 390;
+  const authoredY = scene.y + creationSunPoint.y * scene.height / 844;
+  await tile(page, 'Air').dragTo(voidReceiver, {
+    targetPosition: {x: authoredX - cavity.x, y: authoredY - cavity.y},
+  });
   const air = (await tile(page, 'Air').boundingBox())!;
-  const board = (await page.locator('.chapter-panel').boundingBox())!;
-  const authoredX = board.x + 128.7 * board.width / 390;
+  expect(air.x + air.width / 2).toBeCloseTo(authoredX, 0);
+  expect(air.y + air.height / 2).toBeCloseTo(authoredY, 0);
 
-  await drag(page, tile(page, 'Fire'), page.locator('[data-hotspot="id:primordial-world"]'));
+  await drag(page, tile(page, 'Fire'), voidReceiver);
   const sun = tile(page, 'Sun');
   await expect(sun).toBeVisible();
   const landing = (await sun.boundingBox())!;
-  expect(Math.abs(landing.x + landing.width / 2 - authoredX)).toBeLessThan(2);
-  expect(Math.abs(landing.y - (air.y + air.height))).toBeLessThan(2);
+  const dx = Math.abs(landing.x + landing.width / 2 - authoredX);
+  const dy = Math.abs(landing.y + landing.height / 2 - authoredY);
+  expect(Math.hypot(dx, dy)).toBeCloseTo((air.width + landing.width) / 2, 0);
   expect(await tile(page, 'Air').boundingBox()).toEqual(air);
 });
 
