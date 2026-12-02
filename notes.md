@@ -2558,3 +2558,33 @@ Steadied world now carries into Rain, oceans and tides as the larger Proto-Earth
 Tides now require the Moon and Ocean, so the player forms the oceans before making Tides and Tidal shore. The revised manuscript completed and replayed through the ending. A save that had already made Tides with Water retained them and could still complete.
 
 First rain remains available after filling the hollows and then combines with them to make Ocean. The Ocean discovery describes the continued rainfall. The revised sequence completed and replayed through the ending.
+
+## 2 December 2026 — Cookbook bread preparation
+
+Chapters 3, 6, 7 and 8 use the same bread preparation sequence from baking through slicing, cubing and toasting. Chapter 8’s roots goal specifies oil. The [bread artwork record](<archive/2026.11.01 cookbook study/rework-art/2026.12.02-bread/README.md>) retains the selected masters and prompts.
+
+Cookbook lint reported zero errors and the same 13 warnings. A legal replay reached chapter 9 with croutons. The revised drags passed in Chromium at 390×844 and 1280×844. At reference icon size the cubes read as paler than croutons, and the opaque silhouettes of the plain and buttered slices overlapped by 97% in their shared canvas.
+
+Chapter 14 now chops the cubes into breadcrumbs with the chef’s knife. A legal replay retained cubes after baking croutons and used the crumbs in the following pasta chapter. The drag passed in Chromium at 390×844. An earlier save that retired the cubes can load the revised setup through the chapter picker. Cookbook lint still reported zero errors and 13 warnings.
+
+## 2 December 2026 — Cookbook bottling and canning
+
+Chapter 20 calls the stations Bottling machine and Canning machine. The sealed tin’s label now depicts the pale, elongated beans in the stew. The [artwork record](<archive/2026.11.01 cookbook study/rework-art/2026.12.02-canning/README.md>) retains the source and prompt. Both stations worked in Chromium at 390×844, and a reconciled save with the previous station names completed the chapter.
+
+## 2 December 2026 — Cookbook bread pudding and bottled fruit
+
+Chapter 25 soaks bread cubes in custard mixture and serves bottled fruit directly with vanilla custard. Opening the jar is part of serving. Both drags and the pudding bake passed in Chromium at 390×844. A legal replay carried the cubes forward from the breadcrumb chapter and completed Chapter 25. Saves that spent the cubes or opened the jar under the earlier recipes can use the chapter picker for the revised setup.
+
+## 2 December 2026 — Cookbook sponge cake continuity
+
+The sponge chapter now bakes a sheet, spreads it with jam and adds cream as it rolls. Afternoon tea serves the finished roll. The knife makes sponge cubes for trifle. Baked Alaska uses sheet sponge trimmed during assembly. Celebration cakes uses its own oven to bake one round sponge, then splits it with the knife and fills it with vanilla buttercream. The [artwork record](<archive/2026.11.01 cookbook study/rework-art/2026.12.02-sponge/README.md>) retains the seven masters and production geometry.
+
+The changed drags and tea fitting passed in Chromium at 390×844 and 1280×844. A legal replay carried the vanilla sandwich cake into Dinner. Saves from the earlier sponge recipes can use the chapter picker when the new sponge or roll is missing.
+
+## 2 December 2026 — Cookbook fruit water bath
+
+The boiling-water bath prepares the empty jar and processes the filled fruit jar. The warm empty jar lands below the pot so the player can fill it on the work surface and make a separate second drop. The [artwork record](<archive/2026.11.01 cookbook study/rework-art/2026.12.02-canning/README.md#boiling-water-bath>) retains the pot and jar masters and page geometry.
+
+Both bath steps and the stew route passed in Chromium at 390×844 and 1280×844. A save with an already filled jar could complete the revised chapter. Fresh replay carried the fruit forward to the custard dessert. Cookbook lint reported zero errors and 14 warnings, including the deliberate creation point outside the bath.
+
+Unsterilized jar and Unprocessed fruit jar now name the inputs to the first and second baths. A legal replay completed both steps with the revised names, and a saved chapter using the former names resumed.

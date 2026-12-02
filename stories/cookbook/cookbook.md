@@ -123,6 +123,10 @@ What could be nicer than freshly baked bread with butter?
   - icon: ![Butter](assets/cooks-pen/items/butter.png)
 - Leavened dough
   - icon: ![Leavened dough](assets/cooks-pen/items/leavened-dough.png)
+- Bread
+  - icon: ![Whole loaf of bread](assets/cooks-pen/items/bread.png)
+- Sliced bread
+  - icon: ![Two slices of bread](assets/rework/items/sliced-bread.png)
 - Bread and butter
   - icon: ![Bread and butter](assets/rework/items/bread-and-butter.png)
 
@@ -138,7 +142,8 @@ What could be nicer than freshly baked bread with butter?
 **Combinations**
 - Dough + Baker’s yeast [preserve] @ Proofing shelf -> Leavened dough
 - Leavened dough [transform] @ `bakehouse-oven-bread` -> Bread
-- Bread + Butter -> Bread and butter
+- Bread [preserve] + Chef’s knife -> Sliced bread
+- Butter + Sliced bread [transform] -> Bread and butter
 - Cucumber [preserve] + Chef’s knife [preserve] -> Sliced cucumber
 - Bread and butter [transform] + Sliced cucumber [consume] -> Cucumber finger sandwiches
 
@@ -240,8 +245,7 @@ background: ![Toast and warm apples](assets/cooks-pen/backgrounds/warm-apples-co
   - icon: ![Herb butter](assets/cooks-pen/items/herb-butter.png)
 - Butter
 - Herbs
-- Bread
-  - icon: ![Bread](assets/cooks-pen/items/bread.png)
+- Sliced bread
 - Apples
 - Apple juice
 - Unstrained yoghurt
@@ -252,7 +256,7 @@ background: ![Toast and warm apples](assets/cooks-pen/backgrounds/warm-apples-co
 
 **Combinations**
 - Butter + Herbs -> Herb butter
-- Bread + Herb butter [consume] -> Herb-buttered bread
+- Herb butter [consume] + Sliced bread [transform] -> Herb-buttered bread
 - Herb-buttered bread [transform] @ Grill -> Herb toast
 - Apples + Apple juice @ `orchard-stove-orchard-lunch` -> Apple compote
 - Unstrained yoghurt + Apple compote -> Compote yoghurt
@@ -279,7 +283,10 @@ background: ![A pot of broth](assets/cooks-pen/backgrounds/onions-and-a-bowl-of-
 - Onions
   - icon: ![Onions](assets/cooks-pen/items/onions.png)
 - Water
-- Bread
+- Sliced bread
+- Chef’s knife
+- Bread cubes
+  - icon: ![Fresh bread cubes](assets/rework/items/bread-cubes.png)
 - Butter
 - Herb toast
   - icon: ![Herb toast](assets/cooks-pen/items/herb-toast.png)
@@ -297,7 +304,8 @@ background: ![A pot of broth](assets/cooks-pen/backgrounds/onions-and-a-bowl-of-
 **Combinations**
 - Root vegetables + Water -> Vegetable stock pot
 - Vegetable stock pot [transform] @ `soup-stove-soup` -> Vegetable broth
-- Bread + Vegetable broth -> Bread soup
+- Chef’s knife + Sliced bread [transform] -> Bread cubes
+- Vegetable broth + Bread cubes [transform] -> Bread soup
 - Onions [preserve] + Butter @ `soup-stove-soup` -> Softened onions
 - Softened onions [transform] + Vegetable broth -> Onion soup
 - Onion soup [transform] + Herb toast [preserve] -> Onion soup with herb toast
@@ -308,7 +316,7 @@ background: ![Roots, beans and crisp edges](assets/cooks-pen/backgrounds/roasted
 *Roast vegetables and beans*
 
 **Goals**
-- Roast the roots. -- Roasted roots
+- Roast the roots in oil. -- Roasted roots
 - next: Fill flatbread with roots and beans. -- Root-and-bean flatbread
 - Bake croutons. -- Croutons
 
@@ -327,7 +335,7 @@ background: ![Roots, beans and crisp edges](assets/cooks-pen/backgrounds/roasted
   - icon: ![Vegetable broth](assets/cooks-pen/items/vegetable-broth.png)
 - Root vegetables
 - Flatbread
-- Bread
+- Bread cubes
 - Bean stew with roasted roots
   - icon: ![Bean stew with roasted roots](assets/cooks-pen/items/bean-stew-with-roasted-roots.png)
 - Root-and-bean flatbread
@@ -338,7 +346,7 @@ background: ![Roots, beans and crisp edges](assets/cooks-pen/backgrounds/roasted
 - Root vegetables + Olive oil @ `roasting-oven-roast` -> Roasted roots
 - Bean stew + Roasted roots -> Bean stew with roasted roots
 - Flatbread + Bean stew with roasted roots [consume] -> Root-and-bean flatbread
-- Bread @ `roasting-oven-roast` -> Croutons
+- Bread cubes [transform] @ `roasting-oven-roast` -> Croutons
 
 ## Salads and mustard dressing
 background: ![A salad wants contrast](assets/cooks-pen/backgrounds/leaves-mustard-and-crunch.webp)
@@ -434,13 +442,13 @@ background: ![Cake lightened with air](assets/cooks-pen/backgrounds/air-in-the-s
 *Sponge cakes*
 
 **Goals**
-- Make a jam roll. -- Jam roll
+- Make a jam-and-cream roll. -- Jam-and-cream roll
 - Bake a chocolate sponge. -- Chocolate sponge
 
 **Hotspots**
 - `choux-oven-sponge` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/choux-oven-sponge.png)
-  - create: Sponge cake (center 390px, 327.76000656px)
+  - create: Sponge sheet (center 390px, 327.76000656px)
   - create: Chocolate sponge (center 390px, 327.76000656px)
 
 **Items**
@@ -459,18 +467,24 @@ background: ![Cake lightened with air](assets/cooks-pen/backgrounds/air-in-the-s
   - icon: ![Sponge batter](assets/cooks-pen/items/sponge-batter.png)
 - Chocolate sponge batter
   - icon: ![Chocolate sponge batter](assets/cooks-pen/items/chocolate-sponge-batter.png)
-
-- Jam roll
-  - icon: ![Jam roll](assets/cooks-pen/items/jam-roll.png)
+- Sponge sheet
+  - icon: ![Sponge sheet](assets/rework/items/sponge-sheet.png)
+- Soft-set fruit jam
+- Jam-spread sponge
+  - icon: ![Flat sponge with jam spread on top](assets/rework/items/jam-spread-sponge.png)
+- Whipped cream
+- Jam-and-cream roll
+  - icon: ![Jam-and-cream roll](assets/cooks-pen/items/jam-and-cream-roll.png)
 
 **Combinations**
 - Eggs + Whisk -> Egg foam
 - Egg foam [transform] + Sugar -> Sweet egg foam
 - Sweet egg foam [transform] + Flour -> Sponge batter
-- Sponge batter [transform] @ `choux-oven-sponge` -> Sponge cake
+- Sponge batter [transform] @ `choux-oven-sponge` -> Sponge sheet
 - Sponge batter [transform] + Cocoa powder [consume] -> Chocolate sponge batter
 - Chocolate sponge batter [transform] @ `choux-oven-sponge` -> Chocolate sponge
-- Sponge cake + Soft-set fruit jam -> Jam roll
+- Soft-set fruit jam + Sponge sheet [transform] -> Jam-spread sponge
+- Whipped cream + Jam-spread sponge [transform] -> Jam-and-cream roll
 
 ## Scones and brown-butter biscuits
 background: ![Scones for tea](assets/cooks-pen/backgrounds/scones-jam-and-cream.webp)
@@ -535,7 +549,7 @@ background: ![Afternoon tea](assets/rework/backgrounds/afternoon-parlour.webp)
 *Afternoon tea*
 
 **Goals**
-- Fill the tea stand. -- Tea stand[Cucumber finger sandwiches, Scones, Brown-butter biscuits, Jam roll, Whipped cream, Soft-set fruit jam]
+- Fill the tea stand. -- Tea stand[Cucumber finger sandwiches, Scones, Brown-butter biscuits, Jam-and-cream roll, Whipped cream, Soft-set fruit jam]
 - Brew a cup of tea. -- Cup of tea
 
 **Hotspots**
@@ -549,13 +563,13 @@ background: ![Afternoon tea](assets/rework/backgrounds/afternoon-parlour.webp)
   - unnamed slot: accepts Cucumber finger sandwiches, icon: ![Fitted cucumber finger sandwiches](assets/rework/compounds/tea-stand-cucumber-finger-sandwiches.png)
   - unnamed slot: accepts Scones, icon: ![Fitted scones](assets/rework/compounds/tea-stand-scones.png)
   - unnamed slot: accepts Brown-butter biscuits, icon: ![Fitted biscuits](assets/rework/compounds/tea-stand-brown-butter-biscuits.png)
-  - unnamed slot: accepts Jam roll, icon: ![Fitted jam roll](assets/rework/compounds/tea-stand-jam-roll.png)
+  - unnamed slot: accepts Jam-and-cream roll, icon: ![Fitted jam-and-cream roll](assets/rework/compounds/tea-stand-jam-and-cream-roll.png)
   - unnamed slot: accepts Whipped cream, icon: ![Fitted whipped cream](assets/rework/compounds/tea-stand-whipped-cream.png)
   - unnamed slot: accepts Soft-set fruit jam, icon: ![Fitted jam](assets/rework/compounds/tea-stand-soft-set-fruit-jam.png)
 - Cucumber finger sandwiches
 - Scones
 - Brown-butter biscuits
-- Jam roll
+- Jam-and-cream roll
 - Whipped cream
 - Soft-set fruit jam
 - Water
@@ -597,7 +611,7 @@ background: ![One sheet, two pastas](assets/cooks-pen/backgrounds/ribbons-and-ra
   - icon: ![Rolling pin](assets/cooks-pen/items/rolling-pin.png)
 - Cutting wheel
   - icon: ![Cutting wheel](assets/cooks-pen/items/cutting-wheel.png)
-- Bread
+- Bread cubes
 - Flour
   - icon: ![Flour](assets/rework/items/flour.png)
 - Egg pasta dough
@@ -613,7 +627,7 @@ background: ![One sheet, two pastas](assets/cooks-pen/backgrounds/ribbons-and-ra
   - icon: ![Mushroom filling](assets/rework/items/mushroom-filling.png)
 
 **Combinations**
-- Bread + Rolling pin [preserve] -> Breadcrumbs
+- Chef’s knife + Bread cubes [transform] -> Breadcrumbs
 - Flour + Eggs -> Egg pasta dough
 - Egg pasta dough [transform] + Rolling pin [preserve] -> Pasta sheets
 - Pasta sheets + Cutting wheel [preserve] -> Fresh noodles
@@ -848,18 +862,21 @@ background: ![What keeping really means](assets/cooks-pen/backgrounds/fruit-kept
 - Can spare bean stew. -- Processed bean-stew tin
 
 **Hotspots**
-- Controlled fruit line (center 210.0000006px, 305.99999856px)
-  - icon: ![Controlled fruit line receiving area](assets/cooks-pen/hotspots/controlled-fruit-line.png)
-- Controlled stew line (center 569.9999994px, 311.99999456px)
-  - icon: ![Controlled stew line receiving area](assets/cooks-pen/hotspots/controlled-stew-line.png)
+- Boiling-water bath (center 210.0000006px, 305.99999856px)
+  - icon: ![Boiling-water bath receiving area](assets/cooks-pen/hotspots/controlled-fruit-line.png)
+  - create: Sterilized jar (center 210px, 510px)
+- Canning machine (center 569.9999994px, 311.99999456px)
+  - icon: ![Canning machine receiving area](assets/cooks-pen/hotspots/controlled-stew-line.png)
 
 **Items**
-- Controlled fruit line
-- Controlled stew line
+- Boiling-water bath
+- Canning machine
 - Processed bean-stew tin
   - icon: ![Processed bean-stew tin](assets/cooks-pen/items/processed-bean-stew-tin.png)
-- Preserving jar
-  - icon: ![Preserving jar](assets/cooks-pen/items/preserving-jar.png)
+- Unsterilized jar
+  - icon: ![Empty preserving jar](assets/cooks-pen/items/preserving-jar.png)
+- Sterilized jar
+  - icon: ![Empty jar warm from the water bath](assets/rework/items/sterilized-jar.png)
 - Empty food tin
   - icon: ![Empty food tin](assets/cooks-pen/items/empty-food-tin.png)
 - Apples
@@ -867,23 +884,26 @@ background: ![What keeping really means](assets/cooks-pen/backgrounds/fruit-kept
 - Bean stew
 - Apples in syrup
   - icon: ![Apples in syrup](assets/cooks-pen/items/apples-in-syrup.png)
-- Fruit-filled jar
-  - icon: ![Fruit-filled jar](assets/cooks-pen/items/fruit-filled-jar.png)
+- Unprocessed fruit jar
+  - icon: ![Open jar filled with apples in syrup](assets/cooks-pen/items/fruit-filled-jar.png)
 - Processed fruit jar
   - icon: ![Processed fruit jar](assets/cooks-pen/items/processed-fruit-jar.png)
 - Stew-filled tin
   - icon: ![Stew-filled tin](assets/cooks-pen/items/stew-filled-tin.png)
 
 **Combinations**
+- Unsterilized jar [transform] @ Boiling-water bath -> Sterilized jar
 - Apples + Fruit syrup -> Apples in syrup
-- Apples in syrup [transform] + Preserving jar [consume] -> Fruit-filled jar
-- Fruit-filled jar [transform] @ Controlled fruit line -> Processed fruit jar
+- Apples in syrup [transform] + Sterilized jar [consume] -> Unprocessed fruit jar
+- Unprocessed fruit jar [transform] @ Boiling-water bath -> Processed fruit jar
 - Bean stew + Empty food tin [consume] -> Stew-filled tin
-- Stew-filled tin [transform] @ Controlled stew line -> Processed bean-stew tin
+- Stew-filled tin [transform] @ Canning machine -> Processed bean-stew tin
 
 > NOTE: [USDA NAL: How Did We Can?](https://www.nal.usda.gov/exhibits/ipd/canning/). History of heat processing and sealed containers, not a safe procedure.
 
 > NOTE: [NCHFP: Ensuring Safe Canned Foods](https://nchfp.uga.edu/how/can/general-information/ensuring-safe-canned-foods/). Specific validated processes matter; game does not teach canning or certify safety.
+
+> NOTE: [NCHFP: Sterilization of Empty Jars](https://nchfp.uga.edu/how/general/sterilization-of-empty-jars/) and [Apples, Sliced](https://nchfp.uga.edu/how/can/canning-fruits-and-fruit-products/apples-sliced/). Preparing an empty jar and heat-processing the filled jar are separate operations. The game shows the optional presterilization step for these apples.
 
 ## Jam tart and breadcrumb crumble
 background: ![Tarts from earlier pages](assets/cooks-pen/backgrounds/jam-tart-and-apple-crumble.webp)
@@ -1067,10 +1087,6 @@ background: ![Bread soaked, pastry filled](assets/cooks-pen/backgrounds/bread-pu
 - `custard-oven-custard-baking` Oven
 - Processed fruit jar
 - Vanilla custard
-- Jar opener
-  - icon: ![Jar opener](assets/rework/items/jar-opener.png)
-- Opened bottled fruit
-  - icon: ![Opened bottled fruit](assets/cooks-pen/items/opened-bottled-fruit.png)
 - Bottled fruit with custard
   - icon: ![Bottled fruit with custard](assets/cooks-pen/items/bottled-fruit-with-custard.png)
 
@@ -1078,7 +1094,7 @@ background: ![Bread soaked, pastry filled](assets/cooks-pen/backgrounds/bread-pu
 - Pastry cream
   - icon: ![Pastry cream](assets/cooks-pen/items/pastry-cream.png)
 - Apples
-- Bread
+- Bread cubes
 - Custard mixture
   - icon: ![Custard mixture](assets/cooks-pen/items/custard-mixture.png)
 - Caramel sauce
@@ -1100,12 +1116,11 @@ background: ![Bread soaked, pastry filled](assets/cooks-pen/backgrounds/bread-pu
 - Shortcrust [transform] @ `custard-oven-custard-baking` -> Baked tart case
 - Baked tart case [transform] + Pastry cream -> Cream-filled tart
 - Cream-filled tart [transform] + Apples -> Fruit cream tart
-- Bread + Custard mixture -> Custard-soaked bread
+- Bread cubes [transform] + Custard mixture -> Custard-soaked bread
 - Custard-soaked bread [transform] @ `custard-oven-custard-baking` -> Bread pudding
 - Bread pudding [transform] + Caramel sauce -> Caramel bread pudding
 
-- Processed fruit jar [transform] + Jar opener [preserve] -> Opened bottled fruit
-- Opened bottled fruit [transform] + Vanilla custard -> Bottled fruit with custard
+- Vanilla custard + Processed fruit jar [transform] -> Bottled fruit with custard
 
 ## Choux pastry
 background: ![Steam does the lifting](assets/cooks-pen/backgrounds/the-hollow-choux-shell.webp)
@@ -1178,26 +1193,23 @@ background: ![Inside a choux bun](assets/cooks-pen/backgrounds/cream-in-the-holl
 - Hollow choux buns [transform] + Whipped cream -> Cream puffs
 - Custard-filled choux [transform] + Caramel sauce -> Caramel choux
 
-## Swiss roll and trifle
+## Trifle
 background: ![A roll and a spoonful](assets/cooks-pen/backgrounds/jam-spirals-and-trifle.webp)
 
-*Swiss roll and trifle*
+*Trifle*
 
 **Goals**
-- Finish a jam-and-cream roll. -- Jam-and-cream roll
 - Assemble a cream-topped trifle. -- Cream-topped trifle
 
 **Items**
-- Sponge cake
-  - icon: ![Sponge cake](assets/cooks-pen/items/sponge-cake.png)
-- Soft-set fruit jam
+- Sponge sheet
+- Chef’s knife
+- Sponge cubes
+  - icon: ![Sponge cubes](assets/rework/items/sponge-cubes.png)
 - Whipped cream
 - Vanilla custard
   - icon: ![Vanilla custard](assets/cooks-pen/items/vanilla-custard.png)
 - Apple compote
-- Jam roll
-- Jam-and-cream roll
-  - icon: ![Jam-and-cream roll](assets/cooks-pen/items/jam-and-cream-roll.png)
 - Trifle base
   - icon: ![Trifle base](assets/cooks-pen/items/trifle-base.png)
 - Fruit trifle
@@ -1206,8 +1218,8 @@ background: ![A roll and a spoonful](assets/cooks-pen/backgrounds/jam-spirals-an
   - icon: ![Cream-topped trifle](assets/cooks-pen/items/cream-topped-trifle.png)
 
 **Combinations**
-- Jam roll [transform] + Whipped cream -> Jam-and-cream roll
-- Sponge cake + Vanilla custard -> Trifle base
+- Chef’s knife + Sponge sheet [transform] -> Sponge cubes
+- Sponge cubes [transform] + Vanilla custard -> Trifle base
 - Trifle base [transform] + Apple compote -> Fruit trifle
 - Fruit trifle [transform] + Whipped cream -> Cream-topped trifle
 
@@ -1459,7 +1471,7 @@ background: ![Ice cream dressed for dinner](assets/cooks-pen/backgrounds/baked-a
 - Frozen custard
   - icon: ![Frozen custard](assets/cooks-pen/items/frozen-custard.png)
 - Caramel sauce
-- Sponge cake
+- Sponge sheet
 - Milk ice cream
   - icon: ![Milk ice cream](assets/cooks-pen/items/milk-ice-cream.png)
 - Meringue
@@ -1478,7 +1490,7 @@ background: ![Ice cream dressed for dinner](assets/cooks-pen/backgrounds/baked-a
 
 **Combinations**
 - Frozen custard [transform] + Caramel sauce -> Caramel sundae
-- Sponge cake + Milk ice cream -> Ice-cream cake
+- Sponge sheet [transform] + Milk ice cream -> Ice-cream cake
 - Ice-cream cake [transform] + Meringue -> Unbaked Alaska
 - Unbaked Alaska [transform] @ `meringue-oven-dessert-service` -> Baked Alaska
 - Milk ice cream [transform] + Chocolate glaze -> Chocolate sundae
@@ -1537,12 +1549,23 @@ background: ![Celebration cakes](assets/cooks-pen/backgrounds/a-supper-built-fro
 **Goals**
 - Make a vanilla sandwich cake. -- Vanilla sandwich cake
 
+**Hotspots**
+- `celebration-oven` Oven (center 390px, 294px)
+  - icon: ![Oven with a round cake tin](assets/rework/stations/round-tin-oven.png)
+  - create: Round sponge (center 390px, 327.76px)
+
 **Items**
+- `celebration-oven` Oven
 - Butter
 - Confectioner’s sugar
   - icon: ![Confectioner’s sugar](assets/rework/items/confectioners-sugar.png)
 - Vanilla
-- Sponge cake
+- Sponge batter
+- Round sponge
+  - icon: ![Whole round sponge](assets/rework/items/round-sponge.png)
+- Chef’s knife
+- Split sponge
+  - icon: ![Two round sponge layers](assets/rework/items/split-sponge.png)
 - Buttercream
   - icon: ![Buttercream](assets/cooks-pen/items/buttercream.png)
 - Vanilla buttercream
@@ -1551,9 +1574,11 @@ background: ![Celebration cakes](assets/cooks-pen/backgrounds/a-supper-built-fro
   - icon: ![Vanilla sandwich cake](assets/cooks-pen/items/vanilla-sandwich-cake.png)
 
 **Combinations**
+- Sponge batter [transform] @ `celebration-oven` -> Round sponge
+- Chef’s knife + Round sponge [transform] -> Split sponge
 - Butter + Confectioner’s sugar -> Buttercream
 - Buttercream [transform] + Vanilla -> Vanilla buttercream
-- Sponge cake + Vanilla buttercream [consume] -> Vanilla sandwich cake
+- Vanilla buttercream [consume] + Split sponge [transform] -> Vanilla sandwich cake
 
 ## Dinner
 background: ![Dinner](assets/rework/backgrounds/dining-room.webp)

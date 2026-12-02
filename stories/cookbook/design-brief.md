@@ -14,7 +14,7 @@ Occasionally add a separate paragraph offering culinary judgment beyond the imme
 
 Breakfast, afternoon tea and dinner are distinct serving beats. Tea comes about a third of the way through, giving an early accomplishment before the longer sequence toward dinner. The two later serving chapters assemble previously prepared foods; their preparation belongs in earlier chapter goals. Avoid a preassembled tea plate that merely duplicates the following stand assembly.
 
-Keep plain porridge in Breakfast. Dairy ends with butter, whipped cream and unstrained yoghurt; reserve the fruit-and-yoghurt dish for the later apple compote. Reuse ingredients and preparations meaningfully. Brown butter is welcome; repeated herbed-butter embellishments are not a substitute for good fundamentals. Mushroom filling connects ravioli with Beef Wellington. Preserve excess beans earlier without immediately reopening the can; reopen the earlier fruit preserve later with a tool suited to its jar.
+Keep plain porridge in Breakfast. Dairy ends with butter, whipped cream and unstrained yoghurt; reserve the fruit-and-yoghurt dish for the later apple compote. Reuse ingredients and preparations meaningfully. Brown butter is welcome; repeated herbed-butter embellishments are not a substitute for good fundamentals. Mushroom filling connects ravioli with Beef Wellington. Preserve excess beans earlier without immediately reopening the can. The boiling-water bath prepares the empty fruit jar before filling and processes the filled jar afterward. Combine the bottled fruit directly with vanilla custard when serving it later.
 
 Name the fermented milk “Unstrained yoghurt” and the result of using the straining cloth “Yoghurt.” Cucumber yoghurt uses that finished yoghurt and the sliced cucumber prepared earlier for sandwiches. Keep the existing illustrations for these preparations.
 
@@ -22,11 +22,13 @@ Make cider vinegar the first visible goal in **Vinegar and salad dressing** so t
 
 Use a chef’s knife consistently. Name hob and oven uses clearly. Heat matters where its omission would confuse the preparation, especially milk added to hot roux; do not add a heating gesture to every warm dish. Keep successive sauce states in the saucepan. Toss ravioli with herb brown butter in the frying pan. Assemble the meringue-coated Unbaked Alaska before baking it. Finish and ice the ganache-filled chocolate cake in its preparation chapter, not at dinner. Call the sugar-and-water mixture “Icing.”
 
+Bake the plain sponge as a thin sheet for the roll, trifle and Baked Alaska. Keep the jam-spread sheet flat until adding whipped cream and rolling it in the sponge chapter. Cut plain sheet sponge into cubes for the trifle and trim the Baked Alaska base as part of assembling it with ice cream. In Celebration cakes, bake one round sponge in a tin, split it horizontally with the chef’s knife, then sandwich the two layers with vanilla buttercream.
+
 ## Serving occasions
 
 Afternoon tea has two independent goals: fill the stand and brew a cup of tea. A kettle on the parlour sideboard supplies a cup of boiling water; add tea bags. The cup remains separate, with no delivery target or hob in the room.
 
-The stand holds cucumber finger sandwiches, scones, brown-butter biscuits, jam roll, whipped cream and jam. Prepare the cream in Dairy, sandwiches in Home-made bread, and jam roll before tea. Arrange the biscuits around the post on the top tier. Keep one whole scone, cream and jam together on the middle tier, with the cream pot behind the spoon-free jam jar. Put a generously sized jam roll and its slice on the bottom tier. Three rounded rustic cucumber sandwiches sit directly on the bottom tier, without another plate. Leave visible china around the food and keep everything securely inside the rims and clear of the central post.
+The stand holds cucumber finger sandwiches, scones, brown-butter biscuits, jam-and-cream roll, whipped cream and jam. Prepare the cream in Dairy, sandwiches in Home-made bread, and the filled roll in Sponge cake. Arrange the biscuits around the post on the top tier. Keep one whole scone, cream and jam together on the middle tier, with the cream pot behind the spoon-free jam jar. Put a generous portion of jam-and-cream roll and its slice on the bottom tier. Three rounded rustic cucumber sandwiches sit directly on the bottom tier, without another plate. Leave visible china around the food and keep everything securely inside the rims and clear of the central post.
 
 Call the final occasion Dinner. Its domestic dining table receives finished Wellington, a bean dish, salad, juice and desserts, with room for either cake or both. Preserve generous dessert variety. Completion comes from arranging the food itself, without a trolley, serving hatch or delivery step. Keep the completed table visible in the closing scene.
 
@@ -36,7 +38,9 @@ The [design examples](design-examples.png) show two cooking pages and the assemb
 
 Preserve Cook’s Pen: observed food structure, fine irregular pen contours and restrained colour washes, recalling older cookbooks of roughly 1900–1950. Ordinary names and recipe context can supply distinctions appearance alone cannot establish, such as exact powders, fermentation or preparation history.
 
-Keep the bread family coherent. Bread and butter has generous, visibly thick butter spread across both slices. Cucumber sandwiches use that same rustic loaf, retaining its rounded oval slices, golden crust and irregular open crumb. Keep these features in both the standalone illustration and the fitted tea serving; neither sandwich illustration has a plate.
+The sealed bean stew tin’s paper label shows the stew’s pale, elongated beans.
+
+Keep the bread family coherent. Baking yields a whole rustic loaf. The chef’s knife cuts two slices for plain butter in Home-made bread and herb butter in Herb toast and apple compote. Bread and butter shows the same two slices in the same pose, with generous, visibly thick butter spread across both. Cut plain slices into fresh cubes for bread soup. Toast the cubes in the oven for croutons, chop them finely for breadcrumbs, or soak them in custard for bread pudding. Cucumber sandwiches use that same rustic loaf, retaining its rounded oval slices, golden crust and irregular open crumb. Keep these features in both the standalone illustration and the fitted tea serving; neither sandwich illustration has a plate.
 
 Distinguish the baking powders through containers and utensils, without printed lettering: flour in a plain open paper sack, self-raising flour in a similar sack with a metal scoop and a blue stripe, sugar in a glass bowl with a spoon, and confectioner’s sugar in a shallow bowl with a sieve. These are visual cues, not claims that the powders can be distinguished reliably by texture alone.
 

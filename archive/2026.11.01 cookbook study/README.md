@@ -17,6 +17,9 @@ The [Cookbook design brief](../../stories/cookbook/design-brief.md) owns the sto
 | [Narrative](cookbook/production/narrative/editorial-notes.md) | Practical cookbook rework, research provenance and the earlier travelling-cook manuscript; the current draft lives in the story directory. |
 | [Rework artwork](rework-art/README.md) | Finished replacement food, equipment, serving furniture and home interiors; source paintings, exact prompts, registration and acceptance decisions. |
 | [Flour and sugar](powder-icons/README.md) | Requested variant sheet and selected comparisons, using containers and utensils to distinguish four similar ingredients without lettering. |
+| [Bread preparation](rework-art/2026.12.02-bread/README.md) | The December revision’s whole loaf, matched plain slices and untoasted cubes, with masters and generation prompts. |
+| [Bottling and canning artwork](rework-art/2026.12.02-canning/README.md) | The bean stew label, boiling-water bath and sterilized jar, with masters and export geometry. |
+| [Sponge cake continuity](rework-art/2026.12.02-sponge/README.md) | Sheet and round sponge stages, the fitted tea roll and the round-tin oven, with masters and export geometry. |
 
 [UX](../../docs/ux.md#item-artwork) owns adopted interaction decisions, the [icon guide](../../docs/icon-guide.md) owns the reusable process, and the [backlog](../../projects/backlog.md#icon-recognition-awaiting-human-trials) owns unresolved work. The archive retains [verification instructions](verification.md) and concise [outcomes](outcomes.md); run inputs and outputs were discarded.
 
