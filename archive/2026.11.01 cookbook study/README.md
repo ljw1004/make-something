@@ -20,6 +20,7 @@ The [Cookbook design brief](../../stories/cookbook/design-brief.md) owns the sto
 | [Bread preparation](rework-art/2026.12.02-bread/README.md) | The December revision’s whole loaf, matched plain slices and untoasted cubes, with masters and generation prompts. |
 | [Bottling and canning artwork](rework-art/2026.12.02-canning/README.md) | The bean stew label, boiling-water bath and sterilized jar, with masters and export geometry. |
 | [Sponge cake continuity](rework-art/2026.12.02-sponge/README.md) | Sheet and round sponge stages, the fitted tea roll and the round-tin oven, with masters and export geometry. |
+| [Cooking From Scratch](rework-art/2026.12.02-ending/README.md) | Cover studies and the selected full-bleed orchard wrap for the closing book. |
 
 [UX](../../docs/ux.md#item-artwork) owns adopted interaction decisions, the [icon guide](../../docs/icon-guide.md) owns the reusable process, and the [backlog](../../projects/backlog.md#icon-recognition-awaiting-human-trials) owns unresolved work. The archive retains [verification instructions](verification.md) and concise [outcomes](outcomes.md); run inputs and outputs were discarded.
 

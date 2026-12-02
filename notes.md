@@ -2588,3 +2588,15 @@ The boiling-water bath prepares the empty jar and processes the filled fruit jar
 Both bath steps and the stew route passed in Chromium at 390×844 and 1280×844. A save with an already filled jar could complete the revised chapter. Fresh replay carried the fruit forward to the custard dessert. Cookbook lint reported zero errors and 14 warnings, including the deliberate creation point outside the bath.
 
 Unsterilized jar and Unprocessed fruit jar now name the inputs to the first and second baths. A legal replay completed both steps with the revised names, and a saved chapter using the former names resumed.
+
+## 2 December 2026 — Cookbook ending
+
+Chapter 38 reveals *Cooking From Scratch* as a closed portrait book in front of the laid table. The user chose the preserving page artwork, the centred Baskerville title and artwork wrapped over the spine. The [artwork record](<archive/2026.11.01 cookbook study/rework-art/2026.12.02-ending/README.md>) retains the binding source and layout.
+
+Completing Dinner through ordinary drags carried the plated table into the closing scene. The book measured about 292px wide against 289px for the table at the reference width. Both artworks and the ending control fit at 320×568, 390×844 and 1280×844. Cookbook lint reported zero errors and flagged the book's intentional appearance as a standalone ending item.
+
+The title moved up into the centre of the open field. Softer olive ink lets the paper texture show through. A comparison at game size confirmed that the visible change was confined to the title area.
+
+The title now uses bold Baskerville with crisp, widened strokes. At 1024×1366 the earlier book ended within 5px of the bottom of the pane after the room scaled to fill the width. The ending now centres the book at background y = 520px and paints the table with the six shared servings into the room. A movable ending table could cover the ending control on a short phone screen. Both cake routes keep their assembled table in Chapter 37, and Chromium and WebKit reached the ending control at 320×568, 390×844, 768×1024 and 1024×1366.
+
+The closing book now uses automatic placement, and its spine follows the diagonal of the page block. The background uses the default completed Dinner table at its authored centre and reference scale. At 1024×1366 the automatic placement was horizontally centred on both entry routes. The chapter picker put it near the vertical midpoint, and advancing from Dinner placed the centre about 108px above that midpoint. Dragging the book after the ending saved its new position across reload.

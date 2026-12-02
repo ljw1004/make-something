@@ -1611,9 +1611,12 @@ Balance rich with plain.
 - Chocolate profiteroles
 
 ## Dinner is served
+background: ![Dining room with the table laid](assets/rework/backgrounds/dinner-ending.webp)
+
 *Dinner is served*
 
 The cookbook is ready.
 
 **Items**
-- Dining table
+- Cookbook
+  - icon: ![Closed cookbook titled Cooking From Scratch](assets/rework/items/cooking-from-scratch.png)
