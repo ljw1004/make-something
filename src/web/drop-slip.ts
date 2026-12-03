@@ -1,7 +1,9 @@
 import type {Point} from '../story/coordinates.ts';
+import {containsPoint, type HotspotRegion} from './hotspot-view.ts';
 import type {BoardRect} from './board-geometry.ts';
 
 const threshold = .3;
+const travelFraction = .8;
 const maskSize = 32;
 const fullTile = [{x:0, y:0, width:1, height:1}];
 
@@ -84,9 +86,10 @@ function coveredArea(upper: Shape, lower: Shape, dx: number, dy: number) {
 }
 
 /** All lengths are in the destination scene. Only measure artwork near the drop. */
-export function slipDrop(moved: Tile, others: Tile[], bounds: BoardRect, back: Point, limit: number): Point | undefined {
+export function slipDrop(moved: Tile, others: Tile[], bounds: BoardRect, back: Point, hotspot?: HotspotRegion): Point | undefined {
   const rect = moved.rect;
-  const reach = {x:rect.x - limit, y:rect.y - limit, width:rect.width + 2 * limit, height:rect.height + 2 * limit};
+  const maxReach = travelFraction * Math.min(rect.width, rect.height);
+  const reach = {x:rect.x - maxReach, y:rect.y - maxReach, width:rect.width + 2 * maxReach, height:rect.height + 2 * maxReach};
   const nearby = others.filter(item => overlap(reach, item.rect, 0, 0));
   if (!nearby.some(item => overlap(rect, item.rect, 0, 0))) return;
   const upper = shape(rect, moved.mask());
@@ -99,6 +102,7 @@ export function slipDrop(moved: Tile, others: Tile[], bounds: BoardRect, back: P
     if (distance < closest) { target = item; closest = distance; }
   }
   if (!target) return;
+  const limit = Math.min(maxReach, travelFraction * Math.min(target.rect.width, target.rect.height));
   const goal = threshold * target.area;
   if (coveredArea(upper, target, 0, 0) <= goal) return;
 
@@ -124,11 +128,13 @@ export function slipDrop(moved: Tile, others: Tile[], bounds: BoardRect, back: P
         else hi = mid;
       }
       const dx = hi * ux, dy = hi * uy;
+      const position = {x:rect.x + dx, y:rect.y + dy};
+      if (hotspot && !containsPoint(hotspot, {x:position.x + rect.width / 2, y:position.y + rect.height / 2})) break;
       const occupied = neighbours.reduce((sum, item) => sum + (item === target ? 0 : coveredArea(upper, item, dx, dy)), 0);
       const alignment = Math.cos(angle - backAngle);
       if (!best || occupied < best.occupied - 1e-6 ||
           (Math.abs(occupied - best.occupied) <= 1e-6 && alignment > best.alignment)) {
-        best = {position:{x:rect.x + dx, y:rect.y + dy}, occupied, alignment};
+        best = {position, occupied, alignment};
       }
       break;
     }

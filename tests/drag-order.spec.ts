@@ -142,20 +142,74 @@ ${icons.map(([name, file]) => `- ${name}\n  - icon: ![${name}](assets/icons/${fi
   const a = (await dragged.boundingBox())!, b = (await receiver.boundingBox())!;
   const x = b.x + (b.width - a.width) / 2, y = b.y + (b.height - a.height) / 2;
   await moveTo(page, dragged, x, y);
-  // A centred drop would have to travel more than 32px to reach 30%.
-  const centred = (await dragged.boundingBox())!;
-  expect(centred.x).toBeCloseTo(x, 1);
-  expect(centred.y).toBeCloseTo(y, 1);
-  const offsetX = x - 14;
-  await moveTo(page, dragged, offsetX, y);
   const settled = (await dragged.boundingBox())!;
-  const distance = Math.hypot(settled.x - offsetX, settled.y - y);
+  const distance = Math.hypot(settled.x - x, settled.y - y);
   expect(distance, `${name} onto ${receiverName}`).toBeGreaterThan(1);
-  expect(distance).toBeLessThanOrEqual(32.02);
+  expect(distance).toBeLessThanOrEqual(.8 * Math.min(a.width, a.height, b.width, b.height) + .02);
   const overlapWidth = Math.min(settled.x + a.width, b.x + b.width) - Math.max(settled.x, b.x);
   const overlapHeight = Math.min(settled.y + a.height, b.y + b.height) - Math.max(settled.y, b.y);
   expect(overlapWidth * overlapHeight / (b.width * b.height)).toBeCloseTo(.3, 2);
   expect(await receiver.boundingBox()).toEqual(b);
+});
+
+async function openChapterOne(page: Page, story: string) {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(`/index.html?story=stories/${story}/${story}.md`);
+  for (const name of ['Start', 'Begin']) await page.getByRole('button', {name, exact:true}).click();
+}
+
+async function expectCentredSlip(page: Page, dragged: Locator, receiver: Locator, hotspot?: Locator) {
+  const a = (await dragged.boundingBox())!, b = (await receiver.boundingBox())!;
+  const x = b.x + (b.width - a.width) / 2, y = b.y + (b.height - a.height) / 2;
+  const limit = .8 * Math.min(a.width, a.height, b.width, b.height);
+  expect(Math.hypot(a.x - x, a.y - y)).toBeGreaterThan(limit);
+  await moveTo(page, dragged, x, y);
+  const settled = (await dragged.boundingBox())!;
+  const distance = Math.hypot(settled.x - x, settled.y - y);
+  expect(distance).toBeGreaterThan(5);
+  expect(distance).toBeLessThanOrEqual(limit + .02);
+  expect(await receiver.boundingBox()).toEqual(b);
+  if (hotspot) {
+    const station = (await hotspot.boundingBox())!;
+    const cx = settled.x + settled.width / 2, cy = settled.y + settled.height / 2;
+    expect(cx).toBeGreaterThanOrEqual(station.x);
+    expect(cx).toBeLessThanOrEqual(station.x + station.width);
+    expect(cy).toBeGreaterThanOrEqual(station.y);
+    expect(cy).toBeLessThanOrEqual(station.y + station.height);
+  }
+}
+
+test('Settlement chapter one slips Air and Plant in either order after making Grain', async ({page}) => {
+  await openChapterOne(page, 'settlement');
+  const air = item(page, 'Air'), plant = item(page, 'Plant');
+  await air.dragTo(item(page, 'Water'));
+  await item(page, 'Earth').dragTo(item(page, 'Rain'));
+  await expect(plant).toBeVisible();
+  await moveTo(page, plant, 170, 530);
+  await air.dragTo(plant);
+  await expect(item(page, 'Grain')).toBeVisible();
+  await moveTo(page, item(page, 'Grain'), 285, 630);
+  await expectCentredSlip(page, air, plant);
+  await moveTo(page, air, 50, 640);
+  await expectCentredSlip(page, plant, air);
+});
+
+test('Creation chapter one slips Fire and Proto-Earth over the spent Void in either order', async ({page}) => {
+  await openChapterOne(page, 'creation');
+  const waters = page.locator('[data-hotspot="name:Waters of the deep"]'), space = page.locator('[data-hotspot="name:Void"]');
+  const fire = item(page, 'Fire'), world = page.locator('[data-item="id:primordial-world"]');
+  const next = page.getByRole('button', {name:'Continue', exact:true});
+  await item(page, 'Air').dragTo(waters);
+  await next.click();
+  // Exhaust both of Fire's station recipes before testing an ordinary drop over the Void.
+  await fire.dragTo(waters, {targetPosition:{x:40, y:40}});
+  await fire.dragTo(space);
+  await next.click();
+  await item(page, 'Earth').dragTo(space, {targetPosition:{x:215, y:64}});
+  await next.click();
+  await expectCentredSlip(page, fire, world, space);
+  await moveTo(page, fire, 94, 255);
+  await expectCentredSlip(page, world, fire, space);
 });
 
 test('live renaming and draft reload preserve stacking; chapter reset restores arrival order', async ({page}) => {

@@ -1126,7 +1126,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (kind === 'place') {
       const location = panel(chapter)?.querySelector<HTMLElement>(`[data-hotspot="${CSS.escape(hotspot)}"]`);
       if (!location) return;
-      const rect = hotspotRect(h, activeHotspots(story, chapter).indexOf(hotspot), {...layoutSize(location), circular: location.classList.contains('hotspot-circular')}, geometry.bounds, geometry.scene);
+      const rect = chapterHotspotRegion(chapter, hotspot, location);
       if (!containsPoint(rect, centre)) return;
     }
     const size = {width: el.offsetWidth, height: el.offsetHeight};
@@ -1242,12 +1242,15 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const chapters = frames.map(({chapter,content,label,geometry},position) => `<section class="chapter-panel" data-chapter="${chapter}" style="${panelStyle(geometry,position)}" aria-label="${escape(label)}"><div class="chapter-items-frame"><div class="chapter-items">${content}</div></div></section>`).join('');
     return `<div class="world" data-panel-width="${app.clientWidth}" style="width:${scenes.length*app.clientWidth}px;height:100%"><div class="scene-layer" aria-hidden="true">${scenery}</div><div class="board fixed-locations">${chapters}</div></div>`;
   }
-  /** Use the same measured receiving regions for arrivals and adjacent creations. */
+  function chapterHotspotRegion(chapter: number, id: string, element: HTMLElement) {
+    const {bounds, scene} = boardGeometry(chapter);
+    return hotspotRect(fixedPresentation(chapter, id), activeHotspots(story, chapter).indexOf(id),
+      {...layoutSize(element), circular:element.classList.contains('hotspot-circular')}, bounds, scene);
+  }
   function chapterObstacles(chapter: number, excludedHotspot?: string) {
-    const geometry=boardGeometry(chapter);
     return presentHotspots(story,state,chapter).filter(id=>id!==excludedHotspot).map(id=>{
       const el=panel(chapter)!.querySelector<HTMLElement>(`[data-hotspot="${CSS.escape(id)}"]`)!;
-      return hotspotRect(fixedPresentation(chapter,id),activeHotspots(story,chapter).indexOf(id),{...layoutSize(el),circular:el.classList.contains('hotspot-circular')},geometry.bounds,geometry.scene);
+      return chapterHotspotRegion(chapter, id, el);
     });
   }
   function packArrival(checkpointLayout: boolean, source: State | undefined, hotspotBadges: BoardRect[]){
@@ -1683,29 +1686,32 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     // A quick release can be the first event reporting travel beyond click tolerance.
     if(!d.moved&&!movedEnough(d,e)){inputTrace?.record('drag:click',{item:d.id,travel:Math.hypot(e.clientX-d.startX,e.clientY-d.startY),threshold:5*elementGeometry(d.el).scale*previewScale(app)});restoreGestureTile(d);if(feedback.release(d.id,true)){suppressReleaseClick=true;read(d.id);}return;}
     // Resolve the final rectangle from release coordinates before resetting any drag visuals.
-    const destination=dragDestination(d,e),{target,action,ambiguous}=dropAt(d,e,destination);
+    const destination=dragDestination(d,e),{target,action,ambiguous,usefulPlacement}=dropAt(d,e,destination);
     inputTrace?.record('drop:resolved',{item:d.id,pointer:{x:e.clientX,y:e.clientY},chapter:destination.chapter,position:destination.position,rectangle:destination.rectangle,target:target?feedbackKey(target):null,action,ambiguous});
     d.el.style.removeProperty('scale');d.el.style.removeProperty('transform-origin');
     d.el.classList.remove('dragging');app.classList.remove('is-dragging');
     finishCarryMotion(d,destination.chapter);
     if(action)commit(action);
     else if(!ambiguous.length){
-      const {bounds, scale} = boardGeometry(destination.chapter);
+      const {bounds} = boardGeometry(destination.chapter);
       const size = layoutSize(d.el);
       const release = fitOnBoard(destination.position.x, destination.position.y, size.width, size.height, bounds);
       const hotspot = target?.dataset.hotspot;
       let slip;
-      if (!hotspot) {
+      if (!usefulPlacement) {
+        const region = hotspot && target ? chapterHotspotRegion(destination.chapter, hotspot, target) : undefined;
         const useTileOutline = new URL(documentURL).pathname.endsWith('/stories/settlement/settlement.md');
         const mask = (el: HTMLElement) => slipArtwork.mask(el, useTileOutline);
         const neighbours = [...destination.scene.querySelectorAll<HTMLElement>('[data-item]')]
           .filter(el => el.dataset.item !== d.id)
           .map(el => ({rect:{...tileRect(el), ...layoutSize(el)}, mask:() => mask(el)}));
         slip = slipDrop({rect:{...release, ...size}, mask:() => mask(d.el)}, neighbours,
-          bounds, {x:d.startX - e.clientX, y:d.startY - e.clientY}, 32 / scale);
+          bounds, {x:d.startX - e.clientX, y:d.startY - e.clientY}, region);
       }
       commit({type:'move', item:d.id, chapter:destination.chapter, ...(slip ?? release), ...(hotspot ? {hotspot} : {})});
-      if (slip && !reducedMotion.matches) {
+      // An authored hotspot position can take precedence when the move is committed.
+      const settled = state.tokens[d.id];
+      if (slip && settled?.x === slip.x && settled.y === slip.y && !reducedMotion.matches) {
         tile(d.id)?.animate([{translate:`${release.x - slip.x}px ${release.y - slip.y}px`}, {translate:'0 0'}],
           {id:'drop-slip', duration:140, easing:'ease-out'});
       }
