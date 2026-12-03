@@ -2313,7 +2313,7 @@ People tell stories about the heavens. Their wonder gives rise to curiosity. Why
 
   A prediction made before observing the result is a stronger test than an explanation adjusted afterward to fit whatever happened. Failed predictions can reveal a mistaken hypothesis, a missing factor or a problem with the measurements.
 - Discovery
-  - icon: ![People pointing out tide marks under the full Moon](assets/icons/shared-discovery.webp) (circular)
+  - icon: ![Seen from behind, an observer points to the high tide reaching a mark on the rock beneath the full Moon](assets/icons/discovery.webp) (circular)
   There it is! We've discovered that full moons bring higher tides!
 
   ---
