@@ -4,6 +4,7 @@ import {parseStory} from '../src/story/parser.ts';
 import {lintStory} from '../src/lint/lint.ts';
 import {act, newGame} from '../src/engine/game.ts';
 import {tutorialAction, hotspotTutorials, completesHotspotTutorial} from '../src/engine/tutorial.ts';
+import {chooseChapterLesson} from '../src/web/chapter-tutorial.ts';
 import {TutorialProgress} from '../src/web/tutorial-progress.ts';
 
 const recipe = 'A [preserve] + B [preserve] -> C';
@@ -56,16 +57,16 @@ test('tutorial accomplishments persist independently per manuscript and reset wi
   const storage = () => ({getItem: (key: string) => records.get(key) ?? null, setItem: (key: string, value: string) => {records.set(key, value);}, removeItem: (key: string) => {records.delete(key);}});
   const first = new TutorialProgress({manuscript: 'https://example.test/one.md'}, assert.fail, storage);
   first.finish('goalsDone');
-  assert.deepEqual(new TutorialProgress({manuscript: 'https://example.test/one.md'}, assert.fail, storage).completion, {dragDone: false, hotspotDone: false, goalsDone: true, encyclopediaDone: false});
+  assert.deepEqual(new TutorialProgress({manuscript: 'https://example.test/one.md'}, assert.fail, storage).completion, {dragDone: false, hotspotDone: false, goalsDone: true, encyclopediaDone: false, encyclopediaReminderDone: false});
   first.finish('dragDone');
   const second = new TutorialProgress({manuscript: 'https://example.test/two.md'}, assert.fail, storage);
-  assert.deepEqual(second.completion, {dragDone: false, hotspotDone: false, goalsDone: false, encyclopediaDone: false});
+  assert.deepEqual(second.completion, {dragDone: false, hotspotDone: false, goalsDone: false, encyclopediaDone: false, encyclopediaReminderDone: false});
   first.finish('hotspotDone');
   first.finish('encyclopediaDone');
   assert.equal(new TutorialProgress({manuscript: 'https://example.test/one.md'}, assert.fail, storage).completion.encyclopediaDone, true);
   assert.equal(new TutorialProgress({manuscript: 'https://example.test/one.md'}, assert.fail, storage).completion.hotspotDone, true);
   second.finish('dragDone'); first.reset();
-  assert.deepEqual(new TutorialProgress({manuscript: 'https://example.test/one.md'}, assert.fail, storage).completion, {dragDone: false, hotspotDone: false, goalsDone: false, encyclopediaDone: false});
+  assert.deepEqual(new TutorialProgress({manuscript: 'https://example.test/one.md'}, assert.fail, storage).completion, {dragDone: false, hotspotDone: false, goalsDone: false, encyclopediaDone: false, encyclopediaReminderDone: false});
   assert.equal(new TutorialProgress({manuscript: 'https://example.test/two.md'}, assert.fail, storage).completion.dragDone, true);
   assert.equal(records.get('game'), 'keep'); assert.equal(records.get('draft'), 'keep');
   const warnings: string[] = [];
@@ -74,7 +75,7 @@ test('tutorial accomplishments persist independently per manuscript and reset wi
   unavailable.reset(); assert.equal(unavailable.completion.dragDone, false);
   assert.equal(warnings.length, 3);
   records.set(first.key, JSON.stringify({dragDone: true, goalsDone: true}));
-  assert.deepEqual(new TutorialProgress({manuscript: 'https://example.test/one.md'}, assert.fail, storage).completion, {dragDone: true, hotspotDone: false, goalsDone: true, encyclopediaDone: false}, 'old accomplishments survive the new lesson');
+  assert.deepEqual(new TutorialProgress({manuscript: 'https://example.test/one.md'}, assert.fail, storage).completion, {dragDone: true, hotspotDone: false, goalsDone: true, encyclopediaDone: false, encyclopediaReminderDone: false}, 'old accomplishments survive the new lesson');
 });
 
 test('carousel shares advanced flags only, and neither reset erases the other advanced scope', () => {
@@ -99,9 +100,9 @@ test('carousel shares advanced flags only, and neither reset erases the other ad
   second.finish('dragDone');
   assert.equal(direct(two).completion.dragDone, true);
   first.reset();
-  assert.deepEqual(shared(one).completion, {dragDone:false, hotspotDone:true, goalsDone:true, encyclopediaDone:true});
+  assert.deepEqual(shared(one).completion, {dragDone:false, hotspotDone:true, goalsDone:true, encyclopediaDone:true, encyclopediaReminderDone:false});
   assert.equal(shared(one).completion.encyclopediaDone, true, 'reset leaves shared disk progress intact');
-  assert.deepEqual(direct(one).completion, {dragDone:false, hotspotDone:false, goalsDone:false, encyclopediaDone:true});
+  assert.deepEqual(direct(one).completion, {dragDone:false, hotspotDone:false, goalsDone:false, encyclopediaDone:true, encyclopediaReminderDone:false});
   assert.equal(shared(two).completion.dragDone, true);
   direct(one).reset();
   assert.equal(direct(one).completion.encyclopediaDone, false);
@@ -179,4 +180,66 @@ test('hotspot demonstration avoids intercepted preparations and ambiguous statio
   assert.equal(hotspotTutorials(ambiguous, state).some(candidate => candidate.recipe === ambiguous.recipes[0].id), false);
   const parked = act(ambiguous, state, {type: 'move', item: 'name:A', hotspot: 'name:Bench', chapter: 0, x: 70, y: 20});
   assert.equal(hotspotTutorials(ambiguous, parked)[0].receiver, 'name:A', 'an existing receiver can be targeted directly despite other occupants');
+});
+
+test('a second distinct board reading completes the reminder spontaneously across reloads and shared stories', () => {
+  const records = new Map<string, string>();
+  const storage = () => ({getItem: (key: string) => records.get(key) ?? null,
+    setItem: (key: string, value: string) => {records.set(key, value);}, removeItem: (key: string) => {records.delete(key);}});
+  const progress = (manuscript: string) => new TutorialProgress({manuscript, catalogue:'catalogue'}, assert.fail, storage);
+  const first = progress('one');
+  first.readEntry('A', 1);
+  first.passedChapter(1);
+  const resumed = progress('one');
+  resumed.readEntry('A', 2);
+  assert.equal(resumed.reminderReady, false);
+  assert.equal(resumed.completion.encyclopediaReminderDone, false);
+  resumed.passedChapter(2);
+  assert.equal(progress('two').reminderReady, true);
+  progress('two').readEntry('A', 0);
+  assert.equal(progress('one').completion.encyclopediaReminderDone, true);
+});
+
+test('the chapter route excludes optional lessons and reserves later opportunities in priority order', () => {
+  const source = `# Route
+## Workshop
+**Goals**
+- Finish -- Final
+**Hotspots**
+- Bench
+**Items**
+- A
+- B
+- C
+- Tool
+- Bench
+- Reading
+
+  ---
+
+  Notes about the result.
+
+**Combinations**
+- A + B -> Plain
+- A + C -> Reading
+- B + C @ Bench -> Located
+- Plain + Tool -> Final
+`;
+  const progress = new TutorialProgress({manuscript:'one'}, assert.fail, () => ({
+    getItem: () => null, setItem: () => {}, removeItem: () => {},
+  }));
+  const pick = (ingredient: string) => {
+    const story = parseStory(source.replace('Plain + Tool -> Final', ingredient + ' + Tool -> Final'));
+    return chooseChapterLesson(story, newGame(story), progress);
+  };
+  assert.equal(pick('Plain'), 'goals');
+  assert.equal(pick('Located'), 'hotspot');
+  assert.equal(pick('Reading'), 'encyclopedia');
+  progress.readEntry('name:Other', 0);
+  progress.passedChapter(1);
+  assert.equal(pick('Reading'), 'goals');
+  progress.finish('goalsDone');
+  assert.equal(pick('Reading'), 'encyclopedia-reminder');
+  assert.equal(pick('Plain'), 'none');
+  assert.equal(pick('Located'), 'hotspot');
 });

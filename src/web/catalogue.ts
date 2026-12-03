@@ -1,3 +1,4 @@
+import {showHowToPlay} from './how-to-play.ts';
 import {layoutRect, previewScale} from './device-preview.ts';
 import { escape } from './markdown.ts';
 import {mountCatalogueDebug} from './catalogue-debug.ts';
@@ -45,6 +46,11 @@ export function mountCatalogue(app: HTMLDivElement) {
     if (link) location.replace(link.href);
     else app.innerHTML = `<main class="chooser"><h1>Stories unavailable</h1><p>Unknown story: ${escape(bookmark)}.</p></main>`;
   } else if (carousel && frame && slides.length) {
+    carousel.addEventListener('click', event => {
+      if (!(event.target as Element).closest('[data-command="how-to-play"]') || event.defaultPrevented) return;
+      event.preventDefault();
+      showHowToPlay((event as PointerEvent).pointerType === 'mouse' || (!event.detail && matchMedia('(hover:hover)').matches));
+    });
     const viewport = document.createElement('div');
     viewport.className = 'carousel-viewport';
     carousel.before(viewport);
@@ -52,11 +58,10 @@ export function mountCatalogue(app: HTMLDivElement) {
     const standalone = isHomeScreenApp();
     const native = location.protocol === 'msw:';
     if (import.meta.env.DEV || native || standalone) {
-      frame.querySelectorAll<HTMLElement>('.carousel-footer').forEach(footer => { footer.hidden = false; });
-      if (standalone && !native) {
-        // Let the browser apply its out-of-scope navigation behavior.
-        frame.querySelectorAll('.carousel-footer a').forEach(link => link.removeAttribute('target'));
-      }
+      frame.querySelectorAll<HTMLAnchorElement>('.carousel-footer a[hidden]').forEach(link => {
+        link.hidden = false;
+        if (standalone && !native) link.removeAttribute('target');
+      });
     }
     const contrast = watchCarouselContrast(frame);
 
@@ -271,7 +276,7 @@ export function mountCatalogue(app: HTMLDivElement) {
       }
       cancelledClick = null;
       press = {id:event.pointerId, x:event.clientX, y:event.clientY, motion:new SwipeMotion(event, previewScale(viewport)), delta:0, repeat:!!repeatingArrow,
-        control:target.closest('button, a[data-story], .carousel-footer a'),
+        control:target.closest('button, a'),
         canEnter:!scrollableDescription(target)};
     });
     window.addEventListener('pointermove', event => {
@@ -316,11 +321,12 @@ export function mountCatalogue(app: HTMLDivElement) {
         cancelledClick = press.control;
         player.cancel();
       } else if (event.pointerType === 'touch' && Math.hypot(dx, dy) < 12 &&
-        press.control?.matches('button, a[data-story]') && press.control.contains(event.target as Node)) {
+        press.control?.matches('button, a[data-story], [data-command="how-to-play"]') && press.control.contains(event.target as Node)) {
         // Commit a touch tap on release, even when the browser withholds its
         // compatibility click immediately after a swipe. Do not double-activate.
         cancelledClick = press.control;
-        if (press.control instanceof HTMLAnchorElement) {
+        if (press.control.matches('[data-command="how-to-play"]')) showHowToPlay(false);
+        else if (press.control instanceof HTMLAnchorElement) {
           player.enter(press.control, 'touch');
         }
         else if (press.control instanceof HTMLButtonElement) press.control.click();

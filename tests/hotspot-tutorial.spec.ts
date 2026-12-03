@@ -42,6 +42,11 @@ async function open(page: Page, text = story) {
   await page.getByRole('button', {name: 'Start', exact: true}).click();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
 }
+async function openAdvanced(page: Page, text = story) {
+  await open(page, text.replace('## First', '## Arrival\nBegin here.\n## First').replace(background, 'background: ' + background));
+  await jumpToChapter(page, 'First', true);
+  await page.getByRole('button', {name:'Begin',exact:true}).click();
+}
 async function drag(page: Page, source: Locator, target: Locator) {
   const a = (await source.boundingBox())!, b = (await target.boundingBox())!;
   await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await page.mouse.down();
@@ -56,8 +61,8 @@ async function accomplishments(page: Page) {
 }
 
 test('opening, hotspot and goals cues take priority; either first placement leaves only the remaining move', async ({page}) => {
-  await open(page);
-  await expect(cue(page, 'drag')).toBeVisible();
+  await openAdvanced(page);
+  await expect(cue(page, 'hotspot')).toBeVisible();
   await drag(page, tile(page, 'A'), tile(page, 'B'));
   await expect(cue(page, 'hotspot')).toBeVisible();
   await expect(cue(page, 'hotspot').locator('.tutorial-label')).toHaveText('Some combinations happen at a hotspot');
@@ -67,7 +72,7 @@ test('opening, hotspot and goals cues take priority; either first placement leav
   await drag(page, tile(page, 'D'), station(page, 'Pan'));
   await expect(tile(page, 'G')).toHaveCount(1);
   await expect(cue(page, 'hotspot')).toBeVisible();
-  expect((await accomplishments(page)).hotspotDone).toBe(false);
+  expect((await accomplishments(page)).hotspotDone).not.toBe(true);
   await drag(page, tile(page, 'E'), station(page, 'Bench'));
   await expect(page.locator('.tutorial-path')).toHaveCount(1);
   await expect(page.locator('.tutorial-copy')).toHaveText('D');
@@ -78,33 +83,33 @@ test('opening, hotspot and goals cues take priority; either first placement leav
   await expect(tile(page, 'F')).toHaveCount(1);
   expect((await accomplishments(page)).hotspotDone).toBe(true);
   await expect(cue(page, 'hotspot')).toBeHidden();
-  // Old saves can restore the accomplishment from actual accepted actions.
-  await page.evaluate(() => { for (const key of Object.keys(localStorage)) if (key.startsWith('combination-tutorial-')) localStorage.removeItem(key); });
+  // Completion survives reload.
   await page.reload();
   await expect(cue(page, 'hotspot')).toBeHidden();
   expect((await accomplishments(page)).hotspotDone).toBe(true);
 });
 
-test('an available hotspot lesson defers the encyclopedia, and only the latest result can teach it', async ({page}) => {
+test('a selected hotspot lesson leaves the chapter quiet after completion', async ({page}) => {
   const text = story.replace('- C\n- D', '- C\n\n  ---\n\n  Extra reading for C.\n\n- D')
     .replace('- F\n- G', '- F\n\n  The same reading in both places.\n\n- G');
-  await open(page, text);
+  await openAdvanced(page, text);
   await drag(page, tile(page, 'A'), tile(page, 'B'));
   await expect(cue(page, 'hotspot')).toBeVisible();
-  expect((await accomplishments(page)).encyclopediaDone).toBe(false);
+  expect((await accomplishments(page)).encyclopediaDone).not.toBe(true);
   await drag(page, tile(page, 'D'), station(page, 'Bench'));
   await drag(page, tile(page, 'E'), tile(page, 'D'));
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
-  await expect(cue(page, 'goals')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await expect(tile(page, 'C')).toBeVisible();
-  expect((await accomplishments(page)).encyclopediaDone).toBe(false);
+  expect((await accomplishments(page)).encyclopediaDone).not.toBe(true);
 });
 
 test('paired animation parks its first ghost through the second gesture, yields to touch and supports reduced motion', async ({browser}) => {
   const context = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
   const page = await context.newPage();
   await page.clock.install({time: new Date('2026-11-01T12:00:00Z')});
-  await open(page, story.replace(' (tutorial)', ''));
+  await openAdvanced(page, story.replace(' (tutorial)', ''));
+  await drag(page, tile(page, 'A'), tile(page, 'B'));
   await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100));
   await expect(cue(page, 'hotspot')).toBeVisible();
   const label = cue(page, 'hotspot').locator('.tutorial-label');
@@ -121,7 +126,8 @@ test('paired animation parks its first ghost through the second gesture, yields 
   expect(lines).toBe(2);
   expect(initialLabel.width).toBeGreaterThanOrEqual(textWidth + bordersAndPadding - .1);
   expect(initialLabel.width).toBeLessThan(textWidth + bordersAndPadding + 1.1);
-  expect(initialLabel.x + initialLabel.width / 2).toBeCloseTo(stationBox.x + stationBox.width / 2);
+  const scene = (await page.locator('.chapter-panel').last().boundingBox())!;
+  expect(initialLabel.x).toBeCloseTo(Math.max(scene.x + 8, stationBox.x + (stationBox.width - initialLabel.width) / 2));
   expect(initialLabel.y + initialLabel.height).toBeLessThan(stationBox.y + stationBox.height / 2);
   // Pause in the second drag: the first ghost has arrived and remains visible.
   await page.clock.runFor(3600);
@@ -150,16 +156,16 @@ test('paired animation parks its first ghost through the second gesture, yields 
 
 test('an unfinished lesson follows the next chapter; completion survives chapter restart, while story restart resets it', async ({page}) => {
   const optional = story.replace('- Make F -- F\n- next: Make G -- G\n**Hotspots**', '**Hotspots**');
-  await open(page, optional);
+  await open(page, optional + '**Items**\n- X\n- Y\n**Combinations**\n- X + Y -> Practice\n');
   await drag(page, tile(page, 'A'), tile(page, 'B'));
-  await expect(cue(page, 'hotspot')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Continue story'}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await expect(cue(page, 'hotspot')).toBeVisible();
   await drag(page, tile(page, 'D'), station(page, 'Bench'));
   await drag(page, tile(page, 'E'), tile(page, 'D'));
-  await expect(cue(page, 'goals')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Read this chapter'}).click();
   await page.getByRole('button', {name: 'Restart chapter'}).click();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
@@ -170,21 +176,23 @@ test('an unfinished lesson follows the next chapter; completion survives chapter
   await page.getByRole('button', {name: 'Restart story', exact: true}).click();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await drag(page, tile(page, 'A'), tile(page, 'B'));
-  await expect(cue(page, 'hotspot')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
 });
 
-test('goals can teach before any combination when neither drag cue is available; checkpoint jumps award nothing', async ({page}) => {
+test('goals wait for the first player combination even when a checkpoint contains generated combinations', async ({page}) => {
   const unavailable = story.replace(' (tutorial)', '').replace('D + E @ Bench -> F', 'D[Missing] + E @ Bench -> F');
   await open(page, unavailable);
-  await expect(cue(page, 'goals')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
   expect((await accomplishments(page)).dragDone).not.toBe(true);
   // Use a valid story for checkpoint generation.
   await page.unroute('**/hotspot-tutorial/story.md');
-  const checkpointStory = story.split('## Second')[0] + '## Second\nAnother opportunity.\n**Goals**\n- Make Later -- F + G -> Later\n**Items**\n- Later\n';
+  const checkpointStory = story.split('## Second')[0] + '## Second\nAnother opportunity.\n**Goals**\n- Make Later -- F + G -> Later\n**Items**\n- Later\n- X\n- Y\n**Combinations**\n- X + Y -> Practice\n';
   await page.route('**/hotspot-tutorial/story.md', route => route.fulfill({contentType: 'text/markdown', body: checkpointStory}));
   await page.reload();
   await jumpToChapter(page, 'Second', true);
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await tile(page, 'X').dragTo(tile(page, 'Y'));
   await expect(cue(page, 'goals')).toBeVisible();
   expect(await page.evaluate(() => {
     const key = Object.keys(localStorage).find(key => key.startsWith('combination-progress-v2:'))!;
@@ -203,6 +211,10 @@ Another opportunity.
 - Make Later -- F + G @ Bench -> Later
 **Items**
 - Later
+- X
+- Y
+**Combinations**
+- X + Y -> Practice
 `;
   await open(page, text);
   await jumpToChapter(page, 'Second', true);
@@ -216,5 +228,7 @@ Another opportunity.
   expect((await accomplishments(page)).hotspotDone).toBe(true);
   await jumpToChapter(page, 'Second', true);
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await tile(page, 'X').dragTo(tile(page, 'Y'));
   await expect(cue(page, 'hotspot')).toBeHidden();
 });

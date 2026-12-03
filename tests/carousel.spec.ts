@@ -199,23 +199,28 @@ test('carousel wraps, swipes across the artwork, and launches a touch tutorial',
   } finally { await context.close(); }
 });
 
-test('theology banner sits near mid-screen and the full smaller abstract is readable', async ({page}) => {
+test('theology banner sits near mid-screen and its subtitle stays readable at the shared font size', async ({page}) => {
   await page.goto('/');
   await page.getByRole('button', {name:'Theology', exact:true}).click();
   const carousel = page.locator('.carousel-slide:not([hidden])');
   await expect(carousel.getByRole('heading')).toHaveText('Theology');
-  for (const viewport of [{width:417,height:911}, {width:320,height:568}]) {
+  for (const viewport of [{width:417,height:911}, {width:320,height:568}, {width:1440,height:900}]) {
     await page.setViewportSize(viewport);
     await expect.poll(() => carousel.evaluate(el => {
       const bar = el.querySelector('.carousel-bar')!.getBoundingClientRect();
       const abstract = el.querySelector<HTMLElement>('.carousel-description')!;
       return {
         nearMiddle: (bar.y + bar.height / 2) / innerHeight < .56 && bar.y / innerHeight > .4,
-        fullAbstract: abstract.scrollHeight <= abstract.clientHeight,
+        fitsOrScrolls: abstract.scrollHeight <= abstract.clientHeight || (innerHeight === 568 && getComputedStyle(abstract).overflowY === 'auto'),
         inset: bar.x > el.getBoundingClientRect().x && bar.right < el.getBoundingClientRect().right,
-        compactType: parseFloat(getComputedStyle(abstract).fontSize) <= 17,
+        matchesArtworkWidth: Math.abs(parseFloat(getComputedStyle(abstract).fontSize) - Math.max(16, Math.min(18, el.clientWidth * .039))) < .03,
       };
-    })).toEqual({nearMiddle:true,fullAbstract:true,inset:true,compactType:true});
+    })).toEqual({nearMiddle:true,fitsOrScrolls:true,inset:true,matchesArtworkWidth:true});
+    const subtitle = carousel.locator('.carousel-description');
+    expect(await subtitle.evaluate(el => {
+      el.scrollTop = el.scrollHeight;
+      return el.scrollHeight - el.clientHeight - el.scrollTop;
+    })).toBeLessThanOrEqual(1);
   }
 });
 
@@ -338,9 +343,14 @@ test('the development carousel keeps its footer above the edge and opens links s
       const {color, fontSize} = getComputedStyle(el);
       return {color, fontSize};
     });
+    const instructions = footer.getByRole('link', {name:'Instructions'});
+    const row = (await instructions.boundingBox())!;
+    await instructions.tap();
+    await page.getByRole('dialog', {name:'How to play'}).getByRole('button', {name:'Close'}).tap();
     for (const name of ['Support', 'Privacy']) {
       const link = footer.getByRole('link', {name});
       await expect(link).toHaveCSS('color', color);
+      expect((await link.boundingBox())!.y).toBe(row.y);
       await expect(link).toHaveCSS('font-size', fontSize);
       await expect(link).toHaveCSS('text-decoration-line', 'underline');
       const [popup] = await Promise.all([page.waitForEvent('popup'), link.tap()]);

@@ -45,7 +45,9 @@ import {DragEdgeScroll} from './drag-scroll.ts';
 import {containsPoint, hotspotCentre, hotspotRect, hotspotHTML, hotspotProbeHTML, measureHotspots} from './hotspot-view.ts';
 import {tutorialAction, hotspotTutorials, completesHotspotTutorial} from '../engine/tutorial.ts';
 import {legacyProgressKey, storyProgressKey} from './progress-keys.ts';
-import {recordTutorialShown, TutorialProgress} from './tutorial-progress.ts';
+import {recordTutorialShown, TutorialProgress, type TutorialKind} from './tutorial-progress.ts';
+import {helpLink, howToPlayEntry, showHowToPlay} from './how-to-play.ts';
+import {chooseChapterLesson} from './chapter-tutorial.ts';
 import {TutorialOverlay} from './tutorial-overlay.ts';
 import {GoalPulses,goalPulseDuration} from './goal-pulses.ts';
 import {watchGoalContrast} from './goal-contrast.ts';
@@ -88,7 +90,19 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   const dialogBackdrop = document.createElement('div'); dialogBackdrop.className = 'game-dialog-backdrop';
   dialogLayer.append(dialogBackdrop);
   app.append(dialogLayer);
-  const tutorialOverlay = new TutorialOverlay(app, kind => recordTutorialShown(documentURL, kind));
+  let chapterLesson: {chapter: number; kind: TutorialKind | 'none'; scope: string} | undefined;
+  let helpAttempts = 0, openingCombinations = 0;
+  let helpDialog: HTMLDialogElement | undefined;
+  let mouseInput = matchMedia('(hover:hover)').matches;
+  const tutorialOverlay = new TutorialOverlay(app, kind => {
+    recordTutorialShown(documentURL, kind);
+    rememberChapterLesson(kind);
+  });
+  function rememberChapterLesson(kind: TutorialKind | 'none') {
+    if (chapterLesson?.chapter === state.chapter && chapterLesson.kind === kind) return;
+    chapterLesson = {chapter:state.chapter, kind, scope:tutorialProgress!.key};
+    save();
+  }
   let tutorialProgress: TutorialProgress | undefined;
   let hotspotTutorialRecipe: string | undefined;
   let tutorialSaveError = '', progressSaveError = '';
@@ -225,22 +239,36 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function save() {
     if (!storyStarted || !committed) return;
     saveProgress(() => localStorage.setItem(key(), JSON.stringify({
-      hash, state, chapterSession, itemOrder, editedSnapshot, encyclopedia: encyclopediaHistory, carouselResume,
+      hash, state, chapterSession, itemOrder, editedSnapshot, encyclopedia: encyclopediaHistory, carouselResume, chapterLesson, helpAttempts, openingCombinations,
       anchor: anchor && { text: anchor.text, state: anchor.state, chapterSession: anchor.chapterSession, itemOrder: anchor.itemOrder, chapterView: anchor.chapterView, dialog: anchor.dialog, encyclopedia: anchor.encyclopedia },
     })), showSaveError);
   }
+  function openHelp() {
+    helpDialog = showHowToPlay(mouseInput);
+    if (helpDialog) {
+      if (helpAttempts >= 5) { helpAttempts = 0; save(); }
+      tutorialOverlay.show();
+      helpDialog.addEventListener('close', () => { helpDialog = undefined; updateTutorial(); }, {once:true, signal});
+    }
+  }
+  function offerHelp() {
+    if (!signal.aborted && !leaving && storyStarted && state.chapter === 0 && !state.completed &&
+        helpAttempts >= 5 && !pendingArtwork && !dialogContext && !state.pending.length &&
+        !mobileDebug.isOpen && !drag && !hotspotPress && !boardPress) openHelp();
+  }
   function updateTutorial() {
+    if (helpAttempts >= 5) requestAnimationFrame(offerHelp);
     try { updateTutorialCue(); }
     finally { goalPulses.update(); }
   }
   function updateTutorialCue() {
     tutorialOverlay.dragging(!!drag || !!hotspotPress);
-    if (chapterSlide || !entranceSettled || !storyStarted || !tutorialProgress || dialogContext || state.pending.length || mobileDebug.isOpen) {
+    if (chapterSlide || !entranceSettled || !storyStarted || !tutorialProgress || helpDialog?.open || dialogContext || state.pending.length || mobileDebug.isOpen) {
       tutorialOverlay.show(); return;
     }
     // Keep the chosen demonstration stable until the player finishes their gesture.
     if (drag || hotspotPress) return;
-    const {dragDone, hotspotDone, goalsDone, encyclopediaDone} = tutorialProgress.completion;
+    const {dragDone, hotspotDone, goalsDone, encyclopediaDone, encyclopediaReminderDone} = tutorialProgress.completion;
     if (!dragDone && state.chapter === 0) {
       try {
         const action = tutorialAction(story, state);
@@ -250,7 +278,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         if (source && target && tutorialOverlay.show({kind: 'drag', source, target})) return;
       } catch { /* An incomplete live draft must not interrupt play. */ }
     }
-    if (!hotspotDone) {
+    if (state.chapter === 0 || chapterSession.entry.chapter !== state.chapter) { tutorialOverlay.show(); return; }
+    if (chapterLesson?.chapter !== state.chapter) rememberChapterLesson(chooseChapterLesson(story, chapterSession.entry, tutorialProgress));
+    const lesson = chapterLesson?.kind;
+    if (lesson !== 'hotspot' && !chapterSession.combined) { tutorialOverlay.show(); return; }
+    if (lesson === 'hotspot' && !hotspotDone) {
       try {
         const scene = panel(state.chapter);
         if (scene) for (const opportunity of hotspotTutorials(story, state, hotspotTutorialRecipe)) {
@@ -273,13 +305,22 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         }
       } catch { /* An incomplete live draft must not interrupt play. */ }
     }
-    const result = encyclopediaHistory.latestResult;
-    if (!encyclopediaDone && result && state.tokens[result]?.status === 'available' &&
-        browserReadings(story, state, result).some(reading => reading.encyclopedia && reading.encyclopedia !== reading.popup)) {
-      const target = panel(state.tokens[result].chapter)?.querySelector<HTMLElement>(`[data-item="${CSS.escape(result)}"],[data-hotspot="${CSS.escape(result)}"]`);
-      if (target && tutorialOverlay.show({kind: 'encyclopedia', target})) return;
+    if ((lesson === 'encyclopedia' && !encyclopediaDone) || (lesson === 'encyclopedia-reminder' && !encyclopediaReminderDone)) {
+      const scene = panel(state.chapter);
+      const targets = [...(scene?.querySelectorAll<HTMLElement>('[data-item],[data-hotspot]') ?? [])];
+      const id = (el: HTMLElement) => el.dataset.item ?? el.dataset.hotspot!;
+      const latest = encyclopediaHistory.latestResult;
+      targets.sort((a,b) => Number(id(b) === latest) - Number(id(a) === latest));
+      for (const target of targets) {
+        const item = id(target), token = state.tokens[item], arrival = chapterSession.entry.tokens[item];
+        // A fitting can give a carried compound a new encyclopedia entry.
+        if (!token || (arrival && token.slots.every(slot => arrival.slots.includes(slot)))) continue;
+        if (lesson === 'encyclopedia-reminder' && !tutorialProgress.differentEntry(item)) continue;
+        if (browserReadings(story, state, item).some(reading => reading.encyclopedia.trim()) &&
+            tutorialOverlay.show({kind:lesson, target})) return;
+      }
     }
-    if (!goalsDone && goalView?.phase === 'goals' && !state.completed && story.chapters[state.chapter]?.goals.length) {
+    if (lesson === 'goals' && !goalsDone && goalView?.phase === 'goals' && !state.completed && story.chapters[state.chapter]?.goals.length) {
       const target = surface.querySelector<HTMLElement>('.objective-overlay:not(:disabled)');
       if (target && tutorialOverlay.show({kind: 'goals', target})) return;
     }
@@ -583,7 +624,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       }
       tutorialProgress = new TutorialProgress({manuscript: documentURL, catalogue: fromCarousel ? catalogueURL.href : undefined},
         error => {tutorialSaveError = error; renderSaveError();});
-      if (modality) tutorialOverlay.modality(modality);
+      if (modality) { tutorialOverlay.modality(modality); mouseInput = modality === 'mouse'; }
       const drafts = options?.drafts.get(documentURL) ?? new DraftStore(documentURL);
       const document = await loadStoryDocument(documentURL, drafts, (url, init) => fetch(url, {...init, signal}));
       if (signal.aborted || leaving) return;
@@ -620,6 +661,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         if (saved?.hash === hash) {
           const restored = saved.editedSnapshot ? restoreLiveState(story, saved.state) : restorePresentation(story, saved.state);
           if (restored) {
+            if (saved.chapterLesson?.chapter === restored.chapter && saved.chapterLesson.scope === tutorialProgress.key &&
+                ['drag','hotspot','encyclopedia','goals','encyclopedia-reminder','none'].includes(saved.chapterLesson.kind)) chapterLesson = saved.chapterLesson;
+            helpAttempts = Number.isInteger(saved.helpAttempts) ? Math.max(0, Math.min(5, saved.helpAttempts)) : 0;
+            // Older saves kept the completed batch of five after showing help.
+            if (saved.helpSeen === true && helpAttempts === 5) helpAttempts = 0;
             state = restored; editedSnapshot = !!saved.editedSnapshot;
             itemOrder = restoreItemOrder(Object.keys(state.tokens), saved.itemOrder);
             const entry = editedSnapshot ? restoreLiveState(story, saved.chapterSession?.entry) : undefined;
@@ -630,6 +676,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
             loaded = true;
           }
         }
+        const history = loaded ? state : anchor?.state;
+        if (history) {
+          openingCombinations = [0, 1, 2].includes(saved?.openingCombinations)
+            ? saved.openingCombinations : Math.min(2, history.actions.filter(action => action.type === 'combine').length);
+        }
       } catch { saveError = 'The saved game could not be restored. Your Markdown draft is intact.'; }
       if (!loaded && anchor) {
         const update = reconcileLiveStory(anchor.story, story, anchor.state); story = update.story; state = update.state;
@@ -638,7 +689,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         chapterSession = captureChapter(state, itemOrder); editedSnapshot = true; loaded = true;
       }
       storyStarted = loaded || !!skipCover || !!resumeEntry;
-      if (!loaded) encyclopediaHistory = {};
+      if (!loaded) { encyclopediaHistory = {}; openingCombinations = 0; }
+      if (activation) helpAttempts = 0;
       // An explicit carousel launch opens the introduction and skips unread
       // discoveries. Record dismissals so the old wonders stay gone on replay.
       if (activation === 'tap') {
@@ -807,6 +859,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     return dialog;
   }
   const popupHomeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 9v12h5v-7h4v7h5V9"/></svg>';
+  const popupHelpIcon = '<svg class="chapter-help-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.1-1.5 2.5"/><circle cx="12" cy="16.6" r="1" fill="currentColor" stroke="none"/></svg>';
   const popupRestartIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>';
   function popupHome(placement: 'ending' | 'chapter') {
     return entryContext?.fromCarousel
@@ -847,8 +900,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function chapterContent() {
     const recovery = state.completed ? 'story' : chapterRecovery(chapterSession);
     const text = chapterIntroduction();
-    const encyclopedia = encyclopediaEntries(story, state).length >= 3
-      ? `<button class="chapter-encyclopedia" data-command="encyclopedia"><span class="chapter-book-icon popup-action-icon" aria-hidden="true">${openBook}</span><span class="chapter-book-label popup-action-label">Encyclopedia</span></button>` : '';
+    const helping = openingCombinations < 2;
+    const encyclopedia = `<button class="chapter-encyclopedia" data-command="${helping ? 'encyclopedia-help' : 'encyclopedia'}"><span class="chapter-book-icon popup-action-icon" aria-hidden="true">${helping ? popupHelpIcon : openBook}</span><span class="chapter-book-label popup-action-label">${helping ? 'Help' : 'Encyclopedia'}</span></button>`;
     const header = `<header class="chapter-popup-header"><button class="chapter-close" data-command="close" aria-label="Close" title="Close"><span aria-hidden="true">×</span></button></header>`;
     const restart = recovery === 'chapter' ? 'Restart chapter' : 'Restart story';
     const command = recovery === 'chapter' ? 'reset-chapter' : 'confirm-reset-story';
@@ -939,10 +992,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const editing = !!document.activeElement?.closest('.story-editor');
     const previous = dialogContext?.kind === 'encyclopedia' ? dialogContext : undefined;
     const entries = encyclopediaEntries(story, state);
-    item = [item, encyclopediaHistory.wonder, encyclopediaHistory.selected].find(id => entries.some(entry => entry.id === id)) ?? entries[0]?.id;
+    if (!entries.length && !item) detail = true;
+    item = [item, encyclopediaHistory.wonder, encyclopediaHistory.selected].find(id => id === howToPlayEntry || entries.some(entry => entry.id === id)) ?? entries[0]?.id ?? howToPlayEntry;
     const reading = dialogLayer.querySelector('.encyclopedia-reading'), scroll = previous?.item === item ? reading?.scrollTop ?? 0 : 0;
     const context: DialogContext = { kind: 'encyclopedia', item, detail };
-    modal(encyclopediaBook(story, state, item, detail, asset), 'encyclopedia', context);
+    modal(encyclopediaBook(story, state, item, detail, asset, mouseInput), 'encyclopedia', context);
     const nextReading = dialogLayer.querySelector('.encyclopedia-reading'); if (nextReading) nextReading.scrollTop = scroll;
     if (!previous) revealEncyclopediaSelection();
     if (focus && !editing) focusBookPage();
@@ -960,7 +1014,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function read(id: string) {
     flushPreview();
     if (!browserReadings(story, state, id).some(reading => reading.encyclopedia.trim())) return false;
-    tutorialProgress?.finish('encyclopediaDone');
+    tutorialProgress?.readEntry(id, state.chapter);
     openEncyclopedia(id, true);
     return true;
   }
@@ -998,6 +1052,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       withArtwork(currentArtwork(story, next), () => {
         resetGoalView(); cancelGesture('checkpoint'); clearCreationLabels();
         encyclopediaHistory.latestResult = undefined;
+        chapterLesson = undefined; helpAttempts = 0;
         state = next; itemOrder = []; editedSnapshot = false; storyStarted = true;
         closeDialog(); render(true, true, true); rememberInteraction(); save();
       });
@@ -1071,13 +1126,16 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       inputTrace?.record('commit:applied',{action});
       const born = action.type === 'combine' ? Object.keys(state.tokens).find(id => !before.tokens[id]) : undefined;
       if (action.type === 'combine') {
+        openingCombinations = Math.min(2, openingCombinations + 1);
+        helpAttempts = 0;
         combinationHaptic();
         // Fitting a slot updates an existing compound. Its new reading can qualify too.
         encyclopediaHistory.latestResult = born ?? recipeFor(story, before, action)?.result.id;
         if (before.chapter === 0) tutorialProgress?.finish('dragDone');
       }
       if (completesHotspotTutorial(action)) tutorialProgress?.finish('hotspotDone');
-      if (previous !== state.chapter) clearCreationLabels();
+      if (action.type === 'advance') tutorialProgress?.passedChapter(previous);
+      if (previous !== state.chapter) { chapterLesson = undefined; clearCreationLabels(); }
       if (born) announceCreation(born);
       closeDialog();
       if (action.type === 'advance' && previous !== state.chapter && !reducedMotion.matches && !document.hidden) {
@@ -1188,7 +1246,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function renderLanding() {
     const bg = story.cover ?? background(story, 0);
     frameControls(imageGeometry(bg));
-    reconcile(surface, `<div class="viewport story-landing">${worldHTML([{chapter: 0, image: bg, content: '', label: `${story.title} opening scene`}])}</div><button class="story-start" data-command="start-story">Start</button>`);
+    reconcile(surface, `<div class="viewport story-landing">${worldHTML([{chapter: 0, image: bg, content: '', label: `${story.title} opening scene`}])}</div><button class="story-start" data-command="start-story">Start</button>${helpLink}`);
     setScroll(0); updateEditingIndicators();
   }
   function beginStory() {
@@ -1206,6 +1264,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       resetGoalView(); closeDialog(); cancelGesture('restart-story'); feedback.clear(); clearCreationLabels();
       storyStarted = true; state = next; chapterSession = captureChapter(state); itemOrder = []; editedSnapshot = false;
       encyclopediaHistory = {}; encyclopediaScroll = 0;
+      chapterLesson = undefined; helpAttempts = 0; openingCombinations = 0;
       tutorialProgress?.reset();
       if (legacySaveKey) saveProgress(() => localStorage.removeItem(legacySaveKey!), showSaveError);
       render(true); showChapterEntry(); rememberInteraction(); save();
@@ -1216,7 +1275,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const next = structuredClone(chapterSession.entry);
     withArtwork(currentArtwork(story, next), () => {
       encyclopediaHistory.latestResult = undefined;
-      clearCreationLabels(); resetGoalView(); closeDialog(); state = next;
+      helpAttempts = 0; clearCreationLabels(); resetGoalView(); closeDialog(); state = next;
       itemOrder = restoreItemOrder(Object.keys(state.tokens), chapterSession.itemOrder);
       if (editedSnapshot) state.actions = [];
       chapterSession = captureChapter(state, itemOrder);
@@ -1449,6 +1508,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   app.addEventListener('pointerdown',e=>{
     if (leaving || chapterSlide || !committed || (!entranceSettled && !starting)) return;
     tutorialOverlay.modality(e.pointerType);
+    mouseInput = e.pointerType === 'mouse';
     const el=(e.target as Element).closest<HTMLElement>('[data-item],[data-hotspot]');
     if (boardPress && boardPress.id !== e.pointerId) { endBoard(undefined, true); return; }
     const kind = dialogContext?.kind;
@@ -1608,7 +1668,16 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     });
     if(!document.querySelector('dialog')&&state.tokens[d.id]?.status==='available')feedback.release(d.id,false);else feedback.clear();
   }
-  document.addEventListener('pointerup',e=>{endBoard(e);endDrag(e);updateTutorial();}, {signal});document.addEventListener('pointercancel',e=>{endBoard(e,true);endDrag(e,true);updateTutorial();}, {signal});
+  document.addEventListener('pointerup', e => {
+    const boardGesture = drag?.pointer === e.pointerId || hotspotPress?.pointer === e.pointerId ||
+      boardPress?.id === e.pointerId || (e.target instanceof Element && surface.contains(e.target) && e.target.closest('[data-command="story"]'));
+    if (boardGesture && e.isPrimary && e.button === 0 && storyStarted && state.chapter === 0 &&
+        !pendingArtwork && !dialogContext && !state.completed && openingCombinations < 2) {
+      helpAttempts = Math.min(5, helpAttempts + 1);
+      save();
+    }
+    endBoard(e); endDrag(e); updateTutorial();
+  }, {signal});document.addEventListener('pointercancel',e=>{endBoard(e,true);endDrag(e,true);updateTutorial();}, {signal});
   function cancelGesture(reason:string){inputTrace?.record('gesture:cancel',{reason});endBoard(undefined,true);if(hotspotPress){const pointer=hotspotPress.pointer;hotspotPress=undefined;releaseCapture(pointer);feedback.clear();}if(drag){const d=drag;drag=undefined;d.edgeScroll?.stop();releaseCapture(d.pointer);finishCarryMotion(d);restoreGestureTile(d);feedback.clear();}updateTutorial();}
   window.addEventListener('blur',()=>{cancelGesture('window-blur');feedback.clear();}, {signal});
   document.addEventListener('visibilitychange', () => {
@@ -1655,7 +1724,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if(command==='retry'){void start();return;}
     if(command==='debug'){toggleDebugPanel();return;}
     flushPreview();
-    if(command==='start-story')beginStory();
+    if(command==='how-to-play')openHelp();
+    else if(command==='start-story')beginStory();
     else if(command==='dismiss')commit({type:'dismiss'});
     else if(command==='advance')commit({type:'advance'});
     else if(command==='close')dismissReading();
@@ -1664,8 +1734,13 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     else if(command==='reset-story')restartStory();
     else if(command==='reset-chapter')restartChapter();
     else if(command==='story'){goalPulses.resetCounter();tutorialProgress?.finish('goalsDone');reopenChapter();}
+    else if(command==='encyclopedia-help')openEncyclopedia(howToPlayEntry,true);
     else if(command==='encyclopedia')openEncyclopedia();
-    else if(command==='encyclopedia-read')openEncyclopedia(target.dataset.reading!,true);
+    else if(command==='encyclopedia-read') {
+      const item = target.dataset.reading!;
+      if (item !== howToPlayEntry && tutorialProgress?.completion.encyclopediaDone) tutorialProgress.readEntry(item, state.chapter);
+      openEncyclopedia(item, true);
+    }
     else if(command==='encyclopedia-back')backToEncyclopediaIndex();
   });
   window.addEventListener('resize',()=>{cancelGesture('window-resize');if(state && !starting && !loadFailed && !dialogContext)render();}, {signal});
@@ -1731,7 +1806,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     },
     setEntryOverlay(inert: boolean) { dialogLayer.inert = inert; },
     dispose() {
-      lifecycle.abort(); gameResize.disconnect();
+      lifecycle.abort(); helpDialog?.close(); gameResize.disconnect();
       finishChapterSlide(false);
       cancelGesture('leave-story'); cancelArtworkWait(); closeDialog();
       clearTimeout(previewTimer); clearCreationLabels(); resetGoalView();

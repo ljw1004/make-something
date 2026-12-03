@@ -75,8 +75,8 @@
   12%{opacity:.85;transform:scale(.3);animation-timing-function:cubic-bezier(0,0,.2,1)}
   31%,100%{opacity:0;transform:scale(1)}
 }
-.tutorial-overlay[data-tutorial="encyclopedia"] .tutorial-pointer{animation-name:tutorial-double-tap}
-.tutorial-overlay[data-tutorial="encyclopedia"] .tutorial-ripple{animation-name:tutorial-double-ripple}
+.tutorial-overlay[data-tutorial^="encyclopedia"] .tutorial-pointer{animation-name:tutorial-double-tap}
+.tutorial-overlay[data-tutorial^="encyclopedia"] .tutorial-ripple{animation-name:tutorial-double-ripple}
 /* The two contacts land 234ms apart, within the item's double-tap window. */
 @keyframes tutorial-double-tap{
   0%{opacity:0;transform:scale(1.08)}

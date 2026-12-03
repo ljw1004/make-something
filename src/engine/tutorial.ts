@@ -66,6 +66,6 @@ export function hotspotTutorials(story: Story, state: State, preferred?: string)
 }
 
 /** Call only for accepted actions (including accepted actions restored from a save). */
-export function completesHotspotTutorial(action: Action): boolean {
+export function completesHotspotTutorial(action: Action): action is Extract<Action, {type:'combine'}> & {b:string; hotspot:string} {
   return action.type === 'combine' && !!action.b && !!action.hotspot;
 }

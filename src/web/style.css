@@ -30,7 +30,8 @@ button,select{font:inherit;color:inherit}button{cursor:pointer}
 /* Focus is invisible throughout the player; gameplay feedback has its own states. */
 :where(#app, #app *, #catalogue-app, #catalogue-app *, .mobile-debug, .mobile-debug *):focus{outline:none}
 #app,#catalogue-app{height:100dvh;position:relative;overflow:hidden;container:game / size}
-#app{--goal-font-size:clamp(1rem,3.9cqw,1.125rem)}
+/* Gameplay measures --frame-width; carousel text queries its artwork frame directly. */
+#app,#catalogue-app{--goal-font-size:clamp(1rem,calc(var(--frame-width,100cqw) * .039),1.125rem)}
 /* The world is the whole viewport; the HUD never takes layout height. */
 .viewport{overflow-anchor:none;position:absolute;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none}
 .viewport.chapter-motion:not(.chapter-carry){clip-path:inset(0 var(--chapter-motion-inset))}
@@ -233,6 +234,7 @@ dialog button,dialog select{min-height:44px}
 .chapter-actions.icons-only :is(.recovery-action,.popup-home) svg{width:20px;height:20px}
 .chapter-actions.icons-only .chapter-book-icon .open-book{width:22px;height:20px}
 .chapter-actions.icons-only .popup-action-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.chapter-help-icon{width:20px;height:20px}
 .popup-action-icon{display:grid;place-items:center;flex:none}
 .chapter-book-icon .open-book{width:20px;height:18px;filter:saturate(.45)}
 :is(.recovery-action,.popup-home) svg{width:16px;height:16px;flex:none}
@@ -285,6 +287,7 @@ dialog button,dialog select{min-height:44px}
 .encyclopedia-chapter:first-child h2{margin-top:0}
 .encyclopedia-chapter ul{padding:0 0 0 16px;margin:0;list-style:none}
 .encyclopedia-list a{display:block;color:inherit;text-decoration:none;overflow-wrap:anywhere;min-height:28px;padding:3px 4px;font-size:14px;line-height:22px;border-radius:2px}
+.encyclopedia-list > a{padding-inline-start:0}
 .encyclopedia-list a:hover{text-decoration:underline;text-underline-offset:3px}
 .encyclopedia-list a[aria-current]{background:#f3eddf;color:#4d3b18}
 .encyclopedia-detail{display:flex;flex-direction:column}
@@ -356,7 +359,6 @@ body:has(> #catalogue-app){background:#000}
   --carousel-action-weight: 400;
   --carousel-action-shadow: none;
   --carousel-action-icon-size: 1.05em;
-  --carousel-abstract-size: clamp(12px, 1.75cqh, 16px);
   --carousel-abstract-weight: 400;
   --carousel-dot-glow: 0 0 5px #000d;
   --carousel-bar-top: 47%;
@@ -395,7 +397,7 @@ body:has(> #catalogue-app){background:#000}
   mask-image:linear-gradient(transparent,#000 8px,#000 calc(100% - 3px),transparent),
     linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent);
 }
-:is(.carousel-description,.carousel-footer a){color:#fff;font-size:var(--carousel-abstract-size)}
+:is(.carousel-description,.carousel-footer a){color:#fff;font-size:var(--goal-font-size)}
 .carousel-slide[data-ink="dark"] :is(.carousel-description,.carousel-footer a){color:#000}
 .carousel-bar {
   position:relative;flex:none;margin-inline:var(--carousel-bar-inset);

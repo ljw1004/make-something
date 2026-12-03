@@ -11,8 +11,8 @@ interface Swipe {
   distance: number;
   origin: DOMMatrixReadOnly;
   axis?: 'X' | 'Y';
-  canScrollUp: boolean;
-  canScrollDown: boolean;
+  dismissUp: boolean;
+  dismissDown: boolean;
 }
 
 // A paragraph's box spans the paper even when its line contains only a word.
@@ -31,7 +31,7 @@ function hitsText(target: Element, event: PointerEvent) {
 }
 
 function verticalDismissal(swipe: Swipe, dy: number) {
-  return swipe.page === 'popup' && (dy > 0 ? !swipe.canScrollUp : !swipe.canScrollDown);
+  return dy > 0 ? swipe.dismissDown : swipe.dismissUp;
 }
 
 /** Swipe to dismiss a reading or turn an encyclopedia page. */
@@ -42,7 +42,7 @@ export class ReadingSwipe {
   private reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   constructor(private root: HTMLElement, private page: () => ReadingView | undefined,
-    private turn: (detail: boolean) => void, private close: () => void, signal?: AbortSignal) {
+    private turn: (detail: boolean) => void, private close: () => void, signal?: AbortSignal, private popupCard?: HTMLElement) {
     document.addEventListener('pointerdown', event => {
       if (this.swipe && event.pointerId !== this.swipe.pointer) { this.cancel(); return; }
       if (event.isPrimary) this.suppressClick = false;
@@ -114,18 +114,20 @@ export class ReadingSwipe {
       // Keep empty space between and beside lines from starting a selection.
       event.preventDefault();
     }
-    const track = target.closest<HTMLElement>(page === 'popup' ? 'dialog' : '.encyclopedia-track');
+    const track = this.popupCard ?? target.closest<HTMLElement>(page === 'popup' ? 'dialog' : '.encyclopedia-track');
     if (!track) return;
     const scale = previewScale(this.root);
     const distance = page === 'popup' ? layoutRect(track, scale).width
       : layoutRect(track.querySelector('.encyclopedia-detail')!, scale).left - layoutRect(track.querySelector('.encyclopedia-index')!, scale).left;
-    const scroller = !mouse && page === 'popup' ? target.closest<HTMLElement>('.chapter-popup .reading-text') ?? track : undefined;
+    // A standalone card reserves its vertical gestures for scrolling, even at the edge.
+    const vertical = page === 'popup' && !this.popupCard?.contains(target);
+    const scroller = !mouse && vertical && track.contains(target) ? target.closest<HTMLElement>('.chapter-popup .reading-text') ?? track : undefined;
     this.swipe = {
       pointer: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp,
       page, track, distance,
       origin: new DOMMatrixReadOnly(getComputedStyle(track).transform),
-      canScrollUp: !!scroller && scroller.scrollTop > 1,
-      canScrollDown: !!scroller && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1,
+      dismissDown: vertical && (!scroller || scroller.scrollTop <= 1),
+      dismissUp: vertical && (!scroller || scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1),
     };
   };
 

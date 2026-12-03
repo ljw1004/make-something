@@ -120,7 +120,7 @@ These are unaccepted possibilities. Apply the [worthwhile-hook requirement](../d
 
 ## Contextual onboarding evaluation
 
-Evaluate the [contextual tutorials](../docs/ux.md#contextual-tutorials) with fresh players: do they drag onto the demonstrated target rather than tap or wait for autoplay, and does the contact-ring goals cue invite a deliberate tap? The [tutorial research notes](../notes.md#31-october-2026--contextual-tutorial-research) retain sources and evidence limits. Browser interaction checks cannot establish comprehension or enjoyment; native-device and human validation remain pending.
+Evaluate the [contextual tutorials](../docs/ux.md#contextual-tutorials) with fresh players: do they drag onto the demonstrated target rather than tap or wait for autoplay, and does the contact-ring goals cue invite a deliberate tap? The [tutorial research notes](../notes.md#31-october-2026--contextual-tutorial-research) retain sources and evidence limits. Browser interaction checks cannot establish comprehension or enjoyment; native-device and human validation remain pending. A [screenshot-based Creation pilot](../notes.md#2-december-2026--creation-first-visit-pilot) records the participant instructions, observed choices and limits for future comparisons.
 
 ## Mechanic hypotheses beyond the current format
 

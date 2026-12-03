@@ -16,9 +16,13 @@ Try making things.
 
   The first discovery.
 
+  ---
+
 - E
 
   Another discovery.
+
+  ---
 
 **Combinations**
 - A [preserve] + B [preserve] -> C (tutorial)
@@ -27,8 +31,11 @@ Try making things.
 Keep exploring.
 **Goals**
 - Make F -- F
+**Items**
+- Practice
 **Combinations**
 - C [preserve] + G [preserve] -> F
+- G [preserve] + Practice -> Practice result
 `;
 
 async function open(page: Page, text = story) {
@@ -47,6 +54,11 @@ async function drag(page: Page, from: Locator, to: Locator) {
   await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, {steps: 5}); await page.mouse.up();
 }
 const combine = (page: Page, a: string, b: string) => drag(page, tile(page, a), tile(page, b));
+async function firstCombinationInSecond(page: Page) {
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await tile(page, 'G').dragTo(tile(page, 'Practice'));
+  await expect(tile(page, 'Practice result')).toBeVisible();
+}
 const creationSunPoint = {x: 197, y: 312.5};
 const creationStarPoint = {x: 110.375, y: 203.75};
 const creationAsteroidPoint = {x: 281.625, y: 203.75};
@@ -397,8 +409,7 @@ test('any combination completes dragging; lessons survive chapter restart and re
   await expect(tile(page, 'E')).toHaveCount(1); await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.reload(); await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
-  await expect(cue(page, 'goals')).toBeVisible();
-  await expect(cue(page, 'goals').locator('.tutorial-label')).toHaveText('Click for chapter instructions');
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Read this chapter'}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Restart chapter'}).click();
@@ -413,8 +424,11 @@ test('any combination completes dragging; lessons survive chapter restart and re
 
 for (const reducedMotion of ['no-preference','reduce'] as const) test(`goals retain their backing and contrast during pickup and dragging (${reducedMotion})`, async ({page}) => {
   await page.emulateMedia({reducedMotion});
-  await open(page); await combine(page, 'A', 'B');
+  await open(page, story.replace('- Make E -- E\n', '').replace('Keep exploring.', 'Keep exploring.\n**Items**\n- Plain tool')); await combine(page, 'A', 'B');
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await page.getByRole('button', {name:'Continue story'}).click();
+  await page.getByRole('button', {name:'Begin', exact:true}).click();
+  await firstCombinationInSecond(page);
   await expect(cue(page, 'goals')).toBeVisible();
   const goal = page.locator('.objective-line').first();
   await expect.poll(() => goal.evaluate(element => element.getAnimations().some(a => a.id === 'goal-pulse'))).toBe(false);
@@ -428,12 +442,12 @@ for (const reducedMotion of ['no-preference','reduce'] as const) test(`goals ret
     return {background: style.backgroundColor, color: style.color, shadow: style.boxShadow,
       opacity: style.opacity, dockOpacity: getComputedStyle(element.closest('.hud-stack')!).opacity};
   });
-  const before = await appearance(), box = (await tile(page, 'A').boundingBox())!;
+  const before = await appearance(), box = (await tile(page, 'Plain tool').boundingBox())!;
   await page.mouse.move(box.x + 15, box.y + 15); await page.mouse.down();
   await expect(page.locator('.tutorial-gesture')).toBeHidden();
   expect(await appearance()).toEqual(before);
-  await page.mouse.move(box.x + 15, box.y + 100, {steps: 4});
-  await expect(tile(page, 'A')).toHaveClass(/dragging/);
+  await page.mouse.move(50, 140, {steps: 4});
+  await expect(tile(page, 'Plain tool')).toHaveClass(/dragging/);
   expect(await appearance()).toEqual(before);
   await page.mouse.up();
   // A release redraw can restart the tutorial cycle; compare the same phase.
@@ -466,23 +480,27 @@ test('early goals clicks count, and confirmed story restart from chapter one cle
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await expect(cue(page, 'drag')).toBeVisible();
   await combine(page, 'A', 'B'); await page.getByRole('button', {name: 'Continue', exact: true}).click();
-  await expect(cue(page, 'goals')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
 });
 
 test('goals lesson waits for a later chapter when the first combination completes the opening chapter', async ({page}) => {
-  await open(page, story.replace('- Make E -- E\n', ''));
+  await open(page, story.replace('- Make E -- E\n', '').replace('- Practice\n', '- Practice\n- Practice result\n\n  ---\n\n  An encyclopedia entry.\n\n'));
   await combine(page, 'A', 'B'); await page.getByRole('button', {name: 'Continue', exact: true}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Continue story'}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await page.reload();
+  await firstCombinationInSecond(page);
+  await expect(tile(page, 'Practice result').locator('.reading-indicator')).toHaveCount(1);
   await expect(cue(page, 'goals')).toBeVisible();
 });
 
 test('touch Start selects a contact ring and a real touch drag remains unobstructed; reduced motion stays static', async ({browser}) => {
   const context = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
   const page = await context.newPage();
-  await page.route('**/tutorial-one/story.md', route => route.fulfill({contentType: 'text/markdown', body: story}));
+  await page.route('**/tutorial-one/story.md', route => route.fulfill({contentType: 'text/markdown', body: story.replace('- Make E -- E\n', '')}));
   await page.goto('/index.html?story=tutorial-one/story.md');
   await page.getByRole('button', {name: 'Start', exact: true}).tap();
   await page.getByRole('button', {name: 'Begin', exact: true}).tap();
@@ -501,15 +519,20 @@ test('touch Start selects a contact ring and a real touch drag remains unobstruc
   await session.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
   await expect(tile(page, 'C')).toHaveCount(1);
   await page.getByRole('button', {name: 'Continue', exact: true}).tap();
+  await page.getByRole('button', {name:'Continue story'}).tap();
+  await expect(page.locator('.game-surface')).not.toHaveClass(/chapter-sliding/);
+  await page.getByRole('button', {name:'Begin',exact:true}).tap();
+  await firstCombinationInSecond(page);
+  await page.touchscreen.tap(2, 2);
   const label = cue(page, 'goals').locator('.tutorial-label');
-  await expect(label).toHaveText('Tap for chapter instructions');
+  await expect(label).toHaveText('Tap to re-read chapter introduction');
   await expect(label).toBeVisible();
   const gesture = (await page.locator('.tutorial-gesture').boundingBox())!, bounds = (await label.boundingBox())!;
   expect(bounds.y + bounds.height).toBeCloseTo(gesture.y - 26, 0);
   await page.mouse.click(2, 2);
-  await expect(label).toHaveText('Click for chapter instructions');
+  await expect(label).toHaveText('Click to re-read chapter introduction');
   await page.touchscreen.tap(2, 2);
-  await expect(label).toHaveText('Tap for chapter instructions');
+  await expect(label).toHaveText('Tap to re-read chapter introduction');
   await page.emulateMedia({reducedMotion: 'reduce'});
   await expect(page.locator('.tutorial-gesture')).toBeHidden();
   await expect(page.locator('.tutorial-arrow')).toBeHidden();
@@ -531,12 +554,13 @@ test('keyboard Start, old saves and changed manuscripts preserve evidence withou
   await combine(page, 'A', 'B'); await page.getByRole('button', {name: 'Continue', exact: true}).click();
   // Emulate a pre-tutorial save: only the actual game actions remain.
   await page.evaluate(() => { for (const key of Object.keys(localStorage)) if (key.startsWith('combination-tutorial-')) localStorage.removeItem(key); });
-  await page.reload(); await expect(cue(page, 'goals')).toBeVisible();
+  await page.reload(); await expect(page.locator('.tutorial-overlay')).toBeHidden();
   text = story.replace('Try making things.', 'Try combining the things here.');
-  await page.reload(); await expect(cue(page, 'goals')).toBeVisible();
+  await page.reload(); await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await jumpToChapter(page, 'Second', true); await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await page.evaluate(() => { for (const key of Object.keys(localStorage)) if (key.startsWith('combination-tutorial-')) localStorage.removeItem(key); });
-  await page.reload(); await expect(cue(page, 'goals')).toBeVisible();
+  await page.reload(); await firstCombinationInSecond(page);
+  await expect(cue(page, 'goals')).toBeVisible();
   expect(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('combination-tutorial-v1:') || key.startsWith('combination-tutorial-drag-v2:')))).toBe(false);
 });
 
@@ -551,7 +575,7 @@ test('a tutorial-only storage failure remains visible after a successful game sa
   await open(page); await combine(page, 'A', 'B');
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
   await expect(page.locator('.save-alert')).toContainText('Tutorial progress could not be saved');
-  await expect(cue(page, 'goals')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
 });
 
 test('carousel arrivals share advanced tutorials; direct entry and restart stay story-scoped', async ({page}) => {
@@ -572,7 +596,7 @@ test('carousel arrivals share advanced tutorials; direct entry and restart stay 
   };
   await openCarousel('Cookbook');
   await combineOpening();
-  await expect(cue(page, 'goals')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await button('Read this chapter').click();
   await page.getByRole('link', {name:'Home',exact:true}).click();
 
@@ -587,7 +611,7 @@ test('carousel arrivals share advanced tutorials; direct entry and restart stay 
   await page.goto('/index.html?story=stories/mars/mars.md');
   await expect(tile(page, 'C')).toBeVisible();
   await expect(cue(page, 'drag')).toBeHidden();
-  await expect(cue(page, 'goals')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await button('Read this chapter').click();
   await button('Restart chapter').click();
   await button('Begin').click();
@@ -634,4 +658,159 @@ Keep exploring.
   await expect(tile(page, 'F')).toBeVisible();
   expect(await page.evaluate(() => Object.keys(localStorage)
     .some(key => key.startsWith('combination-tutorial-drag-v2:')))).toBe(false);
+});
+
+test('each five unfinished gestures offer help, waiting for an open reading and continuing across reloads', async ({page}) => {
+  await open(page);
+  const help = page.getByRole('dialog', {name:'How to play'});
+  for (let n = 0; n < 4; n++) await page.mouse.click(12, 80);
+  await expect(help).toHaveCount(0);
+  await page.getByRole('button', {name:'Read this chapter'}).click();
+  await expect(help).toHaveCount(0);
+  await page.getByRole('button', {name:'Close', exact:true}).click();
+  await expect(help).toBeVisible();
+  await expect(help.getByText(/double-click/)).toBeVisible();
+  await page.mouse.click(12, 80);
+  await expect(help).toHaveCount(0);
+  await tile(page, 'A').click();
+  await page.reload();
+  await expect(tile(page, 'A')).toBeVisible();
+  for (let n = 0; n < 3; n++) await page.mouse.click(12, 80);
+  await expect(help).toHaveCount(0);
+  await page.mouse.click(12, 80);
+  await expect(help).toBeVisible();
+});
+
+test('a successful fifth gesture resets the count and the second window can still offer help', async ({page}) => {
+  await open(page);
+  const help = page.getByRole('dialog', {name:'How to play'});
+  for (let n = 0; n < 4; n++) await page.mouse.click(12, 80);
+  await combine(page, 'A', 'B');
+  await page.getByRole('button', {name:'Continue', exact:true}).click();
+  for (let n = 0; n < 4; n++) await page.mouse.click(12, 80);
+  await expect(help).toHaveCount(0);
+  await page.mouse.click(12, 80);
+  await expect(help).toBeVisible();
+  await help.getByRole('button', {name:'Close'}).click();
+  for (let n = 0; n < 5; n++) await tile(page, 'A').click();
+  await expect(help).toBeVisible();
+  await help.getByRole('button', {name:'Close'}).click();
+  await combine(page, 'A', 'D');
+  await page.getByRole('button', {name:'Continue', exact:true}).click();
+  for (let n = 0; n < 6; n++) await page.mouse.click(12, 80);
+  await expect(help).toHaveCount(0);
+});
+
+test('the next chapter reevaluates its lesson even when the previous lesson was ignored', async ({page}) => {
+  const text = story.replace('- Make E -- E\n', '') + `
+## Third
+Keep exploring.
+**Goals**
+- Make H -- H
+**Items**
+- Extra
+- Bookmarked item
+
+  ---
+
+  Its encyclopedia entry.
+
+**Combinations**
+- F [preserve] + Extra -> Bookmarked item
+- F + Bookmarked item -> H
+`;
+  await open(page, text);
+  await combine(page, 'A', 'B');
+  await page.getByRole('button', {name:'Continue', exact:true}).click();
+  const advance = async () => {
+    await page.getByRole('button', {name:'Continue story'}).click();
+    await page.getByRole('button', {name:'Begin', exact:true}).click();
+  };
+  await advance();
+  await firstCombinationInSecond(page);
+  await expect(cue(page, 'goals')).toBeVisible();
+  await combine(page, 'C', 'G');
+  await advance();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await tile(page, 'F').dragTo(tile(page, 'Extra'));
+  await expect(cue(page, 'encyclopedia')).toBeVisible();
+  await tile(page, 'Bookmarked item').dblclick();
+  const helpLink = page.locator('.encyclopedia-list').getByRole('link', {name:'How to play'});
+  // Expose the index on a single-page display.
+  await page.getByRole('button', {name:'Index', exact:true}).click();
+  await helpLink.click();
+  const detail = page.locator('.encyclopedia-detail');
+  await expect(detail.getByText('How to play', {exact:true})).toBeVisible();
+  await expect(detail.locator('.help-demo img')).toHaveCount(3);
+  await detail.getByRole('button', {name:'Index', exact:true}).click();
+  await expect(helpLink).toBeFocused();
+
+  await page.setViewportSize({width:1100, height:700});
+  await expect(detail).toHaveAttribute('aria-hidden', 'false');
+  const chapter = page.locator('.encyclopedia-chapter h2').first();
+  expect((await helpLink.boundingBox())!.x).toBeCloseTo((await chapter.boundingBox())!.x);
+  const other = page.getByRole('link', {name:'Bookmarked item', exact:true});
+  await expect(helpLink).toHaveCSS('font-family', await other.evaluate(el => getComputedStyle(el).fontFamily));
+  await other.click();
+  await helpLink.click();
+  await expect(helpLink).toHaveAttribute('aria-current', 'true');
+  await expect(detail.getByText('How to play', {exact:true})).toBeVisible();
+  expect((await detail.boundingBox())!.x).toBeGreaterThan((await helpLink.boundingBox())!.x);
+  await detail.locator('.help-demo img').evaluateAll(images => Promise.all(images.map(img => (img as HTMLImageElement).decode())));
+  await page.getByRole('button', {name:'Close', exact:true}).click();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+});
+
+test('the encyclopedia reminder waits a played chapter, survives reload and teaches on a different creation', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const chapters = ['First', 'Second', 'Third', 'Fourth'].map((title, i) => `
+## ${title}
+Explore.
+**Goals**
+- Finish -- Result ${i}
+**Items**
+- Reading ${i}
+
+  ---
+
+  An entry for chapter ${i}.
+
+**Combinations**
+- Ingredient ${i} + Tool ${i} [preserve] -> Reading ${i}${i === 0 ? ' (tutorial)' : ''}
+- Reading ${i} + Tool ${i} -> Result ${i}
+`);
+  await open(page, '# Four chapters\n' + chapters.join('\n'));
+  const button = (name: string) => page.getByRole('button', {name, exact:true});
+  const makeReading = (i: number) => tile(page, 'Ingredient ' + i).dragTo(tile(page, 'Tool ' + i));
+  const finish = async (i: number) => {
+    await tile(page, 'Reading ' + i).dragTo(tile(page, 'Tool ' + i));
+    await button('Continue story').click();
+    await button('Begin').click();
+  };
+  await button('Read this chapter').click();
+  await button('Close').click();
+  await makeReading(0);
+  await finish(0);
+  await makeReading(1);
+  await expect(cue(page, 'encyclopedia')).toBeVisible();
+  await tile(page, 'Reading 1').dblclick();
+  await button('Close').click();
+  await tile(page, 'Reading 1').dblclick();
+  await button('Close').click();
+  await finish(1);
+  await makeReading(2);
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await finish(2);
+  await page.reload();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await makeReading(3);
+  const reminder = cue(page, 'encyclopedia-reminder');
+  await expect(reminder).toBeVisible();
+  await expect(reminder.locator('.tutorial-label')).toHaveText('Remember: double-click for encyclopedia');
+  await page.reload();
+  await expect(reminder).toBeVisible();
+  await tile(page, 'Reading 3').dblclick();
+  await button('Close').click();
+  await page.reload();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
 });

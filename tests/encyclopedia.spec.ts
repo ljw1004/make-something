@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openDebugPanel } from './debug-helpers.ts';
+import { jumpToChapter, openDebugPanel } from './debug-helpers.ts';
 
 const manuscript = `# Library fixture
 ## Workshop
@@ -38,12 +38,19 @@ async function openFixture(page: Page, text = manuscript) {
   await page.getByRole('button', { name: 'Begin', exact: true }).click();
 }
 
+async function openAfterTwoCombinations(page: Page, text: string) {
+  await openFixture(page, text + '- Grain [preserve] + Tool [preserve] -> First practice result\n- First practice result + Tool [preserve] -> Second practice result\n');
+  const tool = page.locator('[data-item="name:Tool"]');
+  await page.locator('[data-item="name:Grain"]').dragTo(tool);
+  await page.locator('[data-item="name:First practice result"]').dragTo(tool);
+}
+
 for (const variant of [
   {name: 'split', popup: 'Freshly milled.', entry: 'A longer explanation with a [source](https://example.com/flour).'},
   {name: 'encyclopedia only', popup: '', entry: 'A longer explanation with a [source](https://example.com/flour).'},
   {name: 'popup only', popup: 'Freshly milled.', entry: ''},
 ]) {
-  test(`${variant.name} wonders keep creation, rereading and encyclopedia unlock independent`, async ({page}) => {
+  test(`${variant.name} wonders keep creation, rereading and access to Help independent`, async ({page}) => {
     const reading = `${variant.popup}\n\n---\n\n${variant.entry}`.split('\n').join('\n  ');
     await openFixture(page, manuscript.replace('A flour explanation.', reading));
     await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
@@ -60,22 +67,12 @@ for (const variant of [
     }
     await expect(flour.locator('.reading-indicator')).toHaveCount(variant.entry ? 1 : 0);
     const instruction = page.locator('[data-tutorial="encyclopedia"] .tutorial-label');
-    if (variant.entry) {
-      await expect(flour).toHaveAccessibleDescription('Double-click for encyclopedia');
-      await expect(instruction).toBeVisible();
-      await expect(page.locator('.tutorial-pointer')).toHaveCSS('animation-name', 'tutorial-double-tap');
-      await expect(page.locator('.tutorial-ripple')).toHaveCSS('animation-name', 'tutorial-double-ripple');
-      await page.getByRole('button', {name: 'Read this chapter'}).click();
-      await expect(instruction).toBeHidden();
-      await page.getByRole('button', {name: 'Close', exact: true}).click();
-      await expect(instruction).toBeVisible();
-      await expect(flour).toHaveAccessibleDescription('Double-click for encyclopedia');
-    } else await expect(instruction).toBeHidden();
+    await expect(instruction).toBeHidden();
     await flour.dblclick();
     if (variant.entry) {
       await expect(page.locator('.encyclopedia-reading')).toHaveText('A longer explanation with a source.');
       await expect(page.locator('.encyclopedia-reading a')).toHaveAttribute('href', 'https://example.com/flour');
-      await expect(page.locator('.encyclopedia-list a')).toHaveText(['Grain', 'Stone', 'Flour']);
+      await expect(page.locator('.encyclopedia-list a')).toHaveText(['How to play', 'Grain', 'Stone', 'Flour']);
       await page.getByRole('button', {name: 'Close', exact: true}).click();
       await expect(instruction).toBeHidden();
     } else {
@@ -84,16 +81,22 @@ for (const variant of [
     await page.reload();
     await expect(page.locator('dialog')).toHaveCount(0);
     await page.getByRole('button', {name: 'Read this chapter'}).click();
-    await expect(page.getByRole('button', {name: 'Encyclopedia', exact: true})).toHaveCount(variant.entry ? 1 : 0);
+    await expect(page.getByRole('button', {name: 'Help', exact: true})).toBeVisible();
   });
 }
 
 test('an unfinished encyclopedia cue survives reload with reduced motion and a direct reading completes it', async ({ page }) => {
   await page.setViewportSize({width: 320, height: 600});
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await openFixture(page, manuscript.replace('A flour explanation.', '---\n\n  Milling separates the bran.'));
-  await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
+  await openFixture(page, manuscript.replace('## Workshop', '## Arrival\nArrive.\n**Goals**\n- Arrive -- Ready\n**Combinations**\n- A + B -> Ready (tutorial)\n## Workshop'));
+  await jumpToChapter(page, 'Workshop', true);
+  await page.getByRole('button', {name:'Begin',exact:true}).click();
   const label = page.locator('[data-tutorial="encyclopedia"] .tutorial-label');
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
+  await expect(page.locator('dialog.wonder')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await page.getByRole('button', {name:'Continue',exact:true}).click();
   await expect(label).toHaveText('Double-click for encyclopedia');
   await expect(label).toBeVisible();
   await expect(page.locator('.tutorial-gesture')).toBeHidden();
@@ -107,8 +110,41 @@ test('an unfinished encyclopedia cue survives reload with reduced motion and a d
   await page.locator('[data-item="name:Flour"]').dblclick();
   await page.getByRole('button', {name: 'Close', exact: true}).click();
   await page.reload();
-  await expect(page.locator('[data-tutorial="goals"] .tutorial-label')).toBeVisible();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await expect(label).toBeHidden();
+});
+
+test('the goals control changes from Help to Encyclopedia on the second combination across chapters', async ({page}) => {
+  await page.setViewportSize({width:320, height:600});
+  await openFixture(page, `# Unillustrated discoveries
+## Beginning
+Start here.
+**Goals**
+- Make C -- A + B -> C
+## Workshop
+Keep exploring.
+**Goals**
+- Make E -- D + Tool -> E
+**Combinations**
+- C + Stone -> D
+`);
+  const button = (name: string) => page.getByRole('button', {name, exact:true});
+  const item = (name: string) => page.locator(`[data-item="name:${name}"]`);
+  const checkBook = async (label: string) => {
+    await button('Read this chapter').click();
+    await button(label).click();
+    await expect(page.locator('.encyclopedia-detail').getByText('How to play', {exact:true})).toBeVisible();
+    await button('Close').click();
+  };
+  await checkBook('Help');
+  await item('A').dragTo(item('B'));
+  await button('Continue story').click();
+  await button('Begin').click();
+  await page.reload();
+  await checkBook('Help');
+  await item('C').dragTo(item('Stone'));
+  await page.reload();
+  await checkBook('Encyclopedia');
 });
 
 test('only the reopened chapter dismisses on backdrop taps, with a top-right Close and left-aligned recovery', async ({ page }) => {
@@ -126,7 +162,7 @@ test('only the reopened chapter dismisses on backdrop taps, with a top-right Clo
   await goals.click();
   const dialog = page.locator('dialog'), close = page.getByRole('button', { name: 'Close', exact: true });
   await expect(close).toHaveText('×');
-  await expect(page.getByRole('button', { name: 'Encyclopedia', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Help', exact: true })).toBeVisible();
   const popup = (await dialog.boundingBox())!, x = (await close.boundingBox())!;
   expect(x.x).toBeGreaterThan(popup.x + popup.width / 2);
   expect(x.y - popup.y).toBeLessThan(12);
@@ -165,7 +201,7 @@ test('the compact chapter row opens the book through either its icon or label an
   await openFixture(page, text);
   const goals = page.getByRole('button', { name: 'Read this chapter' });
   await goals.click();
-  const book = page.getByRole('button', { name: 'Encyclopedia', exact: true });
+  const book = page.getByRole('button', { name: 'Help', exact: true });
   const label = book.locator('.chapter-book-label');
   const body = page.locator('.chapter-popup .reading-text');
   expect(await body.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
@@ -186,7 +222,7 @@ test('the compact chapter row opens the book through either its icon or label an
   const restartControl = page.getByRole('button', {name:'Restart story', exact:true});
   await expect(restartControl.locator('.popup-action-icon')).toBeVisible();
   await expect(book.locator('.popup-action-icon')).toBeVisible();
-  await page.addStyleTag({content:'.chapter-actions{width:176px}'});
+  await page.addStyleTag({content:'.chapter-actions{width:112px}'});
   await expect(page.locator('.chapter-actions')).toHaveClass(/icons-only/);
   await expect(restartControl.locator('.popup-action-icon')).toBeVisible();
   await expect(book.locator('.popup-action-icon')).toBeVisible();
@@ -195,7 +231,7 @@ test('the compact chapter row opens the book through either its icon or label an
   await book.click();
   await expect(page.getByRole('dialog', {name:'Encyclopedia',exact:true})).toBeVisible();
   await page.getByRole('button', {name:'Close',exact:true}).click();
-  await page.evaluate(() => [...document.querySelectorAll('style')].find(node => node.textContent?.includes('width:176px'))?.remove());
+  await page.evaluate(() => [...document.querySelectorAll('style')].find(node => node.textContent?.includes('width:112px'))?.remove());
   await goals.click();
   await expect(book.locator('.popup-action-icon')).toBeVisible();
   await book.locator('.chapter-book-icon').click();
@@ -218,10 +254,10 @@ test('the compact chapter row opens the book through either its icon or label an
   await expect(page.getByRole('dialog', { name: 'Encyclopedia', exact: true })).toBeVisible();
 });
 
-test('retired discoveries unlock the manual encyclopedia; reading, Index, page-local Close, reload and reset preserve their boundaries', async ({ page }) => {
+test('Help includes retired discoveries in the index; reading, Index, page-local Close, reload and reset preserve their boundaries', async ({ page }) => {
   await openFixture(page);
   await page.getByRole('button', { name: 'Read this chapter' }).click();
-  await expect(page.getByRole('button', { name: 'Encyclopedia', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Help', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
   await expect(page.locator('dialog.wonder .open-book')).toHaveCount(0);
@@ -231,8 +267,10 @@ test('retired discoveries unlock the manual encyclopedia; reading, Index, page-l
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.reload();
   await page.getByRole('button', { name: 'Read this chapter' }).click();
-  await page.getByRole('button', { name: 'Encyclopedia', exact: true }).click();
-  await expect(page.locator('.encyclopedia-list a')).toHaveText(['Grain', 'Stone', 'Flour']);
+  await page.getByRole('button', { name: 'Help', exact: true }).click();
+  await expect(page.locator('.encyclopedia-reading strong')).toHaveText('How to play');
+  await page.getByRole('button', {name:'Index', exact:true}).click();
+  await expect(page.locator('.encyclopedia-list a')).toHaveText(['How to play', 'Grain', 'Stone', 'Flour']);
   await page.getByRole('link', { name: 'Grain', exact: true }).click();
   await expect(page.locator('dialog .reading-text')).toHaveText('A grain explanation.');
   await expect(page.locator('dialog.wonder .open-book')).toHaveCount(0);
@@ -247,10 +285,10 @@ test('retired discoveries unlock the manual encyclopedia; reading, Index, page-l
   await expect(page.locator('dialog button')).toHaveCount(1);
   await page.getByRole('button', { name: 'Begin', exact: true }).click();
   await page.getByRole('button', { name: 'Read this chapter' }).click();
-  await expect(page.getByRole('button', { name: 'Encyclopedia', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Help', exact: true })).toBeVisible();
 });
 
-test('hovered and pressed described items get a book, through drag and lingering release, including below unlock threshold', async ({ page }) => {
+test('hovered and pressed described items get a book, through drag and lingering release', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openFixture(page);
   const grain = page.locator('[data-item="name:Grain"]'), stone = page.locator('[data-item="name:Stone"]');
@@ -282,7 +320,7 @@ test('hovered and pressed described items get a book, through drag and lingering
   await expect(page.locator('.encyclopedia-reading')).toHaveText('A grain explanation.');
   await expect(page.locator('dialog .open-book')).toHaveCount(0);
   await page.getByRole('button', { name: 'Index', exact: true }).click();
-  await expect(page.locator('.encyclopedia-list a')).toHaveText(['Grain', 'Stone']);
+  await expect(page.locator('.encyclopedia-list a')).toHaveText(['How to play', 'Grain', 'Stone']);
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(book).toBeHidden();
 });
@@ -294,7 +332,9 @@ test('long mobile encyclopedia scrolls without horizontal overflow and supports 
   // This deliberately overcrowded inventory is only a long-index fixture.
   await page.getByRole('button', { name: 'Read this chapter' }).focus();
   await page.keyboard.press('Enter');
-  await page.getByRole('button', { name: 'Encyclopedia', exact: true }).click();
+  await page.getByRole('button', { name: 'Help', exact: true }).click();
+  await expect(page.locator('.encyclopedia-reading strong')).toHaveText('How to play');
+  await page.getByRole('button', {name:'Index', exact:true}).click();
   const list = page.locator('.encyclopedia-list');
   expect(await list.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
   await list.evaluate(el => { el.scrollTop = el.scrollHeight; });
@@ -334,7 +374,7 @@ test('long mobile encyclopedia scrolls without horizontal overflow and supports 
   await expect(page.locator('dialog')).toHaveCount(0);
 });
 
-test('touch opens an encyclopedia entry below threshold and dismisses reopened goals through their backdrop', async ({ browser }) => {
+test('touch opens an encyclopedia entry at the start of play and dismisses reopened goals through their backdrop', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   await openFixture(page);
@@ -359,7 +399,7 @@ test('touch opens an encyclopedia entry below threshold and dismisses reopened g
 test('the active page is centered with a facing edge; wide proportions expose both pages', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await openFixture(page, manuscript.replace('- Tool\n', '- Extra\n\n  Extra description.\n\n- Tool\n'));
+  await openAfterTwoCombinations(page, manuscript.replace('- Tool\n', '- Extra\n\n  Extra description.\n\n- Tool\n'));
   await page.getByRole('button', { name: 'Read this chapter' }).click();
   const glyph = page.getByRole('button', { name: 'Encyclopedia', exact: true }).locator('.open-book');
   expect(await glyph.evaluate(el => [getComputedStyle(el).width, getComputedStyle(el).height])).toEqual(['20px', '18px']);
@@ -525,7 +565,7 @@ test('mouse drags turn the book pages and preserve text selection', async ({ pag
 
 test('chapter opening chooses first, previous selection, then latest shown wonder; mobile always opens the index', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 800 });
-  await openFixture(page, manuscript.replace('Finish -- Final', 'Finish -- Unfinished')
+  await openAfterTwoCombinations(page, manuscript.replace('Finish -- Final', 'Finish -- Unfinished')
     .replace('- Tool\n', '- Extra\n\n  Extra description.\n\n- Tool\n')
     .replace('- Final\n', '- Final\n\n  Final explanation.\n\n- Unfinished\n')
     + '- Final [preserve] + Tool [preserve] -> Unfinished\n');
@@ -572,7 +612,7 @@ test('story restart clears wonder history and the previous selection', async ({ 
   await page.setViewportSize({ width: 1000, height: 800 });
   const text = manuscript.replace('- Grain [transform] + Stone [consume] -> Flour', '- Grain [preserve] + Stone [preserve] -> Flour')
     .replace('- Tool\n', '- Extra\n\n  Extra description.\n\n- Tool\n');
-  await openFixture(page, text);
+  await openAfterTwoCombinations(page, text);
   await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.locator('[data-item="name:Stone"]').dblclick();
@@ -590,14 +630,14 @@ test('story restart clears wonder history and the previous selection', async ({ 
   await page.getByRole('button', { name: 'Restart story', exact: true }).click();
   await page.getByRole('button', { name: 'Begin', exact: true }).click();
   await page.getByRole('button', { name: 'Read this chapter' }).click();
-  await page.getByRole('button', { name: 'Encyclopedia', exact: true }).click();
-  await expect(page.locator('.encyclopedia-list [aria-current]')).toHaveText('Grain');
-  await expect(page.locator('.encyclopedia-reading')).toHaveText('A grain explanation.');
+  await page.getByRole('button', { name: 'Help', exact: true }).click();
+  await expect(page.locator('.encyclopedia-list [aria-current]')).toHaveText('How to play');
+  await expect(page.locator('.encyclopedia-reading strong')).toHaveText('How to play');
   const history = await page.evaluate(() => {
     const key = Object.keys(localStorage).find(key => key.startsWith('combination') && JSON.parse(localStorage.getItem(key)!).state);
     return key && JSON.parse(localStorage.getItem(key)!).encyclopedia;
   });
-  expect(history).toEqual({ selected: 'name:Grain' });
+  expect(history).toEqual({ selected: 'how-to-play' });
 });
 
 test('opening a late entry selects it and scrolls the index into view in the spread', async ({ page }) => {
@@ -617,7 +657,7 @@ test('opening a late entry selects it and scrolls the index into view in the spr
   expect(await page.locator('.encyclopedia-pages').evaluate(el => el.scrollLeft)).toBe(0);
 });
 
-test('keyboard activation opens the same entry below threshold; Index and Escape reveal only encountered descriptions', async ({ page }) => {
+test('keyboard activation opens the same entry at the start of play; Index and Escape reveal only encountered descriptions', async ({ page }) => {
   await openFixture(page);
   const grain = page.locator('[data-item="name:Grain"]');
   await grain.focus(); await page.keyboard.press('Enter');
@@ -625,7 +665,7 @@ test('keyboard activation opens the same entry below threshold; Index and Escape
   await expect(page.locator('.encyclopedia-pages')).toHaveClass(/show-detail/);
   await expect(page.locator('.encyclopedia-reading')).toHaveText('A grain explanation.');
   await page.getByRole('button', { name: 'Index', exact: true }).click();
-  await expect(page.locator('.encyclopedia-list a')).toHaveText(['Grain', 'Stone']);
+  await expect(page.locator('.encyclopedia-list a')).toHaveText(['How to play', 'Grain', 'Stone']);
   await expect(page.getByRole('link', { name: 'Grain', exact: true })).toBeFocused();
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(page.locator('dialog')).toHaveCount(0);
@@ -633,7 +673,7 @@ test('keyboard activation opens the same entry below threshold; Index and Escape
   await expect(page.locator('.encyclopedia-pages')).toHaveClass(/show-detail/);
   await page.keyboard.press('Escape');
   await expect(page.locator('.encyclopedia-pages')).not.toHaveClass(/show-detail/);
-  await expect(page.locator('.encyclopedia-list a')).toHaveText(['Grain', 'Stone']);
+  await expect(page.locator('.encyclopedia-list a')).toHaveText(['How to play', 'Grain', 'Stone']);
   await page.keyboard.press('Escape');
   await expect(page.locator('dialog')).toHaveCount(0);
 });

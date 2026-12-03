@@ -1,13 +1,11 @@
 import {layoutRect, previewScale} from './device-preview.ts';
 import {containsPoint} from './hotspot-view.ts';
-import './tutorial.css';
+import {dragContactRadius, tapRippleRadius, tutorialGesture} from './tutorial-gesture.ts';
 
 type Modality = 'mouse' | 'touch' | 'pen' | 'unknown';
-type Cue = {kind: 'drag'; source: HTMLElement; target: HTMLElement}
+export type TutorialCue = {kind: 'drag'; source: HTMLElement; target: HTMLElement}
   | {kind: 'hotspot'; sources: HTMLElement[]; target: HTMLElement; receiver?: HTMLElement}
-  | {kind: 'goals' | 'encyclopedia'; target: HTMLElement};
-const tapRippleRadius = 26;
-const dragContactRadius = 12;
+  | {kind: 'goals' | 'encyclopedia' | 'encyclopedia-reminder'; target: HTMLElement};
 const travelStart = .18;
 const travelDuration = .4;
 const fadeStart = .65;
@@ -15,8 +13,8 @@ const fadeEnd = .78;
 interface Point {x: number; y: number}
 interface Track {ghost: HTMLDivElement; path: SVGPathElement; edging: SVGPathElement; arrow: SVGPathElement}
 const svgNS = 'http://www.w3.org/2000/svg';
-const sources = (cue?: Cue): HTMLElement[] => cue?.kind === 'drag' ? [cue.source] : cue?.kind === 'hotspot' ? cue.sources : [];
-const receiver = (cue: Cue) => cue.kind === 'hotspot' ? cue.receiver ?? cue.target : cue.target;
+const sources = (cue?: TutorialCue): HTMLElement[] => cue?.kind === 'drag' ? [cue.source] : cue?.kind === 'hotspot' ? cue.sources : [];
+const receiver = (cue: TutorialCue) => cue.kind === 'hotspot' ? cue.receiver ?? cue.target : cue.target;
 const opacityAt = (phase: number) => phase < .1 ? Math.max(0, phase / .1) : phase > fadeStart ? Math.max(0, (fadeEnd - phase) / (fadeEnd - fadeStart)) : 1;
 
 /** Decorative only: no focus targets, game identities, pointer handlers or state mutations. */
@@ -27,8 +25,8 @@ export class TutorialOverlay {
   private label = document.createElement('div');
   private labelFit?: {room: number; fontSize: string; width: number; height: number};
   private tracks: Track[] = [];
-  private cue?: Cue;
-  private visibleKind?: Cue['kind'];
+  private cue?: TutorialCue;
+  private visibleKind?: TutorialCue['kind'];
   private frame = 0;
   private epoch = 0;
   private appearance = '';
@@ -37,21 +35,14 @@ export class TutorialOverlay {
   private outline = document.createElementNS(svgNS, 'rect');
   private host: HTMLElement;
 
-  constructor(host: HTMLElement, private readonly onShown: (kind: Cue['kind']) => void) {
+  constructor(host: HTMLElement, private readonly onShown: (kind: TutorialCue['kind']) => void) {
     this.host = host;
     this.root.className = 'tutorial-overlay fixed-locations';
     this.root.setAttribute('aria-hidden', 'true'); this.root.inert = true; this.root.hidden = true;
     this.outline.setAttribute('class', 'tutorial-target'); this.outline.setAttribute('rx', '9');
     this.svg.append(this.outline);
     this.gesture.className = 'tutorial-gesture';
-    this.gesture.innerHTML = `<svg viewBox="-20 -20 64 64">
-      <circle class="tutorial-ripple" r="${tapRippleRadius}"/>
-      <g class="tutorial-pointer">
-        <circle class="tutorial-contact" r="${dragContactRadius}"/>
-        <path class="tutorial-cursor" d="M0 0 0 27 7 20 13 33 19 30 13 18 23 18Z"/>
-        <path class="tutorial-hand" transform="rotate(-18)" d="M-4 24V4a4 4 0 0 1 8 0v13c0-5 8-5 8 1v1c0-5 8-3 8 2v2c0-5 8-3 8 2v6c0 6-4 10-7 13H5c-4 0-7-2-9-5l-9-11c-3-4 2-8 5-5l4 4ZM4 17v8m8-6v7m8-3v5"/>
-      </g>
-    </svg>`;
+    this.gesture.innerHTML = tutorialGesture;
     this.label.className = 'tutorial-label';
     this.label.id = 'tutorial-instruction';
     this.root.append(this.svg, this.gesture, this.label); host.append(this.root);
@@ -64,12 +55,13 @@ export class TutorialOverlay {
     if (this.cue) this.updateLabel(this.cue.kind);
   }
 
-  private updateLabel(kind: Cue['kind']) {
+  private updateLabel(kind: TutorialCue['kind']) {
     const mouse = this.root.dataset.modality === 'mouse';
     const labels = {
       drag: 'Drag and drop. It highlights what you can combine.',
       hotspot: 'Some combinations happen at a hotspot',
-      goals: mouse ? 'Click for chapter instructions' : 'Tap for chapter instructions',
+      goals: mouse ? 'Click to re-read chapter introduction' : 'Tap to re-read chapter introduction',
+      'encyclopedia-reminder': mouse ? 'Remember: double-click for encyclopedia' : 'Remember: double-tap for encyclopedia',
       encyclopedia: mouse ? 'Double-click for encyclopedia' : 'Double-tap for encyclopedia',
     };
     if (this.label.textContent !== labels[kind]) {
@@ -85,7 +77,7 @@ export class TutorialOverlay {
   }
 
   /** The controller can fall through to a lower-priority cue when this one cannot be shown. */
-  show(cue?: Cue): boolean {
+  show(cue?: TutorialCue): boolean {
     if (cue && !this.destination(cue)) return false;
     if (this.cue && this.cue.target !== cue?.target && this.cue.target.getAttribute('aria-describedby') === this.label.id) {
       this.cue.target.removeAttribute('aria-describedby');
@@ -103,7 +95,7 @@ export class TutorialOverlay {
     const changed = this.appearance !== appearance || this.cue?.kind !== cue.kind || this.cue.target !== cue.target ||
       receiver(this.cue) !== receiver(cue) || elements.length !== previous.length || elements.some((source, index) => source !== previous[index]);
     this.appearance = appearance; this.cue = cue; this.root.dataset.tutorial = cue.kind;
-    this.root.classList.toggle('tutorial-tapping', cue.kind === 'goals' || cue.kind === 'encyclopedia');
+    this.root.classList.toggle('tutorial-tapping', cue.kind !== 'drag' && cue.kind !== 'hotspot');
     if (changed) this.updateLabel(cue.kind);
     cue.target.setAttribute('aria-describedby', this.label.id);
     if (cue.kind === 'goals') cue.target.classList.add('tutorial-goals-target');
@@ -146,7 +138,7 @@ export class TutorialOverlay {
 
   private rect(element: Element) { return layoutRect(element, previewScale(this.host)); }
 
-  private destination(cue: Cue, host = this.rect(this.host)): Point | undefined {
+  private destination(cue: TutorialCue, host = this.rect(this.host)): Point | undefined {
     const visible = (element: HTMLElement) => {
       const r = this.rect(element);
       return element.isConnected && r.width > 0 && r.height > 0 && r.left >= host.left && r.right <= host.right + 1 && r.top >= host.top && r.bottom <= host.bottom + 1;
@@ -160,7 +152,7 @@ export class TutorialOverlay {
     return points.find(p => cue.target.contains(document.elementFromPoint(p.x * scale, p.y * scale)));
   }
 
-  private scene(cue: Cue, host: DOMRect) {
+  private scene(cue: TutorialCue, host: DOMRect) {
     // Goals live in the HUD. Items can also belong to an earlier, differently framed scene.
     const chapter = cue.target.closest('.chapter-panel');
     if (chapter) return this.rect(chapter);
@@ -187,7 +179,7 @@ export class TutorialOverlay {
     return this.labelFit = {room, fontSize, width, height};
   }
 
-  private positionLabel(cue: Cue, host: DOMRect, scene: DOMRect, point: Point, target: DOMRect) {
+  private positionLabel(cue: TutorialCue, host: DOMRect, scene: DOMRect, point: Point, target: DOMRect) {
     const margin = 8, gap = 9;
     const xMin = Math.max(host.left, scene.left) - host.left + margin;
     const xMax = Math.min(host.right, scene.right) - host.left - margin;
@@ -267,7 +259,7 @@ export class TutorialOverlay {
       });
       this.gesture.style.transform = `translate(${gesturePosition.x}px,${gesturePosition.y}px)`;
       if (!this.interacting) this.positionLabel(cue, host, scene, end, target);
-      const tapping = cue.kind === 'goals' || cue.kind === 'encyclopedia';
+      const tapping = cue.kind !== 'drag' && cue.kind !== 'hotspot';
       this.gesture.style.opacity = String(tapping ? 1 : opacity);
       this.gesture.classList.toggle('tutorial-press', !tapping && phase >= .12 && phase < .6);
       const openingDrag = cue.kind === 'drag' && !reduced && !this.interacting && phase < fadeEnd;

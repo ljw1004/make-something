@@ -63,7 +63,12 @@ async function readGoals(page: Page) {
   await page.getByRole('button',{name:'Close',exact:true}).click();
 }
 async function pickup(page: Page,count = 1) {
-  for (let i = 0; i < count; i++) await tile(page,i % 2 ? 'B' : 'A').click();
+  for (let i = 0; i < count; i++) {
+    await tile(page,i % 2 ? 'B' : 'A').click();
+    await page.clock.runFor(20);
+    const closeHelp = page.locator('dialog.how-to-play button');
+    if (await closeHelp.isVisible()) await closeHelp.click();
+  }
 }
 async function drag(page: Page,source: Locator,target: Locator) {
   const a = (await source.boundingBox())!, b = (await target.boundingBox())!;
@@ -148,7 +153,7 @@ test('a wonder immediately cancels a reminder that began on the same pickup',asy
   expect(await active.evaluate(animation => animation.playState)).toBe('idle');
 });
 
-test('drag, paired hotspot and goals tutorials allow reminders, changed goals and final completion pulses',async ({page}) => {
+test('opening drag and subsequent free play allow reminders, changed goals and final completion pulses',async ({page}) => {
   const text = manuscript.replace('**Items**','**Hotspots**\n- Bench (center 195px, 430px)\n**Items**\n- Bench')
     .replace('-> C\n','-> C (tutorial)\n').replace('C [preserve] + Tool [preserve] -> D','C [preserve] + Tool [preserve] @ Bench -> D');
   await open(page,text,false);
@@ -160,17 +165,16 @@ test('drag, paired hotspot and goals tutorials allow reminders, changed goals an
     animation.pause(); return animation;
   });
   await drag(page,tile(page,'A'),tile(page,'B'));
-  await expect(cue('hotspot')).toBeVisible();
-  await expect(page.locator('.tutorial-copy')).toHaveCount(2);
+  await expect(cue('hotspot')).toBeHidden();
   expect(await reminder.evaluate(animation => animation.playState)).toBe('paused');
   await reminder.evaluate(animation => animation.finish());
   await pickup(page,6); expect((await pulses(page)).length).toBe(2);
   await drag(page,tile(page,'A'),tile(page,'Tool'));
   expect((await pulses(page)).map(p => p.row).slice(2)).toEqual(['1']);
-  await expect(cue('hotspot')).toBeVisible();
+  await expect(cue('hotspot')).toBeHidden();
   await drag(page,tile(page,'C'),page.locator('[data-hotspot="name:Bench"]'));
   await drag(page,tile(page,'Tool'),tile(page,'C'));
-  await expect(cue('goals')).toBeVisible();
+  await expect(cue('goals')).toBeHidden();
   expect((await pulses(page)).map(p => p.row).slice(3)).toEqual(['0']);
   expect(await row(page,0).evaluate(element => element.getAnimations().some(a => a.id === 'goal-pulse'))).toBe(true);
   await pickup(page,6); expect((await pulses(page)).length).toBe(5);
@@ -186,7 +190,7 @@ test('drag, paired hotspot and goals tutorials allow reminders, changed goals an
   await page.getByRole('button',{name:'Continue story'}).click();
   await page.getByRole('button',{name:'Begin',exact:true}).click();
   // Seeing pulses or finishing a chapter does not stand in for a deliberate goals tap.
-  await expect(cue('goals')).toBeVisible();
+  await expect(cue('goals')).toBeHidden();
 });
 
 test('chapter completion replaces a reminder with a final pulse concurrent with the usable arrow',async ({page}) => {
