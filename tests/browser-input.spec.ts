@@ -116,7 +116,8 @@ test.describe('How to play dismissal', () => {
   for (const view of ['carousel', 'story'] as const) test(`dismiss instructions on the ${view} and return to the opener`, async ({page}) => {
     await page.emulateMedia({reducedMotion: view === 'story' ? 'reduce' : 'no-preference'});
     await page.goto(view === 'carousel' ? '/' : '/index.html?story=stories/creation/creation.md');
-    const opener = page.getByRole('link', {name:view === 'carousel' ? 'Instructions' : 'How to play', exact:true});
+    const opener = view === 'carousel' ? page.getByRole('button', {name:'Instructions', exact:true})
+      : page.getByRole('link', {name:'How to play', exact:true});
     const popup = page.getByRole('dialog', {name:'How to play'});
     const paper = popup.locator('.help-card');
     const client = view === 'story' ? await page.context().newCDPSession(page) : undefined;

@@ -48,7 +48,6 @@ export function mountCatalogue(app: HTMLDivElement) {
   } else if (carousel && frame && slides.length) {
     carousel.addEventListener('click', event => {
       if (!(event.target as Element).closest('[data-command="how-to-play"]') || event.defaultPrevented) return;
-      event.preventDefault();
       showHowToPlay((event as PointerEvent).pointerType === 'mouse' || (!event.detail && matchMedia('(hover:hover)').matches));
     });
     const viewport = document.createElement('div');
@@ -321,12 +320,11 @@ export function mountCatalogue(app: HTMLDivElement) {
         cancelledClick = press.control;
         player.cancel();
       } else if (event.pointerType === 'touch' && Math.hypot(dx, dy) < 12 &&
-        press.control?.matches('button, a[data-story], [data-command="how-to-play"]') && press.control.contains(event.target as Node)) {
+        press.control?.matches('.carousel-dots button, .carousel-arrow, a[data-story]') && press.control.contains(event.target as Node)) {
         // Commit a touch tap on release, even when the browser withholds its
         // compatibility click immediately after a swipe. Do not double-activate.
         cancelledClick = press.control;
-        if (press.control.matches('[data-command="how-to-play"]')) showHowToPlay(false);
-        else if (press.control instanceof HTMLAnchorElement) {
+        if (press.control instanceof HTMLAnchorElement) {
           player.enter(press.control, 'touch');
         }
         else if (press.control instanceof HTMLButtonElement) press.control.click();

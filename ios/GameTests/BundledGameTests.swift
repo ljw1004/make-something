@@ -38,7 +38,7 @@ final class BundledGameTests: XCTestCase {
               const slide = document.querySelector('.carousel-slide:not([hidden])');
               const footer = slide.querySelector('.carousel-footer').getBoundingClientRect();
               const subtitleSize = getComputedStyle(slide.querySelector('.carousel-description')).fontSize;
-              const footerSizes = Array.from(slide.querySelectorAll('.carousel-footer a'), link => getComputedStyle(link).fontSize);
+              const footerSizes = Array.from(slide.querySelectorAll('.carousel-footer > *'), link => getComputedStyle(link).fontSize);
               return {surfaceHeight: surface.height, blurTop: rect.top, blurBottom: rect.bottom,
                       blurWidth: rect.width, filter: style.backdropFilter || style.webkitBackdropFilter,
                       mask: style.maskImage, pointerEvents: style.pointerEvents,
@@ -57,7 +57,7 @@ final class BundledGameTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(try XCTUnwrap(layout["footerHeight"] as? CGFloat), 44)
         XCTAssertGreaterThanOrEqual(try XCTUnwrap(layout["footerInset"] as? CGFloat), window.safeAreaInsets.bottom + 3)
         let subtitleSize = try XCTUnwrap(layout["subtitleSize"] as? String)
-        XCTAssertEqual(layout["footerSizes"] as? [String], [subtitleSize, subtitleSize])
+        XCTAssertEqual(layout["footerSizes"] as? [String], [subtitleSize, subtitleSize, subtitleSize])
     }
 
     func testProductionCatalogueAndBoards() async throws {
@@ -78,8 +78,8 @@ final class BundledGameTests: XCTestCase {
                 (() => {
                   const card = document.querySelector('.carousel-slide:not([hidden])');
                   return card?.ariaLabel === '\(title)' && card.dataset.ink === 'dark' &&
-                    Array.from(card.querySelectorAll('.carousel-description, .carousel-footer a'), label =>
-                      getComputedStyle(label).color).join('|') === 'rgb(0, 0, 0)|rgb(0, 0, 0)|rgb(0, 0, 0)';
+                    Array.from(card.querySelectorAll('.carousel-description, .carousel-footer > *'), label =>
+                      getComputedStyle(label).color).join('|') === 'rgb(0, 0, 0)|rgb(0, 0, 0)|rgb(0, 0, 0)|rgb(0, 0, 0)';
                 })()
                 """, in: game)
         }

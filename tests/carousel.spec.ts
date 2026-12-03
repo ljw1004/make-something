@@ -346,7 +346,10 @@ test('the development carousel keeps its footer above the edge and opens links s
       const {color, fontSize} = getComputedStyle(el);
       return {color, fontSize};
     });
-    const instructions = footer.getByRole('link', {name:'Instructions'});
+    const instructions = footer.getByRole('button', {name:'Instructions'});
+    await expect(instructions).toHaveCSS('color', color);
+    await expect(instructions).toHaveCSS('font-size', fontSize);
+    await expect(instructions).toHaveCSS('text-decoration-line', 'underline');
     const row = (await instructions.boundingBox())!;
     await instructions.tap();
     await page.getByRole('dialog', {name:'How to play'}).getByRole('button', {name:'Close'}).tap();
