@@ -339,7 +339,7 @@ test('Creation places both early Waters results near their occupied creation poi
   for (const name of ['Start', 'Begin']) await button(name).click();
   const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
   await drag(page, tile(page, 'Air'), waters);
-  for (const name of ['Continue', 'Read this chapter', 'Restart chapter', 'Begin']) await button(name).click();
+  for (const name of ['Continue', 'Read this chapter', 'Restart', 'Restart chapter', 'Begin']) await button(name).click();
 
   const moveTo = async (name: string, x: number, y: number) => {
     const from = (await tile(page, name).boundingBox())!;
@@ -412,6 +412,7 @@ test('any combination completes dragging; lessons survive chapter restart and re
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Read this chapter'}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
   await page.getByRole('button', {name: 'Restart chapter'}).click();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
@@ -464,16 +465,19 @@ test('early goals clicks count, and confirmed story restart from chapter one cle
   await combine(page, 'A', 'B'); await page.getByRole('button', {name: 'Continue', exact: true}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Read this chapter'}).click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
   await page.getByRole('button', {name: 'Restart chapter'}).click();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await page.getByRole('button', {name: 'Read this chapter'}).click();
-  await page.getByRole('button', {name: 'Restart story', exact: true}).click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
+  await page.getByRole('button', {name: 'Restart story...', exact: true}).click();
   await expect(page.getByText(/resets the tutorial progress for this story/)).toBeVisible();
   await page.getByRole('button', {name: 'Cancel', exact: true}).click();
   await page.getByRole('button', {name: 'Close', exact: true}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Read this chapter'}).click();
-  await page.getByRole('button', {name: 'Restart story', exact: true}).click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
+  await page.getByRole('button', {name: 'Restart story...', exact: true}).click();
   await page.getByRole('button', {name: 'Restart story', exact: true}).click();
   await expect(page.getByRole('button', {name: 'Begin', exact: true})).toBeVisible();
   await page.reload();
@@ -613,10 +617,12 @@ test('carousel arrivals share advanced tutorials; direct entry and restart stay 
   await expect(cue(page, 'drag')).toBeHidden();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await button('Read this chapter').click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
   await button('Restart chapter').click();
   await button('Begin').click();
   await button('Read this chapter').click();
-  await button('Restart story').click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
+  await page.getByRole('button', {name: 'Restart story...', exact: true}).click();
   await button('Restart story').click();
   await expect(button('Begin')).toBeVisible();
   await page.reload();
@@ -832,6 +838,7 @@ test('Creation keeps the opening prompt until any successful combination and res
   await button('Read this chapter').click();
   await expect(reading).toContainText('In the beginning, the Earth was without form, and void.');
   await expect(hint).toHaveCount(0);
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
   await button('Restart chapter').click();
   await expect(hint).toBeVisible();
 });

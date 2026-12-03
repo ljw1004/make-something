@@ -166,7 +166,7 @@ test('only the reopened chapter dismisses on backdrop taps, with a top-right Clo
   const popup = (await dialog.boundingBox())!, x = (await close.boundingBox())!;
   expect(x.x).toBeGreaterThan(popup.x + popup.width / 2);
   expect(x.y - popup.y).toBeLessThan(12);
-  const recovery = (await page.getByRole('button', { name: 'Restart story', exact: true }).boundingBox())!;
+  const recovery = (await page.getByRole('button', { name: 'Restart', exact: true }).boundingBox())!;
   const footer = (await page.locator('.chapter-actions').boundingBox())!;
   expect(recovery.x).toBeCloseTo(footer.x, 0);
   await page.locator('.chapter-popup .reading-text').click();
@@ -188,8 +188,8 @@ test('only the reopened chapter dismisses on backdrop taps, with a top-right Clo
   await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await goals.click();
-  await expect(page.getByRole('button', { name: 'Restart chapter' })).toBeVisible();
-  const restart = (await page.getByRole('button', { name: 'Restart chapter' }).boundingBox())!;
+  await expect(page.getByRole('button', { name: 'Restart' })).toBeVisible();
+  const restart = (await page.getByRole('button', { name: 'Restart' }).boundingBox())!;
   const row = (await page.locator('.chapter-actions').boundingBox())!;
   expect(restart.x).toBeCloseTo(row.x, 0);
 });
@@ -209,7 +209,7 @@ test('the compact chapter row opens the book through either its icon or label an
   await expect(page.getByRole('button', { name: 'Close', exact: true })).toBeInViewport();
   await expect(book).toBeInViewport();
   const bookBox = (await book.boundingBox())!, row = (await page.locator('.chapter-actions').boundingBox())!;
-  const restart = (await page.getByRole('button', { name: 'Restart story', exact: true }).boundingBox())!;
+  const restart = (await page.getByRole('button', { name: 'Restart', exact: true }).boundingBox())!;
   expect(restart.x).toBeCloseTo(row.x, 0);
   expect(bookBox.x + bookBox.width).toBeCloseTo(row.x + row.width, 0);
   expect(bookBox.y + bookBox.height / 2).toBeCloseTo(restart.y + restart.height / 2, 0);
@@ -219,7 +219,7 @@ test('the compact chapter row opens the book through either its icon or label an
   await label.hover();
   expect(await label.evaluate(el => getComputedStyle(el).textDecorationLine)).toBe('underline');
   expect(await book.evaluate(el => getComputedStyle(el).borderWidth)).toBe('0px');
-  const restartControl = page.getByRole('button', {name:'Restart story', exact:true});
+  const restartControl = page.getByRole('button', {name:'Restart', exact:true});
   await expect(restartControl.locator('.popup-action-icon')).toBeVisible();
   await expect(book.locator('.popup-action-icon')).toBeVisible();
   await page.addStyleTag({content:'.chapter-actions{width:112px}'});
@@ -281,6 +281,7 @@ test('Help includes retired discoveries in the index; reading, Index, page-local
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(page.locator('dialog')).toHaveCount(0);
   await page.getByRole('button', { name: 'Read this chapter' }).click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
   await page.getByRole('button', { name: 'Restart chapter' }).click();
   await expect(page.locator('dialog button')).toHaveCount(1);
   await page.getByRole('button', { name: 'Begin', exact: true }).click();
@@ -618,6 +619,7 @@ test('story restart clears wonder history and the previous selection', async ({ 
   await page.locator('[data-item="name:Stone"]').dblclick();
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.getByRole('button', { name: 'Read this chapter' }).click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
   await page.getByRole('button', { name: 'Restart chapter' }).click();
   await page.getByRole('button', { name: 'Begin', exact: true }).click();
   await page.getByRole('button', { name: 'Read this chapter' }).click();
@@ -626,7 +628,8 @@ test('story restart clears wonder history and the previous selection', async ({ 
   await expect(page.locator('.encyclopedia-list [aria-current]')).toHaveText('Stone');
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.getByRole('button', { name: 'Read this chapter' }).click();
-  await page.getByRole('button', { name: 'Restart story', exact: true }).click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
+  await page.getByRole('button', {name: 'Restart story...', exact: true}).click();
   await page.getByRole('button', { name: 'Restart story', exact: true }).click();
   await page.getByRole('button', { name: 'Begin', exact: true }).click();
   await page.getByRole('button', { name: 'Read this chapter' }).click();

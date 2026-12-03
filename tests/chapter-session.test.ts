@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {saveProgress} from '../src/web/persistence.ts';
 import {parseStory} from '../src/story/parser.ts';
 import {newGame,act,chapterText} from '../src/engine/game.ts';
-import {captureChapter,chapterEntry,restorePresentation,restoreChapterSession,isNoopMove,noteChapterAction,hasChapterCombination,chapterRecovery,displayedGoals} from '../src/web/chapter-session.ts';
+import {captureChapter,chapterEntry,restorePresentation,restoreChapterSession,isNoopMove,noteChapterAction,hasChapterCombination,displayedGoals} from '../src/web/chapter-session.ts';
 const story=parseStory(`# Session
 ## First
 background: ![room](room.webp)
@@ -31,22 +31,22 @@ Keep going.
 **Combinations**
 - C [preserve] + E [preserve] -> D`,{id:'session'});
 
-test('chapter reset requires a combination, ignoring reading and movement even onto a goal hotspot',()=>{
+test('chapter sessions track successful combinations and preserve the arrival snapshot',()=>{
   let state=newGame(story);state.tokens['name:A'].x=40;state.tokens['name:A'].y=270;
-  const session=captureChapter(state);assert.equal(chapterRecovery(session),'story');
+  const session=captureChapter(state);assert.equal(session.combined,false);
   noteChapterAction(session,{type:'dismiss'});assert.equal(session.combined,false);
   const noop={type:'move' as const,item:'name:A',chapter:0,x:40,y:270};
   assert(isNoopMove(state,noop));noteChapterAction(session,noop);assert.equal(session.combined,false);
   const move={...noop,x:90,hotspot:'name:Bench'};noteChapterAction(session,move);state=act(story,state,move);
-  assert.equal(chapterRecovery(session),'story');
-  assert.equal(chapterRecovery(restoreChapterSession(story,state,JSON.parse(JSON.stringify(session)))!),'story');
+  assert.equal(session.combined,false);
+  assert.equal(restoreChapterSession(story,state,JSON.parse(JSON.stringify(session)))!.combined,false);
   const combine={type:'combine' as const,a:'name:A',b:'name:B'};
   state=act(story,state,combine);noteChapterAction(session,combine);
-  assert.equal(chapterRecovery(session),'chapter');
+  assert.equal(session.combined,true);
   const loaded=restoreChapterSession(story,state,JSON.parse(JSON.stringify(session)))!;
   assert.equal(loaded.combined,true);assert.equal(loaded.entry.tokens['name:A'].x,40);assert.equal(loaded.entry.tokens['name:A'].y,270);
   assert(hasChapterCombination({...state,actions:[]},loaded),'live edits retain the combination flag when replay history is cleared');
-  const reset=captureChapter(loaded.entry);assert.equal(chapterRecovery(reset),'story');
+  const reset=captureChapter(loaded.entry);assert.equal(reset.combined,false);
   assert.deepEqual(reset.entry,session.entry);
 });
 test('legacy saves infer combinations in the current chapter rather than trusting movement flags',()=>{
@@ -54,14 +54,14 @@ test('legacy saves infer combinations in the current chapter rather than trustin
   const saved={entry:structuredClone(state),changed:true};
   state=act(story,state,{type:'dismiss'});
   state=act(story,state,{type:'move',item:'name:A',chapter:0,x:100,y:600,hotspot:'name:Bench'});
-  assert.equal(chapterRecovery(restoreChapterSession(story,state,saved)!),'story');
+  assert.equal(restoreChapterSession(story,state,saved)!.combined,false);
   state=act(story,state,{type:'combine',a:'name:A',b:'name:B'});
-  assert.equal(chapterRecovery(restoreChapterSession(story,state,saved)!),'chapter');
+  assert.equal(restoreChapterSession(story,state,saved)!.combined,true);
   state=act(story,state,{type:'advance'});
   assert.equal(state.chapter,2);
   saved.entry=structuredClone(state);
   state=act(story,state,{type:'move',item:'name:A',chapter:2,x:90,y:400});
-  assert.equal(chapterRecovery(restoreChapterSession(story,state,saved)!),'story');
+  assert.equal(restoreChapterSession(story,state,saved)!.combined,false);
 });
 test('snapshot reconstruction uses actual visited boundaries including skipped chapters and preserves scrollback geometry',()=>{
   let state=newGame(story);state=act(story,state,{type:'dismiss'});
@@ -70,7 +70,7 @@ test('snapshot reconstruction uses actual visited boundaries including skipped c
   state=act(story,state,{type:'advance'});assert.equal(state.chapter,2);
   const boundary=chapterEntry(story,state);assert.equal(boundary.chapter,2);assert.deepEqual(boundary.actions,state.actions);
   state.tokens['name:B'].x=71;state.tokens['name:B'].y=333;
-  const session=captureChapter(state);assert.equal(chapterRecovery(session),'story');
+  const session=captureChapter(state);assert.equal(session.combined,false);
   const loaded=restoreChapterSession(story,state,JSON.parse(JSON.stringify(session)))!;
   assert.equal(loaded.entry.tokens['name:B'].x,71);assert.equal(loaded.entry.tokens['name:B'].y,333);
   assert.deepEqual(restorePresentation(story,loaded.entry),loaded.entry);

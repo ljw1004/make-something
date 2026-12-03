@@ -5,7 +5,7 @@ import { act, newGame, restore } from '../engine/game.ts';
 import { restoreItemOrder } from './item-order.ts';
 
 import {hasChapterCombination} from './chapter-recovery.ts';
-export {chapterRecovery, hasChapterCombination} from './chapter-recovery.ts';
+export {hasChapterCombination} from './chapter-recovery.ts';
 
 /** Browser-only arrival snapshot: geometry is not part of the logical replay. */
 export interface ChapterSession { entry: State; combined: boolean; itemOrder?: string[] }

@@ -167,12 +167,14 @@ test('an unfinished lesson follows the next chapter; completion survives chapter
   await drag(page, tile(page, 'E'), tile(page, 'D'));
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name: 'Read this chapter'}).click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
   await page.getByRole('button', {name: 'Restart chapter'}).click();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await expect(cue(page, 'hotspot')).toBeHidden();
   await page.reload(); await expect(cue(page, 'hotspot')).toBeHidden();
   await page.getByRole('button', {name: 'Read this chapter'}).click();
-  await page.getByRole('button', {name: 'Restart story', exact: true}).click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
+  await page.getByRole('button', {name: 'Restart story...', exact: true}).click();
   await page.getByRole('button', {name: 'Restart story', exact: true}).click();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await drag(page, tile(page, 'A'), tile(page, 'B'));

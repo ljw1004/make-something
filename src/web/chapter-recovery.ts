@@ -6,10 +6,6 @@ export function hasChapterCombination(state: {actions?: unknown}, saved?: {combi
   return state.actions.slice(arrival + 1).some(action => action?.type === 'combine');
 }
 
-export function chapterRecovery(session: {combined: boolean}): 'chapter'|'story' {
-  return session.combined ? 'chapter' : 'story';
-}
-
 /** Inspect the saved snapshot without loading the manuscript or validating its game replay. */
 export function catalogueStoryStarted(raw: string | null): boolean {
   try {
@@ -17,6 +13,6 @@ export function catalogueStoryStarted(raw: string | null): boolean {
     const state = saved?.state;
     if (!state || !Number.isInteger(state.chapter) || state.chapter < 0) return false;
     return state.completed === true || state.chapter > 0 ||
-      chapterRecovery({combined:hasChapterCombination(state, saved?.chapterSession)}) === 'chapter';
+      hasChapterCombination(state, saved?.chapterSession);
   } catch { return false; }
 }

@@ -28,7 +28,7 @@ import { restoreItemOrder } from './item-order.ts';
 import {browserItemText} from '../story/text-only.ts';
 import {browserReadings, dismissTextOnlyWonders} from './item-readings.ts';
 import { readingBody, goalPresentation, type GoalPresentation } from './presentation.ts';
-import { captureChapter, chapterEntry, restorePresentation, restoreChapterSession, isNoopMove, noteChapterAction, hasChapterCombination, chapterRecovery, displayedGoals, type ChapterSession } from './chapter-session.ts';
+import { captureChapter, chapterEntry, restorePresentation, restoreChapterSession, isNoopMove, noteChapterAction, hasChapterCombination, displayedGoals, type ChapterSession } from './chapter-session.ts';
 import { DraftStore, loadStoryDocument, resolveStoryURL, resolveStoryAsset, storyQuery } from './story-document.ts';
 import { AuthoringSession } from './authoring.ts';
 import { MobileDebug } from './mobile-debug.ts';
@@ -909,15 +909,36 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (notice.kind === 'wonder') encyclopediaHistory.wonder = notice.item;
   }
   function chapterContent() {
-    const recovery = state.completed ? 'story' : chapterRecovery(chapterSession);
     const text = chapterIntroduction();
     const helping = openingCombinations < 2;
     const encyclopedia = `<button class="chapter-encyclopedia" data-command="${helping ? 'encyclopedia-help' : 'encyclopedia'}"><span class="chapter-book-icon popup-action-icon" aria-hidden="true">${helping ? popupHelpIcon : openBook}</span><span class="chapter-book-label popup-action-label">${helping ? 'Help' : 'Encyclopedia'}</span></button>`;
     const header = `<header class="chapter-popup-header"><button class="chapter-close" data-command="close" aria-label="Close" title="Close"><span aria-hidden="true">×</span></button></header>`;
-    const restart = recovery === 'chapter' ? 'Restart chapter' : 'Restart story';
-    const command = recovery === 'chapter' ? 'reset-chapter' : 'confirm-reset-story';
-    return `${header}${readingBody(text, asset)}<div class="chapter-actions"><button class="recovery-action" data-command="${command}"><span class="popup-action-icon" aria-hidden="true">${popupRestartIcon}</span><span class="popup-action-label">${restart}</span></button>${popupHome('chapter')}${encyclopedia}</div>`;
+    const restart = `<div class="restart-control">
+      <button class="recovery-action" data-command="restart-options" aria-expanded="false" aria-controls="restart-options"><span class="popup-action-icon" aria-hidden="true">${popupRestartIcon}</span><span class="popup-action-label">Restart</span></button>
+      <div id="restart-options" class="restart-options" role="group" aria-label="Restart options">
+        <button data-command="reset-chapter">Restart chapter</button>
+        <button data-command="confirm-reset-story">Restart story...</button>
+      </div></div>`;
+    return `${header}${readingBody(text, asset)}<div class="chapter-actions">${restart}${popupHome('chapter')}${encyclopedia}</div>`;
   }
+  function closeRestartOptions(restoreFocus = false) {
+    const trigger = dialogLayer.querySelector<HTMLButtonElement>('.recovery-action[aria-expanded="true"]');
+    if (!trigger) return false;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) trigger.focus({preventScroll:true});
+    return true;
+  }
+  function dismissOutsideRestart(event: Event) {
+    if (event.target instanceof Element && event.target.closest('.restart-control')) return;
+    if (closeRestartOptions() && event.type === 'pointerdown' && event.target === dialogBackdrop) {
+      // The first backdrop press dismisses just the restart choices.
+      event.stopPropagation();
+    }
+  }
+  for (const type of ['pointerdown', 'focusin', 'wheel', 'scroll']) {
+    document.addEventListener(type, dismissOutsideRestart, {capture:true, passive:true, signal});
+  }
+  window.addEventListener('blur', () => closeRestartOptions(), {signal});
   function fitChapterFooter(footer: HTMLElement) {
     // Measure the natural one-line controls with their glyphs, even if the
     // previous narrower layout hid the labels. The row itself stays full-width.
@@ -1758,10 +1779,16 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     else if(command==='dismiss')commit({type:'dismiss'});
     else if(command==='advance')commit({type:'advance'});
     else if(command==='close')dismissReading();
+    else if(command==='restart-options') {
+      if (!closeRestartOptions()) {
+        target.setAttribute('aria-expanded', 'true');
+        dialogLayer.querySelector<HTMLButtonElement>('.restart-options button')?.focus({preventScroll:true});
+      }
+    }
     else if(command==='confirm-reset-story')confirmRestart();
     else if(command==='cancel-reset-story')reopenChapter();
     else if(command==='reset-story')restartStory();
-    else if(command==='reset-chapter')restartChapter();
+    else if(command==='reset-chapter'){closeRestartOptions(true);restartChapter();}
     else if(command==='story'){goalPulses.resetCounter();tutorialProgress?.finish('goalsDone');reopenChapter();}
     else if(command==='encyclopedia-help')openEncyclopedia(howToPlayEntry,true);
     else if(command==='encyclopedia')openEncyclopedia();
@@ -1784,6 +1811,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   const gameResize = new ResizeObserver(entries=>{inputTrace?.record('layout:resize-observer',{sizes:entries.map(entry=>({width:entry.contentRect.width,height:entry.contentRect.height}))});cancelGesture('game-resize');if(state && !starting && !loadFailed)render(false,false);});
   gameResize.observe(app);
   function escapeDialog() {
+    if (closeRestartOptions(true)) return;
     if (dialogContext?.kind === 'pending') commit({ type: 'dismiss' });
     else if (dialogContext?.kind === 'encyclopedia' && dialogContext.detail && !bookIsSpread()) backToEncyclopediaIndex();
     else dismissReading();

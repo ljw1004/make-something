@@ -11,7 +11,8 @@ test('real pointer combination transforms a fixed target, survives reload and re
   await page.reload();await expect(page.locator('[data-hotspot="id:patched-habitat"]')).toHaveCount(1);
   await page.getByRole('button',{name:'Continue',exact:true}).click();
   await expect(page.locator('.objective-line')).toContainText(['Stabilize the habitat','Stabilize the lander']);
-  await page.getByRole('button',{name:'Read this chapter'}).click();await page.getByRole('button',{name:'Restart chapter'}).click();await expect(page.getByRole('button',{name:'Begin',exact:true})).toBeVisible();await expect(page.locator('dialog button')).toHaveCount(1);await expect(page.getByText('How to play',{exact:true})).toHaveCount(0);await expect(patch).toHaveCount(1);await expect(habitat).toHaveCount(1);await expect(page.locator('[data-hotspot="id:patched-habitat"]')).toHaveCount(0);
+  await page.getByRole('button',{name:'Read this chapter'}).click();await page.getByRole('button', {name: 'Restart', exact: true}).click();
+  await page.getByRole('button',{name:'Restart chapter'}).click();await expect(page.getByRole('button',{name:'Begin',exact:true})).toBeVisible();await expect(page.locator('dialog button')).toHaveCount(1);await expect(page.getByText('How to play',{exact:true})).toHaveCount(0);await expect(patch).toHaveCount(1);await expect(habitat).toHaveCount(1);await expect(page.locator('[data-hotspot="id:patched-habitat"]')).toHaveCount(0);
 });
 test('touch dragging moves a card while empty-space touch scrolls the story',async({browser})=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const page=await context.newPage();await openMars(page);
@@ -87,25 +88,42 @@ test('generated checkpoint has authored hit targets and loaded assets at phone w
   }))).toBe(true);
 });
 
-test('manual recovery controls are conditional and story restart requires confirmation',async({page})=>{
+test('Goals offers both restarts at chapter entry and dismisses the choices on outside interaction',async({page})=>{
   await openMars(page);
-  await page.getByRole('button',{name:'Read this chapter'}).click();
-  await expect(page.getByRole('button',{name:'Restart story',exact:true})).toBeVisible();
-  await expect(page.getByRole('button',{name:'Restart chapter'})).toHaveCount(0);
-  await page.getByRole('button',{name:'Close',exact:true}).click();
+  const button = (name: string) => page.getByRole('button', {name, exact:true});
+  const restart = button('Restart'), chapterChoice = button('Restart chapter'), story = button('Restart story...');
+  await button('Read this chapter').click();
+  await restart.click();
+  const paper = page.locator('.chapter-popup');
+  const choices = page.getByRole('group', {name:'Restart options'});
+  for (const property of ['background-color', 'background-image']) {
+    await expect(choices).toHaveCSS(property, await paper.evaluate((el, prop) => getComputedStyle(el).getPropertyValue(prop), property));
+  }
+  await expect(chapterChoice).toBeEnabled();
+  await expect(story).toBeEnabled();
+  await page.keyboard.press('Escape');
+  await expect(restart).toBeFocused();
+  await expect(chapterChoice).toBeHidden();
+  await restart.click();
+  await page.locator('.game-dialog-backdrop').click({position:{x:4,y:4}});
+  await expect(restart).toBeVisible();
+  await expect(story).toBeHidden();
+  await restart.click();
+  await chapterChoice.click();
+  await button('Begin').click();
   await jumpToChapter(page,chapter('mars',1),true);
-  await expect(page.locator('dialog button')).toHaveCount(1);await page.getByRole('button',{name:'Begin',exact:true}).click();
-  await page.getByRole('button',{name:'Read this chapter'}).click();await expect(page.getByRole('button',{name:'Restart chapter'})).toHaveCount(0);
-  await page.getByRole('button',{name:'Restart story',exact:true}).click();await expect(page.getByText(/This removes all progress in this story/)).toBeVisible();
-  await page.getByRole('button',{name:'Cancel',exact:true}).click();await expect(page.getByRole('button',{name:'Restart story',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Close',exact:true}).click();
-  const card=page.locator('.chapter-panel').last().locator('.thing').first();
-  await card.dragTo(page.locator('.viewport'),{targetPosition:{x:220,y:500}});
-  await page.reload();await page.getByRole('button',{name:'Read this chapter'}).click();
-  await expect(page.getByRole('button',{name:'Restart chapter'})).toHaveCount(0);
-  await page.getByRole('button',{name:'Restart story',exact:true}).click();await page.getByRole('button',{name:'Restart story',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Begin',exact:true})).toBeVisible();
-  await expect(page.getByRole('button',{name:'Start',exact:true})).toHaveCount(0);
+  await button('Begin').click();
+  await button('Read this chapter').click();
+  await restart.click();
+  const prose = paper.locator('.reading-text');
+  await prose.click({position:{x:(await prose.boundingBox())!.width - 5,y:5}});
+  await expect(story).toBeHidden();
+  await restart.click();
+  await story.click();
+  await expect(page.getByText(/This removes all progress in this story/)).toBeVisible();
+  await expect(button('Restart story')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await button('Cancel').click();
+  await expect(restart).toBeVisible();
 });
 
 test('a card covering centered goals keeps native pointer precedence',async({page})=>{
@@ -117,7 +135,7 @@ test('a card covering centered goals keeps native pointer precedence',async({pag
   await page.mouse.move(overlap.x+overlap.width/2,overlap.y+overlap.height/2);await page.mouse.down();await page.mouse.move(60,650,{steps:6});await page.mouse.up();
   expect((await card.boundingBox())!.y).toBeLessThan(overlap.y-100);await expect(page.locator('dialog')).toHaveCount(0);
   await page.reload();
-  await goals.click();await expect(page.getByRole('button',{name:'Restart story',exact:true})).toBeVisible();
+  await goals.click();await expect(page.getByRole('button',{name:'Restart',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Restart chapter'})).toHaveCount(0);
 });
 

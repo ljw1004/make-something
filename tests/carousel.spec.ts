@@ -77,9 +77,11 @@ test('Start skips the cover, final Home preserves progress, and Restart keeps sh
   await expect(page.getByText('The End', {exact:true})).toBeVisible();
   await page.getByRole('button', {name:'Read this chapter'}).click();
   const home = page.getByRole('link', {name:'Home', exact:true});
-  const restart = page.getByRole('button', {name:'Restart story', exact:true});
+  const restart = page.getByRole('button', {name:'Restart', exact:true});
   await expect(home).toBeVisible();
-  await expect(restart).toBeVisible();
+  await restart.click();
+  await expect(page.getByRole('button', {name:'Restart chapter', exact:true})).toBeEnabled();
+  await expect(page.getByRole('button', {name:'Restart story...', exact:true})).toBeEnabled();
   expect((await restart.boundingBox())!.x).toBeLessThan((await home.boundingBox())!.x);
   await page.evaluate(() => localStorage.setItem('make-something-carousel-v1:/', 'stories/cookbook/cookbook.md'));
   await home.click();
@@ -95,7 +97,8 @@ test('Start skips the cover, final Home preserves progress, and Restart keeps sh
   await launch.click();
   await page.getByRole('button', {name:'Begin'}).click();
   await page.getByRole('button', {name:'Read this chapter'}).click();
-  await page.getByRole('button', {name:/Restart story/}).click();
+  await page.getByRole('button', {name: 'Restart', exact: true}).click();
+  await page.getByRole('button', {name: 'Restart story...', exact: true}).click();
   await page.getByRole('button', {name:'Restart story', exact:true}).click();
   await expect(page.getByRole('button', {name:'Begin', exact:true})).toBeVisible();
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).goalsDone, tutorialKey)).toBe(true);
@@ -279,7 +282,7 @@ test('the direct ending offers only End, which dismisses and stays in the story'
   await expect(page).toHaveURL(address);
   await page.getByRole('button', {name:'Read this chapter'}).click();
   await expect(page.getByRole('link', {name:'Home', exact:true})).toHaveCount(0);
-  await expect(page.getByRole('button', {name:'Restart story', exact:true})).toBeVisible();
+  await expect(page.getByRole('button', {name:'Restart', exact:true})).toBeVisible();
 });
 
 test('arrow buttons slide in both directions quickly, retain focus and accept repeat clicks', async ({page}) => {
@@ -485,7 +488,7 @@ test('a move-only first chapter says Start but keeps saved positions; combining 
   const goals = page.getByRole('button',{name:'Read this chapter'});
   const home = page.getByRole('link',{name:'Home',exact:true});
   await goals.click();
-  await expect(page.getByRole('button',{name:'Restart story',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Restart',exact:true})).toBeVisible();
   await home.click();
   await expect(card).toContainText('Start');
   await card.click();
@@ -498,7 +501,7 @@ test('a move-only first chapter says Start but keeps saved positions; combining 
   await item.dragTo(page.locator('[data-item="name:Tool"]'));
   await expect(page.locator('[data-item="name:Kit"]')).toBeVisible();
   await goals.click();
-  await expect(page.getByRole('button',{name:'Restart chapter',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Restart',exact:true})).toBeVisible();
   await home.click();
   await expect(card).toContainText('Continue');
 });

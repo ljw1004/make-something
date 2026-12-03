@@ -80,7 +80,7 @@ test('ordinary carousel click gives in-progress goals a Home link that survives 
   await page.reload();
   await goals.click();
   const home = page.getByRole('link', {name: 'Home', exact: true});
-  const restart = page.getByRole('button', {name: 'Restart chapter', exact: true});
+  const restart = page.getByRole('button', {name: 'Restart', exact: true});
   await expect(home).toBeVisible();
   const left = (await restart.boundingBox())!, center = (await home.boundingBox())!;
   const close = page.getByRole('button', {name:'Close', exact:true});
@@ -173,7 +173,7 @@ test('Goals keeps Restart, Home and Help in one adaptive row', async ({page}) =>
   const goals = page.getByRole('button',{name:'Read this chapter'});
   await goals.click();
   const footer = page.locator('.chapter-actions');
-  const restart = footer.getByRole('button',{name:'Restart story',exact:true});
+  const restart = footer.getByRole('button',{name:'Restart',exact:true});
   const home = footer.getByRole('link',{name:'Home',exact:true});
   const book = footer.getByRole('button',{name:'Help',exact:true});
   for (const control of [restart, home, book]) await expect(control).toBeVisible();
@@ -181,7 +181,7 @@ test('Goals keeps Restart, Home and Help in one adaptive row', async ({page}) =>
   expect(center.x + center.width / 2).toBeCloseTo(row.x + row.width / 2, 0);
   expect(left.x + left.width).toBeLessThan(center.x);
   expect(center.x + center.width).toBeLessThan(right.x);
-  const narrow = await page.addStyleTag({content:'.chapter-actions{max-width:208px;width:100%;align-self:center}'});
+  const narrow = await page.addStyleTag({content:'.chapter-actions{max-width:170px;width:100%;align-self:center}'});
   await expect(footer).toHaveClass(/icons-only/);
   const boxes = (await Promise.all([restart,home,book].map(el=>el.boundingBox()))).map(box=>box!);
   for (const box of boxes) { expect(box.width).toBeGreaterThanOrEqual(44); expect(box.height).toBeGreaterThanOrEqual(44); }
@@ -195,13 +195,14 @@ test('Goals keeps Restart, Home and Help in one adaptive row', async ({page}) =>
   await page.getByRole('button',{name:'Close',exact:true}).click();
   await goals.click();
   await restart.click();
+  await page.getByRole('button', {name: 'Restart story...', exact: true}).click();
   await expect(page.getByText('Restart this story?',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Cancel',exact:true}).click();
   await narrow.evaluate(node=>node.parentNode?.removeChild(node));
   await expect(footer).not.toHaveClass(/icons-only/);
   for (const control of [restart,home,book])
     expect(await control.locator('.popup-action-label').evaluate(node=>getComputedStyle(node).clipPath)).toBe('none');
-  await page.addStyleTag({content:'.chapter-actions{max-width:208px;width:100%;align-self:center}'});
+  await page.addStyleTag({content:'.chapter-actions{max-width:170px;width:100%;align-self:center}'});
   await expect(footer).toHaveClass(/icons-only/);
   await home.click();
   await expect(page).toHaveURL(/\/index.html$/);

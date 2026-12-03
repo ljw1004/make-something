@@ -380,7 +380,7 @@ Continents are formed. Mountain ranges rise. Volcanoes erupt, on land and under 
 **Goals**
 - Open a hot spring on the seafloor -- Hydrothermal vent
 - Raise a continent -- Continent
-- next: Let rivers carry its minerals to sea -- Mineral-rich sea
+- next: Let rain wash continent's minerals to sea -- Mineral-rich sea
 
 **Items**
 - Moving plates
