@@ -37,6 +37,7 @@ import { ItemArtwork } from './item-artwork.ts';
 import { IconNames } from './icon-names.ts';
 import {coverArtwork, currentArtwork, changedArtwork, lookaheadArtwork, placementArtwork, readingImages, scrollbackArtwork, resultArtwork} from './artwork-plan.ts';
 import { arrivalLayout } from './arrival-layout.ts';
+import { SlipArtwork, slipDrop } from './drop-slip.ts';
 import { fitOnBoard, placeCreation, placeHotspotCreation, placeNearCentre, placeAtCentre, viewportBoard, sceneSize, scenePoint, type BoardRect } from './board-geometry.ts';
 import { partnerHints } from './partner-hints.ts';
 import {createDropResolver, type DropResolution, type DropTarget} from './drop-target.ts';
@@ -133,6 +134,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }));
   let createAuthoring: (() => AuthoringSession) | undefined;
   const itemArtwork = new ItemArtwork();
+  const slipArtwork = new SlipArtwork();
   let starting = true;
   let pendingArtwork: object | undefined;
   let artworkStatusTimer: ReturnType<typeof setTimeout> | undefined;
@@ -1624,6 +1626,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     d.el.style.transformOrigin='top left';
     d.el.classList.add('dragging');app.classList.add('is-dragging');
     d.el.style.left=`${(destination.rectangle.x-source.left)/displayedScale}px`;d.el.style.top=`${(destination.rectangle.y-source.top)/displayedScale}px`;
+    for (const motion of d.el.getAnimations()) if (motion.id === 'drop-slip') motion.cancel();
     iconNames.follow(d.el);
     app.querySelectorAll('.will-create,.will-place').forEach(e=>e.classList.remove('will-create','will-place'));
     const {target, action, usefulPlacement, ambiguous}=dropAt(d,d.point,destination);
@@ -1666,8 +1669,25 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     finishCarryMotion(d,destination.chapter);
     if(action)commit(action);
     else if(!ambiguous.length){
-      const position=fitOnBoard(destination.position.x,destination.position.y,d.el.offsetWidth,d.el.offsetHeight,boardGeometry(destination.chapter).bounds);
-      commit({type:'move',item:d.id,chapter:destination.chapter,...position,...(target?.dataset.hotspot?{hotspot:target.dataset.hotspot}:{})});
+      const {bounds, scale} = boardGeometry(destination.chapter);
+      const size = layoutSize(d.el);
+      const release = fitOnBoard(destination.position.x, destination.position.y, size.width, size.height, bounds);
+      const hotspot = target?.dataset.hotspot;
+      let slip;
+      if (!hotspot) {
+        const useTileOutline = new URL(documentURL).pathname.endsWith('/stories/settlement/settlement.md');
+        const mask = (el: HTMLElement) => slipArtwork.mask(el, useTileOutline);
+        const neighbours = [...destination.scene.querySelectorAll<HTMLElement>('[data-item]')]
+          .filter(el => el.dataset.item !== d.id)
+          .map(el => ({rect:{...tileRect(el), ...layoutSize(el)}, mask:() => mask(el)}));
+        slip = slipDrop({rect:{...release, ...size}, mask:() => mask(d.el)}, neighbours,
+          bounds, {x:d.startX - e.clientX, y:d.startY - e.clientY}, 32 / scale);
+      }
+      commit({type:'move', item:d.id, chapter:destination.chapter, ...(slip ?? release), ...(hotspot ? {hotspot} : {})});
+      if (slip && !reducedMotion.matches) {
+        tile(d.id)?.animate([{translate:`${release.x - slip.x}px ${release.y - slip.y}px`}, {translate:'0 0'}],
+          {id:'drop-slip', duration:140, easing:'ease-out'});
+      }
     }
     restoreGestureTile(d);
     if(inputTrace?.enabled)requestAnimationFrame(()=>{
