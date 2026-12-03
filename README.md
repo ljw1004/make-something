@@ -4,6 +4,8 @@
 
 The 29-second App Store previews are available for [iPhone (886 × 1920)](assets/make-something-worthwhile-iphone-preview.mp4) and [iPad (1200 × 1600)](assets/make-something-worthwhile-ipad-preview.mp4).
 
+All three videos use an excerpt of Kevin MacLeod’s [“Porch Swing Days - slower”](https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100715), with volume adjustment and fades, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Philosophy
 
 **Make Something Worthwhile** is part game but part educational toy: playing can leave you with real understanding of how things are made and how ideas work. Treat players as capable of serious learning, from proper culinary technique and practical construction to master's-level theology and intellectual history made approachable to high-schoolers. In the spirit of *Why Don't You?*, invite curiosity, making and discovery through enjoyable play, with knowledge and skills worth carrying into life beyond the game.
