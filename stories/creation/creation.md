@@ -703,7 +703,7 @@ Cells form colonies in the water. Their membranes let them exchange signals and 
 **Goals**
 - Grow multicellular algae -- Algae
 - next: Preserve shells as fossils -- Fossils
-- Give swimming animals eyes -- Eyes
+- Give swimming animals eyes -- `eyes`
 
 **Items**
 - Cell colonies
@@ -753,8 +753,9 @@ Cells form colonies in the water. Their membranes let them exchange signals and 
   Swimming requires an animal to transfer force to water. Muscles power movements such as bending a body, beating fins or squeezing water out in a jet. Food supplies chemical energy for this work.
 
   Active swimming can help an animal reach food, escape a predator or hold its position in a current.
-- Eyes
+- `eyes` Eyes
   - icon: ![Eyes](assets/icons/eyes.webp) (circular)
+  - from chapter "Flowers, fruit and seed dispersal" icon: ![Sunlight falling across a grey mouse lemur’s eye](assets/icons/eyes-woodland.webp) (circular)
   Over many generations, light-sensitive structures develop into eyes. Animals can spot food and danger instead of simply sensing light.
 
   ---
@@ -790,7 +791,7 @@ Cells form colonies in the water. Their membranes let them exchange signals and 
 - Multicellular life [transform] + Sun [transform] -> Algae
 - Multicellular life [transform] + Ocean [transform] -> Soft-bodied animals
 - Soft-bodied animals [transform] + Oxygen [transform] -> Swimming animals
-- Swimming animals [transform] + Light [transform] -> Eyes
+- Swimming animals [transform] + Light [transform] -> `eyes`
 - Soft-bodied animals [transform] + Mineral-rich sea [transform] -> Shells
 - Shells [transform] + Sediment [transform] -> Fossils
 
@@ -2203,7 +2204,7 @@ Animals watch for predators and remember when fruit ripens. A frightened animal 
   A comparative study of foraging societies found that most adults sharing a residential group were not close genetic relatives. Human communities can draw together many families. [Research on hunter-gatherer residential groups](https://pubmed.ncbi.nlm.nih.gov/21393537/).
 
 **Combinations**
-- Eyes [transform] + Tree dwellers [transform] -> Attention
+- `eyes` [transform] + Tree dwellers [transform] -> Attention
 - Attention [transform] + Predator and prey [transform] -> Fear
 - Fear [transform] + Sheltered oasis [transform] -> Safety
 - Attention [transform] + Seasons [transform] -> Memory
@@ -2360,14 +2361,14 @@ Tell stories about what you remember. Name patterns in the stars and use them to
 - Language [transform] + Memory [transform] -> Story
 - Story [transform] + Stars [transform] -> Constellations
 - Constellations [transform] + Seasons [transform] -> Calendar
-- Eyes [transform] + Stars [transform] -> Wonder
+- `eyes` [transform] + Stars [transform] -> Wonder
 - Wonder [transform] + Language [transform] -> Question
 - Tides [transform] + Moon [transform] -> Lunar rhythm
 - Question [transform] + Lunar rhythm [transform] -> Lunar hypothesis
 - Lunar hypothesis [transform] + Calendar [transform] -> Spring-tide prediction
 - Spring-tide prediction [transform] + Tidal shore [transform] -> Observed spring tide
 - Observed spring tide [transform] + Language [transform] -> Shared discovery
-- Moon [transform] + Eyes [transform] -> Night vision
+- Moon [transform] + `eyes` [transform] -> Night vision
 
 ## `dark-cave-chapter` Pictures, songs and teaching
 
