@@ -2217,13 +2217,13 @@ Animals watch for predators and remember when fruit ripens. A frightened animal 
 
 background: ![Night shore](assets/backgrounds/c24-night-shore.webp)
 
-Tell stories about what you remember. Name patterns in the stars and use them to track the seasons. Compare the Moon's phases with the tides. Make a prediction, test it at the shore, and share what you find.
+People tell stories about the heavens. Their wonder gives rise to curiosity. Why does the world work as it does?
 
-[If skipped] People predicted a larger gap between high and low tide near the full Moon. They checked it at the shore and shared what they found.
+[If skipped] The people used their calendar to predict when the difference between high and low tide would be greatest.
 
 **Goals**
 - Track the seasons with a calendar -- Calendar
-- Test and share a prediction about the tides -- Shared discovery
+- Discover when the tidal range is greatest -- Discovery
 
 **Items**
 - Language
@@ -2292,7 +2292,7 @@ Tell stories about what you remember. Name patterns in the stars and use them to
   Clear wording matters: asking when a pattern occurs is different from asking what causes it. Describing a correlation is a useful beginning, but does not by itself explain the mechanism.
 - Lunar rhythm
   - icon: ![Lunar rhythm](assets/icons/lunar-rhythm.webp) (circular)
-  A larger gap between high and low tide around full and new Moons.
+  Over the course of a month, the gap between high and low water widens and narrows again.
 
   ---
 
@@ -2303,7 +2303,7 @@ Tell stories about what you remember. Name patterns in the stars and use them to
   The changing appearance of the Moon marks this geometry; moonlight itself does not pull the water. Observers can notice the pattern long before they understand gravity. [NOAA: spring and neap tides](https://oceanservice.noaa.gov/facts/springtide.html).
 - Lunar hypothesis
   - icon: ![Lunar hypothesis](assets/icons/lunar-hypothesis.webp) (circular)
-  The observers suggest that the Moon's phases can predict changes in the tides. If they are right, the pattern should repeat.
+  Why are some tides higher than others? Can it be connected to the skies?
 
   ---
 
@@ -2312,39 +2312,17 @@ Tell stories about what you remember. Name patterns in the stars and use them to
   A hypothesis is a proposed explanation that can be checked against evidence. If the Moon's position affects tidal range, particular phases should be associated with larger or smaller ranges.
 
   A prediction made before observing the result is a stronger test than an explanation adjusted afterward to fit whatever happened. Failed predictions can reveal a mistaken hypothesis, a missing factor or a problem with the measurements.
-- Spring-tide prediction
-  - icon: ![Spring-tide prediction](assets/icons/spring-tide-prediction.webp) (circular)
-  Using their calendar, they predict a larger gap between high and low tide at the next full Moon than at the quarter Moon. These larger tides are called spring tides and happen throughout the year.
+- Discovery
+  - icon: ![People pointing out tide marks under the full Moon](assets/icons/shared-discovery.webp) (circular)
+  There it is! We've discovered that full moons bring higher tides!
 
   ---
 
-  **Spring-tide prediction**
+  **Discovery**
 
-  Larger differences between high and low tide usually occur around full and new Moon, when the Sun, Earth and Moon are nearly aligned. Smaller differences usually occur near quarter Moons. A calendar of lunar phases therefore helps predict the broad pattern.
+  A lunar calendar can be used to predict which of two dates will have the greater tidal range. Observers can test that prediction by measuring high and low water against the same fixed point on both dates.
 
-  The larger ranges are called spring tides; the name refers to water springing forth, not the season. Smaller ranges are called neap tides. [NOAA: spring and neap tides](https://oceanservice.noaa.gov/facts/springtide.html).
-- Observed spring tide
-  - icon: ![Observed spring tide](assets/icons/observed-spring-tide.webp) (circular)
-  The gap between high and low tide grows as predicted. We have made a discovery.
-
-  ---
-
-  **Observed spring tide**
-
-  Measuring high and low water at the same location over a lunar cycle reveals changes in tidal range. Comparisons need a fixed reference point: measuring from a different patch of beach each day could introduce a false change.
-
-  Coastlines and the shape of the seabed affect local tides. Wind and air pressure also change water levels, so an observed height may differ from a prediction based on astronomical forces alone. [NOAA: weather and tides](https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html).
-- Shared discovery
-  - icon: ![Shared discovery](assets/icons/shared-discovery.webp) (circular)
-  The community shares its prediction and what it saw. Others can check it for themselves. They can investigate the world without waiting for you.
-
-  ---
-
-  **Shared discovery**
-
-  Sharing an observation allows other people to compare it with their own experience. A description of how it was made helps others repeat the procedure and look for errors.
-
-  Several observations that agree can strengthen an explanation, but agreement alone does not guarantee that it is correct. People may share the same mistaken assumption or measurement problem. Methods and evidence matter as well as conclusions.
+  The larger range usually comes near the full Moon. It returns near the new Moon, too. At both phases the Sun, Earth and Moon are nearly in line, so the tidal effects of the Sun and Moon reinforce each other. These larger swings are called spring tides and occur in every season. The smaller swings near quarter Moons are called neap tides. [NOAA on spring and neap tides](https://oceanservice.noaa.gov/facts/springtide.html).
 - Night vision
   - icon: ![Night vision](assets/icons/night-vision.webp) (circular)
 
@@ -2365,9 +2343,7 @@ Tell stories about what you remember. Name patterns in the stars and use them to
 - Wonder [transform] + Language [transform] -> Question
 - Tides [transform] + Moon [transform] -> Lunar rhythm
 - Question [transform] + Lunar rhythm [transform] -> Lunar hypothesis
-- Lunar hypothesis [transform] + Calendar [transform] -> Spring-tide prediction
-- Spring-tide prediction [transform] + Tidal shore [transform] -> Observed spring tide
-- Observed spring tide [transform] + Language [transform] -> Shared discovery
+- Calendar [transform] + Lunar hypothesis [transform] -> Discovery
 - Moon [transform] + `eyes` [transform] -> Night vision
 
 ## `dark-cave-chapter` Pictures, songs and teaching
@@ -2466,13 +2442,13 @@ In a dimly lit cave, we create art and songs about the world around us. We teach
   The first surviving instrument need not mark the beginning of music. Voices and objects made from perishable materials could have been used much earlier without leaving recognizable traces.
 - Teaching
   - icon: ![Teaching](assets/icons/teaching.webp) (circular)
-  We pass on what we have learned. Our knowledge grows.
+  People tell their children how they learned to predict the tides. The next generation can begin with what the last one learned.
 
   ---
 
   **Teaching**
 
-  Teaching helps someone learn through guidance: pointing out what matters, demonstrating an action or explaining how to do it. A learner can draw on another person's experience as well as practising and discovering things independently.
+  Teaching helps someone learn through guidance: pointing out what matters, demonstrating an action or explaining how to do it. A story can teach a child which signs to look for long before the child has a chance to practise the skill.
 
   Knowledge passes between children as well as from adults to children. Observations of Hadza and BaYaka communities found that children frequently taught one another everyday skills, including finding and preparing food. [Research on children teaching skills](https://www.repository.cam.ac.uk/items/1cb115d2-e0fc-402d-954a-0e1f38b9cc84).
 
@@ -2486,7 +2462,7 @@ In a dimly lit cave, we create art and songs about the world around us. We teach
 - Call [transform] @ Painted cave -> Echo
 - Call [transform] @ Painted cave with stars -> Echo
 - Echo [transform] + Memory [transform] -> Song
-- Shared discovery [transform] + Story [transform] -> Teaching
+- Discovery [transform] + Story [transform] -> Teaching
 
 ## A day of rest
 
