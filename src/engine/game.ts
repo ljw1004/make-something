@@ -25,12 +25,22 @@ export function visibleGoals(story: Story, state: State): Goal[] {
   }
   return visible;
 }
+export function chapterText(story: Story, state: State, chapter = state.chapter, combined = false): string {
+  const position = state.visited.indexOf(chapter), previous = position > 0 ? state.visited[position - 1] : -1;
+  const bridges: string[] = [];
+  for (let i = previous + 1; i < chapter; i++) {
+    const skipped = story.chapters[i];
+    if (skipped.skipped && skipped.goals.length && !state.visited.includes(i) && chapterComplete(story, state, i)) bridges.push(skipped.skipped);
+  }
+  const {intro, afterCombination} = story.chapters[chapter];
+  const reading = combined ? afterCombination ?? intro : intro;
+  return [...bridges, reading].filter(Boolean).join('\n\n');
+}
 function createToken(id: string, chapter: number, index: number): Token { return { id, chapter, slots: [], status: 'available', x: 18 + (index % 2) * 183, y: 120 + Math.floor(index / 2) * 65 }; }
 function enter(story: Story, state: State, start: number) {
-  const bridges: string[] = [];
   for (let i = start; i < story.chapters.length; i++) {
     state.chapter = i; const c = story.chapters[i];
-    if (c.goals.length && chapterComplete(story, state, i)) { if (c.skipped) bridges.push(c.skipped); continue; }
+    if (c.goals.length && chapterComplete(story, state, i)) continue;
     const needed = chapterNeeds(story, state, i), inherited = !c.image && i > 0;
     if (inherited) for (const token of availableTokens(state)) if (token.chapter===i-1&&token.hotspot&&activeHotspots(story,i).includes(token.hotspot)) needed.add(token.id);
     const old = Object.values(state.tokens).filter(t => t.status === 'available' && needed.has(t.id));
@@ -48,7 +58,7 @@ function enter(story: Story, state: State, start: number) {
       const other = story.items[id].exclusiveWith; if (other && !state.excluded.includes(other)) state.excluded.push(other);
     }
     state.arrivalDivider=old.length>0&&state.newItems.length>0;
-    const text = [...bridges, c.intro].filter(Boolean).join('\n\n');
+    const text = chapterText(story, state);
     if (text) state.pending.push({ key: `chapter:${i}`, kind: 'chapter', markdown: text });
     latch(story,state);
     if (i === story.chapters.length - 1 && !c.goals.length) state.completed = true;

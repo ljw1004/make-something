@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {saveProgress} from '../src/web/persistence.ts';
 import {parseStory} from '../src/story/parser.ts';
-import {newGame,act} from '../src/engine/game.ts';
+import {newGame,act,chapterText} from '../src/engine/game.ts';
 import {captureChapter,chapterEntry,restorePresentation,restoreChapterSession,isNoopMove,noteChapterAction,hasChapterCombination,chapterRecovery,displayedGoals} from '../src/web/chapter-session.ts';
 const story=parseStory(`# Session
 ## First
@@ -99,4 +99,34 @@ test('failed storage reports immediately and a subsequent successful write clear
   assert.match(failure,/Progress could not be saved/);assert.deepEqual(alerts,[failure]);
   const success=saveProgress(()=>{written=true;},message=>alerts.push(message));
   assert.equal(written,true);assert.equal(success,'');assert.deepEqual(alerts,[failure,'']);
+});
+
+test('chapter dividers replace the full reading while retaining skipped passages', () => {
+  const manuscript = `# Reading
+## First
+**Goals**
+- Make C -- C
+**Combinations**
+- A + B -> C
+## Skipped
+[If skipped] A bridge.
+**Goals**
+- Already have C -- C
+## Later
+Opening -- with inline punctuation.
+
+*Opening hint*
+--
+Revisited.
+
+[If skipped] A different bridge.
+`;
+  const story = parseStory(manuscript);
+  let state = act(story, newGame(story), {type: 'combine', a: 'name:A', b: 'name:B'});
+  state = act(story, state, {type: 'advance'});
+  assert.equal(state.pending[0].markdown, 'A bridge.\n\nOpening -- with inline punctuation.\n\n*Opening hint*');
+  assert.equal(chapterText(story, state, state.chapter, true), 'A bridge.\n\nRevisited.');
+  assert.equal(story.chapters[state.chapter].skipped, 'A different bridge.');
+  const empty = parseStory(manuscript.replace('Revisited.', ''));
+  assert.equal(chapterText(empty, state, state.chapter, true), 'A bridge.');
 });

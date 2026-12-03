@@ -13,6 +13,10 @@ In the beginning, the Earth was without form, and void.
 
 *Let there be a vault in the heavens*
 
+--
+
+In the beginning, the Earth was without form, and void.
+
 **Goals**
 - Let there be a vault in the heavens -- Void
 - next: Let there be light -- Sun

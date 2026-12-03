@@ -1,7 +1,7 @@
 import type { Chapter, Goal, Hotspot, Item, Ref, Story, Wonder } from '../story/types.ts';
 import type { Action, Notice, State, Token } from '../engine/types.ts';
 import { nextEncounter } from '../engine/encounters.ts';
-import { chapterComplete, matches, replay } from '../engine/game.ts';
+import { chapterText, chapterComplete, matches, replay } from '../engine/game.ts';
 import { activeHotspots, chapterNeeds, indexStory } from '../engine/analysis.ts';
 
 export interface LiveStoryUpdate {
@@ -115,11 +115,6 @@ function matchNotices(before: Story, after: Story, chapters: Map<number, number>
     }
   }
   return result;
-}
-function chapterText(story: Story, state: State, chapter: number): string {
-  const position = state.visited.indexOf(chapter), previous = position > 0 ? state.visited[position - 1] : -1;
-  const bridges = story.chapters.slice(previous + 1, chapter).filter((c, i) => !state.visited.includes(previous + i + 1) && c.goals.length && chapterComplete(story, state, previous + i + 1)).map(c => c.skipped);
-  return [...bridges, story.chapters[chapter].intro].filter(Boolean).join('\n\n');
 }
 function newPosition(state: State): { x: number; y: number } {
   const current = Object.values(state.tokens).filter(t => t.chapter === state.chapter && t.status === 'available');

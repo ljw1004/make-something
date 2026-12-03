@@ -12,7 +12,7 @@ export interface SymbolHover {
   symbol: SymbolIdentity;
   declaration: boolean;
   definitions: readonly ReferenceLocation[];
-  descriptions: readonly {text: string; requires: readonly string[]; purpose?: 'Popup' | 'Encyclopedia'}[];
+  descriptions: readonly {text: string; requires: readonly string[]; purpose?: 'Popup' | 'Encyclopedia' | 'Chapter start' | 'After a combination'}[];
   properties: readonly string[];
   createdBy: readonly HoverRule[];
   usedBy: readonly HoverRule[];
@@ -103,7 +103,10 @@ export class StoryLanguageDocument implements StoryLanguageService {
       const chapter = story.chapters.find(chapter => chapterSymbolID(chapter) === symbol.id);
       return {
         kind: 'symbol', range: reference.source.span, symbol, declaration: reference.declaration, definitions: this.definition(position),
-        descriptions: chapter?.intro ? [{text: chapter.intro, requires: []}] : [],
+        descriptions: [
+          {text: chapter?.intro, purpose: chapter?.afterCombination === undefined ? undefined : 'Chapter start' as const},
+          {text: chapter?.afterCombination, purpose: 'After a combination' as const},
+        ].flatMap(({text, purpose}) => text ? [{text, purpose, requires: []}] : []),
         properties: chapter ? [`Chapter ${story.chapters.indexOf(chapter) + 1} of ${story.chapters.length}`] : [],
         createdBy: [], usedBy: [],
         goals: chapter?.goals.map(goal => ({text: goal.text, chapter: chapter.name, source: goal.source})) ?? [],

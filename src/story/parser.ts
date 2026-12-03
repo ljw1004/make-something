@@ -484,9 +484,22 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
       }
       else sections.get(current)!.push(line);
     }
-    const intro = sections.get('intro')!.map(l => l.text).join('\n').trim().split(/\n\s*\n/);
-    chapter.intro = intro.filter(p => !p.startsWith('[If skipped]')).join('\n\n').trim();
-    chapter.skipped = intro.filter(p => p.startsWith('[If skipped]')).map(p => p.replace(/^\[If skipped\]\s*/, '')).join('\n\n');
+    const readings: string[][] = [[]];
+    for (const line of sections.get('intro')!) {
+      if (line.text.trim() === '--') {
+        if (readings.length === 1) readings.push([]);
+        else error('chapter-divider', 'Chapter prose may contain at most one standalone -- divider.', line.line, '--');
+      } else readings.at(-1)!.push(line.text);
+    }
+    const skipped: string[] = [];
+    const [intro, afterCombination] = readings.map(lines => {
+      const paragraphs = lines.join('\n').trim().split(/\n\s*\n/);
+      skipped.push(...paragraphs.filter(p => p.startsWith('[If skipped]')).map(p => p.replace(/^\[If skipped\]\s*/, '')));
+      return paragraphs.filter(p => !p.startsWith('[If skipped]')).join('\n\n').trim();
+    });
+    chapter.intro = intro;
+    chapter.afterCombination = afterCombination;
+    chapter.skipped = skipped.join('\n\n');
     const goalOps = new Set<string>();
     const goalLines = sections.get('Goals') ?? [];
     for (const line of goalLines) if (line.text.trim() && !/^[\t ]*[-*][\t ]+/.test(line.text)) {

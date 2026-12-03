@@ -11,7 +11,7 @@ export function artworkFile(manuscript: string, reference: string): string {
 /** Filesystem checks belong to CLI lint; browser diagnostics never fetch artwork. */
 export function lintStoryImages(story: Story, markdown: string): Diagnostic[] {
   const items = Object.values(story.items);
-  const prose = [story.description, ...story.chapters.flatMap(chapter => [chapter.intro, chapter.skipped]), ...items.flatMap(item => item.wonders.flatMap(wonder => [wonder.popup, wonder.encyclopedia]))];
+  const prose = [story.description, ...story.chapters.flatMap(chapter => [chapter.intro, chapter.afterCombination ?? '', chapter.skipped]), ...items.flatMap(item => item.wonders.flatMap(wonder => [wonder.popup, wonder.encyclopedia]))];
   const images = new Set([
     ...(story.titleImages ?? []).map(image => image.url),
     ...(story.cover ? [story.cover] : []),

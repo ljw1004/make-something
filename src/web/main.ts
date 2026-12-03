@@ -8,7 +8,7 @@ import './workspace.css';
 import './item-artwork.css';
 import { parseStory } from '../story/parser.ts';
 import type { Placement, Story } from '../story/types.ts';
-import { newGame, act, availableTokens, label, chapterComplete, matches, recipeFor } from '../engine/game.ts';
+import { newGame, act, availableTokens, label, chapterComplete, chapterText, matches, recipeFor } from '../engine/game.ts';
 import {isFixed, presentHotspots} from '../engine/fixed-items.ts';
 import { activeHotspots, background, indexStory } from '../engine/analysis.ts';
 import { hotspotPresentation, itemPresentation } from '../engine/presentation.ts';
@@ -28,11 +28,11 @@ import { restoreItemOrder } from './item-order.ts';
 import {browserItemText} from '../story/text-only.ts';
 import {browserReadings, dismissTextOnlyWonders} from './item-readings.ts';
 import { readingBody, goalPresentation, type GoalPresentation } from './presentation.ts';
-import { captureChapter, restorePresentation, restoreChapterSession, isNoopMove, noteChapterAction, hasChapterCombination, chapterRecovery, displayedGoals, type ChapterSession } from './chapter-session.ts';
+import { captureChapter, chapterEntry, restorePresentation, restoreChapterSession, isNoopMove, noteChapterAction, hasChapterCombination, chapterRecovery, displayedGoals, type ChapterSession } from './chapter-session.ts';
 import { DraftStore, loadStoryDocument, resolveStoryURL, resolveStoryAsset, storyQuery } from './story-document.ts';
 import { AuthoringSession } from './authoring.ts';
 import { MobileDebug } from './mobile-debug.ts';
-import { recoverPreviewStory, reconcileLiveStory, restoreLiveState } from './live-story.ts';
+import { recoverPreviewStory, reconcileLiveStory, restoreLiveState, type LiveStoryUpdate } from './live-story.ts';
 import { ItemArtwork } from './item-artwork.ts';
 import { IconNames } from './icon-names.ts';
 import {coverArtwork, currentArtwork, changedArtwork, lookaheadArtwork, placementArtwork, readingImages, scrollbackArtwork, resultArtwork} from './artwork-plan.ts';
@@ -415,6 +415,14 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (!authoring || authoring.text === previewText) return;
     clearTimeout(previewTimer); previewTimer = undefined; applyText(authoring.text);
   }
+  function reconcileChapterSession(update: LiveStoryUpdate): ChapterSession {
+    const entry = reconcileLiveStory(anchor.story, update.story, anchor.chapterSession.entry).state;
+    return {
+      entry: entry.chapter === state.chapter ? entry : structuredClone(state),
+      combined: !update.chapterRemoved && anchor.chapterSession.combined,
+      itemOrder: entry.chapter === state.chapter ? restoreItemOrder(Object.keys(entry.tokens), anchor.chapterSession.itemOrder, update.items) : [...itemOrder],
+    };
+  }
   function applyText(text: string) {
     const parsed = parse(text), next = recoverPreviewStory(parsed);
     updateHomeScreenIdentity(parsed);
@@ -437,12 +445,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const update = reconcileLiveStory(anchor.story, next, anchor.state);
     story = update.story; state = update.state; previewText = text; hash = fingerprint(text); editedSnapshot = true;
     itemOrder = restoreItemOrder(Object.keys(state.tokens), anchor.itemOrder, update.items);
-    const entry = reconcileLiveStory(anchor.story, next, anchor.chapterSession.entry).state;
-    chapterSession = {
-      entry: entry.chapter === state.chapter ? entry : structuredClone(state),
-      combined: anchor.chapterSession.combined,
-      itemOrder: entry.chapter === state.chapter ? restoreItemOrder(Object.keys(entry.tokens), anchor.chapterSession.itemOrder, update.items) : [...itemOrder],
-    };
+    chapterSession = reconcileChapterSession(update);
     dialogContext = context?.kind === 'encyclopedia' ? { ...context, item: context.item ? update.items.get(context.item) ?? context.item : undefined } : context;
     encyclopediaHistory = remapEncyclopediaHistory(anchor.encyclopedia, update.items);
     authoring?.setPreviewStatus(update.chapterRemoved ? 'The current chapter is temporarily missing. Restoring it brings you back until you interact with the game.' : '');
@@ -668,8 +671,14 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
             if (saved.helpSeen === true && helpAttempts === 5) helpAttempts = 0;
             state = restored; editedSnapshot = !!saved.editedSnapshot;
             itemOrder = restoreItemOrder(Object.keys(state.tokens), saved.itemOrder);
-            const entry = editedSnapshot ? restoreLiveState(story, saved.chapterSession?.entry) : undefined;
-            chapterSession = editedSnapshot ? { entry: entry ?? structuredClone(state), combined: hasChapterCombination(state, saved.chapterSession), itemOrder: restoreItemOrder(Object.keys((entry ?? state).tokens), saved.chapterSession?.itemOrder) } : restoreChapterSession(story, state, saved.chapterSession) ?? captureChapter(state);
+            if (editedSnapshot) {
+              const entry = restoreLiveState(story, saved.chapterSession?.entry) ?? structuredClone(state);
+              chapterSession = {entry, combined: hasChapterCombination(state, saved.chapterSession),
+                itemOrder: restoreItemOrder(Object.keys(entry.tokens), saved.chapterSession?.itemOrder)};
+            } else {
+              chapterSession = restoreChapterSession(story, state, saved.chapterSession) ??
+                {...captureChapter(chapterEntry(story, state)), combined: hasChapterCombination(state)};
+            }
             if (activation === 'swipe-start' || activation === 'swipe-continue') {
               entryResume = restoreCarouselResume(saved.carouselResume, state.pending[0]?.key);
             }
@@ -686,7 +695,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         const update = reconcileLiveStory(anchor.story, story, anchor.state); story = update.story; state = update.state;
         itemOrder = restoreItemOrder(Object.keys(state.tokens), anchor.itemOrder, update.items);
         encyclopediaHistory = remapEncyclopediaHistory(anchor.encyclopedia, update.items);
-        chapterSession = captureChapter(state, itemOrder); editedSnapshot = true; loaded = true;
+        chapterSession = reconcileChapterSession(update); editedSnapshot = true; loaded = true;
       }
       storyStarted = loaded || !!skipCover || !!resumeEntry;
       if (!loaded) { encyclopediaHistory = {}; openingCombinations = 0; }
@@ -873,7 +882,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     return `${readingBody(browserItemText(notice.markdown), asset)}<div class="dialog-actions"><button data-command="dismiss">Continue</button></div>`;
   }
   function chapterIntroduction() {
-    return chapterSession.entry.pending.find(n => n.kind === 'chapter')?.markdown ?? story.chapters[state.chapter].intro;
+    return chapterText(story, chapterSession.entry, state.chapter, chapterSession.combined);
   }
   function chapterEntryContent(text: string, command: 'dismiss' | 'close') {
     const ending = state.completed;

@@ -814,3 +814,24 @@ Explore.
   await page.reload();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
 });
+
+test('Creation keeps the opening prompt until any successful combination and restores it on restart', async ({page}) => {
+  await page.goto('/index.html?story=stories/creation/creation.md');
+  const button = (name: string) => page.getByRole('button', {name, exact: true});
+  const reading = page.locator('dialog');
+  const hint = reading.getByText('Let there be a vault in the heavens', {exact: true});
+  await button('Start').click();
+  await expect(hint).toBeVisible();
+  await button('Begin').click();
+  await button('Read this chapter').click();
+  await expect(hint).toBeVisible();
+  await button('Close').click();
+  await drag(page, tile(page, 'Earth'), page.locator('[data-hotspot="name:Waters of the deep"]'));
+  await expect(tile(page, 'Asteroids')).toBeVisible();
+  await page.reload();
+  await button('Read this chapter').click();
+  await expect(reading).toContainText('In the beginning, the Earth was without form, and void.');
+  await expect(hint).toHaveCount(0);
+  await button('Restart chapter').click();
+  await expect(hint).toBeVisible();
+});
