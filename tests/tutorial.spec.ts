@@ -286,7 +286,7 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   await drag(page, tile(page, 'Moon'), world);
   const steadied = page.locator('[data-item="id:steadied-world"]');
   await expect(steadied).toBeVisible();
-  await expect(steadied).toHaveAccessibleName('Steadied world');
+  await expect(steadied).toHaveAccessibleName('Steady tilted world');
   expect(await steadied.boundingBox()).toEqual(moved);
   await page.getByRole('button', {name: 'Continue', exact: true}).click();
 

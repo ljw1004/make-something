@@ -104,15 +104,15 @@ In the beginning, the Earth was without form, and void.
   The leading explanation for the Moon's origin is a giant impact between the young Earth and another body, possibly about the size of Mars. Material thrown into orbit then gathered into the Moon. Lunar rocks and computer simulations help researchers investigate the details.
 
   The Moon shines by reflecting sunlight. Its gravity helps produce tides and moderate changes in Earth's tilt. [NASA: evidence for the Moon's formation](https://science.nasa.gov/moon/formation/).
-- `steadied-world` Steadied world
-  - icon: ![Steadied world](assets/icons/steadied-world.webp) (circular)
+- `steadied-world` Steady tilted world
+  - icon: ![Steady tilted world](assets/icons/steadied-world.webp) (circular)
   - from chapter "Rain, oceans and tides": Proto-Earth
   - from chapter "Rain, oceans and tides" icon: ![Proto-Earth](assets/icons/large-rocky-world.webp) (circular)
   The Moon's gravity helps steady the Earth's tilt.
 
   ---
 
-  **Steadied world**
+  **Steady tilted world**
 
   Earth rotates around an axis: an imaginary line through its poles. That axis is tilted relative to its orbit. The Moon's gravity helps limit how widely the tilt changes over long periods, though it does not lock the angle forever.
 - Stars
@@ -159,7 +159,7 @@ The Earth is a fiery ball of magma. Rain cools it, and pools into the oceans.
 - next: Fill the oceans -- Ocean
 - Make coastal shores from ocean tides -- Tidal shore
 
-> NOTE: The steadied world carries into this chapter as Proto-Earth. Water is supplied here while Waters of the deep and Void stay in the opening scene.
+> NOTE: Steady tilted world carries into this chapter as Proto-Earth. Water is supplied here while Waters of the deep and Void stay in the opening scene.
 
 **Items**
 - Water
@@ -1383,13 +1383,13 @@ The Earth's tilt changes how sunlight falls through the year. Moving plates rais
 - Form a braided river below a glacier -- Braided river
 
 **Items**
-- Steady axial tilt
-  - icon: ![Steady axial tilt](assets/icons/axial-tilt.webp) (circular)
+- `axial-tilt` Steady tilted world
+  - icon: ![Steady tilted world](assets/icons/axial-tilt.webp) (circular)
   The Moon helps steady the tilt left by the early collision. As the Earth circles the Sun, this tilt changes how much daylight each half of the world receives.
 
   ---
 
-  **Steady axial tilt**
+  **Steady tilted world**
 
   An axis is the imaginary line around which a planet turns. Earth's axis is tilted, and the Moon helps moderate changes in that tilt over long timescales.
 
@@ -1503,7 +1503,7 @@ The Earth's tilt changes how sunlight falls through the year. Moving plates rais
   Braided rivers are common downstream of glaciers, which supply both meltwater and rock fragments. They also occur in other settings where sediment builds up faster than a single channel can carry it away.
 
 **Combinations**
-- Steady axial tilt [transform] + Sun [transform] -> Seasons
+- `axial-tilt` [transform] + Sun [transform] -> Seasons
 - Continent [transform] + Moving plates [transform] -> Mountain range
 - Mountain range [transform] + Ocean [transform] -> Islands
 - Mountain range [transform] + Clouds [transform] -> Rain shadow
