@@ -2,6 +2,22 @@ import {isHomeScreenApp} from './home-screen.ts';
 
 export const desktopDebug = matchMedia('(min-width: 900px)');
 
+const sidebarKey = 'combination-debug-sidebar-open-v1';
+let unsavedSidebarOpen: boolean | undefined;
+
+export function debugSidebarOpen() {
+  if (unsavedSidebarOpen !== undefined) return unsavedSidebarOpen;
+  try { return localStorage.getItem(sidebarKey) === 'true'; }
+  catch { return false; }
+}
+
+export function rememberDebugSidebar(open: boolean) {
+  try {
+    localStorage.setItem(sidebarKey, String(open));
+    unsavedSidebarOpen = undefined;
+  } catch { unsavedSidebarOpen = open; }
+}
+
 /** Both catalogue and player offer debug controls only in ordinary browser tabs. */
 export function browserDebugAvailable() {
   return location.protocol !== 'msw:' && !isHomeScreenApp();

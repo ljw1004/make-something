@@ -42,10 +42,13 @@ async function open(page: Page, text = story) {
   await page.getByRole('button', {name: 'Start', exact: true}).click();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
 }
+async function completedOpenings(page: Page) {
+  await page.addInitScript(() => localStorage.setItem(
+    'combination-tutorial-opening-v1:' + encodeURIComponent(new URL('/index.html', location.href).href), '2'));
+}
 async function openAdvanced(page: Page, text = story) {
-  await open(page, text.replace('## First', '## Arrival\nBegin here.\n## First').replace(background, 'background: ' + background));
-  await jumpToChapter(page, 'First', true);
-  await page.getByRole('button', {name:'Begin',exact:true}).click();
+  await completedOpenings(page);
+  await open(page, text.replace(background, 'background: ' + background));
 }
 async function drag(page: Page, source: Locator, target: Locator) {
   const a = (await source.boundingBox())!, b = (await target.boundingBox())!;
@@ -55,12 +58,11 @@ async function drag(page: Page, source: Locator, target: Locator) {
 async function accomplishments(page: Page) {
   return page.evaluate(() => {
     const manuscript = encodeURIComponent(new URL('/hotspot-tutorial/story.md', location.href).href);
-    return {...JSON.parse(localStorage.getItem('combination-tutorial-v1:' + manuscript) ?? '{}'),
-      dragDone:localStorage.getItem('combination-tutorial-drag-v2:' + manuscript) === 'true'};
+    return JSON.parse(localStorage.getItem('combination-tutorial-v1:' + manuscript) ?? '{}');
   });
 }
 
-test('opening, hotspot and goals cues take priority; either first placement leaves only the remaining move', async ({page}) => {
+test('a hotspot lesson can teach in a later story’s first chapter; either first placement leaves only the remaining move', async ({page}) => {
   await openAdvanced(page);
   await expect(cue(page, 'hotspot')).toBeVisible();
   await drag(page, tile(page, 'A'), tile(page, 'B'));
@@ -156,6 +158,7 @@ test('paired animation parks its first ghost through the second gesture, yields 
 
 test('an unfinished lesson follows the next chapter; completion survives chapter restart, while story restart resets it', async ({page}) => {
   const optional = story.replace('- Make F -- F\n- next: Make G -- G\n**Hotspots**', '**Hotspots**');
+  await completedOpenings(page);
   await open(page, optional + '**Items**\n- X\n- Y\n**Combinations**\n- X + Y -> Practice\n');
   await drag(page, tile(page, 'A'), tile(page, 'B'));
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
@@ -181,11 +184,10 @@ test('an unfinished lesson follows the next chapter; completion survives chapter
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
 });
 
-test('goals wait for the first player combination even when a checkpoint contains generated combinations', async ({page}) => {
+test('exploration waits for the first player combination even when a checkpoint contains generated combinations', async ({page}) => {
   const unavailable = story.replace(' (tutorial)', '').replace('D + E @ Bench -> F', 'D[Missing] + E @ Bench -> F');
   await open(page, unavailable);
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
-  expect((await accomplishments(page)).dragDone).not.toBe(true);
   // Use a valid story for checkpoint generation.
   await page.unroute('**/hotspot-tutorial/story.md');
   const checkpointStory = story.split('## Second')[0] + '## Second\nAnother opportunity.\n**Goals**\n- Make Later -- F + G -> Later\n**Items**\n- Later\n- X\n- Y\n**Combinations**\n- X + Y -> Practice\n';
@@ -195,13 +197,13 @@ test('goals wait for the first player combination even when a checkpoint contain
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await tile(page, 'X').dragTo(tile(page, 'Y'));
-  await expect(cue(page, 'goals')).toBeVisible();
+  await expect(cue(page, 'explore')).toBeVisible();
   expect(await page.evaluate(() => {
     const key = Object.keys(localStorage).find(key => key.startsWith('combination-progress-v2:'))!;
     return JSON.parse(localStorage.getItem(key)!).state.actions.some((action: {type: string; b?: string; hotspot?: string}) => action.type === 'combine' && action.b && action.hotspot);
   })).toBe(true);
   await page.reload();
-  await expect(cue(page, 'goals')).toBeVisible();
+  await expect(cue(page, 'explore')).toBeVisible();
   expect((await accomplishments(page)).hotspotDone).not.toBe(true);
 });
 
@@ -218,6 +220,7 @@ Another opportunity.
 **Combinations**
 - X + Y -> Practice
 `;
+  await completedOpenings(page);
   await open(page, text);
   await jumpToChapter(page, 'Second', true);
   await page.getByRole('button', {name: 'Begin', exact: true}).click();

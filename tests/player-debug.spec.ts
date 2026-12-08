@@ -46,12 +46,14 @@ test('carousel debug resets this catalogue’s tutorials and all listed stories 
       localStorage.setItem(key, JSON.stringify({state:{chapter:0}, chapterSession:{combined:true}}));
       return key;
     });
-    for (const [story, kind] of [[path, 'drag'], [path, 'goals'], ['stories/cookbook/cookbook.md', 'goals'], [path, 'hotspot']]) {
+    for (const [story, kind] of [[path, 'drag'], [path, 'explore'], ['stories/cookbook/cookbook.md', 'explore'], [path, 'hotspot']]) {
       const key = 'combination-tutorial-shown-v1:' + url(story) + ':' + kind;
       localStorage.setItem(key, 'true');
       clear.push(key);
     }
-    return {clear:[...clear, ...progress], keep, storyCount:progress.length};
+    const opening = 'combination-tutorial-opening-v1:' + url('index.html');
+    localStorage.setItem(opening, '2');
+    return {clear:[...clear, ...progress], keep, opening, storyCount:progress.length};
   }, storyPath);
   await page.reload();
   const launchLabels = page.locator('[data-launch-label]');
@@ -67,10 +69,11 @@ test('carousel debug resets this catalogue’s tutorials and all listed stories 
   await reset.click();
   await expect(panel.getByRole('status')).toHaveText('0/5 tutorials shown');
   await expect(launchLabels).toHaveText(Array(keys.storyCount).fill('Start'));
-  expect(await page.evaluate(({clear, keep}) => ({
+  expect(await page.evaluate(({clear, keep, opening}) => ({
+    opening:localStorage.getItem(opening),
     cleared:clear.every(key => localStorage.getItem(key) === null),
     preserved:keep.every(key => localStorage.getItem(key) === 'saved'),
-  }), keys)).toEqual({cleared:true, preserved:true});
+  }), keys)).toEqual({opening:'0', cleared:true, preserved:true});
   await close.click();
   await expect(open).toBeFocused();
   await expect(page.locator('.carousel-slide:visible h2')).toHaveText('History of ideas');
@@ -105,7 +108,6 @@ test('the right-hand pane fits beside a working carousel and adapts to a modal o
   await page.getByRole('button', {name:'Begin',exact:true}).click();
   await expect(page.locator('.tutorial-overlay[data-tutorial="drag"]')).toBeVisible();
   await page.goBack();
-  await toggle.click();
   await expect(panel.getByRole('status')).toHaveText('1/5 tutorials shown');
 });
 
@@ -130,6 +132,39 @@ for (const reload of [false, true]) {
     await expect(page.locator('.carousel-slide:visible h2')).toHaveText('History of ideas');
   });
 }
+
+test('dismissing carousel debug keeps it closed for edited and previously opened stories', async ({page}) => {
+  await serveBuild(page);
+  await page.setViewportSize({width:1100, height:800});
+  await page.goto(storyURL);
+  const toggle = page.getByRole('button', {name:'Toggle debug panel'});
+  await toggle.click();
+  const editor = page.getByRole('textbox', {name:'Story Markdown'});
+  await editor.press('ControlOrMeta+End');
+  await page.keyboard.insertText('\nA saved edit.');
+  await expect(toggle).toHaveClass(/edit-indicator/);
+
+  await page.goto('/index.html');
+  const sidebar = page.getByRole('dialog', {name:'Carousel debug'});
+  await sidebar.getByRole('button', {name:'Close debug panel'}).click();
+  await page.getByRole('button', {name:'History of ideas', exact:true}).click();
+  await page.locator('.carousel-slide:visible a[data-story]').click();
+  await expect(toggle).toHaveClass(/edit-indicator/);
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await page.reload();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+  const otherStory = 'stories/cookbook/cookbook.md';
+  await page.evaluate(path => {
+    const oldStoryKey = 'combination-editor-open-v1:' + encodeURIComponent(new URL(path, location.href).href);
+    localStorage.setItem(oldStoryKey, 'true');
+  }, otherStory);
+  await page.goto('/index.html?story=' + otherStory);
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await page.goto(storyURL);
+  await expect(editor).toContainText('A saved edit.');
+});
 
 test('an ordinary browser story offers the desktop editor with inline diagnostics and the mobile chapter picker', async ({page}) => {
   await serveBuild(page);
@@ -160,10 +195,7 @@ for (const mode of ['standalone', 'iOS standalone']) {
     await page.goto('/index.html');
     await expect(page.locator('link[rel=manifest]')).toHaveCount(1);
     await expect(page.locator('.debug-button')).toHaveCount(0);
-    await page.evaluate(path => {
-      const url = new URL(path, location.href);
-      localStorage.setItem('combination-editor-open-v1:' + encodeURIComponent(url.href), 'true');
-    }, storyPath);
+    await page.evaluate(() => localStorage.setItem('combination-debug-sidebar-open-v1', 'true'));
     await page.getByRole('button', {name:'History of ideas', exact:true}).click();
     await page.locator('.carousel-slide:visible a[data-story]').click();
     await expect(page.getByRole('button', {name:'Begin', exact:true})).toBeVisible();

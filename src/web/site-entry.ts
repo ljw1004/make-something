@@ -1,5 +1,4 @@
 import './tutorial.css';
-import './how-to-play.css';
 import {mountCatalogue} from './catalogue.ts';
 import {initializeDevicePreview} from './device-preview.ts';
 

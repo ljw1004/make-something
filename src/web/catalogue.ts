@@ -1,4 +1,3 @@
-import {showHowToPlay} from './how-to-play.ts';
 import {layoutRect, previewScale} from './device-preview.ts';
 import { escape } from './markdown.ts';
 import {mountCatalogueDebug} from './catalogue-debug.ts';
@@ -46,10 +45,6 @@ export function mountCatalogue(app: HTMLDivElement) {
     if (link) location.replace(link.href);
     else app.innerHTML = `<main class="chooser"><h1>Stories unavailable</h1><p>Unknown story: ${escape(bookmark)}.</p></main>`;
   } else if (carousel && frame && slides.length) {
-    carousel.addEventListener('click', event => {
-      if (!(event.target as Element).closest('[data-command="how-to-play"]') || event.defaultPrevented) return;
-      showHowToPlay((event as PointerEvent).pointerType === 'mouse' || (!event.detail && matchMedia('(hover:hover)').matches));
-    });
     const viewport = document.createElement('div');
     viewport.className = 'carousel-viewport';
     carousel.before(viewport);
@@ -57,10 +52,8 @@ export function mountCatalogue(app: HTMLDivElement) {
     const standalone = isHomeScreenApp();
     const native = location.protocol === 'msw:';
     if (import.meta.env.DEV || native || standalone) {
-      frame.querySelectorAll<HTMLAnchorElement>('.carousel-footer a[hidden]').forEach(link => {
-        link.hidden = false;
-        if (standalone && !native) link.removeAttribute('target');
-      });
+      frame.querySelectorAll<HTMLElement>('.carousel-footer').forEach(footer => { footer.hidden = false; });
+      if (standalone && !native) frame.querySelectorAll('.carousel-footer a').forEach(link => link.removeAttribute('target'));
     }
     const contrast = watchCarouselContrast(frame);
 
@@ -197,7 +190,6 @@ export function mountCatalogue(app: HTMLDivElement) {
     restoreSlide();
     const debug = mountCatalogueDebug(app, frame, new URL('index.html', root).href,
       storyLinks.map(link => new URL(link.dataset.story!, root).href), refreshLinks);
-    if (returning?.sidebarOpen) debug.openSidebar();
     const player = connectCataloguePlayer(app, carousel, storyLinks, debug, link => {
       if (link) show(storyLinks.indexOf(link));
       else restoreSlide();

@@ -83,8 +83,7 @@ export function connectCataloguePlayer(cover: HTMLElement, carousel: HTMLElement
     workspace.id = 'workspace';
     workspace.className = 'catalogue-player';
     workspace.innerHTML = '<div id="app" aria-label="Game"><div class="game-surface"></div></div>';
-    const sidebarOpen = debug.sidebarOpen;
-    workspace.classList.toggle('editor-open', sidebarOpen);
+    workspace.classList.toggle('editor-open', debug.sidebarOpen);
     cover.after(workspace);
     const entry: Visit = {link, modality, activation, workspace, progress:0, frame:0, committed:false, settled:false, leaving:false, loading:0};
     visit = entry;
@@ -100,10 +99,10 @@ export function connectCataloguePlayer(cover: HTMLElement, carousel: HTMLElement
     void module.then(({mountPlayer}) => {
       if (visit !== entry || entry.leaving) return;
       const player = entry.player = mountPlayer(workspace, {
-        url:link.href, modality, activation, drafts, sidebarOpen,
+        url:link.href, modality, activation, drafts,
         // The outgoing sidebar holds its place until the destination controls are ready.
         onDebugReady: () => { if (visit === entry && !entry.leaving) debug.close(); },
-        home: sidebarOpen => leave(entry, sidebarOpen),
+        home: () => leave(entry),
         trackHome: (offset, settling) => {
           if (visit !== entry || entry.leaving) return;
           if (settling) animate(entry, 1, () => {});
@@ -158,15 +157,15 @@ export function connectCataloguePlayer(cover: HTMLElement, carousel: HTMLElement
     });
   }
 
-  function leave(entry: Visit, sidebarOpen = false) {
+  function leave(entry: Visit) {
     if (visit !== entry || entry.leaving) return;
     entry.leaving = true;
     entry.workspace.inert = true;
-    if (sidebarOpen) debug.openSidebar();
+    debug.restoreSidebar();
     animate(entry, 0, () => {
       clear(entry);
       try { history.pushState(null, '', home); }
-      catch { rememberCatalogueReturn(home, sidebarOpen); location.assign(home); return; }
+      catch { rememberCatalogueReturn(home); location.assign(home); return; }
       restoreCover(entry.link);
       entry.link.focus({preventScroll:true});
     });
@@ -176,10 +175,10 @@ export function connectCataloguePlayer(cover: HTMLElement, carousel: HTMLElement
     const {link, modality, activation} = entry;
     const manuscript = new URL(link.dataset.story!, home).href;
     try {
-      if (push) history.pushState(carouselEntryState(manuscript, link.href, modality, activation, debug.sidebarOpen), '', link.href);
+      if (push) history.pushState(carouselEntryState(manuscript, link.href, modality, activation), '', link.href);
     } catch {
       clear(entry);
-      cacheCarouselLaunch(manuscript, link.href, modality, activation, debug.sidebarOpen);
+      cacheCarouselLaunch(manuscript, link.href, modality, activation);
       location.assign(link.href);
       return;
     }
@@ -194,6 +193,7 @@ export function connectCataloguePlayer(cover: HTMLElement, carousel: HTMLElement
 
   window.addEventListener('popstate', () => {
     if (visit) clear(visit);
+    debug.restoreSidebar();
     const link = links.find(candidate => candidate.href === location.href);
     const remembered = link && readCarouselLaunch(new URL(link.dataset.story!, home).href, new URL(home));
     if (link && remembered?.fromCarousel && remembered.modality) {

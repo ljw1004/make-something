@@ -1,4 +1,5 @@
 import type { Diagnostic } from '../story/types.ts';
+import { debugSidebarOpen, rememberDebugSidebar } from './debug-control.ts';
 import { createStoryEditor, type StoryEditor } from './editor.ts';
 import { DraftStore, loadStoryDocument, resolveStoryAsset, type StoryDocument } from './story-document.ts';
 
@@ -20,7 +21,6 @@ export class AuthoringSession {
   edited: boolean;
   isOpen = false;
   private available = false;
-  private requestedOpen: boolean;
   private editor?: StoryEditor;
   private diagnostics: Diagnostic[] = [];
   private saveMessage: string;
@@ -28,23 +28,12 @@ export class AuthoringSession {
   private previewMessage = '';
   private changeRevision = 0;
 
-  get wasOpen(): boolean {
-    try { return localStorage.getItem(`combination-editor-open-v1:${encodeURIComponent(this.url)}`) === 'true'; }
-    catch { return false; }
-  }
-
-  private rememberOpen(open: boolean) {
-    try { localStorage.setItem(`combination-editor-open-v1:${encodeURIComponent(this.url)}`, String(open)); }
-    catch { /* An unavailable UI preference must not block editing or draft saves. */ }
-  }
-
   constructor(document: StoryDocument, store: DraftStore, private parent: HTMLElement, private callbacks: Callbacks) {
     this.url = document.url;
     this.store = store;
     this.text = document.text;
     this.assetBaseURL = document.assetBaseURL;
     this.edited = document.edited;
-    this.requestedOpen = document.edited || this.wasOpen;
     this.saveMessage = document.warning ?? '';
     this.saveKind = document.warning ? 'error' : this.edited ? 'saved' : 'info';
     window.addEventListener('beforeunload', event => {
@@ -65,18 +54,6 @@ export class AuthoringSession {
     this.editor?.destroy();
   }
 
-  open() {
-    this.requestedOpen = true;
-    this.rememberOpen(true);
-    this.updateVisibility();
-  }
-
-  close() {
-    this.requestedOpen = false;
-    this.rememberOpen(false);
-    this.updateVisibility();
-  }
-
   /** Responsive hiding preserves the desktop session and its open preference. */
   setAvailable(available: boolean) {
     this.available = available;
@@ -84,7 +61,7 @@ export class AuthoringSession {
   }
 
   private updateVisibility() {
-    const open = this.available && this.requestedOpen;
+    const open = this.available && debugSidebarOpen();
     if (open === this.isOpen) return;
     if (!open) {
       this.isOpen = false;
@@ -99,7 +76,7 @@ export class AuthoringSession {
         parent: this.parent, text: this.text,
         resolveAsset: reference => resolveStoryAsset(reference, this.assetBaseURL),
         onChange: text => this.change(text),
-        onClose: () => this.close(),
+        onClose: () => this.toggle(),
         onCheckpoint: line => this.callbacks.onCheckpoint(line),
         onDelete: () => { void this.deleteDraft(); },
       });
@@ -117,7 +94,10 @@ export class AuthoringSession {
     void navigator.storage?.persist?.().catch(() => false);
   }
 
-  toggle() { if (this.isOpen) this.close(); else this.open(); }
+  toggle() {
+    rememberDebugSidebar(!this.isOpen);
+    this.updateVisibility();
+  }
 
   revealCurrentChapter() {
     if (!this.isOpen) return;

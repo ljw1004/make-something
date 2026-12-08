@@ -53,10 +53,9 @@ export function renderCatalogue(entries: CatalogueEntry[]): string {
           </div>
           <div class="carousel-description-frame"><canvas class="carousel-description-backdrop" aria-hidden="true" hidden></canvas><div class="carousel-description">${catalogueDescription(entry.description, entry.path)}</div></div>
         </div>
-        <nav class="carousel-footer" aria-label="App information">
-          <button type="button" data-command="how-to-play" aria-haspopup="dialog"><span>Instructions</span></button>
-          <a hidden href="https://unto.me/make-something/support.html" target="_blank" rel="noopener noreferrer"><span>Support</span></a>
-          <a hidden href="https://unto.me/make-something/privacy.html" target="_blank" rel="noopener noreferrer"><span>Privacy</span></a>
+        <nav class="carousel-footer" hidden aria-label="App information">
+          <a href="https://unto.me/make-something/support.html" target="_blank" rel="noopener noreferrer"><span>Support</span></a>
+          <a href="https://unto.me/make-something/privacy.html" target="_blank" rel="noopener noreferrer"><span>Privacy</span></a>
         </nav>
       </section>`;
     }).join('')}</div></main>`;

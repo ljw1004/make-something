@@ -161,7 +161,7 @@ test('live title edits replace installation metadata without waiting for older i
   } finally { release(); }
 });
 
-test('Goals keeps Restart, Home and Help in one adaptive row', async ({page}) => {
+test('Goals keeps Restart, Home and Encyclopedia in one adaptive row', async ({page}) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.setViewportSize({width:320,height:600});
@@ -175,7 +175,7 @@ test('Goals keeps Restart, Home and Help in one adaptive row', async ({page}) =>
   const footer = page.locator('.chapter-actions');
   const restart = footer.getByRole('button',{name:'Restart',exact:true});
   const home = footer.getByRole('link',{name:'Home',exact:true});
-  const book = footer.getByRole('button',{name:'Help',exact:true});
+  const book = footer.getByRole('button',{name:'Encyclopedia',exact:true});
   for (const control of [restart, home, book]) await expect(control).toBeVisible();
   const [row, left, center, right] = (await Promise.all([footer,restart,home,book].map(el=>el.boundingBox()))).map(box=>box!);
   expect(center.x + center.width / 2).toBeCloseTo(row.x + row.width / 2, 0);

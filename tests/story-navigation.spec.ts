@@ -85,41 +85,6 @@ test('a Start swipe previews the introduction and a Continue swipe opens the boa
   } finally { await context.close(); }
 });
 
-for (const entry of ['click Start', 'swipe Continue'] as const) test(`${entry} gives chapter one five fresh interactions before offering help`, async ({page}) => {
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await serveStory(page, fixture.replace('- Build -- Kit', '- Build -- Kit\n- next: Finish -- Kit + Tool -> Finished'));
-  await page.goto('/');
-  await card(page).click();
-  await begin(page).click();
-  if (entry === 'swipe Continue') {
-    await page.locator('[data-item="name:Frame"]').dragTo(page.locator('[data-item="name:Tool"]'));
-    await expect(page.locator('[data-item="name:Kit"]')).toBeVisible();
-  }
-  const tapBoard = () => page.mouse.click(12, 80);
-  for (let n = 0; n < 4; n++) await tapBoard();
-  await page.goto('/');
-  if (entry === 'click Start') {
-    await expect(card(page)).toContainText('Start');
-    await card(page).click();
-    await begin(page).click();
-  } else {
-    await expect(card(page)).toContainText('Continue');
-    await page.mouse.move(20, 690);
-    await page.mouse.down();
-    await page.mouse.move(20, 390, {steps:5});
-    await page.mouse.up();
-  }
-  await expect(page.locator('.catalogue-player')).toHaveClass(/entry-settled/);
-  await page.getByRole('button', {name:'Read this chapter'}).click({trial:true});
-  const help = page.getByRole('dialog', {name:'How to play'});
-  for (let n = 0; n < 4; n++) {
-    await tapBoard();
-    await expect(help).toHaveCount(0);
-  }
-  await tapBoard();
-  await expect(help).toBeVisible();
-});
-
 test('backdrop swipes leave and resume chapter readings without taking over gestures inside them', async ({browser}) => {
   const context = await browser.newContext({viewport:{width:390,height:844}, isMobile:true, hasTouch:true});
   try {

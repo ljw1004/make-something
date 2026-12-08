@@ -2610,3 +2610,11 @@ For a repeat, give each fresh participant only the screen and this invitation: �
 All three followed the opening gesture, made the Sun and opened its entry under the encyclopedia cue. Two continued through making the Moon without another book visit. The third stopped at the Sun, satisfied by the fusion explanation. One sought a Moon hint through the goals control and recognized the opening text. None repeatedly opened goals or explicitly chose to pick up an unfamiliar object to see which destinations lit up. One did use visible dotted outlines to choose a pair. Two encountered overlapping pieces after an unsuccessful drop.
 
 This was a partial match to the observed human session. Discrete screenshots give the player time to study text and can miss motion. They do not measure human tutorial pacing. The three openings converged on the same route. Generalization to other first-time players, device types and chapters remains untested.
+
+## 7 December 2026 — First-time combination tutorials
+
+The family observation behind the [new onboarding design](docs/ux.md#contextual-tutorials) was that some newcomers needed someone beside them through the opening chapter. The author wanted Cookbook to teach enough for a later visit to Creation to retain its surprise. The earlier Creation pilot also distinguished following the demonstrated gesture from independently picking up an unfamiliar item to scan for partners.
+
+An independent plan review checked chapter eligibility, direct and carousel progress, overlapping partners and per-wonder book links. An independent implementation review checked correctness and simplicity. Its fixes covered exposed strips between overlapping targets, stale cross-tab progress notifications and restart confirmation wording. Chromium verified the opening sequence, shared milestones, advanced cues and reading flow. WebKit verified the reading layouts and gestures, and the production Cookbook bundle showed the opening drag, goal invitation and held Flour’s partner. These checks establish behavior. First-time comprehension of the revised design remains unmeasured.
+
+The production build passed. Two broader unit failures reproduced against the prior source. Settlement’s bread test requests a chapter absent from the current manuscript, and Theology’s manuscript lint reports missing item icons.

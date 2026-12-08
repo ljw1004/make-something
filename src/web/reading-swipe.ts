@@ -42,7 +42,7 @@ export class ReadingSwipe {
   private reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   constructor(private root: HTMLElement, private page: () => ReadingView | undefined,
-    private turn: (detail: boolean) => void, private close: () => void, signal?: AbortSignal, private popupCard?: HTMLElement) {
+    private turn: (detail: boolean) => void, private close: () => void, signal: AbortSignal) {
     document.addEventListener('pointerdown', event => {
       if (this.swipe && event.pointerId !== this.swipe.pointer) { this.cancel(); return; }
       if (event.isPrimary) this.suppressClick = false;
@@ -114,14 +114,13 @@ export class ReadingSwipe {
       // Keep empty space between and beside lines from starting a selection.
       event.preventDefault();
     }
-    const track = this.popupCard ?? target.closest<HTMLElement>(page === 'popup' ? 'dialog' : '.encyclopedia-track');
+    const track = target.closest<HTMLElement>(page === 'popup' ? 'dialog' : '.encyclopedia-track');
     if (!track) return;
     const scale = previewScale(this.root);
     const distance = page === 'popup' ? layoutRect(track, scale).width
       : layoutRect(track.querySelector('.encyclopedia-detail')!, scale).left - layoutRect(track.querySelector('.encyclopedia-index')!, scale).left;
-    // A standalone card reserves its vertical gestures for scrolling, even at the edge.
-    const vertical = page === 'popup' && !this.popupCard?.contains(target);
-    const scroller = !mouse && vertical && track.contains(target) ? target.closest<HTMLElement>('.chapter-popup .reading-text') ?? track : undefined;
+    const vertical = page === 'popup';
+    const scroller = !mouse && vertical && track.contains(target) ? target.closest<HTMLElement>(':is(.chapter-popup,.wonder) .reading-text') ?? track : undefined;
     this.swipe = {
       pointer: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp,
       page, track, distance,

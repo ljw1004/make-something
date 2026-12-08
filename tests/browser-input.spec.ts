@@ -111,55 +111,6 @@ test.describe('reading popup swipes', () => {
   }
 });
 
-test.describe('How to play dismissal', () => {
-  test.use({hasTouch:true});
-  for (const view of ['carousel', 'story'] as const) test(`dismiss instructions on the ${view} and return to the opener`, async ({page}) => {
-    await page.emulateMedia({reducedMotion: view === 'story' ? 'reduce' : 'no-preference'});
-    await page.goto(view === 'carousel' ? '/' : '/index.html?story=stories/creation/creation.md');
-    const opener = view === 'carousel' ? page.getByRole('button', {name:'Instructions', exact:true})
-      : page.getByRole('link', {name:'How to play', exact:true});
-    const popup = page.getByRole('dialog', {name:'How to play'});
-    const paper = popup.locator('.help-card');
-    const client = view === 'story' ? await page.context().newCDPSession(page) : undefined;
-    const open = async () => {
-      if (client) await opener.tap(); else await opener.click();
-      await expect(paper).toBeVisible();
-    };
-    async function swipe(x: number, y: number, dx: number, dy: number) {
-      if (client) {
-        await client.send('Input.dispatchTouchEvent', {type:'touchStart', touchPoints:[{x,y}]});
-        await client.send('Input.dispatchTouchEvent', {type:'touchMove', touchPoints:[{x:x+dx,y:y+dy}]});
-        await client.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
-      } else {
-        await page.mouse.move(x,y); await page.mouse.down();
-        await page.mouse.move(x+dx,y+dy,{steps:4}); await page.mouse.up();
-      }
-    }
-    for (const dx of [-100,100]) {
-      await open();
-      const box = (await paper.boundingBox())!;
-      const x = box.x + box.width/2, y = box.y + box.height/2;
-      await swipe(x,y,0,90);
-      await expect(paper).toBeVisible();
-      await swipe(x,y,dx,0);
-      await expect(popup).toHaveCount(0);
-    }
-    for (const [dx,dy] of [[100,0],[-100,0],[0,100],[0,-100]]) {
-      await open();
-      // Horizontal swipes start above the card, vertical ones alongside it.
-      await swipe(dx ? 195 : 4, dx ? 6 : 420, dx, dy);
-      await expect(popup).toHaveCount(0);
-    }
-    await open();
-    if (client) await page.touchscreen.tap(4,6); else await page.mouse.click(4,6);
-    await expect(popup).toHaveCount(0);
-    await open();
-    await popup.getByRole('button', {name:'Close'}).click();
-    await expect(popup).toHaveCount(0);
-    await expect(opener).toBeFocused();
-  });
-});
-
 test.describe('reading scroll', () => {
   async function settleReading(page: Page) {
     // WebKit can defer native focus scrolling until layout, after show() returns.
@@ -182,8 +133,9 @@ test.describe('reading scroll', () => {
       const illustration = dialog.locator('img').first();
       await illustration.evaluate(image => (image as HTMLImageElement).decode());
       await settleReading(page);
-      expect(await dialog.evaluate(element => element.scrollHeight)).toBeGreaterThan(await dialog.evaluate(element => element.clientHeight));
-      await expect.poll(() => dialog.evaluate(element => element.scrollTop)).toBe(0);
+      const scroller = button === 'Continue' ? dialog.locator('.reading-text') : dialog;
+      expect(await scroller.evaluate(element => element.scrollHeight)).toBeGreaterThan(await scroller.evaluate(element => element.clientHeight));
+      await expect.poll(() => scroller.evaluate(element => element.scrollTop)).toBe(0);
       const imageBox = (await illustration.boundingBox())!;
       const dialogBox = (await dialog.boundingBox())!;
       expect(imageBox.y).toBeGreaterThanOrEqual(dialogBox.y);
@@ -194,7 +146,7 @@ test.describe('reading scroll', () => {
     await page.keyboard.press('Enter');
     await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
     await expectReadingStart('Continue');
-    await page.locator('dialog').evaluate(element => { element.scrollTop = element.scrollHeight; });
+    await page.locator('dialog.wonder .reading-text').evaluate(element => { element.scrollTop = element.scrollHeight; });
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await page.getByRole('button', { name: 'Continue story', exact: true }).click();
     await page.getByRole('button', { name: 'Begin', exact: true }).click();
@@ -214,7 +166,7 @@ test.describe('reading scroll', () => {
     await page.getByRole('button', { name: 'Begin', exact: true }).click();
     await page.getByRole('button', { name: 'Toggle debug panel' }).click();
     await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
-    const dialog = page.locator('dialog.wonder');
+    const dialog = page.locator('dialog.wonder .reading-text');
     await expect(dialog).toBeVisible();
     await settleReading(page);
     expect(await dialog.evaluate(element => element.scrollTop)).toBe(0);
@@ -317,11 +269,9 @@ test('touch-opened readings and chapter picker have no focus decorations', async
     const close = page.getByRole('button', { name: 'Close', exact: true });
     await undecorated(close);
     await expect(page.locator('.recovery-action .popup-action-label')).toHaveCSS('text-decoration-line', 'underline');
-    await page.getByRole('button', { name: 'Help', exact: true }).tap();
-    await undecorated(page.getByRole('button', { name:'Index', exact:true }));
-    await page.getByRole('button', { name:'Index', exact:true }).tap();
+    await page.getByRole('button', { name: 'Encyclopedia', exact: true }).tap();
     const grain = page.getByRole('link', { name: 'Grain', exact: true });
-    await expect(page.getByRole('link', {name:'How to play', exact:true})).toBeFocused();
+    await expect(grain).toBeFocused();
     await grain.tap();
     await undecorated(page.getByRole('button', { name: 'Index', exact: true }));
     await close.tap();

@@ -1,5 +1,5 @@
 import {previewDevices, selectDevice, selectedDevice} from './device-preview.ts';
-import {browserDebugAvailable, debugGlyph, desktopDebug} from './debug-control.ts';
+import {browserDebugAvailable, debugGlyph, debugSidebarOpen, desktopDebug, rememberDebugSidebar} from './debug-control.ts';
 import {standaloneDisplay} from './home-screen.ts';
 import {legacyProgressKey, storyProgressKey} from './progress-keys.ts';
 import {catalogueTutorialCount, resetCatalogueTutorials} from './tutorial-progress.ts';
@@ -68,9 +68,17 @@ export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalo
     refreshCount();
     show();
   }
+  // Only user actions change the preference. Navigation and layout also close the dialog.
+  panel.addEventListener('submit', () => rememberDebugSidebar(false));
+  panel.addEventListener('cancel', () => rememberDebugSidebar(false));
   button.addEventListener('click', () => {
-    if (panel.open) panel.close();
-    else open();
+    if (panel.open) {
+      rememberDebugSidebar(false);
+      panel.close();
+    } else {
+      if (desktopDebug.matches) rememberDebugSidebar(true);
+      open();
+    }
   });
   panel.addEventListener('close', () => {
     if (panel.open) return;
@@ -79,25 +87,40 @@ export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalo
     if (!app.inert) button.focus({preventScroll:true});
   });
   desktopDebug.addEventListener('change', () => {
-    if (!panel.open) return;
+    if (!panel.open) {
+      if (!app.inert) restoreSidebar();
+      return;
+    }
     if (app.inert && !desktopDebug.matches) panel.close();
-    else show();
+    else {
+      if (desktopDebug.matches && !app.inert) rememberDebugSidebar(true);
+      show();
+    }
   });
   window.addEventListener('storage', () => { if (panel.open) refreshCount(); });
+  function restoreSidebar() {
+    if (!desktopDebug.matches || !browserDebugAvailable()) return;
+    if (debugSidebarOpen()) {
+      if (!panel.open) open();
+    } else if (panel.open) panel.close();
+  }
   function sync() {
-    if (browserDebugAvailable()) frame.append(button);
-    else {
+    if (browserDebugAvailable()) {
+      frame.append(button);
+      if (!app.inert) restoreSidebar();
+    } else {
       panel.close();
       button.remove();
     }
   }
   sync();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && !app.inert) restoreSidebar();
+  });
   standaloneDisplay.addEventListener('change', sync);
   return {
     get sidebarOpen() { return desktopDebug.matches && panel.open; },
     close: () => panel.close(),
-    openSidebar() {
-      if (browserDebugAvailable() && desktopDebug.matches && !panel.open) open();
-    },
+    restoreSidebar,
   };
 }

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {parseStory} from '../src/story/parser.ts';
 import {newGame, act} from '../src/engine/game.ts';
-import {createDropResolver, type DropTarget} from '../src/web/drop-target.ts';
+import {createDropResolver, immediateDropTargets, type DropTarget} from '../src/web/drop-target.ts';
 
 const story = parseStory(`# Drops
 ## Work
@@ -127,4 +127,13 @@ background: ![room](room.svg)
   assert.deepEqual(choose(point,dragged,[bench]).ambiguous.sort(),['name:B','name:C']);
   assert.equal(choose(point,dragged,[bench,item('B',120,100,3)]).action?.b,'name:B');
   assert.equal(choose(point,dragged,[{...bench,chapter:1}]).action,undefined);
+});
+
+test('exploration includes an exposed strip between higher receivers and excludes a fully covered target', () => {
+  const target = {...item('B',0,0,1), region:box(0,0,100,50)};
+  const left = {...item('C',0,0,4), region:box(0,0,34,50)};
+  const right = {...station('Oven',44,0), zIndex:3, region:box(44,0,56,50)};
+  assert.deepEqual(immediateDropTargets(resolve(), [target,left,right]), ['B','C','Oven']);
+  left.region.width = 44;
+  assert.deepEqual(immediateDropTargets(resolve(), [target,left,right]), ['C','Oven']);
 });

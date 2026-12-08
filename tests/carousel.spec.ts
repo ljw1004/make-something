@@ -88,11 +88,9 @@ test('Start skips the cover, final Home preserves progress, and Restart keeps sh
   await expect(page).toHaveURL(/\/index.html$/);
   await expect(active.getByRole('heading')).toHaveText('Mission to Mars');
   await expect(launch).toContainText('Continue');
-  const tutorialKey = await page.evaluate(() => 'combination-tutorial-v1:' + encodeURIComponent(new URL('index.html', location.href).href));
-  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).goalsDone, tutorialKey)).toBe(true);
-  const dragKeys = await page.evaluate(() => ['mars/mars', 'cookbook/cookbook'].map(path =>
-    'combination-tutorial-drag-v2:' + encodeURIComponent(new URL('stories/' + path + '.md', location.href).href)));
-  expect(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), dragKeys)).toEqual(['true', null]);
+  const openingCount = () => page.evaluate(() => localStorage.getItem(
+    'combination-tutorial-opening-v1:' + encodeURIComponent(new URL('index.html', location.href).href)));
+  expect(await openingCount()).toBe('1');
   await page.getByRole('button', {name:'Cookbook', exact:true}).click();
   await launch.click();
   await page.getByRole('button', {name:'Begin'}).click();
@@ -101,8 +99,7 @@ test('Start skips the cover, final Home preserves progress, and Restart keeps sh
   await page.getByRole('button', {name: 'Restart story...', exact: true}).click();
   await page.getByRole('button', {name:'Restart story', exact:true}).click();
   await expect(page.getByRole('button', {name:'Begin', exact:true})).toBeVisible();
-  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).goalsDone, tutorialKey)).toBe(true);
-  expect(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), dragKeys)).toEqual(['true', 'false']);
+  expect(await openingCount()).toBe('1');
   await page.reload();
   await expect(page.getByRole('button', {name:'Begin', exact:true})).toBeVisible();
   await page.goto('/');
@@ -346,13 +343,8 @@ test('the development carousel keeps its footer above the edge and opens links s
       const {color, fontSize} = getComputedStyle(el);
       return {color, fontSize};
     });
-    const instructions = footer.getByRole('button', {name:'Instructions'});
-    await expect(instructions).toHaveCSS('color', color);
-    await expect(instructions).toHaveCSS('font-size', fontSize);
-    await expect(instructions).toHaveCSS('text-decoration-line', 'underline');
-    const row = (await instructions.boundingBox())!;
-    await instructions.tap();
-    await page.getByRole('dialog', {name:'How to play'}).getByRole('button', {name:'Close'}).tap();
+    await expect(footer.getByRole('button', {name:'Instructions'})).toHaveCount(0);
+    const row = (await footer.getByRole('link', {name:'Support'}).boundingBox())!;
     for (const name of ['Support', 'Privacy']) {
       const link = footer.getByRole('link', {name});
       await expect(link).toHaveCSS('color', color);
@@ -369,7 +361,8 @@ test('the development carousel keeps its footer above the edge and opens links s
 });
 
 test('the carousel blur follows visible text and keeps long descriptions scrollable', async ({page}) => {
-  await page.setViewportSize({width:320,height:568});
+  // Give the whole Theology abstract room before checking the clipped version.
+  await page.setViewportSize({width:320,height:740});
   await page.goto('/');
   const active = page.locator('.carousel-slide:not([inert])');
   const backdrop = active.locator('.carousel-description-backdrop');
@@ -509,7 +502,7 @@ test('a move-only first chapter says Start but keeps saved positions; combining 
   await expect(card).toContainText('Continue');
 });
 
-test('swiping restores an open wonder and tapping Continue clears it before Begin', async ({page}) => {
+test('wonder backdrop swipes dismiss the discovery when returning home or browsing the previous chapter', async ({page}) => {
   const twoChapters = story.replace('## Ending\nThe kit is ready.', `## Field
 The workshop is behind you.
 
@@ -520,6 +513,12 @@ The workshop is behind you.
   You found a sample.
 
 - Spare
+
+  You made a spare.
+
+- Spare
+
+  A second discovery.
 
 **Goals**
 - Make the spare -- Spare
@@ -556,11 +555,24 @@ The workshop is behind you.
   await drag(7, 190, 390);
   await expect(card).toBeFocused();
   await drag(20, 690, 390);
-  await expect(reading).toContainText('You found a sample.');
-  await expect(reading.getByRole('button', {name:'Continue',exact:true})).toBeFocused();
-
+  await expect(page.locator('[data-item="name:Sample"]')).toBeInViewport();
+  await expect(reading).toHaveCount(0);
   await page.reload();
-  await expect(reading).toContainText('You found a sample.');
+  await expect(page.locator('[data-item="name:Sample"]')).toBeInViewport();
+  await expect(reading).toHaveCount(0);
+  await page.locator('[data-item="name:Sample"]').dragTo(page.locator('[data-item="name:Probe"]'));
+  await expect(reading).toContainText('You made a spare.');
+  await drag(7, 190, 390);
+  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(card).toBeVisible();
+  await drag(20, 690, 390);
+  await expect(reading).toContainText('A second discovery.');
+  await page.mouse.move(20, 180);
+  await page.mouse.down();
+  await page.mouse.move(190, 180, {steps:5});
+  await page.mouse.up();
+  await expect(reading).toHaveCount(0);
+  await expect.poll(() => page.locator('.viewport').evaluate(el => el.scrollLeft)).toBe(0);
   await drag(7, 190, 390);
   await expect(page).toHaveURL(/\/index.html$/);
   await expect(card).toBeVisible();

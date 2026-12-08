@@ -26,8 +26,20 @@
   stroke:var(--drop-highlight-edge);stroke-width:3;
   filter:drop-shadow(0 0 1px var(--drop-highlight-ring)) drop-shadow(0 0 6px var(--drop-highlight-glow)) drop-shadow(0 0 9px var(--drop-highlight-glow));
 }
-.tutorial-goals-target .objective-backdrop{animation:tutorial-goals-pulse 2.6s ease-in-out infinite}
-@keyframes tutorial-goals-pulse{0%,35%,100%{filter:brightness(1)}12%{filter:brightness(1.02)}}
+.tutorial-named:is(.icon-thing,.hotspot-icon) .icon-name{display:block;opacity:1!important}
+.tutorial-named.tutorial-reading .reading-indicator{display:block}
+.tutorial-book-word{white-space:nowrap}
+.tutorial-book-word .open-book{width:1.1em;height:auto;vertical-align:-.12em;margin-inline-end:.18em}
+.tutorial-overlay:is([data-tutorial="explore"],[data-tutorial="remaining-goals"]) .tutorial-target{
+  stroke:#ab710e;filter:drop-shadow(0 0 2px #ffdc75) drop-shadow(0 0 5px #ffb841)
+}
+.tutorial-overlay:is([data-tutorial="explore"],[data-tutorial="remaining-goals"]) .tutorial-gesture,.tutorial-empty-pickup>svg{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .tutorial-overlay[data-tutorial="remaining-goals"]>svg{animation:tutorial-outline-pulse 1.8s ease-in-out 1}
+  /* The single SVG pulse keeps every eligible outline on exactly the same beat. */
+  .tutorial-overlay[data-tutorial="explore"]>svg{animation:tutorial-outline-pulse 1.8s ease-in-out infinite}
+}
+@keyframes tutorial-outline-pulse{0%,100%{opacity:.55}45%{opacity:1}}
 .tutorial-ghost{position:absolute;left:0;top:0;filter:drop-shadow(0 3px 5px #17312a55)}
 /* Match the source button's vertically centered contents without cloning an interactive control. */
 .tutorial-overlay .tutorial-copy{display:flex;flex-direction:column;justify-content:center;position:static!important;margin:0!important;transform-origin:0 0;animation:none!important;transition:none!important;outline:none!important}
@@ -60,23 +72,8 @@
 .tutorial-tapping .tutorial-contact{stroke:#305b59;fill:none}
 .tutorial-tapping:is([data-modality="mouse"],[data-modality="touch"],[data-modality="pen"]) .tutorial-contact{display:none}
 .tutorial-tapping:is([data-modality="touch"],[data-modality="pen"]) .tutorial-hand{display:block}
-.tutorial-tapping .tutorial-pointer{transform-origin:0 0;animation:tutorial-tap 2.6s infinite}
-.tutorial-tapping .tutorial-ripple{display:block;animation:tutorial-ripple 2.6s infinite}
-/* One quick press/release, with the ripple continuing beneath the lifting finger. */
-@keyframes tutorial-tap{
-  0%{opacity:0;transform:scale(1.08);animation-timing-function:cubic-bezier(.2,0,0,1)}
-  7%{opacity:1;transform:scale(1);animation-timing-function:cubic-bezier(.4,0,1,1)}
-  12%{opacity:1;transform:scale(.9);animation-timing-function:cubic-bezier(0,0,.2,1)}
-  19%,25%{opacity:1;transform:scale(1);animation-timing-function:ease-out}
-  36%,100%{opacity:0;transform:scale(1.04)}
-}
-@keyframes tutorial-ripple{
-  0%,11.99%{opacity:0;transform:scale(.3)}
-  12%{opacity:.85;transform:scale(.3);animation-timing-function:cubic-bezier(0,0,.2,1)}
-  31%,100%{opacity:0;transform:scale(1)}
-}
-.tutorial-overlay[data-tutorial^="encyclopedia"] .tutorial-pointer{animation-name:tutorial-double-tap}
-.tutorial-overlay[data-tutorial^="encyclopedia"] .tutorial-ripple{animation-name:tutorial-double-ripple}
+.tutorial-tapping .tutorial-pointer{transform-origin:0 0;animation:tutorial-double-tap 2.6s infinite}
+.tutorial-tapping .tutorial-ripple{display:block;animation:tutorial-double-ripple 2.6s infinite}
 /* The two contacts land 234ms apart, within the item's double-tap window. */
 @keyframes tutorial-double-tap{
   0%{opacity:0;transform:scale(1.08)}
@@ -90,5 +87,7 @@
   19%{opacity:0;transform:scale(.8)}
   39%,100%{opacity:0;transform:scale(1)}
 }
-.tutorial-interacting .tutorial-label,.tutorial-interacting>svg,.tutorial-interacting .tutorial-ghost,.tutorial-interacting .tutorial-gesture,.tutorial-still .tutorial-ghost,.tutorial-still .tutorial-gesture{display:none}
-@media(prefers-reduced-motion:reduce){.tutorial-gesture *{animation:none!important;transition:none!important}.tutorial-goals-target .objective-backdrop{animation:none}}
+.tutorial-interacting:not([data-tutorial="explore"],[data-tutorial="remaining-goals"]) :is(.tutorial-label,svg,.tutorial-ghost,.tutorial-gesture),.tutorial-still .tutorial-ghost,.tutorial-still .tutorial-gesture{display:none}
+@media(prefers-reduced-motion:reduce){.tutorial-gesture *{animation:none!important;transition:none!important}}
+
+.tutorial-overlay[data-tutorial="remaining-goals"] .tutorial-label{animation:none}

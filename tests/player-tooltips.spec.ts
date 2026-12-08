@@ -28,5 +28,5 @@ Make a kit.
   await expect(frame).toHaveAccessibleName('Frame');
   await expect(frame).toHaveClass(/\bpressed\b/);
   await expect(page.locator('[data-item="name:Tool"]')).toHaveClass(/\bpossible\b/);
-  await expect(page.locator('[data-item="name:Tool"]')).toHaveAttribute('title','Double-click or double-tap to read');
+  expect(await page.locator('[data-item="name:Tool"]').getAttribute('title')).toBeNull();
 });

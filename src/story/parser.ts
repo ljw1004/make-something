@@ -251,7 +251,10 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     }
     const popup = halves[0].join('\n').trim(), encyclopedia = divided ? halves[1].join('\n').trim() : popup;
     if (!popup && !encyclopedia) return;
-    if (!item.wonders.some(w => w.popup === popup && w.encyclopedia === encyclopedia && JSON.stringify(w.requires) === JSON.stringify(requires))) item.wonders.push({ popup, encyclopedia, requires, source: source(line) });
+    const existing = item.wonders.find(w => w.popup === popup && w.encyclopedia === encyclopedia && JSON.stringify(w.requires) === JSON.stringify(requires));
+    if (existing) {
+      if (divided) existing.divided = true;
+    } else item.wonders.push({ popup, encyclopedia, requires, ...(divided && {divided}), source: source(line) });
   }
   function icon(raw: string, line: number, itemPosition = false): Icon | undefined {
     const match = /^icon:\s*!\[[^\]]*\]\(([^)]+)\)(.*)$/.exec(raw);

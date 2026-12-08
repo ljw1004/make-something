@@ -10,15 +10,15 @@ export function plainNavigation(event: MouseEvent, link: HTMLAnchorElement) {
 }
 
 /** Carry the visible layout across a full-document Home navigation, with or without motion. */
-export function rememberCatalogueReturn(href: string, sidebarOpen: boolean) {
+export function rememberCatalogueReturn(href: string) {
   try {
-    sessionStorage.setItem(key, JSON.stringify({source:clean(location.href), destination:clean(href), expires:Date.now()+15_000, sidebarOpen}));
+    sessionStorage.setItem(key, JSON.stringify({source:clean(location.href), destination:clean(href), expires:Date.now()+15_000}));
   } catch { /* Home navigation also works without session storage. */ }
 }
 
 /** A story loaded as its own document has no live cover underneath it. */
-export function leaveForCatalogue(face: HTMLElement, board: HTMLElement, href: string, offset: number, sidebarOpen: boolean) {
-  rememberCatalogueReturn(href, sidebarOpen);
+export function leaveForCatalogue(face: HTMLElement, board: HTMLElement, href: string, offset: number) {
+  rememberCatalogueReturn(href);
   if (!supportsMotion()) return false;
   let animation: Animation;
   try {
@@ -58,7 +58,7 @@ export function takeCatalogueReturn() {
     if (navigation?.type === 'reload' || navigation?.type === 'back_forward' ||
         marker?.destination !== clean(location.href) || !(marker.expires > Date.now()) ||
         (document.referrer ? marker.source !== clean(document.referrer) : location.protocol !== 'msw:')) return;
-    return {animate: supportsMotion(), sidebarOpen: marker.sidebarOpen === true};
+    return {animate: supportsMotion()};
   } catch { return; }
 }
 

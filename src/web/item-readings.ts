@@ -9,6 +9,12 @@ export function browserReadings(story: Story, state: State, id: string) {
   }));
 }
 
+/** A divider is the author's signal to offer the book, including for identical halves. */
+export function hasEncyclopediaExtension(story: Story, state: State, id: string, noticeKey?: string): boolean {
+  return browserReadings(story, state, id).some(reading => reading.divided && reading.encyclopedia &&
+    (noticeKey === undefined || noticeKey === `wonder:${id}:${reading.source.line}`));
+}
+
 /** Use real dismiss actions so reload/checkpoint replay retains the same history. */
 export function dismissTextOnlyWonders(story: Story, initial: State): State {
   let state = initial;

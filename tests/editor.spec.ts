@@ -247,8 +247,8 @@ test('drafts save before preview, reopen on desktop, and only explicit deletion 
   await expect(page.locator('.story-editor')).toBeHidden();
   expect(await savedText(page, changed)).toBe(true);
   await page.reload();
-  await expect(page.getByRole('textbox', {name: 'Story Markdown'})).toBeVisible();
-  await page.getByRole('button', {name: 'Close debug panel'}).click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toHaveClass(/edit-indicator/);
   await jumpToChapter(page, 'Workshop');
   await expect(page.locator('dialog')).toContainText('A durable draft introduction.');
   await page.getByRole('button', { name: 'Begin', exact: true }).click();

@@ -58,3 +58,28 @@ export function createDropResolver(story: Story, state: State, item: string) {
       ?? {ambiguous: []};
   };
 }
+
+/** Test the centre first. When receivers overlap, also test the exposed strips between their edges. */
+export function immediateDropTargets<T>(resolve: ReturnType<typeof createDropResolver>, targets: DropTarget<T>[]): T[] {
+  const hits = (target: DropTarget<T>, x: number, y: number, board: DropTarget<T>[]) => {
+    if (!containsPoint(target.region, {x,y})) return false;
+    const drop = resolve({x,y}, {x,y,width:0,height:0}, board);
+    return drop.target === target.value && !!drop.action;
+  };
+  return targets.filter(target => {
+    const r = target.region, cx = r.x + r.width / 2, cy = r.y + r.height / 2;
+    if (!hits(target, cx, cy, [target])) return false;
+    if (hits(target, cx, cy, targets)) return true;
+    const overlapping = targets.filter(({region:b}) =>
+      b.x < r.x + r.width && r.x < b.x + b.width && b.y < r.y + r.height && r.y < b.y + b.height);
+    function coordinates(axis: 'x' | 'y', size: 'width' | 'height') {
+      const start = r[axis], end = start + r[size];
+      const edges = overlapping.flatMap(({region:b}) => [b[axis], b[axis] + b[size]])
+        .filter(value => value > start && value < end);
+      const sorted = [...new Set([start, ...edges, end])].sort((a,b) => a - b);
+      return sorted.flatMap((edge,i) => i ? [(sorted[i-1] + edge) / 2, edge] : [edge]);
+    }
+    const xs = coordinates('x','width'), ys = coordinates('y','height');
+    return ys.some(y => xs.some(x => hits(target, x, y, targets)));
+  }).map(target => target.value);
+}

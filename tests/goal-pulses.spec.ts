@@ -66,8 +66,6 @@ async function pickup(page: Page,count = 1) {
   for (let i = 0; i < count; i++) {
     await tile(page,i % 2 ? 'B' : 'A').click();
     await page.clock.runFor(20);
-    const closeHelp = page.locator('dialog.how-to-play button');
-    if (await closeHelp.isVisible()) await closeHelp.click();
   }
 }
 async function drag(page: Page,source: Locator,target: Locator) {
@@ -174,7 +172,7 @@ test('opening drag and subsequent free play allow reminders, changed goals and f
   await expect(cue('hotspot')).toBeHidden();
   await drag(page,tile(page,'C'),page.locator('[data-hotspot="name:Bench"]'));
   await drag(page,tile(page,'Tool'),tile(page,'C'));
-  await expect(cue('goals')).toBeHidden();
+  await expect(cue('explore')).toBeHidden();
   expect((await pulses(page)).map(p => p.row).slice(3)).toEqual(['0']);
   expect(await row(page,0).evaluate(element => element.getAnimations().some(a => a.id === 'goal-pulse'))).toBe(true);
   await pickup(page,6); expect((await pulses(page)).length).toBe(5);
@@ -189,8 +187,7 @@ test('opening drag and subsequent free play allow reminders, changed goals and f
   expect(await row(page,1).evaluate(element => element.getAnimations().some(a => a.id === 'goal-pulse'))).toBe(true);
   await page.getByRole('button',{name:'Continue story'}).click();
   await page.getByRole('button',{name:'Begin',exact:true}).click();
-  // Seeing pulses or finishing a chapter does not stand in for a deliberate goals tap.
-  await expect(cue('goals')).toBeHidden();
+  await expect(cue('explore')).toBeHidden();
 });
 
 test('chapter completion replaces a reminder with a final pulse concurrent with the usable arrow',async ({page}) => {
