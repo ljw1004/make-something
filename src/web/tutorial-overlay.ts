@@ -20,6 +20,7 @@ const svgNS = 'http://www.w3.org/2000/svg';
 const sources = (cue?: TutorialCue): HTMLElement[] => cue?.kind === 'drag' ? [cue.source] : cue?.kind === 'hotspot' ? cue.sources : [];
 const namedItems = (cue?: TutorialCue): HTMLElement[] =>
   cue?.kind === 'drag' ? [cue.source, cue.target] : cue?.kind === 'encyclopedia' ? [cue.target] : [];
+const instructionOwner = (cue: TutorialCue) => cue.kind === 'drag' ? cue.source : cue.target;
 const receiver = (cue: TutorialCue) => cue.kind === 'hotspot' ? cue.receiver ?? cue.target : cue.target;
 const opacityAt = (phase: number) => phase < .1 ? Math.max(0, phase / .1) : phase > fadeStart ? Math.max(0, (fadeEnd - phase) / (fadeEnd - fadeStart)) : 1;
 
@@ -43,7 +44,7 @@ export class TutorialOverlay {
   private outline = document.createElementNS(svgNS, 'rect');
   private host: HTMLElement;
 
-  constructor(host: HTMLElement, private readonly onShown: (kind: TutorialCue['kind']) => void) {
+  constructor(host: HTMLElement, private readonly onShown: (kind: TutorialCue['kind']) => boolean) {
     this.host = host;
     this.root.className = 'tutorial-overlay fixed-locations';
     this.root.setAttribute('aria-hidden', 'true'); this.root.inert = true; this.root.hidden = true;
@@ -94,11 +95,9 @@ export class TutorialOverlay {
   /** The controller can fall through to a lower-priority cue when this one cannot be shown. */
   show(cue?: TutorialCue): boolean {
     if (cue && !this.destination(cue)) return false;
-    if (this.cue && this.cue.target !== cue?.target && this.cue.target.getAttribute('aria-describedby') === this.label.id) {
-      this.cue.target.removeAttribute('aria-describedby');
-    }
-    if (this.cue?.kind === 'explore' && !this.cue.partners && (cue?.kind !== 'explore' || cue.partners || cue.target !== this.cue.target)) {
-      this.cue.target.classList.remove('tutorial-goals-target');
+    const oldOwner = this.cue && instructionOwner(this.cue), owner = cue && instructionOwner(cue);
+    if (oldOwner && oldOwner !== owner && oldOwner.getAttribute('aria-describedby') === this.label.id) {
+      oldOwner.removeAttribute('aria-describedby');
     }
     const names = namedItems(cue);
     for (const element of namedItems(this.cue)) {
@@ -110,6 +109,7 @@ export class TutorialOverlay {
     }
     this.setPartnerCount(cue?.kind === 'explore' ? cue.partners?.length ?? 0 : 0);
     if (!cue) {
+      this.root.classList.remove('tutorial-new-reminder');
       this.cue = undefined; this.visibleKind = undefined; this.root.hidden = true;
       cancelAnimationFrame(this.frame); this.frame = 0; this.clearTracks();
       return false;
@@ -126,8 +126,8 @@ export class TutorialOverlay {
       this.outline.style.removeProperty('opacity');
     }
     this.updateLabel(cue);
-    cue.target.setAttribute('aria-describedby', this.label.id);
-    if (cue.kind === 'explore' && !cue.partners) cue.target.classList.add('tutorial-goals-target');
+    instructionOwner(cue).setAttribute('aria-describedby', this.label.id);
+    this.root.classList.toggle('tutorial-idle-pickup', cue.kind === 'explore' && !cue.partners);
     if (changed) {
       this.epoch = performance.now(); this.clearTracks();
       elements.forEach(source => {
@@ -241,28 +241,14 @@ export class TutorialOverlay {
     let centerX = point.x;
     let aboveClearance = dragContactRadius + 2;
     let belowClearance = 44 + gap;
-    if (cue.kind === 'drag') {
-      // Large hotspot hitboxes can span much of the scene. Keep the label close to the landing point.
-      const clearance = cue.target.hasAttribute('data-hotspot')
-        ? (Math.max(dragContactRadius, this.rect(cue.source).height / 2) + gap) / 2
-        : target.height / 2 + gap;
-      aboveClearance = belowClearance = clearance;
-      // Illustrated operands show their names. Keep the instruction off the receiving badge.
-      const badge = cue.target.querySelector<HTMLElement>('.icon-name');
-      if (badge) {
-        const bounds = this.rect(badge);
-        const bottom = point.y - aboveClearance + host.top;
-        if (bounds.height && bottom > bounds.top && bottom - height < bounds.bottom) {
-          aboveClearance = point.y - (bounds.top - host.top) + gap;
-        }
-      }
-    }
-    if (cue.kind === 'encyclopedia') {
-      const name = cue.target.querySelector('.item-label');
-      const anchor = name ? this.rect(name) : target;
+    if (cue.kind === 'drag' || cue.kind === 'encyclopedia') {
+      const item = instructionOwner(cue);
+      const bounds = this.rect(item);
+      const name = item.querySelector(cue.kind === 'drag' ? '.icon-name' : '.item-label');
+      const anchor = name ? this.rect(name) : bounds;
       centerX = anchor.left + anchor.width / 2 - host.left;
       aboveClearance = point.y - (anchor.top - host.top);
-      belowClearance = target.bottom - host.top - point.y;
+      belowClearance = bounds.bottom - host.top - point.y;
     }
     if (cue.kind === 'explore' || cue.kind === 'remaining-goals') {
       aboveClearance = belowClearance = target.height / 2 + gap;
@@ -342,7 +328,8 @@ export class TutorialOverlay {
     const visibleKind = destination && (!this.interacting || cue.kind === 'explore' || cue.kind === 'remaining-goals') ? cue.kind : undefined;
     if (visibleKind !== this.visibleKind) {
       this.visibleKind = visibleKind;
-      if (visibleKind) this.onShown(visibleKind);
+      const first = visibleKind && this.onShown(visibleKind);
+      this.root.classList.toggle('tutorial-new-reminder', visibleKind === 'remaining-goals' && !!first);
     }
     if (destination && (cue.kind === 'explore' || cue.kind === 'remaining-goals')) {
       this.drawExploration(cue, host, scene);

@@ -35,9 +35,9 @@
 }
 .tutorial-overlay:is([data-tutorial="explore"],[data-tutorial="remaining-goals"]) .tutorial-gesture,.tutorial-empty-pickup>svg{display:none}
 @media(prefers-reduced-motion:no-preference){
-  .tutorial-overlay[data-tutorial="remaining-goals"]>svg{animation:tutorial-outline-pulse 1.8s ease-in-out 1}
+  .tutorial-new-reminder>svg{animation:tutorial-outline-pulse 1.8s ease-in-out 1}
   /* The single SVG pulse keeps every eligible outline on exactly the same beat. */
-  .tutorial-overlay[data-tutorial="explore"]>svg{animation:tutorial-outline-pulse 1.8s ease-in-out infinite}
+  .tutorial-overlay[data-tutorial="explore"]:has(.tutorial-partner-target)>svg{animation:tutorial-outline-pulse 1.8s ease-in-out infinite}
 }
 @keyframes tutorial-outline-pulse{0%,100%{opacity:.55}45%{opacity:1}}
 .tutorial-ghost{position:absolute;left:0;top:0;filter:drop-shadow(0 3px 5px #17312a55)}
@@ -53,7 +53,17 @@
 .tutorial-overlay[data-tutorial="drag"]{--label-max-width:14em}
 @media(prefers-reduced-motion:no-preference){
   .tutorial-label{animation:tutorial-label-pulse 5.2s ease-in-out infinite}
+  .tutorial-idle-pickup .tutorial-label{animation:tutorial-lift 3.8s ease-in-out infinite}
+  #catalogue-app.tutorial-start:not([inert]):not(:has(+ .catalogue-player)) .carousel-slide.is-settled .carousel-action svg{
+    overflow:visible;animation:tutorial-start-pulse 1.2s ease-in-out infinite;
+  }
+  .tutorial-start .carousel-action svg path{stroke-width:inherit}
 }
+@keyframes tutorial-start-pulse{
+  0%,100%{scale:1;stroke-width:1.5}
+  50%{scale:1.55;stroke-width:2.8}
+}
+@keyframes tutorial-lift{0%,20%,100%{translate:0 0}10%{translate:0 -4px}}
 /* Echo the goal reminder's quick amber peak and 800ms fade at the label's edge. */
 @keyframes tutorial-label-pulse{
   0%,15.4%,100%{box-shadow:0 0 0 0 #ffd24a00,0 0 0 0 #ffc94d00,var(--label-shadow)}

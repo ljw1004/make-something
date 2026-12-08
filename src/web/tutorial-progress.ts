@@ -36,23 +36,63 @@ function previousOpeningCount(store: Store, catalogue: string, manuscript: strin
   return count;
 }
 
-export function recordTutorialShown(manuscript: string, kind: TutorialKind) {
-  try { localStorage.setItem(shownKey(manuscript, kind), 'true'); }
-  catch { /* An unavailable display history must not interrupt the tutorial. */ }
+const entryKey = (catalogue: string) => `combination-tutorial-entry-v1:${encodeURIComponent(catalogue)}`;
+const sessionEntries = new Set<string>();
+
+export function recordStoryEntry(catalogue: string) {
+  try { localStorage.setItem(entryKey(catalogue), 'entered'); }
+  catch { sessionEntries.add(catalogue); }
 }
 
-export function catalogueTutorialCount(manuscripts: readonly string[]) {
-  const shown = tutorialKinds.filter(kind => manuscripts.some(url => localStorage.getItem(shownKey(url, kind)) === 'true'));
-  return {shown: shown.length, total: tutorialKinds.length};
+/** A saved first chapter already means entry, even when its cover still says Start. */
+export function hasEnteredStory(catalogue: string, hasEarlierSave: boolean) {
+  if (sessionEntries.has(catalogue)) return true;
+  try {
+    const status = localStorage.getItem(entryKey(catalogue));
+    if (status !== null) return status === 'entered';
+    if (!hasEarlierSave && !(Number(localStorage.getItem(openingKey(catalogue))) > 0)) return false;
+    recordStoryEntry(catalogue);
+    return true;
+  } catch { return false; }
+}
+
+const sessionShown = new Set<string>();
+
+/** Return true on the first appearance, so a restored reminder stays quiet. */
+export function recordTutorialShown(scope: string, kind: TutorialKind | 'start') {
+  const key = shownKey(scope, kind);
+  try {
+    if (localStorage.getItem(key) === 'true') return false;
+    localStorage.setItem(key, 'true');
+  } catch {
+    if (sessionShown.has(key)) return false;
+    sessionShown.add(key);
+  }
+  return true;
+}
+
+export function catalogueTutorialCount(catalogue: string, manuscripts: readonly string[]) {
+  const wasShown = (key: string) => sessionShown.has(key) || localStorage.getItem(key) === 'true';
+  const shown = tutorialKinds.filter(kind => manuscripts.some(url => wasShown(shownKey(url, kind))));
+  const start = wasShown(shownKey(catalogue, 'start'));
+  return {shown: shown.length + Number(start), total: tutorialKinds.length + 1};
 }
 
 export function resetCatalogueTutorials(catalogue: string, manuscripts: readonly string[]) {
+  sessionEntries.delete(catalogue);
+  localStorage.setItem(entryKey(catalogue), 'new');
+  const clearShown = (scope: string, kind: string) => {
+    const key = shownKey(scope, kind);
+    sessionShown.delete(key);
+    localStorage.removeItem(key);
+  };
+  clearShown(catalogue, 'start');
   localStorage.setItem(openingKey(catalogue), '0');
   localStorage.removeItem(advancedKey(catalogue));
   for (const manuscript of manuscripts) {
     localStorage.removeItem(advancedKey(manuscript));
     localStorage.removeItem(oldDragPrefix + encodeURIComponent(manuscript));
-    for (const kind of [...tutorialKinds, 'goals', 'encyclopedia-reminder']) localStorage.removeItem(shownKey(manuscript, kind));
+    for (const kind of [...tutorialKinds, 'goals', 'encyclopedia-reminder']) clearShown(manuscript, kind);
   }
 }
 

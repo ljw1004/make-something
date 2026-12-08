@@ -32,7 +32,7 @@ export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalo
   const error = panel.querySelector<HTMLElement>('[role="alert"]')!;
   function refreshCount() {
     try {
-      const {shown, total} = catalogueTutorialCount(manuscripts);
+      const {shown, total} = catalogueTutorialCount(catalogue, manuscripts);
       count.textContent = `${shown}/${total} tutorials shown`;
     } catch {
       count.textContent = 'Tutorial count unavailable';
@@ -50,8 +50,8 @@ export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalo
     } catch {
       error.textContent = 'Could not finish resetting tutorials and stories in browser storage.';
     }
-    refreshCount();
     refreshLinks();
+    refreshCount();
   });
   function show() {
     // A dialog must be closed before switching between modal and nonmodal presentation.
@@ -119,6 +119,7 @@ export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalo
   });
   standaloneDisplay.addEventListener('change', sync);
   return {
+    refreshCountIfOpen() { if (panel.open) refreshCount(); },
     get sidebarOpen() { return desktopDebug.matches && panel.open; },
     close: () => panel.close(),
     restoreSidebar,

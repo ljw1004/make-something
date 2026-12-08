@@ -6,8 +6,9 @@ import {watchCarouselContrast} from './carousel-contrast.ts';
 import {plainNavigation, revealCatalogue, takeCatalogueReturn} from './document-navigation.ts';
 import {connectCataloguePlayer} from './catalogue-player.ts';
 import {viewportBoard} from './board-geometry.ts';
-import {catalogueStoryStarted} from './chapter-recovery.ts';
+import {catalogueStoryStatus} from './chapter-recovery.ts';
 import {legacyProgressKey, storyProgressKey} from './progress-keys.ts';
+import {hasEnteredStory, recordTutorialShown} from './tutorial-progress.ts';
 import {selectedStory, selectStory} from './carousel-selection.ts';
 import {completesSwipe, SwipeMotion} from './swipe.ts';
 
@@ -22,19 +23,32 @@ export function mountCatalogue(app: HTMLDivElement) {
   const frame = app.querySelector<HTMLElement>('.carousel-frame');
   const slides = [...app.querySelectorAll<HTMLElement>('.carousel-slide')];
   const storyLinks = [...app.querySelectorAll<HTMLAnchorElement>('a[data-story]')];
-  function refreshLinks() {
-    storyLinks.forEach(link => {
-      const manuscript = new URL(link.dataset.story!, root).href;
-      const legacy = legacyProgressKey(manuscript);
-      let started = false;
-      try { started = catalogueStoryStarted(localStorage.getItem(storyProgressKey(manuscript)) ?? (legacy ? localStorage.getItem(legacy) : null)); }
-      catch { /* A blocked storage area should not block access to the stories. */ }
-      link.querySelector('[data-launch-label]')!.textContent = started ? 'Continue' : 'Start';
-    });
+  const catalogue = new URL('index.html', root).href;
+  const manuscripts = storyLinks.map(link => new URL(link.dataset.story!, root).href);
+  let debug: ReturnType<typeof mountCatalogueDebug>;
+  function recordStartCue() {
+    const arrow = app.querySelector('.is-settled .carousel-action svg');
+    if (arrow && !document.hidden && getComputedStyle(arrow).animationName === 'tutorial-start-pulse' && recordTutorialShown(catalogue, 'start')) {
+      debug?.refreshCountIfOpen();
+    }
   }
-  refreshLinks();
-  window.addEventListener('pageshow', refreshLinks);
-  window.addEventListener('storage', refreshLinks);
+  function refreshLinks() {
+    let hasEarlierSave = false;
+    storyLinks.forEach((link, index) => {
+      const manuscript = manuscripts[index];
+      const legacy = legacyProgressKey(manuscript);
+      let canContinue = false;
+      try {
+        const status = catalogueStoryStatus(localStorage.getItem(storyProgressKey(manuscript)) ?? (legacy ? localStorage.getItem(legacy) : null));
+        canContinue = status.canContinue;
+        hasEarlierSave ||= status.earlierEntry;
+      } catch { /* A blocked storage area should not block access to the stories. */ }
+      link.querySelector('[data-launch-label]')!.textContent = canContinue ? 'Continue' : 'Start';
+    });
+    const pending = !hasEnteredStory(catalogue, hasEarlierSave);
+    app.classList.toggle('tutorial-start', pending);
+    if (pending) recordStartCue();
+  }
 
   const bookmark = location.hash.slice(1);
   if (bookmark) {
@@ -82,6 +96,7 @@ export function mountCatalogue(app: HTMLDivElement) {
       current = wrap(index);
       slides.forEach((slide, position) => {
         slide.hidden = slide.inert = position !== current;
+        slide.classList.toggle('is-settled', position === current);
         slide.style.removeProperty('transform');
         slide.classList.remove('is-settling', 'is-arrow-settling');
       });
@@ -109,6 +124,7 @@ export function mountCatalogue(app: HTMLDivElement) {
         contrast.schedule();
       }
       const offset = Math.max(-width, Math.min(width, delta));
+      slides[current].classList.remove('is-settled');
       translate(current, offset);
       translate(next, offset + direction * width);
     }
@@ -128,6 +144,7 @@ export function mountCatalogue(app: HTMLDivElement) {
         translate(other, Math.max(-Math.abs(travel), Math.min(Math.abs(travel), releaseOffset)) - travel);
         slides[other].classList.add('is-settling');
       }
+      slides[current].classList.remove('is-settled');
       for (const index of [current, next]) slides[index].classList.add('is-settling', ...(after ? ['is-arrow-settling'] : []));
       // Commit the finger-tracked position before applying the settle target.
       void frame!.offsetWidth;
@@ -188,8 +205,14 @@ export function mountCatalogue(app: HTMLDivElement) {
     const returning = takeCatalogueReturn();
     if (returning?.animate) frame.dataset.homeSlide = 'waiting';
     restoreSlide();
-    const debug = mountCatalogueDebug(app, frame, new URL('index.html', root).href,
-      storyLinks.map(link => new URL(link.dataset.story!, root).href), refreshLinks);
+    refreshLinks();
+    window.addEventListener('pageshow', refreshLinks);
+    window.addEventListener('storage', refreshLinks);
+    document.addEventListener('visibilitychange', recordStartCue);
+    carousel.addEventListener('animationstart', event => {
+      if (event.animationName === 'tutorial-start-pulse') recordStartCue();
+    });
+    debug = mountCatalogueDebug(app, frame, catalogue, manuscripts, refreshLinks);
     const player = connectCataloguePlayer(app, carousel, storyLinks, debug, link => {
       if (link) show(storyLinks.indexOf(link));
       else restoreSlide();

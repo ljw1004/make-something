@@ -108,14 +108,14 @@ test('drag demonstration follows both operands and yields to any real drag, canc
   const label = cue(page, 'drag').locator('.tutorial-label');
   await expect(label).toHaveText('Pick up an item, and combine it with another');
   await expect(label).toBeVisible();
-  await expect(tile(page, 'B')).toHaveAttribute('aria-describedby', 'tutorial-instruction');
-  const initialLabel = (await label.boundingBox())!, target = (await tile(page, 'B').boundingBox())!;
+  await expect(tile(page, 'A')).toHaveAttribute('aria-describedby', 'tutorial-instruction');
+  const initialLabel = (await label.boundingBox())!, source = (await tile(page, 'A').boundingBox())!;
   const scene = (await page.locator('.chapter-panel').boundingBox())!;
-  expect(initialLabel.x + initialLabel.width / 2).toBeCloseTo(target.x + target.width / 2, 0);
-  if (target.y - 9 - initialLabel.height >= Math.max(0, scene.y) + 8) {
-    expect(initialLabel.y + initialLabel.height).toBeCloseTo(target.y - 9, 0);
+  expect(initialLabel.x).toBeCloseTo(Math.max(scene.x + 8, source.x + (source.width - initialLabel.width) / 2), 0);
+  if (source.y - initialLabel.height >= Math.max(0, scene.y) + 8) {
+    expect(initialLabel.y + initialLabel.height).toBeCloseTo(source.y, 0);
   } else {
-    expect(initialLabel.y).toBeCloseTo(target.y + target.height + 9, 0);
+    expect(initialLabel.y).toBeCloseTo(source.y + source.height, 0);
   }
   const gesture = page.locator('.tutorial-gesture');
   const start = await gesture.evaluate(element => element.style.transform);
@@ -206,14 +206,10 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   await expect(tile(page, 'Air').locator('.icon-name')).toBeVisible();
   await expect(waters.locator('.icon-name')).toBeVisible();
   const opening = (await waters.boundingBox())!;
-  const endpoint = await cue(page, 'drag').locator('.tutorial-path').evaluate((path: SVGPathElement) => {
-    const point = path.getPointAtLength(path.getTotalLength()).matrixTransform(path.getScreenCTM()!);
-    return {x: point.x, y: point.y};
-  });
-  expect(bounds.x + bounds.width / 2).toBeCloseTo(endpoint.x, 0);
-  const nameBounds = (await waters.locator('.icon-name').boundingBox())!;
-  const clearance = Math.max((source.height / 2 + 9) / 2, endpoint.y - nameBounds.y + 9);
-  expect(endpoint.y - bounds.y - bounds.height).toBeCloseTo(clearance, 0);
+  const badge = (await tile(page, 'Air').locator('.icon-name').boundingBox())!;
+  expect(bounds.x + bounds.width / 2).toBeCloseTo(badge.x + badge.width / 2, 0);
+  if (badge.y - bounds.height >= 8) expect(bounds.y + bounds.height).toBeCloseTo(badge.y, 0);
+  else expect(bounds.y).toBeCloseTo(source.y + source.height, 0);
   expect(opening.width).toBeCloseTo(91.5, 1);
 
   await tile(page, 'Air').dragTo(waters);
@@ -490,38 +486,35 @@ test('the chapter arrow takes over when the second combination finishes chapter 
   await expect(cue(page,'remaining-goals')).toBeHidden();
 });
 
-for (const dismissBy of ['completing a goal', 'opening the goals']) {
-  test(`remaining goals survives ordinary play and reload until ${dismissBy}`, async ({page}) => {
-    const fixture = story.replace('- Make E -- E', '- Make H -- H\n- Make J -- J')
-      .replace('## Second', '- E + B [preserve] -> Filler\n- Filler + C [preserve] -> H\n- H + D -> J\n## Second');
-    await open(page, fixture);
-    const next = page.getByRole('button', {name:'Continue', exact:true});
-    const reminder = cue(page, 'remaining-goals');
-    await combine(page, 'A', 'D'); await next.click();
-    await combine(page, 'A', 'B'); // The milestone itself earns the C goal.
-    await expect(reminder).toBeHidden();
-    await next.click();
-    await expect(reminder.locator('.tutorial-label')).toHaveText('Complete remaining goals');
-    await page.reload();
-    await expect(reminder).toBeVisible();
-    await tile(page,'E').hover(); await page.mouse.down();
-    await expect(reminder.locator('.tutorial-label')).toBeVisible();
-    await page.mouse.up();
-    await combine(page, 'E', 'B');
-    await expect(tile(page,'Filler')).toBeVisible();
-    await expect(reminder).toBeVisible();
-    if (dismissBy === 'completing a goal') {
-      await combine(page, 'Filler', 'C');
-      await expect(tile(page,'H')).toBeVisible();
-    } else {
-      await page.getByRole('button', {name:'Read this chapter'}).click();
-      await page.getByRole('button', {name:'Close', exact:true}).click();
-    }
-    await expect(reminder).toBeHidden();
-    await page.reload();
-    await expect(reminder).toBeHidden();
-  });
-}
+test('remaining goals survives ordinary play, opening Goals and reload until a goal is earned', async ({page}) => {
+  const fixture = story.replace('- Make E -- E', '- Make H -- H\n- Make J -- J')
+    .replace('## Second', '- E + B [preserve] -> Filler\n- Filler + C [preserve] -> H\n- H + D -> J\n## Second');
+  await open(page, fixture);
+  const next = page.getByRole('button', {name:'Continue', exact:true});
+  const reminder = cue(page, 'remaining-goals');
+  await combine(page, 'A', 'D'); await next.click();
+  await combine(page, 'A', 'B'); // The milestone itself earns the C goal.
+  await expect(reminder).toBeHidden();
+  await next.click();
+  await expect(reminder.locator('.tutorial-label')).toHaveText('Complete remaining goals');
+  await page.reload();
+  await expect(reminder).toBeVisible();
+  await tile(page,'E').hover(); await page.mouse.down();
+  await expect(reminder.locator('.tutorial-label')).toBeVisible();
+  await page.mouse.up();
+  await combine(page, 'E', 'B');
+  await expect(tile(page,'Filler')).toBeVisible();
+  await expect(reminder).toBeVisible();
+  await page.getByRole('button', {name:'Read this chapter'}).click();
+  await page.getByRole('button', {name:'Close', exact:true}).click();
+  await expect(reminder).toBeVisible();
+  expect(await reminder.locator('svg').first().evaluate(el => el.getAnimations().length)).toBe(0);
+  await combine(page, 'Filler', 'C');
+  await expect(tile(page,'H')).toBeVisible();
+  await expect(reminder).toBeHidden();
+  await page.reload();
+  await expect(reminder).toBeHidden();
+});
 
 test('a near-level Settlement pair puts the main banner above Earth and the other below Clay', async ({page}) => {
   await page.goto('/index.html?story=stories/settlement/settlement.md');
@@ -622,6 +615,8 @@ for (const reducedMotion of ['no-preference','reduce'] as const) test(`goals ret
   await page.getByRole('button', {name:'Continue story'}).click();
   await page.getByRole('button', {name:'Begin', exact:true}).click();
   await expect(cue(page, 'explore')).toBeVisible();
+  await expect(cue(page,'explore').locator('.tutorial-label')).toHaveCSS('animation-name', reducedMotion === 'reduce' ? 'none' : 'tutorial-lift');
+  await expect(cue(page,'explore').locator('svg').first()).toHaveCSS('animation-name', 'none');
   const goal = page.locator('.objective-line').first();
   await expect.poll(() => goal.evaluate(element => element.getAnimations().some(a => a.id === 'goal-pulse'))).toBe(false);
   // Hold the tutorial's bright phase so time alone cannot change the comparison.

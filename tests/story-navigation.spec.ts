@@ -35,6 +35,73 @@ async function verticalFlick(client: CDPSession, y: number, delta: number, x = 2
   await touch(client, 'touchEnd', 0, 0, start + .036);
 }
 
+test('the Start cue follows cover selection and survives a failed entry until a story starts', async ({page}) => {
+  await serveStory(page);
+  await page.route('**/stories/creation/creation.md', route => route.fulfill({status:503, body:'Unavailable'}));
+  await page.goto('/');
+  const action = page.locator('.carousel-slide:visible .carousel-action');
+  await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
+  await expect(action).toHaveCSS('animation-name', 'none');
+  const arrow = action.locator('svg');
+  const pulse = await arrow.evaluate(el => {
+    const animation = el.getAnimations()[0];
+    animation.pause();
+    animation.currentTime = 0;
+    const resting = el.getBoundingClientRect().width;
+    const shaft = el.querySelector('path')!;
+    const thin = parseFloat(getComputedStyle(shaft).strokeWidth);
+    animation.currentTime = Number(animation.effect!.getTiming().duration) / 2;
+    return {growth:el.getBoundingClientRect().width / resting, heavier:parseFloat(getComputedStyle(shaft).strokeWidth) > thin};
+  });
+  expect(pulse.growth).toBeCloseTo(1.55, 2);
+  expect(pulse.heavier).toBe(true);
+  await page.getByRole('button', {name:'Creation', exact:true}).click();
+  await expect(action).toHaveText('Start');
+  await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(action.locator('svg')).toHaveCSS('animation-name', 'none');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.locator('.carousel-slide:visible a[data-story]').click();
+  await expect(page.getByRole('button', {name:'Try again'})).toBeVisible();
+  await page.goBack();
+  await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
+  await page.goto('/index.html?story=stories/cookbook/cookbook.md');
+  await page.getByRole('button', {name:'Start', exact:true}).focus();
+  await page.keyboard.press('Enter');
+  await expect(begin(page)).toBeVisible();
+  await page.goto('/');
+  await expect(action).toHaveText('Start');
+  await expect(action.locator('svg')).toHaveCSS('animation-name', 'none');
+});
+
+test('returning after a real entry retires Start for the session when storage is full', async ({page}) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => { throw new DOMException('Storage is full', 'QuotaExceededError'); };
+  });
+  await page.setViewportSize({width:1100, height:800});
+  await serveStory(page);
+  await page.goto('/');
+  const action = card(page).locator('.carousel-action');
+  await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
+  await page.getByRole('button', {name:'Toggle carousel debug panel'}).click();
+  await expect(page.getByRole('status')).toHaveText('1/6 tutorials shown');
+  await card(page).click();
+  await expect(begin(page)).toBeVisible();
+  await page.goBack();
+  await expect(action).toBeVisible();
+  await expect(action.locator('svg')).toHaveCSS('animation-name', 'none');
+});
+
+test('an older chapter-one save retires the Start cue before the first combination', async ({page}) => {
+  await page.addInitScript(() => {
+    const url = new URL('stories/cookbook/cookbook.md', location.href).href;
+    localStorage.setItem('combination-progress-v2:' + encodeURIComponent(url), JSON.stringify({state:{chapter:0, actions:[]}}));
+  });
+  await page.goto('/');
+  await expect(card(page).locator('.carousel-action')).toHaveText('Start');
+  await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'none');
+});
+
 test('a Start swipe previews the introduction and a Continue swipe opens the board directly', async ({browser}) => {
   const context = await browser.newContext({viewport:{width:390,height:844}, isMobile:true, hasTouch:true});
   try {
@@ -61,6 +128,7 @@ test('a Start swipe previews the introduction and a Continue swipe opens the boa
     await expect(board(page)).toHaveCount(0);
     expect(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('combination-progress-v2:')))).toBe(false);
     await expect(page).toHaveURL('/');
+    await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
 
     await verticalFlick(client, 690, -40);
     await expect(page).toHaveURL(storyURL);
@@ -74,6 +142,7 @@ test('a Start swipe previews the introduction and a Continue swipe opens the boa
     await expect(board(page)).toHaveCount(0);
     await expect(card(page)).toBeFocused();
     await expect(card(page)).toContainText('Continue');
+    await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'none');
     await touch(client,'touchStart',20,690);
     await touch(client,'touchMove',20,225);
     await expect(page.locator('dialog')).toHaveCount(0);

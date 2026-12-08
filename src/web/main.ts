@@ -46,7 +46,7 @@ import {DragEdgeScroll} from './drag-scroll.ts';
 import {containsPoint, hotspotCentre, hotspotRect, hotspotHTML, hotspotProbeHTML, measureHotspots} from './hotspot-view.ts';
 import {tutorialAction, hotspotTutorials, completesHotspotTutorial} from '../engine/tutorial.ts';
 import {legacyProgressKey, storyProgressKey} from './progress-keys.ts';
-import {recordTutorialShown, TutorialProgress, type TutorialKind} from './tutorial-progress.ts';
+import {recordStoryEntry, recordTutorialShown, TutorialProgress, type TutorialKind} from './tutorial-progress.ts';
 import {chooseChapterLesson} from './chapter-tutorial.ts';
 import {TutorialOverlay} from './tutorial-overlay.ts';
 import {GoalPulses,goalPulseDuration} from './goal-pulses.ts';
@@ -91,8 +91,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   app.append(dialogLayer);
   let chapterLesson: {chapter: number; kind: TutorialKind | 'none'; scope: string} | undefined;
   const tutorialOverlay = new TutorialOverlay(app, kind => {
-    recordTutorialShown(documentURL, kind);
     rememberChapterLesson(kind);
+    return recordTutorialShown(documentURL, kind);
   });
   function rememberChapterLesson(kind: TutorialKind | 'none') {
     if (chapterLesson?.chapter === state.chapter && chapterLesson.kind === kind) return;
@@ -236,7 +236,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function save() {
     if (!storyStarted || !committed) return;
     saveProgress(() => localStorage.setItem(key(), JSON.stringify({
-      hash, state, chapterSession, itemOrder, editedSnapshot, encyclopedia: encyclopediaHistory, carouselResume, chapterLesson,
+      hash, state, chapterSession, itemOrder, editedSnapshot, encyclopedia: encyclopediaHistory, carouselResume, chapterLesson, entryTracked:true,
       anchor: anchor && { text: anchor.text, state: anchor.state, chapterSession: anchor.chapterSession, itemOrder: anchor.itemOrder, chapterView: anchor.chapterView, dialog: anchor.dialog, encyclopedia: anchor.encyclopedia },
     })), showSaveError);
   }
@@ -715,6 +715,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       }
       previewEntryReading();
       if (!entryShown) showPending();
+      if (storyStarted) recordStoryEntry(catalogueURL.href);
       if (!anchor || skipCover) rememberInteraction();
       save();
       finishCarouselLaunch();
@@ -749,6 +750,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function persistEntry() {
     if (starting || loadFailed) return;
+    if (storyStarted) recordStoryEntry(catalogueURL.href);
     if (identity) updateHomeScreenIdentity(identity);
     rememberInteraction();
     save();
@@ -1288,6 +1290,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (storyStarted) return;
     flushPreview();
     withArtwork(currentArtwork(story, state), () => {
+      recordStoryEntry(catalogueURL.href);
       storyStarted = true; resetGoalView();
       render(true); rememberInteraction(); save();
     });
@@ -1795,7 +1798,6 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     else if(command==='reset-story')restartStory();
     else if(command==='reset-chapter'){closeRestartOptions(true);restartChapter();}
     else if(command==='story'){
-      if (chapterLesson?.kind === 'remaining-goals') rememberChapterLesson('explore');
       goalPulses.resetCounter(); reopenChapter();
     }
     else if(command==='encyclopedia')openEncyclopedia();
