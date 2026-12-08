@@ -46,7 +46,7 @@ import {DragEdgeScroll} from './drag-scroll.ts';
 import {containsPoint, hotspotCentre, hotspotRect, hotspotHTML, hotspotProbeHTML, measureHotspots} from './hotspot-view.ts';
 import {tutorialAction, hotspotTutorials, completesHotspotTutorial} from '../engine/tutorial.ts';
 import {legacyProgressKey, storyProgressKey} from './progress-keys.ts';
-import {recordStoryEntry, recordTutorialShown, TutorialProgress, type TutorialKind} from './tutorial-progress.ts';
+import {recordStoryEntry, isTutorialKind, recordTutorialShown, TutorialProgress, type TutorialKind} from './tutorial-progress.ts';
 import {chooseChapterLesson} from './chapter-tutorial.ts';
 import {TutorialOverlay} from './tutorial-overlay.ts';
 import {GoalPulses,goalPulseDuration} from './goal-pulses.ts';
@@ -89,14 +89,14 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   const dialogBackdrop = document.createElement('div'); dialogBackdrop.className = 'game-dialog-backdrop';
   dialogLayer.append(dialogBackdrop);
   app.append(dialogLayer);
-  let chapterLesson: {chapter: number; kind: TutorialKind | 'none'; scope: string} | undefined;
+  let chapterLesson: {chapter: number; kind: TutorialKind | 'none'} | undefined;
   const tutorialOverlay = new TutorialOverlay(app, kind => {
     rememberChapterLesson(kind);
     return recordTutorialShown(documentURL, kind);
   });
   function rememberChapterLesson(kind: TutorialKind | 'none') {
     if (chapterLesson?.chapter === state.chapter && chapterLesson.kind === kind) return;
-    chapterLesson = {chapter:state.chapter, kind, scope:tutorialProgress!.key};
+    chapterLesson = {chapter:state.chapter, kind};
     save();
   }
   let tutorialProgress: TutorialProgress | undefined;
@@ -282,8 +282,14 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       tutorialOverlay.show(); return;
     }
     if (chapterSession.entry.chapter !== state.chapter) { tutorialOverlay.show(); return; }
-    if (chapterLesson?.chapter !== state.chapter) rememberChapterLesson(chooseChapterLesson(story, chapterSession.entry, completion));
+    if (chapterLesson?.chapter !== state.chapter) rememberChapterLesson(chooseChapterLesson(story, chapterSession.entry, completion, tutorialProgress.goalsOpened));
     const lesson = chapterLesson?.kind;
+    if (lesson === 'options') {
+      const goals = surface.querySelector<HTMLElement>('.objective-overlay:not(:disabled)');
+      if (!tutorialProgress.goalsOpened && goalView?.phase === 'goals' && !state.completed && goals &&
+          tutorialOverlay.show({kind:'options', target:goals})) return;
+      tutorialOverlay.show(); return;
+    }
     if (lesson !== 'hotspot' && !chapterSession.combined) { tutorialOverlay.show(); return; }
     if (lesson === 'hotspot' && !completion.hotspotDone) {
       try {
@@ -658,9 +664,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
           const restored = saved.editedSnapshot ? restoreLiveState(story, saved.state) : restorePresentation(story, saved.state);
           if (restored) {
             const lesson = saved.chapterLesson;
-            if (lesson?.chapter === restored.chapter &&
-                (lesson.kind === 'drag' || lesson.kind === 'explore' || lesson.kind === 'remaining-goals' ||
-                 (lesson.scope === tutorialProgress.key && ['hotspot','encyclopedia','none'].includes(lesson.kind)))) chapterLesson = lesson;
+            // The chapter keeps its lesson even if the player returns through a different entry point.
+            if (lesson?.chapter === restored.chapter && isTutorialKind(lesson.kind)) chapterLesson = lesson;
             state = restored; editedSnapshot = !!saved.editedSnapshot;
             itemOrder = restoreItemOrder(Object.keys(state.tokens), saved.itemOrder);
             if (editedSnapshot) {
@@ -1798,6 +1803,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     else if(command==='reset-story')restartStory();
     else if(command==='reset-chapter'){closeRestartOptions(true);restartChapter();}
     else if(command==='story'){
+      tutorialProgress?.openedGoals();
       goalPulses.resetCounter(); reopenChapter();
     }
     else if(command==='encyclopedia')openEncyclopedia();

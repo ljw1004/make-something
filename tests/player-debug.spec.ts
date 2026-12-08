@@ -36,7 +36,7 @@ test('carousel debug resets this catalogue’s tutorials and all listed stories 
   const keys = await page.evaluate(path => {
     const prefix = 'combination-tutorial-v1:';
     const url = (value: string) => encodeURIComponent(new URL(value, location.href).href);
-    const clear = [prefix + url('index.html'), prefix + url(path),
+    const clear = [prefix + url('index.html'), prefix + url(path), 'combination-tutorial-options-v1:' + url('index.html'),
       'combination-tutorial-drag-v2:' + url('stories/cookbook/cookbook.md')];
     const keep = [prefix + url('another-site/index.html'), 'combination-draft-v1:' + url(path),
       'combination-progress-v2:' + url('another-site/story.md')];
@@ -46,7 +46,7 @@ test('carousel debug resets this catalogue’s tutorials and all listed stories 
       localStorage.setItem(key, JSON.stringify({state:{chapter:0}, chapterSession:{combined:true}}));
       return key;
     });
-    for (const [story, kind] of [[path, 'drag'], [path, 'explore'], ['stories/cookbook/cookbook.md', 'explore'], [path, 'hotspot']]) {
+    for (const [story, kind] of [[path, 'drag'], [path, 'explore'], ['stories/cookbook/cookbook.md', 'explore'], [path, 'hotspot'], [path, 'options']]) {
       const key = 'combination-tutorial-shown-v1:' + url(story) + ':' + kind;
       localStorage.setItem(key, 'true');
       clear.push(key);
@@ -61,13 +61,13 @@ test('carousel debug resets this catalogue’s tutorials and all listed stories 
   const open = page.getByRole('button', {name:'Toggle carousel debug panel'});
   await open.click();
   const panel = page.getByRole('dialog', {name:'Carousel debug'});
-  await expect(panel.getByRole('status')).toHaveText('4/6 tutorials shown');
+  await expect(panel.getByRole('status')).toHaveText('5/7 tutorials shown');
   const close = panel.getByRole('button', {name:'Close', exact:true});
   await expect(close).toBeFocused();
   const reset = panel.getByRole('button', {name:'Reset tutorials and stories', exact:true});
   expect((await close.boundingBox())!.y).toBeGreaterThan((await reset.boundingBox())!.y);
   await reset.click();
-  await expect(panel.getByRole('status')).toHaveText('1/6 tutorials shown');
+  await expect(panel.getByRole('status')).toHaveText('1/7 tutorials shown');
   await expect(launchLabels).toHaveText(Array(keys.storyCount).fill('Start'));
   expect(await page.evaluate(({clear, keep, opening}) => ({
     opening:localStorage.getItem(opening),
@@ -91,9 +91,9 @@ test('the right-hand pane fits beside a working carousel and adapts to a modal o
   const toggle = page.getByRole('button', {name:'Toggle carousel debug panel'});
   const panel = page.getByRole('dialog', {name:'Carousel debug'});
   await toggle.click();
-  await expect(panel.getByRole('status')).toHaveText('0/6 tutorials shown');
+  await expect(panel.getByRole('status')).toHaveText('0/7 tutorials shown');
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await expect(panel.getByRole('status')).toHaveText('1/6 tutorials shown');
+  await expect(panel.getByRole('status')).toHaveText('1/7 tutorials shown');
   await expect(page.locator('.story-carousel')).toHaveCSS('width', '390px');
   expect((await panel.boundingBox())!.x).toBe(390);
   await page.getByRole('button', {name:'History of ideas', exact:true}).click();
@@ -112,7 +112,7 @@ test('the right-hand pane fits beside a working carousel and adapts to a modal o
   await page.getByRole('button', {name:'Begin',exact:true}).click();
   await expect(page.locator('.tutorial-overlay[data-tutorial="drag"]')).toBeVisible();
   await page.goBack();
-  await expect(panel.getByRole('status')).toHaveText('2/6 tutorials shown');
+  await expect(panel.getByRole('status')).toHaveText('2/7 tutorials shown');
 });
 
 for (const reload of [false, true]) {

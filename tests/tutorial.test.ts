@@ -66,12 +66,15 @@ test('opening skills carry between direct and catalogue stories while advanced a
   const progress = (path:string, fromCarousel = false) => new TutorialProgress(
     {manuscript:new URL(path, catalogue).href, catalogue, fromCarousel}, assert.fail, () => store);
   const first = progress('one.md', true);
+  first.openedGoals(); // A player may discover the menu during the opening lesson.
   first.combined(); first.finish('hotspotDone');
   const second = progress('two.md');
   assert.equal(second.combinations, 1);
+  assert.equal(second.goalsOpened, true);
   assert.equal(second.completion.hotspotDone, false);
   second.combined(); second.finish('encyclopediaDone'); second.reset();
   assert.equal(progress('two.md').completion.encyclopediaDone, false);
+  assert.equal(progress('two.md').goalsOpened, true);
   assert.equal(progress('three.md',true).completion.hotspotDone, true);
   assert.equal(progress('one.md').combinations, 2);
   first.combined();
@@ -193,14 +196,15 @@ test('the chapter route excludes optional lessons and reserves later opportuniti
 - Plain + Tool -> Final
 `;
   const done = {hotspotDone:false, encyclopediaDone:false};
-  const pick = (ingredient: string) => {
+  const pick = (ingredient: string, goalsOpened = false) => {
     const story = parseStory(source.replace('Plain + Tool -> Final', ingredient + ' + Tool -> Final'));
-    return chooseChapterLesson(story, newGame(story), done);
+    return chooseChapterLesson(story, newGame(story), done, goalsOpened);
   };
   assert.equal(pick('Located'), 'hotspot');
   assert.equal(pick('Plain'), 'encyclopedia', 'an optional qualifying player creation can still teach the book');
   assert.equal(pick('Reading'), 'encyclopedia');
   done.encyclopediaDone = true;
-  assert.equal(pick('Reading'), 'none');
+  assert.equal(pick('Reading'), 'options');
+  assert.equal(pick('Reading', true), 'none');
   assert.equal(pick('Located'), 'hotspot');
 });

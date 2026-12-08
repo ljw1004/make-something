@@ -162,3 +162,29 @@ export function chapterNeeds(story: Story, state: State, chapter: number): Set<s
   }
   return needed;
 }
+
+/** An optimistic bound only: cleanup, unresolved exclusions and slot consumption are ignored.
+ * Every actual local construction is in this closure; membership is never a positive witness.
+ */
+export function localClosure(story: Story, state: State, includeVisitedBoards = false): Map<string, Set<string>> {
+  const available = new Map<string, Set<string>>();
+  if (state.completed) return available;
+  for (const token of Object.values(state.tokens)) {
+    if (token.status === 'available' && (includeVisitedBoards || token.chapter === state.chapter)) available.set(token.id, new Set(token.slots));
+  }
+  const hotspots = new Set((includeVisitedBoards ? state.visited : [state.chapter]).flatMap(chapter => activeHotspots(story, chapter))), excluded = new Set(state.excluded);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const recipe of story.recipes) {
+      if (excluded.has(recipe.result.id) || (recipe.hotspot && !hotspots.has(recipe.hotspot))) continue;
+      if (!recipe.installation && state.tokens[recipe.result.id]) continue;
+      if (!recipeIngredients(recipe).every(input => hasRef(available, input.ref))) continue;
+      if (!includeVisitedBoards && hotspots.has(recipe.a.ref.id) && (!recipe.b || hotspots.has(recipe.b.ref.id))) continue;
+      let slots = available.get(recipe.result.id);
+      if (!slots) { slots = new Set(); available.set(recipe.result.id, slots); changed = true; }
+      for (const slot of recipe.result.slots) if (!slots.has(slot)) { slots.add(slot); changed = true; }
+    }
+  }
+  return available;
+}

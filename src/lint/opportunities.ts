@@ -1,8 +1,8 @@
 import type { Diagnostic, Story } from '../story/types.ts';
 import type { State } from '../engine/types.ts';
 import { act, chapterComplete, matches, newGame } from '../engine/game.ts';
-import { indexStory } from '../engine/analysis.ts';
-import { canonicalState, conditionMet, localClosure, localTransitions, type Transition } from './opportunity-state.ts';
+import { indexStory, localClosure } from '../engine/analysis.ts';
+import { canonicalState, conditionMet, localTransitions, type Transition } from './opportunity-state.ts';
 import { historyGroupKey, inventoryGroupKey, historyRetirementCheck, OptionalHistory } from './optional-history.ts';
 import { ConstructionPlans, planKey, recipeFacts, type ConstructionPlan } from './construction-plans.ts';
 import { OpportunityExplanations, type OpportunityExplanation } from './opportunity-explanations.ts';

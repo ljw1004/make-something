@@ -383,6 +383,34 @@ test('Creation places both early Waters results near their occupied creation poi
   expect(await stars.boundingBox()).toEqual(second);
 });
 
+test('Goals options waits for a quiet chapter and retires across stories when Goals opens', async ({page}) => {
+  await page.addInitScript(() => {
+    const catalogue = new URL('/index.html', location.href);
+    localStorage.setItem('combination-tutorial-opening-v1:' + encodeURIComponent(catalogue.href), '2');
+  });
+  await open(page);
+  const options = cue(page, 'options'), label = options.locator('.tutorial-label');
+  const goals = page.getByRole('button', {name:'Read this chapter'});
+  await expect(label).toHaveText('Click here for options');
+  await goals.dispatchEvent('pointerdown', {pointerType:'touch'});
+  await goals.dispatchEvent('pointerup', {pointerType:'touch'});
+  await expect(label).toHaveText('Tap here for options');
+  await expect(label).toBeVisible();
+  await expect(options.locator('.tutorial-gesture')).toBeHidden();
+  expect(await options.evaluate(el => el.getAnimations({subtree:true}).length)).toBe(0);
+  const box = (await label.boundingBox())!, panel = (await goals.boundingBox())!;
+  expect(panel.y - box.y - box.height).toBeCloseTo(4, 0);
+  await page.reload();
+  await expect(label).toBeVisible();
+  await goals.click();
+  await expect(options).toBeHidden();
+  await expect(page.locator('.chapter-popup')).toBeVisible();
+  await page.goto('/index.html?story=tutorial-two/story.md');
+  for (const name of ['Start', 'Begin']) await page.getByRole('button', {name, exact:true}).click();
+  await expect(goals).toBeVisible();
+  await expect(options).toBeHidden();
+});
+
 test('Creation keeps the Sun name flush beneath its encyclopedia cue', async ({page}) => {
   await page.addInitScript(() => {
     const catalogue = new URL('/index.html', location.href);

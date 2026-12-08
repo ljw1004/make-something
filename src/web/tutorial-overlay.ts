@@ -7,9 +7,12 @@ import {dragContactRadius, tutorialGesture} from './tutorial-gesture.ts';
 type Modality = 'mouse' | 'touch' | 'pen' | 'unknown';
 export type TutorialCue = {kind: 'drag'; source: HTMLElement; target: HTMLElement}
   | {kind: 'hotspot'; sources: HTMLElement[]; target: HTMLElement; receiver?: HTMLElement}
-  | {kind: 'remaining-goals'; target: HTMLElement; partners?: never}
+  | {kind: 'remaining-goals' | 'options'; target: HTMLElement; partners?: never}
   | {kind: 'encyclopedia'; target: HTMLElement}
   | {kind: 'explore'; target: HTMLElement; partners?: HTMLElement[]};
+type BoardCue = Extract<TutorialCue, {kind:'explore' | 'remaining-goals' | 'options'}>;
+const isBoardCue = (cue: TutorialCue): cue is BoardCue =>
+  cue.kind === 'explore' || cue.kind === 'remaining-goals' || cue.kind === 'options';
 const travelStart = .18;
 const travelDuration = .4;
 const fadeStart = .65;
@@ -65,17 +68,19 @@ export class TutorialOverlay {
   }
 
   private updateLabel(cue: TutorialCue) {
+    const mouse = this.root.dataset.modality === 'mouse';
     let text: string;
     switch (cue.kind) {
       case 'drag': text = 'Pick up an item, and combine it with another'; break;
       case 'hotspot': text = 'Some combinations happen at a hotspot'; break;
       case 'encyclopedia': {
-        const gesture = this.root.dataset.modality === 'mouse' ? 'Double-click' : 'Double-tap';
+        const gesture = mouse ? 'Double-click' : 'Double-tap';
         if (this.label.textContent !== `${gesture} for Encyclopedia`) {
           this.label.innerHTML = `${gesture} for <span class="tutorial-book-word">${openBook}Encyclopedia</span>`;
         }
         return;
       }
+      case 'options': text = mouse ? 'Click here for options' : 'Tap here for options'; break;
       case 'remaining-goals': text = 'Complete remaining goals'; break;
       case 'explore':
         if (!cue.partners) text = 'These are your goals. Try picking up any item';
@@ -121,7 +126,7 @@ export class TutorialOverlay {
     this.appearance = appearance; this.cue = cue; this.root.dataset.tutorial = cue.kind;
     this.root.classList.toggle('tutorial-tapping', cue.kind === 'encyclopedia');
     this.root.classList.toggle('tutorial-empty-pickup', cue.kind === 'explore' && cue.partners?.length === 0);
-    if (changed && (cue.kind === 'explore' || cue.kind === 'remaining-goals')) {
+    if (changed && isBoardCue(cue)) {
       this.outline.classList.remove('tutorial-target-jiggling', 'tutorial-target-gold');
       this.outline.style.removeProperty('opacity');
     }
@@ -231,7 +236,7 @@ export class TutorialOverlay {
 
   private positionLabel(cue: TutorialCue, host: DOMRect, scene: DOMRect, point: Point, target: DOMRect) {
     const label = this.label;
-    const margin = 8, gap = 9;
+    const margin = 8, gap = cue.kind === 'options' ? 4 : 9;
     const xMin = Math.max(host.left, scene.left) - host.left + margin;
     const xMax = Math.min(host.right, scene.right) - host.left - margin;
     const sceneTop = scene.top - host.top;
@@ -250,7 +255,7 @@ export class TutorialOverlay {
       aboveClearance = point.y - (anchor.top - host.top);
       belowClearance = bounds.bottom - host.top - point.y;
     }
-    if (cue.kind === 'explore' || cue.kind === 'remaining-goals') {
+    if (isBoardCue(cue)) {
       aboveClearance = belowClearance = target.height / 2 + gap;
     }
     const left = Math.max(xMin, Math.min(xMax - width, centerX - width / 2));
@@ -266,7 +271,7 @@ export class TutorialOverlay {
     for (const [key, value] of Object.entries({x: target.x-host.x-4, y: target.y-host.y-4, width: target.width+8, height: target.height+8})) outline.setAttribute(key, String(value));
   }
 
-  private drawExploration(cue: Extract<TutorialCue, {kind:'explore' | 'remaining-goals'}>, host: DOMRect, scene: DOMRect) {
+  private drawBoardCue(cue: BoardCue, host: DOMRect, scene: DOMRect) {
     if (!cue.partners) {
       const bounds = this.rect(cue.target);
       this.positionOutline(this.outline, bounds, host);
@@ -325,14 +330,14 @@ export class TutorialOverlay {
     })) this.root.style.setProperty(`--tutorial-clip-${edge}`, `${Math.max(0, inset)}px`);
     const destination = this.destination(cue, host);
     this.root.hidden = !destination;
-    const visibleKind = destination && (!this.interacting || cue.kind === 'explore' || cue.kind === 'remaining-goals') ? cue.kind : undefined;
+    const visibleKind = destination && (!this.interacting || isBoardCue(cue)) ? cue.kind : undefined;
     if (visibleKind !== this.visibleKind) {
       this.visibleKind = visibleKind;
       const first = visibleKind && this.onShown(visibleKind);
       this.root.classList.toggle('tutorial-new-reminder', visibleKind === 'remaining-goals' && !!first);
     }
-    if (destination && (cue.kind === 'explore' || cue.kind === 'remaining-goals')) {
-      this.drawExploration(cue, host, scene);
+    if (destination && isBoardCue(cue)) {
+      this.drawBoardCue(cue, host, scene);
     } else if (destination) {
       const target = this.rect(cue.target);
       const end = {x: destination.x - host.x, y: destination.y - host.y};

@@ -1,7 +1,7 @@
 import type { Condition, Recipe, Ref, Story } from '../story/types.ts';
 import type { Action, State } from '../engine/types.ts';
 import { act, matches, recipeFor, type RetirementCheck } from '../engine/game.ts';
-import { activeHotspots, chapterSupplies, hasRef } from '../engine/analysis.ts';
+import { chapterSupplies } from '../engine/analysis.ts';
 import {isFixed, presentHotspots, recipeIngredients} from '../engine/fixed-items.ts';
 
 /** Reading dismissal, pixel positions and UI bookkeeping do not affect logical opportunities. */
@@ -113,30 +113,4 @@ export function* localTransitions(story: Story, state: State, recipes: readonly 
       yield {state: canonicalState(result), recipe};
     }
   }
-}
-
-/** An optimistic bound only: cleanup, unresolved exclusions and slot consumption are ignored.
- * Every actual local construction is in this closure; membership is never a positive witness.
- */
-export function localClosure(story: Story, state: State): Set<string> {
-  const available = new Map<string, Set<string>>();
-  if (state.completed) return new Set();
-  for (const token of Object.values(state.tokens)) {
-    if (token.status === 'available' && token.chapter === state.chapter) available.set(token.id, new Set(token.slots));
-  }
-  const hotspots = new Set(activeHotspots(story, state.chapter)), excluded = new Set(state.excluded);
-  let changed = true;
-  while (changed) {
-    changed = false;
-    for (const recipe of story.recipes) {
-      if (excluded.has(recipe.result.id) || (recipe.hotspot && !hotspots.has(recipe.hotspot))) continue;
-      if (!recipe.installation && state.tokens[recipe.result.id]) continue;
-      if (!recipeIngredients(recipe).every(input => hasRef(available, input.ref))) continue;
-      if (hotspots.has(recipe.a.ref.id) && (!recipe.b || hotspots.has(recipe.b.ref.id))) continue;
-      let slots = available.get(recipe.result.id);
-      if (!slots) { slots = new Set(); available.set(recipe.result.id, slots); changed = true; }
-      for (const slot of recipe.result.slots) if (!slots.has(slot)) { slots.add(slot); changed = true; }
-    }
-  }
-  return new Set(available.keys());
 }

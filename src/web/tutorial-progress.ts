@@ -5,9 +5,14 @@ const initialCompletion: TutorialCompletion = {hotspotDone:false, encyclopediaDo
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'>;
 const advancedKey = (url: string) => `combination-tutorial-v1:${encodeURIComponent(url)}`;
 const openingKey = (url: string) => `combination-tutorial-opening-v1:${encodeURIComponent(url)}`;
+const goalsOpenedKey = (catalogue: string) => `combination-tutorial-options-v1:${encodeURIComponent(catalogue)}`;
+const sessionGoalsOpened = new Set<string>();
 const oldDragPrefix = 'combination-tutorial-drag-v2:';
-const tutorialKinds = ['drag', 'explore', 'remaining-goals', 'hotspot', 'encyclopedia'] as const;
+const tutorialKinds = ['drag', 'explore', 'remaining-goals', 'hotspot', 'encyclopedia', 'options'] as const;
 export type TutorialKind = typeof tutorialKinds[number];
+export function isTutorialKind(value: unknown): value is TutorialKind {
+  return tutorialKinds.some(kind => kind === value);
+}
 const shownKey = (manuscript: string, kind: string) => `combination-tutorial-shown-v1:${encodeURIComponent(manuscript)}:${kind}`;
 
 function loadAdvanced(store: Store, key: string): TutorialCompletion {
@@ -79,6 +84,8 @@ export function catalogueTutorialCount(catalogue: string, manuscripts: readonly 
 }
 
 export function resetCatalogueTutorials(catalogue: string, manuscripts: readonly string[]) {
+  sessionGoalsOpened.delete(goalsOpenedKey(catalogue));
+  localStorage.removeItem(goalsOpenedKey(catalogue));
   sessionEntries.delete(catalogue);
   localStorage.setItem(entryKey(catalogue), 'new');
   const clearShown = (scope: string, kind: string) => {
@@ -97,8 +104,10 @@ export function resetCatalogueTutorials(catalogue: string, manuscripts: readonly
 }
 
 export class TutorialProgress {
-  readonly key: string;
+  private readonly key: string;
   private readonly openingKey: string;
+  private readonly goalsKey: string;
+  goalsOpened: boolean;
   combinations = 0;
   completion = {...initialCompletion};
   private warning = '';
@@ -110,10 +119,13 @@ export class TutorialProgress {
   constructor(scope: {manuscript: string; catalogue: string; fromCarousel?: boolean},
     report: (message: string) => void, storage: () => Store = () => localStorage) {
     this.sharedAdvanced = !!scope.fromCarousel; this.report = report; this.storage = storage;
+    this.goalsKey = goalsOpenedKey(scope.catalogue);
+    this.goalsOpened = sessionGoalsOpened.has(this.goalsKey);
     this.openingKey = openingKey(scope.catalogue);
     this.key = advancedKey(scope.fromCarousel ? scope.catalogue : scope.manuscript);
     try {
       const store = storage();
+      this.goalsOpened ||= store.getItem(this.goalsKey) === 'true';
       this.completion = loadAdvanced(store, this.key);
       const count = store.getItem(this.openingKey);
       this.combinations = count === null ? previousOpeningCount(store, scope.catalogue, scope.manuscript) : this.validCount(count);
@@ -124,11 +136,12 @@ export class TutorialProgress {
   private validCount(raw: string | null) { return raw === '2' ? 2 : raw === '1' ? 1 : 0; }
 
   refresh(event: StorageEvent) {
-    if (event.key !== this.openingKey && event.key !== this.key && event.key !== null) return false;
+    if (event.key !== this.goalsKey && event.key !== this.openingKey && event.key !== this.key && event.key !== null) return false;
     // Another tab may already have advanced further than this queued notification.
     try {
       const store = this.storage();
       this.combinations = this.validCount(store.getItem(this.openingKey));
+      this.goalsOpened = sessionGoalsOpened.has(this.goalsKey) || store.getItem(this.goalsKey) === 'true';
       this.completion = loadAdvanced(store, this.key);
     } catch { this.notify('Tutorial progress could not be restored. Tutorials will be remembered for this session.'); }
     return true;
@@ -154,6 +167,16 @@ export class TutorialProgress {
       this.notify('Tutorial progress could not be saved. Completed tutorials may reappear after reloading.');
     }
     return previous === 1;
+  }
+
+  openedGoals() {
+    if (this.goalsOpened) return;
+    this.goalsOpened = true;
+    try { this.storage().setItem(this.goalsKey, 'true'); this.notify(''); }
+    catch {
+      sessionGoalsOpened.add(this.goalsKey);
+      this.notify('Tutorial progress could not be saved. Completed tutorials may reappear after reloading.');
+    }
   }
 
   finish(step: keyof TutorialCompletion) {

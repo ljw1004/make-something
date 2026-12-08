@@ -1,8 +1,7 @@
 import type { Recipe, Ref, RelatedLocation, Source, Story } from '../story/types.ts';
 import type { State } from '../engine/types.ts';
-import { activeHotspots, indexStory } from '../engine/analysis.ts';
+import { activeHotspots, indexStory, localClosure } from '../engine/analysis.ts';
 import { matches, recipeFor } from '../engine/game.ts';
-import { localClosure } from './opportunity-state.ts';
 import {recipeIngredients} from '../engine/fixed-items.ts';
 
 export interface OpportunityExplanation { message: string; related: RelatedLocation[] }

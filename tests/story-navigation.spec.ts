@@ -84,7 +84,7 @@ test('returning after a real entry retires Start for the session when storage is
   const action = card(page).locator('.carousel-action');
   await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
   await page.getByRole('button', {name:'Toggle carousel debug panel'}).click();
-  await expect(page.getByRole('status')).toHaveText('1/6 tutorials shown');
+  await expect(page.getByRole('status')).toHaveText('1/7 tutorials shown');
   await card(page).click();
   await expect(begin(page)).toBeVisible();
   await page.goBack();
