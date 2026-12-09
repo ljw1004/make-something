@@ -799,12 +799,12 @@ Cells form colonies in the water. Their membranes let them exchange signals and 
 
 background: ![Microbial shore](assets/backgrounds/c08-microbial-shore.webp)
 
-Kelp grips submerged rock and grows in cool water rich in nutrients. Corals build reefs, and young animals shelter among the kelp and corals. Tides carry nutrients and young animals along the coast. Wind drives waves against the rock, wearing open a sea cave.
+Kelp grips submerged rock and grows in cool water rich in nutrients. Corals build reefs, and young animals shelter among the kelp and corals. Wind drives waves against the rock, wearing open a sea cave.
 
 **Goals**
 - Grow a kelp forest -- Kelp forest
 - next: Hollow a sea cave with waves -- `cave`
-- Connect coastal habitats with tides -- Living coast
+- Bring kelp nurseries and coral reefs together along the coast -- Living coast
 
 **Items**
 - Kelp forest
@@ -855,23 +855,15 @@ Kelp grips submerged rock and grows in cool water rich in nutrients. Corals buil
   **Nursery waters**
 
   Kelp provides hiding places from predators and supports small organisms that young fish can eat. Off central California, young kelp rockfish settle among the fronds near the surface. As they grow, they move down through the forest toward the holdfasts. [Field observations of young kelp rockfish](https://pubmed.ncbi.nlm.nih.gov/11137503/).
-- Coastal mosaic
-  - icon: ![Coastal mosaic](assets/icons/coastal-mosaic.webp) (circular)
-  Kelp beds grow in cooler water; coral reefs grow in warmer water. Along this long coast, both shelter young animals and provide feeding grounds.
-
-  ---
-
-  **Coastal mosaic**
-
-  Coastal habitats vary with water temperature, light, depth and currents. Kelp forests often grow in cooler water, while shallow tropical coral reefs favour warmer water. Both provide food and shelter, though they support different communities. Within each region, animals may use several neighbouring habitats as they grow.
 - Living coast
-  - icon: ![Living coast](assets/icons/living-coast.webp) (circular)
+  - icon: ![Living coast](assets/icons/coastal-mosaic.webp) (circular)
+  Along this coast, young animals find food and shelter among kelp fronds and in the crevices of coral reefs.
 
   ---
 
   **Living coast**
 
-  Tides move water, nutrients and small organisms between coastal habitats. Animals feed and shelter in these connected areas, while some young animals disperse with the moving water.
+  Kelp forests often grow in cooler water, while shallow tropical coral reefs favour warmer water. Both provide food and shelter for young animals. Within each region, tidal currents can carry larvae between neighbouring habitats.
 - Waves
   - icon: ![Waves](assets/icons/waves.webp) (circular)
 
@@ -898,8 +890,7 @@ Kelp grips submerged rock and grows in cool water rich in nutrients. Corals buil
 - Coral [transform] + Algae [transform] -> Reef partnership
 - Reef partnership [transform] + Mineral-rich sea [transform] -> Coral reef
 - Swimming animals [transform] + Kelp forest [transform] -> Nursery waters
-- Nursery waters [transform] + Coral reef [transform] -> Coastal mosaic
-- Coastal mosaic [transform] + Tides [transform] -> Living coast
+- Nursery waters [transform] + Coral reef [transform] -> Living coast
 - Ocean [transform] + Air -> Waves
 - Waves [transform] + Intertidal Shore [transform] -> `cave`
 
