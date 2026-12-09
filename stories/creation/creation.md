@@ -901,7 +901,7 @@ Kelp grips submerged rock and grows in cool water rich in nutrients. Corals buil
 - Nursery waters [transform] + Coral reef [transform] -> Coastal mosaic
 - Coastal mosaic [transform] + Tides [transform] -> Living coast
 - Ocean [transform] + Air -> Waves
-- Waves [transform] + Stone crust [transform] -> `cave`
+- Waves [transform] + Intertidal Shore [transform] -> `cave`
 
 ## Plants spread onto land
 
