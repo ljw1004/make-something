@@ -201,8 +201,10 @@ test('the chapter route excludes optional lessons and reserves later opportuniti
     return chooseChapterLesson(story, newGame(story), done, goalsOpened);
   };
   assert.equal(pick('Located'), 'hotspot');
-  assert.equal(pick('Plain'), 'encyclopedia', 'an optional qualifying player creation can still teach the book');
-  assert.equal(pick('Reading'), 'encyclopedia');
+  assert.equal(pick('Plain'), 'options');
+  assert.equal(pick('Reading'), 'options');
+  assert.equal(pick('Plain', true), 'encyclopedia', 'an optional qualifying player creation can still teach the book');
+  assert.equal(pick('Reading', true), 'encyclopedia');
   done.encyclopediaDone = true;
   assert.equal(pick('Reading'), 'options');
   assert.equal(pick('Reading', true), 'none');

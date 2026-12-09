@@ -18,6 +18,7 @@ export function chooseChapterLesson(story: Story, entry: State, done: TutorialCo
       }
     } catch { /* An unfinished live draft may have no route to its goals. */ }
   }
+  if (!goalsOpened) return 'options';
   if (!done.encyclopediaDone) {
     // Reserve optional discoveries too, even when their ingredients are on an earlier board.
     const possible = localClosure(story, entry, true);
@@ -26,5 +27,5 @@ export function chooseChapterLesson(story: Story, entry: State, done: TutorialCo
           wonder.requires.every(slot => slots.has(slot)) && browserItemText(wonder.encyclopedia))) return 'encyclopedia';
     }
   }
-  return goalsOpened ? 'none' : 'options';
+  return 'none';
 }

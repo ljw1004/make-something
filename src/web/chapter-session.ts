@@ -4,13 +4,13 @@ import { goalChains } from '../engine/analysis.ts';
 import { act, newGame, restore } from '../engine/game.ts';
 import { restoreItemOrder } from './item-order.ts';
 
-import {hasChapterCombination} from './chapter-recovery.ts';
-export {hasChapterCombination} from './chapter-recovery.ts';
+import {chapterCombinationCount} from './chapter-recovery.ts';
+export {chapterCombinationCount} from './chapter-recovery.ts';
 
 /** Browser-only arrival snapshot: geometry is not part of the logical replay. */
-export interface ChapterSession { entry: State; combined: boolean; itemOrder?: string[] }
+export interface ChapterSession { entry: State; combinations: number; itemOrder?: string[] }
 export function captureChapter(state: State, itemOrder?: string[]): ChapterSession {
-  return {entry:structuredClone(state),combined:false,itemOrder:restoreItemOrder(Object.keys(state.tokens),itemOrder)};
+  return {entry:structuredClone(state),combinations:0,itemOrder:restoreItemOrder(Object.keys(state.tokens),itemOrder)};
 }
 export function chapterEntry(story: Story, current: State): State {
   let entry=newGame(story);
@@ -36,7 +36,7 @@ export function restoreChapterSession(story: Story, state: State, raw: unknown):
     if(!saved?.entry)return;
     const entry=restorePresentation(story,saved.entry),boundary=chapterEntry(story,state);
     if(entry.chapter!==state.chapter||JSON.stringify(entry.actions)!==JSON.stringify(boundary.actions))return;
-    return {entry,combined:hasChapterCombination(state,saved),itemOrder:restoreItemOrder(Object.keys(entry.tokens),saved.itemOrder)};
+    return {entry,combinations:chapterCombinationCount(state,saved),itemOrder:restoreItemOrder(Object.keys(entry.tokens),saved.itemOrder)};
   } catch { return; }
 }
 export function isNoopMove(state: State, action: Action): boolean {
@@ -45,7 +45,7 @@ export function isNoopMove(state: State, action: Action): boolean {
   return !!token&&token.chapter===action.chapter&&token.hotspot===action.hotspot&&token.x===action.x&&token.y===action.y;
 }
 export function noteChapterAction(session: ChapterSession, action: Action): void {
-  if(action.type==='combine')session.combined=true;
+  if(action.type==='combine')session.combinations++;
 }
 /** Show one stage per goal chain, retaining finished chains as checked rows. */
 export function displayedGoals(story: Story, state: State): {goal:Goal;done:boolean}[] {

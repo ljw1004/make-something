@@ -383,14 +383,34 @@ test('Creation places both early Waters results near their occupied creation poi
   expect(await stars.boundingBox()).toEqual(second);
 });
 
-test('Goals options waits for a quiet chapter and retires across stories when Goals opens', async ({page}) => {
-  await page.addInitScript(() => {
-    const catalogue = new URL('/index.html', location.href);
-    localStorage.setItem('combination-tutorial-opening-v1:' + encodeURIComponent(catalogue.href), '2');
-  });
-  await open(page);
+test('Goals options waits for the second combination in its chapter and retires across stories when Goals opens', async ({page}) => {
+  const text = story.replace('- Practice\n', '- Practice\n- Practice result\n\n  ---\n\n  Optional reading.\n')
+    + '- G [preserve] + Practice result -> More practice\n';
+  await open(page, text);
+  const button = (name: string) => page.getByRole('button', {name, exact:true});
   const options = cue(page, 'options'), label = options.locator('.tutorial-label');
-  const goals = page.getByRole('button', {name:'Read this chapter'});
+  const goals = button('Read this chapter');
+  const reachSecondChapter = async () => {
+    await combine(page, 'A', 'B');
+    await button('Continue').click();
+    await combine(page, 'A', 'D');
+    await button('Continue').click();
+    await button('Continue story').click();
+    await button('Begin').click();
+  };
+  await reachSecondChapter();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await firstCombinationInSecond(page);
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  // Keep the next result clear of the Goals button and check that moving an item does not count.
+  await tile(page, 'Practice result').hover();
+  await page.mouse.down();
+  await page.mouse.move(195, 400, {steps:5});
+  await page.mouse.up();
+  await expect(options).toBeHidden();
+  await page.reload();
+  await expect(options).toBeHidden();
+  await combine(page, 'G', 'Practice result');
   await expect(label).toHaveText('Click here for options');
   await goals.dispatchEvent('pointerdown', {pointerType:'touch'});
   await goals.dispatchEvent('pointerup', {pointerType:'touch'});
@@ -407,6 +427,9 @@ test('Goals options waits for a quiet chapter and retires across stories when Go
   await expect(page.locator('.chapter-popup')).toBeVisible();
   await page.goto('/index.html?story=tutorial-two/story.md');
   for (const name of ['Start', 'Begin']) await page.getByRole('button', {name, exact:true}).click();
+  await reachSecondChapter();
+  await firstCombinationInSecond(page);
+  await combine(page, 'G', 'Practice result');
   await expect(goals).toBeVisible();
   await expect(options).toBeHidden();
 });
@@ -414,6 +437,7 @@ test('Goals options waits for a quiet chapter and retires across stories when Go
 test('Creation keeps the Sun name flush beneath its encyclopedia cue', async ({page}) => {
   await page.addInitScript(() => {
     const catalogue = new URL('/index.html', location.href);
+    localStorage.setItem('combination-tutorial-options-v1:' + encodeURIComponent(catalogue.href), 'true');
     localStorage.setItem('combination-tutorial-opening-v1:' + encodeURIComponent(catalogue.href), '2');
   });
   await page.goto('/index.html?story=stories/creation/creation.md');
@@ -779,6 +803,8 @@ Keep exploring.
 - Second discovery [preserve] + Reading tool [preserve] -> Plain result
 `;
   await open(page, text);
+  await page.getByRole('button', {name:'Read this chapter'}).click();
+  await page.getByRole('button', {name:'Close', exact:true}).click();
   await combine(page, 'A', 'B');
   await page.getByRole('button', {name:'Continue', exact:true}).click();
   const advance = async () => {

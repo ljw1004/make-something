@@ -28,7 +28,7 @@ import { restoreItemOrder } from './item-order.ts';
 import {browserItemText} from '../story/text-only.ts';
 import {browserReadings, dismissTextOnlyWonders, hasEncyclopediaExtension} from './item-readings.ts';
 import { readingBody, goalPresentation, type GoalPresentation } from './presentation.ts';
-import { captureChapter, chapterEntry, restorePresentation, restoreChapterSession, isNoopMove, noteChapterAction, hasChapterCombination, displayedGoals, type ChapterSession } from './chapter-session.ts';
+import { captureChapter, chapterEntry, restorePresentation, restoreChapterSession, isNoopMove, noteChapterAction, chapterCombinationCount, displayedGoals, type ChapterSession } from './chapter-session.ts';
 import { DraftStore, loadStoryDocument, resolveStoryURL, resolveStoryAsset, storyQuery } from './story-document.ts';
 import { AuthoringSession } from './authoring.ts';
 import { MobileDebug } from './mobile-debug.ts';
@@ -286,11 +286,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const lesson = chapterLesson?.kind;
     if (lesson === 'options') {
       const goals = surface.querySelector<HTMLElement>('.objective-overlay:not(:disabled)');
-      if (!tutorialProgress.goalsOpened && goalView?.phase === 'goals' && !state.completed && goals &&
+      if (chapterSession.combinations >= 2 && !tutorialProgress.goalsOpened && goalView?.phase === 'goals' && !state.completed && goals &&
           tutorialOverlay.show({kind:'options', target:goals})) return;
       tutorialOverlay.show(); return;
     }
-    if (lesson !== 'hotspot' && !chapterSession.combined) { tutorialOverlay.show(); return; }
+    if (lesson !== 'hotspot' && chapterSession.combinations === 0) { tutorialOverlay.show(); return; }
     if (lesson === 'hotspot' && !completion.hotspotDone) {
       try {
         const scene = panel(state.chapter);
@@ -418,7 +418,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const entry = reconcileLiveStory(anchor.story, update.story, anchor.chapterSession.entry).state;
     return {
       entry: entry.chapter === state.chapter ? entry : structuredClone(state),
-      combined: !update.chapterRemoved && anchor.chapterSession.combined,
+      combinations: update.chapterRemoved ? 0 : anchor.chapterSession.combinations,
       itemOrder: entry.chapter === state.chapter ? restoreItemOrder(Object.keys(entry.tokens), anchor.chapterSession.itemOrder, update.items) : [...itemOrder],
     };
   }
@@ -657,7 +657,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
           const prior = restoreLiveState(source, saved.anchor.state);
           if (prior) {
             const entry = restoreLiveState(source, saved.anchor.chapterSession?.entry) ?? prior;
-            anchor = { text: saved.anchor.text, story: source, state: prior, chapterSession: { entry, combined: hasChapterCombination(prior, saved.anchor.chapterSession), itemOrder: restoreItemOrder(Object.keys(entry.tokens), saved.anchor.chapterSession?.itemOrder) }, itemOrder: restoreItemOrder(Object.keys(prior.tokens), saved.anchor.itemOrder), chapterView: Number.isFinite(saved.anchor.chapterView) ? saved.anchor.chapterView : undefined, scrollTop: Number.isFinite(saved.anchor.scrollTop) ? saved.anchor.scrollTop : 0, viewportHeight: Number.isFinite(saved.anchor.viewportHeight) && saved.anchor.viewportHeight > 0 ? saved.anchor.viewportHeight : undefined, dialog: restoreDialogContext(saved.anchor.dialog), encyclopedia: restoreEncyclopediaHistory(saved.anchor.encyclopedia) };
+            anchor = { text: saved.anchor.text, story: source, state: prior, chapterSession: { entry, combinations: chapterCombinationCount(prior, saved.anchor.chapterSession), itemOrder: restoreItemOrder(Object.keys(entry.tokens), saved.anchor.chapterSession?.itemOrder) }, itemOrder: restoreItemOrder(Object.keys(prior.tokens), saved.anchor.itemOrder), chapterView: Number.isFinite(saved.anchor.chapterView) ? saved.anchor.chapterView : undefined, scrollTop: Number.isFinite(saved.anchor.scrollTop) ? saved.anchor.scrollTop : 0, viewportHeight: Number.isFinite(saved.anchor.viewportHeight) && saved.anchor.viewportHeight > 0 ? saved.anchor.viewportHeight : undefined, dialog: restoreDialogContext(saved.anchor.dialog), encyclopedia: restoreEncyclopediaHistory(saved.anchor.encyclopedia) };
           }
         }
         if (saved?.hash === hash) {
@@ -670,11 +670,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
             itemOrder = restoreItemOrder(Object.keys(state.tokens), saved.itemOrder);
             if (editedSnapshot) {
               const entry = restoreLiveState(story, saved.chapterSession?.entry) ?? structuredClone(state);
-              chapterSession = {entry, combined: hasChapterCombination(state, saved.chapterSession),
+              chapterSession = {entry, combinations: chapterCombinationCount(state, saved.chapterSession),
                 itemOrder: restoreItemOrder(Object.keys(entry.tokens), saved.chapterSession?.itemOrder)};
             } else {
               chapterSession = restoreChapterSession(story, state, saved.chapterSession) ??
-                {...captureChapter(chapterEntry(story, state)), combined: hasChapterCombination(state)};
+                {...captureChapter(chapterEntry(story, state)), combinations: chapterCombinationCount(state)};
             }
             if (activation === 'swipe-start' || activation === 'swipe-continue') {
               entryResume = restoreCarouselResume(saved.carouselResume, state.pending[0]?.key);
@@ -882,7 +882,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     return `${readingBody(browserItemText(notice.markdown), asset)}<div class="dialog-actions wonder-actions"><button data-command="dismiss">Continue</button></div>${bookLink}`;
   }
   function chapterIntroduction() {
-    return chapterText(story, chapterSession.entry, state.chapter, chapterSession.combined);
+    return chapterText(story, chapterSession.entry, state.chapter, chapterSession.combinations > 0);
   }
   function chapterEntryContent(text: string, command: 'dismiss' | 'close') {
     const ending = state.completed;

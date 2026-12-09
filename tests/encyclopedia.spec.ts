@@ -91,6 +91,8 @@ test('an unfinished encyclopedia cue survives reload with reduced motion and a d
   await page.emulateMedia({reducedMotion: 'reduce'});
   await openFixture(page, manuscript.replace('A flour explanation.', 'Freshly milled.\n  ---\n  A flour explanation.')
     .replace('## Workshop', '## Arrival\nArrive.\n**Goals**\n- Arrive -- Ready\n**Combinations**\n- A [preserve] + B [preserve] -> Part (tutorial)\n- Part + B -> Ready\n## Workshop'));
+  await page.getByRole('button', {name:'Read this chapter'}).click();
+  await page.getByRole('button', {name:'Close', exact:true}).click();
   await page.locator('[data-item="name:A"]').dragTo(page.locator('[data-item="name:B"]'));
   await page.locator('[data-item="name:Part"]').dragTo(page.locator('[data-item="name:B"]'));
   await page.getByRole('button', {name:'Continue story'}).click();
