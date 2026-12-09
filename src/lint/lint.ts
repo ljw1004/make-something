@@ -37,15 +37,22 @@ export function lintStory(story: Story, options: LintOptions = {}): Diagnostic[]
   const index = indexStory(story), uses = new Map<string,{fate:Fate; explicit:boolean; implicit:boolean; source:Source; location:RelatedLocation}[]>();
   const name = (id: string) => story.items[id]?.name ?? story.hotspots[id]?.name ?? id;
   const reference = (ref: Ref) => `${name(ref.id)}${ref.slots.length ? `[${ref.slots.map(name).join(', ')}]` : ''}`;
-  const usesIcons = Object.values(story.items).some(item => item.icon || item.presentations.some(change => change.icon) ||
-    item.discoveryPresentations?.some(change => change.icon) || item.slots.some(slot => slot.icon));
+  const items = Object.values(story.items);
+  const portableItems = items.filter(item => !story.hotspots[item.id] || story.chapters.some((chapter, i) =>
+    chapter.items.some(ref => ref.id === item.id) && !activeHotspots(story, i).includes(item.id)));
+  const illustratedItems = portableItems.filter(item => item.icon || item.presentations.some(change => change.icon) ||
+    item.discoveryPresentations?.some(change => change.icon));
+  const requireCompleteIcons = illustratedItems.length > 0.8 * portableItems.length;
+  if (requireCompleteIcons) {
+    for (const item of portableItems) {
+      if (!item.icon) error('missing-item-icon', `${item.name} needs a default icon because more than 80% of portable items have icons.`, item.source);
+    }
+  }
   function checkRef(ref: Ref,source:Source) {
     const item = story.items[ref.id];
     for (const slot of ref.slots) if (!item?.slots.some(s=>s.accepts===slot)) error('unknown-slot',`${item?.name ?? ref.id} has no slot accepting ${story.items[slot]?.name ?? slot}.`,source);
   }
-  for (const item of Object.values(story.items)) {
-    const portableDeclaration=story.chapters.some((c,i)=>c.items.some(ref=>ref.id===item.id)&&!activeHotspots(story,i).includes(item.id));
-    if (usesIcons && !item.icon && (!story.hotspots[item.id]||portableDeclaration)) error('missing-item-icon', `${item.name} needs an icon beneath a top-level Items declaration because this story uses icons.`, item.source);
+  for (const item of items) {
     if (item.icon?.position) {
       if (!index.primitives.has(item.id)) error('derived-icon-position', `${item.name} is derived; only primitive items can specify an icon starting position.`, item.icon.source);
       if (!validCentre(item.icon.position)) error('icon-position', 'Icon centers must be finite, nonnegative background-pixel coordinates.', item.icon.source);
@@ -56,7 +63,7 @@ export function lintStory(story: Story, options: LintOptions = {}): Diagnostic[]
     if (item.compound && !item.slots.length) error('empty-compound',`${item.name} needs one or more slot declarations.`,item.source);
     const accepted = new Set<string>();
     for (const slot of item.slots) {
-      if (usesIcons && !slot.icon) error('missing-slot-icon', `${item.name}'s slot accepting ${name(slot.accepts)} needs an icon overlay because this story uses icons.`, slot.source);
+      if (requireCompleteIcons && !slot.icon) error('missing-slot-icon', `${item.name}'s slot accepting ${name(slot.accepts)} needs an icon overlay because more than 80% of portable items have icons.`, slot.source);
       if (accepted.has(slot.accepts)) error('duplicate-slot',`${item.name} has two slots accepting ${story.items[slot.accepts]?.name}.`,slot.source);
       accepted.add(slot.accepts);
     }

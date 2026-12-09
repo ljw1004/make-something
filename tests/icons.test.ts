@@ -42,17 +42,40 @@ test('item icons and aligned slot overlays retain source spans without creating 
   assert.deepEqual(iconErrors(markdown), []);
 });
 
-test('one item or slot icon requires icons on all global identities and slots, including implicit references', () => {
-  const base = manuscript('**Items**\n- House (compound)\n  - unnamed slot: accepts Window\n  - unnamed slot: accepts Mat\n**Combinations**\n- House [preserve] + Tool [preserve] -> Home');
-  assert.deepEqual(iconErrors(base), [], 'ordinary text stories keep their existing syntax');
-  const slotOnly = base.replace('accepts Window', 'accepts Window, icon: ![overlay](window.png)');
-  const missing = iconErrors(slotOnly);
-  assert.equal(missing.filter(error => error.code === 'missing-item-icon').length, 5);
-  assert.equal(missing.filter(error => error.code === 'missing-slot-icon').length, 1);
-  assert(missing.some(error => error.message.startsWith('Home needs an icon')));
-  assert(missing.some(error => error.message.startsWith('Tool needs an icon')));
-  const itemOnly = base.replace('- House (compound)', '- House (compound)\n  - icon: ![base](house.png)');
-  assert.equal(iconErrors(itemOnly).filter(error => error.code === 'missing-slot-icon').length, 2);
+test('icon completeness errors start strictly above 80% of distinct portable items', () => {
+  const workshop = manuscript(`**Hotspots**
+- Bench
+  - icon: ![bench](bench.png)
+**Items**
+- Bench
+- Frame (compound)
+  - icon: ![frame](frame.png)
+  - unnamed slot: accepts Glass, icon: ![fitted](fitted.png)
+  - unnamed slot: accepts Mat
+- Glass
+  - icon: ![glass](glass.png)
+- Mat
+  - icon: ![mat](mat.png)
+- Tool
+  - icon: ![tool](tool.png)
+**Combinations**
+- Frame [preserve] + Tool [preserve] -> Display`);
+  assert.deepEqual(iconErrors(workshop), [], 'four of five portable items have icons');
+  const sparse = workshop.replaceAll(/^  - icon:.*\n/gm, '');
+  assert.deepEqual(iconErrors(sparse), [], 'a slot overlay alone does not trigger completeness');
+  assert.deepEqual(iconErrors(sparse + '\n**Items**\n- Book\n  - icon: ![book](book.png)'), []);
+
+  const illustrated = workshop + '\n**Items**\n- Tool\n- Book\n  - icon: ![book](book.png)';
+  const errors = iconErrors(illustrated);
+  assert.deepEqual(errors.map(d => [d.code, d.severity]), [
+    ['missing-item-icon', 'error'], ['missing-slot-icon', 'error'],
+  ]);
+  assert.match(errors[0].message, /^Display /);
+  assert.match(errors[1].message, /accepting Mat/);
+
+  const variant = illustrated.replace('icon: ![book]', 'icon after creating Mat: ![book]');
+  assert(iconErrors(variant).some(d => d.code === 'missing-item-icon' && d.message.startsWith('Book ')),
+    'an item with a conditional icon counts toward coverage and needs a default above the threshold');
 });
 
 test('slot icon punctuation preserves accepted item names containing an unquoted comma', () => {
