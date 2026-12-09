@@ -3,7 +3,7 @@ import {standaloneDisplay} from './home-screen.ts';
 
 export const previewDevices = [
   {id:'auto', label:'Auto', width:0, height:0},
-  {id:'iphone', label:'iPhone', width:390, height:844},
+  {id:'iphone', label:'iPhone 13 Pro', width:390, height:844},
   {id:'ipad-portrait', label:'iPad portrait', width:1024, height:1366},
   {id:'ipad-landscape', label:'iPad landscape', width:1366, height:1024},
 ] as const;

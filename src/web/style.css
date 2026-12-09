@@ -464,6 +464,17 @@ gap: 0;
 :root[data-device-preview] #workspace > .story-editor{margin-left:var(--preview-area-width)}
 :root[data-device-preview] .catalogue-debug-panel[open]:not(:modal){left:var(--preview-area-width)}
 
+:root[data-device-preview="iphone"] :is(.carousel-viewport, #workspace > #app){
+  border-radius:47.33px;
+}
+/* During story entry the transparent player sits over the moving carousel. */
+:root[data-device-preview="iphone"] :is(#catalogue-app:not(:has(+ #workspace)) > .carousel-viewport, #workspace > #app)::after{
+  content:"";position:absolute;inset:0 0 auto;height:47px;z-index:1001;pointer-events:none;
+  background:url('./iphone-13-pro-status.svg?inline') center top / 100% 100% no-repeat;
+}
+:root[data-device-preview="iphone"] .carousel-frame > .catalogue-debug{top:47px}
+:root[data-device-preview="iphone"] #workspace .debug-toggle{top:max(47px,calc(var(--frame-top,0px) + 4px))}
+
 .carousel-repeat-arrows{position:absolute;inset:0;z-index:4;pointer-events:none}
 .carousel-repeat-arrows[hidden]{display:none}
 .carousel-repeat-arrows button{position:absolute;pointer-events:auto;opacity:0;padding:0}
