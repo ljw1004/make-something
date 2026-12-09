@@ -1,0 +1,190 @@
+[
+  {
+    "step": 1,
+    "reason": "A porter carries travelers’ bags, and the visible parts form that word.",
+    "choice": {
+      "combine": "port",
+      "with": "-er"
+    },
+    "expectation": "This should create porter and complete the bag-carrying goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Porter completed the bag-carrying goal, and port means carry; a written-message goal appeared.",
+    "reaction": "The connection to transport makes the root easier to remember.",
+    "step": 2,
+    "reason": "Revoke means officially take back permission, and re- plus voke forms it.",
+    "choice": {
+      "combine": "re-",
+      "with": "voke"
+    },
+    "expectation": "This should create revoke and complete the permission goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "miss",
+          "with": "-ive"
+        },
+        "reason": "Missive appears to fit the new written-message goal, though it is a less familiar word."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Revoke completed the permission goal, revealing a clue for predict.",
+    "reaction": "The new clue recalls a word from the first chapter.",
+    "step": 3,
+    "reason": "The earlier chapter identified predict as saying what will happen ahead of time; pre- and dict form it.",
+    "choice": {
+      "combine": "pre-",
+      "with": "dict"
+    },
+    "expectation": "This should create predict and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "miss",
+          "with": "-ive"
+        },
+        "reason": "Missive appears to fit the written-message goal, but is less familiar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Predict completed its goal and revealed a clue for diction.",
+    "reaction": "The new clue recalls diction from chapter 5.",
+    "step": 4,
+    "reason": "Chapter 5 defined diction as choice of words, and dict plus -ion forms it.",
+    "choice": {
+      "combine": "dict",
+      "with": "-ion"
+    },
+    "expectation": "This should create diction and complete the writer’s-choice goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "miss",
+          "with": "-ive"
+        },
+        "reason": "Missive appears to fit the written-message clue, though it is less familiar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Diction completed the choice-of-words goal and revealed a clue for replenish.",
+    "reaction": "The new clue recalls the example given for re- in chapter 4.",
+    "step": 5,
+    "reason": "Re- and plenish form replenish, which the earlier example defined as filling up a low supply.",
+    "choice": {
+      "combine": "re-",
+      "with": "plenish"
+    },
+    "expectation": "This should create replenish and complete the supply goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "miss",
+          "with": "-ive"
+        },
+        "reason": "Missive appears to fit the written-message goal, but is less familiar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Replenish completed the supply goal; the written-message goal remains.",
+    "reaction": "The earlier example made that connection straightforward.",
+    "step": 6,
+    "reason": "Missive appears to mean a written message, though it is less familiar and I am partly guessing from the available parts.",
+    "choice": {
+      "combine": "miss",
+      "with": "-ive"
+    },
+    "expectation": "This should create missive and complete the written-message goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Missive completed the message goal and explained miss as “send”; the new clue suggests ductile.",
+    "reaction": "The link between missive and transmit is useful, though submissive is less obvious.",
+    "step": 7,
+    "reason": "Ductile means able to be drawn into wire, and duct plus -ile forms it.",
+    "choice": {
+      "combine": "duct",
+      "with": "-ile"
+    },
+    "expectation": "This should create ductile and complete the wire goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ductile completed the wire goal and explained duct as “lead or draw”; the new clue suggests advocate.",
+    "reaction": "Drawing metal into wire makes the root’s meaning clearer.",
+    "step": 8,
+    "reason": "Chapter 8 defined advocate as speaking for a cause, and ad- plus vocate forms it.",
+    "choice": {
+      "combine": "ad-",
+      "with": "vocate"
+    },
+    "expectation": "This should create advocate and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Advocate completed the speaking-up goal and revealed a clue for scrutinize.",
+    "reaction": "The earlier example makes the new clue recognizable.",
+    "step": 9,
+    "reason": "Chapter 5 defined scrutinize as examining every detail closely; scrutiny and -ize appear to form it with a spelling change.",
+    "choice": {
+      "combine": "scrutiny",
+      "with": "-ize"
+    },
+    "expectation": "This should create scrutinize and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Scrutinize completed the final goal and the chapter; scrutiny changed spelling when joined to -ize.",
+    "reaction": "The spelling change was a satisfying finish.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Making missive was worthwhile: the clue was challenging, and the result connected miss, meaning “send,” to transmit.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Predict and diction felt relatively easy because their definitions had already appeared in chapters 1 and 5.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Ductile was appropriately demanding; the explanation connected drawing wire to duct meaning “lead or draw.”",
+        "steps": [
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The link between “send” and submissive was left unexplained, and ad- in advocate was not explained here or in the earlier example. Neither action felt purposeless, but those connections remained unclear.",
+        "steps": [
+          6,
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would continue for more root connections like missive and ductile, though unfamiliar words like missive were harder than the repeated examples.",
+        "steps": [
+          6,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

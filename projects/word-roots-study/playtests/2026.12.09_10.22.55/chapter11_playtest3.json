@@ -1,0 +1,112 @@
+[
+  {
+    "step": 1,
+    "reason": "The labeled prefix im- means into, so this looks like the match for plunging into liquid.",
+    "choice": 1,
+    "expectation": "I expect to make immerse and complete that goal; the result may explain merse.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Diction matches the other goal and was explained earlier, but I chose the new word first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Immerse completed the liquid goal and showed that im- means into; merse itself remains unexplained.",
+    "reaction": "The prefix makes the connection clear, though I’m curious about merse.",
+    "step": 2,
+    "reason": "Exhale matches the new goal of breathing air out.",
+    "choice": 2,
+    "expectation": "I expect to make exhale and complete that goal, possibly learning what ex- means.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Diction matches the other goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Exhale completed the goal and explained ex- as “out”; the new goal points to transplant.",
+    "reaction": "The prefix fits clearly, though hale itself remains unexplained.",
+    "step": 3,
+    "reason": "Transplant matches moving a seedling to a new growing place.",
+    "choice": 3,
+    "expectation": "I expect to make transplant and complete the goal, perhaps learning what trans- means.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Diction matches the other goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transplant completed the seedling goal and explained trans- as “across,” though its connection to transient is less obvious.",
+    "reaction": "The moving-a-plant connection makes sense.",
+    "step": 4,
+    "reason": "Diction matches the remaining goal of a writer’s choice of words, as shown earlier.",
+    "choice": 1,
+    "expectation": "I expect to make diction and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Credence is a known word from earlier, but it does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Diction completed the goal, and the new goal matches credence, which was explained earlier.",
+    "reaction": "The connection to cred meaning “believe” makes sense.",
+    "step": 5,
+    "reason": "Credence matches the new goal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect to make credence and complete the belief goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Credence completed the belief goal and finished the chapter.",
+    "reaction": "The connection to cred, meaning “believe,” was clear.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Exhale made ex- meaning “out” useful for the breathing goal; im- meaning “into” also fit immerse clearly.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Diction felt less engaging because its meaning had already been supplied earlier.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Trans- means “across,” but how that connects to transient, meaning short-lived, was not explained.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The goals made sense, but merse and hale remained unexplained, so those word parts were less useful as clues.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the prefix meanings helped connect familiar words, though I would want clearer explanations of the less familiar parts.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

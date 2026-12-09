@@ -1,0 +1,104 @@
+[
+  {
+    "step": 1,
+    "reason": "Anti- plus freeze matches the coolant clue directly.",
+    "choice": 1,
+    "expectation": "I expect antifreeze to complete the coolant goal and perhaps explain anti-.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Chronology matches the other goal, but the antifreeze clue is equally clear."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Antifreeze completed the goal and showed that anti- means against; a balancing-weight goal appeared.",
+    "reaction": "The connection between against and preventing freezing makes sense.",
+    "step": 2,
+    "reason": "Counterweight directly matches the new balancing goal.",
+    "choice": 2,
+    "expectation": "I expect counterweight to complete the balancing goal and possibly explain counter-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Chronology matches the other goal, but I chose the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Counterweight completed the balancing goal; counter- means against or opposite. A chemistry clue appeared.",
+    "reaction": "The opposite-side connection makes sense, though counterfeit is less obvious.",
+    "step": 3,
+    "reason": "Di- plus oxide matches the new clue about two oxygen atoms.",
+    "choice": 3,
+    "expectation": "I expect dioxide to complete the chemistry goal and perhaps explain di-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Chronology matches the other goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dioxide completed the chemistry goal; di- can mean twice or apart depending on its origin.",
+    "reaction": "The two meanings are useful, though telling them apart in unfamiliar words may be tricky.",
+    "step": 4,
+    "reason": "Chrono plus -logy matches the remaining chronology goal, and chron was explained as time earlier.",
+    "choice": 1,
+    "expectation": "I expect chronology to complete the goal about events in time order.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Chronology completed the time-order goal and revealed a clue for confident.",
+    "reaction": "The connection to chron meaning time is clear.",
+    "step": 5,
+    "reason": "Con- plus fident is the only offered combination and matches the new goal.",
+    "choice": 1,
+    "expectation": "I expect confident to complete the goal about being sure of your ability.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Confident completed the final goal, and the chapter is complete.",
+    "reaction": "The goal was clear, though the connection between trust and confidence takes some thought.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dioxide was useful because it distinguished di- meaning twice from di- meaning apart; the two-oxygen goal made the first meaning concrete.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Confident was a straightforward match and the only offered combination, so it involved little decision-making.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Di- can have different meanings depending on its origin; an unfamiliar word might not make clear which applies.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Counterweight makes sense as an opposing weight, but the example counterfeit did not clearly explain how counter- relates to imitation.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more explanations of roots in familiar words: anti- as against and chron as time made their goals understandable. I would want clearer explanations of less obvious connections too.",
+        "steps": [
+          1,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

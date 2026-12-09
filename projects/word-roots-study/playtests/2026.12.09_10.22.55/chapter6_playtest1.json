@@ -1,0 +1,105 @@
+[
+  {
+    "step": 1,
+    "reason": "Rectify matches the goal of putting a mistake right, though the meaning of rect has not been explained yet.",
+    "choice": 1,
+    "expectation": "I expect rect and -ify to form rectify and complete that goal; I’m unsure how the parts relate to its meaning.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Unyielding also matches a goal, and its meaning was shown earlier."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rectify completed the goal, and -ify means make or become; the meaning of rect remains unexplained.",
+    "reaction": "The ending helps, though I’m still curious about rect.",
+    "step": 2,
+    "reason": "Elate plus -ion looks like elation, which matches the new goal.",
+    "choice": 2,
+    "expectation": "I expect elation to complete the excitement goal and perhaps explain -ion.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Unyielding also matches an existing goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Elation completed the goal, and the explanation says -tion or -sion names an act or result; dict itself remains unexplained.",
+    "reaction": "The spelling note is useful, though how elate changes to elation is not explained.",
+    "step": 3,
+    "reason": "Solo plus -ist looks like soloist, matching the performer goal.",
+    "choice": 3,
+    "expectation": "I expect soloist to complete the performer goal and perhaps explain -ist.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Unyielding also matches an existing goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Soloist completed the performer goal, and -ist was explained as a person who practices something. How that meaning applies to optimistic is unclear.",
+    "reaction": "Soloist makes sense, but optimistic is a confusing example.",
+    "step": 4,
+    "reason": "Unyielding matches the remaining goal, and un- was previously explained as meaning not.",
+    "choice": 1,
+    "expectation": "I expect unyielding to complete the goal about refusing to give way.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unyielding completed its goal and revealed a goal about a claim unsupported by evidence.",
+    "reaction": "The familiar un- meaning made that combination clear.",
+    "step": 5,
+    "reason": "Unfounded matches the new goal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect unfounded to complete the goal; un- suggests not, though the connection to founded is less obvious.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfounded completed the last goal and the chapter; the connection between founded and evidence remains less obvious.",
+    "reaction": "The familiar un- helped, but the whole word needed more explanation.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Rectify introduced -ify as “make or become” and matched the goal of putting a mistake right, although rect itself was left unexplained.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Soloist and -ist made sense, but optimistic was a confusing example of an ending explained as a person who practices something.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The -tion explanation described an act or result, but did not explain how elate changes to elation or what dict means in the spelling note.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Unfounded matched the goal once formed, but the connection between founded and support by evidence was unclear.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "I might continue to learn more word parts, especially when meanings like un- make a goal clear, but I would want clearer explanations of unfamiliar stems.",
+        "steps": [
+          1,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

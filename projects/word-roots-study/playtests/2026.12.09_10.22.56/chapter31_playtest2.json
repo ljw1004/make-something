@@ -1,0 +1,105 @@
+[
+  {
+    "step": 1,
+    "reason": "Antifreeze is the familiar substance that keeps coolant from freezing.",
+    "choice": {
+      "combine": "anti-",
+      "with": "freeze"
+    },
+    "expectation": "This should make antifreeze and complete the coolant goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Antifreeze completed the coolant goal and revealed a balancing-weight clue; anti- means against.",
+    "reaction": "The new clue is straightforward.",
+    "step": 2,
+    "reason": "Counterweight is a weight used to balance a load.",
+    "choice": {
+      "combine": "counter-",
+      "with": "weight"
+    },
+    "expectation": "This should make counterweight and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Counterweight completed the balancing goal and revealed a chemistry clue.",
+    "reaction": "The opposite-side connection makes sense.",
+    "step": 3,
+    "reason": "Dioxide is a compound containing two oxygen atoms per molecule or formula unit.",
+    "choice": {
+      "combine": "di-",
+      "with": "oxide"
+    },
+    "expectation": "This should make dioxide and complete the chemistry goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dioxide completed the chemistry goal; di- can mean either twice or apart depending on its origin.",
+    "reaction": "The two origins are a useful distinction.",
+    "step": 4,
+    "reason": "The earlier chronic clue introduced chronology as events arranged in time order.",
+    "choice": {
+      "combine": "chrono",
+      "with": "-logy"
+    },
+    "expectation": "This should make chronology and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Chronology completed the time-order goal and revealed a clue previously associated with confident.",
+    "reaction": "The earlier example makes the new clue familiar.",
+    "step": 5,
+    "reason": "Confident means sure of your own ability, and the remaining parts form it.",
+    "choice": {
+      "combine": "con-",
+      "with": "fident"
+    },
+    "expectation": "This should make confident and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Confident completed the final goal and the chapter.",
+    "reaction": "The earlier example made the finish straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dioxide was worthwhile because it showed that di- can mean “twice” or “apart” depending on its origin.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Chronology and confident felt rather easy because their clues had appeared as examples in chapters 29 and 30.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the same-looking di- has two different origins and meanings.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The dioxide clue felt harder than the others: “formula unit” was not explained in the visible material, although dioxide was recognizable from the tiles.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter for more connections like di-. Counterweight was appropriately demanding, but I would want unfamiliar scientific terms explained.",
+        "steps": [
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

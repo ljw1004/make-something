@@ -1,0 +1,115 @@
+[
+  {
+    "step": 1,
+    "reason": "Re- plus tract should make retract, matching the goal of taking back a statement.",
+    "choice": 1,
+    "expectation": "I expect retract to complete that goal and perhaps explain tract.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Ductile matches the other goal, but I'll tackle retract first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Retract completed the goal; tract means pull or draw, and the new goal points to eject.",
+    "reaction": "The tractor example makes tract easier to remember.",
+    "step": 2,
+    "reason": "E- plus ject looks like eject, matching the new goal of forcing something out.",
+    "choice": 2,
+    "expectation": "I expect eject to complete the goal and perhaps explain ject.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Ductile matches the other goal, but eject matches the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Eject completed the goal, and ject means throw; the new clue points to pulsate.",
+    "reaction": "Projectile helps make the connection to throwing clear.",
+    "step": 3,
+    "reason": "Puls plus -ate makes pulsate, matching the regular throbbing clue.",
+    "choice": 3,
+    "expectation": "I expect pulsate to complete the goal and possibly explain puls.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Ductile matches the other goal, but I chose the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Pulsate completed the goal; puls means push or drive, though its link to throbbing is less obvious.",
+    "reaction": "Compel and repulse make the root meaning clearer.",
+    "step": 4,
+    "reason": "Duct plus -ile makes ductile, matching the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect ductile to complete the goal about drawing material into wire.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ductile completed the wire clue; the new goal points to conduct.",
+    "reaction": "The earlier explanation of duct as lead makes conduct easier to connect.",
+    "step": 5,
+    "reason": "Con- plus duct makes conduct, matching the musicians clue.",
+    "choice": 1,
+    "expectation": "I expect conduct to complete the goal of leading musicians.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Conduct completed the musicians goal; the new clue points to concede.",
+    "reaction": "The earlier explanation of cede as yield makes the connection clear.",
+    "step": 6,
+    "reason": "Con- plus cede makes concede, matching the new goal and the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect concede to complete the goal of yielding a point.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Concede completed the final goal, finishing the chapter.",
+    "reaction": "The earlier meaning of cede made the result straightforward.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Retract was most useful: tract means pull or draw, and the tractor example made it memorable. The goal of taking back a statement also made sense.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Ductile was less engaging because its wire-drawing definition and the meaning of duct had already been given; the combination mainly repeated them.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Puls means push or drive, but its connection to pulsate and regular throbbing was less obvious than the examples compel and repulse.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Conduct and concede fit their goals using the earlier meanings of duct and cede, but the role of con- in those particular words remained unclear.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more memorable root examples like tract and tractor, though choosing from compatible options made some answers predictable rather than discoveries.",
+        "steps": [
+          1,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

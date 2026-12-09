@@ -1,0 +1,110 @@
+[
+  {
+    "step": 1,
+    "reason": "The earlier chapter defined intersect as crossing at a point, and both parts are available.",
+    "choice": {
+      "combine": "inter-",
+      "with": "sect"
+    },
+    "expectation": "This should make intersect and complete the crossing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Intersect completed the crossing goal and revealed a clue about something done by hand.",
+    "reaction": "The familiar word parts fit as expected.",
+    "step": 2,
+    "reason": "Manu was introduced as meaning hand, and manual means done by hand.",
+    "choice": {
+      "combine": "manu",
+      "with": "-al"
+    },
+    "expectation": "This should make manual and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Manual completed the hand-related goal; the clarity clue remains.",
+    "reaction": "The familiar hand root worked as expected.",
+    "step": 3,
+    "reason": "Lucid means clearly expressed and fits the available luc and -id parts, though luc has not yet been explained.",
+    "choice": {
+      "combine": "luc",
+      "with": "-id"
+    },
+    "expectation": "This should make lucid and complete the clarity goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Lucid completed the clarity goal and explained luc as relating to light; the new goal concerns colors.",
+    "reaction": "The link between light and clear expression is interesting.",
+    "step": 4,
+    "reason": "Chromatic means relating to colors, and chrom and -atic are available; chrom itself has not yet been explained.",
+    "choice": {
+      "combine": "chrom",
+      "with": "-atic"
+    },
+    "expectation": "This should make chromatic and complete the color goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Chromatic completed the color goal and explained chrom as color; the new clue asks for a watcher.",
+    "reaction": "The connection to monochrome helps make the root memorable.",
+    "step": 5,
+    "reason": "Spectator means someone who watches an event, and spect and -ator are available; spect has not yet been explained.",
+    "choice": {
+      "combine": "spect",
+      "with": "-ator"
+    },
+    "expectation": "This should make spectator and complete the watcher goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Spectator completed the final goal and explained spect as looking or watching.",
+    "reaction": "The connection to circumspect was useful, though its full meaning still takes a little interpretation.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Lucid was appropriately demanding: its familiar meaning helped, and the explanation connected clarity with light.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Intersect and manual felt too easy because earlier material had already supplied their meanings and parts.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "Chromatic revealed that chrom means color, connecting it to the earlier word monochrome.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, but before the combinations, luc, chrom and spect had not been explained; recognizing lucid, chromatic and spectator helped bridge that gap.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root connections, though I would prefer some harder clues: none here felt too hard, and the repeated familiar words were straightforward.",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,105 @@
+[
+  {
+    "step": 1,
+    "reason": "Immerse matches the goal of plunging into liquid; the menu also labels im- as “into.”",
+    "choice": 1,
+    "expectation": "I expect this to form immerse and complete that goal, perhaps explaining merse.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Diction also matches a current goal, using the previously explained dict root."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Immerse completed the liquid goal and explained im- as “into,” but did not explain merse.",
+    "reaction": "The prefix makes the direction clear, though the rest of the word remains uncertain.",
+    "step": 2,
+    "reason": "Exhale matches the new goal of breathing air out.",
+    "choice": 2,
+    "expectation": "I expect exhale to complete the goal and perhaps explain ex-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Diction matches the other current goal and uses the previously explained dict root."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Exhale completed the breathing goal and explained ex- as “out”; hale remains unexplained.",
+    "reaction": "The prefix fits the direction of breathing clearly.",
+    "step": 3,
+    "reason": "Transplant matches the new goal of moving a seedling.",
+    "choice": 3,
+    "expectation": "I expect transplant to complete the seedling goal and perhaps explain trans-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Diction also matches the remaining goal and uses the previously explained dict root."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transplant completed the seedling goal and explained trans- as “across.”",
+    "reaction": "Moving a plant fits “across,” though the connection to transient is less clear.",
+    "step": 4,
+    "reason": "Diction matches the remaining goal of a writer’s choice of words.",
+    "choice": 1,
+    "expectation": "I expect diction to complete that goal, using dict for “say or speak.”",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Diction completed the writer’s choice-of-words goal and revealed a goal about belief.",
+    "reaction": "The previously explained dict root makes diction easier to connect to words.",
+    "step": 5,
+    "reason": "Credence matches the new goal, and cred was explained as “believe or trust.”",
+    "choice": 1,
+    "expectation": "I expect credence to complete the belief goal; the meaning of -ence remains uncertain.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Credence completed the belief goal and the chapter; the meaning of -ence remains unexplained.",
+    "reaction": "The familiar cred root made the final word easier to understand.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Exhale clearly connected ex- meaning “out” to breathing air out.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Immerse explained im- as “into,” but left merse unexplained, so only part of the word made sense.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "Trans- means “across,” but the example transient, meaning short-lived, did not make that connection clear.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless: each matched a goal. Still, hale in exhale and -ence in credence were left unexplained.",
+        "steps": [
+          2,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue to learn more roots: dict as “say” helped with diction, and cred as “believe” helped with credence. I would hope for clearer explanations of the remaining parts.",
+        "steps": [
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

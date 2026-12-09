@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "The clue describes a rupture, and the two parts fit that word.",
+    "choice": {
+      "combine": "rupt",
+      "with": "-ure"
+    },
+    "expectation": "They should form rupture and complete the break goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupt means break, and the new clue points to dissect.",
+    "reaction": "The connection to disrupt is helpful.",
+    "step": 2,
+    "reason": "Dissect means to cut apart a specimen, matching the new goal.",
+    "choice": {
+      "combine": "dis-",
+      "with": "sect"
+    },
+    "expectation": "They should form dissect and complete the specimen goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "compile",
+          "with": "-ation"
+        },
+        "reason": "Compilation also matches an active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sect means cut, confirming dissect and revealing the ice-removal goal.",
+    "reaction": "The link to bisect makes the root clearer.",
+    "step": 3,
+    "reason": "De- and frost form defrost, meaning to remove ice.",
+    "choice": {
+      "combine": "de-",
+      "with": "frost"
+    },
+    "expectation": "This should form defrost and complete the ice-removal goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "compile",
+          "with": "-ation"
+        },
+        "reason": "Compilation also matches an active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Defrost completed the ice-removal goal; de- can mean undo or away.",
+    "reaction": "The connection to debunk is less obvious than defrost.",
+    "step": 4,
+    "reason": "Compilation matches the remaining collection clue and was introduced in Chapter 6.",
+    "choice": {
+      "combine": "compile",
+      "with": "-ation"
+    },
+    "expectation": "They should form compilation and complete the collection goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compilation completed the collection goal and revealed a clue for amplify.",
+    "reaction": "The spelling change from compile to compilation is worth noticing.",
+    "step": 5,
+    "reason": "Amplify means to increase strength or volume, and its parts are available.",
+    "choice": {
+      "combine": "ampl",
+      "with": "-ify"
+    },
+    "expectation": "They should form amplify and complete the signal goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal goal, and all chapter goals are complete.",
+    "reaction": "It was satisfying to apply a word introduced in Chapter 6.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was appropriately demanding: learning that sect means cut made the connection to bisect clearer.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Defrost felt relatively easy because the familiar word closely matched the clue.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Rupt means break, connecting rupture to disrupt; that root was not explained before this chapter.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt arbitrary, though the connection between de- and debunk remained unclear from the explanation.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would try another chapter to learn more roots; dissect was a useful challenge, while compilation and amplify were easier because Chapter 6 had already introduced them. Nothing felt too hard.",
+        "steps": [
+          2,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

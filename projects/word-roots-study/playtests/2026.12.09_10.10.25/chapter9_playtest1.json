@@ -1,0 +1,107 @@
+[
+  {
+    "step": 1,
+    "reason": "The earlier chapter explicitly defined predict as saying something beforehand, matching the first goal.",
+    "choice": {
+      "combine": "pre-",
+      "with": "dict"
+    },
+    "expectation": "This should make predict and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Predict completed the first goal, and dict means say or speak. The new clue suggests credible.",
+    "reaction": "The dict examples are helpful, though the connection to abdicate is not explained.",
+    "step": 2,
+    "reason": "Credible means believable, and cred plus -ible fits the available pieces.",
+    "choice": {
+      "combine": "cred",
+      "with": "-ible"
+    },
+    "expectation": "This should make credible and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Credible completed the goal, and cred means believe or trust. The new clue suggests vocal.",
+    "reaction": "The examples clarify how cred relates to belief.",
+    "step": 3,
+    "reason": "Voc and -al form vocal, matching the clue about the voice.",
+    "choice": {
+      "combine": "voc",
+      "with": "-al"
+    },
+    "expectation": "This should make vocal and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vocal completed the voice clue, and voc means call. The semifinal goal remains.",
+    "reaction": "The connection between vocal and vocation is helpful.",
+    "step": 4,
+    "reason": "The earlier chapter defined semifinal as the round before the championship match.",
+    "choice": {
+      "combine": "semi-",
+      "with": "final"
+    },
+    "expectation": "This should make semifinal and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Semifinal completed the goal and revealed a clue for octopus.",
+    "reaction": "The new clue recalls the earlier example of octopus.",
+    "step": 5,
+    "reason": "Octo and pus form octopus, which the earlier chapter identified as an eight-armed sea animal.",
+    "choice": {
+      "combine": "octo",
+      "with": "pus"
+    },
+    "expectation": "This should make octopus and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Octopus completed the last goal, and all chapter goals are complete.",
+    "reaction": "The familiar example made the finish predictable.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Making credible was appropriately demanding: the clue tested a useful word, and the result explained cred as believe or trust.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Semifinal and octopus felt too easy because Chapter 8 had already supplied both examples.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The link between vocal and vocation through voc, meaning call, helped me see a connection I might otherwise miss.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Abdicate appeared under dict, but the result did not explain how giving up a throne connects to saying or speaking.",
+        "steps": [
+          1
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would try another chapter for more useful word connections, though I would prefer fewer repeated answers and clearer explanations of harder links.",
+        "steps": [
+          1,
+          2,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

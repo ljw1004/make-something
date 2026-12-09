@@ -1,0 +1,76 @@
+[
+  {
+    "step": 1,
+    "reason": "Subzero directly matches the thermometer clue; sub- suggests below.",
+    "choice": {
+      "combine": "sub-",
+      "with": "zero"
+    },
+    "expectation": "This should form subzero and complete the below-zero goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "pulse"
+        },
+        "reason": "Repulse also matches the other goal, based on the earlier example."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subzero completed the thermometer goal, and sub- was explained as meaning under. The new clue points to superhuman.",
+    "reaction": "The below-zero connection was straightforward.",
+    "step": 2,
+    "reason": "Superhuman matches the new clue about abilities beyond an ordinary person's.",
+    "choice": {
+      "combine": "super-",
+      "with": "human"
+    },
+    "expectation": "This should form superhuman and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "pulse"
+        },
+        "reason": "Repulse matches the other goal and appeared in the earlier chapter."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Superhuman completed the goal, and super- was explained as above or beyond. The new clue suggests ascend.",
+    "reaction": "The prefix connection was straightforward.",
+    "step": 3,
+    "reason": "Ascend means climb higher; the a- tile is labeled “up,” though scend has not yet been explained.",
+    "choice": {
+      "combine": "a- (up)",
+      "with": "scend"
+    },
+    "expectation": "This should form ascend and complete the climbing goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "pulse"
+        },
+        "reason": "Repulse matches the other goal from the earlier example."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ascend completed the climbing goal, and scend was explained as meaning climb.",
+    "reaction": "The new root explanation clarified the previously unfamiliar piece.",
+    "step": 4,
+    "reason": "Repulse matches the remaining goal and was defined in the earlier push-and-pull chapter.",
+    "choice": {
+      "combine": "re-",
+      "with": "pulse"
+    },
+    "expectation": "This should form repulse and complete the goal of driving an attack back.",
+    "alternatives": [],
+    "lookedAgain": false
+  }
+]

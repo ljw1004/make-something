@@ -44,6 +44,8 @@ Its [completed narrative study](archive/2026.11.06%20settlement%20study/narrativ
 
 **History of ideas** is a web contribution about connections and discoveries from antiquity to modern times. See the [story](contrib/ideas/ideas.md) and [ongoing study](projects/ideas-study/README.md).
 
+**Dictionary Game** challenges players to build words from meaning clues across 40 vocabulary chapters, then closes with a movable dictionary. See the [story](stories/dictionary/dictionary.md) and [design brief](stories/dictionary/design-brief.md).
+
 The player fetches Markdown as an ordinary file. These routes work in development and the production build:
 
 | Player URL | Markdown fetched |
@@ -54,6 +56,7 @@ The player fetches Markdown as an ordinary file. These routes work in developmen
 | `/index.html?story=stories/mars/mars.md` | `/stories/mars/mars.md` |
 | `/index.html?story=contrib/anatomy/anatomy.md` | `/contrib/anatomy/anatomy.md` |
 | `/index.html?story=stories/creation/creation.md` | `/stories/creation/creation.md` |
+| `/index.html?story=stories/dictionary/dictionary.md` | `/stories/dictionary/dictionary.md` |
 | `/index.html?story=contrib/ideas/ideas.md` | `/contrib/ideas/ideas.md` |
 | `/` or `/index.html` | Catalogue (no manuscript request) |
 

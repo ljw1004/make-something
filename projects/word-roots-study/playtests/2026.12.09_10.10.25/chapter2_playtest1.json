@@ -1,0 +1,141 @@
+[
+  {
+    "step": 1,
+    "reason": "Pre- means before in the checkpoint, so it fits the clue about existing earlier.",
+    "choice": {
+      "combine": "pre-",
+      "with": "date"
+    },
+    "expectation": "Predate should mean to have existed earlier than something else.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "wist",
+          "with": "-ful"
+        },
+        "reason": "Wistful also appears to fit the longing clue, though wist on its own is unfamiliar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Predate completed the earlier-existence goal, revealing a clue about releasing someone from blame.",
+    "reaction": "The familiar prefix worked as expected.",
+    "step": 2,
+    "reason": "Wistful matches the longing clue, although the part wist is unfamiliar on its own.",
+    "choice": {
+      "combine": "wist",
+      "with": "-ful"
+    },
+    "expectation": "This should form wistful and complete the longing goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "ab-",
+          "with": "solve"
+        },
+        "reason": "Absolve appears to fit the newly revealed blame clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Wistful completed the longing goal, and the explanation clarified that -ful means “full of.” The new clue suggests hapless.",
+    "reaction": "The suffix explanation helped, though wist itself remains unexplained.",
+    "step": 3,
+    "reason": "Hapless means unlucky and fits the new clue.",
+    "choice": {
+      "combine": "hap",
+      "with": "-less"
+    },
+    "expectation": "This should form hapless and complete the unlucky goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "ab-",
+          "with": "solve"
+        },
+        "reason": "Absolve also appears to fit the clue about releasing someone from blame."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hapless completed the unlucky clue, and -less means “without,” though hap itself remains unexplained. The new clue suggests nonfiction.",
+    "reaction": "The suffix makes sense, but the connection between hap and luck is not yet clear.",
+    "step": 4,
+    "reason": "Nonfiction is writing about real people and events.",
+    "choice": {
+      "combine": "non-",
+      "with": "fiction"
+    },
+    "expectation": "This should form nonfiction and complete the writing clue.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "ab-",
+          "with": "solve"
+        },
+        "reason": "Absolve also appears to fit the remaining clue about releasing someone from blame."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Nonfiction completed the writing goal, and the explanation confirms that non- means “not.” The blame clue remains.",
+    "reaction": "The familiar word made this connection straightforward.",
+    "step": 5,
+    "reason": "Absolve means to release someone from blame, though how ab- and solve make that meaning is not clear from the material so far.",
+    "choice": {
+      "combine": "ab-",
+      "with": "solve"
+    },
+    "expectation": "This should form absolve and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Absolve completed the final goal, but the connection between ab-, solve and releasing blame remains unexplained.",
+    "reaction": "The answer worked, though I would have liked an explanation of its parts.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Wistful was worthwhile because the clue tested vocabulary and the result explained -ful as “full of.” Wist itself remained unexplained.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Nonfiction felt too easy: the familiar word directly matched the clue.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Hapless fit the unlucky clue, but knowing -less means “without” did not explain how hap relates to luck.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Absolve felt somewhat arbitrary as a parts exercise: the word fits the clue, but the visible material did not explain how its pieces produce that meaning. Wist and hap were also left unexplained.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I might continue if later chapters explain the unfamiliar pieces. Predate and nonfiction were easy, while wistful and hapless were more demanding; breaking down absolve was too hard with the explanation provided.",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,123 @@
+[
+  {
+    "step": 1,
+    "reason": "Aquarium fits the water-animal clue and the available parts.",
+    "choice": {
+      "combine": "aqu",
+      "with": "-arium"
+    },
+    "expectation": "This will make aquarium and complete the tank goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Aquarium completed the tank goal and revealed a sea-related clue.",
+    "reaction": "The connection between aqua and water is familiar.",
+    "step": 2,
+    "reason": "Amicable matches the disagreement clue; the earlier chapter connected amic with friendship.",
+    "choice": {
+      "combine": "amic",
+      "with": "-able"
+    },
+    "expectation": "This will make amicable and complete the friendly-disagreement goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "mar",
+          "with": "-ine"
+        },
+        "reason": "Marine also looks like a plausible answer to the new sea clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amicable completed the disagreement goal and revealed a clue previously linked to impede.",
+    "reaction": "The earlier friendship example made the answer straightforward.",
+    "step": 3,
+    "reason": "Chapter 23 identified impede as getting in the way of progress, and its parts are available.",
+    "choice": {
+      "combine": "im- (into)",
+      "with": "pede"
+    },
+    "expectation": "This will make impede and complete the progress clue.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "mar",
+          "with": "-ine"
+        },
+        "reason": "Marine also appears to fit the sea clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Impede completed the progress goal; the sea clue remains.",
+    "reaction": "The earlier example made that straightforward, though how “into” and “foot” produce “hinder” remains unexplained.",
+    "step": 4,
+    "reason": "Marine matches the sea clue and the available parts.",
+    "choice": {
+      "combine": "mar",
+      "with": "-ine"
+    },
+    "expectation": "This will make marine and complete the sea goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Marine completed the sea clue and revealed a land-surface clue.",
+    "reaction": "The mar–sea connection is clear from the examples.",
+    "step": 5,
+    "reason": "Terr and -ain form terrain, which matches the new clue.",
+    "choice": {
+      "combine": "terr",
+      "with": "-ain"
+    },
+    "expectation": "This will make terrain and complete the land-surface goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Terrain completed the land-surface goal and the chapter; the examples clarified that terr means earth or land.",
+    "reaction": "The contrast between terrain and terrarium was helpful.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Terrain connected a useful vocabulary word to terrarium and subterranean, making the land root easier to remember.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Aquarium felt too easy because aqua and the answer were familiar; amicable was more appropriately demanding but had been introduced earlier.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "Impede uses parts associated with 'into' and 'foot,' but the material did not explain how they connect to hindering progress.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The impede combination felt somewhat arbitrary without that connection; -arium and -ain also received no separate explanations.",
+        "steps": [
+          1,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root connections, though I would want explanations of puzzling combinations. Terrain felt appropriately demanding; none of these clues felt too hard.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

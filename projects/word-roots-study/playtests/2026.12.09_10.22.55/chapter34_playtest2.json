@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "Nomin + -ate looks like nominate, which matches putting a name forward.",
+    "choice": 1,
+    "expectation": "I expect to make nominate and complete the award goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Egoism matches the other goal, but I'll start with nominate."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Nominate completed the name goal and revealed a clue about being very talkative.",
+    "reaction": "The nomin meaning made the connection clear; the new clue is less familiar.",
+    "step": 2,
+    "reason": "Egoism was already defined as putting your own interests first, so it matches the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect egoism to complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "This may make the talkative word, but I don't yet know what loqu means."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Egoism completed its goal and revealed a belief about settling disputes without war.",
+    "reaction": "The new clue connects clearly to the earlier meaning of pacific.",
+    "step": 3,
+    "reason": "Pacific means peaceful, and -ism can name a belief, so this fits the new goal.",
+    "choice": 2,
+    "expectation": "I expect pacifism to complete the goal about avoiding war.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "This may make the talkative word, but its parts are less familiar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Pacifism completed the peace belief goal and revealed an art clue.",
+    "reaction": "The new clue matches the earlier example of realism.",
+    "step": 4,
+    "reason": "Realism was previously defined as art showing everyday life as it is.",
+    "choice": 3,
+    "expectation": "I expect realism to complete the art goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "This may fit the talkative clue, but realism is already familiar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Realism completed the art goal, leaving the talkative clue.",
+    "reaction": "The familiar definition made that match straightforward.",
+    "step": 5,
+    "reason": "Loqu + -acious is the remaining option that may fit the talkative clue, though the parts are unfamiliar.",
+    "choice": 1,
+    "expectation": "I expect a word meaning very talkative, but I'm unsure how the parts explain it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Loquacious completed the talkative goal, and loqu now means “speak.” The new clue suggests atypical.",
+    "reaction": "The root explanation made the unfamiliar word clearer.",
+    "step": 6,
+    "reason": "The only offered combination makes atypical, which fits departing from the usual pattern.",
+    "choice": 1,
+    "expectation": "I expect atypical to complete the remaining goal; a- means without, though “not typical” seems more natural here.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Atypical completed the final goal; the explanation clarified that a- can mean “not” as well as “without.”",
+    "reaction": "That made the clue feel more natural.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Loquacious was most worthwhile: the unfamiliar word became clearer when loqu was explained as “speak.”",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Realism was straightforward but less engaging because its art definition had already been supplied.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The a- explanation clarified why atypical means “not typical,” rather than literally “without typical.”",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Loqu + -acious initially felt like a guess from the offered options; loqu was explained afterward, but -acious remained unexplained.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more unfamiliar roots, though familiar matches like realism were less compelling. Nomin meaning “name” and the pacific plus -ism goal made sense.",
+        "steps": [
+          1,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

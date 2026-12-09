@@ -1,0 +1,114 @@
+[
+  {
+    "step": 1,
+    "reason": "Unfold directly matches the goal of opening a sheet along its creases.",
+    "choice": 1,
+    "expectation": "I expect un- and fold to make unfold and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Momentous also matches a current goal, but I chose the more immediately concrete action."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the goal, and the new recording clue points to rewind.",
+    "reaction": "The reversal meaning of un- makes the result clear.",
+    "step": 2,
+    "reason": "Rewind matches running a recording back toward its beginning.",
+    "choice": 2,
+    "expectation": "I expect re- and wind to make rewind and complete the new goal, though re- meaning again seems less direct here.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Momentous matches the other goal, but I chose the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Re- can mean back as well as again, which explains rewind; the new clue points to disagree.",
+    "reaction": "The added meaning clears up my uncertainty about rewind.",
+    "step": 3,
+    "reason": "Disagree matches holding a different opinion.",
+    "choice": 3,
+    "expectation": "I expect dis- and agree to make disagree and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Momentous also matches an active goal, but I chose the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed the opinion goal, and dis- can mean not or apart.",
+    "reaction": "The prefix explanation makes the connection clear.",
+    "step": 4,
+    "reason": "Momentous matches the remaining goal of being important enough to change events.",
+    "choice": 1,
+    "expectation": "I expect moment and -ous to make momentous and complete that goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed its goal, and the new clue points to zealous.",
+    "reaction": "The clue makes sense if zeal means enthusiasm, though that root has not been explained here.",
+    "step": 5,
+    "reason": "Zeal plus -ous matches showing intense enthusiasm.",
+    "choice": 1,
+    "expectation": "I expect this to make zealous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal; the new clue points to ominous, though zeal itself was not explained.",
+    "reaction": "The new clue fits ominous, but the spelling change from omen is not obvious.",
+    "step": 6,
+    "reason": "Omen plus -ous is the only offered combination and matches the new clue.",
+    "choice": 1,
+    "expectation": "I expect it to make ominous and complete the goal, with a spelling change.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omen plus -ous made ominous and completed the final goal, but the spelling change was not explained.",
+    "reaction": "The result fits the clue, though the change from omen to ominous is not obvious.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Rewind was most useful: learning that re- means “back” as well as “again” cleared up the recording clue.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Zealous matched the enthusiasm goal, but zeal was not explained, so the connection could be uncertain for a learner.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that re- can mean “back,” not just “again.”",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Omen plus -ous felt somewhat arbitrary because the spelling change to ominous was unexplained, even though the goal made sense.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue for another chapter to learn more useful word parts, especially if unfamiliar stems and spelling changes are explained.",
+        "steps": [
+          2,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

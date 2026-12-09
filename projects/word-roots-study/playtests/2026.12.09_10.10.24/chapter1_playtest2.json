@@ -1,0 +1,80 @@
+[
+  {
+    "step": 1,
+    "reason": "Preheat matches the oven goal and is a familiar word.",
+    "choice": 2,
+    "expectation": "I expect pre- and heat to make preheat, meaning to heat beforehand.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Abnormal seems to match the other goal, but the oven clue feels more direct."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Preheat completed the oven goal, and the examples clarify that pre- means before.",
+    "reaction": "The familiar word and examples make the prefix easy to understand.",
+    "step": 2,
+    "reason": "Abnormal matches the remaining goal, outside the usual range.",
+    "choice": 1,
+    "expectation": "I expect ab- and normal to make abnormal and complete that goal; the exact meaning of ab- is still uncertain.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Postpone is familiar, but its connection to a current goal is less clear."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abnormal completed the goal, and the examples explain ab- as “away from.” The new goal points to postpone.",
+    "reaction": "The connection between abnormal and “away from” makes sense now.",
+    "step": 3,
+    "reason": "Postpone fits putting a plan off, and it is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect post- and pone to make postpone and complete the new goal; I don't yet know what pone means.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postpone completed the final goal, and the examples clarified that post- means “after”; pone remains unexplained.",
+    "reaction": "The familiar examples make post- clear, though I am still curious about pone.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Preheat was most useful: the oven goal was clear, and predict and precaution reinforced pre- as “before.”",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Postpone was straightforward but left pone unexplained, so I understand the prefix better than the whole word’s parts.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Ab- means “away from,” which made abnormal’s connection to the usual pattern clearer.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Pone’s meaning was unclear, although the familiar word postpone fit the goal and was the only offered combination.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more root practice: the goals and prefix examples made sense, but I would want explanations of remaining parts like pone.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

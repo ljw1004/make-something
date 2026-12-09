@@ -1,0 +1,109 @@
+[
+  {
+    "step": 1,
+    "reason": "Bio + -logy looks like biology, which matches the study of living things.",
+    "choice": 1,
+    "expectation": "I expect biology to complete the goal and perhaps explain its word parts.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Compel matches the other goal, but I chose the chapter’s life-related clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Biology completed the life-study goal, and bio means life; the new goal is the study of animals.",
+    "reaction": "The link to biography is useful, though -logy itself hasn't been explained yet.",
+    "step": 2,
+    "reason": "Zoo + -logy looks like zoology, the study of animals.",
+    "choice": 2,
+    "expectation": "I expect zoology to complete the animal-study goal and perhaps explain zoo.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zoology completed the animal-study goal, and zoo means animal; -logy remains unexplained directly.",
+    "reaction": "The zookeeper connection makes zoo easy to remember.",
+    "step": 3,
+    "reason": "Viv + -id looks like vivid, matching the new lifelike clue.",
+    "choice": 3,
+    "expectation": "I expect vivid to complete the goal and perhaps explain viv.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vivid completed the lifelike clue, and viv means life; the remaining visible goal is to force someone to act.",
+    "reaction": "Revive makes the life connection memorable.",
+    "step": 4,
+    "reason": "Com- + pel forms compel, which matches the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect compel to complete the force-someone-to-act goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compel completed the force-someone-to-act goal, revealing a farm vehicle clue.",
+    "reaction": "The new clue connects clearly to the earlier explanation of tract as pull.",
+    "step": 5,
+    "reason": "Tract + -or forms tractor, matching the farm vehicle clue.",
+    "choice": 1,
+    "expectation": "I expect tractor to complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tractor completed the farm vehicle goal, revealing a clue about drawing attention away.",
+    "reaction": "The earlier meaning of tract as pull makes the connection clear.",
+    "step": 6,
+    "reason": "Dis- + tract forms distract, matching the clue; it is the only combination offered.",
+    "choice": 1,
+    "expectation": "I expect distract to complete the attention clue.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Distract completed the attention goal and the chapter.",
+    "reaction": "The idea of pulling attention away made the word click.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Vivid was the most worthwhile: viv means life, and revive made that connection memorable.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Biology and zoology made their study goals clear, but neither result directly explained -logy, leaving that shared word part uncertain.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "Tractor and distract both connect to tract, meaning pull: one pulls equipment, the other draws attention away.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Compel matched its goal, but how com- and pel combine to mean force someone to act was not explained in this chapter.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would continue: the life roots and the pull connection made familiar words easier to understand, though I would want clearer explanations of shared endings.",
+        "steps": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

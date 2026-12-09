@@ -1,0 +1,120 @@
+[
+  {
+    "step": 1,
+    "reason": "Unfold directly matches the goal of opening a sheet along its creases.",
+    "choice": 1,
+    "expectation": "I expect un- and fold to form unfold and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Momentous matches the other goal, but I'll tackle unfold first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the goal and revealed a recording-related goal; un- can reverse an action.",
+    "reaction": "The reversal makes sense, though un- can also mean not.",
+    "step": 2,
+    "reason": "Rewind matches running a recording back toward its beginning.",
+    "choice": 2,
+    "expectation": "I expect re- and wind to form rewind and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Momentous matches the other goal, but rewind addresses the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed the recording goal, and re- can mean back as well as again.",
+    "reaction": "The recording example makes the meaning clear.",
+    "step": 3,
+    "reason": "Disagree matches holding a different opinion.",
+    "choice": 3,
+    "expectation": "I expect dis- and agree to form disagree and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Momentous matches the other goal, but I'll follow the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed the opinion goal and showed that dis- can mean not or apart.",
+    "reaction": "The connection to different opinions makes sense.",
+    "step": 4,
+    "reason": "Momentous matches the remaining goal and was explained in the previous chapter.",
+    "choice": 1,
+    "expectation": "I expect momentous to mean important enough to change events and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed the goal and revealed a goal about intense enthusiasm.",
+    "reaction": "The earlier example made momentous a clear match.",
+    "step": 5,
+    "reason": "Zealous fits the new goal; zeal suggests strong enthusiasm, and -ous can mean full of.",
+    "choice": 1,
+    "expectation": "I expect zealous to complete the enthusiasm goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal and revealed a goal about a bad sign.",
+    "reaction": "Zeal and -ous fit together clearly.",
+    "step": 6,
+    "reason": "Omen and -ous are the only offered combination and suggest ominous, though an omen can also be a good sign.",
+    "choice": 1,
+    "expectation": "I expect ominous to mean suggesting something bad will happen and to complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ominous completed the bad-sign goal, and all chapter goals are complete.",
+    "reaction": "The match worked, though an omen is not necessarily bad.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Rewind made re- as “back” clear through a familiar action; unfold and disagree also made their goals and prefixes understandable.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Momentous was a straightforward repeat of an earlier example, so it added little new learning.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Un- can mean either “not” or reversing an action; the unfold example made the latter clear.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Ominous fits the bad-sign goal, but omen can also refer to a good sign, and the spelling change is not explained.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue to practice more vocabulary, though the known-compatible choices made this chapter fairly predictable.",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

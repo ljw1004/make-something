@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The clue about lasting through wear points to durable, formed from dur and -able.",
+    "choice": {
+      "combine": "dur",
+      "with": "-able"
+    },
+    "expectation": "This should form durable and complete the wear-related goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Durable completed the wear clue, and the new clue points to brevity.",
+    "reaction": "The -able examples clarify the ending, though the meaning of dur itself remains unexplained.",
+    "step": 2,
+    "reason": "Brevity means saying much in few words, and brev fits with -ity.",
+    "choice": {
+      "combine": "brev",
+      "with": "-ity"
+    },
+    "expectation": "This should form brevity and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "list",
+          "with": "-less"
+        },
+        "reason": "Listless also matches an active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Brevity completed the quality clue, and the new clue points to nonchalant, which appeared in the previous chapter.",
+    "reaction": "The -ity examples explain the ending, but the meaning of brev itself remains unexplained.",
+    "step": 3,
+    "reason": "Nonchalant was defined as casually unconcerned in the checkpoint history.",
+    "choice": {
+      "combine": "non-",
+      "with": "chalant"
+    },
+    "expectation": "This should form nonchalant and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "list",
+          "with": "-less"
+        },
+        "reason": "Listless also matches an active goal and was defined earlier."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Nonchalant completed its goal; the earlier definition of listless still matches the remaining clue.",
+    "reaction": "The earlier example made nonchalant straightforward, though chalant itself remains unexplained.",
+    "step": 4,
+    "reason": "Listless was defined earlier as lacking the energy to join in.",
+    "choice": {
+      "combine": "list",
+      "with": "-less"
+    },
+    "expectation": "This should form listless and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Listless completed its goal, revealing a clue previously used to define nonverbal.",
+    "reaction": "The earlier example makes the new clue straightforward, though list itself remains unexplained.",
+    "step": 5,
+    "reason": "Nonverbal was defined earlier as communicated without words.",
+    "choice": {
+      "combine": "non-",
+      "with": "verbal"
+    },
+    "expectation": "This should form nonverbal and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Nonverbal completed its goal, revealing a clue previously used to define relentless.",
+    "reaction": "The earlier example makes the new clue straightforward, though relent itself remains unexplained.",
+    "step": 6,
+    "reason": "Relentless was defined earlier as continuing without easing up.",
+    "choice": {
+      "combine": "relent",
+      "with": "-less"
+    },
+    "expectation": "This should form relentless and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Relentless completed the final goal, so the chapter is finished.",
+    "reaction": "The earlier definition made the final match straightforward, though relent itself remained unexplained.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building brevity was appropriately demanding: the clue required connecting a less familiar word to -ity, whose examples explained the ending.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Nonchalant, listless, nonverbal and relentless felt too easy because the checkpoint had already supplied their exact definitions.",
+        "steps": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The chapter reused earlier example words as goal answers, making the previous explanations directly useful.",
+        "steps": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The meanings of dur, brev, chalant, list and relent were not explained as word parts. Their pairings could feel like matching familiar whole words rather than understanding every piece; none felt impossibly hard.",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ]
+      },
+      "continue": {
+        "text": "I might continue if the next chapter offers more fresh challenges like brevity; the repeated definitions made much of this chapter predictable.",
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

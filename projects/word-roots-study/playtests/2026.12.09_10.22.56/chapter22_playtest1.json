@@ -1,0 +1,105 @@
+[
+  {
+    "step": 1,
+    "reason": "Auto- suggests self, so autopilot fits equipment that steers by itself.",
+    "choice": {
+      "combine": "auto-",
+      "with": "pilot"
+    },
+    "expectation": "This should create autopilot and complete the steering goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Autopilot completed the steering goal and revealed a clue for egocentric.",
+    "reaction": "The self connection is clear from the examples.",
+    "step": 2,
+    "reason": "Ego and centric suggest being centered on oneself, matching the new clue.",
+    "choice": {
+      "combine": "ego",
+      "with": "centric"
+    },
+    "expectation": "This should make egocentric and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Egocentric completed the self-centered clue and revealed a clue for ambidextrous.",
+    "reaction": "The ego explanation makes the connection clear.",
+    "step": 3,
+    "reason": "Ambi- and dextrous form ambidextrous, which matches skill with either hand; the parts themselves have not yet been explained.",
+    "choice": {
+      "combine": "ambi-",
+      "with": "dextrous"
+    },
+    "expectation": "This should create ambidextrous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ambidextrous completed the goal, and ambi- was explained as meaning both; dextrous itself remains unexplained.",
+    "reaction": "The examples help clarify ambi-.",
+    "step": 4,
+    "reason": "Scend was introduced as climb, and de- can suggest downward movement, so descend fits the remaining goal.",
+    "choice": {
+      "combine": "de-",
+      "with": "scend"
+    },
+    "expectation": "This should create descend and complete the lower-level goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Descend completed the lower-level goal and revealed a clue previously associated with amorous.",
+    "reaction": "The downward-climb connection fits the earlier root explanations.",
+    "step": 5,
+    "reason": "The earlier chapter defined amorous as showing romantic love, so amor and -ous match the new goal.",
+    "choice": {
+      "combine": "amor",
+      "with": "-ous"
+    },
+    "expectation": "This should create amorous and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amorous completed the final goal, using the meaning introduced in Chapter 21.",
+    "reaction": "The familiar example made the final match straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Ambidextrous was appropriately demanding: the familiar word matched the clue, and the result explained ambi- as “both.”",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Amorous felt too easy because Chapter 21 had already given the word and its meaning.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The examples showed that ambi- can describe mixed feelings as well as two hands, though dextrous itself remained unexplained.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, but centric in egocentric was not explained, and recognizing ambidextrous before learning its parts could be too hard for an unfamiliar student.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue: connecting familiar words to roots is useful HSPT practice, though I would want more explanation of unfamiliar parts.",
+        "steps": [
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

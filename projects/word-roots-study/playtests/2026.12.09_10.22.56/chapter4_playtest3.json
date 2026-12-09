@@ -1,0 +1,158 @@
+[
+  {
+    "step": 1,
+    "reason": "Peril means danger, so perilous fits the climber clue.",
+    "choice": {
+      "combine": "peril",
+      "with": "-ous"
+    },
+    "expectation": "This should form perilous and complete the danger goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Perilous completed the danger goal and revealed a clue for clarity.",
+    "reaction": "The connection between peril and danger was straightforward.",
+    "step": 2,
+    "reason": "Adaptable appeared in Chapter 3 as meaning able to adjust to change.",
+    "choice": {
+      "combine": "adapt",
+      "with": "-able"
+    },
+    "expectation": "This should form adaptable and complete the adjustment goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "clar",
+          "with": "-ity"
+        },
+        "reason": "Clarity also matches the newly revealed goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Adaptable completed the adjustment goal and revealed a clue for vulnerable.",
+    "reaction": "The familiar example made that combination straightforward.",
+    "step": 3,
+    "reason": "Clarity was explained in Chapter 3 as the quality of being easy to understand.",
+    "choice": {
+      "combine": "clar",
+      "with": "-ity"
+    },
+    "expectation": "This should form clarity and complete the corresponding goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "vulner",
+          "with": "-able"
+        },
+        "reason": "Vulnerable appears to match the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Clarity completed its goal and revealed a clue for feasible.",
+    "reaction": "The earlier example made clarity easy to recognize.",
+    "step": 4,
+    "reason": "Vulnerable fits the clue about being open to harm, though the stem vulner has not been explained yet.",
+    "choice": {
+      "combine": "vulner",
+      "with": "-able"
+    },
+    "expectation": "This should form vulnerable and complete the harm goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "feas",
+          "with": "-ible"
+        },
+        "reason": "Feasible also fits the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vulnerable completed the harm goal and revealed a hardship clue; the meaning of vulner remains unexplained.",
+    "reaction": "The familiar word fit, even without an explanation of its stem.",
+    "step": 5,
+    "reason": "Feasible means possible to carry out, matching the remaining goal; the stem feas has not been explained.",
+    "choice": {
+      "combine": "feas",
+      "with": "-ible"
+    },
+    "expectation": "This should form feasible and complete the goal about available time and tools.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "adverse"
+        },
+        "reason": "Adverse may relate to the hardship clue, but its connection is less clear."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Feasible completed the practical-possibility goal; the meaning of feas remains unexplained. The hardship clue remains.",
+    "reaction": "The familiar word fit, though its stem was not explained.",
+    "step": 6,
+    "reason": "Adversity means hardship, and adverse plus -ity may form it with a spelling change.",
+    "choice": {
+      "combine": "adverse",
+      "with": "-ity"
+    },
+    "expectation": "This should form adversity and complete the hardship goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "adverse"
+        },
+        "reason": "I could check its partners if the spelling change is uncertain."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Adverse plus -ity formed adversity and completed the final goal, confirming the spelling change.",
+    "reaction": "It was satisfying to see the spelling change work.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Forming adversity was appropriately demanding: the hardship clue required recognizing the word and changing the spelling of adverse.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Adaptable and clarity felt too easy because Chapter 3 had already supplied their meanings.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Adverse could take -ity despite the spelling change to adversity.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Vulnerable and feasible fit their clues, but the meanings of vulner and feas were not explained; recognizing the whole words carried the solutions.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue to see more spelling changes and word-part explanations, though I would hope for more challenging clues than the repeated examples.",
+        "steps": [
+          2,
+          3,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,113 @@
+[
+  {
+    "step": 1,
+    "reason": "Lucid fits the goal of being clearly expressed, though the meaning of luc itself hasn't been explained yet.",
+    "choice": 1,
+    "expectation": "I expect luc + -id to make lucid and complete the clarity goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Intersect also matches an active goal, using the previously explained inter- and sect."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Lucid completed the clarity goal, and luc means light; the new goal concerns color.",
+    "reaction": "The link between light and clear expression makes sense as a metaphor.",
+    "step": 2,
+    "reason": "Chrom + -atic appears to form chromatic, matching the new color goal, although chrom has not yet been explained.",
+    "choice": 2,
+    "expectation": "I expect chromatic to complete the color goal and perhaps explain chrom.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Intersect also matches an active goal using previously explained parts."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Chromatic completed the color goal and explained chrom as color; the new goal asks for a watcher.",
+    "reaction": "Monochrome makes the color connection easy to remember.",
+    "step": 3,
+    "reason": "Spect + -ator looks like spectator, someone who watches an event; spect itself has not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect spectator to complete the watcher goal and perhaps explain spect.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Intersect also matches an active goal using previously explained parts."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Spectator completed the watcher goal and explained spect as look or watch.",
+    "reaction": "The connection to circumspect is helpful, though conspicuous is less obvious.",
+    "step": 4,
+    "reason": "Inter- means between and sect means cut, so intersect fits the remaining crossing goal.",
+    "choice": 1,
+    "expectation": "I expect intersect to complete the goal of crossing at a point.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Manual is available, but it does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Intersect completed the crossing goal and revealed a goal about doing something by hand.",
+    "reaction": "The previously explained parts made intersect straightforward.",
+    "step": 5,
+    "reason": "Manu means hand, so manual fits the new goal; it is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect manual to complete the hand-related goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Manual completed the hand-related goal, and all chapter goals are complete.",
+    "reaction": "The familiar manu root made the final combination straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Chromatic connected chrom, meaning color, to the familiar word monochrome, making the root easier to remember.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Manual was straightforward but less interesting as the only offered combination; manu had already been explained as hand.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Luc means light, which connects metaphorically to lucid expression; spect means look or watch, though its connection to conspicuous remains less obvious.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, but the meanings of luc, chrom and spect were not explained before their combinations; the familiar words and goals helped, and the compatible menu supplied guidance.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue to see more familiar words explained through their parts, although choosing from compatible combinations makes the decisions fairly predictable.",
+        "steps": [
+          2,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

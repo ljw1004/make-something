@@ -1,0 +1,114 @@
+[
+  {
+    "step": 1,
+    "reason": "Im- means not, so impartial fits judging without taking sides.",
+    "choice": 1,
+    "expectation": "I expect impartial to complete the fairness goal and perhaps explain the negative prefix.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Bisect also matches a current goal, but impartial fits the chapter’s focus."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Impartial completed the fairness goal, and the new goal points to advocate.",
+    "reaction": "The different spellings of the negative prefix are useful, though their spelling changes aren't explained.",
+    "step": 2,
+    "reason": "Advocate matches speaking up for a cause, as shown earlier.",
+    "choice": 2,
+    "expectation": "I expect advocate to complete the new goal, possibly with an explanation of ad-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Bisect matches the other goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Advocate completed the goal, but the result did not explain ad-. The new goal points to transport.",
+    "reaction": "The missing explanation for ad- leaves its role unclear.",
+    "step": 3,
+    "reason": "Transport matches carrying goods or people, and port was explained as carry.",
+    "choice": 3,
+    "expectation": "I expect transport to complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Bisect also matches an existing goal, but transport addresses the new one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transport completed the carrying goal; bisect still matches the other goal.",
+    "reaction": "The previously explained roots made transport straightforward.",
+    "step": 4,
+    "reason": "Bi- means two and sect means cut, matching the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect bisect to complete the goal of cutting into two equal parts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bisect completed the cutting goal and revealed a goal about shipping goods out of a country.",
+    "reaction": "The previously explained roots made bisect straightforward.",
+    "step": 5,
+    "reason": "Ex- means out and port means carry, so export fits the new goal.",
+    "choice": 1,
+    "expectation": "I expect export to complete the shipping goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Export completed the shipping goal and revealed a goal that matches transient.",
+    "reaction": "The meaning of trans- is familiar, but how ient contributes to transient remains unclear.",
+    "step": 6,
+    "reason": "Transient was previously defined as lasting only a short time, and it is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect transient to complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transient completed the final goal, but the role of ient remains unexplained.",
+    "reaction": "The answer was familiar from an earlier example, though its connection to passing through was not obvious.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Bisect made sense: bi- means two and sect means cut, matching the goal of cutting into equal parts.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Advocate matched its goal, but the result did not explain what ad- contributes.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The negative in- prefix has several spellings, including im-, although the spelling changes were not explained.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Transient was the only offered combination and had been defined earlier, but ient and its connection to the goal remained unclear.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue to see more root connections, especially when they make goals as clear as bi- plus sect and ex- plus port.",
+        "steps": [
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

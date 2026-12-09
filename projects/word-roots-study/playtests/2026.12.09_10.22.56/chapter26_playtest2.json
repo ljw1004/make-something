@@ -1,0 +1,122 @@
+[
+  {
+    "step": 1,
+    "reason": "Hyperactive matches the clue for unusual activity, and the two visible parts form it.",
+    "choice": {
+      "combine": "hyper-",
+      "with": "active"
+    },
+    "expectation": "This should create hyperactive and complete the activity goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hyperactive completed the first goal and revealed a clue for hypothermia.",
+    "reaction": "The contrast between hyper- and low temperature is useful.",
+    "step": 2,
+    "reason": "Hypo- and thermia form hypothermia, which matches the new clue.",
+    "choice": {
+      "combine": "hypo-",
+      "with": "thermia"
+    },
+    "expectation": "This should create hypothermia and complete the low-temperature goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hypothermia completed the low-temperature goal and revealed a clue for an instrument.",
+    "reaction": "The hyper- and hypo- contrast is clear, though thermia itself remains unexplained.",
+    "step": 3,
+    "reason": "Micro- and scope form microscope, the instrument described.",
+    "choice": {
+      "combine": "micro-",
+      "with": "scope"
+    },
+    "expectation": "This should create microscope and complete the instrument goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Microscope completed the instrument goal; micro- means small, though scope is not explained here.",
+    "reaction": "The familiar word made the clue straightforward.",
+    "step": 4,
+    "reason": "Sub- means below, and script refers to writing, matching the remaining clue.",
+    "choice": {
+      "combine": "sub-",
+      "with": "script"
+    },
+    "expectation": "This should create subscript and complete the character-below-the-line goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subscript completed the writing clue and revealed the submarine clue.",
+    "reaction": "The H₂O example makes the position clear.",
+    "step": 5,
+    "reason": "Sub- means under and marine relates to the sea; the history identifies submarine as a vessel beneath the waves.",
+    "choice": {
+      "combine": "sub-",
+      "with": "marine"
+    },
+    "expectation": "This should create submarine and complete the vessel goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Submarine completed the vessel goal and revealed a clue for subterranean.",
+    "reaction": "The repeated sub- pattern makes the connection clear.",
+    "step": 6,
+    "reason": "Sub- means under, and terranean relates to land; the earlier chapter identified subterranean as beneath the ground.",
+    "choice": {
+      "combine": "sub-",
+      "with": "terranean"
+    },
+    "expectation": "This should create subterranean and complete the underground goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subterranean completed the underground goal and the chapter.",
+    "reaction": "The repeated sub- pattern made the final connection straightforward.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Subscript was most useful: the H₂O example showed how a word part connects to a notation used in science.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Submarine and subterranean felt repetitive because both reused sub- and had already been introduced in the checkpoint.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The contrast between hyper- and hypo- clarified how prefixes can describe opposite extremes.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Hypothermia and microscope matched familiar clues, but thermia and scope were not explained in the visible results, leaving part of each connection unclear.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more useful word-part connections, though I would want harder challenges: hyperactive and microscope felt easy, while subscript was appropriately demanding and informative. None felt too hard, although unexplained parts made hypothermia less satisfying.",
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

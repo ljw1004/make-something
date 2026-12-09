@@ -1,0 +1,119 @@
+[
+  {
+    "step": 1,
+    "reason": "Ami and -able form amiable, which fits the friendly clue.",
+    "choice": {
+      "combine": "ami",
+      "with": "-able"
+    },
+    "expectation": "This should create amiable and complete the friendly goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amiable completed the friendly clue, and the new goal points to sympathy.",
+    "reaction": "The connection between amiable and amicable is useful.",
+    "step": 2,
+    "reason": "Sym- and pathy form sympathy, which matches concern for someone else's troubles.",
+    "choice": {
+      "combine": "sym-",
+      "with": "pathy"
+    },
+    "expectation": "This should create sympathy and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sympathy completed the concern clue; the new clue points to xenophobia. The result explained path, but not sym-.",
+    "reaction": "The connection between path and feeling is useful.",
+    "step": 3,
+    "reason": "Xeno and phobia form xenophobia, which fits the new clue, though xeno has not yet been explained.",
+    "choice": {
+      "combine": "xeno",
+      "with": "phobia"
+    },
+    "expectation": "This should create xenophobia and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Xenophobia completed the clue; phob means fear, but xeno remains unexplained.",
+    "reaction": "The distinction between fear and hostility is worth noticing.",
+    "step": 4,
+    "reason": "Adding in- (not) to audible should make inaudible, matching the remaining clue.",
+    "choice": {
+      "combine": "in- (not)",
+      "with": "audible"
+    },
+    "expectation": "This should create inaudible and complete the too-faint-to-hear goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Inaudible completed the hearing clue; the new goal points to intact.",
+    "reaction": "The negative prefix made that connection straightforward.",
+    "step": 5,
+    "reason": "In- and tact form intact, which matches the new clue and the earlier touch-root example.",
+    "choice": {
+      "combine": "in- (not)",
+      "with": "tact"
+    },
+    "expectation": "This should create intact and complete the goal, although the meaning of in- in intact is not clear from the tile's gloss.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Intact completed the goal, and its explanation clarified that in- means “not” here. The new clue points to intangible.",
+    "reaction": "The untouched-seal example makes the connection clearer.",
+    "step": 6,
+    "reason": "In- (not) and tangible form intangible, matching something real that cannot be touched.",
+    "choice": {
+      "combine": "in- (not)",
+      "with": "tangible"
+    },
+    "expectation": "This should create intangible and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Intangible completed the final goal, and all chapter goals are complete.",
+    "reaction": "The negative prefix made the last combination straightforward.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Intact was worthwhile: the untouched-seal example explained how “not” and “touched” connect to its meaning. It was appropriately demanding compared with the more obvious inaudible.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Inaudible and intangible felt a little repetitive and easy once the negative prefix was clear, though they reinforced it.",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The intact explanation made the idea of a seal being “untouched” click; I had been unsure how the prefix fit.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Xenophobia was harder to infer because xeno was not explained, and sympathy explained path but not sym-. I could recognize the words, but those parts remained unclear.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. The intact explanation made a familiar word more understandable, and I would like to see more connections explained that clearly.",
+        "steps": [
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

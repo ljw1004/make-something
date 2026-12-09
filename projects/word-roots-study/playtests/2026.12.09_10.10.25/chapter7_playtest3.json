@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "The clue points to rupture, which fits rupt and -ure.",
+    "choice": {
+      "combine": "rupt",
+      "with": "-ure"
+    },
+    "expectation": "The parts should form rupture and complete the break clue.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupt means break, and the new clue points to dissect.",
+    "reaction": "The connection between rupture and disrupt is useful.",
+    "step": 2,
+    "reason": "Dissect means to cut apart a specimen, so dis- and sect fit the new clue.",
+    "choice": {
+      "combine": "dis-",
+      "with": "sect"
+    },
+    "expectation": "The parts should form dissect and complete the specimen clue.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "compile",
+          "with": "-ation"
+        },
+        "reason": "Compilation also matches an active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sect means cut, and the new ice clue points to defrost.",
+    "reaction": "Bisect makes the root easier to remember.",
+    "step": 3,
+    "reason": "De- and frost form defrost, matching the new goal.",
+    "choice": {
+      "combine": "de-",
+      "with": "frost"
+    },
+    "expectation": "The parts should form defrost and complete the ice clue.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "compile",
+          "with": "-ation"
+        },
+        "reason": "Compilation matches the other active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Defrost completed the ice goal, and de- can mean undo or away.",
+    "reaction": "Defrost makes the prefix clear, though its connection to debunk is less obvious.",
+    "step": 4,
+    "reason": "Compilation matches the remaining collection clue and appeared in the earlier chapter.",
+    "choice": {
+      "combine": "compile",
+      "with": "-ation"
+    },
+    "expectation": "The parts should form compilation and complete the collection goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compilation completed the collection goal; the new signal clue points to amplify.",
+    "reaction": "The new clue recalls amplify from Chapter 6.",
+    "step": 5,
+    "reason": "Amplify means to increase strength or volume, matching the clue.",
+    "choice": {
+      "combine": "ampl",
+      "with": "-ify"
+    },
+    "expectation": "The parts should form amplify and complete the signal goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal goal and the chapter.",
+    "reaction": "The earlier example made the final match straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was worthwhile: learning that sect means cut helped connect it to bisect.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Defrost felt too easy because the clue and pieces made the answer obvious.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Rupture and disrupt sharing a part meaning break was a useful connection.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "The connection between de- and debunk remained unclear, even though defrost illustrated the prefix. Compilation was appropriately demanding but easier because Chapter 6 had already supplied it.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root connections like sect and bisect, though I would hope for less familiar challenges. None of this chapter's goals felt too hard.",
+        "steps": [
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

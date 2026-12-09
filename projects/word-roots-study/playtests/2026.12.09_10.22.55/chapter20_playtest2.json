@@ -1,0 +1,132 @@
+[
+  {
+    "step": 1,
+    "reason": "Derm + -al looks like it could make a word about skin, matching the first goal, although derm has not yet been explained.",
+    "choice": 1,
+    "expectation": "I expect dermatological meaning or a related word meaning having to do with skin; the exact form is uncertain.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Vit relates to life from the earlier chapter and could match the other goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dermal completed the skin goal, and derm is now explained as meaning skin. The new goal is someone who treats teeth.",
+    "reaction": "The connection to dermatology makes derm easier to remember.",
+    "step": 2,
+    "reason": "Dent + -ist looks like dentist, matching the new teeth goal; -ist was previously explained as a person who practices something.",
+    "choice": 2,
+    "expectation": "I expect dentist, someone who treats teeth, and perhaps an explanation of dent.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Vit was explained as life and could match the remaining goal, essential to staying alive."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dent means tooth, and dentist completed the teeth goal. The new goal concerns an animal that eats other animals.",
+    "reaction": "Dental and denture make the root easier to recognize.",
+    "step": 3,
+    "reason": "Carni + vore looks like carnivore, which matches the new goal, though these parts have not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect carnivore, an animal that eats other animals, and possibly an explanation of its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Vit means life and could match the remaining goal about staying alive."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Carnivore completed the animal-eating goal, and carn was explained as flesh; vore remains unexplained.",
+    "reaction": "The flesh connection makes sense, though I still wonder what vore means.",
+    "step": 4,
+    "reason": "Omni- was explained as all, and omniscient was given earlier as knowing everything, matching the new goal.",
+    "choice": 4,
+    "expectation": "I expect omniscient, meaning knowing everything, and perhaps an explanation of scient.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Vit means life and could match the remaining goal about staying alive."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omniscient completed the goal, but scient was not explained.",
+    "reaction": "The familiar example helped, though the word part remains unclear.",
+    "step": 5,
+    "reason": "Vit means life, and vital was previously defined as essential to staying alive, matching the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect vital to complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vital completed the life-related goal and revealed a goal about sight.",
+    "reaction": "The result matched the earlier explanation of vit.",
+    "step": 6,
+    "reason": "Visu + -al looks like visual, and vis was previously explained as relating to sight.",
+    "choice": 1,
+    "expectation": "I expect visual, meaning having to do with sight, to complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Visual completed the sight goal and revealed a goal about an animal that eats plants and animals.",
+    "reaction": "The sight connection was straightforward.",
+    "step": 7,
+    "reason": "Omnivore was previously defined as eating both plants and animals, and this is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect omnivore to complete the new goal; vore itself has not yet been explained.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omnivore completed the final goal, but vore still was not explicitly explained.",
+    "reaction": "The familiar word made the last combination straightforward.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dermal and dentist connected new roots to familiar words: derm means skin and dent means tooth. Their goals were clear.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Omniscient matched a previously given definition, but scient was not explained, so the word part remained uncertain.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Carn means flesh, which made carnivore more understandable, though vore was left unexplained.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No combination felt purposeless, but knowing omnivore's definition did more work than understanding vore.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would probably continue: the familiar examples helped make roots useful, though I would want clearer explanations of every part.",
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

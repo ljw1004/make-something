@@ -1,0 +1,131 @@
+[
+  {
+    "step": 1,
+    "reason": "Mort + -al looks like mortal, which matches the goal of being subject to death.",
+    "choice": 1,
+    "expectation": "I expect to make mortal and complete that goal; I’m unsure whether the result will explain mort.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Misnomer also matches a current goal, but I chose mortal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Mortal completed the goal and explained mort as death; renovate now matches the new goal.",
+    "reaction": "The connection between mortal and mortality makes sense.",
+    "step": 2,
+    "reason": "Re- + novate makes renovate, matching the goal of making an old room like new.",
+    "choice": 2,
+    "expectation": "I expect renovate to complete that goal; nov was explained earlier as meaning new.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Misnomer matches the other current goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Renovate completed the goal and revealed a clue for reflect.",
+    "reaction": "The connection between nov and making something new again is clear.",
+    "step": 3,
+    "reason": "Re- + flect makes reflect, matching the new light clue.",
+    "choice": 3,
+    "expectation": "I expect reflect to complete the goal; flex was previously explained as bend.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Misnomer also matches an outstanding goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Reflect completed the light goal and showed how turning back connects its physical and thinking meanings. The new clue points to abstain.",
+    "reaction": "The mirror and thought comparison makes the connection clear.",
+    "step": 4,
+    "reason": "Abs- + tain makes abstain, matching the new goal.",
+    "choice": 4,
+    "expectation": "I expect abstain to complete the goal; tain was previously explained as hold.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Misnomer matches the other outstanding goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abstain completed the goal and explained abs- as away and tain as hold.",
+    "reaction": "Holding yourself back makes the voting clue clear.",
+    "step": 5,
+    "reason": "Mis- + nomer makes misnomer, matching the remaining name clue.",
+    "choice": 1,
+    "expectation": "I expect misnomer to complete the goal for a misleading name.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Misnomer completed the name clue, and the new goal points to retain.",
+    "reaction": "The starfish example makes a misleading name easy to understand.",
+    "step": 6,
+    "reason": "Re- + tain makes retain, meaning to keep possession.",
+    "choice": 1,
+    "expectation": "I expect retain to complete the goal; tain means hold.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Retain completed the possession goal and revealed a clue for numeral.",
+    "reaction": "The connection to tain meaning hold makes sense.",
+    "step": 7,
+    "reason": "Numer + -al is the only available combination and makes numeral, matching the new goal.",
+    "choice": 1,
+    "expectation": "I expect numeral to complete the goal; numer was explained earlier as meaning number.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Numeral completed the number-symbol goal and finished the chapter.",
+    "reaction": "The numer connection was clear, though it was the only combination left.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Reflect linked re- (back) and flect (bend) to both a mirror and thinking back, making both meanings easier to remember.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Retain was straightforward after tain had just been explained, but its result added no further explanation.",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The starfish example made misnomer concrete and explained nomer as naming.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Renovate matched the clue and the earlier meaning of nov, but the result did not explain how the full word fits together. None of the goals felt purposeless.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "Maybe: the root explanations and examples helped with unfamiliar vocabulary, though the offered combinations made some choices predictable.",
+        "steps": [
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

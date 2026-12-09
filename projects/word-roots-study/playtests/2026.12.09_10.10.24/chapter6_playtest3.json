@@ -1,0 +1,102 @@
+[
+  {
+    "step": 1,
+    "reason": "Unyielding matches the goal and was explained earlier.",
+    "choice": 2,
+    "expectation": "I expect un- and yielding to form unyielding and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Rectify may match putting a mistake right, but unyielding is already explained."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unyielding completed its goal and revealed a clue for unfounded.",
+    "reaction": "The new clue makes the next choice clear.",
+    "step": 2,
+    "reason": "Unfounded means unsupported by evidence, matching the new goal.",
+    "choice": 3,
+    "expectation": "I expect unfounded to complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Rectify also appears to match the remaining original goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfounded completed the evidence clue; putting a mistake right remains.",
+    "reaction": "The result matched the clue.",
+    "step": 3,
+    "reason": "Rectify means to put a mistake right, though the meaning of rect and -ify has not yet been explained.",
+    "choice": 1,
+    "expectation": "I expect rect and -ify to form rectify and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rectify completed the goal, and -ify was explained as “make or become”; the new clue points to elation.",
+    "reaction": "The suffix explanation helps, though rect itself remains unexplained.",
+    "step": 4,
+    "reason": "Elate plus -ion appears to form elation, matching the new goal.",
+    "choice": 1,
+    "expectation": "I expect elation to complete the excitement clue, possibly with an explanation of -ion.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Elation completed the clue, and the result explained -tion as an act or its result. The new clue points to soloist.",
+    "reaction": "The suffix explanation helps, though elate itself was not explained.",
+    "step": 5,
+    "reason": "Soloist matches a performer with a passage to herself and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect soloist to complete the performer goal, possibly with an explanation of -ist.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Soloist completed the final goal, and -ist was explained as a person who practices something.",
+    "reaction": "The performer clue made sense, though optimistic was a confusing example of -ist.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Rectify was most worthwhile: the clue matched a useful word, and -ify was explained as “make or become.”",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Unyielding and unfounded felt straightforward and repetitive because both used the already familiar un- prefix.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The elation result explained -tion as an act or its result, though the meaning of elate itself remained unexplained.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The goal for rectify made sense, but rect was not explained. The -ist explanation fits soloist and novelist, while optimistic is less clearly a person who practices something.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more vocabulary practice, though the compatible-choice menu made these matches fairly predictable.",
+        "steps": [
+          1,
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

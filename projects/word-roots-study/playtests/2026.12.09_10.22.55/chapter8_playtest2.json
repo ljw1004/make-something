@@ -1,0 +1,120 @@
+[
+  {
+    "step": 1,
+    "reason": "Bilingual fits the two-language goal; I recognize bi- as two, though lingual hasn't been explained yet.",
+    "choice": 1,
+    "expectation": "I expect bilingual to complete the language goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Debunk also matches a goal, but I chose the language clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bilingual completed the language goal and confirmed bi- means two; lingual itself remains unexplained.",
+    "reaction": "The bicycle and bisect examples make bi- easy to recognize.",
+    "step": 2,
+    "reason": "Semi- plus circle matches the new half-circle goal.",
+    "choice": 2,
+    "expectation": "I expect semicircle to complete the goal and perhaps explain semi-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Debunk matches the other goal, but the new circle clue is straightforward."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Semicircle completed the half-circle goal and explained semi- as half or partly.",
+    "reaction": "The semisweet example makes the partial meaning clear, though semifinal is less obviously a half.",
+    "step": 3,
+    "reason": "Octagon is the familiar name for an eight-sided figure, matching the new goal.",
+    "choice": 3,
+    "expectation": "I expect octagon to complete the goal and perhaps explain octa and gon.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Debunk also matches an active goal, but I chose to follow the shape clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Octagon completed the shape goal and explained oct as eight, but gon remains unexplained.",
+    "reaction": "Octopus is a useful example of eight; I am still unsure what gon means.",
+    "step": 4,
+    "reason": "Debunk matches the remaining goal of showing a claim is false, as explained in the earlier chapter.",
+    "choice": 1,
+    "expectation": "I expect debunk to complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Debunk completed its goal and revealed a coded-message goal.",
+    "reaction": "The new clue makes decipher a familiar next step, though cipher has not been explained.",
+    "step": 5,
+    "reason": "Decipher means working out a coded message, matching the new goal.",
+    "choice": 1,
+    "expectation": "I expect decipher to complete the coded-message goal and perhaps explain cipher.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Decipher completed the coded-message goal, but cipher was not explained; the new goal suggests deviate.",
+    "reaction": "The route clue makes deviate recognizable, though viate remains unexplained.",
+    "step": 6,
+    "reason": "Deviate matches turning aside from a route and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect deviate to complete the route goal, though I am unsure whether its parts will be explained.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Deviate completed the route goal and the chapter, but viate was not explained.",
+    "reaction": "The familiar word fit the clue, though its parts remained unclear.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Bilingual and octagon connected bi- with two and oct with eight through familiar examples; both goals made sense.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Decipher and deviate fit their goals, but cipher and viate were left unexplained, limiting their value as word-part practice.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Semi- means half or partly; semisweet illustrated partly clearly, but semifinal was a less obvious example of half.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Octagon matched the eight-sided shape, but the result explained oct, not gon; lingual was also left unexplained in bilingual.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more familiar examples of roots, provided later chapters explain more of the less familiar pieces.",
+        "steps": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

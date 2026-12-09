@@ -1,0 +1,163 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal describes promoting someone, and pro- plus mote forms promote.",
+    "choice": {
+      "combine": "pro-",
+      "with": "mote"
+    },
+    "expectation": "This should create promote and complete the higher-rank goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Promote completed the rank goal and revealed a goal about writing together.",
+    "reaction": "The forward sense of pro- helps explain promote.",
+    "step": 2,
+    "reason": "Co-author means to write a book with someone else.",
+    "choice": {
+      "combine": "co-",
+      "with": "author"
+    },
+    "expectation": "This should create coauthor and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Coauthor completed the writing-together goal and revealed a goal about the tide moving back.",
+    "reaction": "The shared meaning of co-, com- and con- is useful.",
+    "step": 3,
+    "reason": "Replenish was defined in Chapter 5 as filling up a supply that has run low.",
+    "choice": {
+      "combine": "re-",
+      "with": "plenish"
+    },
+    "expectation": "This should create replenish and complete the supply goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "cede"
+        },
+        "reason": "Recede also appears to match the new tide goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Replenish completed the supply goal and revealed a goal about taking back permission.",
+    "reaction": "The earlier definition made that match straightforward.",
+    "step": 4,
+    "reason": "Recede means to move back, as the tide does; re- and cede appear to form it.",
+    "choice": {
+      "combine": "re-",
+      "with": "cede"
+    },
+    "expectation": "This should create recede and complete the tide goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "voke"
+        },
+        "reason": "Revoke also seems to match the new permission goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Recede completed the tide goal; ced means “go or yield,” and a goal about sending money appeared.",
+    "reaction": "The connection to unprecedented is not obvious from the explanation.",
+    "step": 5,
+    "reason": "Revoke means to officially take back permission.",
+    "choice": {
+      "combine": "re-",
+      "with": "voke"
+    },
+    "expectation": "This should create revoke and complete the permission goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "mit"
+        },
+        "reason": "Remit appears to match sending money owed."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Revoke completed the permission goal and revealed a goal about sending a signal.",
+    "reaction": "The match was straightforward, though the connection between voke and taking back permission remains unexplained.",
+    "step": 6,
+    "reason": "Chapter 10 defined transmit as sending a signal from one place to another.",
+    "choice": {
+      "combine": "trans-",
+      "with": "mit"
+    },
+    "expectation": "This should create transmit and complete the signal goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "mit"
+        },
+        "reason": "Remit also appears to match the goal of sending money owed."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transmit completed the signal goal, leaving the goal of sending money owed.",
+    "reaction": "The earlier definition made transmit straightforward.",
+    "step": 7,
+    "reason": "Remit can mean to send money owed, and re- plus mit forms it.",
+    "choice": {
+      "combine": "re-",
+      "with": "mit"
+    },
+    "expectation": "This should create remit and complete the money goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Remit completed the money goal and finished the chapter.",
+    "reaction": "The final match was satisfying, though remit was less familiar than the earlier words.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Recede was appropriately demanding: the tide clue led to a useful explanation of ced as “go or yield.”",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Transmit felt too easy because Chapter 10 had already defined it, though the repetition reinforced the word.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The recede result linked ced to unprecedented, but did not explain how “go or yield” connects to that word.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Revoke matched the permission clue, but the material did not explain how voke, previously introduced as “call,” connects to taking permission back.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter for the less familiar word connections, though I would want clearer explanations of difficult links like unprecedented and revoke.",
+        "steps": [
+          4,
+          5,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,119 @@
+[
+  {
+    "step": 1,
+    "reason": "Un- reverses folding, matching the clue about opening a sheet.",
+    "choice": {
+      "combine": "un-",
+      "with": "fold"
+    },
+    "expectation": "This should make unfold and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the first goal and revealed a clue about running a recording backward.",
+    "reaction": "The reversal worked as expected.",
+    "step": 2,
+    "reason": "Re- plus wind makes rewind, matching the new clue.",
+    "choice": {
+      "combine": "re-",
+      "with": "wind"
+    },
+    "expectation": "This should make rewind and complete the recording goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed the recording goal and revealed a clue about differing opinions.",
+    "reaction": "The result matched the clue as expected.",
+    "step": 3,
+    "reason": "Dis- plus agree makes disagree, matching the new goal.",
+    "choice": {
+      "combine": "dis-",
+      "with": "agree"
+    },
+    "expectation": "This should make disagree and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed the differing-opinions goal; the momentous clue remains.",
+    "reaction": "The result was predictable.",
+    "step": 4,
+    "reason": "The earlier chapter defined momentous as important enough to change the course of events.",
+    "choice": {
+      "combine": "moment",
+      "with": "-ous"
+    },
+    "expectation": "This should make momentous and complete that goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed its goal and revealed a clue about intense enthusiasm.",
+    "reaction": "The familiar definition made that match straightforward.",
+    "step": 5,
+    "reason": "Zealous means intensely enthusiastic, and -ous is still available.",
+    "choice": {
+      "combine": "zeal",
+      "with": "-ous"
+    },
+    "expectation": "This should make zealous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal and revealed a clue about a warning of something bad.",
+    "reaction": "The new clue points naturally to ominous.",
+    "step": 6,
+    "reason": "Omen suggests a sign of what is coming; adding -ous should form ominous, with a spelling change.",
+    "choice": {
+      "combine": "omen",
+      "with": "-ous"
+    },
+    "expectation": "This should make ominous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ominous completed the final goal and the chapter.",
+    "reaction": "The spelling change from omen to ominous was a satisfying final match.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Making ominous was appropriately demanding: recognizing omen helped, but the spelling change required more thought than the earlier prefix matches.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Unfold and disagree felt too easy because the familiar prefixes and clues made the answers immediate.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The re- explanation includes both “again” and “back,” clarifying why it works in rewind.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, though the material did not explain why omen changes spelling to ominous; an eighth grader might find that connection unclear.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more spelling changes and less familiar vocabulary, though the straightforward prefix matches alone were not very challenging.",
+        "steps": [
+          1,
+          3,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "step": 1,
+    "reason": "Aquarium fits the water-animal tank goal and may explain the water word part.",
+    "choice": 1,
+    "expectation": "I expect aqu and -arium to form aquarium; I’m not sure what -arium means on its own.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Amicable fits the other goal, but I’ll start with the tank."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Aquarium completed the tank goal and showed aqua means water; the meaning of -arium remains unexplained.",
+    "reaction": "The connection to aquatic and aqueduct makes sense.",
+    "step": 2,
+    "reason": "Marine fits the new sea-related goal.",
+    "choice": 2,
+    "expectation": "I expect mar and -ine to form marine and possibly explain the sea-related root.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Amicable fits the other goal, but marine follows the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Marine completed the sea goal and explained mar as sea; the new clue points to terrain.",
+    "reaction": "Mariner and submarine make the root connection clear.",
+    "step": 3,
+    "reason": "Terrain fits the new clue about the surface of land.",
+    "choice": 3,
+    "expectation": "I expect terr and -ain to form terrain and possibly explain the land-related root; -ain is unclear.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Amicable fits the remaining friendship goal, but terrain follows the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Terrain completed the land goal and explained terr as earth or land; -ain remains unexplained.",
+    "reaction": "Subterranean makes the root connection clear.",
+    "step": 4,
+    "reason": "Amicable fits the remaining goal about being friendly during a disagreement.",
+    "choice": 1,
+    "expectation": "I expect amic and -able to form amicable and complete that goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amicable completed the friendship goal; the new clue points to impede.",
+    "reaction": "The clue makes sense, though how “into” and “foot” produce impede is unclear.",
+    "step": 5,
+    "reason": "Impede fits the new goal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect im- and pede to form impede and complete the goal; I’m unsure how the parts explain its meaning.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Impede completed the final goal, but the connection between “into,” “foot,” and blocking progress remains unexplained.",
+    "reaction": "The goal makes sense, though the word-part connection is puzzling.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building aquarium, marine, and terrain connected clear goals to aqua (water), mar (sea), and terr (land), with helpful examples.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Amicable completed a familiar friendship goal but added no new explanation; amic had already been linked to friendship in the supplied history.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Subterranean made the connection between terr and land especially clear.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Impede fits the clue, but im- (into) plus pede (foot) did not clearly explain getting in the way. The meanings of -arium and -ain also remained unexplained.",
+        "steps": [
+          1,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes; the water, sea, and land roots were useful, though I would hope for clearer explanations of connections like impede.",
+        "steps": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

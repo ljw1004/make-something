@@ -1,0 +1,126 @@
+[
+  {
+    "step": 1,
+    "reason": "Homo- + phone appears to make homophone, matching the pear-and-pair clue.",
+    "choice": 1,
+    "expectation": "I expect homophone to complete the same-sounding word goal; the result may explain its parts.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Monochrome matches the other goal and uses previously explained parts, but I chose the new word first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Homophone completed the sound-alike goal and explained homo- as “same”; phone itself remains unexplained.",
+    "reaction": "The pear and pair example makes the meaning clear.",
+    "step": 2,
+    "reason": "Monochrome matches the other current goal, using mono- for one and chrom for color from earlier chapters.",
+    "choice": 1,
+    "expectation": "I expect monochrome to complete the one-color goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Heterodox may match the new beliefs goal, but its parts have not yet been explained."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Monochrome completed the one-color goal and revealed a sound-device goal.",
+    "reaction": "The previously explained parts made monochrome straightforward.",
+    "step": 3,
+    "reason": "Micro- + phone makes microphone, which matches the new sound-device clue.",
+    "choice": 2,
+    "expectation": "I expect microphone to complete the sound-device goal, though how micro- relates to the device is not yet clear.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Heterodox appears to match the beliefs goal, but its parts remain unexplained."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Microphone completed the sound-device goal; the explanation connects micro- to faint sound and phone to sound.",
+    "reaction": "The historical explanation clears up why a large microphone can have micro- in its name.",
+    "step": 4,
+    "reason": "Poly- + chrome makes polychrome, which was previously given as decorated in many colors.",
+    "choice": 3,
+    "expectation": "I expect polychrome to complete the many-colors goal and perhaps explain poly-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Heterodox appears to fit the beliefs goal, but its parts remain uncertain."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Polychrome completed the many-colors goal, but the result did not explain poly- explicitly.",
+    "reaction": "The earlier example made the match straightforward.",
+    "step": 5,
+    "reason": "Hetero- + dox appears to make heterodox, matching the remaining beliefs goal, though its parts are still unexplained.",
+    "choice": 1,
+    "expectation": "I expect heterodox to complete the beliefs goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Equidistant is recognizable, but no current goal asks for it."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Heterodox completed the beliefs goal and explained hetero- as “different,” though dox remains unexplained. The new goal asks for equal distance.",
+    "reaction": "The different-beliefs connection makes more sense, but dox is still uncertain.",
+    "step": 6,
+    "reason": "Equi- + distant is the only offered combination and makes equidistant, matching the goal.",
+    "choice": 1,
+    "expectation": "I expect equidistant to complete the equal-distance goal and perhaps explain equi-.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Equidistant completed the final goal and explained equi- as “equal.”",
+    "reaction": "The equal-distance and equilateral examples made the root clear.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The microphone explanation was most useful: it explained phone as sound and why micro- refers to faint sounds rather than the device’s size.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Polychrome was straightforward from the earlier example, but its result did not explicitly explain poly-.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that microphone’s micro- relates to picking up faint sounds, not necessarily to a small device.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Heterodox fit the beliefs clue, and hetero- was explained as different, but dox remained unexplained. The compatible menu made the choice possible without explaining the whole word.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would continue to see more explanations like microphone’s; the connections between same, sound, color and equal were useful, although some parts needed clearer clues.",
+        "steps": [
+          1,
+          2,
+          3,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,125 @@
+[
+  {
+    "step": 1,
+    "reason": "The earlier preheat example explained pre- as before, and predict matches the clue.",
+    "choice": {
+      "combine": "pre-",
+      "with": "dict"
+    },
+    "expectation": "This should form predict and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Predict completed the clue, and dict was explained as meaning “say or speak.” The new clue suggests credible, though cred itself has not yet been explained.",
+    "reaction": "The connection between predict and dict is useful.",
+    "step": 2,
+    "reason": "The earlier chapter explicitly defined semifinal as the round before the championship match.",
+    "choice": {
+      "combine": "semi-",
+      "with": "final"
+    },
+    "expectation": "This should form semifinal and complete that goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "cred",
+          "with": "-ible"
+        },
+        "reason": "Credible appears to match the new clue, but its stem has not yet been explained."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Semifinal completed the goal, revealing a clue for octopus.",
+    "reaction": "The repeated example made that straightforward.",
+    "step": 3,
+    "reason": "The earlier chapter identified octopus as a sea animal with eight arms.",
+    "choice": {
+      "combine": "octo",
+      "with": "pus"
+    },
+    "expectation": "This should form octopus and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "cred",
+          "with": "-ible"
+        },
+        "reason": "Credible also appears to match the remaining clue, although cred has not yet been explained."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Octopus completed the eight-armed animal goal, leaving the believable clue.",
+    "reaction": "The earlier example made that connection straightforward.",
+    "step": 4,
+    "reason": "Credible fits the clue, and cred plus -ible appears to form it, although cred has not yet been explained.",
+    "choice": {
+      "combine": "cred",
+      "with": "-ible"
+    },
+    "expectation": "This should form credible and complete the believable clue.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Credible completed the clue and explained cred as “believe or trust.” The new clue suggests vocal.",
+    "reaction": "The explanation makes the connection to credible clearer.",
+    "step": 5,
+    "reason": "Voc and -al appear to form vocal, meaning spoken or produced by the voice, though voc has not yet been explained.",
+    "choice": {
+      "combine": "voc",
+      "with": "-al"
+    },
+    "expectation": "This should form vocal and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vocal completed the final goal, and voc was explained as “call.” All goals are complete.",
+    "reaction": "The connection between vocal and vocation was useful.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Forming credible was worthwhile: the clue was a reasonable vocabulary challenge, and the result explained cred as “believe or trust.”",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Semifinal and octopus felt too easy because the checkpoint had already supplied both words and their meanings.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The connection between voc, vocal and vocation was helpful; voc had not been explained before the final combination.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, but cred and voc were unexplained before their combinations, so recognizing credible and vocal depended on knowing the words. Abdicate’s connection to dict also remained unclear.",
+        "steps": [
+          1,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue to learn more word connections, especially if later clues are as demanding as credible rather than repeated examples. Nothing in this chapter felt too hard, though unexplained stems made some answers less instructive before combining.",
+        "steps": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

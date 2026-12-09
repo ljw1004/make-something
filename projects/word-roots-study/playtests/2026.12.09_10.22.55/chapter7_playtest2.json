@@ -1,0 +1,106 @@
+[
+  {
+    "step": 1,
+    "reason": "Rupture matches the goal of a tear or break, so it seems like a useful place to start.",
+    "choice": 1,
+    "expectation": "I expect rupture to complete the break goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Compilation also matches a current goal, but the break connects directly to the chapter introduction."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupt means break, and the new goal points to dissect.",
+    "reaction": "The link between rupture and disrupt makes sense; the ending -ure remains unexplained.",
+    "step": 2,
+    "reason": "Dissect fits cutting apart a specimen, and dis- was explained as apart.",
+    "choice": 2,
+    "expectation": "I expect dissect to complete the new goal, perhaps explaining sect.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compilation matches the other goal, but dissect addresses the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sect means cut, which explains dissect and bisect; the new goal points to defrost.",
+    "reaction": "The connection between dissect and bisect is clear, though sector is less obvious.",
+    "step": 3,
+    "reason": "Defrost matches removing a layer of ice.",
+    "choice": 3,
+    "expectation": "I expect defrost to complete the ice-removal goal and perhaps explain de-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compilation also matches an active goal, but defrost addresses the new one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "De- can mean undo or away, which makes defrost clearer; compilation remains an active goal.",
+    "reaction": "Defrost makes sense, though the link between de- and debunk is less obvious.",
+    "step": 4,
+    "reason": "Compilation matches the goal of a collection assembled from several sources.",
+    "choice": 1,
+    "expectation": "I expect compilation to complete that goal, with a spelling change when the ending joins compile.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compilation completed the collection goal, and the new goal points to amplify.",
+    "reaction": "The spelling change makes sense, though compile's parts weren't explained.",
+    "step": 5,
+    "reason": "Amplify matches increasing a signal's strength or volume, and it's the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect amplify to complete the signal goal; -ify means make or become.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal goal and the chapter; -ify means make or become.",
+    "reaction": "The goal was clear, though ampl itself wasn't explained.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was most worthwhile: sect means cut, and the earlier explanation of dis- as apart makes the specimen goal and bisect easier to understand.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Compilation was less informative: the collection goal and spelling change made sense, but compile's parts weren't explained.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Rupt meaning break connected rupture with disrupt; the connection to abrupt was less immediate.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, but -ure in rupture and the connection between de- and debunk remained unclear.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "continue": {
+        "text": "I might continue to learn more roots: rupt, sect and de- were useful, though some examples needed clearer explanations.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

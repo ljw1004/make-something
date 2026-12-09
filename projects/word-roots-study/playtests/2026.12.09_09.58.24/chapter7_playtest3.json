@@ -1,0 +1,161 @@
+[
+  {
+    "step": 1,
+    "reason": "Bi- suggests two, and bilingual means able to use two languages.",
+    "choice": {
+      "combine": "bi-",
+      "with": "lingual"
+    },
+    "expectation": "This should form bilingual and complete the language goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bilingual completed the language goal and revealed a clue for semicircle.",
+    "reaction": "The two-language connection was straightforward.",
+    "step": 2,
+    "reason": "A semicircle is half a circle, matching the new goal.",
+    "choice": {
+      "combine": "semi-",
+      "with": "circle"
+    },
+    "expectation": "This should form semicircle and complete the half-disk goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Semicircle completed the half-disk goal and revealed a clue for an eight-sided figure.",
+    "reaction": "The half-circle connection was straightforward.",
+    "step": 3,
+    "reason": "Octagon is an eight-sided figure, so octa and gon fit the new clue.",
+    "choice": {
+      "combine": "octa",
+      "with": "gon"
+    },
+    "expectation": "This should form octagon and complete the eight-sided figure goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Octagon completed the eight-sided figure goal and revealed a clue for debunk.",
+    "reaction": "The shape clue was straightforward; the result explains oct but not gon.",
+    "step": 4,
+    "reason": "The earlier chapter defined debunk as showing that a widely repeated claim is false.",
+    "choice": {
+      "combine": "de-",
+      "with": "bunk"
+    },
+    "expectation": "This should form debunk and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Debunk completed the false-claim goal and revealed a clue for decipher.",
+    "reaction": "The earlier example made debunk easy to recognize.",
+    "step": 5,
+    "reason": "Decipher means to work out a coded message, so de- and cipher fit the clue.",
+    "choice": {
+      "combine": "de-",
+      "with": "cipher"
+    },
+    "expectation": "This should form decipher and complete the coded-message goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Decipher completed the coded-message goal; the route clue remains.",
+    "reaction": "The word was recognizable, though the result did not explain cipher.",
+    "step": 6,
+    "reason": "Deviate means to turn aside from a route, so de- and viate fit the remaining clue.",
+    "choice": {
+      "combine": "de-",
+      "with": "viate"
+    },
+    "expectation": "This should form deviate and complete the route goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Deviate completed the route goal and revealed a clue for derail.",
+    "reaction": "The word was recognizable, though viate remains unexplained.",
+    "step": 7,
+    "reason": "Derail means to cause a train to leave its tracks.",
+    "choice": {
+      "combine": "de-",
+      "with": "rail"
+    },
+    "expectation": "This should form derail and complete the train goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Derail completed the train goal and revealed a clue for careful.",
+    "reaction": "The train connection was straightforward.",
+    "step": 8,
+    "reason": "The earlier material defined careful as taking pains to avoid a mistake.",
+    "choice": {
+      "combine": "care",
+      "with": "-ful"
+    },
+    "expectation": "This should form careful and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Careful completed its goal and revealed the clue for listless.",
+    "reaction": "The earlier example made the new clue familiar.",
+    "step": 9,
+    "reason": "Chapter 2 defined listless as lacking the energy to join in.",
+    "choice": {
+      "combine": "list",
+      "with": "-less"
+    },
+    "expectation": "This should form listless and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Listless completed the final goal, and all chapter goals are complete.",
+    "reaction": "The earlier example made the last clue familiar.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Forming octagon connected a familiar shape to octa, meaning eight; the octopus and octet examples reinforced it.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Careful felt too easy, especially after its definition appeared earlier; the repeated clue added little challenge.",
+        "steps": [
+          8
+        ]
+      },
+      "surprise": {
+        "text": "The octagon explanation covered oct but left gon unexplained. Cipher and viate also remained unexplained in decipher and deviate.",
+        "steps": [
+          3,
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "De- was introduced as “down; away; undo,” but its connection to decipher and deviate was not explained, making those splits feel less clear.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more word-part connections, though I would want clearer explanations of unfamiliar stems. Bilingual and semicircle felt easy; decipher and deviate were more demanding, but not too hard to recognize from their clues.",
+        "steps": [
+          1,
+          2,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

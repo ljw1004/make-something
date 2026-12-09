@@ -1,0 +1,78 @@
+[
+  {
+    "step": 1,
+    "reason": "Trans- means across and port means carry, so they match moving goods or people.",
+    "choice": {
+      "combine": "trans-",
+      "with": "port"
+    },
+    "expectation": "This should create transport and complete the carrying goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transport completed the carrying goal and revealed a signal-sending goal.",
+    "reaction": "The new clue connects another previously introduced root to trans-.",
+    "step": 2,
+    "reason": "The history explained that mit means send and trans- means across, matching transmit.",
+    "choice": {
+      "combine": "trans-",
+      "with": "mit"
+    },
+    "expectation": "This should create transmit and complete the signal-sending goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transmit completed the signal goal and revealed a clue for transient.",
+    "reaction": "The clue recalls an example from the previous chapter.",
+    "step": 3,
+    "reason": "The earlier explanation identified transient as lasting only a short time, and trans- plus ient appears to form it; the part ient itself was not explained.",
+    "choice": {
+      "combine": "trans-",
+      "with": "ient"
+    },
+    "expectation": "This should create transient and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transient completed the goal and revealed a clue about sending money.",
+    "reaction": "The new clue suggests another use for the sending root.",
+    "step": 4,
+    "reason": "Mit means send, and re- can mean back; remit fits the clue about money owed.",
+    "choice": {
+      "combine": "re-",
+      "with": "mit"
+    },
+    "expectation": "This should create remit and complete the money-sending goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Remit completed the money-sending goal, leaving the higher-rank goal.",
+    "reaction": "The familiar sending root worked in a different context.",
+    "step": 5,
+    "reason": "Pro- plus mote forms promote, which means moving someone to a higher rank.",
+    "choice": {
+      "combine": "pro-",
+      "with": "mote"
+    },
+    "expectation": "This should create promote and complete the higher-rank goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Promote completed the rank goal and revealed a clue about writing together.",
+    "reaction": "The new clue points to a familiar compound.",
+    "step": 6,
+    "reason": "Co- plus author forms coauthor, someone who writes a book with another person.",
+    "choice": {
+      "combine": "co-",
+      "with": "author"
+    },
+    "expectation": "This should create coauthor and complete the writing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  }
+]

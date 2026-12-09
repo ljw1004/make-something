@@ -1,0 +1,133 @@
+[
+  {
+    "step": 1,
+    "reason": "Mort plus -al forms mortal, which matches being subject to death.",
+    "choice": {
+      "combine": "mort",
+      "with": "-al"
+    },
+    "expectation": "This should create mortal and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Mortal completed the first goal and revealed a renovation goal; mort means death.",
+    "reaction": "The root explanation makes mortality easier to connect to mortal.",
+    "step": 2,
+    "reason": "Earlier material defined renovate as making an old room like new again.",
+    "choice": {
+      "combine": "re-",
+      "with": "novate"
+    },
+    "expectation": "This should create renovate and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Renovate completed the goal and revealed a reflection goal.",
+    "reaction": "The new clue recalls the earlier explanation of reflect.",
+    "step": 3,
+    "reason": "Earlier material defined reflect as sending light bouncing back from a surface.",
+    "choice": {
+      "combine": "re-",
+      "with": "flect"
+    },
+    "expectation": "This should create reflect and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Reflect completed the light goal and revealed a clue for abstain; the explanation connects bending light back with revisiting thoughts.",
+    "reaction": "The link between the two meanings of reflect is helpful.",
+    "step": 4,
+    "reason": "Earlier material defined abstain as holding back from taking part, matching the new goal.",
+    "choice": {
+      "combine": "abs-",
+      "with": "tain"
+    },
+    "expectation": "This should create abstain and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abstain completed the goal; abs- means away and tain relates to holding back.",
+    "reaction": "The voting example makes the word’s meaning clearer.",
+    "step": 5,
+    "reason": "Misnomer was previously defined as a name that gives the wrong impression, matching the remaining goal.",
+    "choice": {
+      "combine": "mis-",
+      "with": "nomer"
+    },
+    "expectation": "This should create misnomer and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Misnomer completed the naming goal and revealed a clue for retain; its explanation connects nomer with nominate.",
+    "reaction": "The starfish example makes the misleading name easy to understand.",
+    "step": 6,
+    "reason": "Earlier material defined retain as keeping possession of something.",
+    "choice": {
+      "combine": "re-",
+      "with": "tain"
+    },
+    "expectation": "This should create retain and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Retain completed the possession goal and revealed a clue for numeral.",
+    "reaction": "The new clue recalls the earlier example.",
+    "step": 7,
+    "reason": "Earlier material defined numeral as a symbol that stands for a number.",
+    "choice": {
+      "combine": "numer",
+      "with": "-al"
+    },
+    "expectation": "This should create numeral and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Numeral completed the last goal, and all chapter goals are complete.",
+    "reaction": "The familiar definition made the ending straightforward.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Reflect was most worthwhile: the explanation connected light bouncing back with thinking back on a choice.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Numeral felt too easy because its definition had already appeared in the checkpoint history; several other clues also repeated earlier examples.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "Misnomer’s starfish example clarified how a familiar name can give the wrong impression.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Retain’s meaning was available earlier, but how re- plus tain produces “keep possession” was not explained as clearly as abstain’s “hold back.”",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more connections like reflect and misnomer. Abstain felt appropriately demanding, while the repeated numeral clue was easy; nothing here felt too hard.",
+        "steps": [
+          3,
+          4,
+          5,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

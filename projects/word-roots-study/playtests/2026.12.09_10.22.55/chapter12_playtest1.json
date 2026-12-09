@@ -1,0 +1,127 @@
+[
+  {
+    "step": 1,
+    "reason": "The not-prefix and partial appear to match judging without taking sides.",
+    "choice": 1,
+    "expectation": "I expect impartial to complete the fairness goal; partial here means favoring one side.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Bisect also matches an active goal, using the previously explained parts for two and cut."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Impartial completed the fairness goal and revealed a goal about speaking for a cause.",
+    "reaction": "The not-prefix makes sense with partial, though the different prefix spellings could use more explanation.",
+    "step": 2,
+    "reason": "Bi- means two and sect means cut, matching the other active goal.",
+    "choice": 1,
+    "expectation": "I expect bisect to mean cutting into two equal parts and to complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Advocate seems to match the newly revealed goal, but bisect uses two previously explained parts."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bisect completed the cutting goal and revealed a goal about shipping goods out of a country.",
+    "reaction": "The familiar parts made bisect straightforward, though the parts alone don't explain why the halves must be equal.",
+    "step": 3,
+    "reason": "Ex- means out and port means carry, matching the new goal.",
+    "choice": 2,
+    "expectation": "I expect export to complete the shipping goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Advocate also matches an active goal, but export uses two previously explained parts."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Export completed the shipping goal and revealed a goal about passing through or lasting briefly.",
+    "reaction": "Out and carry fit export clearly, though the parts alone don't specify goods for sale.",
+    "step": 4,
+    "reason": "Transient was previously described as lasting only a short time, matching the new goal.",
+    "choice": 3,
+    "expectation": "I expect transient to complete the new goal, though the meaning of ient hasn't been explained.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Advocate also matches an active goal, but transient was explicitly defined earlier."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transient completed the short-duration goal, but the meaning of ient remains unexplained.",
+    "reaction": "The earlier definition made the choice clear, though its connection to trans- is still uncertain.",
+    "step": 5,
+    "reason": "Advocate was previously defined as speaking for a cause, matching the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect advocate to complete the goal, though ad- has not been explained.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Transport uses the familiar parts for across and carry, but does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Advocate completed the speaking goal and revealed a transport goal; ad- remains unexplained.",
+    "reaction": "The earlier definition made advocate clear, but the prefix’s role is still uncertain.",
+    "step": 6,
+    "reason": "The only offered combination uses trans- for across and port for carry, matching the new goal.",
+    "choice": 1,
+    "expectation": "I expect transport to complete the goal of carrying goods or people from place to place.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transport completed the final goal; across and carry fit its meaning.",
+    "reaction": "The familiar roots made the last combination straightforward.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Export made the previously explained roots ex- (out) and port (carry) useful together; the shipping goal made sense.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Transient matched an earlier definition, but ient was unexplained, so its connection to trans- remained unclear.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Bisect means cutting into equal parts, though bi- (two) and sect (cut) alone do not explain equal.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Advocate matched the earlier definition and goal, but the role of ad- was unexplained. Impartial made sense as not partial, though the different forms of the not-prefix lacked an explanation.",
+        "steps": [
+          1,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more practice connecting familiar roots to words, but I would want clearer explanations of unfamiliar parts like ient and ad-.",
+        "steps": [
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

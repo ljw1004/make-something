@@ -1,0 +1,152 @@
+[
+  {
+    "step": 1,
+    "reason": "Wistful matches the clue about longing, with -ful suggesting fullness.",
+    "choice": {
+      "combine": "wist",
+      "with": "-ful"
+    },
+    "expectation": "This should form wistful and complete the longing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Wistful completed the longing clue, and a new clue asks for a word meaning very unlucky.",
+    "reaction": "The -ful connection makes sense, though wist itself remains unexplained.",
+    "step": 2,
+    "reason": "Pre- means before, so predate fits having existed earlier.",
+    "choice": {
+      "combine": "pre-",
+      "with": "date"
+    },
+    "expectation": "This should form predate and complete the earlier-existence goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "hap",
+          "with": "-less"
+        },
+        "reason": "Hapless may fit the new unlucky clue, though hap is unfamiliar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Predate completed the earlier-existence clue, revealing a later-date clue.",
+    "reaction": "The contrast between earlier and later is clear.",
+    "step": 3,
+    "reason": "Post- means after, so postdate fits putting a later date on a letter.",
+    "choice": {
+      "combine": "post-",
+      "with": "date"
+    },
+    "expectation": "This should form postdate and complete the later-date goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "hap",
+          "with": "-less"
+        },
+        "reason": "Hapless also appears to fit the unlucky clue, though hap is unfamiliar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postdate completed the later-date clue and revealed a clue about releasing someone from blame.",
+    "reaction": "The before-and-after contrast is straightforward.",
+    "step": 4,
+    "reason": "Hapless fits the unlucky clue, although the meaning of hap is unfamiliar.",
+    "choice": {
+      "combine": "hap",
+      "with": "-less"
+    },
+    "expectation": "This should form hapless and complete the unlucky goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "solve"
+        },
+        "reason": "I could check whether solve has a partner for the blame clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hapless completed the unlucky clue, and a new goal asks for writing about real people and events.",
+    "reaction": "The meaning of -less is clear, but hap itself remains unexplained.",
+    "step": 5,
+    "reason": "Nonfiction is writing about real people and events; non- suggests not fiction.",
+    "choice": {
+      "combine": "non-",
+      "with": "fiction"
+    },
+    "expectation": "This should form nonfiction and complete the writing goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "ab-",
+          "with": "solve"
+        },
+        "reason": "Absolve appears to fit the remaining clue about releasing someone from blame."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Nonfiction completed the writing goal, leaving the clue about releasing someone from blame.",
+    "reaction": "The non- connection is clear, though nonchalant is less obviously related to 'not'.",
+    "step": 6,
+    "reason": "Absolve matches the remaining clue, although how ab- and solve combine to mean that is not clear.",
+    "choice": {
+      "combine": "ab-",
+      "with": "solve"
+    },
+    "expectation": "This should form absolve and complete the blame goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Absolve completed the remaining goal and the chapter, but the connection between ab- and solve remains unexplained.",
+    "reaction": "The answer fit the clue, though its word parts still feel unclear.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Predate and postdate made a useful, straightforward contrast between before and after.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Nonfiction felt too easy; the example nonchalant also left its connection to non- unclear.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Hapless was an appropriately demanding clue, but the explanation of -less did not explain hap; likewise, wist remained unexplained in wistful.",
+        "steps": [
+          1,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Absolve felt somewhat arbitrary as a word-parts exercise: I recognized the word, but the visible material did not explain how ab- and solve produce its meaning.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue to see more word-part contrasts, especially if later explanations clarify unfamiliar pieces like hap and the construction of absolve.",
+        "steps": [
+          2,
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

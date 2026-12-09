@@ -1,0 +1,118 @@
+[
+  {
+    "step": 1,
+    "reason": "Un- reverses folding, matching the clue about opening a sheet.",
+    "choice": {
+      "combine": "un-",
+      "with": "fold"
+    },
+    "expectation": "This should make unfold and complete the sheet goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the sheet goal and revealed a recording clue.",
+    "reaction": "The reversal was straightforward.",
+    "step": 2,
+    "reason": "Rewind means to run a recording back toward its beginning.",
+    "choice": {
+      "combine": "re-",
+      "with": "wind"
+    },
+    "expectation": "This should make rewind and complete the recording goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed the recording goal and revealed a clue about differing opinions.",
+    "reaction": "The meaning of re- as “back” fits neatly.",
+    "step": 3,
+    "reason": "Disagree means to hold a different opinion.",
+    "choice": {
+      "combine": "dis-",
+      "with": "agree"
+    },
+    "expectation": "This should make disagree and complete the opinion goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed the opinion goal; the remaining visible clue matches momentous.",
+    "reaction": "The dis- prefix made this a straightforward match.",
+    "step": 4,
+    "reason": "The earlier chapter defined momentous as important enough to change the course of events.",
+    "choice": {
+      "combine": "moment",
+      "with": "-ous"
+    },
+    "expectation": "This should make momentous and complete the importance goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed the importance goal and revealed a clue about intense enthusiasm.",
+    "reaction": "The earlier example made that match easy.",
+    "step": 5,
+    "reason": "Zealous means showing intense enthusiasm, and zeal fits with -ous.",
+    "choice": {
+      "combine": "zeal",
+      "with": "-ous"
+    },
+    "expectation": "This should make zealous and complete the enthusiasm goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal and revealed a clue about a bad event ahead.",
+    "reaction": "The new clue points toward ominous, though the spelling change from omen is not explained.",
+    "step": 6,
+    "reason": "Ominous means suggesting something bad is about to happen; omen and -ous appear to be its available parts.",
+    "choice": {
+      "combine": "omen",
+      "with": "-ous"
+    },
+    "expectation": "This should make ominous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omen plus -ous made ominous and completed the chapter, but the spelling change remains unexplained.",
+    "reaction": "The result confirmed the match, though I wanted an explanation for the changed spelling.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Making zealous was appropriately demanding: it connected zeal with the earlier lesson that -ous can mean “full of.”",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Unfold and disagree felt very easy because the clues closely matched familiar words, though they made for quick progress.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Omen changed spelling to make ominous; the visible material did not explain why.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The omen-to-ominous spelling change felt arbitrary without an explanation, even though the meaning fit.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more word-building challenges, especially if the game explained spelling changes. Momentous was easy because Chapter 4 had already defined it; ominous was harder but not too hard to identify.",
+        "steps": [
+          4,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

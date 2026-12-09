@@ -1,0 +1,134 @@
+[
+  {
+    "step": 1,
+    "reason": "Chronic matches the long-lasting clue, and the tiles form it.",
+    "choice": {
+      "combine": "chron",
+      "with": "-ic"
+    },
+    "expectation": "This should create chronic and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Chronic completed the first goal, and chron means time. The new clue points to forecast.",
+    "reaction": "The connection to chronology makes the root easier to remember.",
+    "step": 2,
+    "reason": "Fore- plus cast forms forecast, which matches the weather clue.",
+    "choice": {
+      "combine": "fore-",
+      "with": "cast"
+    },
+    "expectation": "This should create forecast and complete the weather goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "circum-",
+          "with": "navigate"
+        },
+        "reason": "Circumnavigate also matches the other active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Forecast completed the weather goal, and the new clue points to midpoint.",
+    "reaction": "The meaning of fore- reinforces the connection to forecasting.",
+    "step": 3,
+    "reason": "Mid- and point form the word for a point halfway between two ends.",
+    "choice": {
+      "combine": "mid-",
+      "with": "point"
+    },
+    "expectation": "This should create midpoint and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "circum-",
+          "with": "navigate"
+        },
+        "reason": "Circumnavigate also matches an active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Midpoint completed the halfway-point goal; circumnavigate still matches the other goal.",
+    "reaction": "Midpoint was a straightforward match.",
+    "step": 4,
+    "reason": "Circum- means around, and navigate suggests travel; together they fit the globe clue.",
+    "choice": {
+      "combine": "circum-",
+      "with": "navigate"
+    },
+    "expectation": "This should create circumnavigate and complete the travel goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Circumnavigate completed the travel goal; the new clue matches circumspect from the earlier chapter.",
+    "reaction": "The repeated circum- connection makes the clue easier.",
+    "step": 5,
+    "reason": "Circum- and spect form circumspect, which was previously defined as careful to consider risks on every side.",
+    "choice": {
+      "combine": "circum-",
+      "with": "spect"
+    },
+    "expectation": "This should create circumspect and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Circumspect completed the goal; the new clue points to inspect, using the remaining in- and spect tiles.",
+    "reaction": "The look-around explanation makes circumspect easier to understand.",
+    "step": 6,
+    "reason": "Inspect means to look closely for a fault, and its parts match the available tiles.",
+    "choice": {
+      "combine": "in- (into)",
+      "with": "spect"
+    },
+    "expectation": "This should create inspect and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Inspect completed the final goal and the chapter.",
+    "reaction": "The familiar word made for a straightforward finish.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Circumspect was worthwhile: looking around for danger made its figurative meaning memorable, building on earlier lessons about circum- and spect.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Midpoint felt too easy because both the clue and the pieces gave it away; forecast was similarly familiar.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Chron means time, connecting chronic to chronology; that was an appropriately demanding connection.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt arbitrary, though the link between 'into' and looking closely in inspect was not explained in the result.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more explanations like circumspect, although several familiar-word matches were very easy. Nothing in this chapter felt too hard.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

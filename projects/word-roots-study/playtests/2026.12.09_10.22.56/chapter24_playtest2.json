@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "Aquarium matches the water-animal tank clue, and the tiles form the word.",
+    "choice": {
+      "combine": "aqu",
+      "with": "-arium"
+    },
+    "expectation": "This should create aquarium and complete that goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Aquarium completed the tank goal and revealed a clue about the sea; aqua means water.",
+    "reaction": "The water connection was familiar, though the new sea clue calls for a different root.",
+    "step": 2,
+    "reason": "Mar and -ine form marine, which means having to do with the sea.",
+    "choice": {
+      "combine": "mar",
+      "with": "-ine"
+    },
+    "expectation": "This should create marine and complete the sea goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "amic",
+          "with": "-able"
+        },
+        "reason": "Amicable also matches the other goal, using the friendship root from earlier."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Marine completed the sea goal and revealed a clue for terrain.",
+    "reaction": "The sea root is clear; terrain is a less obvious spelling change.",
+    "step": 3,
+    "reason": "Terr and -ain form terrain, matching the shape and surface of land.",
+    "choice": {
+      "combine": "terr",
+      "with": "-ain"
+    },
+    "expectation": "This should create terrain and complete the land goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "amic",
+          "with": "-able"
+        },
+        "reason": "Amicable matches the remaining friendship clue from earlier material."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Terrain completed the land goal, and terr means earth or land.",
+    "reaction": "The land connection is clearer now, though the spelling change remains a little unexpected.",
+    "step": 4,
+    "reason": "Amicable matches the remaining goal and was defined in Chapter 21.",
+    "choice": {
+      "combine": "amic",
+      "with": "-able"
+    },
+    "expectation": "This should create amicable and complete the friendship goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amicable completed the friendship goal and revealed a clue for impede.",
+    "reaction": "The new clue recalls the foot root from Chapter 23.",
+    "step": 5,
+    "reason": "Im- and pede form impede, which was defined earlier as getting in the way of progress.",
+    "choice": {
+      "combine": "im- (into)",
+      "with": "pede"
+    },
+    "expectation": "This should create impede and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Impede completed the final goal and the chapter.",
+    "reaction": "The answer was familiar from Chapter 23, but how “into” and “foot” together mean obstruct remains unclear.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building terrain introduced terr as land and connected it to subterranean; recognizing the less obvious spelling was appropriately demanding.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Aquarium was quite easy because the word and its clue were familiar, though aqua was useful review.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "The terrain result clarified terr as land, but it did not explain the role of -ain or the spelling change.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Impede was recognizable from Chapter 23, but the connection between im- (into), pede (foot), and obstructing progress was not explained. The role of -arium in aquarium was also left unexplained.",
+        "steps": [
+          1,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue to see more root connections, especially if harder words receive explanations of how their parts produce their meanings. Marine was manageable, while impede’s construction felt harder to understand.",
+        "steps": [
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

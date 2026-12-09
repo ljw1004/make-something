@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "Bilingual means able to use two languages, and the pieces visibly form that word.",
+    "choice": {
+      "combine": "bi-",
+      "with": "lingual"
+    },
+    "expectation": "This should create bilingual and complete the language goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bilingual completed the language goal, and bi- was explained as meaning two or twice. The new clue points to semicircle.",
+    "reaction": "The bicycle and bisect examples make bi- clearer.",
+    "step": 2,
+    "reason": "Semi- and circle form semicircle, which matches half of a round disk or its outline.",
+    "choice": {
+      "combine": "semi-",
+      "with": "circle"
+    },
+    "expectation": "This should create semicircle and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Semicircle completed the half-circle goal, and semi- was explained as half or partly. The new clue points to octagon.",
+    "reaction": "The semisweet example makes the “partly” meaning clear.",
+    "step": 3,
+    "reason": "Octa and gon appear to form octagon, the eight-sided figure; the spelling change is a small guess.",
+    "choice": {
+      "combine": "octa",
+      "with": "gon"
+    },
+    "expectation": "This should create octagon and complete the eight-sided figure goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Octagon completed the eight-sided figure goal; the result explains oct as eight, though it does not explain gon.",
+    "reaction": "The octopus example makes the number connection clear.",
+    "step": 4,
+    "reason": "The earlier defrost result gave debunk as an example meaning to show a widely repeated claim is false.",
+    "choice": {
+      "combine": "de-",
+      "with": "bunk"
+    },
+    "expectation": "This should create debunk and complete the remaining visible goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Debunk completed the false-claim goal, and the new clue points to decipher.",
+    "reaction": "The new clue is clear, though the connection between cipher and a coded message has not been explained.",
+    "step": 5,
+    "reason": "De- and cipher form decipher, meaning to work out a coded message.",
+    "choice": {
+      "combine": "de-",
+      "with": "cipher"
+    },
+    "expectation": "This should create decipher and complete the coded-message goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Decipher completed the coded-message goal; the new clue suggests deviate.",
+    "reaction": "The new word is recognizable, though viate has not been explained.",
+    "step": 6,
+    "reason": "De- and viate appear to form deviate, meaning to turn aside from a route.",
+    "choice": {
+      "combine": "de-",
+      "with": "viate"
+    },
+    "expectation": "This should create deviate and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Deviate completed the final goal and the chapter, but the result did not explain viate.",
+    "reaction": "The recognizable word was satisfying to finish with, though its parts remain unclear.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Octagon was appropriately demanding: recognizing the eight-sided shape required a small spelling guess, and the octopus example clarified oct means eight.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Bilingual and semicircle felt rather easy because the familiar words closely matched their clues.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "Semi- can mean partly as well as half; semisweet made that connection clear.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Gon in octagon, cipher in decipher, and viate in deviate were not explained by their results. The familiar complete words made the choices possible, but their parts felt harder to understand.",
+        "steps": [
+          3,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the examples help connect word parts to familiar words, though I would hope for more explanations of stems such as viate.",
+        "steps": [
+          1,
+          2,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

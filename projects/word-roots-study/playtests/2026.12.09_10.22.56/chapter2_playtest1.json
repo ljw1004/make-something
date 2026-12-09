@@ -1,0 +1,109 @@
+[
+  {
+    "step": 1,
+    "reason": "The clue suggests “wistful,” combining wist with the ending -ful.",
+    "choice": {
+      "combine": "wist",
+      "with": "-ful"
+    },
+    "expectation": "This should make wistful and complete the longing clue, though I don't know what wist means on its own.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "pre-",
+          "with": "date"
+        },
+        "reason": "Predate also looks like a direct match for the other goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Wistful completed the longing clue, and -ful means “full of”; the result did not explain wist on its own. The new clue suggests hapless.",
+    "reaction": "The new clue makes the next word clear, though hap remains unexplained.",
+    "step": 2,
+    "reason": "Hapless means unlucky, matching the new goal.",
+    "choice": {
+      "combine": "hap",
+      "with": "-less"
+    },
+    "expectation": "This should create hapless and complete the unlucky clue.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "pre-",
+          "with": "date"
+        },
+        "reason": "Predate also matches the remaining earlier-existence clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hapless completed the unlucky clue, and -less means “without”; hap itself remains unexplained.",
+    "reaction": "The suffix explanation helps, though the connection between hap and luck is still unclear.",
+    "step": 3,
+    "reason": "Predate means to have existed earlier than something else, matching the remaining goal.",
+    "choice": {
+      "combine": "pre-",
+      "with": "date"
+    },
+    "expectation": "This should create predate and complete the earlier-existence goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Predate completed the earlier-existence clue and revealed a goal about releasing someone from blame.",
+    "reaction": "The new clue suggests absolve, although how solve contributes to its meaning is unclear.",
+    "step": 4,
+    "reason": "Absolve means to release someone from blame, and ab- and solve are available parts.",
+    "choice": {
+      "combine": "ab-",
+      "with": "solve"
+    },
+    "expectation": "This should create absolve and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Absolve completed the final goal, and the explanation connected solve to the Latin word for loosening.",
+    "reaction": "The knot image made the connection clearer.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building absolve was most worthwhile: its explanation made an unfamiliar word-part connection understandable.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Predate felt too easy after Chapter 1 explained pre- as “before”; it added no further explanation.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that solve in absolve connects to loosening a knot rather than solving a problem.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Wistful and hapless fit their clues, but wist and hap remained unexplained, making those parts feel less meaningful.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. Absolve was appropriately demanding and its explanation rewarded the challenge, though explaining wist and hap would help an eighth grader without Latin or Greek preparation.",
+        "steps": [
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

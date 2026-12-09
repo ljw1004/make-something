@@ -1,0 +1,115 @@
+[
+  {
+    "step": 1,
+    "reason": "Biology matches the goal of studying living things, and may explain the word parts.",
+    "choice": 1,
+    "expectation": "I expect biology to complete that goal and perhaps reveal another.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Compel matches the other goal, but I chose the chapter’s living-things clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Biology completed the goal and revealed a goal about animals; bio means life, though -logy has not been explained yet.",
+    "reaction": "The connection between biology and biography is useful.",
+    "step": 2,
+    "reason": "Zoology matches the new goal of studying animals.",
+    "choice": 2,
+    "expectation": "I expect zoology to complete the animal-study goal and possibly explain zoo.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compel matches the other goal, but zoology follows the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zoology completed the animal-study goal and explained zoo as animal; -logy still has no explicit meaning.",
+    "reaction": "The zoo connection makes sense, though zooplankton is unfamiliar.",
+    "step": 3,
+    "reason": "Vivid matches the new clue about something lifelike.",
+    "choice": 3,
+    "expectation": "I expect vivid to complete the goal and perhaps explain viv.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compel matches the other goal, but vivid follows the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vivid completed the lifelike goal and explained viv as relating to life.",
+    "reaction": "The connection between vivid and revive makes sense.",
+    "step": 4,
+    "reason": "Compel matches the remaining goal of forcing someone to act.",
+    "choice": 1,
+    "expectation": "I expect compel to complete that goal and possibly reveal another.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compel completed the force-to-act goal and revealed a farm-vehicle clue.",
+    "reaction": "The new clue points clearly to tractor.",
+    "step": 5,
+    "reason": "Tractor matches the farm vehicle, and tract was previously explained as pull.",
+    "choice": 1,
+    "expectation": "I expect tractor to complete the goal and perhaps reveal another.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tractor completed the farm-vehicle goal and revealed a clue about drawing attention away.",
+    "reaction": "The pull connection makes tractor easy to understand.",
+    "step": 6,
+    "reason": "Distract matches the new clue and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect distract to complete the attention-away goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Distract completed the final goal, and all chapter goals are complete.",
+    "reaction": "The idea of pulling attention away makes sense.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Biology connected bio, meaning life, to both living things and biography; the goal was clear.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Compel was straightforward but added no new explanation; the compatible menu made the choice predictable.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Viv means life, connecting vivid with revive; the lifelike clue made sense afterward.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The two study goals suggest -logy means study, but its meaning was never explicitly explained. Zooplankton was also unfamiliar.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more useful root connections, especially ones like tract meaning pull, though the offered combinations made decisions fairly predictable.",
+        "steps": [
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

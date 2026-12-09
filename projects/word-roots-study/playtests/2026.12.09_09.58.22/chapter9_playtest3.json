@@ -1,0 +1,156 @@
+[
+  {
+    "step": 1,
+    "reason": "Porter matches the goal of someone paid to carry travelers’ bags.",
+    "choice": 1,
+    "expectation": "I expect porter to complete that goal and explain the port word part.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Revoke also fits an active goal, but I chose the carrier first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Port means carry, and the porter goal revealed a written-message goal.",
+    "reaction": "The link to transport makes the root clear.",
+    "step": 2,
+    "reason": "Revoke matches the goal of officially taking back permission.",
+    "choice": 1,
+    "expectation": "I expect revoke to complete that goal; the earlier voc clue may help explain its root.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Missive may fit the new message goal, but I am less certain of that word."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Revoke completed the permission goal and revealed a prediction goal; its connection to calling wasn't explained further.",
+    "reaction": "The goal was clear, though the root connection remains uncertain.",
+    "step": 3,
+    "reason": "Pre- means before and dict means say, so predict fits the new goal.",
+    "choice": 2,
+    "expectation": "I expect predict to complete the goal of saying what will happen ahead of time.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Missive may fit the written-message goal, but predict is more familiar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Predict completed the goal and revealed a clue for diction.",
+    "reaction": "The before-and-say connection is clear.",
+    "step": 4,
+    "reason": "Diction was previously defined as choice of words, matching the new goal.",
+    "choice": 3,
+    "expectation": "I expect diction to complete the writer’s choice-of-words goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Missive may fit the message goal, but diction is already explained."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Diction completed the choice-of-words goal and revealed a clue for replenish.",
+    "reaction": "The familiar definition made that match straightforward.",
+    "step": 5,
+    "reason": "Replenish was previously defined as filling up a supply that has run low.",
+    "choice": 4,
+    "expectation": "I expect replenish to complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Missive may fit the written-message goal, but replenish is already explained."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Replenish completed the supply goal; the written-message goal remains.",
+    "reaction": "The familiar word made the match straightforward.",
+    "step": 6,
+    "reason": "Missive seems to mean a written message, though the word is less familiar.",
+    "choice": 1,
+    "expectation": "I expect missive to complete the message goal and possibly explain miss.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Missive matched the message goal, and miss means send; a new wire-drawing goal appeared.",
+    "reaction": "Transmit makes the root clear, though submissive is a less obvious connection.",
+    "step": 7,
+    "reason": "Ductile matches the new goal of being drawn into wire.",
+    "choice": 1,
+    "expectation": "I expect ductile to complete the goal and possibly explain duct.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ductile completed the wire-drawing goal, and duct means lead or draw; the new goal points to advocate.",
+    "reaction": "Drawing metal into wire makes the root connection clearer.",
+    "step": 8,
+    "reason": "Advocate was previously defined as speaking for a cause, matching the new goal.",
+    "choice": 1,
+    "expectation": "I expect advocate to complete the goal of speaking up publicly for a cause.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Advocate completed the cause goal and revealed a clue for scrutinize.",
+    "reaction": "The previously explained definition made the match clear.",
+    "step": 9,
+    "reason": "Scrutinize was previously defined as examining every detail closely, and it is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect scrutinize to complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Scrutinize completed the final goal and the chapter.",
+    "reaction": "The last match was clear but predictable.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Ductile connected the unfamiliar wire-drawing meaning to duct, “lead or draw,” making both the word and goal clearer.",
+        "steps": [
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The final scrutinize match felt predictable: its definition was already given and it was the only combination offered.",
+        "steps": [
+          9
+        ]
+      },
+      "surprise": {
+        "text": "Missive was less familiar, but miss meaning “send” made sense alongside transmit. The connection to submissive remained less obvious.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Revoke fit taking back permission, but its connection to the earlier voc root, “call,” was not explained here.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the carry, send and draw roots made useful connections, although some later matches relied on familiar definitions rather than new reasoning.",
+        "steps": [
+          1,
+          6,
+          7,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

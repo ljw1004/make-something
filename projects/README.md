@@ -2,6 +2,7 @@
 
 This index describes live projects only. Each project keeps its briefs, research, plans and retained supporting material together throughout its development.
 
+- [Dictionary Game study](word-roots-study/README.md) maps the HSPT word families to their discovery readings, playable constructions, and chapter evaluations.
 - [Wonder popup contact sheet](wonder-popup/encyclopedia-link-placements.png) compares five placements of the Encyclopedia link with and without its text label.
 - [Creation ancestry review](creation-ancestry/illustrated-review.pdf) records the December review of 183 combinations, with the original artwork and proposed revisions.
 - [Theology study](theology-study/README.md): continuing development of Theology: Disputed Questions, with two completed revision/evaluation cycles, structured player responses, graded chapter reports and current recommendations.

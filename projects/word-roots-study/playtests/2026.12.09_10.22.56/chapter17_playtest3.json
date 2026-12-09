@@ -1,0 +1,130 @@
+[
+  {
+    "step": 1,
+    "reason": "The earlier chapter used audible for something able to be heard, and aud fits the available ending.",
+    "choice": {
+      "combine": "aud",
+      "with": "-ible"
+    },
+    "expectation": "This should make audible and complete the hearing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Audible completed the hearing goal and revealed a sight-related clue.",
+    "reaction": "The link between audible and auditory makes the root easier to remember.",
+    "step": 2,
+    "reason": "The earlier chapter identified post- as “after” and script as a written record, suggesting a postscript at the end of a letter.",
+    "choice": {
+      "combine": "post-",
+      "with": "script"
+    },
+    "expectation": "This should make postscript and complete the letter goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postscript completed the letter goal and revealed a clue for transcript.",
+    "reaction": "The explanation of P.S. made the connection clear.",
+    "step": 3,
+    "reason": "Earlier material identified transcript as a written record of spoken words, and trans- and script are available.",
+    "choice": {
+      "combine": "trans-",
+      "with": "script"
+    },
+    "expectation": "This should make transcript and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transcript completed the spoken-record goal and revealed a clue for biography.",
+    "reaction": "The familiar word made the next connection clear.",
+    "step": 4,
+    "reason": "Earlier material identified biography as a written account of a life, and bio and graphy are available.",
+    "choice": {
+      "combine": "bio",
+      "with": "graphy"
+    },
+    "expectation": "This should make biography and complete the life-account goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Biography completed the life-account goal; the sight clue remains.",
+    "reaction": "The earlier examples made biography straightforward.",
+    "step": 5,
+    "reason": "Visible means able to be seen, and vis and -ible fit the remaining clue.",
+    "choice": {
+      "combine": "vis",
+      "with": "-ible"
+    },
+    "expectation": "This should make visible and complete the sight goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Visible completed the sight clue and revealed a touch clue.",
+    "reaction": "The link between visible and visual is clear.",
+    "step": 6,
+    "reason": "Tangible means able to be touched, so tang and -ible fit the new clue.",
+    "choice": {
+      "combine": "tang",
+      "with": "-ible"
+    },
+    "expectation": "This should make tangible and complete the touch goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tangible completed the touch clue and revealed a bibliography clue.",
+    "reaction": "The connection between tangible and tactile helps explain the root.",
+    "step": 7,
+    "reason": "Earlier material identified bibliography as a list of works used in a paper; biblio and graphy fit.",
+    "choice": {
+      "combine": "biblio",
+      "with": "graphy"
+    },
+    "expectation": "This should make bibliography and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bibliography completed the final goal and the chapter.",
+    "reaction": "The earlier example made the result predictable.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Tangible was appropriately demanding: connecting it to tactile helped make the touch root memorable.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Biography felt too easy because the earlier material had already supplied the exact definition and pieces.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The P.S. explanation connected postscript to “written after,” making a familiar abbreviation more meaningful.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, though the chapter did not explain why trans- (“across”) plus script means a written record of speech.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root connections, though I would want harder clues than biography and other repeated definitions. Nothing here felt too hard.",
+        "steps": [
+          4,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

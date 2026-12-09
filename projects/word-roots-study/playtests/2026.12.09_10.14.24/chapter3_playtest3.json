@@ -1,0 +1,97 @@
+[
+  {
+    "step": 1,
+    "reason": "Durable matches the goal of lasting through wear.",
+    "choice": 1,
+    "expectation": "I expect durable to complete that goal and perhaps explain dur and -able.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Listless matches the other goal, but I chose durable first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Durable completed the wear goal, and the result explained -able but not dur. A new goal points toward brevity.",
+    "reaction": "The -able examples make the ending clearer, though dur remains unexplained.",
+    "step": 2,
+    "reason": "Listless matches the remaining goal about lacking energy, as shown in the earlier chapter.",
+    "choice": 1,
+    "expectation": "I expect listless to complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Brevity seems to match the new goal, but brev and -ity have not yet been explained."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Listless completed the energy goal and revealed a goal matching relentless, which was explained earlier.",
+    "reaction": "The familiar example makes the new goal straightforward, though list remains unexplained.",
+    "step": 3,
+    "reason": "Relentless matches continuing without easing up, as the earlier chapter stated.",
+    "choice": 2,
+    "expectation": "I expect relentless to complete that goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Brevity also appears to match a goal, but I chose the familiar example first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Relentless completed the goal, leaving the brevity goal.",
+    "reaction": "The familiar example made that combination predictable.",
+    "step": 4,
+    "reason": "Brev + -ity is the only offered combination and appears to form brevity, matching the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect brevity to complete the goal and perhaps explain brev and -ity.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Brevity completed the last goal, and the examples explained -ity as a state or quality, though brev itself remained unexplained.",
+    "reaction": "The examples made -ity clearer, but I still had to infer what brev meant.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Making durable was useful because the examples clarified -able as 'able to be' or 'capable of,' even though dur was not explained.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Making relentless felt predictable because the previous chapter had already supplied its meaning; list was also left unexplained in listless.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Brevity showed how -ity names a quality, but the meaning of brev was still uncertain without prior vocabulary knowledge.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "No action lacked a goal, but dur, list and brev were not explained, making those pieces harder to connect independently to their clues.",
+        "steps": [
+          1,
+          2,
+          4
+        ]
+      },
+      "continue": {
+        "text": "I might continue: the suffix examples are useful preparation, though I would want clearer explanations of the stems, not just the endings.",
+        "steps": [
+          1,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

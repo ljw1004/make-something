@@ -1,0 +1,104 @@
+[
+  {
+    "step": 1,
+    "reason": "The clue suggests lucid, using luc and the -id ending.",
+    "choice": {
+      "combine": "luc",
+      "with": "-id"
+    },
+    "expectation": "This should make lucid and complete the clarity goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Lucid completed the clarity goal and revealed a clue about colors.",
+    "reaction": "The connection between light and clarity is helpful.",
+    "step": 2,
+    "reason": "Chromatic matches the new color clue and fits the available parts.",
+    "choice": {
+      "combine": "chrom",
+      "with": "-atic"
+    },
+    "expectation": "This should make chromatic and complete the color goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Chromatic completed the color goal and revealed a clue about someone watching an event.",
+    "reaction": "The color examples clarify what chrom means.",
+    "step": 3,
+    "reason": "Spectator matches the new clue and fits spect with -ator.",
+    "choice": {
+      "combine": "spect",
+      "with": "-ator"
+    },
+    "expectation": "This should make spectator and complete the watcher goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Spectator completed the watcher goal; the intersect clue remains.",
+    "reaction": "The spect examples make the watching connection clear.",
+    "step": 4,
+    "reason": "Inter- and sect make intersect, a word for crossing at a point that appeared in the earlier chapter.",
+    "choice": {
+      "combine": "inter-",
+      "with": "sect"
+    },
+    "expectation": "This should make intersect and complete the crossing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Intersect completed the crossing clue and revealed a clue about doing something by hand.",
+    "reaction": "The earlier example made intersect straightforward.",
+    "step": 5,
+    "reason": "Manu means hand from the earlier manuscript example, and manual means done by hand.",
+    "choice": {
+      "combine": "manu",
+      "with": "-al"
+    },
+    "expectation": "This should make manual and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Manual completed the hand-related goal and finished the chapter.",
+    "reaction": "The earlier manuscript example made the final connection satisfying.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Lucid linked clarity to light, giving a familiar word a useful new connection.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Intersect felt too easy because it had already appeared in the checkpoint history.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Chromatic was an appropriately demanding color word; its examples helped explain chrom.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, though the connection between spect and conspicuous was not explained and could be hard to infer without Latin.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more connections like lucid, though I would want fewer repeated clues and clearer explanations of unfamiliar word parts.",
+        "steps": [
+          1,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

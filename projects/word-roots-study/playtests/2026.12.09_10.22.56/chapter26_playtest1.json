@@ -1,0 +1,119 @@
+[
+  {
+    "step": 1,
+    "reason": "Hyperactive matches the clue, with hyper- suggesting an unusually high level of activity.",
+    "choice": {
+      "combine": "hyper-",
+      "with": "active"
+    },
+    "expectation": "This should create hyperactive and complete the activity goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hyperactive completed the first goal and revealed a low-body-temperature clue.",
+    "reaction": "The explanation of hyper- as excessive makes the word clear.",
+    "step": 2,
+    "reason": "Hypothermia fits the new clue; the visible hypo- and thermia pieces form it.",
+    "choice": {
+      "combine": "hypo-",
+      "with": "thermia"
+    },
+    "expectation": "This should create hypothermia and complete the low-temperature goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hypothermia completed the low-temperature goal and revealed a clue for an instrument.",
+    "reaction": "The contrast between hypo- and hyper- is useful.",
+    "step": 3,
+    "reason": "Micro- and scope form microscope, the instrument described by the new clue.",
+    "choice": {
+      "combine": "micro-",
+      "with": "scope"
+    },
+    "expectation": "This should create microscope and complete the instrument goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Microscope completed the instrument goal; the subscript clue remains.",
+    "reaction": "Micro- clearly connects the instrument to small things, though scope itself is not explained.",
+    "step": 4,
+    "reason": "Sub- means under, and script was previously associated with writing; together they form subscript.",
+    "choice": {
+      "combine": "sub-",
+      "with": "script"
+    },
+    "expectation": "This should create subscript and complete the character-below-the-line goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subscript completed the writing clue and revealed a clue for a vessel beneath the waves.",
+    "reaction": "The H₂O example makes the position of a subscript concrete.",
+    "step": 5,
+    "reason": "Sub- means under, and marine relates to the sea; submarine was introduced in chapter 24.",
+    "choice": {
+      "combine": "sub-",
+      "with": "marine"
+    },
+    "expectation": "This should create submarine and complete the vessel goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Submarine completed the vessel goal and revealed a clue about being beneath the ground.",
+    "reaction": "The new clue reuses the same useful idea of being under something.",
+    "step": 6,
+    "reason": "Sub- means under, and chapter 24 introduced terr as earth or land and subterranean as beneath the ground.",
+    "choice": {
+      "combine": "sub-",
+      "with": "terranean"
+    },
+    "expectation": "This should create subterranean and complete the ground clue.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subterranean completed the final goal; all chapter goals are complete.",
+    "reaction": "Reusing sub- with a land-related word part was a satisfying finish.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The H₂O example made subscript concrete by showing how its position communicates meaning.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Submarine felt especially easy because the checkpoint had already introduced the word and its parts; the repeated under- clues became predictable.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The contrast between hyper- and hypo- clarified excessive versus below normal activity or temperature. Hypothermia was appropriately demanding, though thermia itself was not explained.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Microscope was familiar enough to assemble, but scope was not explained, leaving its connection to seeing unclear.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more concrete examples like subscript, though I would want more challenging clues and explanations of unfamiliar word parts.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

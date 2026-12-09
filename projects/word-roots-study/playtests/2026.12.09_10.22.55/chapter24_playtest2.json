@@ -1,0 +1,112 @@
+[
+  {
+    "step": 1,
+    "reason": "Aquarium matches the tank goal and may explain the water-related word part.",
+    "choice": 1,
+    "expectation": "I expect to make aquarium and complete the tank goal; the parts’ exact meanings may be explained.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Amicable matches the other goal and was defined earlier, but I chose the tank first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Aquarium completed the tank goal, and aqua means water; the new goal concerns the sea.",
+    "reaction": "The aquatic and aqueduct examples make the water connection clear, though -arium remains unexplained.",
+    "step": 2,
+    "reason": "Marine matches the new sea goal.",
+    "choice": 2,
+    "expectation": "I expect marine to complete the sea goal and perhaps explain mar.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Amicable matches the other goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Marine completed the sea goal, and mar means sea; the new goal concerns land.",
+    "reaction": "The submarine example makes mar easy to connect to the sea.",
+    "step": 3,
+    "reason": "Terrain matches the new goal about the shape and surface of land.",
+    "choice": 3,
+    "expectation": "I expect terrain to complete the land goal and perhaps explain terr.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Amicable matches the remaining friendly-disagreement goal, but I chose the new land goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Terrain completed the land goal, and terr means earth or land.",
+    "reaction": "Subterranean makes the land root clear, though -ain remains unexplained.",
+    "step": 4,
+    "reason": "Amicable matches the remaining friendly-disagreement goal and was defined earlier.",
+    "choice": 1,
+    "expectation": "I expect to make amicable and complete that goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amicable completed the friendship goal and revealed a goal about obstructing progress.",
+    "reaction": "The familiar definition made that match straightforward.",
+    "step": 5,
+    "reason": "Impede matches the new goal and is the only available combination; its connection to im- meaning “into” is not clear to me.",
+    "choice": 1,
+    "expectation": "I expect to make impede and complete the goal, perhaps with an explanation of its parts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Impede completed the final goal, but its connection to im- meaning “into” remains unexplained.",
+    "reaction": "The goal was clear, though the word-part connection still feels uncertain.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Aquarium, marine and terrain made the water, sea and land roots clear through familiar examples and matching goals.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Amicable was a straightforward repeat of an earlier definition, with no new explanation.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Aqueduct and submarine helped connect water and sea roots to familiar words; terrarium connected terr to land.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Impede’s obstruction goal made sense, and ped had been explained as foot, but im- glossed as “into” did not clearly explain the connection. The endings -arium and -ain also remained unexplained.",
+        "steps": [
+          1,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more useful root connections, though the known-compatible menu made the matches predictable and some parts remained unexplained.",
+        "steps": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

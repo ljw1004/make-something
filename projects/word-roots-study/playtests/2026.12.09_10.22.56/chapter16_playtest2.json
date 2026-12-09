@@ -1,0 +1,122 @@
+[
+  {
+    "step": 1,
+    "reason": "Biology is the study of living things, and the pieces fit the clue.",
+    "choice": {
+      "combine": "bio",
+      "with": "-logy"
+    },
+    "expectation": "This should create biology and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Biology completed the first goal and revealed the study of animals.",
+    "reaction": "The bio explanation connects biology with biography; the meaning of -logy has not yet been explained.",
+    "step": 2,
+    "reason": "Zoology means the study of animals, and zoo plus -logy fits the clue.",
+    "choice": {
+      "combine": "zoo",
+      "with": "-logy"
+    },
+    "expectation": "This should create zoology and complete the animal-study goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zoology completed the animal-study goal and revealed a clue for vivid; -logy still has not been explicitly explained.",
+    "reaction": "The zoo root makes sense, though zooplankton is unfamiliar.",
+    "step": 3,
+    "reason": "Vivid means lifelike, and viv plus -id fits the clue.",
+    "choice": {
+      "combine": "viv",
+      "with": "-id"
+    },
+    "expectation": "This should create vivid and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vivid completed the lifelike clue, and viv/vit was explained as relating to life.",
+    "reaction": "The connection to revive and vital is helpful.",
+    "step": 4,
+    "reason": "Compel means to force someone to act, and com- plus pel forms it.",
+    "choice": {
+      "combine": "com-",
+      "with": "pel"
+    },
+    "expectation": "This should create compel and complete the remaining visible goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compel completed the force clue and revealed a clue for tractor.",
+    "reaction": "The new clue recalls the earlier explanation of tract as pull or draw.",
+    "step": 5,
+    "reason": "Tract plus -or forms tractor, the farm vehicle described in the goal.",
+    "choice": {
+      "combine": "tract",
+      "with": "-or"
+    },
+    "expectation": "This should create tractor and complete the farm-vehicle goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tractor completed the farm-vehicle goal and revealed a clue for distract.",
+    "reaction": "The new clue reuses the earlier connection between tract and pulling.",
+    "step": 6,
+    "reason": "Distract means to draw someone’s attention away, and dis- plus tract fits the clue.",
+    "choice": {
+      "combine": "dis-",
+      "with": "tract"
+    },
+    "expectation": "This should create distract and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Distract completed the final goal and the chapter.",
+    "reaction": "The earlier explanation of tract made the answer clear.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Vivid was worthwhile: viv meaning life connected it to revive and vital, making a familiar word more memorable.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Biology and zoology were fairly easy, but neither result explicitly explained that -logy means study of, despite using it twice.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The life connection in vivid was less obvious than in biology and helped explain its sense of being lifelike.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The -id ending in vivid and -or in tractor were not explained here, so their roles felt less clear than the roots.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root connections. Compel and distract were appropriately demanding recall, while biology and zoology were easy; none felt too hard, though unfamiliar zooplankton could use more explanation.",
+        "steps": [
+          1,
+          2,
+          4,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

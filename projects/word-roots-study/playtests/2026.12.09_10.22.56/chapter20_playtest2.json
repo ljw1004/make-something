@@ -1,0 +1,134 @@
+[
+  {
+    "step": 1,
+    "reason": "Derm plus -al forms dermatological vocabulary and appears to make the word for relating to skin, though derm itself has not yet been explained.",
+    "choice": {
+      "combine": "derm",
+      "with": "-al"
+    },
+    "expectation": "This should create dermal and complete the skin goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dermal completed the skin goal, and the result explained that derm means skin. The new clue points to dentist.",
+    "reaction": "The root explanation made the connection clearer.",
+    "step": 2,
+    "reason": "Dent plus -ist forms dentist, someone who treats teeth; the meaning of dent has not yet been explained.",
+    "choice": {
+      "combine": "dent",
+      "with": "-ist"
+    },
+    "expectation": "This should create dentist and complete the teeth goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dentist completed the teeth goal, and dent was explained as meaning tooth. The new clue points to carnivore.",
+    "reaction": "The tooth root now makes sense.",
+    "step": 3,
+    "reason": "Carni and vore suggest carnivore, an animal that eats other animals, although neither part has been explained yet.",
+    "choice": {
+      "combine": "carni",
+      "with": "vore"
+    },
+    "expectation": "This should create carnivore and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Carnivore completed the goal, and carn was explained as flesh; vore remains unexplained.",
+    "reaction": "The flesh connection is clearer, though the eating part is still a guess.",
+    "step": 4,
+    "reason": "Omni- was explained as all in the previous chapter, and omniscient matches the new clue, though scient has not been explained.",
+    "choice": {
+      "combine": "omni-",
+      "with": "scient"
+    },
+    "expectation": "This should create omniscient and complete the knowing-everything goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omniscient completed the goal, but scient still has not been explained.",
+    "reaction": "The familiar omni- clue made this straightforward.",
+    "step": 5,
+    "reason": "Vit plus -al forms vital, matching the remaining goal; viv / vit was explained as life in Chapter 16.",
+    "choice": {
+      "combine": "vit",
+      "with": "-al"
+    },
+    "expectation": "This should create vital and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vital completed the life-related goal and revealed a sight clue.",
+    "reaction": "The familiar root made vital straightforward.",
+    "step": 6,
+    "reason": "Visu and -al form visual, which matches the clue; Chapter 17 explained vis as relating to sight.",
+    "choice": {
+      "combine": "visu",
+      "with": "-al"
+    },
+    "expectation": "This should create visual and complete the sight goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Visual completed the sight goal and revealed a clue for omnivore.",
+    "reaction": "The earlier sight root made the answer straightforward.",
+    "step": 7,
+    "reason": "Chapter 19 identified an omnivore as an animal that eats plants and animals; omni- means all, though vore has not been explained.",
+    "choice": {
+      "combine": "omni-",
+      "with": "vore"
+    },
+    "expectation": "This should create omnivore and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omnivore completed the final goal and the chapter, though vore was not explicitly explained.",
+    "reaction": "The earlier omnivore example made the finish straightforward.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building carnivore was appropriately demanding: the familiar word suggested the answer, and the result explained carn as flesh.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Vital and visual felt too easy because their roots and meanings had already appeared in Chapters 16 and 17.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Carn meaning flesh clarified carnivore, but the result did not explain vore as the eating part.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Omniscient fit the clue, but scient was not explained; likewise, vore remained unexplained in carnivore and omnivore. None felt too hard to solve using familiar words and earlier examples, but those connections were incomplete.",
+        "steps": [
+          3,
+          4,
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would continue to see more roots explained, especially if later chapters offer more challenges like carnivore rather than mostly familiar words.",
+        "steps": [
+          3,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

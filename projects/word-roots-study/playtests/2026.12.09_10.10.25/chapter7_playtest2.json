@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "The clue suggests rupture, and rupt fits with -ure.",
+    "choice": {
+      "combine": "rupt",
+      "with": "-ure"
+    },
+    "expectation": "The pieces should form rupture, a tear or break.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupture completes the break clue, and the new clue suggests dissect.",
+    "reaction": "The connection between rupture and disrupt makes the root clearer.",
+    "step": 2,
+    "reason": "Dis- and sect fit the new clue: dissect means to cut apart for examination.",
+    "choice": {
+      "combine": "dis-",
+      "with": "sect"
+    },
+    "expectation": "The pieces should form dissect and complete the specimen clue.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "compile",
+          "with": "-ation"
+        },
+        "reason": "Compilation also matches the remaining collection clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dissect completes the specimen clue, and sect is explained as meaning “cut.” The new clue suggests defrost.",
+    "reaction": "The connection to bisect makes the root clearer.",
+    "step": 3,
+    "reason": "De- and frost form defrost, which means to remove ice.",
+    "choice": {
+      "combine": "de-",
+      "with": "frost"
+    },
+    "expectation": "The pieces should form defrost and complete the ice clue.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "compile",
+          "with": "-ation"
+        },
+        "reason": "Compilation also matches the collection clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Defrost completed the ice clue, and de- is explained as meaning away or undo.",
+    "reaction": "The prefix makes sense in defrost, though its connection to debunk is less obvious.",
+    "step": 4,
+    "reason": "Compile and -ation form compilation, matching the remaining collection clue.",
+    "choice": {
+      "combine": "compile",
+      "with": "-ation"
+    },
+    "expectation": "The pieces should form compilation and complete the collection clue.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compilation completed the collection clue; the new signal clue suggests amplify.",
+    "reaction": "The spelling change from compile to compilation is noticeable.",
+    "step": 5,
+    "reason": "Ampl- and -ify form amplify, meaning to increase a signal's strength or volume.",
+    "choice": {
+      "combine": "ampl",
+      "with": "-ify"
+    },
+    "expectation": "The pieces should form amplify and complete the signal clue.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal clue and the chapter.",
+    "reaction": "The familiar -ify ending made the final combination straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was appropriately demanding: the explanation of sect as “cut” connected it to bisect and made the word parts useful beyond one clue.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Defrost felt too easy because the ice clue almost directly named the word.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The spelling change from compile to compilation stood out; the earlier explanation of -tion as an act or result helped, but did not explain that spelling change.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The link between de- meaning away or undo and debunk remained unclear; the example defines debunk but does not explain how its parts produce that meaning.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter for more root connections like sect and bisect. The clues here were manageable, though defrost and amplify were fairly easy; none felt too hard.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

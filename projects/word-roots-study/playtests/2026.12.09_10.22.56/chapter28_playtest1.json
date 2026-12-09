@@ -1,0 +1,127 @@
+[
+  {
+    "step": 1,
+    "reason": "Homo- and phone form homophone, the word described by the pear and pair clue.",
+    "choice": {
+      "combine": "homo-",
+      "with": "phone"
+    },
+    "expectation": "This should create homophone and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Homophone completed the first goal and revealed a clue about beliefs outside an accepted tradition.",
+    "reaction": "The pear and pair example made the meaning clear.",
+    "step": 2,
+    "reason": "Hetero- and dox form heterodox, which fits the new clue; the meaning of dox itself has not yet been explained.",
+    "choice": {
+      "combine": "hetero-",
+      "with": "dox"
+    },
+    "expectation": "This should create heterodox and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Heterodox completed the belief clue and revealed an equal-distance clue; the meaning of dox remains unexplained.",
+    "reaction": "The heteronym example was interesting, though dox is still unclear.",
+    "step": 3,
+    "reason": "Equi- and distant form equidistant, matching the new clue.",
+    "choice": {
+      "combine": "equi-",
+      "with": "distant"
+    },
+    "expectation": "This should create equidistant and complete the equal-distance goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "mono-",
+          "with": "chrome"
+        },
+        "reason": "Monochrome also matches an active goal, but I can address the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Equidistant completed the equal-distance goal; the monochrome clue remains.",
+    "reaction": "The equilateral example reinforces the meaning of equi-.",
+    "step": 4,
+    "reason": "Mono- and chrome form monochrome, which was explained in the earlier chapter on color.",
+    "choice": {
+      "combine": "mono-",
+      "with": "chrome"
+    },
+    "expectation": "This should create monochrome and complete the one-color goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Monochrome completed the color goal and revealed a sound-recording device clue.",
+    "reaction": "The familiar color example made that match straightforward.",
+    "step": 5,
+    "reason": "Micro- and phone form microphone, which fits the new clue, although the connection between micro- and the device is not obvious from its everyday meaning.",
+    "choice": {
+      "combine": "micro-",
+      "with": "phone"
+    },
+    "expectation": "This should create microphone and complete the device goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Microphone completed the sound-device goal; its explanation connected micro- to faint sounds. The new clue asks for many colors.",
+    "reaction": "The historical explanation clarified a connection that was not obvious.",
+    "step": 6,
+    "reason": "Poly- and chrome form polychrome, which the earlier color chapter defined as decorated in many colors.",
+    "choice": {
+      "combine": "poly-",
+      "with": "chrome"
+    },
+    "expectation": "This should create polychrome and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Polychrome completed the final goal, and all chapter goals are complete.",
+    "reaction": "The earlier color example made the final match straightforward.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Microphone was most worthwhile: its explanation connected micro- to faint sounds, not the size of the device.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Monochrome and polychrome felt too easy because the checkpoint had already defined both in the color chapter.",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that microphone originally referred to picking up faint sounds, even though a microphone itself can be large.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Heterodox was appropriately demanding as a vocabulary clue, but the meaning of dox was not explained. The connection between micro- and microphone was also unclear until the result.",
+        "steps": [
+          2,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would continue for explanations like microphone’s, though I would hope for more challenging clues and clearer explanations of unfamiliar parts like dox.",
+        "steps": [
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,133 @@
+[
+  {
+    "step": 1,
+    "reason": "Inscribe fits the goal of writing a name into a surface; the in- tile suggests writing into it.",
+    "choice": 1,
+    "expectation": "I expect to make inscribe and complete that goal, though the meaning of scribe has not yet been explained.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Inject also fits a goal, using the earlier clues for into and throw."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Inscribe completed the goal, and scrib/script was explained as meaning “write.” The new goal points to graphite.",
+    "reaction": "The connection between inscribe and writing into a surface makes sense.",
+    "step": 2,
+    "reason": "Graphite is the pencil mineral described by the new goal.",
+    "choice": 2,
+    "expectation": "I expect graph + -ite to make graphite and complete the goal; I don't yet know what either part means here.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inject also fits the remaining goal, using the earlier meanings of in- and ject."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Graphite completed the goal, and graph was explained as relating to writing; the meaning of -ite remains unexplained.",
+    "reaction": "The connection to pencil writing makes sense.",
+    "step": 3,
+    "reason": "Biblio + mania appears to match the new goal about an overwhelming passion for books.",
+    "choice": 3,
+    "expectation": "I expect bibliomania to complete the goal, though the individual parts have not yet been explained.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inject also fits the remaining goal using the earlier meanings of in- and ject."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bibliomania completed the goal, and biblio was explained as “book”; mania was not separately explained.",
+    "reaction": "The book connection makes sense, though the strength of “mania” is less clear.",
+    "step": 4,
+    "reason": "Proficient matches the new goal of being skilled at a job.",
+    "choice": 4,
+    "expectation": "I expect proficient to complete the goal, though I don't know how ficient contributes to its meaning.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inject also matches the remaining goal and uses the previously explained parts."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Proficient completed the skill goal, but ficient remains unexplained.",
+    "reaction": "The word fits, though its parts are not yet clear.",
+    "step": 5,
+    "reason": "Inject matches the remaining goal of forcing a fluid into something.",
+    "choice": 1,
+    "expectation": "I expect inject to complete the goal: in- means into and ject means throw.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Inject completed the fluid goal and revealed a goal about an image on a screen.",
+    "reaction": "Into plus throw is a clear connection.",
+    "step": 6,
+    "reason": "Project matches the new goal, and pro- and ject were previously explained as forward and throw.",
+    "choice": 1,
+    "expectation": "I expect project to complete the screen-image goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Project completed the screen-image goal and revealed a goal about going forward.",
+    "reaction": "Forward plus throw makes the image connection clear.",
+    "step": 7,
+    "reason": "Proceed fits the new goal and is the only offered combination; pro- means forward and ced/cess means go or yield.",
+    "choice": 1,
+    "expectation": "I expect proceed to complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Proceed completed the final goal, and all chapter goals are complete.",
+    "reaction": "Forward plus go was a clear way to finish.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Inscribe explained scrib/script as “write,” making the goal of writing into a surface clear. Graph as “write” also made sense for pencil marks.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Proficient fit the skill goal, but ficient was not explained, so its connection to pro- remained unclear.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Graphite connects to graph, meaning “write”; I had not known that connection.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Bibliomania fit the book-collecting goal and biblio was explained as “book,” but mania was not separately explained. The meaning of -ite in graphite also remained unclear.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue: connecting familiar words to roots like “write” and “throw” was useful, though I would want clearer explanations of the remaining parts.",
+        "steps": [
+          1,
+          2,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "step": 1,
+    "reason": "Preheat fits the goal of warming the oven before baking; “pre-” suggests before.",
+    "choice": 2,
+    "expectation": "I expect to make “preheat” and complete the oven goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Abnormal may fit the other goal, though the meaning of “ab-” is less clear."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Preheat completed the oven goal, and the result confirmed that pre- means “before.”",
+    "reaction": "The familiar oven example makes the prefix clear; “unprecedented” is a less obvious example.",
+    "step": 2,
+    "reason": "Abnormal fits the remaining goal of being outside the usual range, though the meaning of ab- is not yet clear.",
+    "choice": 1,
+    "expectation": "I expect to make “abnormal” and complete the remaining goal, perhaps with an explanation of ab-.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Postgame is a familiar word, but it does not match the remaining goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abnormal completed the goal, and ab- was explained as “away from”; the new goal points to postgame.",
+    "reaction": "The connection to abnormal makes sense, though ab- is less obvious in abrupt and abstain.",
+    "step": 3,
+    "reason": "Postgame fits something taking place after the final whistle, and it is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect to make “postgame” and complete the new goal, possibly learning what post- means.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postgame completed the final goal and confirmed that post- means “after.” All goals are complete.",
+    "reaction": "The final-whistle clue made postgame clear, though postseason means after the regular season, not necessarily after every game.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Preheat was the clearest connection: pre- means “before,” and warming an oven before baking is familiar.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The postgame combination was predictable once the goal appeared, especially as the only offered combination.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Ab- means “away from,” which helps explain abnormal, but its connection to abrupt and abstain remained less obvious.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "No action lacked a clear goal, but unprecedented as an example of pre- was not immediately transparent without breaking down the rest of the word.",
+        "steps": [
+          1
+        ]
+      },
+      "continue": {
+        "text": "I would probably continue for another chapter to see more word-part connections, though I would want clearer explanations of less obvious examples.",
+        "steps": [
+          1,
+          2
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

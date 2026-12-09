@@ -1,0 +1,130 @@
+[
+  {
+    "step": 1,
+    "reason": "Inscribe matches the goal of writing a name into a surface; in- means into.",
+    "choice": 1,
+    "expectation": "I expect inscribe to complete that goal and perhaps explain scribe.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Inject also matches a current goal, but I chose the writing clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Inscribe completed the writing goal and explained scrib/script as “write”; graphite is now a goal.",
+    "reaction": "The link to manuscript and transcript is useful.",
+    "step": 2,
+    "reason": "Graphite matches the new pencil-mineral clue.",
+    "choice": 2,
+    "expectation": "I expect graphite to complete the mineral goal, though I’m unsure what -ite means.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inject matches the other current goal, but I chose the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Graphite completed the mineral goal and explained graph/gram as writing, but -ite remains unexplained.",
+    "reaction": "The connection between graphite and writing makes sense.",
+    "step": 3,
+    "reason": "Bibliomania appears to match the new goal about an overwhelming passion for collecting books.",
+    "choice": 3,
+    "expectation": "I expect bibliomania to complete the goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inject matches the remaining fluid goal, but I chose the new book clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bibliomania completed the book-collecting goal and explained biblio as “book,” though mania was not explained separately.",
+    "reaction": "Bibliography and bibliophile make the book connection clearer.",
+    "step": 4,
+    "reason": "Proficient matches the new goal of being skilled at a job.",
+    "choice": 4,
+    "expectation": "I expect proficient to complete the goal, though I’m unsure how ficient contributes to its meaning.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inject matches the fluid goal, but I chose the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Proficient completed the skill goal, but ficient remains unexplained.",
+    "reaction": "The word fits the clue, though its parts are unclear.",
+    "step": 5,
+    "reason": "Inject matches the remaining goal: forcing fluid into something.",
+    "choice": 1,
+    "expectation": "I expect inject to complete the fluid goal; in- means into and ject means throw.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Inject completed the fluid goal and revealed a goal about throwing an image onto a screen.",
+    "reaction": "The previously explained meaning of ject makes the connection clear.",
+    "step": 6,
+    "reason": "Project matches the new screen-image clue.",
+    "choice": 1,
+    "expectation": "I expect project to complete the image goal; pro- suggests forward and ject means throw.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Project completed the image goal and revealed a goal about going forward.",
+    "reaction": "The idea of throwing an image forward makes sense.",
+    "step": 7,
+    "reason": "Proceed matches the new goal and is the only available combination.",
+    "choice": 1,
+    "expectation": "I expect proceed to complete the goal; pro- means forward and the earlier chapter linked ced/cess to going.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Proceed completed the final goal and the chapter.",
+    "reaction": "The previously explained meanings of pro- and ced made the final connection clear.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Graphite linked graph/gram, meaning writing, to pencil marks, biography and autograph; the mineral goal also made sense.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Proficient matched the skill clue, but ficient was left unexplained, so its parts were less useful for learning the word.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Graphite’s connection to a root meaning writing was unexpected, though -ite remained unexplained.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Bibliomania fit the book-collecting goal and biblio was explained, but mania was not explained separately; proficient’s parts also remained unclear.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "I would continue: connections such as writing in graphite and throwing forward in project made the roots useful, though I would want clearer explanations of unfamiliar parts.",
+        "steps": [
+          2,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "step": 1,
+    "reason": "Predict matches saying what will happen ahead of time; pre- means before.",
+    "choice": 1,
+    "expectation": "I expect to make predict and complete that goal; dict may also be explained.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Semifinal matches the other goal, but I chose to start with predict."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dict means say or speak, explaining predict; the new goal suggests credible.",
+    "reaction": "The connection between pre- and dict makes predict clearer.",
+    "step": 2,
+    "reason": "Credible matches the new goal of being believable.",
+    "choice": 2,
+    "expectation": "I expect credible to complete the goal and perhaps explain cred.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Semifinal matches the other goal, but credible follows the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Cred means believe or trust, explaining credible; the new clue points to vocal.",
+    "reaction": "The connection between cred and credible is clear.",
+    "step": 3,
+    "reason": "Vocal matches the clue about the voice.",
+    "choice": 3,
+    "expectation": "I expect vocal to complete the goal and perhaps explain voc.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Semifinal also matches an active goal, but vocal follows the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Voc means call, connecting vocal to voice and vocation to a calling.",
+    "reaction": "The vocation connection is interesting, though the shift from call to voice is not fully explained.",
+    "step": 4,
+    "reason": "Semifinal matches the remaining goal about the round before the championship.",
+    "choice": 1,
+    "expectation": "I expect to make semifinal and complete that goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Semifinal completed the round-before-the-championship goal; the new clue points to octopus.",
+    "reaction": "The goal is clear, though how semi- means half in semifinal remains uncertain.",
+    "step": 5,
+    "reason": "Octopus matches the eight-armed animal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect to make octopus and complete the goal; octo means eight from the earlier chapter.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Octopus completed the final goal and the chapter; octo means eight.",
+    "reaction": "A straightforward finish, though pus was not explained.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Predict made the combination of pre- (“before”) and dict (“say”) clear and useful for understanding the word.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Semifinal matched its goal, but the connection between semi- (“half”) and the round before the championship remained unclear.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Voc means “call”; connecting that to a vocation as a calling was interesting, though the shift to vocal and voice was not fully explained.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Octopus matched the eight-armed animal and octo means eight, but pus was unexplained. It was also the only combination offered.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root connections like dict and cred, although I would want clearer explanations of less obvious word parts.",
+        "steps": [
+          1,
+          2
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

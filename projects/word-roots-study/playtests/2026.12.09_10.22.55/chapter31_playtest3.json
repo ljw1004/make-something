@@ -1,0 +1,110 @@
+[
+  {
+    "step": 1,
+    "reason": "Antifreeze matches the coolant goal directly; anti- suggests acting against freezing.",
+    "choice": 1,
+    "expectation": "I expect antifreeze to complete the coolant goal and perhaps explain anti-.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Chronology matches the other goal, but antifreeze is just as direct."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Antifreeze completed the coolant goal and confirmed that anti- means against; a balancing-weight goal appeared.",
+    "reaction": "The against-freezing connection is clear.",
+    "step": 2,
+    "reason": "Counterweight directly matches the new balancing-weight goal.",
+    "choice": 2,
+    "expectation": "I expect counterweight to complete that goal and perhaps explain counter-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Chronology also matches an active goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Counterweight completed the balancing goal and explained counter- as against or opposite; a chemistry goal appeared.",
+    "reaction": "The opposite-side connection makes sense.",
+    "step": 3,
+    "reason": "Dioxide matches the new goal; the clue suggests di- means two, though that meaning has not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect dioxide to complete the oxygen goal and perhaps explain di-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Chronology matches the other goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dioxide completed the chemistry goal and clarified that di- can mean twice or apart, depending on its origin.",
+    "reaction": "The two origins are useful but could be confusing.",
+    "step": 4,
+    "reason": "Chronology matches the remaining goal about events in time order; chron was explained as time earlier.",
+    "choice": 1,
+    "expectation": "I expect chronology to complete the time-order goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Confident is available, but it does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Chronology completed the time-order goal and revealed a goal about being sure of your ability.",
+    "reaction": "The chronology clue makes sense with chron meaning time.",
+    "step": 5,
+    "reason": "Confident matches the new goal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect confident to complete the goal; fid was explained as faith or trust earlier.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Confident completed the final goal, so the chapter is complete.",
+    "reaction": "The trust connection helps the confidence clue make sense.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dioxide was useful because it showed that di- can mean twice or apart depending on its origin; the two-oxygen goal made sense once explained.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Chronology was straightforward because chron had already been explained as time, but the result added no new explanation.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that di- has two different origins and meanings; it would be easy to confuse them.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Counterweight’s opposite-side clue made sense, but the connection between counter- and counterfeit was less clear from the explanation.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue for another chapter to see more root connections, although choosing from compatible pairs makes the decisions fairly predictable.",
+        "steps": [
+          1,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

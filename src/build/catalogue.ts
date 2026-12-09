@@ -23,9 +23,10 @@ export function catalogueDescription(description: string, storyPath: string): st
 
 const carouselOrder = [
   'stories/cookbook/cookbook.md',
-  'stories/settlement/settlement.md',
   'stories/creation/creation.md',
+  'stories/settlement/settlement.md',
   'stories/mars/mars.md',
+  'stories/dictionary/dictionary.md',
   'stories/theology/theology.md',
 ];
 

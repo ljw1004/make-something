@@ -1,0 +1,110 @@
+[
+  {
+    "step": 1,
+    "reason": "Aqu + -arium looks like aquarium, matching the tank goal.",
+    "choice": 1,
+    "expectation": "I expect an aquarium and an explanation of the water-related word part; the ending’s meaning is less clear.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Amicable matches the other goal and appeared earlier, but I chose the tank first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Aqua means water, and the sea-related goal is now available; the ending -arium remains unexplained.",
+    "reaction": "The water connection makes sense, though I’m curious about the ending.",
+    "step": 2,
+    "reason": "Mar + -ine looks like marine, which matches the sea goal.",
+    "choice": 2,
+    "expectation": "I expect marine and possibly an explanation of mar as a sea-related root.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Amicable matches the other goal, but I’ll follow the new sea clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Mar means sea, and the new goal points to terrain; the ending -ine was not explained.",
+    "reaction": "Marine and mariner make the sea connection clear.",
+    "step": 3,
+    "reason": "Terr + -ain looks like terrain, matching the new land-surface goal.",
+    "choice": 3,
+    "expectation": "I expect terrain and perhaps an explanation of terr; I’m unsure what -ain contributes.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Amicable still matches the other goal, but I’ll follow the land clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Terr means earth or land, making terrain and subterranean clearer; -ain remains unexplained.",
+    "reaction": "The land connection makes sense.",
+    "step": 4,
+    "reason": "Amic + -able forms amicable, matching the remaining friendly disagreement goal.",
+    "choice": 1,
+    "expectation": "I expect amicable to complete that goal, as its meaning appeared earlier.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amicable completed the friendship goal, and the new clue points to impede.",
+    "reaction": "The familiar amicable clue was straightforward; how “into” connects to impede is less clear.",
+    "step": 5,
+    "reason": "The only combination forms impede, which matches the new goal and appeared earlier.",
+    "choice": 1,
+    "expectation": "I expect impede to complete the goal, possibly with an explanation of how its parts connect.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Impede completed the final goal, but the result did not explain how “into” and “foot” connect to obstructing progress.",
+    "reaction": "The goal was clear from the familiar word, though the parts still feel uncertain.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Terrain linked terr, meaning land, to a useful vocabulary word and to subterranean. The water and sea roots also matched their goals clearly.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Amicable was straightforward but repeated an earlier definition without adding an explanation.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Terrain’s terr means earth or land, which also makes subterranean easier to understand.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Im- (into) + pede makes impede, but how “into” and “foot” produce its meaning was not explained. The endings -arium, -ine and -ain also remained unclear.",
+        "steps": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes, if another chapter explained more connections: the roots helped with vocabulary, although some word parts were left unexplained.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

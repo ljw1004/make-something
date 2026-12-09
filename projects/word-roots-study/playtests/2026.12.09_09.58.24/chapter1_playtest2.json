@@ -1,0 +1,96 @@
+[
+  {
+    "step": 1,
+    "reason": "The clue describes something abnormal: outside the usual range.",
+    "choice": {
+      "combine": "ab-",
+      "with": "normal"
+    },
+    "expectation": "The parts should form abnormal and satisfy the first goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "pre-",
+          "with": "heat"
+        },
+        "reason": "Preheat also directly matches the oven clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abnormal completes the first clue, and a new clue points to postgame.",
+    "reaction": "The meaning of ab- clarifies how the prefix relates to abnormal.",
+    "step": 2,
+    "reason": "Preheat directly matches bringing an oven to temperature before baking.",
+    "choice": {
+      "combine": "pre-",
+      "with": "heat"
+    },
+    "expectation": "The parts should form preheat and complete the oven goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "post-",
+          "with": "game"
+        },
+        "reason": "Postgame appears to match the new final-whistle clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Preheat completes the oven clue, leaving the final-whistle clue.",
+    "reaction": "The examples make the meaning of pre- clear, though unprecedented involves other word parts not explained here.",
+    "step": 3,
+    "reason": "Postgame means taking place after a game, matching the final-whistle clue.",
+    "choice": {
+      "combine": "post-",
+      "with": "game"
+    },
+    "expectation": "The parts should form postgame and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postgame completed the final goal, and the examples reinforced that post- means after.",
+    "reaction": "The final combination was straightforward; postscript was a useful additional example.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building abnormal and seeing ab- explained as “away from” was worthwhile; the prefix connection was less obvious than the other two.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Preheat and postgame were very easy because their familiar meanings matched the clues directly.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The example unprecedented included other word parts that were not explained, making its connection to pre- less clear.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "No combination felt arbitrary, though the examples abrupt and abstain did not clearly explain how “away from” connects to their meanings.",
+        "steps": [
+          1
+        ]
+      },
+      "continue": {
+        "text": "I might continue to see more challenging word connections; these familiar prefixes were a gentle start, with abnormal appropriately more demanding than preheat or postgame.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

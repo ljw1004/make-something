@@ -1,0 +1,118 @@
+[
+  {
+    "step": 1,
+    "reason": "Biology matches the goal about studying living things, though the meaning of -logy has not yet been explained.",
+    "choice": 1,
+    "expectation": "I expect bio and -logy to form biology and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Compel matches the other goal, but I chose the life-related goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bio means life, and the new goal points toward zoology; -logy still has not been explicitly explained.",
+    "reaction": "The connection between biology and biography is useful.",
+    "step": 2,
+    "reason": "Zoo suggests animals, so this fits the new study-of-animals goal.",
+    "choice": 2,
+    "expectation": "I expect zoology to complete the animal study goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compel fits the other goal, but zoology follows directly from biology."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zoo means animal, and the new clue suggests vivid; -logy still has no explicit meaning given.",
+    "reaction": "The biology-to-zoology connection makes sense.",
+    "step": 3,
+    "reason": "Vivid fits the lifelike clue, though the meaning of viv has not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect viv and -id to form vivid and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compel fits the other goal, but I chose to follow the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Viv means life, which explains the connection to vivid and revive.",
+    "reaction": "The link between vivid and life is interesting.",
+    "step": 4,
+    "reason": "Compel matches the remaining goal of forcing someone to act; pel was previously explained as push or drive.",
+    "choice": 1,
+    "expectation": "I expect compel to complete the force-someone-to-act goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compel completed the force goal, revealing a clue for tractor.",
+    "reaction": "The tractor clue connects clearly to tract, meaning pull.",
+    "step": 5,
+    "reason": "Tract plus -or forms tractor, matching the farm vehicle goal.",
+    "choice": 1,
+    "expectation": "I expect tractor to complete the farm vehicle goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tractor completed the vehicle goal, revealing a clue for distract.",
+    "reaction": "The pull connection carries over neatly to drawing attention away.",
+    "step": 6,
+    "reason": "Distract matches the new goal and is the only combination offered.",
+    "choice": 1,
+    "expectation": "I expect distract to complete the attention goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Distract completed the final goal, and the chapter is complete.",
+    "reaction": "Drawing attention away made sense as an extension of tract, meaning pull.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Biology and zoology made bio (life) and zoo (animal) useful through related study goals; viv (life) also clarified vivid.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Compel was a straightforward repeat of an earlier example and added little explanation here.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The connection between vivid and the root viv, meaning life, was unexpected.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The biology and zoology goals were clear, but -logy was never explicitly defined; its meaning as study could only be inferred from the examples.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. The connections between life roots and familiar words were useful, though explicit explanations of endings would help.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

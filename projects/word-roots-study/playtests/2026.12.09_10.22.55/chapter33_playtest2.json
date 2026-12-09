@@ -1,0 +1,108 @@
+[
+  {
+    "step": 1,
+    "reason": "Bene- plus factor looks like benefactor, someone who supports a cause, so it fits the first goal.",
+    "choice": 1,
+    "expectation": "I expect benefactor to complete the goal and perhaps explain bene-; I don't yet know what factor contributes.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Bellicose fits the other goal, but I chose to start with benefactor."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Benefactor completed the goal, and bene- means good or well; factor remains unexplained.",
+    "reaction": "The link between doing good and helping a cause makes sense.",
+    "step": 2,
+    "reason": "Malfunction fits the new goal of failing to work properly.",
+    "choice": 2,
+    "expectation": "I expect malfunction to complete the goal and perhaps explain mal-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Bellicose fits the other goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Malfunction completed the goal and showed that mal- means badly or ill.",
+    "reaction": "The connection to something working badly is clear.",
+    "step": 3,
+    "reason": "Misspell fits the new goal of writing a word with the wrong letters.",
+    "choice": 3,
+    "expectation": "I expect misspell to complete the goal and explain mis-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Bellicose fits the other goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Misspell completed the goal, and mis- means wrongly or badly.",
+    "reaction": "The prefix fits the familiar word clearly.",
+    "step": 4,
+    "reason": "Bellicose matches the remaining goal and was previously described as eager to fight.",
+    "choice": 1,
+    "expectation": "I expect bellicose to complete that goal; bell was previously explained as meaning war.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bellicose completed the fighting goal and revealed a contrasting goal about avoiding conflict.",
+    "reaction": "The contrast between war and peace is clear.",
+    "step": 5,
+    "reason": "Paci + -fic is the only offered combination and matches the earlier definition of pacific.",
+    "choice": 1,
+    "expectation": "I expect pacific to complete the peacefulness goal; pac was previously explained as peace.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Pacific completed the peacefulness goal and the chapter.",
+    "reaction": "The contrast with bellicose was clear.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Malfunction made mal- meaning badly easy to connect to something failing to work properly.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Bellicose was mostly a repeat of the earlier explanation of bell as war, and its ending -ose remained unexplained.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The contrast between bellicose and pacific brought the war-versus-peace connection into focus.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Benefactor fit the help-giving goal, and bene- meant good, but what factor contributed remained unexplained.",
+        "steps": [
+          1
+        ]
+      },
+      "continue": {
+        "text": "Probably not immediately: the goals and bene-, mal-, mis-, bell, and pac connections made sense, but the last two choices mainly reused earlier explanations.",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

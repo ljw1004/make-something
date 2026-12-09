@@ -1,0 +1,131 @@
+[
+  {
+    "step": 1,
+    "reason": "Audible matches the goal about being heard, and this may explain the unfamiliar aud root.",
+    "choice": 1,
+    "expectation": "I expect audible to complete the hearing goal and perhaps explain aud.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Postscript also matches a current goal, but I chose the hearing clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Aud means hear, and the next goal is about sight.",
+    "reaction": "The audience example makes the root easier to remember.",
+    "step": 2,
+    "reason": "Visible matches the new sight clue; the offered combination may explain vis.",
+    "choice": 2,
+    "expectation": "I expect visible to complete the goal and perhaps explain the root.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Postscript fits the other goal, but I chose the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vis means see, and the new goal concerns touch.",
+    "reaction": "Visual makes the root connection clear.",
+    "step": 3,
+    "reason": "Tangible fits the touch clue and may explain the unfamiliar tang root.",
+    "choice": 3,
+    "expectation": "I expect tangible to complete the goal and perhaps explain tang.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Postscript fits the other goal, but I chose the new sense clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tang means touch, and the new clue points to a bibliography.",
+    "reaction": "Tactile makes the touch connection clearer.",
+    "step": 4,
+    "reason": "Biblio means book, and bibliography was previously defined as a list of works used in a paper.",
+    "choice": 4,
+    "expectation": "I expect bibliography to complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Postscript fits the other goal, but I chose the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bibliography completed the list-of-works goal; the postscript goal remains.",
+    "reaction": "The familiar biblio and graphy parts made that match clear.",
+    "step": 5,
+    "reason": "Post- means after and script relates to writing, matching an extra note at the end of a letter.",
+    "choice": 1,
+    "expectation": "I expect postscript to complete the letter-note goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postscript completed the letter-note goal, and the new clue points to transcript.",
+    "reaction": "The P.S. explanation made the connection to writing after clear.",
+    "step": 6,
+    "reason": "Transcript was previously defined as a written record of spoken words.",
+    "choice": 1,
+    "expectation": "I expect transcript to complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transcript completed the written-record goal, and the new clue points to biography.",
+    "reaction": "The previously defined word made the match straightforward.",
+    "step": 7,
+    "reason": "This is the only offered combination; bio means life and graph relates to writing.",
+    "choice": 1,
+    "expectation": "I expect biography to complete the life-account goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Biography completed the life-account goal, finishing the chapter.",
+    "reaction": "The life-and-writing roots made the final match straightforward.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Postscript linked the familiar P.S. to “written after,” making both parts and the letter-note goal memorable.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Transcript was straightforward because its definition had already appeared; the connection between trans- (“across”) and a written record still felt unclear.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Tang and tact both mean touch; tactile helped make tangible understandable.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The audible clue says “loud enough,” but audible means able to be heard, even if quiet. The offered match made sense, though the wording could mislead.",
+        "steps": [
+          1
+        ]
+      },
+      "continue": {
+        "text": "Yes, for another chapter: the hearing, sight and touch roots and their goals were clear, and the P.S. explanation made an everyday abbreviation more meaningful.",
+        "steps": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

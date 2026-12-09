@@ -1,0 +1,134 @@
+[
+  {
+    "step": 1,
+    "reason": "Abduct matches the goal of taking someone away by force; ab- means away, and duct suggests leading.",
+    "choice": 1,
+    "expectation": "I expect abduct to complete that goal and possibly explain duct.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Abrupt matches the other goal, but I chose to follow the leading clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Duct means lead or draw, and the new goal points to portable.",
+    "reaction": "The connection between abduct and leading someone away makes sense.",
+    "step": 2,
+    "reason": "Port + -able appears to make portable, matching the new goal.",
+    "choice": 2,
+    "expectation": "I expect portable to complete the carrying goal and perhaps explain port.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Abrupt matches the other goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Port means carry, and the new goal suggests missive.",
+    "reaction": "Portable and porter make the carrying connection clear.",
+    "step": 3,
+    "reason": "Miss + -ive appears to form missive, a written message; the connection to sending is not yet explained.",
+    "choice": 3,
+    "expectation": "I expect missive to complete the message goal and perhaps explain miss.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Abrupt matches the other goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Miss means send, making missive and transmit clearer; disregard fits the new goal.",
+    "reaction": "The sending connection makes sense, though submissive is less obvious.",
+    "step": 4,
+    "reason": "Disregard means to give no attention to something, matching the warning goal.",
+    "choice": 4,
+    "expectation": "I expect disregard to complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Abrupt matches the other goal, but I chose the new goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disregard completed the warning goal; the suddenness goal remains.",
+    "reaction": "The connection between disregard and ignoring a warning is clear.",
+    "step": 5,
+    "reason": "Ab- + rupt forms abrupt, matching the remaining goal and the earlier example.",
+    "choice": 1,
+    "expectation": "I expect abrupt to complete the suddenness goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abrupt completed the suddenness goal, and the new goal points to discredit.",
+    "reaction": "The earlier example made abrupt predictable.",
+    "step": 6,
+    "reason": "Discredit matches giving people reason to doubt a source, as shown earlier.",
+    "choice": 1,
+    "expectation": "I expect discredit to complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Discredit completed the doubt goal, and the new goal points to disrupt.",
+    "reaction": "The earlier example makes this last match predictable.",
+    "step": 7,
+    "reason": "Dis- + rupt is the only offered combination and matches the interruption goal.",
+    "choice": 1,
+    "expectation": "I expect disrupt to complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disrupt completed the interruption goal and the chapter.",
+    "reaction": "The final match was clear but predictable from the earlier example.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Abduct and portable made duc/duct “lead or draw” and port “carry” clear through familiar goals.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Discredit and disrupt repeated earlier examples, so the last matches felt predictable rather than challenging.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "Miss means “send,” which explains missive and transmit; the connection to submissive remained unclear.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless: the goals matched the words. But missive was less familiar, and its connection to sending was uncertain until the result explained it.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would try another chapter for more root connections, though I would hope for fewer repeated examples and clearer explanations of less obvious words.",
+        "steps": [
+          1,
+          2,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "step": 1,
+    "reason": "Monotone matches the goal of a voice staying on one pitch.",
+    "choice": 1,
+    "expectation": "I expect mono- and tone to make monotone and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Auditory also matches a current goal, but monotone is listed first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Monotone completed the goal, and mono- means one; a multitasking goal appeared.",
+    "reaction": "The connection between one and a single pitch makes sense.",
+    "step": 2,
+    "reason": "Multi- plus task matches doing several jobs at once.",
+    "choice": 2,
+    "expectation": "I expect multitask to complete the new goal and perhaps explain multi-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Auditory matches the other goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Multitask completed the goal, and multi- means many; a goal about seeming to be everywhere appeared.",
+    "reaction": "The many-tasks connection is clear.",
+    "step": 3,
+    "reason": "Omnipresent matches the new goal of seeming to be everywhere.",
+    "choice": 3,
+    "expectation": "I expect omnipresent to complete the goal and possibly explain omni-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Auditory also matches an active goal, but I chose the new one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omnipresent completed the goal, and omni- means all.",
+    "reaction": "All and everywhere connect clearly, though omnivore seems less literal because it doesn't eat everything.",
+    "step": 4,
+    "reason": "Auditory matches the remaining goal about hearing.",
+    "choice": 1,
+    "expectation": "I expect auditory to complete the hearing goal; aud was previously explained as hear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Auditory completed the hearing goal, revealing a goal about excess.",
+    "reaction": "The hearing connection makes sense from the earlier explanation of aud.",
+    "step": 5,
+    "reason": "Superfluous matches the new goal and is the only combination offered.",
+    "choice": 1,
+    "expectation": "I expect superfluous to complete the goal; super- means above or beyond, though fluous has not been explained.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Superfluous completed the excess goal and the chapter, but fluous remains unexplained.",
+    "reaction": "The goal made sense, though the word’s parts still feel uncertain.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The sequence from monotone to multitask to omnipresent clearly contrasted mono- (one), multi- (many), and omni- (all).",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Superfluous was less helpful as a root exercise: super- suggests beyond, but fluous was not explained.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Omnivore was a slightly misleading example of omni- meaning all: the clue says it eats plants and animals, not literally everything.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Superfluous was the only combination offered, and the meaning of fluous was unclear, although the excess goal matched the word.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue for another chapter: contrasting the number prefixes was useful, though I would want clearer explanations of unfamiliar parts.",
+        "steps": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

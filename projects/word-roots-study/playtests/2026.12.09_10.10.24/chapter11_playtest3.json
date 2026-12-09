@@ -1,0 +1,111 @@
+[
+  {
+    "step": 1,
+    "reason": "Immerse matches the goal of plunging into liquid, and im- is labeled “into.”",
+    "choice": 1,
+    "expectation": "I expect to make immerse and complete that goal, though merse itself has not been explained yet.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Diction matches the other goal and was explained earlier, but I chose to explore the new prefix first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Immerse completed the liquid goal and revealed a goal about breathing out; im- means into, though merse remains unexplained.",
+    "reaction": "The prefix fits the clue clearly.",
+    "step": 2,
+    "reason": "Exhale matches the new goal of breathing air out.",
+    "choice": 2,
+    "expectation": "I expect exhale to complete the breathing-out goal and perhaps explain ex-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Diction matches the other goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Exhale completed the breathing goal, explained ex- as “out,” and revealed a seedling goal.",
+    "reaction": "The prefix fits the breathing clue clearly.",
+    "step": 3,
+    "reason": "Transplant matches moving a seedling to a new place.",
+    "choice": 3,
+    "expectation": "I expect to make transplant and complete the seedling goal, perhaps learning what trans- means.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Diction matches the other goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transplant completed the seedling goal and explained trans- as “across.”",
+    "reaction": "The connection to moving a plant makes sense, though transient is less obvious.",
+    "step": 4,
+    "reason": "Diction matches the remaining goal of a writer’s choice of words.",
+    "choice": 1,
+    "expectation": "I expect to make diction and complete that goal, as the earlier chapter explained this word.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Credence is a familiar example from earlier, but it does not match the visible goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Diction completed the writing goal and revealed a goal about belief.",
+    "reaction": "The familiar example made the next goal straightforward.",
+    "step": 5,
+    "reason": "Credence matches the new goal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect credence to complete the belief goal, as its meaning was explained earlier.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Credence completed the belief goal and the chapter.",
+    "reaction": "The familiar word made the final combination straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Exhale linked ex- meaning “out” directly to breathing out; the goal and prefix made sense together.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Credence was a straightforward repeat of an earlier example and the only offered combination.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Trans- means “across,” which fits transplant and transport, but its connection to transient remained unclear.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Immerse fit the liquid goal and im- meant “into,” but merse itself was not explained. The link from ex- to eloquent was also unclear.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue to learn more roots, though I would want clearer explanations of less obvious connections.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

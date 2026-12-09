@@ -1,0 +1,88 @@
+[
+  {
+    "step": 1,
+    "reason": "Pre- suggests before, so it fits heating the oven before baking.",
+    "choice": {
+      "combine": "pre-",
+      "with": "heat"
+    },
+    "expectation": "The parts should form preheat and satisfy the oven goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "ab-",
+          "with": "normal"
+        },
+        "reason": "Abnormal also appears to fit the other goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Preheat completed the oven goal and confirmed that pre- means before.",
+    "reaction": "The connection was straightforward.",
+    "step": 2,
+    "reason": "Abnormal means outside the usual range, matching the remaining visible goal.",
+    "choice": {
+      "combine": "ab-",
+      "with": "normal"
+    },
+    "expectation": "The parts should form abnormal and complete that goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abnormal completed the range goal, and a new goal asks for something after the final whistle.",
+    "reaction": "The ab- explanation made its connection to abnormal clearer.",
+    "step": 3,
+    "reason": "Post- suggests after, and a game ends with a final whistle.",
+    "choice": {
+      "combine": "post-",
+      "with": "game"
+    },
+    "expectation": "The parts should form postgame and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postgame completed the final goal and confirmed that post- means after.",
+    "reaction": "The final connection was straightforward.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Abnormal was most worthwhile: the explanation connected ab- meaning “away from” to a familiar word, making the prefix clearer.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Preheat and postgame felt too easy because their familiar meanings closely matched the clues.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Learning that ab- means “away from” changed how I understood abnormal; abrupt and abstain were less obvious examples.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The link between “away from” and abrupt or abstain was not fully explained, so those examples felt harder to connect to the prefix. None of the required combinations felt arbitrary.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I might continue if later chapters offer more demanding clues and explain less familiar connections; these three combinations were straightforward.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

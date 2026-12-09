@@ -1,0 +1,111 @@
+[
+  {
+    "step": 1,
+    "reason": "Predict matches saying what will happen ahead of time; pre- means before, as shown earlier.",
+    "choice": 1,
+    "expectation": "I expect to make predict and complete that goal; I’m not yet sure what dict means on its own.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Semifinal also matches a current goal and was explained earlier, but I chose predict first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dict means say or speak, explaining predict; a new goal asks for something believable.",
+    "reaction": "The link between dict and predict makes sense; abdicate is less obvious from the clue.",
+    "step": 2,
+    "reason": "Credible matches the new goal, though cred has not yet been explained.",
+    "choice": 2,
+    "expectation": "I expect credible to complete the believable goal and perhaps explain cred.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Semifinal also matches an existing goal and was explained earlier."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Cred means believe or trust, explaining credible; the new goal asks for a voice-related word.",
+    "reaction": "The connection between cred and credible is clear.",
+    "step": 3,
+    "reason": "Vocal matches the new goal, although voc has not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect vocal to complete the goal and perhaps explain voc.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Semifinal matches the other current goal, but I chose the new one first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Voc means call, connecting vocal to voice and vocation to a calling.",
+    "reaction": "The vocation example makes the root connection clearer.",
+    "step": 4,
+    "reason": "Semifinal matches the remaining goal and was explained earlier.",
+    "choice": 1,
+    "expectation": "I expect to make semifinal and complete the championship-round goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Octopus is familiar, but it does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Semifinal completed the goal, and the new goal asks for an eight-armed sea animal.",
+    "reaction": "The new goal makes the remaining combination straightforward.",
+    "step": 5,
+    "reason": "Octopus matches the goal and is the only offered combination; octo means eight.",
+    "choice": 1,
+    "expectation": "I expect to make octopus and complete the goal; the meaning of pus has not been explained.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Octopus completed the final goal; its name combines eight with a Greek word for foot, though its limbs are called arms.",
+    "reaction": "The distinction between the name and the animal’s arms was surprising.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Predict was worthwhile: pre- meant before, and learning that dict means say made the word’s parts fit its goal.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Semifinal felt repetitive because its meaning and semi- had already been explained in the background.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Octopus literally refers to eight feet, even though biologists call the limbs arms; pus was unexplained until the result.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Abdicate was an uncertain example of dict: giving up a position did not clearly connect to saying or speaking. Cred and voc became clear only after their combinations.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes; I’d try another chapter for connections like voc meaning call and vocation as a calling, though the familiar goal matches were predictable.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,171 @@
+[
+  {
+    "step": 1,
+    "reason": "Rupture means a tear or break, matching the first goal.",
+    "choice": {
+      "combine": "rupt",
+      "with": "-ure"
+    },
+    "expectation": "The parts should form rupture and complete the break goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupture completed the break goal, and the new clue suggests dissect.",
+    "reaction": "The link between rupt and break is useful; abrupt is less immediately obvious.",
+    "step": 2,
+    "reason": "Dissect means to cut apart a specimen for examination.",
+    "choice": {
+      "combine": "dis-",
+      "with": "sect"
+    },
+    "expectation": "The parts should form dissect and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "optim",
+          "with": "-ist"
+        },
+        "reason": "Optimist also matches the other goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dissect completed the specimen clue, and sect means cut; the new clue suggests defrost.",
+    "reaction": "The connection to bisect is useful, though sector is less obvious.",
+    "step": 3,
+    "reason": "Defrost means to remove ice, matching the new goal.",
+    "choice": {
+      "combine": "de-",
+      "with": "frost"
+    },
+    "expectation": "The parts should form defrost and complete the ice-removal goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "optim",
+          "with": "-ist"
+        },
+        "reason": "Optimist matches the other active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Defrost completed the ice clue; the new clue points to nonchalant, which appeared in Chapter 2.",
+    "reaction": "The meaning of de- helps explain defrost, though its connection to debunk is less obvious.",
+    "step": 4,
+    "reason": "Nonchalant means casually unconcerned, matching the new goal.",
+    "choice": {
+      "combine": "non-",
+      "with": "chalant"
+    },
+    "expectation": "The parts should form nonchalant and complete the goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "optim",
+          "with": "-ist"
+        },
+        "reason": "Optimist also matches the other active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Nonchalant completed the clue; the remaining visible goal points to optimist.",
+    "reaction": "The answer was familiar from Chapter 2, although chalant itself remains unexplained.",
+    "step": 5,
+    "reason": "Optimist means someone who expects a good outcome, and -ist was introduced as a person ending.",
+    "choice": {
+      "combine": "optim",
+      "with": "-ist"
+    },
+    "expectation": "The parts should form optimist and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Optimist completed the previous goal; the new clue points to artist.",
+    "reaction": "The new clue is straightforward, though optim remains unexplained.",
+    "step": 6,
+    "reason": "An artist creates paintings or sculpture, and -ist denotes a person who practices something.",
+    "choice": {
+      "combine": "art",
+      "with": "-ist"
+    },
+    "expectation": "The parts should form artist and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Artist completed the goal; the new clue points to amplify.",
+    "reaction": "Artist was straightforward, and amplify recalls Chapter 5.",
+    "step": 7,
+    "reason": "Amplify means to increase strength or volume, matching the new clue.",
+    "choice": {
+      "combine": "ampl",
+      "with": "-ify"
+    },
+    "expectation": "The parts should form amplify and complete the signal goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal goal; the new clue suggests disregard.",
+    "reaction": "The earlier example made amplify familiar, though ampl itself was not explained.",
+    "step": 8,
+    "reason": "Disregard means to give no attention to something, matching the warning clue.",
+    "choice": {
+      "combine": "dis-",
+      "with": "regard"
+    },
+    "expectation": "The parts should form disregard and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disregard completed the final goal and the chapter.",
+    "reaction": "The clue was straightforward after learning dis- earlier.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was appropriately demanding: learning sect means “cut” connected it to bisect, although the connection to sector remained less clear.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Artist felt too easy: both the word and the -ist ending were already familiar.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Rupt meaning “break” helped explain rupture and disrupt, but its connection to abrupt was less obvious.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Nonchalant was recognizable from Chapter 2, but chalant was not explained. Optim in optimist and ampl in amplify also remained unexplained, making those splits feel less informative.",
+        "steps": [
+          4,
+          5,
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would continue if later chapters offered more challenging word-part connections and explained them; several clues here were familiar, while abrupt and sector needed more explanation.",
+        "steps": [
+          1,
+          2,
+          6,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "step": 1,
+    "reason": "Inscribe matches the goal of writing a name into a surface; in- means into.",
+    "choice": 1,
+    "expectation": "I expect to make inscribe and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Inject also matches a current goal, but I chose the writing clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Inscribe completed the writing goal, and scrib means write; the new goal asks for a pencil mineral.",
+    "reaction": "The connection to manuscript and transcript makes the root clearer.",
+    "step": 2,
+    "reason": "Graphite is the gray mineral used in pencils, so graph + -ite matches the new goal.",
+    "choice": 2,
+    "expectation": "I expect graphite to complete the pencil-mineral goal, though I don't yet know what graph means.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inject matches the other current goal, but I chose the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Graphite completed the mineral goal, and graph means write; the new goal concerns collecting books.",
+    "reaction": "The link between graphite and writing makes sense, though the meaning of -ite wasn't explained.",
+    "step": 3,
+    "reason": "Bibliomania appears to match the new goal; I'm inferring biblio relates to books and mania to an intense passion.",
+    "choice": 3,
+    "expectation": "I expect bibliomania to complete the book-collecting goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inject matches the other current goal, but I chose the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bibliomania completed the book-collecting goal, and biblio means book; mania wasn't explained.",
+    "reaction": "Bibliography and bibliophile make the book root easier to recognize.",
+    "step": 4,
+    "reason": "Proficient matches the new goal of being skilled at a job.",
+    "choice": 4,
+    "expectation": "I expect proficient to complete the skill goal, though the meaning of ficient is unclear.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inject matches the other current goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Proficient completed the skill goal, but ficient remains unexplained.",
+    "reaction": "The word matched the clue, though its parts are still unclear.",
+    "step": 5,
+    "reason": "Inject matches the remaining goal: force a fluid into something.",
+    "choice": 1,
+    "expectation": "I expect inject to complete the fluid goal; in- means into and ject means throw.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Inject completed the fluid goal and revealed a goal about throwing an image onto a screen.",
+    "reaction": "The earlier meaning of ject as throw makes the new clue understandable.",
+    "step": 6,
+    "reason": "Project matches the screen clue, with pro- suggesting forward and ject meaning throw.",
+    "choice": 1,
+    "expectation": "I expect project to complete the image-on-a-screen goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Project completed the screen clue and revealed a goal about going forward.",
+    "reaction": "The forward-and-throw connection makes sense for projecting an image.",
+    "step": 7,
+    "reason": "Proceed matches the new goal and is the only offered combination; the earlier ced root means go or yield.",
+    "choice": 1,
+    "expectation": "I expect proceed to complete the goal, though the spelling change from ced to ceed is not explained.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Proceed completed the final goal and the chapter; the ced-to-ceed spelling change remains unexplained.",
+    "reaction": "The forward-and-go connection makes sense, although the spelling is uncertain.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Inscribe and graphite connected scrib and graph to writing, with useful examples such as manuscript and biography.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Proficient matched the skill clue, but ficient remained unexplained, so the parts taught me less than the complete word.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Graphite shares a writing root with biography and autograph; its connection to pencil marks makes sense, though -ite was not explained.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Bibliomania fit the book-collecting goal and biblio was explained, but mania was not; the ced-to-ceed spelling change in proceed also lacked an explanation.",
+        "steps": [
+          3,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter to see more useful connections between roots and familiar words, provided unfamiliar pieces get clearer explanations.",
+        "steps": [
+          1,
+          2,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

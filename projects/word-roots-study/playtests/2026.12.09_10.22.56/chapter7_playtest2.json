@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "Rupture fits the clue for a tear or break, though the stem rupt has not yet been explained.",
+    "choice": {
+      "combine": "rupt",
+      "with": "-ure"
+    },
+    "expectation": "The parts should form rupture and satisfy the break clue.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupt means break, and the new clue points to dissect.",
+    "reaction": "The connection between rupture and disrupt is useful.",
+    "step": 2,
+    "reason": "Dissect means to cut apart for examination; dis- was introduced as meaning apart.",
+    "choice": {
+      "combine": "dis-",
+      "with": "sect"
+    },
+    "expectation": "The parts should form dissect and complete the specimen clue.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "compile",
+          "with": "-ation"
+        },
+        "reason": "Compilation also fits an active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sect means cut, and the new clue points to defrost.",
+    "reaction": "The link between dissect and bisect is useful.",
+    "step": 3,
+    "reason": "Defrost means to remove frost or ice.",
+    "choice": {
+      "combine": "de-",
+      "with": "frost"
+    },
+    "expectation": "The parts should form defrost and complete the ice clue.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "compile",
+          "with": "-ation"
+        },
+        "reason": "Compilation also fits an active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "De- can mean away or undo; the remaining collection clue points to compilation.",
+    "reaction": "Defrost was straightforward, though de- has several meanings.",
+    "step": 4,
+    "reason": "Compilation was defined in chapter 6 as a collection assembled from several sources.",
+    "choice": {
+      "combine": "compile",
+      "with": "-ation"
+    },
+    "expectation": "The parts should form compilation and complete the collection goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compilation completed the collection goal, and the new signal clue points to amplify.",
+    "reaction": "The spelling change from compile to compilation is worth noticing.",
+    "step": 5,
+    "reason": "Chapter 6 defined amplify as making something louder or larger, matching the signal clue.",
+    "choice": {
+      "combine": "ampl",
+      "with": "-ify"
+    },
+    "expectation": "The parts should form amplify and complete the signal goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal goal and the chapter.",
+    "reaction": "The final connection was straightforward because amplify had already been defined.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was appropriately demanding: the clue suggested the word, and the result explained sect as “cut” and connected it to bisect.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Amplify felt too easy after its definition appeared in chapter 6; the clue mostly tested recall.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Rupture connected to disrupt through rupt, meaning “break.” The stem had not been explained before the combination.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "The spelling change from compile to compilation was visible but not explained, so choosing -ation rather than another ending felt less supported.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "I would continue to see more useful word connections, though I would want explanations for spelling changes and unfamiliar stems rather than relying only on recognition.",
+        "steps": [
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "step": 1,
+    "reason": "Rupture seems to match the goal about a tear or break, although the meaning of rupt hasn't been explained yet.",
+    "choice": 1,
+    "expectation": "I expect rupture to complete the break goal and possibly explain its parts.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Compilation matches the other goal, but I chose to investigate the chapter's theme first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupt means “break,” and the new goal asks for cutting a specimen apart.",
+    "reaction": "The connection to disrupt makes the root clearer.",
+    "step": 2,
+    "reason": "Dissect matches the new goal, and dis- has been explained as “apart.”",
+    "choice": 2,
+    "expectation": "I expect dissect to complete the specimen goal and perhaps explain sect.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compilation matches the other goal, but dissect addresses the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sect means “cut,” making dissect's parts clearer; the new goal is to remove ice.",
+    "reaction": "Bisect is a helpful example, though bi- hasn't been explained here.",
+    "step": 3,
+    "reason": "Defrost matches the new ice-removal goal, although de- hasn't been explained yet.",
+    "choice": 3,
+    "expectation": "I expect defrost to complete the goal and perhaps explain de-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compilation matches the other goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "De- can mean “away” or “undo,” which explains defrost.",
+    "reaction": "The ice-removal connection makes sense, though debunk is less obvious from its parts.",
+    "step": 4,
+    "reason": "Compilation matches the remaining goal about a collection assembled from sources.",
+    "choice": 1,
+    "expectation": "I expect compilation to complete that goal; the spelling may change when the ending joins.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Amplify is familiar from the earlier example, but it doesn't match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compilation completed the collection goal, and the new goal asks for increasing a signal's strength or volume.",
+    "reaction": "The spelling change makes sense, though the meaning of the stem wasn't explained.",
+    "step": 5,
+    "reason": "Amplify matches the new goal and is the only available combination.",
+    "choice": 1,
+    "expectation": "I expect amplify to complete the signal goal; -ify was previously explained as “make or become.”",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal goal, and all chapter goals are complete.",
+    "reaction": "The familiar -ify meaning made the last combination straightforward, though it was the only available one.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was worthwhile: dis- means apart and sect means cut, making the specimen goal clear. Rupt meaning break also connected well to rupture and disrupt.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Compilation matched the collection goal, but its stem wasn't explained; the spelling change was clearer than the word parts.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Sect means cut, which helped explain bisect, though bi- wasn't explained in the visible material.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Defrost made sense once de- was explained as away or undo, but debunk was less clear from its parts. The signal goal for amplify made sense, though ampl wasn't explained.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes, I'd try another chapter: the connections between roots and familiar words were useful, though I'd want clearer explanations of stems.",
+        "steps": [
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

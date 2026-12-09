@@ -1,0 +1,35 @@
+# Dictionary Game study
+
+Dictionary Game is a text-tile vocabulary game for eighth graders preparing for the HSPT. Each clue asks for a word the player can build. [Play on the local development server](http://127.0.0.1:5173/index.html?story=stories/dictionary/dictionary.md) · [Manuscript](../../stories/dictionary/dictionary.md) · [Design brief](../../stories/dictionary/design-brief.md)
+
+The [coverage table and chapter sequence](coverage.md) identify the popup examples and required constructions for 43 selected prefix entries, all 57 root entries and all nine suffix entries. An exact match is marked against the prep site's vocabulary list. These are words from the site's practice material. [Source families](https://hsptcentral.com/vocabulary/roots) · [Practice vocabulary](https://hsptcentral.com/vocabulary/word-list)
+
+The 40 vocabulary chapters have 224 required words and 109 optional combinations. Three existing combinations also explain alternate readings. The opening chapter starts with six tiles. Across the legal reference route, chapter 2 begins with eight tiles, chapter 3 with seven and the peak is ten. The packing check also counts every distinct ingredient needed in a chapter, including earlier words used as ingredients. Each chapter fits within ten even under this conservative count.
+
+Every family has its own first-use card with three examples by default. The two meanings of **im-** and the pair **hyper-** and **hypo-** each get two examples and a one-line comparison. Fifteen families have one required gameplay word, 39 have two and 55 have three or more. Concentrating practice in harder families keeps room for contrasts such as *concede* and *recede*. Seventy-one required builds are exact headwords on the prep site's word list. Each vocabulary chapter’s author comment describes the scene illustrated on its board.
+
+Every part tile has a stand-alone encyclopedia entry with its origin and examples. For a taught family these match its first-use popup, including any comparison note. A finished word has its own definition and the origins of its parts. Selected builds also have short discoveries about the whole word. In chapter 39, *misnomer* reunites the *mis-* and *nom/nomin* families and explains how the French verb for naming fits the word.
+
+The [grade-four familiarity audit](grade-four-audit.md) records the decision to remove *non-* and identifies the next candidates for review.
+
+The [gameplay word audit](gameplay-word-audit.md) gives a keep, rework or cut decision for each required word at the point where the player builds it.
+
+The [construction audit](construction-audit.md) accounts for the 224 required builds, including words whose meaning changes substantially between their roots and modern English.
+
+[Playtest findings and all 40 chapter scores](working-notes.md) · [Run versions and reports](playtests/README.md)
+
+## Chapter artwork
+
+The carousel cover palette sheets show the open dictionary in eight colourways on [iPhone](artwork/dictionary-cover-palettes-iphone.png) and [iPad portrait](artwork/dictionary-cover-palettes-ipad.png).
+
+The [board contact sheet](artwork/chapter-boards.pdf) pairs the iPhone and iPad portrait opening board for each of the 40 vocabulary chapters. The [first six primary illustrations](artwork/chapters-01-06/) supplied the first six boards. The [two-ink print masters](artwork/print-masters/) supply chapters 7–40. Each illustrated [chapter background](../../stories/dictionary/assets/) carries its generation prompt in the PNG metadata.
+
+## Chapter 41 — Open anywhere
+
+The family game began with two brothers opening their two-volume Oxford English Dictionary to an arbitrary page and challenging each other to explain every word. The next generation plays with a hefty one-volume OED. The closing chapter draws on that tradition. These were the three versions considered.
+
+- **Open anywhere.** “Find the heaviest dictionary in the house. Open it anywhere. Take turns down the page. Can you explain every word between you?” A two-volume dictionary on a shelf and a one-volume dictionary open between two chairs carry the family story in the picture.
+- **My brother and I used to play this.** “My brother and I played with a dictionary so big it came in two volumes. Now my daughters play with one so big it takes both hands. Your turn. Open anywhere.”
+- **Stump me.** “Pick one word on the page you think the other person won’t know. Let them try the pieces before you read the definition. Then trade places.”
+
+The chapter opening uses *Open anywhere*. The movable dictionary’s entry tells the family story and invites two readers to trade words.

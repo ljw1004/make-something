@@ -1,0 +1,105 @@
+[
+  {
+    "step": 1,
+    "reason": "Antifreeze directly matches the coolant clue.",
+    "choice": {
+      "combine": "anti-",
+      "with": "freeze"
+    },
+    "expectation": "This should make antifreeze and complete the coolant goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Antifreeze completed the coolant goal and revealed a balancing-weight clue.",
+    "reaction": "The meaning of anti- fits the result clearly.",
+    "step": 2,
+    "reason": "Counterweight matches the new clue: a weight balancing a load.",
+    "choice": {
+      "combine": "counter-",
+      "with": "weight"
+    },
+    "expectation": "This should form counterweight and complete the balancing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Counterweight completed the balancing goal and revealed a chemistry clue.",
+    "reaction": "The opposite-side meaning of counter- makes sense here.",
+    "step": 3,
+    "reason": "Dioxide matches the clue: di- indicates two, and oxide refers to oxygen.",
+    "choice": {
+      "combine": "di-",
+      "with": "oxide"
+    },
+    "expectation": "This should form dioxide and complete the chemistry goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dioxide completed the chemistry goal; di- can mean twice or apart depending on its origin.",
+    "reaction": "The two origins of di- are a useful distinction.",
+    "step": 4,
+    "reason": "Chronology matches the remaining goal, and chron was introduced as time in Chapter 29.",
+    "choice": {
+      "combine": "chrono",
+      "with": "-logy"
+    },
+    "expectation": "This should form chronology and complete the events-in-order goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Chronology completed the ordering goal and revealed a clue for confident.",
+    "reaction": "The familiar time root made that connection straightforward.",
+    "step": 5,
+    "reason": "Confident was defined by this clue in Chapter 30.",
+    "choice": {
+      "combine": "con-",
+      "with": "fident"
+    },
+    "expectation": "This should form confident and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Confident completed the final goal, finishing the chapter.",
+    "reaction": "The earlier definition made the last match straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dioxide was the most worthwhile: its result distinguished di- meaning twice from a different origin meaning apart.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Antifreeze and counterweight felt rather easy because the clues closely matched familiar words.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that di- can have different meanings depending on its origin.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Confident was easy to match using Chapter 30, but this result did not explain how con- connects with fident to produce its meaning.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more distinctions like the two origins of di-, though I would hope for more demanding clues. Chronology was an appropriate review of Chapter 29; none of these tasks felt too hard.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

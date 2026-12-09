@@ -1,0 +1,134 @@
+[
+  {
+    "step": 1,
+    "reason": "Derm plus -al appears to form dermal, matching the skin clue.",
+    "choice": {
+      "combine": "derm",
+      "with": "-al"
+    },
+    "expectation": "This should create dermal and complete the skin goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dermal completed the skin goal and revealed a teeth clue; derm means skin.",
+    "reaction": "The skin examples made the root clear.",
+    "step": 2,
+    "reason": "Dent and -ist form dentist, someone who treats teeth.",
+    "choice": {
+      "combine": "dent",
+      "with": "-ist"
+    },
+    "expectation": "This should create dentist and complete the teeth goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dentist completed the teeth goal and revealed an animal-diet clue; dent means tooth.",
+    "reaction": "The dental examples make the root easier to recognize.",
+    "step": 3,
+    "reason": "Carni and vore form carnivore, which matches an animal that eats other animals.",
+    "choice": {
+      "combine": "carni",
+      "with": "vore"
+    },
+    "expectation": "This should create carnivore and complete the animal-diet goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Carnivore completed the animal-diet goal and revealed the omniscient clue; carn means flesh.",
+    "reaction": "The flesh connection helps explain carnivore, though vore has not been explained on its own.",
+    "step": 4,
+    "reason": "Omni- means all from Chapter 19, and omniscient matches the new clue.",
+    "choice": {
+      "combine": "omni-",
+      "with": "scient"
+    },
+    "expectation": "This should create omniscient and complete the knowing-everything goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omniscient completed the knowing-everything goal, though scient has not been explained on its own.",
+    "reaction": "The familiar omni- clue made the word recognizable.",
+    "step": 5,
+    "reason": "Vit and -al form vital, which matches the remaining goal and was introduced in Chapter 16.",
+    "choice": {
+      "combine": "vit",
+      "with": "-al"
+    },
+    "expectation": "This should create vital and complete the essential-to-life goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vital completed the life clue and revealed a sight clue.",
+    "reaction": "The earlier explanation of viv and vit made vital straightforward.",
+    "step": 6,
+    "reason": "Visu and -al form visual, which matches the sight clue and appeared in Chapter 17.",
+    "choice": {
+      "combine": "visu",
+      "with": "-al"
+    },
+    "expectation": "This should create visual and complete the sight goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Visual completed the sight goal and revealed an animal-diet clue.",
+    "reaction": "The familiar sight root made visual straightforward.",
+    "step": 7,
+    "reason": "Omnivore matches the clue and was introduced in Chapter 19; omni- means all, though vore has not been explained on its own.",
+    "choice": {
+      "combine": "omni-",
+      "with": "vore"
+    },
+    "expectation": "This should create omnivore and complete the animal-diet goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omnivore completed the final goal and the chapter; the meaning of -vore still was not explained on its own.",
+    "reaction": "It was satisfying to finish with a word introduced in Chapter 19.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Carnivore was worthwhile: connecting carn to flesh helped explain the word, although -vore was left unexplained.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Vital and visual felt too easy because their roots and meanings had already appeared in Chapters 16 and 17.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I recognized omniscient from omni- and the clue, but the result did not explain scient on its own.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, but the meanings of -vore and scient had to be inferred from whole-word clues rather than explicit explanations.",
+        "steps": [
+          3,
+          4,
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root connections like carnivore. Dentist was appropriately approachable, while omniscient was more demanding without an explanation of scient; none felt too hard to complete.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

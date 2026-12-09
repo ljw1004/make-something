@@ -1,0 +1,113 @@
+[
+  {
+    "step": 1,
+    "reason": "Mono- plus tone looks like monotone, matching the one-pitch voice goal.",
+    "choice": 1,
+    "expectation": "I expect monotone to complete the one-pitch goal and perhaps explain mono-.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Auditory also matches an active goal, but I chose the chapter's one-voice clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Monotone completed the one-pitch goal, and mono- means one; the new goal points to multitask.",
+    "reaction": "The connection between one and monotone makes sense.",
+    "step": 2,
+    "reason": "Multi- plus task matches doing several jobs at once.",
+    "choice": 2,
+    "expectation": "I expect multitask to complete the new goal and perhaps explain multi-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Auditory matches the other active goal, but I chose the newly revealed goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Multitask completed the goal and confirmed that multi- means many; the new goal suggests omnipresent.",
+    "reaction": "Many tasks is a clear connection.",
+    "step": 3,
+    "reason": "Omni- plus present looks like omnipresent, matching the new goal.",
+    "choice": 3,
+    "expectation": "I expect omnipresent to complete the everywhere-at-once goal and explain omni-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Auditory matches the other active goal, but I chose the newly revealed goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omnipresent completed the goal and explained omni- as “all.”",
+    "reaction": "Being present everywhere makes the connection clear.",
+    "step": 4,
+    "reason": "Audit plus -ory forms auditory, matching the remaining hearing goal.",
+    "choice": 1,
+    "expectation": "I expect auditory to complete the hearing goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Superfluous is available, but it does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Auditory completed the hearing goal and revealed a goal matching superfluous.",
+    "reaction": "The hearing connection makes sense from the earlier explanation of aud.",
+    "step": 5,
+    "reason": "Superfluous matches the new goal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect superfluous to complete the goal; the meaning of fluous itself is uncertain.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Superfluous completed the final goal, though fluous remains unexplained.",
+    "reaction": "The word matched the clue, but its pieces were less clear than the others.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Monotone, multitask and omnipresent made the meanings one, many and all clear through their goals.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Superfluous was the only remaining combination, and the result did not explain fluous or how it connects to excess.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Omni- means all; seeing it in omnipresent made the everywhere clue clearer.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Superfluous matched the earlier definition, but super- alone did not explain the whole word.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes, probably: the number prefixes connected clearly to familiar words, though I would want more explanation of unfamiliar pieces.",
+        "steps": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

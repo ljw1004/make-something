@@ -1,0 +1,190 @@
+[
+  {
+    "step": 1,
+    "reason": "Un- can reverse folding, matching the clue about opening a sheet.",
+    "choice": {
+      "combine": "un-",
+      "with": "fold"
+    },
+    "expectation": "This should make unfold and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the first goal and revealed a clue for rewind.",
+    "reaction": "The reversal worked as expected.",
+    "step": 2,
+    "reason": "Re- and wind form rewind, which matches running a recording back.",
+    "choice": {
+      "combine": "re-",
+      "with": "wind"
+    },
+    "expectation": "This should create rewind and complete the recording goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "zeal",
+          "with": "-ous"
+        },
+        "reason": "Zealous also matches the enthusiasm goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed the recording goal and revealed a clue for disagree.",
+    "reaction": "The result matched my expectation.",
+    "step": 3,
+    "reason": "Disagree means to hold a different opinion, matching the new goal.",
+    "choice": {
+      "combine": "dis-",
+      "with": "agree"
+    },
+    "expectation": "This should make disagree and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "zeal",
+          "with": "-ous"
+        },
+        "reason": "Zealous matches the enthusiasm clue too."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed its goal and revealed a clue for momentous.",
+    "reaction": "The result was expected.",
+    "step": 4,
+    "reason": "Momentous was defined in the earlier chapter as important enough to change the course of events.",
+    "choice": {
+      "combine": "moment",
+      "with": "-ous"
+    },
+    "expectation": "This should make momentous and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "zeal",
+          "with": "-ous"
+        },
+        "reason": "Zealous also fits the enthusiasm goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed its goal and revealed a clue for adaptable, which appeared in Chapter 3.",
+    "reaction": "The result matched the earlier definition.",
+    "step": 5,
+    "reason": "Adaptable means able to adjust to changing circumstances.",
+    "choice": {
+      "combine": "adapt",
+      "with": "-able"
+    },
+    "expectation": "This should create adaptable and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "zeal",
+          "with": "-ous"
+        },
+        "reason": "Zealous also matches the enthusiasm goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Adaptable completed the goal about adjusting to change.",
+    "reaction": "The result matched the earlier example.",
+    "step": 6,
+    "reason": "Zealous means intensely enthusiastic, matching the remaining visible goal.",
+    "choice": {
+      "combine": "zeal",
+      "with": "-ous"
+    },
+    "expectation": "This should create zealous and complete the enthusiasm goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal and revealed a clue for vulnerable.",
+    "reaction": "The result matched my expectation.",
+    "step": 7,
+    "reason": "Vulnerable means open to being hurt or harmed, and -able forms the ending.",
+    "choice": {
+      "combine": "vulner",
+      "with": "-able"
+    },
+    "expectation": "This should create vulnerable and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vulnerable completed its goal and revealed a clue for ominous; the meaning of vulner itself remains unexplained.",
+    "reaction": "The new clue suggests a familiar word, though its spelling changes.",
+    "step": 8,
+    "reason": "Ominous means suggesting something bad is about to happen; omen and -ous look like its parts.",
+    "choice": {
+      "combine": "omen",
+      "with": "-ous"
+    },
+    "expectation": "This should create ominous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ominous completed its goal and revealed a clue for laborious, defined in Chapter 3.",
+    "reaction": "The spelling change from omen to ominous was interesting.",
+    "step": 9,
+    "reason": "Laborious means requiring long, tiring effort, matching the earlier example.",
+    "choice": {
+      "combine": "labor",
+      "with": "-ious"
+    },
+    "expectation": "This should create laborious and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Laborious completed the last goal, as expected from the Chapter 3 example.",
+    "reaction": "The familiar definition made the finish straightforward.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Making ominous was worthwhile: the spelling change from omen made it more demanding than simply attaching an ending.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Unfold and disagree felt too easy because their familiar parts closely matched the clues.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Omen becoming ominous changed the stem's spelling; the chapter introduction warned that stems can change, but did not explain this particular change.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Vulnerable fit its clue, but the material did not explain what vulner means, so that connection could feel like memorizing a spelling rather than using word parts.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more challenges like ominous, though I would want clearer explanations of unfamiliar stems. Zealous and vulnerable felt appropriately demanding; nothing felt impossibly hard.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

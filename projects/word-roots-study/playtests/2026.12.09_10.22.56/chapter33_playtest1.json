@@ -1,0 +1,106 @@
+[
+  {
+    "step": 1,
+    "reason": "A benefactor is someone who gives support to a cause.",
+    "choice": {
+      "combine": "bene-",
+      "with": "factor"
+    },
+    "expectation": "The parts should form benefactor and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Benefactor completed the first goal and revealed a clue for malfunction.",
+    "reaction": "The connection between bene- and doing good is useful.",
+    "step": 2,
+    "reason": "Malfunction means to fail to work properly.",
+    "choice": {
+      "combine": "mal-",
+      "with": "function"
+    },
+    "expectation": "The parts should form malfunction and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Malfunction completed the goal and revealed a clue for misspell.",
+    "reaction": "The meaning of mal- helps explain malfunction.",
+    "step": 3,
+    "reason": "Misspell means to write a word with the wrong letters.",
+    "choice": {
+      "combine": "mis-",
+      "with": "spell"
+    },
+    "expectation": "The parts should form misspell and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Misspell completed its goal; the bellicose clue remains.",
+    "reaction": "The meaning of mis- makes the word straightforward.",
+    "step": 4,
+    "reason": "Bellicose was defined in the previous chapter as eager to start a quarrel or fight.",
+    "choice": {
+      "combine": "bellic",
+      "with": "-ose"
+    },
+    "expectation": "The parts should form bellicose and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bellicose completed its goal and revealed a clue for pacific.",
+    "reaction": "The earlier definition made bellicose straightforward.",
+    "step": 5,
+    "reason": "Pacific was defined in the previous chapter as peaceful and inclined to avoid conflict.",
+    "choice": {
+      "combine": "paci",
+      "with": "-fic"
+    },
+    "expectation": "The parts should form pacific and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Pacific completed the final goal and the chapter.",
+    "reaction": "The earlier definition made the final match straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Malfunction connected mal- meaning badly to a familiar word, making the prefix useful beyond one clue.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Misspell felt too easy: the clue and pieces nearly spelled out the answer.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Bene- means good or well, which connects a benefactor’s help to benefit.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "The meanings of factor and -ose were not explained in the visible material, so those splits felt less informative even though the words were identifiable.",
+        "steps": [
+          1,
+          4
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root connections, though I’d want harder challenges. Benefactor was appropriately demanding; bellicose and pacific were easier because the checkpoint had already defined them. Nothing here felt too hard.",
+        "steps": [
+          1,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

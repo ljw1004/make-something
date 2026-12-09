@@ -1,0 +1,125 @@
+[
+  {
+    "step": 1,
+    "reason": "Replenish matches the goal of filling up a supply and appeared in an earlier example.",
+    "choice": 2,
+    "expectation": "I expect to create replenish and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Promote also seems to match the higher-rank goal, but I chose the familiar example first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Replenish completed the supply goal and revealed a goal about taking back permission.",
+    "reaction": "The familiar example made that match straightforward.",
+    "step": 2,
+    "reason": "Revoke seems to mean officially taking back permission, matching the new goal.",
+    "choice": 3,
+    "expectation": "I expect to make revoke and complete the permission goal, though the meaning of voke is not clear to me.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Promote also seems to match the higher-rank goal, but I chose the newly revealed goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Revoke completed the permission goal; the explanation connected re- (back) and vocare (call).",
+    "reaction": "Calling permission back makes the word easier to remember.",
+    "step": 3,
+    "reason": "Transmit matches the new signal goal and appeared in an earlier example.",
+    "choice": 4,
+    "expectation": "I expect to make transmit and complete the signal goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Promote also seems to match the higher-rank goal, but I chose the newly revealed goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transmit completed the signal goal, leaving the higher-rank goal.",
+    "reaction": "The familiar root meanings made the match straightforward.",
+    "step": 4,
+    "reason": "Promote seems to match moving someone to a higher rank.",
+    "choice": 1,
+    "expectation": "I expect to create promote and complete the higher-rank goal, though the meaning of mote is not yet clear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Promote completed the rank goal and revealed a goal about writing a book together; pro- means forward or in favor of, but mote remains unexplained.",
+    "reaction": "The forward connection makes some sense for promotion.",
+    "step": 5,
+    "reason": "Co-author matches writing a book with someone else.",
+    "choice": 1,
+    "expectation": "I expect to create coauthor and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Coauthor completed the writing goal, and co- means together; the new goal concerns moving back.",
+    "reaction": "The prefix fits the idea of writing together clearly.",
+    "step": 6,
+    "reason": "Recede matches the tide moving back, though cede has not yet been explained.",
+    "choice": 1,
+    "expectation": "I expect to create recede and complete the tide goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Recede completed the tide goal and explained ced as “go or yield”; the new goal is sending money owed.",
+    "reaction": "Going back fits the tide example clearly.",
+    "step": 7,
+    "reason": "Remit is the only offered combination and seems to match sending money.",
+    "choice": 1,
+    "expectation": "I expect to create remit and complete the money goal; mit means send, though its connection to money is new to me.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Remit completed the money goal and the chapter, but its connection to re- remained unexplained.",
+    "reaction": "The send connection helped, though the full word still feels uncertain.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Revoke was memorable: calling permission back connected re- and vocare to the goal.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Replenish was a straightforward repeat of an earlier example, with no new explanation.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "Ced means go or yield, which makes recede fit a tide moving back.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Promote fit the rank goal and pro- was explained, but mote was not. Remit's money meaning also remained uncertain despite mit meaning send.",
+        "steps": [
+          4,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes: the root explanations made goals such as revoking permission and a receding tide easier to remember, though I would want more help with unexplained parts.",
+        "steps": [
+          2,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

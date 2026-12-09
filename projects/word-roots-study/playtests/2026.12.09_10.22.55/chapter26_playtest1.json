@@ -1,0 +1,117 @@
+[
+  {
+    "step": 1,
+    "reason": "Hyperactive matches the goal of being unusually active and unable to stay still.",
+    "choice": 1,
+    "expectation": "I expect hyperactive to complete that goal and perhaps explain hyper-.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Subscript also matches a current goal, but hyperactive seems a straightforward place to start."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hyper- means over or excessively, and the new goal points to hypothermia.",
+    "reaction": "The hyperactive connection is clear; hypo- has not yet been explained.",
+    "step": 2,
+    "reason": "Hypothermia matches the new goal of dangerously low body temperature.",
+    "choice": 2,
+    "expectation": "I expect hypothermia to complete the goal and perhaps explain hypo-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Subscript also matches an active goal, but I want to follow the new temperature clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hypo- means under or below normal; the new goal points to microscope. Thermia has not been explained.",
+    "reaction": "The contrast with hyper- is helpful.",
+    "step": 3,
+    "reason": "Microscope matches the new goal of seeing tiny objects.",
+    "choice": 3,
+    "expectation": "I expect microscope to complete the goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Subscript also matches an active goal, but I want to follow the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Micro- means small; scope was not explained. The remaining active goal points to subscript.",
+    "reaction": "The small-size connection is clear, though I still wonder what scope means.",
+    "step": 4,
+    "reason": "Subscript matches the goal of a character written below the usual line.",
+    "choice": 1,
+    "expectation": "I expect subscript to complete that goal and perhaps reveal another.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subscript combines “under” and “written”; the new goal points to submarine.",
+    "reaction": "The H₂O example makes the word’s meaning concrete.",
+    "step": 5,
+    "reason": "Submarine matches the vessel beneath the waves; sub- and marine were explained earlier.",
+    "choice": 1,
+    "expectation": "I expect submarine to complete the goal and possibly reveal another.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Submarine completed the vessel goal, and the new goal points to subterranean.",
+    "reaction": "The under-and-sea connection makes sense.",
+    "step": 6,
+    "reason": "Subterranean matches the underground clue and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect subterranean to complete the goal; sub- means under and terr relates to land.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subterranean completed the underground goal and the chapter; sub- means under and terr relates to land.",
+    "reaction": "The connection makes sense, though the full ending was not explained.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Subscript was most worthwhile: the H₂O example made “under” and “written” concrete.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Submarine was relatively repetitive because sub- and marine had already been explained; the result added no new explanation.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The contrast between hyper- as excessive and hypo- as below normal helped clarify the temperature clue.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The goals were understandable, but thermia and scope were not explained in their results, leaving parts of hypothermia and microscope uncertain. Terranean was not explained in full either.",
+        "steps": [
+          2,
+          3,
+          6
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more concrete examples like subscript, but I would want explanations of both word parts, not just the prefix.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

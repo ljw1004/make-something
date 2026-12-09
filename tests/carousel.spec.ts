@@ -119,7 +119,7 @@ test('carousel wraps, swipes across the artwork, and launches a touch tutorial',
     const first = await title.textContent();
     await page.getByRole('button', {name:first!, exact:true}).focus();
     await page.keyboard.press('ArrowRight');
-    await expect(page.getByRole('button', {name:'Settlement', exact:true})).toBeFocused();
+    await expect(page.getByRole('button', {name:'Creation', exact:true})).toBeFocused();
     await page.keyboard.press('ArrowLeft');
     await expect(page.getByRole('button', {name:first!, exact:true})).toBeFocused();
     await page.getByRole('button', {name:'Previous story'}).click();
@@ -138,7 +138,7 @@ test('carousel wraps, swipes across the artwork, and launches a touch tutorial',
       await expect(title).toHaveText(first!);
     }
     for (const {positions, destination} of [
-      {positions:[140,110], destination:'Settlement'},
+      {positions:[140,110], destination:'Creation'},
       {positions:[110,150], destination:first!},
     ]) {
       const start = Date.now() / 1000;
@@ -164,7 +164,7 @@ test('carousel wraps, swipes across the artwork, and launches a touch tutorial',
       })));
     await expect.poll(translated).toEqual([Array(5).fill(-60), Array(5).fill(330)]);
     expect(await page.locator('.carousel-slide:not([hidden]) .carousel-dots [aria-current="true"]').evaluateAll(dots =>
-      dots.map(dot => dot.getAttribute('aria-label')))).toEqual([first, 'Settlement']);
+      dots.map(dot => dot.getAttribute('aria-label')))).toEqual([first, 'Creation']);
     await client.send('Input.dispatchTouchEvent', {type:'touchMove', touchPoints:[{x:x-200,y}]});
     await expect.poll(translated).toEqual([Array(5).fill(-200), Array(5).fill(190)]);
     await client.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
@@ -174,7 +174,7 @@ test('carousel wraps, swipes across the artwork, and launches a touch tutorial',
     expect(context.pages()).toEqual([page]);
     await expect(page).toHaveURL(address);
     await page.reload();
-    await expect(title).toHaveText('Settlement');
+    await expect(title).toHaveText('Creation');
     const second = await title.textContent();
     await client.send('Input.dispatchTouchEvent', {type:'touchStart', touchPoints:[{x:160,y:380}]});
     await client.send('Input.dispatchTouchEvent', {type:'touchMove', touchPoints:[{x:186,y:380}]});
@@ -231,7 +231,7 @@ test('carousel selections preserve the address and history and persist by manusc
   const active = page.locator('.carousel-slide:visible');
   expect(await active.locator('.carousel-dots button').evaluateAll(dots =>
     dots.map(dot => dot.getAttribute('aria-label')))).toEqual([
-    'Cookbook', 'Settlement', 'Creation', 'Mission to Mars', 'Theology', 'Anatomy', 'History of ideas',
+    'Cookbook', 'Creation', 'Settlement', 'Mission to Mars', 'Dictionary Game', 'Theology', 'Anatomy', 'History of ideas',
   ]);
   const mark = await page.evaluate(() => {
     history.replaceState({testMarker:true}, '');
@@ -259,7 +259,7 @@ test('carousel continues navigating when storage is blocked', async ({page}) => 
   const active = page.locator('.carousel-slide:visible');
   await expect(active.getByRole('heading')).toHaveText('Cookbook');
   await page.getByRole('button', {name:'Next story'}).click();
-  await expect(active.getByRole('heading')).toHaveText('Settlement');
+  await expect(active.getByRole('heading')).toHaveText('Creation');
   await expect(page).toHaveURL(/\/$/);
 });
 
@@ -306,7 +306,7 @@ test('arrow buttons slide in both directions quickly, retain focus and accept re
   await page.keyboard.press('Enter');
   expect(await first).toBe(true);
   await page.mouse.click(hit.x + hit.width / 2, hit.y + hit.height / 2);
-  await expect(active).toHaveText('Creation');
+  await expect(active).toHaveText('Settlement');
   await expect(visible).toHaveCount(1);
   await expect(next).toBeFocused();
 
@@ -315,7 +315,7 @@ test('arrow buttons slide in both directions quickly, retain focus and accept re
   const reverse = sample(1);
   await page.keyboard.press('Enter');
   expect(await reverse).toBe(true);
-  await expect(active).toHaveText('Settlement');
+  await expect(active).toHaveText('Creation');
   await expect(visible).toHaveCount(1);
   await expect(previous).toBeFocused();
   await expect(page.locator('.carousel-slide.is-settling')).toHaveCount(0);

@@ -1,0 +1,117 @@
+[
+  {
+    "step": 1,
+    "reason": "Unfold directly matches the goal of opening a sheet along its creases.",
+    "choice": 1,
+    "expectation": "I expect un- and fold to make unfold and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Momentous matches the other goal, but I chose the more familiar word first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the goal, and the new clue points to rewind.",
+    "reaction": "The reversal meaning of un- makes the combination clear.",
+    "step": 2,
+    "reason": "Rewind matches running a recording back toward its beginning.",
+    "choice": 2,
+    "expectation": "I expect re- and wind to make rewind and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Momentous also matches an active goal, but I chose the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed the recording goal, and re- was explained as meaning again or back.",
+    "reaction": "The connection between re- and rewind makes sense.",
+    "step": 3,
+    "reason": "Disagree matches the new goal of holding a different opinion.",
+    "choice": 3,
+    "expectation": "I expect dis- and agree to make disagree and complete the goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Momentous matches the other active goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed the goal, and dis- was explained as meaning apart, undo, or not.",
+    "reaction": "The connection between not agreeing and holding a different opinion is clear.",
+    "step": 4,
+    "reason": "Momentous matches the remaining goal of being important enough to change events.",
+    "choice": 1,
+    "expectation": "I expect moment and -ous to make momentous and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed the importance goal, and the new clue points to zealous.",
+    "reaction": "The earlier example made momentous clear, though its connection to moment is not explained.",
+    "step": 5,
+    "reason": "Zealous matches showing intense enthusiasm for a cause.",
+    "choice": 1,
+    "expectation": "I expect zeal and -ous to make zealous and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal; the new clue points to ominous.",
+    "reaction": "The clue makes sense if an omen is a warning, although the spelling change is not explained.",
+    "step": 6,
+    "reason": "Omen + -ous is the only offered combination and appears to match the new goal.",
+    "choice": 1,
+    "expectation": "I expect it to make ominous and complete the goal, with a spelling change.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omen + -ous became ominous and completed the final goal, though the spelling change was not explained.",
+    "reaction": "The result fit the clue, but I was still unsure why omen changes spelling.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Unfold was a clear example of un- reversing an action; re- meaning back and dis- meaning not also made their goals understandable.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Momentous matched the earlier example, but the connection between moment and importance was unclear. Zeal also was not explained, which could make zealous uncertain.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Omen became ominous rather than keeping its spelling; the change was not explained.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The ominous combination felt a little arbitrary without an explanation of the spelling change. The clue also suggests a bad outcome, while an omen is not necessarily bad.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more word-part practice, especially if later chapters explain unfamiliar stems and spelling changes more clearly.",
+        "steps": [
+          1,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

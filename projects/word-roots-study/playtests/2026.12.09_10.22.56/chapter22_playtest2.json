@@ -1,0 +1,106 @@
+[
+  {
+    "step": 1,
+    "reason": "Autopilot is equipment that steers a vehicle by itself; the clue points directly to these parts.",
+    "choice": {
+      "combine": "auto-",
+      "with": "pilot"
+    },
+    "expectation": "This should create autopilot and complete the steering goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Autopilot completed the steering goal, and the new clue points to egocentric.",
+    "reaction": "The self-connection in autopilot is clear.",
+    "step": 2,
+    "reason": "Ego and centric form egocentric, matching the new clue.",
+    "choice": {
+      "combine": "ego",
+      "with": "centric"
+    },
+    "expectation": "This should create egocentric and complete the point-of-view goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Egocentric completed the goal, and the new clue points to ambidextrous.",
+    "reaction": "The ego explanation makes the self-centered meaning clearer.",
+    "step": 3,
+    "reason": "Ambi- and dextrous form ambidextrous, matching skill with either hand.",
+    "choice": {
+      "combine": "ambi-",
+      "with": "dextrous"
+    },
+    "expectation": "This should create ambidextrous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ambidextrous completed the both-hands goal; the remaining clue points to descend.",
+    "reaction": "The meaning of ambi- explains the connection, though dextrous itself remains unexplained.",
+    "step": 4,
+    "reason": "De- and scend form descend, meaning to travel down.",
+    "choice": {
+      "combine": "de-",
+      "with": "scend"
+    },
+    "expectation": "This should create descend and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Descend completed the travel-down goal; the new clue matches amorous, introduced in chapter 21.",
+    "reaction": "The earlier example makes this connection straightforward.",
+    "step": 5,
+    "reason": "Amor and -ous form amorous, meaning showing romantic love.",
+    "choice": {
+      "combine": "amor",
+      "with": "-ous"
+    },
+    "expectation": "This should create amorous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amorous completed the final goal; all chapter goals are complete.",
+    "reaction": "The earlier example made this a straightforward finish.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Ambidextrous was appropriately demanding: ambi- explained the connection to both hands, though dextrous itself remained unexplained.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Autopilot and amorous felt too easy because the familiar word and earlier example made the matches direct.",
+        "steps": [
+          1,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The explanation connected ambi- to both ambivalent and ambivert, not just using both hands.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt arbitrary, although knowing ambi- alone did not explain dextrous.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more word-part connections, provided the next chapter offers a little more challenge; none of these clues felt too hard.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

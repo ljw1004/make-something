@@ -1,0 +1,120 @@
+[
+  {
+    "step": 1,
+    "reason": "Biology matches the clue about studying living things.",
+    "choice": {
+      "combine": "bio",
+      "with": "-logy"
+    },
+    "expectation": "This should create biology and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Biology completed the first goal and revealed a goal about studying animals.",
+    "reaction": "The connection between bio and life is clear.",
+    "step": 2,
+    "reason": "Zoo and -logy suggest zoology, the study of animals, although zoo has not yet been explained.",
+    "choice": {
+      "combine": "zoo",
+      "with": "-logy"
+    },
+    "expectation": "This should create zoology and complete the animal-study goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zoology completed the animal goal and explained zoo as meaning animal; the new clue suggests vivid.",
+    "reaction": "The zoo connection makes sense now.",
+    "step": 3,
+    "reason": "Viv plus -id forms vivid, matching the lifelike clue, although viv has not yet been explained.",
+    "choice": {
+      "combine": "viv",
+      "with": "-id"
+    },
+    "expectation": "This should create vivid and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vivid completed the lifelike goal and explained viv as relating to life.",
+    "reaction": "The link between vivid and life is clearer now.",
+    "step": 4,
+    "reason": "The earlier chapter defined compel as forcing someone to act, matching the remaining goal.",
+    "choice": {
+      "combine": "com-",
+      "with": "pel"
+    },
+    "expectation": "This should create compel and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compel completed the goal and revealed a clue for tractor.",
+    "reaction": "The earlier example makes the new clue familiar.",
+    "step": 5,
+    "reason": "The earlier chapter identified a tractor as a farm vehicle built to pull heavy equipment.",
+    "choice": {
+      "combine": "tract",
+      "with": "-or"
+    },
+    "expectation": "This should create tractor and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tractor completed the farm-vehicle goal and revealed a clue for distract.",
+    "reaction": "The earlier example makes this clue familiar too.",
+    "step": 6,
+    "reason": "Chapter 14 defined distract as drawing a person’s attention away.",
+    "choice": {
+      "combine": "dis-",
+      "with": "tract"
+    },
+    "expectation": "This should create distract and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Distract completed the last goal, finishing the chapter.",
+    "reaction": "The earlier example made the final combination predictable.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Vivid was appropriately demanding: the familiar word fit the clue, and the result explained its less obvious connection to life.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Tractor and distract felt too easy after their exact clues appeared as examples in Chapter 14.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that viv in vivid relates to life; the connection was not explained until after the combination.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The animal clue was solvable from zoology, but zoo had not yet been explained as a word part; -logy also lacked an explicit definition by that point.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue if later chapters offered more challenging word-part connections; the new roots were interesting, but the repeated clues were predictable. Nothing in this chapter felt too hard.",
+        "steps": [
+          2,
+          3,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

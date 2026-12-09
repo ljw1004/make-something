@@ -1,0 +1,86 @@
+[
+  {
+    "step": 1,
+    "reason": "The clue says to heat the oven before baking, and pre- suggests before.",
+    "choice": {
+      "combine": "pre-",
+      "with": "heat"
+    },
+    "expectation": "This should form preheat and satisfy the oven clue.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "ab-",
+          "with": "normal"
+        },
+        "reason": "Abnormal also looks like a match for the other clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Preheat completed the oven goal, and the examples confirm that pre- means “before.”",
+    "reaction": "The result was straightforward.",
+    "step": 2,
+    "reason": "Abnormal matches the remaining clue, though the meaning of ab- has not yet been explained.",
+    "choice": {
+      "combine": "ab-",
+      "with": "normal"
+    },
+    "expectation": "This should form abnormal and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abnormal completed the clue and explained ab- as “away from”; a new postponement clue appeared.",
+    "reaction": "The new clue makes the remaining pieces clearer.",
+    "step": 3,
+    "reason": "Postpone means to put something off, so the remaining post- and pone fit the clue, even though neither part has been explained yet.",
+    "choice": {
+      "combine": "post-",
+      "with": "pone"
+    },
+    "expectation": "This should form postpone and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postpone completed the final goal, and the examples explained post- as “after,” though pone was not explained.",
+    "reaction": "The familiar word made the final clue straightforward.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building abnormal was worthwhile: the familiar word matched the clue, and the result explained ab- as “away from” with other examples.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Preheat felt too easy because both the familiar word and the clue pointed directly to pre-.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "Abnormal was familiar, but learning that ab- means “away from” changed how I understood it.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Post- and pone formed the familiar word postpone, but neither part was explained beforehand, and pone remained unexplained afterward. The word made the clue manageable rather than too hard.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would try another chapter: the abnormal explanation made a familiar word more interesting, though I would hope for a more demanding challenge than preheat.",
+        "steps": [
+          1,
+          2
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

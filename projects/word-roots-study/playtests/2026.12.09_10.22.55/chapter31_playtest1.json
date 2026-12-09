@@ -1,0 +1,105 @@
+[
+  {
+    "step": 1,
+    "reason": "Antifreeze matches the coolant goal directly.",
+    "choice": 1,
+    "expectation": "I expect anti- and freeze to make antifreeze and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Chronology also matches an active goal, but antifreeze is equally direct."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Antifreeze completed the goal, and the new clue points to counterweight.",
+    "reaction": "The meaning of anti- as against makes the combination clear.",
+    "step": 2,
+    "reason": "Counterweight directly matches the new balancing goal.",
+    "choice": 2,
+    "expectation": "I expect counterweight to complete the balancing goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Chronology also matches an active goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Counterweight completed the balancing goal and revealed a clue for dioxide.",
+    "reaction": "Counter- as opposite fits the balancing image clearly.",
+    "step": 3,
+    "reason": "Dioxide matches the new clue, though di- has not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect dioxide to complete the oxygen-compound goal and perhaps explain di-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Chronology also matches an active goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dioxide completed the goal and explained that di- can mean twice or apart, depending on its origin.",
+    "reaction": "The two meanings are useful, though the chemistry clue assumes some familiarity with oxygen atoms.",
+    "step": 4,
+    "reason": "Chronology matches the remaining goal about events in time order.",
+    "choice": 1,
+    "expectation": "I expect chronology to complete that goal, as shown in the earlier chapter.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Chronology completed the time-order goal and revealed a clue for confident.",
+    "reaction": "The familiar chron root made that goal clear.",
+    "step": 5,
+    "reason": "Confident matches the new clue and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect confident to complete the goal; the earlier chapter linked it to trust.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Confident completed the final goal and the chapter.",
+    "reaction": "The clue was clear, although the combination was the only one offered.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dioxide was most useful: the result explained that di- can mean twice or apart, depending on its origin.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Confident was straightforward but less engaging as the only offered combination; the result did not explain how con- contributes to its meaning.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that di- has different meanings from different origins.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, but the dioxide clue assumed familiarity with oxygen atoms and formula units before explaining di-.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "Probably not right away: the root explanations were useful, especially anti- meaning against and counter- meaning opposite, and the goals generally made sense, but choosing compatible pairs became predictable.",
+        "steps": [
+          1,
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

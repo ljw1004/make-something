@@ -1,0 +1,111 @@
+[
+  {
+    "step": 1,
+    "reason": "Autopilot matches the equipment that steers a vehicle by itself.",
+    "choice": 1,
+    "expectation": "I expect auto- and pilot to form autopilot and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Descend also matches a current goal, but I chose the self-steering clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Auto- means self, and autopilot completed the self-steering goal.",
+    "reaction": "The connection to autobiography makes the prefix clear.",
+    "step": 2,
+    "reason": "Ego + centric looks like egocentric, which matches the new goal.",
+    "choice": 2,
+    "expectation": "I expect egocentric to complete the goal about seeing everything from your own point of view.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Descend matches the other goal, but I chose the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ego means self, and egocentric completed the point-of-view goal.",
+    "reaction": "The self connection makes sense, though centric was not explained here.",
+    "step": 3,
+    "reason": "Ambi- + dextrous looks like ambidextrous, matching the new goal.",
+    "choice": 3,
+    "expectation": "I expect ambidextrous to complete the goal about skill with either hand, though the parts are not yet explained.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Descend matches the other goal, but I chose the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ambi- means both, which fits the either-hand goal; dextrous remains unexplained here.",
+    "reaction": "The connection to ambivalent helps clarify the prefix.",
+    "step": 4,
+    "reason": "De- + scend forms descend, matching the remaining goal of traveling down.",
+    "choice": 1,
+    "expectation": "I expect descend to complete the goal about moving to a lower level.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Amor + -ous suggests amorous, but it does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Descend completed the downward-travel goal and revealed a goal about romantic love.",
+    "reaction": "The earlier meanings of de- and scend make the connection clear.",
+    "step": 5,
+    "reason": "Amor + -ous is the only offered combination and matches amorous, a word previously shown for romantic love.",
+    "choice": 1,
+    "expectation": "I expect amorous to complete the romantic-love goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amorous completed the romantic-love goal and finished the chapter.",
+    "reaction": "The result was predictable from the earlier example.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Autopilot made auto- meaning “self” clear, especially alongside autobiography; the self-steering goal also made sense.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Amorous was the only remaining combination and had already been explained, so it felt repetitive.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Ambi- means “both,” connecting ambidextrous with ambivalent; the either-hand goal made sense.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, but centric and dextrous were not explained, leaving parts of egocentric and ambidextrous uncertain.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes, for more useful root connections, though the known-compatible menu made the choices fairly predictable.",
+        "steps": [
+          1,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

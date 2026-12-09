@@ -1,0 +1,107 @@
+[
+  {
+    "step": 1,
+    "reason": "Auto- plus pilot looks like autopilot, which fits the vehicle-steering goal.",
+    "choice": 1,
+    "expectation": "I expect autopilot to complete that goal and perhaps explain auto-.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Descend also fits the lower-level goal, but autopilot seems equally direct."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Autopilot completed the goal, and auto- means self; the new goal points toward egocentric.",
+    "reaction": "The connection to autobiography makes the root useful.",
+    "step": 2,
+    "reason": "Ego plus centric looks like egocentric, matching the new goal.",
+    "choice": 2,
+    "expectation": "I expect egocentric to complete the goal and possibly explain its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Descend fits the other goal, but I want to follow the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Egocentric completed the goal and showed that ego means “I” or “self.”",
+    "reaction": "That makes the self-centered meaning clearer, though centric wasn't explained here.",
+    "step": 3,
+    "reason": "Ambi- plus dextrous looks like ambidextrous, matching the new clue about either hand.",
+    "choice": 3,
+    "expectation": "I expect ambidextrous to complete the goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Descend fits the other goal, but I want to follow the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ambidextrous completed the goal and explained ambi- as both, though dextrous remains unexplained.",
+    "reaction": "The connection to mixed feelings in ambivalent is helpful.",
+    "step": 4,
+    "reason": "De- plus scend forms descend, matching the remaining goal of traveling down.",
+    "choice": 1,
+    "expectation": "I expect descend to complete that goal, using the previously explained scend meaning climb.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Descend completed the downward-travel goal and revealed a romantic-love clue.",
+    "reaction": "The earlier explanation of scend as “climb” helped make descend clear.",
+    "step": 5,
+    "reason": "The only offered combination forms amorous, which was previously described as showing romantic love.",
+    "choice": 1,
+    "expectation": "I expect amorous to complete the goal, using the already-known meaning of amor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amorous completed the romantic-love goal and finished the chapter.",
+    "reaction": "The familiar clue made the last combination straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Ambidextrous connected ambi- meaning both to using either hand, and the ambivalent example extended it to mixed feelings.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Amorous was the only offered combination, and its meaning was already known, so it added little challenge.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Auto- means self, connecting autopilot with autobiography and autograph.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "The goals generally made sense, including descend using the earlier meanings of de- and scend. But centric in egocentric and dextrous in ambidextrous were not explained, leaving parts of those connections uncertain.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more useful root connections, though the compatible-option menu and repeated clues make some choices predictable.",
+        "steps": [
+          1,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

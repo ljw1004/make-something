@@ -1,0 +1,155 @@
+[
+  {
+    "step": 1,
+    "reason": "Porter fits the goal of someone paid to carry travelers’ bags.",
+    "choice": 1,
+    "expectation": "I expect to make porter and complete that goal; the result may explain the carrying root.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Revoke also fits an active goal, but I chose the carrying clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Port means “carry,” and the new goal asks for a written message.",
+    "reaction": "The link between porter and transport makes the root clear.",
+    "step": 2,
+    "reason": "Missive seems to fit the written-message goal, though miss is not yet explained.",
+    "choice": 2,
+    "expectation": "I expect missive to complete the message goal and perhaps explain the root.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Revoke fits the other active goal, but I chose the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Miss means “send,” explaining missive and transmit; the new clue appears to describe ductile.",
+    "reaction": "Transmit makes the root clear, though its connection to submissive is less obvious.",
+    "step": 3,
+    "reason": "Ductile appears to fit the new wire-drawing goal, though duct has not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect ductile to complete the goal and perhaps explain duct.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Revoke fits the other active goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Duct means “lead or draw,” which connects drawing wire to ductile; the new goal points to advocate.",
+    "reaction": "The wire example makes “draw” clearer, though abduct’s connection to leading is less direct.",
+    "step": 4,
+    "reason": "Advocate matches speaking publicly for a cause, as shown in the earlier vocal example.",
+    "choice": 4,
+    "expectation": "I expect to make advocate and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Revoke fits the other active goal, but I chose the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Advocate completed the goal, and the new clue points to scrutinize.",
+    "reaction": "The earlier example makes the new clue straightforward, though the spelling change is not explained here.",
+    "step": 5,
+    "reason": "Scrutinize matches examining every detail closely, as shown earlier.",
+    "choice": 5,
+    "expectation": "I expect to make scrutinize and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Revoke still fits the other active goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Scrutinize completed the detail-examining goal; revoking permission remains.",
+    "reaction": "The clue was familiar, though the spelling change from scrutiny remains unexplained.",
+    "step": 6,
+    "reason": "Revoke fits officially taking back permission; re- was previously explained as “back.”",
+    "choice": 1,
+    "expectation": "I expect to make revoke and complete the permission goal, though how voke contributes is less clear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Revoke completed the permission goal; the new clue points to predict.",
+    "reaction": "Re- makes “back” clear, though voke’s connection to taking back permission is less obvious.",
+    "step": 7,
+    "reason": "Predict matches the clue, and pre- means “before” while dict means “say.”",
+    "choice": 1,
+    "expectation": "I expect to make predict and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Predict completed the goal, and the new clue points to diction.",
+    "reaction": "The previously explained dict root makes predict clear.",
+    "step": 8,
+    "reason": "Diction was previously defined as choice of words, matching the goal.",
+    "choice": 1,
+    "expectation": "I expect to make diction and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Diction completed the word-choice goal; the new clue points to replenish.",
+    "reaction": "The clue matches the earlier example, though plenish itself remains unexplained.",
+    "step": 9,
+    "reason": "Replenish is the only offered combination and was previously defined as filling up a low supply.",
+    "choice": 1,
+    "expectation": "I expect to make replenish and complete the supply goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Replenish completed the supply goal and the chapter.",
+    "reaction": "The familiar clue made the final combination straightforward, though plenish remains unexplained.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Ductile connected duct, “lead or draw,” to drawing wire; the physical example made the unfamiliar goal clearer.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Scrutinize repeated a known definition without explaining the spelling change from scrutiny.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Miss means “send,” which makes missive and transmit clearer, although its connection to submissive remains uncertain.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Revoke’s goal made sense and re- meant “back,” but how voke connects to taking back permission was unclear. Plenish was also unexplained.",
+        "steps": [
+          6,
+          9
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root connections: port meaning “carry” and dict meaning “say” made porter and predict understandable, though I would want clearer explanations of less obvious pieces.",
+        "steps": [
+          1,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

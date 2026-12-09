@@ -1,0 +1,120 @@
+[
+  {
+    "step": 1,
+    "reason": "Convene matches the goal of coming together for a meeting; con- suggests together, though vene has not been explained yet.",
+    "choice": 1,
+    "expectation": "I expect to make convene and complete the meeting goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Condescend also matches a current goal, but I chose the meeting clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Convene completed the meeting goal and explained ven as “come”; the new goal points to manuscript.",
+    "reaction": "The connection between coming and convening makes sense.",
+    "step": 2,
+    "reason": "Manuscript matches the new clue, and script was explained as writing earlier.",
+    "choice": 2,
+    "expectation": "I expect to make manuscript and complete the handwritten-text goal, possibly learning what manu means.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Condescend matches the other goal, but manuscript addresses the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Manuscript completed the goal and explained manu as hand; the new clue points to pedal.",
+    "reaction": "The hand-written connection is clear.",
+    "step": 3,
+    "reason": "Pedal matches the foot-operated lever clue, although ped has not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect to make pedal, complete the goal, and perhaps learn whether ped means foot.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Condescend also matches an active goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Pedal completed the foot-lever goal and explained ped as “foot.”",
+    "reaction": "Pedestrian makes the root easier to remember, though its connection to impede is less obvious.",
+    "step": 4,
+    "reason": "Condescend matches the remaining goal, and scend was explained as “climb.”",
+    "choice": 1,
+    "expectation": "I expect to make condescend and complete the goal about speaking down to someone.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Condescend completed the goal, and its explanation connects speaking down to the idea of descending. The new clue points to ambivalent.",
+    "reaction": "The imagined movement makes the figurative meaning clearer.",
+    "step": 5,
+    "reason": "Ambivalent matches the mixed-feelings clue; ambi- was explained as both, though valent remains unexplained.",
+    "choice": 1,
+    "expectation": "I expect to make ambivalent and complete the mixed-feelings goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Ambivert also uses ambi-, but it does not match the current clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ambivalent completed the mixed-feelings goal; the new clue points to ambivert. Valent remains unexplained.",
+    "reaction": "The link to both feelings makes sense, though the second part is unclear.",
+    "step": 6,
+    "reason": "Ambivert matches the new goal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect to make ambivert and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ambivert completed the final goal and the chapter; its second part was not explained.",
+    "reaction": "The both-sides clue makes sense, but vert remains unclear.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Manuscript connected manu, “hand,” with the previously explained script, “write,” making the handwritten-text goal memorable.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Ambivalent and ambivert matched their clues, but neither result explained valent or vert, limiting their usefulness for learning word parts.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Condescend’s explanation turned the physical idea of descending into a clear picture of speaking down to someone.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Ped means “foot,” which makes pedal and pedestrian clear, but the example impede did not explain how a foot relates to blocking progress.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue to see more explanations like manuscript and condescend, though I would want clearer explanations of every word part.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

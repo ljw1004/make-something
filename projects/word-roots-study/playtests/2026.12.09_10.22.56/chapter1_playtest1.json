@@ -1,0 +1,88 @@
+[
+  {
+    "step": 1,
+    "reason": "The clue describes something abnormal, so ab- fits normal.",
+    "choice": {
+      "combine": "ab-",
+      "with": "normal"
+    },
+    "expectation": "The parts should form abnormal and satisfy the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abnormal completed the first goal, and the explanation connects ab- with moving away from a usual pattern.",
+    "reaction": "The familiar word makes the prefix easier to understand.",
+    "step": 2,
+    "reason": "Pre- means before, and heat matches bringing an oven up to temperature.",
+    "choice": {
+      "combine": "pre-",
+      "with": "heat"
+    },
+    "expectation": "The parts should form preheat and complete the oven goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "post-",
+          "with": "pone"
+        },
+        "reason": "Postpone also appears to fit the newly revealed goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Preheat completed the oven goal and confirmed that pre- means before.",
+    "reaction": "The familiar word made the connection straightforward.",
+    "step": 3,
+    "reason": "Postpone matches the remaining clue, though the meaning of pone has not yet been explained.",
+    "choice": {
+      "combine": "post-",
+      "with": "pone"
+    },
+    "expectation": "The parts should form postpone and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postpone completed the final goal and confirmed that post- means after, though the material did not explain pone.",
+    "reaction": "The familiar word made the final match easy, but I’m curious what pone means.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Abnormal was the most worthwhile: connecting ab- to “away from” made the unfamiliar prefix clearer through a familiar word.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Preheat felt too easy because the familiar word and oven clue made the pairing obvious.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "Ab- meaning “away from” was less obvious than pre- meaning “before”; the examples helped explain the connection.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Postpone fit the clue, but pone was not explained, so its contribution to the word felt unclear.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I’d try another chapter to learn more word parts, especially if it offers more demanding clues; these three familiar words were fairly easy.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

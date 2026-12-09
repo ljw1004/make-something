@@ -1,0 +1,80 @@
+[
+  {
+    "step": 1,
+    "reason": "Preheat matches the goal of warming an oven before baking; pre- suggests before.",
+    "choice": 2,
+    "expectation": "I expect to make preheat and complete the oven goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Abnormal seems to match the other goal, but the oven clue is more immediately familiar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Preheat completed the oven goal, and the examples clarified that pre- means before.",
+    "reaction": "The familiar examples made the prefix easy to understand.",
+    "step": 2,
+    "reason": "Abnormal matches the remaining goal of being outside the usual range.",
+    "choice": 1,
+    "expectation": "I expect to make abnormal and complete that goal; I am not yet sure what ab- means on its own.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Postpone is familiar, but its connection to a current goal is less clear."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abnormal completed the goal, and the examples explained ab- as “away from.” A new goal asks for putting a plan off.",
+    "reaction": "The connection to abnormal makes sense, though abstain is less direct.",
+    "step": 3,
+    "reason": "Postpone matches the new goal, and it is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect to make postpone and complete the new goal; I am unsure what pone means on its own.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postpone completed the final goal, and the examples clarified that post- means “after.”",
+    "reaction": "The familiar postseason and postgame examples made the meaning clear, though pone remains unexplained.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Preheat linked the familiar oven goal to pre- meaning “before,” reinforced by predict and precaution.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Postpone was the only remaining combination, so the choice was predictable; pone was not explained.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Ab- means “away from,” which fits abnormal, although the connection to abstain is less direct.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless: each word matched a goal. Still, the meaning of pone was unclear.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I might continue to see more word parts, though the compatible-option menu made these choices fairly straightforward.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

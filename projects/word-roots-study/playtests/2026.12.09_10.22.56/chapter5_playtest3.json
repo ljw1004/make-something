@@ -1,0 +1,135 @@
+[
+  {
+    "step": 1,
+    "reason": "Unfold directly matches opening a sheet along its creases.",
+    "choice": {
+      "combine": "un-",
+      "with": "fold"
+    },
+    "expectation": "This should make unfold and complete the sheet goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the sheet goal and revealed a clue for rewind; the examples also explain un- as reversal or negation.",
+    "reaction": "The straightforward match was satisfying.",
+    "step": 2,
+    "reason": "Re- and wind form rewind, which matches running a recording back.",
+    "choice": {
+      "combine": "re-",
+      "with": "wind"
+    },
+    "expectation": "This should make rewind and complete the recording goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "moment",
+          "with": "-ous"
+        },
+        "reason": "Momentous matches the other goal and was explained in the previous chapter."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed the recording goal and revealed a clue for disagree; re- can mean again or back.",
+    "reaction": "The new clue is clear.",
+    "step": 3,
+    "reason": "Disagree means to hold a different opinion.",
+    "choice": {
+      "combine": "dis-",
+      "with": "agree"
+    },
+    "expectation": "This should make disagree and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "moment",
+          "with": "-ous"
+        },
+        "reason": "Momentous matches the other goal and appeared in the chapter 4 examples."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed the opinion goal, and the examples explain dis- as apart, undo, or not.",
+    "reaction": "The prefix meaning was clear.",
+    "step": 4,
+    "reason": "Momentous matches the remaining goal and appeared in chapter 4.",
+    "choice": {
+      "combine": "moment",
+      "with": "-ous"
+    },
+    "expectation": "This should make momentous and complete the goal about changing the course of events.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed its goal and revealed a clue for zealous.",
+    "reaction": "The new clue is clear, though zeal may be less familiar than the earlier prefixes.",
+    "step": 5,
+    "reason": "Zealous means showing intense enthusiasm, and zeal fits the available -ous ending.",
+    "choice": {
+      "combine": "zeal",
+      "with": "-ous"
+    },
+    "expectation": "This should create zealous and complete the enthusiasm goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal and revealed a clue for ominous.",
+    "reaction": "The new clue is less straightforward because omen changes spelling.",
+    "step": 6,
+    "reason": "Ominous means suggesting something bad will happen; omen and -ous appear to form it with a spelling change.",
+    "choice": {
+      "combine": "omen",
+      "with": "-ous"
+    },
+    "expectation": "This should create ominous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omen and -ous formed ominous despite the spelling change, completing the final goal.",
+    "reaction": "The spelling change made the last match more interesting.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Ominous was the most worthwhile match: connecting it to omen required noticing a spelling change, making it appropriately demanding.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Unfold and disagree felt easy because the familiar word parts and clues made the answers immediate.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Omen becoming ominous changed my expectation of how neatly the parts would fit; the result did not explain why the spelling changes.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The omen-to-ominous spelling change could feel arbitrary without an explanation, even though the clue makes the intended word clear.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more challenges like ominous and zealous, though I would want more explanation of unfamiliar stems and spelling changes. Momentous was easier because chapter 4 had already supplied it.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "step": 1,
+    "reason": "The earlier chapter gave audible as an example of something able to be heard, matching the first clue.",
+    "choice": {
+      "combine": "aud",
+      "with": "-ible"
+    },
+    "expectation": "This should make audible and complete the hearing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Audible completed the hearing goal, and the new clue points to visible.",
+    "reaction": "The hearing root makes the connection to audience clearer.",
+    "step": 2,
+    "reason": "Vis plus -ible forms visible, matching the new clue.",
+    "choice": {
+      "combine": "vis",
+      "with": "-ible"
+    },
+    "expectation": "This should make visible and complete the sight goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Visible completed the sight goal; the new clue points to tangible.",
+    "reaction": "The connection between visible and visual is clear.",
+    "step": 3,
+    "reason": "Tang plus -ible forms tangible, meaning real enough to touch.",
+    "choice": {
+      "combine": "tang",
+      "with": "-ible"
+    },
+    "expectation": "This should make tangible and complete the touch goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tangible completed the touch goal; the new clue matches bibliography, introduced in Chapter 15.",
+    "reaction": "The link between tangible and tactile is useful, though their spelling differs.",
+    "step": 4,
+    "reason": "Biblio plus graphy forms bibliography, the list described by the new goal.",
+    "choice": {
+      "combine": "biblio",
+      "with": "graphy"
+    },
+    "expectation": "This should create bibliography and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bibliography completed the list-of-works goal; the letter clue remains.",
+    "reaction": "The earlier example made that connection straightforward.",
+    "step": 5,
+    "reason": "Post- means after, and script relates to writing; postscript matches the extra note at the end of a letter.",
+    "choice": {
+      "combine": "post-",
+      "with": "script"
+    },
+    "expectation": "This should create postscript and complete the letter goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postscript completed the letter clue, and the new goal matches transcript from Chapter 15.",
+    "reaction": "The P.S. explanation makes the word's parts clear.",
+    "step": 6,
+    "reason": "Trans- and script form transcript, a written record of spoken words.",
+    "choice": {
+      "combine": "trans-",
+      "with": "script"
+    },
+    "expectation": "This should create transcript and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transcript completed the spoken-record goal; the new clue matches biography from Chapter 16.",
+    "reaction": "The earlier example makes this connection straightforward.",
+    "step": 7,
+    "reason": "Bio means life, and graphy relates to writing, matching a written account of someone's life.",
+    "choice": {
+      "combine": "bio",
+      "with": "graphy"
+    },
+    "expectation": "This should create biography and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Biography completed the final goal, and the chapter is complete.",
+    "reaction": "The familiar life-and-writing roots made the ending straightforward.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Tangible was worthwhile: connecting tang to tactile made a less familiar root useful, despite the spelling change.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Bibliography and biography felt easy because their meanings had already appeared in the checkpoint history; matching them was somewhat repetitive.",
+        "steps": [
+          4,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The P.S. explanation clarified that postscript literally means “written after.”",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, though the clue for transcript did not explain how trans- means “across” in that word; the earlier example supplied the answer.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more connections like tangible and tactile. The familiar visible and biography were easy, while tangible was appropriately demanding; nothing in this chapter felt too hard.",
+        "steps": [
+          2,
+          3,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

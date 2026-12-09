@@ -1,0 +1,175 @@
+[
+  {
+    "step": 1,
+    "reason": "Rupture matches a tear or break, and the available parts fit the word.",
+    "choice": {
+      "combine": "rupt",
+      "with": "-ure"
+    },
+    "expectation": "This should form rupture and complete the break goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupture completed the break goal and revealed a clue about cutting apart a specimen; rupt means break.",
+    "reaction": "The connection to disrupt is useful.",
+    "step": 2,
+    "reason": "Optimist matches someone who expects a good outcome, and the earlier history explained -ist as a person ending.",
+    "choice": {
+      "combine": "optim",
+      "with": "-ist"
+    },
+    "expectation": "This should form optimist and complete the goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "dis-",
+          "with": "sect"
+        },
+        "reason": "Dissect also appears to match the newly revealed goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Optimist completed the goal and revealed a clue for someone who creates art.",
+    "reaction": "The new clue looks straightforward.",
+    "step": 3,
+    "reason": "Art plus the previously explained person ending -ist forms artist.",
+    "choice": {
+      "combine": "art",
+      "with": "-ist"
+    },
+    "expectation": "This should form artist and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "dis-",
+          "with": "sect"
+        },
+        "reason": "Dissect also matches the specimen clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Artist completed the art clue and revealed a signal-strength clue.",
+    "reaction": "The next clue suggests amplify.",
+    "step": 4,
+    "reason": "Amplify means to increase a signal's strength, and -ify was introduced as a make-or-become ending.",
+    "choice": {
+      "combine": "ampl",
+      "with": "-ify"
+    },
+    "expectation": "This should form amplify and complete the signal goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "dis-",
+          "with": "sect"
+        },
+        "reason": "Dissect also matches the remaining specimen clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal goal and revealed a clue about ignoring a warning.",
+    "reaction": "The new clue suggests disregard.",
+    "step": 5,
+    "reason": "Disregard means to give no attention to something, and dis- was introduced as meaning not or apart.",
+    "choice": {
+      "combine": "dis-",
+      "with": "regard"
+    },
+    "expectation": "This should form disregard and complete the warning goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "dis-",
+          "with": "sect"
+        },
+        "reason": "Dissect also matches the specimen clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disregard completed the warning goal, leaving the specimen clue.",
+    "reaction": "The result matched the clue.",
+    "step": 6,
+    "reason": "Dissect means to cut apart a specimen; dis- was explained as meaning apart, though sect has not been explained yet.",
+    "choice": {
+      "combine": "dis-",
+      "with": "sect"
+    },
+    "expectation": "This should form dissect and complete the specimen goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dissect completed the specimen clue, explained sect as “cut,” and revealed an ice-removal goal.",
+    "reaction": "The link to bisect helps make sect clearer.",
+    "step": 7,
+    "reason": "Defrost means to remove frost or ice, and the available parts form it.",
+    "choice": {
+      "combine": "de-",
+      "with": "frost"
+    },
+    "expectation": "This should form defrost and complete the ice-removal goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Defrost completed the ice-removal goal, explained de- as undoing or moving away, and revealed a clue for nonchalant.",
+    "reaction": "The earlier nonchalant example makes the new clue familiar.",
+    "step": 8,
+    "reason": "Nonchalant was defined as casually unconcerned in Chapter 2, and the available parts form it; chalant itself has not been explained.",
+    "choice": {
+      "combine": "non-",
+      "with": "chalant"
+    },
+    "expectation": "This should form nonchalant and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Nonchalant completed the final goal and the chapter.",
+    "reaction": "The earlier example made the answer familiar, though chalant remained unexplained.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was appropriately demanding: the clue and dis- suggested the word, and the result explained sect as “cut” and connected it to bisect.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Artist felt too easy: the clue directly named art, and the earlier chapter had explained -ist.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The rupture result connected rupt, meaning “break,” to abrupt as well as disrupt; the abrupt connection was less obvious.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Nonchalant matched a previously defined word, but chalant itself was not explained, so the connection between its parts felt unclear.",
+        "steps": [
+          8
+        ]
+      },
+      "continue": {
+        "text": "I would continue to see more roots explained through familiar words, especially connections like sect and bisect, although some clues were very easy.",
+        "steps": [
+          3,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

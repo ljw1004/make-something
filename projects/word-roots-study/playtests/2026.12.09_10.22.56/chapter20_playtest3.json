@@ -1,0 +1,131 @@
+[
+  {
+    "step": 1,
+    "reason": "Derm plus -al looks like dermatological vocabulary and matches the skin clue.",
+    "choice": {
+      "combine": "derm",
+      "with": "-al"
+    },
+    "expectation": "This should form dermal, meaning having to do with the skin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dermal completed the skin goal and revealed a clue about treating teeth.",
+    "reaction": "The connection to dermatology makes the root easier to remember.",
+    "step": 2,
+    "reason": "Dent suggests teeth, and -ist names a person who practices something.",
+    "choice": {
+      "combine": "dent",
+      "with": "-ist"
+    },
+    "expectation": "This should form dentist, someone who treats teeth.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dentist completed the teeth clue and revealed a clue about an animal that eats other animals.",
+    "reaction": "The shared root in dentist and dental is easy to recognize.",
+    "step": 3,
+    "reason": "Carni and vore suggest carnivore, which matches the new clue.",
+    "choice": {
+      "combine": "carni",
+      "with": "vore"
+    },
+    "expectation": "This should form carnivore, an animal that eats other animals.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Carnivore completed the animal clue and revealed the omniscient clue; carn means flesh.",
+    "reaction": "The flesh connection helps explain carnivore, though vore has not been explained separately.",
+    "step": 4,
+    "reason": "Omni- and scient form omniscient, which appeared in the previous chapter with this definition.",
+    "choice": {
+      "combine": "omni-",
+      "with": "scient"
+    },
+    "expectation": "This should form omniscient and complete the knowing-everything goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omniscient completed the knowing-everything goal; the vital clue remains.",
+    "reaction": "The earlier example made omniscient straightforward, though scient has not been explained separately.",
+    "step": 5,
+    "reason": "The earlier chapter connected vit with life, and vital matches the remaining clue.",
+    "choice": {
+      "combine": "vit",
+      "with": "-al"
+    },
+    "expectation": "This should form vital, meaning essential to staying alive.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vital completed the life-related clue and revealed a sight clue.",
+    "reaction": "The earlier explanation of vit made this straightforward.",
+    "step": 6,
+    "reason": "Visu plus -al forms visual, matching the sight clue and the earlier example.",
+    "choice": {
+      "combine": "visu",
+      "with": "-al"
+    },
+    "expectation": "This should form visual, meaning having to do with sight.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Visual completed the sight clue and revealed a clue about an animal that eats plants and animals.",
+    "reaction": "The earlier sight-root example made visual straightforward.",
+    "step": 7,
+    "reason": "Omnivore appeared with this definition in Chapter 19; omni- and vore should form it, though vore has not been separately explained.",
+    "choice": {
+      "combine": "omni-",
+      "with": "vore"
+    },
+    "expectation": "This should form omnivore and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omnivore completed the final goal and the chapter.",
+    "reaction": "The earlier example made the answer straightforward, though vore remained unexplained.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Carnivore connected carn to flesh and made the animal-diet clue more meaningful.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Visual felt too easy because the same example had already appeared in Chapter 17.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Carn means flesh, but the result did not separately explain vore; scient in omniscient also remained unexplained.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Omnivore was recognizable from Chapter 19, but without an explanation of vore, the connection depended partly on remembering the word.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would continue to learn more roots, though this chapter was mostly easy: dentist was familiar, while connecting carnivore to flesh was appropriately demanding. Nothing felt too hard.",
+        "steps": [
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

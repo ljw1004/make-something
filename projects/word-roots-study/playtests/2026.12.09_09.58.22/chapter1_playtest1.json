@@ -1,0 +1,83 @@
+[
+  {
+    "step": 1,
+    "reason": "Preheat means bringing an oven up to temperature before baking, directly matching a goal.",
+    "choice": 2,
+    "expectation": "I expect pre- and heat to form preheat and complete the oven goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Abnormal seems to match the other goal, though the meaning of ab- is less familiar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Preheat completed the oven goal, and the result confirmed that pre- means before.",
+    "reaction": "The familiar oven example makes the prefix clear, though its connection to unprecedented is less obvious.",
+    "step": 2,
+    "reason": "Abnormal matches the remaining goal of being outside the usual range.",
+    "choice": 1,
+    "expectation": "I expect abnormal to be created and the remaining goal completed; I'm less sure what ab- means on its own.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Postgame is familiar, but it doesn't match the remaining goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abnormal completed the goal, and ab- was explained as “away from.” A new goal asks for something after the final whistle.",
+    "reaction": "The link between “away from” and abnormal makes sense, but its connection to abrupt is less clear.",
+    "step": 3,
+    "reason": "Postgame matches the new goal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect postgame to be created and the final-whistle goal completed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postgame completed the final goal and confirmed that post- means “after.”",
+    "reaction": "The final-whistle clue made the familiar word easy to connect to the prefix.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Preheat was the clearest combination: the oven goal showed how pre- means “before.” Abnormal and postgame also matched their goals, with ab- meaning “away from” and post- meaning “after.”",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The extra examples were less clear than the goal words: the connections from pre- to unprecedented and from ab- to abrupt were not explained.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I learned that ab- means “away from”; that fits abnormal, although the connection to abrupt remains unclear.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "No combination felt purposeless, but abrupt felt like an uncertain example of “away from” without an explanation of its word parts.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would try another chapter to learn more word parts, especially if it explains the less obvious example connections.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

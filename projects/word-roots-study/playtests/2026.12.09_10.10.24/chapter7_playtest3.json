@@ -1,0 +1,110 @@
+[
+  {
+    "step": 1,
+    "reason": "Rupture matches the goal of a tear or break, though the meaning of rupt hasn't yet been explained.",
+    "choice": 1,
+    "expectation": "I expect rupture to complete the break goal and perhaps explain the word parts.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Compilation matches the other goal, but I chose the chapter's break-related clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupt means “break,” and the new goal points to dissect.",
+    "reaction": "The link between rupture and disrupt makes the root clearer.",
+    "step": 2,
+    "reason": "Dissect matches cutting apart a specimen; dis- was explained as “apart,” though sect has not been explained yet.",
+    "choice": 2,
+    "expectation": "I expect dissect to complete the specimen goal and perhaps explain sect.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compilation matches the other goal, but I chose the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sect means “cut,” confirming how dissect fits the specimen clue; the new goal points to defrost.",
+    "reaction": "Bisect makes the root easier to recognize.",
+    "step": 3,
+    "reason": "Defrost matches removing ice, although de- has not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect defrost to complete the ice goal and perhaps explain de-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compilation matches the remaining collection goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "De- means “away” or “undo,” which helps explain defrost; compilation remains the active goal.",
+    "reaction": "Undoing frost makes sense, though the connection to debunk is less obvious.",
+    "step": 4,
+    "reason": "Compilation matches the collection goal and was defined in the earlier chapter.",
+    "choice": 1,
+    "expectation": "I expect compilation to complete the collection goal, possibly with a new clue.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Amplify is familiar from the earlier example, but it does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compilation completed the collection goal, and the new signal goal points to amplify.",
+    "reaction": "The new clue fits the earlier example of amplify.",
+    "step": 5,
+    "reason": "Amplify matches increasing a signal's strength or volume, and it is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect amplify to complete the signal goal; the meaning of ampl may be explained.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal goal and the chapter, but the result did not explain ampl.",
+    "reaction": "The signal clue made sense from the earlier amplify example, though the final choice was automatic.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was worthwhile: dis- meant apart, and the result explained sect as cut, making the specimen clue and bisect clearer.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Amplify was the only combination left, so it offered little decision-making; ampl itself remained unexplained.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Rupt means break, connecting rupture with disrupt; that made the break goal clearer.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Defrost fit the ice goal and de- was explained as away or undo, but the connection between de- and debunk remained unclear.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more connections like sect and rupt, though I would want more explanation of unfamiliar stems such as ampl.",
+        "steps": [
+          1,
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

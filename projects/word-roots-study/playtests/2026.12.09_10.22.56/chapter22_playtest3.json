@@ -1,0 +1,104 @@
+[
+  {
+    "step": 1,
+    "reason": "Auto- suggests self, and a pilot steers a vehicle.",
+    "choice": {
+      "combine": "auto-",
+      "with": "pilot"
+    },
+    "expectation": "This should make autopilot, equipment that steers a vehicle by itself.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Autopilot completed the self-steering goal and revealed a clue about seeing everything from your own point of view.",
+    "reaction": "The connection between auto- and self is clear.",
+    "step": 2,
+    "reason": "Ego and centric suggest being centered on oneself, matching the new clue.",
+    "choice": {
+      "combine": "ego",
+      "with": "centric"
+    },
+    "expectation": "This should make egocentric, meaning seeing everything from your own point of view.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Egocentric completed the self-centered clue and revealed a clue about using either hand.",
+    "reaction": "The ego connection to self is clear.",
+    "step": 3,
+    "reason": "Ambidextrous matches the new clue, although the meaning of dextrous as a word part has not yet been explained.",
+    "choice": {
+      "combine": "ambi-",
+      "with": "dextrous"
+    },
+    "expectation": "This should make ambidextrous, meaning equally skillful with either hand.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ambidextrous completed the either-hand goal and explained ambi- as both; dextrous remains unexplained.",
+    "reaction": "The connection to both hands makes sense.",
+    "step": 4,
+    "reason": "De- can indicate downward movement, and scend was explained as climb in chapter 18.",
+    "choice": {
+      "combine": "de-",
+      "with": "scend"
+    },
+    "expectation": "This should make descend, meaning travel down to a lower level.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Descend completed the downward-travel goal and revealed a clue about romantic love.",
+    "reaction": "The link to the earlier scend explanation was useful.",
+    "step": 5,
+    "reason": "Amorous was previously described as showing romantic love, and amor and -ous fit its spelling.",
+    "choice": {
+      "combine": "amor",
+      "with": "-ous"
+    },
+    "expectation": "This should make amorous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amorous completed the final goal; all chapter goals are complete.",
+    "reaction": "The earlier example made the last match straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Descend was appropriately demanding: it reused scend, explained as “climb” in chapter 18, with de- for downward movement.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Autopilot felt too easy because its familiar parts closely matched the clue.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "Ambi- means both, which connects ambidextrous to ambivalent; however, the meaning of dextrous as a word part remained unexplained.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, though I matched ambidextrous by knowing the word rather than understanding every part.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more connections like descend, though familiar matches such as autopilot offer less challenge. Nothing in this chapter felt too hard.",
+        "steps": [
+          1,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

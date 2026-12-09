@@ -1,0 +1,142 @@
+[
+  {
+    "step": 1,
+    "reason": "Unfold means to open something that was folded, matching the first clue.",
+    "choice": {
+      "combine": "un-",
+      "with": "fold"
+    },
+    "expectation": "This should make unfold and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the first goal and revealed a clue for rewind.",
+    "reaction": "The new clue is straightforward.",
+    "step": 2,
+    "reason": "The earlier chapter explicitly defined momentous as important enough to change the course of events.",
+    "choice": {
+      "combine": "moment",
+      "with": "-ous"
+    },
+    "expectation": "This should form momentous and complete that goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "wind"
+        },
+        "reason": "Rewind also matches the newly revealed recording clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed its goal and revealed a clue for zealous.",
+    "reaction": "The familiar definition made that match straightforward.",
+    "step": 3,
+    "reason": "Rewind matches the clue about running a recording back toward its beginning.",
+    "choice": {
+      "combine": "re-",
+      "with": "wind"
+    },
+    "expectation": "This should form rewind and complete that goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "zeal",
+          "with": "-ous"
+        },
+        "reason": "Zealous appears to match the newly revealed enthusiasm clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed its goal and revealed a clue for disagree.",
+    "reaction": "The explanation clarified that re- can mean back as well as again.",
+    "step": 4,
+    "reason": "Disagree means to hold a different opinion, matching the new clue.",
+    "choice": {
+      "combine": "dis-",
+      "with": "agree"
+    },
+    "expectation": "This should form disagree and complete the goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "zeal",
+          "with": "-ous"
+        },
+        "reason": "Zealous also matches the enthusiasm clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed its goal; the enthusiasm clue remains.",
+    "reaction": "The prefix explanation made the connection clear.",
+    "step": 5,
+    "reason": "Zealous means showing intense enthusiasm, and -ous forms adjectives.",
+    "choice": {
+      "combine": "zeal",
+      "with": "-ous"
+    },
+    "expectation": "This should form zealous and complete the enthusiasm goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal and revealed a clue for ominous.",
+    "reaction": "The new clue is less obvious because omen changes spelling in ominous.",
+    "step": 6,
+    "reason": "Ominous means suggesting that something bad is about to happen; omen and -ous appear to form it despite the spelling change.",
+    "choice": {
+      "combine": "omen",
+      "with": "-ous"
+    },
+    "expectation": "This should form ominous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Omen and -ous formed ominous, confirming the spelling change and completing the chapter.",
+    "reaction": "The spelling change was a satisfying final match.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Forming ominous was most worthwhile: its spelling change made the clue more demanding than the straightforward prefix matches.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Unfold and disagree felt a little too easy because their clues closely matched familiar words.",
+        "steps": [
+          1,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The explanation that re- can mean back as well as again clarified why it works in rewind.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Omen changing to ominous was not explained, so the connection could be hard to see without already knowing the word. Its purpose matched the clue, though.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. The mix of familiar clues and more demanding vocabulary like zealous and ominous makes another chapter appealing, especially if it explains more spelling changes.",
+        "steps": [
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

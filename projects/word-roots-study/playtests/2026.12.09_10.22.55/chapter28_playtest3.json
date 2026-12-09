@@ -1,0 +1,117 @@
+[
+  {
+    "step": 1,
+    "reason": "Homo- + phone looks like homophone, matching the pear and pair clue.",
+    "choice": 1,
+    "expectation": "I expect homophone to complete the first goal, though the individual root meanings haven't yet been explained.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Monochrome matches the other goal, but I'll start with homophone."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Homophone completed the goal, and homo- means “same”; phone remains unexplained here.",
+    "reaction": "The pear and pair example makes the connection clear.",
+    "step": 2,
+    "reason": "Hetero- + dox looks like heterodox, which matches the new beliefs goal, though the parts haven't been explained yet.",
+    "choice": 2,
+    "expectation": "I expect heterodox to complete the new goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Monochrome matches the other goal, but I want to follow the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Heterodox completed the beliefs goal; hetero- means “different,” but dox remains unexplained.",
+    "reaction": "The heteronym example is helpful, though the connection to beliefs is still unclear.",
+    "step": 3,
+    "reason": "Equi- + distant looks like equidistant, matching the new distance goal.",
+    "choice": 3,
+    "expectation": "I expect equidistant to complete the goal and perhaps explain equi-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Monochrome matches the other goal, but I'll follow the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Equidistant completed the distance goal, and equi- means “equal.”",
+    "reaction": "The equal-distance connection is clear.",
+    "step": 4,
+    "reason": "Mono- plus chrome makes monochrome, matching the remaining color goal.",
+    "choice": 1,
+    "expectation": "I expect monochrome to complete the goal; mono- means one and chrom means color from earlier chapters.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Monochrome completed the color goal and revealed a sound-device goal.",
+    "reaction": "The one-color connection makes sense.",
+    "step": 5,
+    "reason": "Micro- plus phone makes microphone, matching the new goal.",
+    "choice": 1,
+    "expectation": "I expect microphone to complete the goal, though how micro- relates to the device is unclear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Microphone completed the goal; phone means “sound,” and micro refers to faint sounds rather than the device’s size.",
+    "reaction": "That explanation clears up the misleading size connection.",
+    "step": 6,
+    "reason": "Poly- plus chrome forms polychrome, matching the many-colors goal and the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect polychrome to complete the goal and perhaps explain poly- as “many.”",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Polychrome completed the many-colors goal and the chapter, but the result did not explicitly explain poly-.",
+    "reaction": "The color connection was clear, though an explicit root meaning would have helped.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Microphone was most worthwhile: its explanation connected micro- to faint sounds rather than the device’s size, and explained phone as sound.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Heterodox matched the beliefs goal, but dox was left unexplained, making the connection harder to understand.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that microphone’s micro- referred to faint sounds, not a small device.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Polychrome fit the many-colors goal, but poly- was not explicitly defined in the result. Mono- as one and chrome as color made monochrome clearer.",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more explanations like microphone’s, though I’d want unfamiliar parts such as dox explained. Homo- as same and equi- as equal made their goals clear.",
+        "steps": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

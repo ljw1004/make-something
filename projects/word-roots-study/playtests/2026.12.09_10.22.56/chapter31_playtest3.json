@@ -1,0 +1,105 @@
+[
+  {
+    "step": 1,
+    "reason": "Antifreeze directly matches the coolant clue.",
+    "choice": {
+      "combine": "anti-",
+      "with": "freeze"
+    },
+    "expectation": "This should form antifreeze and complete the coolant goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Antifreeze completed the coolant goal and revealed a balancing-weight clue.",
+    "reaction": "The new clue points clearly to counterweight.",
+    "step": 2,
+    "reason": "Counter- and weight form the word for a weight that balances a load.",
+    "choice": {
+      "combine": "counter-",
+      "with": "weight"
+    },
+    "expectation": "This should form counterweight and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Counterweight completed the balancing goal and revealed a chemistry clue.",
+    "reaction": "The new clue points to dioxide.",
+    "step": 3,
+    "reason": "Di- and oxide form dioxide, matching the two-oxygen clue.",
+    "choice": {
+      "combine": "di-",
+      "with": "oxide"
+    },
+    "expectation": "This should form dioxide and complete the chemistry goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dioxide completed the chemistry clue and showed that di- can mean twice or apart depending on its origin.",
+    "reaction": "The two origins are a useful distinction.",
+    "step": 4,
+    "reason": "Chrono- relates to time, and chronology means events arranged in time order.",
+    "choice": {
+      "combine": "chrono",
+      "with": "-logy"
+    },
+    "expectation": "This should form chronology and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Chronology completed the time-order goal and revealed a clue for confident.",
+    "reaction": "The new clue recalls the earlier example of confident.",
+    "step": 5,
+    "reason": "Con- and fident form confident, which was previously defined as sure of your ability.",
+    "choice": {
+      "combine": "con-",
+      "with": "fident"
+    },
+    "expectation": "This should form confident and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Confident completed the final goal, so the chapter is complete.",
+    "reaction": "It was satisfying to use the earlier definition to finish.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dioxide was the most worthwhile: the result distinguished di- meaning “twice” from a different origin meaning “apart,” a useful distinction for unfamiliar words.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Antifreeze and counterweight felt too easy: the familiar pieces closely matched their clues, although they made clear progress.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that di- can have two different origins and meanings; dioxide’s chemistry clue made the “twice” meaning concrete.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, but the result did not explain how the parts of confident combine to mean being sure of yourself. The earlier chapter explained fid as trust, but not the whole connection.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue: distinctions like the two meanings of di- are appropriately demanding for vocabulary practice, though familiar words such as antifreeze offer little challenge. Nothing in this chapter felt too hard.",
+        "steps": [
+          1,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

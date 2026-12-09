@@ -1,0 +1,118 @@
+[
+  {
+    "step": 1,
+    "reason": "Unfold matches the goal of opening a sheet along its creases.",
+    "choice": 1,
+    "expectation": "I expect un- and fold to make unfold and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Momentous also matches a current goal, but unfolding seems more direct."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the goal, and un- can reverse an action. A new goal points to rewinding.",
+    "reaction": "The reversal makes sense for unfolding.",
+    "step": 2,
+    "reason": "Rewind matches the new recording goal.",
+    "choice": 2,
+    "expectation": "I expect re- and wind to make rewind and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Momentous matches the other goal, but I chose the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed the recording goal; re- can mean back or again. The new goal suggests disagree.",
+    "reaction": "The prefix meaning fits rewinding clearly.",
+    "step": 3,
+    "reason": "Disagree matches holding a different opinion.",
+    "choice": 3,
+    "expectation": "I expect dis- and agree to make disagree and complete the goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Momentous matches the other current goal, but I chose the new one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed the opinion goal, and dis- can mean not or apart.",
+    "reaction": "The prefix fits the word clearly.",
+    "step": 4,
+    "reason": "Momentous matches the remaining goal about changing the course of events.",
+    "choice": 1,
+    "expectation": "I expect moment and -ous to make momentous and complete that goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed the importance goal and revealed a goal about intense enthusiasm.",
+    "reaction": "The new clue points to zealous, though zeal may be unfamiliar.",
+    "step": 5,
+    "reason": "Zealous matches showing intense enthusiasm for a cause.",
+    "choice": 1,
+    "expectation": "I expect zeal and -ous to make zealous and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal, revealing a clue that suggests ominous.",
+    "reaction": "The clue helps with zealous, though the meaning of zeal itself remains unstated.",
+    "step": 6,
+    "reason": "Omen plus -ous is the only offered combination and points to ominous.",
+    "choice": 1,
+    "expectation": "I expect ominous to complete the goal, though the spelling change from omen is not explained.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ominous completed the final goal and the chapter, though the spelling change remains unexplained.",
+    "reaction": "The result fits the clue, but omen to ominous is not obvious.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Unfold and rewind clearly connected their goals to un- as reversal and re- as back or again.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The later combinations felt repetitive once the clues pointed to familiar words; zeal itself was not explained.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Omen became ominous despite the spelling change, which the result did not explain.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Omen plus -ous was the only combination offered, but the spelling change and connection to something bad were not explained.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Maybe: the prefix meanings and concrete goals were clear, but I would want more explanation of unfamiliar stems and spelling changes.",
+        "steps": [
+          1,
+          2,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "Rupture seems to match the goal about a tear or break, though the meaning of rupt has not yet been explained.",
+    "choice": 1,
+    "expectation": "I expect rupture to complete the break goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Optimist seems to match the other goal, but I chose the break clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupt means “break,” confirming the rupture clue; the new goal suggests dissect.",
+    "reaction": "The connection between rupture and disrupt is helpful.",
+    "step": 2,
+    "reason": "Dissect matches cutting apart a specimen, and dis- was explained as “apart.”",
+    "choice": 2,
+    "expectation": "I expect dissect to complete the new goal and perhaps explain sect.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Optimist appears to match the other current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sect means “cut,” making dissect and bisect easier to understand; the new goal suggests defrost.",
+    "reaction": "The link between dissect and bisect is useful.",
+    "step": 3,
+    "reason": "Defrost matches removing ice, though de- has not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect defrost to complete the ice goal and perhaps explain de-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Optimist still appears to match the other goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "De- can mean “away” or “undo,” which fits removing frost; the new clue suggests nonchalant.",
+    "reaction": "The defrost connection makes sense, though deplete and debunk are less obvious from their parts.",
+    "step": 4,
+    "reason": "Nonchalant matches the new clue, although chalant has not been explained.",
+    "choice": 4,
+    "expectation": "I expect nonchalant to complete the clue and perhaps explain chalant.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Optimist also matches the remaining goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Nonchalant completed the clue, but chalant remains unexplained.",
+    "reaction": "The word fits, though its parts are still unclear.",
+    "step": 5,
+    "reason": "Optimist matches the remaining goal, and -ist was explained as a person who practices something.",
+    "choice": 1,
+    "expectation": "I expect optimist to complete the goal and perhaps explain optim.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Optimist completed the goal, but optim remains unexplained; the new goal suggests artist.",
+    "reaction": "The clue fit, though the root meaning is still unclear.",
+    "step": 6,
+    "reason": "Artist matches someone who creates paintings or sculpture, and -ist identifies a person practicing something.",
+    "choice": 1,
+    "expectation": "I expect artist to complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Artist completed the goal; the new signal clue suggests amplify.",
+    "reaction": "The artist clue was straightforward.",
+    "step": 7,
+    "reason": "Amplify matches increasing a signal's strength or volume, and -ify was explained as “make or become.”",
+    "choice": 1,
+    "expectation": "I expect amplify to complete the signal goal, though ampl itself has not been explained.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal goal, but ampl remains unexplained; the new clue suggests disregard.",
+    "reaction": "The signal clue made sense, though the root meaning is still unclear.",
+    "step": 8,
+    "reason": "Disregard matches giving no attention to a warning and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect disregard to complete the warning goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disregard completed the warning goal and the chapter.",
+    "reaction": "The final clue was straightforward, though it was the only offered combination.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was most useful: dis- means apart and the result explained sect as cut, making both dissect and bisect clearer.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Nonchalant fit the clue, but chalant remained unexplained. Optim and ampl also remained unclear after their words were completed.",
+        "steps": [
+          4,
+          5,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "Learning that rupt means break helped connect rupture with disrupt and abrupt, though the connection to abrupt is less direct.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Non- means not, but without a meaning for chalant the parts of nonchalant did not clearly explain the word. The compatible-options menu supplied the pairing.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes, if another chapter explained more roots: rupt, sect and de- made their goals clearer, but several other parts were left unexplained.",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

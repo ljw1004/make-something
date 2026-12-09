@@ -1,0 +1,106 @@
+[
+  {
+    "step": 1,
+    "reason": "Benefactor seems to match someone who gives help or money, and may explain bene-.",
+    "choice": 1,
+    "expectation": "I expect benefactor to complete the first goal; I’m not sure what factor means on its own.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Bellicose matches the other goal and was explained earlier, but I want to try the less familiar root first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bene- means good or well, and benefactor completed the goal; factor remains unexplained. The new goal suggests malfunction.",
+    "reaction": "The bene- connection makes sense, though I’m still curious about factor.",
+    "step": 2,
+    "reason": "Malfunction matches the new goal of failing to work properly.",
+    "choice": 2,
+    "expectation": "I expect malfunction to complete that goal and perhaps explain mal-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Bellicose matches the other goal, but malfunction addresses the newly revealed one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Mal- means badly or ill, which explains malfunction; the new goal suggests misspell.",
+    "reaction": "The connection between a bad function and malfunction is clear.",
+    "step": 3,
+    "reason": "Mis- + spell matches writing a word with the wrong letters.",
+    "choice": 3,
+    "expectation": "I expect misspell to complete the goal and perhaps explain mis-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Bellicose matches the other goal, but I’ll follow the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Mis- means wrongly or badly, explaining misspell; the remaining visible goal points to bellicose.",
+    "reaction": "The prefix makes the spelling goal straightforward.",
+    "step": 4,
+    "reason": "Bellicose was described earlier as eager to start a fight, matching the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect bellicose to complete that goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bellicose completed the fight-related goal; the new goal points to pacific.",
+    "reaction": "The contrast between fighting and peace is clear from the earlier explanations.",
+    "step": 5,
+    "reason": "Paci + -fic is the only offered combination and matches the new goal.",
+    "choice": 1,
+    "expectation": "I expect pacific to complete the peaceful goal, as described earlier.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Pacific completed the peace-related goal and the chapter.",
+    "reaction": "The contrast with bellicose was clear, though the result was expected.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Malfunction made mal- meaning badly clear through a familiar word and goal.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Bellicose and pacific were predictable repetitions of earlier explanations, although their opposing goals made sense.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Nothing especially surprised me; the compatible options and earlier explanations made the results largely expected.",
+        "steps": []
+      },
+      "arbitrary": {
+        "text": "Benefactor matched the goal and bene- meant good, but factor was not explained, leaving part of the connection uncertain.",
+        "steps": [
+          1
+        ]
+      },
+      "continue": {
+        "text": "Probably not immediately: bene-, mal- and mis- were useful and clear, but the later choices felt predictable.",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

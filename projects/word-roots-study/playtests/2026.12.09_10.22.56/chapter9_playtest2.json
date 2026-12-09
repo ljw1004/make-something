@@ -1,0 +1,130 @@
+[
+  {
+    "step": 1,
+    "reason": "The earlier chapter defined predict as saying something beforehand, matching the first goal.",
+    "choice": {
+      "combine": "pre-",
+      "with": "dict"
+    },
+    "expectation": "This should form predict and complete the first goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "semi-",
+          "with": "final"
+        },
+        "reason": "Semifinal also matches a goal and was explained in the previous chapter."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Predict completed the first goal, and dict was explained as meaning “say or speak.” The new clue suggests credible.",
+    "reaction": "The connection between dict and speaking is useful; abdicate is less obvious from the explanation.",
+    "step": 2,
+    "reason": "Semifinal matches the other goal and was defined in the previous chapter.",
+    "choice": {
+      "combine": "semi-",
+      "with": "final"
+    },
+    "expectation": "This should form semifinal and complete that goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "cred",
+          "with": "-ible"
+        },
+        "reason": "Credible appears to match the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Semifinal completed its goal, and the new clue points to octopus, which was explained in Chapter 8.",
+    "reaction": "The familiar example makes the next connection straightforward.",
+    "step": 3,
+    "reason": "Octo and pus form octopus, matching the new goal.",
+    "choice": {
+      "combine": "octo",
+      "with": "pus"
+    },
+    "expectation": "This should form octopus and complete the sea-animal goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "cred",
+          "with": "-ible"
+        },
+        "reason": "Credible also appears to match an active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Octopus completed the goal, and the explanation clarified that its name means “eight feet,” although biologists call the limbs arms.",
+    "reaction": "The difference between the name and the biological term was surprising.",
+    "step": 4,
+    "reason": "Cred and -ible form credible, which matches the remaining clue about being believable.",
+    "choice": {
+      "combine": "cred",
+      "with": "-ible"
+    },
+    "expectation": "This should form credible and complete the believability goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Credible completed the goal, and cred was explained as meaning “believe or trust.” The new clue suggests vocal.",
+    "reaction": "The connection to discredit is useful.",
+    "step": 5,
+    "reason": "Voc and -al form vocal, matching the clue about the voice.",
+    "choice": {
+      "combine": "voc",
+      "with": "-al"
+    },
+    "expectation": "This should form vocal and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vocal completed the final goal; voc was explained as meaning “call,” with connections to advocate and vocation.",
+    "reaction": "The link between a calling and a vocation was interesting.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building credible was appropriately demanding: the clue required a vocabulary connection, and the explanation linked cred to belief and discredit.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Semifinal and octopus felt easy because Chapter 8 had just explained both words; they were useful review but offered little challenge.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Octopus literally means “eight feet,” even though biologists call its limbs arms.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing I combined felt arbitrary. However, abdicate appeared under dict without explaining how giving up a throne connects to saying or speaking; that connection felt too hard to infer from the material shown.",
+        "steps": [
+          1
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would try another chapter for more root connections, especially if it offers less familiar words and explains surprising links.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

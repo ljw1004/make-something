@@ -1,0 +1,112 @@
+[
+  {
+    "step": 1,
+    "reason": "Rupture matches the goal of a tear or break, though the meaning of rupt has not yet been explained.",
+    "choice": 1,
+    "expectation": "I expect rupture and perhaps an explanation of its parts.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Compilation matches the other goal, but I chose the chapter's break-related clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupt means break, and the new goal asks for cutting a specimen apart.",
+    "reaction": "The connection between rupture and disrupt makes the root clearer.",
+    "step": 2,
+    "reason": "Dissect fits the new goal; dis- means apart, though sect has not been explained yet.",
+    "choice": 2,
+    "expectation": "I expect dissect and possibly an explanation of sect.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compilation fits the other goal, but I want to follow the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sect means cut, clarifying how dissect means cut apart; the new goal is to remove ice.",
+    "reaction": "The link to bisect helps make the root memorable, though sector is less obvious.",
+    "step": 3,
+    "reason": "Defrost fits the new ice-removal goal, though de- has not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect defrost and possibly an explanation of de-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compilation fits the other goal, but I chose to follow the new clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "De- can mean away or undo, which explains defrost; the compilation goal remains.",
+    "reaction": "Defrost makes sense, though how de- relates to debunk is less obvious.",
+    "step": 4,
+    "reason": "Compilation matches the remaining goal of a collection assembled from several sources.",
+    "choice": 1,
+    "expectation": "I expect compilation to complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Amplify is familiar from an earlier explanation, but it does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compilation completed its goal, and the new goal asks for increasing a signal's strength or volume.",
+    "reaction": "The new clue matches the earlier explanation of amplify.",
+    "step": 5,
+    "reason": "Amplify fits the goal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect amplify to complete the signal-strength goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal-strength goal and finished the chapter.",
+    "reaction": "The familiar word made the final step straightforward, though it was the only combination offered.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was most worthwhile: sect means cut, and the bisect example reinforced it. Rupt meaning break also made rupture and disrupt clearer.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Compilation felt less informative: it matched the collection goal, but its result added no explanation of its parts.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Sect means cut; I knew dissect, but the connection to sector was less obvious.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The defrost goal fit de- as away or undo, but the connection between de- and debunk remained unclear. The compilation parts also lacked an explanation.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes, cautiously: the root explanations were useful for unfamiliar words, though the final familiar, forced combination was less engaging.",
+        "steps": [
+          1,
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

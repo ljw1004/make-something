@@ -1,0 +1,107 @@
+[
+  {
+    "step": 1,
+    "reason": "The earlier chapter identified listless as lacking energy, so this is a known combination.",
+    "choice": {
+      "combine": "list",
+      "with": "-less"
+    },
+    "expectation": "This should make listless and complete the energy goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "dur",
+          "with": "-able"
+        },
+        "reason": "Durable also appears to fit the wear clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Listless completed the energy clue and revealed a clue for relentless, which appeared in the earlier chapter.",
+    "reaction": "The older meaning of list was surprising.",
+    "step": 2,
+    "reason": "The earlier chapter identified relentless as continuing without easing up.",
+    "choice": {
+      "combine": "relent",
+      "with": "-less"
+    },
+    "expectation": "This should make relentless and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "dur",
+          "with": "-able"
+        },
+        "reason": "Durable also fits the clue about lasting through wear."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Relentless completed the new goal; the wear clue remains.",
+    "reaction": "The earlier example made that combination straightforward.",
+    "step": 3,
+    "reason": "Durable means tough enough to withstand wear, matching the remaining clue.",
+    "choice": {
+      "combine": "dur",
+      "with": "-able"
+    },
+    "expectation": "This should make durable and complete the wear goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Durable completed the wear clue and revealed a clue for brevity.",
+    "reaction": "The new clue makes the remaining word parts clearer, though brev itself was not explained.",
+    "step": 4,
+    "reason": "Brevity means the quality of using few words, and brev and -ity are available.",
+    "choice": {
+      "combine": "brev",
+      "with": "-ity"
+    },
+    "expectation": "This should make brevity and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Brevity completed the final goal, and the result explained -ity as “state or quality.”",
+    "reaction": "The definition confirmed the combination, though brev itself remained unexplained.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Making listless was worthwhile: its explanation connected the word to an older meaning of list, rather than a to-do list.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Relentless felt too easy because the previous chapter had already supplied the word and its meaning.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that list once meant desire or inclination.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Brevity was appropriately demanding, but the meaning of brev was not explained; recognizing the whole word helped more than understanding that part.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter to see more explanations like listless, though I would want unfamiliar stems explained too.",
+        "steps": [
+          1,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

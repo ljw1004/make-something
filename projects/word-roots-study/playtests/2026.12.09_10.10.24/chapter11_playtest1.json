@@ -1,0 +1,113 @@
+[
+  {
+    "step": 1,
+    "reason": "The into prefix and merse look like they form immerse, matching the liquid goal.",
+    "choice": 1,
+    "expectation": "I expect to make immerse and complete the liquid goal; I’m not sure what merse means on its own.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Diction matches the other goal, and dict was explained as 'say or speak' earlier."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Immerse completed the liquid goal and revealed a goal to breathe air out; the popup explained im- but not merse.",
+    "reaction": "The into connection makes sense, though merse remains unclear.",
+    "step": 2,
+    "reason": "Ex- + hale appears to make exhale, matching the new goal.",
+    "choice": 2,
+    "expectation": "I expect exhale to complete the breathing-out goal, and perhaps explain ex-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Diction matches the other goal, but I chose the newly revealed one first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Exhale completed the breathing goal and explained ex- as “out”; a seedling-moving goal appeared.",
+    "reaction": "The prefix fits, though hale itself remains unexplained.",
+    "step": 3,
+    "reason": "Trans- + plant looks like transplant, matching the new goal.",
+    "choice": 3,
+    "expectation": "I expect to make transplant and complete the seedling goal, perhaps learning what trans- means.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Diction also matches an existing goal, but I chose the new goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transplant completed the seedling goal and explained trans- as “across.”",
+    "reaction": "Moving a plant across makes sense, though the connection to transient is less clear.",
+    "step": 4,
+    "reason": "Dict + -ion makes diction, matching the remaining goal about word choice.",
+    "choice": 1,
+    "expectation": "I expect diction to complete the writer’s word-choice goal, as shown earlier.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Credence is another available word, but it does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Diction completed the word-choice goal and revealed a goal about belief in a claim or witness.",
+    "reaction": "The result matched the earlier explanation of diction.",
+    "step": 5,
+    "reason": "Cred + -ence is the only offered combination and makes credence, matching the new goal.",
+    "choice": 1,
+    "expectation": "I expect credence to complete the belief goal, as described earlier.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Credence completed the belief goal and finished the chapter.",
+    "reaction": "The result matched the earlier explanation, though it was the only offered combination.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Exhale clearly connected ex- meaning “out” with breathing out; im- meaning “into” and trans- meaning “across” also made sense in their goals.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Diction repeated an earlier example without adding an explanation, so it felt less informative.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Transient appeared as an example of trans- meaning “across,” but its connection to lasting a short time was unclear.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The goals made sense, but merse in immerse and hale in exhale remained unexplained; their connections felt uncertain.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue to learn more roots, though I would want explanations of the less familiar word parts and connections.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

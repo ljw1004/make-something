@@ -1,0 +1,76 @@
+[
+  {
+    "step": 1,
+    "reason": "Subzero means below zero, matching the thermometer clue.",
+    "choice": {
+      "combine": "sub-",
+      "with": "zero"
+    },
+    "expectation": "This should create subzero and complete the thermometer goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "pulse"
+        },
+        "reason": "Repulse also matches the goal of driving an attack back."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subzero completed the thermometer goal and revealed a clue for superhuman.",
+    "reaction": "The explanation makes the meaning of sub- clear.",
+    "step": 2,
+    "reason": "Superhuman matches what is beyond an ordinary person's abilities.",
+    "choice": {
+      "combine": "super-",
+      "with": "human"
+    },
+    "expectation": "This should create superhuman and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "pulse"
+        },
+        "reason": "Repulse also matches the remaining goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Superhuman completed the goal, and the new clue suggests ascend.",
+    "reaction": "The familiar word made the connection straightforward.",
+    "step": 3,
+    "reason": "Ascend means to climb or move upward; the a- tile is labeled “up.”",
+    "choice": {
+      "combine": "a- (up)",
+      "with": "scend"
+    },
+    "expectation": "This should create ascend and complete the climbing goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "pulse"
+        },
+        "reason": "Repulse matches the remaining goal of driving an attack back."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ascend completed the climbing goal, and scend is explained as meaning “climb.”",
+    "reaction": "The root explanation makes the word easier to remember.",
+    "step": 4,
+    "reason": "Repulse matches the remaining clue, and the earlier chapter explained it as driving an attack back.",
+    "choice": {
+      "combine": "re-",
+      "with": "pulse"
+    },
+    "expectation": "This should create repulse and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  }
+]

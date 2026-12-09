@@ -1,0 +1,109 @@
+[
+  {
+    "step": 1,
+    "reason": "Rupture matches the goal of a tear or break.",
+    "choice": 1,
+    "expectation": "I expect to make rupture and learn more about its parts; the meaning of rupt itself is not yet explained.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Compilation also matches a goal and was explained earlier, but I chose the break first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rupt now means “break,” and the new goal points to dissect.",
+    "reaction": "The connection between rupture and disrupt makes sense; abrupt is less obvious.",
+    "step": 2,
+    "reason": "Dissect matches cutting apart a specimen for examination.",
+    "choice": 2,
+    "expectation": "I expect to make dissect and complete the new goal; sect has not yet been explained.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compilation matches the other current goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sect means “cut,” and the new goal points to defrost.",
+    "reaction": "Dissect and bisect fit the root; sector is a less obvious connection.",
+    "step": 3,
+    "reason": "Defrost matches removing a layer of ice.",
+    "choice": 3,
+    "expectation": "I expect to make defrost and complete the ice-removal goal; de- has not yet been explained.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Compilation also matches an active goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "De- means “down, away, or undo,” and the ice-removal goal is complete.",
+    "reaction": "Defrost fits undoing frost, though the link to debunk is less obvious.",
+    "step": 4,
+    "reason": "Compilation matches the remaining known goal and was defined earlier.",
+    "choice": 1,
+    "expectation": "I expect to make compilation and complete the collection goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Amplify was mentioned earlier, but compilation matches the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compilation completed the collection goal, and the new signal goal points to amplify.",
+    "reaction": "The new goal makes the remaining combination clear.",
+    "step": 5,
+    "reason": "Amplify matches increasing a signal's strength or volume and is the only available combination.",
+    "choice": 1,
+    "expectation": "I expect to make amplify and complete the signal goal; the meaning of ampl has not been explained separately.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Amplify completed the signal goal and the chapter.",
+    "reaction": "The result was predictable from the only remaining combination.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Dissect was useful: sect means “cut,” making both dissect and bisect easier to understand.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Compilation was familiar from earlier material and produced no further explanation.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Rupt means “break,” which connects rupture and disrupt; the link to abrupt was less obvious.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Defrost fits de- as undoing frost, but the connection to debunk was unclear. The signal goal made amplify sensible, although ampl was not explained separately.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I might continue to learn more roots, though I would want clearer explanations of less obvious connections such as sector and sect.",
+        "steps": [
+          2
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

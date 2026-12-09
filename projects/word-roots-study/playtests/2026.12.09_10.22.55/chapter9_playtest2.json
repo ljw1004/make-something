@@ -1,0 +1,111 @@
+[
+  {
+    "step": 1,
+    "reason": "Pre- means before, and predict matches the goal of saying what will happen ahead of time.",
+    "choice": 1,
+    "expectation": "I expect to make predict and complete that goal; I don't yet know what dict means on its own.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Semifinal also matches a goal and was explained earlier, but I'll start with predict."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Dict means say or speak, which explains predict; the new goal points toward credible.",
+    "reaction": "The connection to predict is clear, though abdicate is less obvious.",
+    "step": 2,
+    "reason": "Credible matches the new goal of being believable.",
+    "choice": 2,
+    "expectation": "I expect to make credible and complete the goal; I don't yet know the meaning of cred on its own.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Semifinal matches the other goal, but credible addresses the new one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Cred means believe or trust, explaining credible; the new goal suggests vocal.",
+    "reaction": "The connection between cred and credible is clear.",
+    "step": 3,
+    "reason": "Vocal matches the new goal about the voice.",
+    "choice": 3,
+    "expectation": "I expect to make vocal and complete the goal, though voc has not yet been explained.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Semifinal matches the other goal, but vocal addresses the new one."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Voc means call, connecting vocal to voice and vocation to a calling.",
+    "reaction": "The vocation connection is interesting, though calling and voice aren't exactly the same.",
+    "step": 4,
+    "reason": "Semifinal matches the remaining goal and was explained earlier.",
+    "choice": 1,
+    "expectation": "I expect to make semifinal and complete the goal about the round before the championship.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Octopus uses the earlier root for eight, but it doesn't match the visible goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Semifinal completed the earlier goal, and the new goal points to octopus.",
+    "reaction": "The new goal is straightforward because octo was already explained as eight.",
+    "step": 5,
+    "reason": "Octo + pus is the only offered combination and matches the sea animal clue.",
+    "choice": 1,
+    "expectation": "I expect to make octopus and complete the goal; the meaning of pus on its own remains unclear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Octopus completed the chapter, and the explanation clarified that pous means foot even though biologists call the limbs arms.",
+    "reaction": "The difference between the word’s meaning and the biological term was surprising.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Predict was worthwhile: dict means “say,” making the goal and the word’s parts fit together.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Semifinal was a repeat of an earlier explanation, so it added little, though its goal was clear.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Octopus literally refers to eight feet, while its limbs are called arms; the previously unclear pus is related to pous, meaning foot.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Abdicate appeared as an example of dict meaning “say,” but the connection to giving up a throne was not explained. Voc means “call,” though its connection to voice also takes a little interpretation.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter: dict and cred made predict and credible easier to understand, and the octopus explanation added an interesting distinction.",
+        "steps": [
+          1,
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

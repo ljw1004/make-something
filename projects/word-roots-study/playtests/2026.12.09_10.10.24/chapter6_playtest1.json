@@ -1,0 +1,112 @@
+[
+  {
+    "step": 1,
+    "reason": "Rectify appears to match the goal of putting a mistake right, though the meaning of rect has not been explained.",
+    "choice": 1,
+    "expectation": "I expect this to make rectify and complete that goal, possibly explaining -ify.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Unyielding matches the other goal and was defined earlier, but I want to try the new word part first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rectify completed the goal, and -ify was explained as “make or become”; rect itself remains unexplained.",
+    "reaction": "The suffix examples help, though scrutinize is a less obvious fit for that meaning.",
+    "step": 2,
+    "reason": "Elate plus -ion looks like elation, which matches the new goal.",
+    "choice": 2,
+    "expectation": "I expect elation to complete the excitement goal and possibly explain -ion.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Unyielding matches the other goal, but elation follows the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Elation completed the goal, and the result explained -tion as an act or its result; the spelling change from elate remains unclear.",
+    "reaction": "The new performer clue makes soloist a natural next choice.",
+    "step": 3,
+    "reason": "Solo plus -ist looks like soloist, a performer who performs alone.",
+    "choice": 3,
+    "expectation": "I expect soloist to complete the performer goal and possibly explain -ist.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Unyielding matches the other goal, but soloist fits the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Soloist completed the performer goal, and -ist was explained as a person who practices something.",
+    "reaction": "Soloist and novelist make sense, but optimistic seems less clear as an example of -ist.",
+    "step": 4,
+    "reason": "Unyielding matches the remaining goal and was defined earlier.",
+    "choice": 1,
+    "expectation": "I expect unyielding to complete the goal about refusing to give way under pressure.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Unfounded is available, but it does not match the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unyielding completed its goal and revealed a clue for unfounded.",
+    "reaction": "The new clue makes the remaining combination clear.",
+    "step": 5,
+    "reason": "Unfounded means unsupported by evidence, and it is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect unfounded to complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfounded completed the final goal and the chapter.",
+    "reaction": "The clue made the last combination clear, though it was the only one offered.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Rectify was worthwhile because it introduced -ify as “make or become” and connected it to putting a mistake right, though rect itself remained unexplained.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Unyielding was straightforward because its meaning had already been given; it felt more like a recall check than a new connection.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The -ist explanation made soloist and novelist understandable, but optimistic seemed an unclear example of a suffix meaning a person who practices something.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The elation result explained -tion but not why elate changes spelling. Scrutinize was also a less obvious example of “make or become.”",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would try another chapter for the word-part explanations, especially if it clarified stems and spelling changes. The unyielding and unfounded goals made sense, but the final choice offered little challenge.",
+        "steps": [
+          1,
+          2,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

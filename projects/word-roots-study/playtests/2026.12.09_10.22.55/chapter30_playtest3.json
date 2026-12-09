@@ -1,0 +1,111 @@
+[
+  {
+    "step": 1,
+    "reason": "Fidelity seems to match steadfast loyalty, and -ity names a quality.",
+    "choice": 1,
+    "expectation": "I expect fidelity to complete the loyalty goal; I’m less certain of fidel’s exact meaning.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Hypodermic also matches an active goal, but I’ll start with loyalty."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Fidelity completed the loyalty goal, and fid means faith or trust. A new goal asks me to check a claim.",
+    "reaction": "The connection between fidelity and trust makes sense.",
+    "step": 2,
+    "reason": "Ver + -ify looks like verify, which matches the new goal.",
+    "choice": 2,
+    "expectation": "I expect verify to complete the claim-checking goal and possibly explain ver.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Hypodermic matches the other goal, but I want to follow the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Verify completed the claim-checking goal and explained ver as “true.” The new goal points to optimism.",
+    "reaction": "The link between verify and truth makes sense.",
+    "step": 3,
+    "reason": "Optim + -ism looks like optimism, matching the new goal.",
+    "choice": 3,
+    "expectation": "I expect optimism to complete the goal and possibly explain optim.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Hypodermic matches the other goal, but I’ll follow the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Optimism completed the goal, and -ism was explained as a belief, practice or system; optim itself remains unexplained.",
+    "reaction": "The suffix explanation helps, though I’m curious what optim means.",
+    "step": 4,
+    "reason": "Hypo- means below and derm relates to skin, matching the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect hypodermic to complete the goal about going beneath the skin.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Illuminate looks possible, but it does not match the visible goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hypodermic completed the beneath-the-skin goal; the new clue points to illuminate.",
+    "reaction": "The previously explained hypo- and derm meanings fit well.",
+    "step": 5,
+    "reason": "Illuminate matches the new clue and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect illuminate to complete the goal; I’m unsure how il- relates to light.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Illuminate completed the final goal and the chapter, but the result did not explain how il- combines with luminate.",
+    "reaction": "The light clue was clear, though the word-part connection remains uncertain.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Verify was worthwhile: ver means “true,” making the claim-checking goal and its connection to veracity clearer.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Optimism matched its clue, but the explanation covered -ism rather than optim, leaving that part unclear.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Fid meaning “faith or trust” made the connection between fidelity and confide clearer.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Illuminate matched the goal, but il- (into) plus luminate was not explained by the result; the combination felt less clear than hypo- (below) plus derm (skin).",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more useful root connections, though I would want explanations of leftover parts such as optim and il-.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

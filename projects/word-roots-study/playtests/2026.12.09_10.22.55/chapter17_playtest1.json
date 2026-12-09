@@ -1,0 +1,132 @@
+[
+  {
+    "step": 1,
+    "reason": "Audible matches the goal of being loud enough to be heard and was introduced earlier.",
+    "choice": 1,
+    "expectation": "I expect aud + -ible to make audible and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Postscript also seems to match an active goal, but I chose audible first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Aud means hear, and the new goal calls for something visible.",
+    "reaction": "The hearing examples make the root clear.",
+    "step": 2,
+    "reason": "Vis + -ible looks like visible, matching the new goal.",
+    "choice": 2,
+    "expectation": "I expect visible to mean clear enough to see and complete the goal, though vis has not yet been explained.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Postscript also matches an active goal, but I chose the newly revealed clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vis means see, and the new goal points to something tangible.",
+    "reaction": "The examples make the sight connection clear.",
+    "step": 3,
+    "reason": "Tang + -ible looks like tangible, which matches the new goal.",
+    "choice": 3,
+    "expectation": "I expect tangible to complete the touch goal, though tang has not yet been explained.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Postscript still matches the other active goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tang means touch, and the new goal points to bibliography.",
+    "reaction": "Tactile makes the touch connection clear, though intact is less obvious.",
+    "step": 4,
+    "reason": "Biblio + graphy forms bibliography, which was explained earlier as a list of works used in a paper.",
+    "choice": 4,
+    "expectation": "I expect bibliography to complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Postscript matches the other active goal, but I chose the newly revealed one first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bibliography completed the list-of-works goal; the postscript goal remains.",
+    "reaction": "The previously explained word made this straightforward.",
+    "step": 5,
+    "reason": "Post- means after and script means writing, so postscript fits the extra note at the end of a letter.",
+    "choice": 1,
+    "expectation": "I expect postscript to complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postscript completed the letter goal, and the new clue matches transcript, which was explained earlier.",
+    "reaction": "The P.S. connection makes postscript memorable.",
+    "step": 6,
+    "reason": "Trans- + script forms transcript, a written record of spoken words.",
+    "choice": 1,
+    "expectation": "I expect transcript to complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transcript completed the written-record goal; the new clue matches biography.",
+    "reaction": "The familiar word makes the next step straightforward.",
+    "step": 7,
+    "reason": "Bio means life and graph relates to writing; this is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect biography to complete the goal for a written account of someone's life.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Biography completed the life-account goal and finished the chapter.",
+    "reaction": "The familiar roots made the final combination straightforward.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Postscript made the familiar P.S. meaningful: post means after and script relates to writing.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Biography was a straightforward final match and the only offered combination, so it involved little choice.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The connection between intact and touch was less obvious than tangible or tactile, even after tang was explained.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The goals mostly matched familiar words, but the transcript clue did not explain why trans-, meaning across, fits a written record of speech.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more connections like P.S., though the familiar matches and compatible-option menu made some choices feel predictable. Aud means hear, vis means see, and tang means touch; their goals made sense.",
+        "steps": [
+          1,
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "step": 1,
+    "reason": "The earlier chapter introduced audible as something able to be heard, matching the first clue.",
+    "choice": {
+      "combine": "aud",
+      "with": "-ible"
+    },
+    "expectation": "This should make audible and complete the hearing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Audible completed the hearing goal, and the new clue points to visible.",
+    "reaction": "The explanation of aud as “hear” makes the connection clear.",
+    "step": 2,
+    "reason": "The clue suggests visible, using vis with the same ending.",
+    "choice": {
+      "combine": "vis",
+      "with": "-ible"
+    },
+    "expectation": "This should make visible and complete the sight goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Visible completed the sight goal; the new clue points to tangible.",
+    "reaction": "The vis explanation makes the sight connection clear.",
+    "step": 3,
+    "reason": "Tangible means real enough to touch, and tang fits the available ending.",
+    "choice": {
+      "combine": "tang",
+      "with": "-ible"
+    },
+    "expectation": "This should make tangible and complete the touch goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tangible completed the touch goal; the new clue points to bibliography.",
+    "reaction": "The connection between tang and touch is useful, though not obvious from English alone.",
+    "step": 4,
+    "reason": "Earlier material defined bibliography as a list of works used in writing a paper.",
+    "choice": {
+      "combine": "biblio",
+      "with": "graphy"
+    },
+    "expectation": "This should make bibliography and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bibliography completed the list-of-works goal; the letter clue remains.",
+    "reaction": "The earlier example made bibliography straightforward.",
+    "step": 5,
+    "reason": "Postscript means an extra note at the end of a letter, and post- and script are available.",
+    "choice": {
+      "combine": "post-",
+      "with": "script"
+    },
+    "expectation": "This should make postscript and complete the letter goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postscript completed the letter goal; the new clue points to transcript.",
+    "reaction": "The P.S. explanation makes the connection to writing after a letter clear.",
+    "step": 6,
+    "reason": "Earlier material defined transcript as a written record of spoken words.",
+    "choice": {
+      "combine": "trans-",
+      "with": "script"
+    },
+    "expectation": "This should make transcript and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transcript completed the written-record goal; the new clue points to biography.",
+    "reaction": "The earlier example makes the next connection straightforward.",
+    "step": 7,
+    "reason": "Earlier material defined biography as a written account of a life, and bio and graphy were on the board.",
+    "choice": {
+      "combine": "bio",
+      "with": "graphy"
+    },
+    "expectation": "This should make biography and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Biography completed the final goal and the chapter.",
+    "reaction": "The familiar bio and graph connection made the finish straightforward.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Postscript was worthwhile: the P.S. explanation connected an everyday abbreviation to “written after.”",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Bibliography and biography felt easy because earlier chapters had already supplied their meanings; matching them was somewhat repetitive.",
+        "steps": [
+          4,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that tang and tact share a root meaning “touch”; that connection was not obvious from the pieces alone.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless. Tangible was appropriately demanding, though its root’s meaning was unexplained until after the combination; no challenge felt too hard.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more connections like postscript and tangible, though I would hope for fewer already-defined answers.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

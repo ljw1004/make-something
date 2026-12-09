@@ -1,0 +1,120 @@
+[
+  {
+    "step": 1,
+    "reason": "Hyperactive matches the goal about unusually high activity; hyper- suggests an extreme level.",
+    "choice": 1,
+    "expectation": "I expect hyperactive to complete the first goal and explain hyper-.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Subscript also matches a current goal, and sub- meaning under was explained earlier."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hyper- means over or excessively, and the new goal calls for dangerously low body temperature.",
+    "reaction": "The contrast between high activity and low temperature is intriguing.",
+    "step": 2,
+    "reason": "Hypothermia matches the new goal; hypo- looks like a contrast to hyper-, though its meaning has not yet been explained.",
+    "choice": 2,
+    "expectation": "I expect hypothermia to complete the low-temperature goal and perhaps explain hypo-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Subscript also matches a current goal, using the previously explained sub- meaning under."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hypo- means under or below normal; the new goal calls for an instrument to see tiny objects.",
+    "reaction": "The contrast with hyper- is clear, though thermia has not been explained.",
+    "step": 3,
+    "reason": "Micro- + scope makes microscope, which matches the new goal.",
+    "choice": 3,
+    "expectation": "I expect microscope to complete the goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Subscript also matches an existing goal using sub- for under."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Micro- means small, and the microscope goal is complete; scope has not been explained.",
+    "reaction": "The connection between micro- and tiny objects makes sense.",
+    "step": 4,
+    "reason": "Sub- means under and script relates to writing, so subscript matches the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect subscript to complete the goal for a character written below the usual line.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subscript combines under and written; the new goal asks for an underwater vessel.",
+    "reaction": "The H₂O example makes the word’s meaning concrete.",
+    "step": 5,
+    "reason": "Sub- means under and marine relates to the sea, so submarine matches the goal.",
+    "choice": 1,
+    "expectation": "I expect submarine to complete the vessel goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Submarine completed the vessel goal, revealing a goal for something beneath the ground.",
+    "reaction": "The under-sea connection was straightforward.",
+    "step": 6,
+    "reason": "The only offered combination makes subterranean; sub- means under and terr relates to earth.",
+    "choice": 1,
+    "expectation": "I expect subterranean to complete the underground goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subterranean completed the underground goal and finished the chapter.",
+    "reaction": "The under-earth connection was straightforward.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Subscript was most useful: sub- means under and script means written, and H₂O made the goal concrete.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The submarine and subterranean goals felt repetitive after subscript, though their under-sea and under-earth meanings made sense.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Hyper- means excessively, while hypo- means below normal; that contrast helped explain the activity and temperature goals.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The microscope and hypothermia goals were clear, but scope and thermia were not explained, so their full word-part connections remained uncertain.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would try another chapter for the useful word connections, though I would hope for fewer repeated prefix examples.",
+        "steps": [
+          1,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "step": 1,
+    "reason": "The earlier chapter explained that predict means to say something beforehand.",
+    "choice": {
+      "combine": "pre-",
+      "with": "dict"
+    },
+    "expectation": "This should form predict and complete the first goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "semi-",
+          "with": "final"
+        },
+        "reason": "Semifinal also directly matches the other goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Predict completed the first goal, and dict was explained as meaning “say or speak.” The new clue suggests credible.",
+    "reaction": "The connection between predict and dict is helpful.",
+    "step": 2,
+    "reason": "Cred plus -ible appears to form credible, matching the new clue, though cred has not yet been explained.",
+    "choice": {
+      "combine": "cred",
+      "with": "-ible"
+    },
+    "expectation": "This should form credible and complete the believable goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "semi-",
+          "with": "final"
+        },
+        "reason": "Semifinal directly matches the other goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Credible completed the goal, and cred was explained as meaning “believe or trust.” The new clue suggests vocal.",
+    "reaction": "The root explanation makes credible easier to understand.",
+    "step": 3,
+    "reason": "Voc plus -al looks like vocal, which matches the spoken-aloud clue, though voc has not yet been explained.",
+    "choice": {
+      "combine": "voc",
+      "with": "-al"
+    },
+    "expectation": "This should form vocal and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "semi-",
+          "with": "final"
+        },
+        "reason": "Semifinal also matches the remaining earlier goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vocal completed the goal, and voc was explained as meaning “call.”",
+    "reaction": "The connection to vocation is useful.",
+    "step": 4,
+    "reason": "The earlier chapter identified a semifinal as the round before the championship match.",
+    "choice": {
+      "combine": "semi-",
+      "with": "final"
+    },
+    "expectation": "This should form semifinal and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Semifinal completed its goal and revealed a clue for octopus.",
+    "reaction": "The new clue is familiar from the earlier chapter.",
+    "step": 5,
+    "reason": "Octo and pus form octopus, which the earlier chapter identified as an eight-armed sea animal.",
+    "choice": {
+      "combine": "octo",
+      "with": "pus"
+    },
+    "expectation": "This should form octopus and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Octopus completed the final goal; its explanation distinguished the Greek word for “foot” from the biological term “arms.”",
+    "reaction": "The difference between the name and the biological term was surprising.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building credible and vocal was appropriately demanding: the clues suggested familiar words, and the results explained the previously unexplained roots cred and voc.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Semifinal and octopus felt too easy because their meanings had already appeared in the checkpoint history.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Octopus means “eight feet” in its Greek roots, although biologists call its limbs arms.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, though the connection between voc and “call” was unexplained until after forming vocal; the familiar word and clue made the choice possible.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root explanations, especially if the next chapter offered harder clues; this chapter's repeated words were fairly easy, and none felt too hard.",
+        "steps": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

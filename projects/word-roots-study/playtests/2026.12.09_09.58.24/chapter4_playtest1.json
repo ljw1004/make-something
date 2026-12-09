@@ -1,0 +1,158 @@
+[
+  {
+    "step": 1,
+    "reason": "Un- can reverse folding, matching the clue about opening a sheet.",
+    "choice": {
+      "combine": "un-",
+      "with": "fold"
+    },
+    "expectation": "This should make unfold and complete the sheet-opening goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the first goal and revealed a clue about running a recording backward.",
+    "reaction": "The reversal worked as expected.",
+    "step": 2,
+    "reason": "Rewind matches the new recording clue; re- and wind are available.",
+    "choice": {
+      "combine": "re-",
+      "with": "wind"
+    },
+    "expectation": "This should make rewind and complete the recording goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed the recording goal and revealed a clue about differing opinions.",
+    "reaction": "The result matched the clue.",
+    "step": 3,
+    "reason": "Disagree means to hold a different opinion, and both parts are available.",
+    "choice": {
+      "combine": "dis-",
+      "with": "agree"
+    },
+    "expectation": "This should make disagree and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed the differing-opinion goal and revealed a clue previously associated with momentous.",
+    "reaction": "The result was expected.",
+    "step": 4,
+    "reason": "The earlier chapter defined momentous with this exact clue; moment and -ous are available.",
+    "choice": {
+      "combine": "moment",
+      "with": "-ous"
+    },
+    "expectation": "This should make momentous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed the goal and revealed a clue for adaptable.",
+    "reaction": "The earlier example made that straightforward.",
+    "step": 5,
+    "reason": "The earlier chapter defined adaptable as able to adjust to change, and adapt and -able are available.",
+    "choice": {
+      "combine": "adapt",
+      "with": "-able"
+    },
+    "expectation": "This should make adaptable and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Adaptable completed the goal about adjusting to change.",
+    "reaction": "The earlier example made the result predictable.",
+    "step": 6,
+    "reason": "Zealous means intensely enthusiastic about a cause, and zeal and -ous are available.",
+    "choice": {
+      "combine": "zeal",
+      "with": "-ous"
+    },
+    "expectation": "This should make zealous and complete the enthusiasm goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal and revealed a clue for vulnerable.",
+    "reaction": "The result matched the clue.",
+    "step": 7,
+    "reason": "Vulnerable means open to harm, and vulner and -able are available; the stem vulner itself has not been explained.",
+    "choice": {
+      "combine": "vulner",
+      "with": "-able"
+    },
+    "expectation": "This should make vulnerable and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vulnerable completed the harm clue and revealed a clue for ominous; the stem vulner remains unexplained.",
+    "reaction": "The result matched the clue.",
+    "step": 8,
+    "reason": "Ominous suggests something bad is coming, and omen and -ous are available; the spelling changes when they join.",
+    "choice": {
+      "combine": "omen",
+      "with": "-ous"
+    },
+    "expectation": "This should make ominous and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ominous completed the clue and revealed a goal previously associated with laborious.",
+    "reaction": "The spelling change was noticeable.",
+    "step": 9,
+    "reason": "The earlier chapter defined laborious as requiring long, tiring effort; labor and -ious are available.",
+    "choice": {
+      "combine": "labor",
+      "with": "-ious"
+    },
+    "expectation": "This should make laborious and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Laborious completed the final goal, so the chapter is finished.",
+    "reaction": "The earlier example made the answer predictable.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Making ominous was appropriately demanding: the clue and omen suggested the word, but its spelling changed when the ending was added.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Momentous, adaptable, and laborious felt too easy because the checkpoint had already given their meanings almost exactly.",
+        "steps": [
+          4,
+          5,
+          9
+        ]
+      },
+      "surprise": {
+        "text": "Omen became ominous rather than keeping the stem’s spelling; the result showed the change but did not explain it.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Vulnerable fit the clue, but the visible material did not explain what vulner means or how it connects to being harmed. That made the stem feel less informative than the suffix.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would try another chapter for more spelling changes and less familiar words, though I would hope for explanations of unfamiliar stems. Nothing here felt impossibly hard, but vulner was underexplained.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

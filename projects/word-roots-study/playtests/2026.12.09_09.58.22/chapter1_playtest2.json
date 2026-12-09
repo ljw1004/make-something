@@ -1,0 +1,80 @@
+[
+  {
+    "step": 1,
+    "reason": "Preheat matches the goal of warming an oven before baking; pre- suggests before.",
+    "choice": 2,
+    "expectation": "I expect to make preheat and complete the oven goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Abnormal seems to match the other goal, but the oven clue is more familiar."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Preheat completed the oven goal, and the examples confirmed that pre- means before.",
+    "reaction": "The familiar word made the connection clear.",
+    "step": 2,
+    "reason": "Abnormal matches the remaining goal of being outside the usual range.",
+    "choice": 1,
+    "expectation": "I expect to make abnormal and complete that goal, though the exact meaning of ab- is still unclear.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Postgame is familiar, but it doesn't match the remaining goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abnormal completed the goal, and ab- was explained as “away from.” The new goal points to postgame.",
+    "reaction": "The meaning fits abnormal, though how ab- relates to abrupt is less clear.",
+    "step": 3,
+    "reason": "Postgame matches the new after-the-whistle goal and is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect to make postgame and complete the new goal; post- likely means after.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Postgame confirmed that post- means after and completed the final goal.",
+    "reaction": "The final-whistle clue was straightforward, though it revealed only after the earlier goal.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Preheat made pre- meaning “before” clear through a familiar oven clue and examples.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The postgame combination was predictable and the only offered action, though its goal was clear.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Ab- means “away from,” which makes sense in abnormal, but its connection to abrupt and abstain remains unclear from the examples.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The abrupt example feels unexplained: “sudden” does not clearly show how ab- means “away from.”",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more word-part practice: the familiar pre- and post- clues made sense, but I would want clearer explanations of less obvious connections.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

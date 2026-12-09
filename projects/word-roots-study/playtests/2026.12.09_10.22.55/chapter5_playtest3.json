@@ -1,0 +1,116 @@
+[
+  {
+    "step": 1,
+    "reason": "Unfold matches the goal of opening a sheet along its creases.",
+    "choice": 1,
+    "expectation": "I expect un- and fold to make unfold and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Momentous also matches a current goal, but I chose unfold first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the goal, and the new goal points to rewind.",
+    "reaction": "The reversal meaning of un- fits the action clearly.",
+    "step": 2,
+    "reason": "Rewind matches running a recording back toward its beginning.",
+    "choice": 2,
+    "expectation": "I expect re- and wind to make rewind and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Momentous matches the other goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed the goal, and re- can mean back as well as again. The new goal suggests disagree.",
+    "reaction": "The recording example makes the back meaning clear.",
+    "step": 3,
+    "reason": "Disagree matches holding a different opinion.",
+    "choice": 3,
+    "expectation": "I expect dis- and agree to make disagree and complete the goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Momentous also matches an active goal, but I chose the newly revealed goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed the goal; dis- can mean not or apart.",
+    "reaction": "The connection to a difference of opinion is clear.",
+    "step": 4,
+    "reason": "Momentous matches the remaining visible goal and was explained in the previous chapter.",
+    "choice": 1,
+    "expectation": "I expect moment and -ous to make momentous and complete that goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed the goal and revealed a goal about intense enthusiasm.",
+    "reaction": "The meaning of momentous was already familiar from the previous chapter.",
+    "step": 5,
+    "reason": "Zealous matches showing intense enthusiasm for a cause.",
+    "choice": 1,
+    "expectation": "I expect zeal and -ous to make zealous and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal and revealed a goal about a sign of something bad.",
+    "reaction": "The new clue suggests ominous, though an omen is not necessarily bad.",
+    "step": 6,
+    "reason": "Omen + -ous is the only offered combination and should form ominous.",
+    "choice": 1,
+    "expectation": "I expect ominous to complete the new goal, with the stem spelling changing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ominous completed the final goal and confirmed the stem spelling change.",
+    "reaction": "The result fit the clue, though an omen is not necessarily bad.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Rewind made re- meaning “back” clear through a familiar action; unfold and disagree also made their prefix meanings easy to connect to their goals.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Momentous felt repetitive because its meaning had already been given in the previous chapter.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Omen changed spelling to form ominous, whose specifically threatening meaning is narrower than omen.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Omen + -ous was the only offered combination, and the spelling change to ominous was not explained; the clue could also mislead someone who thinks every omen predicts something bad.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I might continue for more useful word-part explanations, though several choices were straightforward and momentous repeated an earlier meaning.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "step": 1,
+    "reason": "The earlier example defined abduct as taking someone away by force.",
+    "choice": {
+      "combine": "ab-",
+      "with": "duct"
+    },
+    "expectation": "This should make abduct and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abduct completed the goal, and duct was explained as meaning lead or draw. The new clue suggests portable.",
+    "reaction": "The link between leading and abduct is useful.",
+    "step": 2,
+    "reason": "Port plus -able fits the clue for something easy to carry.",
+    "choice": {
+      "combine": "port",
+      "with": "-able"
+    },
+    "expectation": "This should make portable and complete the carrying goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Portable completed the carrying goal, and port was explained as meaning carry. The new written-message clue is not yet clear from the remaining parts.",
+    "reaction": "The link between portable and porter makes the root easier to remember.",
+    "step": 3,
+    "reason": "The earlier chapter explicitly defined abrupt as sudden, like a conversation cut short.",
+    "choice": {
+      "combine": "ab-",
+      "with": "rupt"
+    },
+    "expectation": "This should make abrupt and complete the suddenness goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Abrupt completed the suddenness goal; the new clue matches discredit from earlier chapters.",
+    "reaction": "The image of words breaking off makes abrupt easier to remember.",
+    "step": 4,
+    "reason": "The earlier examples defined discredit as giving people reason to doubt a source.",
+    "choice": {
+      "combine": "dis-",
+      "with": "credit"
+    },
+    "expectation": "This should make discredit and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Discredit completed the goal; the new clue matches disrupt from Chapter 7.",
+    "reaction": "The repeated example makes the next choice straightforward.",
+    "step": 5,
+    "reason": "Chapter 7 defined disrupt as interrupting the normal course of an event.",
+    "choice": {
+      "combine": "dis-",
+      "with": "rupt"
+    },
+    "expectation": "This should make disrupt and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disrupt completed the interruption goal; the written-message goal remains.",
+    "reaction": "The earlier example made that combination straightforward.",
+    "step": 6,
+    "reason": "Missive means a written message, so miss and -ive fit the remaining clue, though the connection to sending has not yet been explained.",
+    "choice": {
+      "combine": "miss",
+      "with": "-ive"
+    },
+    "expectation": "This should make missive and complete the written-message goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Missive completed the message goal, and miss was explained as meaning send. The new clue suggests disregard.",
+    "reaction": "The connection between missive and transmit is useful, though submissive is less immediately clear.",
+    "step": 7,
+    "reason": "Dis- plus regard forms disregard, which fits giving no attention to a warning.",
+    "choice": {
+      "combine": "dis-",
+      "with": "regard"
+    },
+    "expectation": "This should make disregard and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disregard completed the final goal, and all chapter goals are complete.",
+    "reaction": "The final combination was straightforward.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Missive was appropriately demanding: the clue tested a less familiar word, and the explanation connected miss to sending and transmit.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Discredit and disrupt felt too easy because their exact clues had already appeared in the checkpoint history.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The image of words breaking off made the connection between abrupt and rupt clearer.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Before making missive, the connection between miss and sending was unexplained; afterward, the link between sending and submissive still felt unclear.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more root connections like missive and transmit, though I would prefer fewer repeated clues.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

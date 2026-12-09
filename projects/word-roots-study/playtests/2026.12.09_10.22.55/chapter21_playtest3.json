@@ -1,0 +1,115 @@
+[
+  {
+    "step": 1,
+    "reason": "Amiable seems to match the friendly goal, though the meaning of ami hasn't been explained yet.",
+    "choice": 1,
+    "expectation": "I expect amiable to complete the friendly goal and perhaps explain ami.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Inaudible also matches an active goal, using the familiar not prefix."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ami means love or friendship, and the new goal points to sympathy.",
+    "reaction": "The root explanation makes amiable clearer.",
+    "step": 2,
+    "reason": "Sympathy matches the new goal, though the meanings of sym- and pathy haven't been explained yet.",
+    "choice": 2,
+    "expectation": "I expect sympathy to complete the concern-for-others goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inaudible also matches an active goal using the familiar not prefix."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Path means feeling or suffering, but sym- remains unexplained; the new goal points to xenophobia.",
+    "reaction": "The path explanation helps, though I still wonder what sym- means.",
+    "step": 3,
+    "reason": "Xenophobia matches the new goal, though xeno has not been explained yet.",
+    "choice": 3,
+    "expectation": "I expect xenophobia to complete the goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Inaudible also matches an active goal using the familiar not prefix."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Phob means fear, but xeno remains unexplained; the remaining goal points to inaudible.",
+    "reaction": "The distinction between fear and hostility is interesting, though the connection to foreign people needs more explanation.",
+    "step": 4,
+    "reason": "Inaudible combines the familiar not prefix with audible and matches the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect inaudible to complete the too-faint-to-hear goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Inaudible completed the hearing goal, and the new clue points to intact.",
+    "reaction": "The familiar prefix made inaudible straightforward.",
+    "step": 5,
+    "reason": "Intact matches the new goal and was previously described as whole and untouched by damage.",
+    "choice": 1,
+    "expectation": "I expect intact to complete the goal, although how in- means not in this word is not obvious.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Intact means not touched, explaining how the parts relate to the goal. The new clue points to intangible.",
+    "reaction": "The unopened-letter example makes the connection clearer.",
+    "step": 6,
+    "reason": "Intangible is the only offered combination and matches the new goal.",
+    "choice": 1,
+    "expectation": "I expect intangible to complete the goal for something real but impossible to touch.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Intangible completed the final goal, and all chapter goals are complete.",
+    "reaction": "The familiar not prefix and touch root made the final combination straightforward.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Intact was most worthwhile: the unopened-letter example explained how “not touched” connects to being undamaged.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Xenophobia’s clue made sense as a word, but the result explained phob as fear without explaining xeno or clearly connecting fear to hostility toward foreigners.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that intact could be understood as “not touched”; the seal example made that connection clearer.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Sympathy matched the concern goal, and path was explained as feeling or suffering, but sym- remained unexplained.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the root explanations for friendship, feeling and touch helped make the goals clearer, though I would want the missing word parts explained.",
+        "steps": [
+          1,
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

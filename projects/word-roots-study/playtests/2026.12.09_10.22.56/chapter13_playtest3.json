@@ -1,0 +1,164 @@
+[
+  {
+    "step": 1,
+    "reason": "The promotion clue points to promote, made from pro- and mote.",
+    "choice": {
+      "combine": "pro-",
+      "with": "mote"
+    },
+    "expectation": "This should form promote and complete the rank goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Promote completed the rank goal and revealed a co-writing goal; pro- means forward or in favor of.",
+    "reaction": "The new goal makes co-author a clear next connection.",
+    "step": 2,
+    "reason": "Co- and author fit the clue about writing a book with someone else.",
+    "choice": {
+      "combine": "co-",
+      "with": "author"
+    },
+    "expectation": "This should form coauthor and complete the co-writing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Coauthor completed the co-writing goal and revealed a clue for recede.",
+    "reaction": "The tide clue is less obvious, but recede fits.",
+    "step": 3,
+    "reason": "Recede means to move back, as a tide does; the meaning of cede itself has not been explained yet.",
+    "choice": {
+      "combine": "re-",
+      "with": "cede"
+    },
+    "expectation": "This should form recede and complete the tide goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "plenish"
+        },
+        "reason": "Replenish also fits an active goal and uses the previously explained re-."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Recede completed the tide goal, explained ced as “go or yield,” and revealed a clue for remit.",
+    "reaction": "The root explanation makes recede clearer.",
+    "step": 4,
+    "reason": "Re- and plenish form replenish, which matches the remaining supply goal.",
+    "choice": {
+      "combine": "re-",
+      "with": "plenish"
+    },
+    "expectation": "This should form replenish and complete the supply goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "mit"
+        },
+        "reason": "Remit fits the new clue about sending money owed."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Replenish completed the supply goal and revealed a clue for revoke.",
+    "reaction": "The new clue points to a familiar word, though voke has not been explained on its own.",
+    "step": 5,
+    "reason": "Re- and voke form revoke, meaning to officially take back permission.",
+    "choice": {
+      "combine": "re-",
+      "with": "voke"
+    },
+    "expectation": "This should form revoke and complete the permission goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "mit"
+        },
+        "reason": "Remit also fits the active goal of sending money owed."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Revoke completed the permission goal, explained it as calling permission back, and revealed a signal-sending goal.",
+    "reaction": "The image of calling permission back makes revoke clearer.",
+    "step": 6,
+    "reason": "Trans- means across and mit means send, so transmit fits the signal clue.",
+    "choice": {
+      "combine": "trans-",
+      "with": "mit"
+    },
+    "expectation": "This should form transmit and complete the signal goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "re-",
+          "with": "mit"
+        },
+        "reason": "Remit also fits the goal of sending money owed."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transmit completed the signal goal; sending money owed remains.",
+    "reaction": "The previously learned parts made transmit straightforward.",
+    "step": 7,
+    "reason": "Re- and mit form remit, which fits the remaining money clue.",
+    "choice": {
+      "combine": "re-",
+      "with": "mit"
+    },
+    "expectation": "This should form remit and complete the money goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Remit completed the money goal and the chapter.",
+    "reaction": "The result confirmed the meaning, though the connection between “send back” and paying money owed still feels indirect.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Revoke was worthwhile: picturing permission being called back made the word’s meaning clearer. The earlier chapter had explained voc as “call,” but this applied it in a new way.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Coauthor felt too easy: the clue and familiar pieces nearly gave away the answer. Replenish was also a repeat of an example from the checkpoint.",
+        "steps": [
+          2,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The explanation that ced means “go or yield” made recede clearer; that root was unexplained when the tide clue appeared.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Remit was appropriately demanding but its connection to money owed felt a little arbitrary: mit had been explained as “send,” but the specific payment sense was not explained.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would continue for more root connections like recede and revoke. Those were more demanding than coauthor without feeling too hard, although some unfamiliar pieces needed explanations.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

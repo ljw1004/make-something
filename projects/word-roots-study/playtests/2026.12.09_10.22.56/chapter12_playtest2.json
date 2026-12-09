@@ -1,0 +1,134 @@
+[
+  {
+    "step": 1,
+    "reason": "The gloss says im- means not, so impartial fits judging without taking sides.",
+    "choice": {
+      "combine": "im- (not)",
+      "with": "partial"
+    },
+    "expectation": "This should form impartial and complete the fairness goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Impartial completed the fairness goal and revealed a clue for advocate.",
+    "reaction": "The not-sense of im- was clear from its gloss.",
+    "step": 2,
+    "reason": "Ad- and vocate form advocate, which was previously described as speaking for a cause.",
+    "choice": {
+      "combine": "ad-",
+      "with": "vocate"
+    },
+    "expectation": "This should form advocate and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "bi-",
+          "with": "sect"
+        },
+        "reason": "Bisect also directly fits the remaining original goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Advocate completed the cause goal and revealed a transport clue.",
+    "reaction": "The earlier example made advocate straightforward.",
+    "step": 3,
+    "reason": "Trans- and port form transport, previously defined as carrying from place to place.",
+    "choice": {
+      "combine": "trans-",
+      "with": "port"
+    },
+    "expectation": "This should form transport and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "bi-",
+          "with": "sect"
+        },
+        "reason": "Bisect also fits the remaining original goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transport completed the carrying goal; bisect remains for the original goal.",
+    "reaction": "The earlier transport example made the result predictable.",
+    "step": 4,
+    "reason": "Bi- means two and sect means cut, so bisect fits the remaining clue.",
+    "choice": {
+      "combine": "bi-",
+      "with": "sect"
+    },
+    "expectation": "This should form bisect and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bisect completed the cutting goal and revealed a clue for export.",
+    "reaction": "The previously explained word parts made bisect straightforward.",
+    "step": 5,
+    "reason": "Ex- means out, and export was previously defined as shipping goods out of a country.",
+    "choice": {
+      "combine": "ex-",
+      "with": "port"
+    },
+    "expectation": "This should form export and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Export completed the shipping goal and revealed a clue for transient.",
+    "reaction": "The earlier export example made that result predictable.",
+    "step": 6,
+    "reason": "Transient was previously defined as lasting only a short time, and trans- and ient are the matching pieces.",
+    "choice": {
+      "combine": "trans-",
+      "with": "ient"
+    },
+    "expectation": "This should form transient and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transient completed the final goal and the chapter.",
+    "reaction": "The earlier example made the answer predictable, though the connection between trans- and a short duration remained unclear.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Bisect was worthwhile because combining the previously explained parts for two and cut reinforced their meanings.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Export felt too easy: its exact meaning had already appeared in the checkpoint history, so matching it was mostly recall.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Transient matched the short-duration clue, but the earlier explanation of trans- as across did not explain that connection or the part ient.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Advocate fit a previously supplied definition, but the visible material did not explain ad- or how vocate combines with it; that made the construction feel somewhat arbitrary.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue if later chapters explain more connections: impartial and bisect were approachable, while transient was more demanding but left its parts unclear.",
+        "steps": [
+          1,
+          4,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

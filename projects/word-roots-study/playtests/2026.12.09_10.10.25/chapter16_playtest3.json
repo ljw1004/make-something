@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "Bio and -logy form biology, the study of living things.",
+    "choice": {
+      "combine": "bio",
+      "with": "-logy"
+    },
+    "expectation": "This should create biology and complete the first goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Biology completed the first goal and revealed the study of animals.",
+    "reaction": "The bio explanation connects biology with biography from the earlier chapter.",
+    "step": 2,
+    "reason": "Zoo and -logy form zoology, the study of animals.",
+    "choice": {
+      "combine": "zoo",
+      "with": "-logy"
+    },
+    "expectation": "This should create zoology and complete the animal-study goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zoology completed the animal-study goal and revealed a clue for vivid.",
+    "reaction": "The zoo root is familiar, though the meaning of -logy has not been explicitly explained.",
+    "step": 3,
+    "reason": "Viv and -id form vivid, matching the lifelike description.",
+    "choice": {
+      "combine": "viv",
+      "with": "-id"
+    },
+    "expectation": "This should create vivid and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vivid completed the lifelike clue, and viv means life.",
+    "reaction": "The connection between vivid and revive is interesting.",
+    "step": 4,
+    "reason": "Com- and pel form compel, meaning to force someone to act.",
+    "choice": {
+      "combine": "com-",
+      "with": "pel"
+    },
+    "expectation": "This should create compel and complete the remaining visible goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Compel completed the force-to-act goal and revealed a clue for tractor.",
+    "reaction": "The tractor clue recalls the earlier explanation of tract as pull or draw.",
+    "step": 5,
+    "reason": "Tract and -or form tractor, the farm vehicle described.",
+    "choice": {
+      "combine": "tract",
+      "with": "-or"
+    },
+    "expectation": "This should create tractor and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Tractor completed the farm-vehicle goal and revealed a clue for distract.",
+    "reaction": "The new clue reuses tract in a less literal sense of pulling.",
+    "step": 6,
+    "reason": "Dis- and tract form distract, meaning to draw attention away.",
+    "choice": {
+      "combine": "dis-",
+      "with": "tract"
+    },
+    "expectation": "This should create distract and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Distract completed the last goal and the chapter.",
+    "reaction": "It was satisfying to reuse tract for pulling attention rather than equipment.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Tractor and distract showed how the same root can describe both physical and figurative pulling; the earlier chapter explained tract as pull or draw.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Biology and zoology were fairly easy familiar words, but -logy was never explicitly defined as 'study of,' leaving an important connection unexplained.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The connection between vivid and revive through viv, meaning life, was unexpected.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, though the meaning of -id in vivid was not explained.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes: the root connections were interesting, and distract was appropriately demanding compared with the easier biology and zoology. Nothing felt too hard, though explaining -logy and -id would help an eighth grader.",
+        "steps": [
+          1,
+          2,
+          3,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

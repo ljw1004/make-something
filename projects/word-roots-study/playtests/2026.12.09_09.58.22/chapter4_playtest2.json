@@ -1,0 +1,156 @@
+[
+  {
+    "step": 1,
+    "reason": "Unfold directly matches the goal of opening a sheet along its creases.",
+    "choice": 1,
+    "expectation": "I expect to make unfold and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Zealous appears to match the enthusiasm goal, but I chose the more familiar word first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unfold completed the goal, and the new clue points to rewind.",
+    "reaction": "The explanation of un- as reversing an action makes sense.",
+    "step": 2,
+    "reason": "Rewind matches running a recording back toward its beginning.",
+    "choice": 2,
+    "expectation": "I expect to make rewind and complete the recording goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Zealous appears to match the remaining enthusiasm goal, but rewind matches the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Rewind completed the recording goal, and the new clue points to disagree.",
+    "reaction": "The explanation that re- can mean back makes the recording clue clear.",
+    "step": 3,
+    "reason": "Disagree matches holding a different opinion.",
+    "choice": 3,
+    "expectation": "I expect to make disagree and complete that goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Zealous also appears to match the enthusiasm goal, but I chose the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Disagree completed the opinion goal, and the new clue matches momentous from Chapter 3.",
+    "reaction": "The meaning of dis- as “not” makes disagree clear.",
+    "step": 4,
+    "reason": "Momentous was already defined as important enough to change the course of events.",
+    "choice": 4,
+    "expectation": "I expect to make momentous and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Zealous appears to match the enthusiasm goal, but momentous matches the newly revealed clue."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Momentous completed its goal, and the new clue matches adaptable from Chapter 3.",
+    "reaction": "The repeated definition made the choice straightforward.",
+    "step": 5,
+    "reason": "Adaptable was already defined as able to adjust to change.",
+    "choice": 5,
+    "expectation": "I expect to make adaptable and complete the new goal.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Zealous still appears to match the enthusiasm goal, but I chose the new clue first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Adaptable completed the adjustment goal, leaving the enthusiasm clue.",
+    "reaction": "The familiar definition made the result predictable.",
+    "step": 6,
+    "reason": "Zealous appears to mean intensely enthusiastic about a cause.",
+    "choice": 1,
+    "expectation": "I expect to make zealous and complete the enthusiasm goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Zealous completed the enthusiasm goal; the new clue points to vulnerable.",
+    "reaction": "The new clue is clear, though the meaning of vulner itself has not been explained.",
+    "step": 7,
+    "reason": "Vulnerable means open to being hurt or harmed.",
+    "choice": 1,
+    "expectation": "I expect to make vulnerable and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Vulnerable completed the harm goal, and the new clue points to ominous; vulner itself remains unexplained.",
+    "reaction": "The word matched the clue, but its stem remains uncertain.",
+    "step": 8,
+    "reason": "Ominous means suggesting something bad is about to happen.",
+    "choice": 1,
+    "expectation": "I expect to make ominous and complete the new goal, with a spelling change from omen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Ominous completed the warning goal, and the new clue matches laborious.",
+    "reaction": "The spelling change from omen to ominous is noticeable but unexplained.",
+    "step": 9,
+    "reason": "Laborious was defined earlier as requiring long, tiring effort; it is the only combination offered.",
+    "choice": 1,
+    "expectation": "I expect to make laborious and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Laborious completed the final goal, and the chapter is complete.",
+    "reaction": "The familiar definition made the final combination predictable.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Unfold and rewind made the prefix meanings clear: un- reverses an action, while re- can mean back.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Momentous and adaptable repeated earlier definitions, so these choices felt predictable rather than challenging.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Omen changed spelling in ominous; the clue made sense, but the spelling change was not explained.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Vulnerable matched the harm clue, but the meaning of vulner was not explained, so the connection depended on knowing the whole word.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would probably continue to see more word-part connections, though I would want unfamiliar stems and spelling changes explained.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

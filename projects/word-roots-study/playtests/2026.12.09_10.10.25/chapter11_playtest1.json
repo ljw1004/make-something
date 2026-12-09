@@ -1,0 +1,108 @@
+[
+  {
+    "step": 1,
+    "reason": "The clue points to immerse, and im- is labeled “into.”",
+    "choice": {
+      "combine": "im- (into)",
+      "with": "merse"
+    },
+    "expectation": "This should form immerse and complete the liquid goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Immerse completed the liquid goal, and the new clue points to exhale.",
+    "reaction": "The “into” label made the first match straightforward.",
+    "step": 2,
+    "reason": "Exhale means to breathe air out.",
+    "choice": {
+      "combine": "ex-",
+      "with": "hale"
+    },
+    "expectation": "This should form exhale and complete the breathing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Exhale completed the breathing goal; the new clue points to transplant.",
+    "reaction": "The explanation makes the connection between ex- and breathing out clear.",
+    "step": 3,
+    "reason": "Transplant means moving a plant to a new place.",
+    "choice": {
+      "combine": "trans-",
+      "with": "plant"
+    },
+    "expectation": "This should form transplant and complete the seedling goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Transplant completed the seedling goal; the writer’s choice-of-words goal remains.",
+    "reaction": "The connection to moving a plant was straightforward, though how “across” relates to transient is less clear.",
+    "step": 4,
+    "reason": "The earlier chapter defined diction as a writer’s choice of words.",
+    "choice": {
+      "combine": "dict",
+      "with": "-ion"
+    },
+    "expectation": "This should form diction and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Diction completed the writer’s-choice goal, revealing a clue previously defined as credence.",
+    "reaction": "The earlier example made diction easy to recognize.",
+    "step": 5,
+    "reason": "The earlier chapter defined credence as belief given to a claim or witness.",
+    "choice": {
+      "combine": "cred",
+      "with": "-ence"
+    },
+    "expectation": "This should form credence and complete the new goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Credence completed the final goal, and all chapter goals are complete.",
+    "reaction": "The earlier example made the final match straightforward.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Exhale was useful: the explanation connected ex- meaning “out” to a familiar action.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Diction and credence felt too easy because the checkpoint had already given their exact definitions.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Trans- means “across,” but its connection to transient, meaning short-lived, was left unclear.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The transient example lacked an explanation of how “across” connects to its meaning; the transplant match itself was clear.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more word-part connections, especially if later chapters offered a more demanding challenge than these mostly familiar or previously defined words.",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

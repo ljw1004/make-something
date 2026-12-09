@@ -1,0 +1,117 @@
+[
+  {
+    "step": 1,
+    "reason": "Hyperactive matches the goal about unusually high activity, though the exact meaning of hyper- has not yet been explained.",
+    "choice": 1,
+    "expectation": "I expect hyperactive to complete that goal and perhaps explain hyper-.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Subscript also matches a goal, and sub- was explained as under."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hyper- means over or excessively, and the new goal points toward hypothermia.",
+    "reaction": "The contrast with low body temperature makes me curious about hypo-.",
+    "step": 2,
+    "reason": "Hypothermia matches the new goal, although hypo- and thermia have not yet been explained.",
+    "choice": 2,
+    "expectation": "I expect hypothermia to complete the low-body-temperature goal and perhaps explain hypo-.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Subscript matches the other goal, using the previously explained sub- meaning under."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Hypo- means under or below normal; thermia itself remains unexplained.",
+    "reaction": "The contrast with hyper- makes the two prefixes clearer.",
+    "step": 3,
+    "reason": "Microscope matches the new goal, though micro- and scope have not yet been explained.",
+    "choice": 3,
+    "expectation": "I expect a microscope to complete the instrument goal and perhaps explain its parts.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Subscript also matches the remaining goal, using sub- for under and script for writing."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Micro- means small; scope remains unexplained. The microscope goal is complete.",
+    "reaction": "Micro- fits the tiny objects clearly.",
+    "step": 4,
+    "reason": "Subscript matches the remaining goal: sub- means under and script relates to writing.",
+    "choice": 1,
+    "expectation": "I expect subscript to complete the goal for a character written below the usual line.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subscript combines under and written; the H₂O example shows how its position is used.",
+    "reaction": "The chemistry example makes the word concrete.",
+    "step": 5,
+    "reason": "Submarine matches the new goal: sub- means under and marine relates to the sea.",
+    "choice": 1,
+    "expectation": "I expect submarine to complete the vessel goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Submarine completed the vessel goal and revealed a goal about being beneath the ground.",
+    "reaction": "The under-and-sea connection is straightforward.",
+    "step": 6,
+    "reason": "The only offered combination matches the goal: sub- means under and terr relates to land.",
+    "choice": 1,
+    "expectation": "I expect subterranean to complete the beneath-the-ground goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Subterranean completed the underground goal and the chapter.",
+    "reaction": "The under-and-land connection was straightforward.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Subscript was most useful: under plus written made sense, and H₂O showed why the position matters.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The final submarine and subterranean combinations felt repetitive, though their under-sea and under-land goals made sense.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Hyper- means excessive while hypo- means below normal; their similar spellings hide opposite meanings.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Hypothermia and microscope fit familiar goals, but thermia and scope were not explained, so those parts remained uncertain.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more concrete examples like H₂O, though I would want explanations of both parts of unfamiliar words.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]
