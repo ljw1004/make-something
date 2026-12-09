@@ -2618,3 +2618,13 @@ The family observation behind the [new onboarding design](docs/ux.md#contextual-
 An independent plan review checked chapter eligibility, direct and carousel progress, overlapping partners and per-wonder book links. An independent implementation review checked correctness and simplicity. Its fixes covered exposed strips between overlapping targets, stale cross-tab progress notifications and restart confirmation wording. Chromium verified the opening sequence, shared milestones, advanced cues and reading flow. WebKit verified the reading layouts and gestures, and the production Cookbook bundle showed the opening drag, goal invitation and held Flour’s partner. These checks establish behavior. First-time comprehension of the revised design remains unmeasured.
 
 The production build passed. Two broader unit failures reproduced against the prior source. Settlement’s bread test requests a chapter absent from the current manuscript, and Theology’s manuscript lint reports missing item icons.
+
+## 8 December 2026 — Creation’s tides and tidal flats
+
+The former Tides painting already showed a coastline, and adding Ocean again gave the player little reason to expect a shore. The revised chapter pairs planetary tides with Stone crust to reveal exposed flats. The [selected paintings and requests](<archive/2026.11.05 creation study/production/2026.12.08-tidal-flats/README.md>) record the two views.
+
+At a 390px browser width, dragging Tides onto Stone crust produced the 64px Tidal flats token. A legal Chapter 2 replay also completed after making Lunar rhythm first. Later goal-directed play made Stromatolites, Coral and Living coast. Reconciling a previous Chapter 3 arrival preserved its shore as Tidal flats and its completed Chapter 2 goal. Creation lint reported zero errors and twelve warnings, including the bounded fixed-item analysis.
+
+The user found that the sand flats suggested a vast estuary. The result is now Intertidal Shore. Its close view shows newly exposed wet rock and a single hollow holding seawater. A goal-directed replay created the renamed shore, Stromatolites and Coral.
+
+After comparing both icons at playing size, the user selected the original ochre headland and rock pools for Intertidal Shore.

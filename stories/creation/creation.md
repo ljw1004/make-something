@@ -152,12 +152,12 @@ background: ![Proto-Earth](assets/backgrounds/c04-rocky-world.webp)
 
 The Earth is a fiery ball of magma. Rain cools it, and pools into the oceans.
 
-[If skipped] The world's surface has cooled, rain has filled an ocean, and tides now cover and expose its shore.
+[If skipped] The world's surface has cooled and rain has filled an ocean. At low tide, the rocky shore emerges from the water.
 
 **Goals**
 - Make it rain -- First rain
 - next: Fill the oceans -- Ocean
-- Make coastal shores from ocean tides -- Tidal shore
+- Make intertidal shore where tide meets land -- Intertidal Shore
 
 > NOTE: Steady tilted world carries into this chapter as Proto-Earth. Water is supplied here while Waters of the deep and Void stay in the opening scene.
 
@@ -234,18 +234,18 @@ The Earth is a fiery ball of magma. Rain cools it, and pools into the oceans.
 
   The Moon's gravity pulls more strongly on the nearer side of Earth than on the farther side. This difference helps produce tides: recurring rises and falls in sea level. The Sun contributes a tidal effect too.
 
-  The size and shape of a basin affect its tides: an ocean can have large tides while a small lake has tides too tiny to notice.
-- Tidal shore
-  - icon: ![Tidal shore](assets/icons/tidal-shore.webp) (circular)
-  The strip between high and low tide provides both wet and dry conditions for coastal life.
+  In a simple model of an ocean covering Earth, water bulges toward the Moon and on the opposite side. In real oceans, the shape and depth of each basin affect how far and when the water rises. [NOAA on the two tidal bulges](https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html).
+- Intertidal Shore
+  - icon: ![Intertidal Shore](assets/icons/tidal-shore.webp) (circular)
+  The tide goes out, uncovering rocky ledges below the headland. Pools of seawater remain in the hollows.
 
   ---
 
-  **Tidal shore**
+  **Intertidal Shore**
 
-  The intertidal zone is the strip of coast between high and low tide. Life here must cope with alternating submersion and exposure, as well as waves and changes in temperature and saltiness.
+  The intertidal zone is the part of the shore between high and low tide. At high tide the sea covers it. As the water falls, rock, sand or mud emerges into the air. [National Park Service on the intertidal zone](https://www.nps.gov/subjects/oceans/intertidal.htm).
 
-  Tides also bring food and nutrients, uncover feeding grounds and move young organisms along the coast. Rock pools can retain water at low tide, providing shelter for animals that would otherwise dry out.
+  Along a rocky shore, hollows can hold seawater after the tide goes out. The rising tide reconnects these pools with the sea. [NOAA on tide pools](https://oceanservice.noaa.gov/facts/tide-pool.html).
 
 
 **Combinations**
@@ -255,7 +255,7 @@ The Earth is a fiery ball of magma. Rain cools it, and pools into the oceans.
 - First rain [preserve] + Stone crust [transform] -> Rain-filled hollows
 - First rain [transform] + Rain-filled hollows [transform] -> Ocean
 - Moon [transform] + Ocean [transform] -> Tides
-- Ocean [transform] + Tides [transform] -> Tidal shore
+- Tides [transform] + Stone crust [transform] -> Intertidal Shore
 
 ## The water cycle
 
@@ -478,7 +478,7 @@ Organic molecules assemble into primitive cells. Along the shore, layers of micr
 **Goals**
 - Make cells reproduce -- Dividing cells
 - next: Ultraviolet light causes mutation -- Variation
-- Build stromatolites from microbial mats on the shore -- Stromatolites
+- Build stromatolites from microbial mats on the intertidal shore -- Stromatolites
 
 **Items**
 - Organic molecules
@@ -582,7 +582,7 @@ Organic molecules assemble into primitive cells. Along the shore, layers of micr
 - Dividing cells [transform] + Light [transform] -> Variation
 - Dividing cells [transform] + Sun [transform] -> Sun-fed cells
 - Sun-fed cells [transform] + Stone crust [transform] -> Microbial mats
-- Microbial mats [transform] + Tidal shore [transform] -> Stromatolites
+- Microbial mats [transform] + Intertidal Shore [transform] -> Stromatolites
 
 ## Oxygen changes the ocean and air
 
@@ -820,7 +820,7 @@ Algae anchor to rock, corals build reefs, and young animals shelter among them. 
   Dense fronds slow water movement and provide food and hiding places. Many young fish shelter among the fronds while feeding on smaller organisms.
 - Coral
   - icon: ![Coral](assets/icons/coral.webp) (circular)
-  Corals are small animals called polyps. They attach to rock and catch passing food with their tentacles.
+  Coral polyps attach to submerged rock along the shore and catch passing food with their tentacles.
 
   ---
 
@@ -894,7 +894,7 @@ Algae anchor to rock, corals build reefs, and young animals shelter among them. 
 
 **Combinations**
 - Algae [transform] + Stone crust [transform] -> Kelp forest
-- Soft-bodied animals [transform] + Tidal shore [transform] -> Coral
+- Soft-bodied animals [transform] + Intertidal Shore [transform] -> Coral
 - Coral [transform] + Algae [transform] -> Reef partnership
 - Reef partnership [transform] + Mineral-rich sea [transform] -> Coral reef
 - Swimming animals [transform] + Kelp forest [transform] -> Nursery waters

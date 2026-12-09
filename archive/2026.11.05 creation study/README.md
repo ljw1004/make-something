@@ -23,6 +23,7 @@ On 10 November, the user selected [the simpler light-and-wave icon](production/2
 | 1 December 2026 | [Opening nebula](production/2026.12.01-opening-nebula/README.md) retains the astronomical candidates, Sun-in-void comparisons and requests. Chamaeleon I became the live cover and Chapter 1 backdrop. |
 | 2 December 2026 | [Woodland eye](production/2026.12.02-woodland-eye/README.md) retains the grey mouse lemur painting, requests and earlier primate and gecko comparisons for the chapter 13 change. |
 | 2 December 2026 | [Discovery icon studies](production/2026.12.02-discovery/README.md) show the chapter 23 sequence, three candidates and the selected over-the-shoulder transformation of Lunar hypothesis. |
+| 8 December 2026 | [Tides and the intertidal shore](production/2026.12.08-tidal-flats/README.md) pairs the planetary tidal bulges with a rocky shore at low water and records the earlier sand-flat painting. |
 
 The original and revised campaigns share [playtests/](playtests/) and [art-review/](art-review/), retaining their existing timestamped directories. [Original runner instructions](tools/README.md) and [revision runner instructions](tools/2026.11.05-revision/README.md) describe their respective historical versions. The retained [revision manuscript](creation.md) and adjacent `assets/` are the completed 5 November study reference; edit the live story for subsequent changes.
 
