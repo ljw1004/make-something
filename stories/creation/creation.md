@@ -452,7 +452,7 @@ Continents are formed. Mountain ranges rise. Volcanoes erupt, on land and under 
 
   **Mineral-rich sea**
 
-  Rivers carry dissolved ions and rock fragments into the sea. Rainwater reacts with rock as it flows across land or seeps through the ground, dissolving some minerals.
+  Rivers carry dissolved substances from land into the sea. Rainwater picks up some of these substances as it flows over rock or seeps through the ground. Coastal waters also receive nutrients when currents bring deeper water toward the surface. [NOAA on coastal upwelling](https://sanctuaries.noaa.gov/news/jan20/kelp-forest-restoration-greater-farallones-national-marine-sanctuary.html).
 
   Hydrothermal activity also exchanges chemicals between seawater and hot oceanic crust. Seawater's composition reflects these inputs together with processes that remove substances into organisms, sediments and new minerals.
 
@@ -478,7 +478,7 @@ Organic molecules assemble into primitive cells. Along the shore, layers of micr
 **Goals**
 - Make cells reproduce -- Dividing cells
 - next: Ultraviolet light causes mutation -- Variation
-- Build stromatolites from microbial mats on the intertidal shore -- Stromatolites
+- Build stromatolites from microbial mats and sediment -- Stromatolites
 
 **Items**
 - Organic molecules
@@ -561,7 +561,7 @@ Organic molecules assemble into primitive cells. Along the shore, layers of micr
   Microbes grow together in dense layers on wet rock. These layers are called microbial mats, and they can trap sediment.
 - Stromatolites
   - icon: ![Stromatolites](assets/icons/stromatolites.webp) (circular)
-  Microbial mats trap sediment on the shore. Layer after layer builds a rocky mound called a stromatolite. Some preserve traces of ancient life.
+  Grains of sediment stick to the mat. The microbes grow over them, and the older layers harden underneath. Over time they build a rocky mound called a stromatolite.
 
   ---
 
@@ -569,9 +569,9 @@ Organic molecules assemble into primitive cells. Along the shore, layers of micr
 
   *Nearly 3.5 billion years ago. Archean. Pilbara, Western Australia.*
 
-  The Western Australian Museum holds a layered rock from the Pilbara. Its structure records the work of microbial communities, making it some of the oldest evidence of life on Earth.
+  The Western Australian Museum holds a layered rock from the Pilbara. Its structure records the work of microbial communities, making it some of the oldest evidence of life on Earth. [See the museum's stromatolite specimen](https://museum.wa.gov.au/explore/articles/stromatolites/).
 
-  Microbes grow in mats that trap sediment and help minerals build up around them. New layers of microbes grow over the accumulating rock, forming a stromatolite. These tiny builders can leave structures that survive for billions of years. [See the museum's stromatolite specimen](https://museum.wa.gov.au/explore/articles/stromatolites/).
+  Some microbial mats trap loose grains. Minerals can also form within a mat from substances dissolved in the water. As microbes grow at the sunlit surface, older layers harden below. In some stromatolites, most of the rock comes from minerals that formed in place. [How stromatolites grow](https://www.wa.gov.au/organisation/department-of-mines-petroleum-and-exploration/geological-survey-of-western-australia/microbialites-and-other-early-life).
 
 **Combinations**
 - Mineral-rich sea [transform] + Hydrothermal vent [transform] -> Organic molecules
@@ -581,8 +581,8 @@ Organic molecules assemble into primitive cells. Along the shore, layers of micr
 - Living cell [transform] + Water -> Dividing cells
 - Dividing cells [transform] + Light [transform] -> Variation
 - Dividing cells [transform] + Sun [transform] -> Sun-fed cells
-- Sun-fed cells [transform] + Stone crust [transform] -> Microbial mats
-- Microbial mats [transform] + Intertidal Shore [transform] -> Stromatolites
+- Sun-fed cells [transform] + Intertidal Shore [transform] -> Microbial mats
+- Microbial mats [transform] + Sediment [transform] -> Stromatolites
 
 ## Oxygen changes the ocean and air
 
@@ -799,7 +799,7 @@ Cells form colonies in the water. Their membranes let them exchange signals and 
 
 background: ![Microbial shore](assets/backgrounds/c08-microbial-shore.webp)
 
-Algae anchor to rock, corals build reefs, and young animals shelter among them. Tides carry nutrients and young animals along the coast. Wind drives waves against the rock, wearing open a sea cave.
+Kelp grips submerged rock and grows in cool water rich in nutrients. Corals build reefs, and young animals shelter among the kelp and corals. Tides carry nutrients and young animals along the coast. Wind drives waves against the rock, wearing open a sea cave.
 
 **Goals**
 - Grow a kelp forest -- Kelp forest
@@ -809,7 +809,7 @@ Algae anchor to rock, corals build reefs, and young animals shelter among them. 
 **Items**
 - Kelp forest
   - icon: ![Kelp forest](assets/icons/kelp-forest.webp) (circular)
-  Kelp are large algae that anchor to underwater rock. Their fronds provide food and shelter for other sea life.
+  Kelp grips sunlit rock below the waves. Its blades absorb nutrients from the cool water, and its fronds grow into a canopy.
 
   ---
 
@@ -846,7 +846,7 @@ Algae anchor to rock, corals build reefs, and young animals shelter among them. 
 
   **Coral reef**
 
-  Corals draw dissolved mineral ingredients from seawater to build calcium carbonate skeletons. As new corals grow on older skeletons, a reef accumulates over many generations. Its crevices and surfaces provide habitats for many other organisms.
+  Each polyp in a reef-building coral uses dissolved calcium and carbon compounds from seawater to build a limestone skeleton. New polyps grow on the skeletons below, adding to the reef over generations. Its crevices and surfaces provide habitats for many other organisms. [USGS on how coral skeletons form](https://pubs.usgs.gov/fs/2010/3091/pdf/FS_2010-3091.pdf).
 - Nursery waters
   - icon: ![Nursery waters](assets/icons/nursery-waters.webp) (circular)
 
@@ -854,7 +854,7 @@ Algae anchor to rock, corals build reefs, and young animals shelter among them. 
 
   **Nursery waters**
 
-  Young swimming animals shelter among kelp fronds. The kelp provides hiding places from predators and supports organisms they can eat, helping the young animals survive and grow.
+  Kelp provides hiding places from predators and supports small organisms that young fish can eat. Off central California, young kelp rockfish settle among the fronds near the surface. As they grow, they move down through the forest toward the holdfasts. [Field observations of young kelp rockfish](https://pubmed.ncbi.nlm.nih.gov/11137503/).
 - Coastal mosaic
   - icon: ![Coastal mosaic](assets/icons/coastal-mosaic.webp) (circular)
   Kelp beds grow in cooler water; coral reefs grow in warmer water. Along this long coast, both shelter young animals and provide feeding grounds.
@@ -893,7 +893,7 @@ Algae anchor to rock, corals build reefs, and young animals shelter among them. 
   Waves strike coastal rock, loosen fragments and enlarge existing cracks. Over a long time, this erosion can hollow out a sea cave. Changes in sea level or the height of the land can later leave former coastal passages above the waves.
 
 **Combinations**
-- Algae [transform] + Stone crust [transform] -> Kelp forest
+- Algae [transform] + Mineral-rich sea [transform] -> Kelp forest
 - Soft-bodied animals [transform] + Intertidal Shore [transform] -> Coral
 - Coral [transform] + Algae [transform] -> Reef partnership
 - Reef partnership [transform] + Mineral-rich sea [transform] -> Coral reef
@@ -1511,7 +1511,7 @@ The Earth's tilt changes how sunlight falls through the year. Moving plates rais
 - Desert [transform] + Water -> Oasis
 - Rain shadow [transform] + Shore plants [transform] -> Grassland
 - Mountain range [transform] + Water -> Glacier
-- Glacier [preserve] + Stone crust [transform] -> Valley
+- Glacier [preserve] + Mountain range [transform] -> Valley
 - Valley [transform] + Rivers [transform] -> Braided river
 
 ## Grassland food webs
