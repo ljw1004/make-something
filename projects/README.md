@@ -3,6 +3,7 @@
 This index describes live projects only. Each project keeps its briefs, research, plans and retained supporting material together throughout its development.
 
 - [Wonder popup contact sheet](wonder-popup/encyclopedia-link-placements.png) compares five placements of the Encyclopedia link with and without its text label.
+- [Creation ancestry review](creation-ancestry/illustrated-review.pdf) records the December review of 183 combinations, with the original artwork and proposed revisions.
 - [Theology study](theology-study/README.md): continuing development of Theology: Disputed Questions, with two completed revision/evaluation cycles, structured player responses, graded chapter reports and current recommendations.
 - [Ideas study](ideas-study/README.md): ancient-to-modern connections, worthwhile independent discoveries, a whole-story teaching audit and successive chapter evaluations.
 - [Anatomy study](anatomy-study/README.md) continues development of the illustrated anatomy and physiology story for ordinary grades 9–10 biology. It retains the study manuscript, artwork production, curriculum research and gameplay evidence.

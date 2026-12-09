@@ -12,6 +12,8 @@ Ideas are options to test, not obligations to implement. The current engine rema
 | Ideas | Intellectual connections across time; methods become useful through evidence, comparison and application. Distinguish a proposed method, an actual observation and a tested result. |
 | Theology | A desk of arguments, cases and attributed texts; disagreements remain substantive. Do not silently equate distinct traditions or hide an essential story event in an unread primitive explanation. |
 
+Revisit the time period represented by Creation’s pre-impact grassland, where large grazing mammals and their hunters already live before the asteroid strikes. Pages 4 and 21 of the [December ancestry review](creation-ancestry/illustrated-review.pdf) show the original sequence and the wider design choice.
+
 Creation’s chapter-ten Storm route has a narrow discoverability issue: all three players in the clearer-intro detailed cohort tried Clouds + Air before inspecting to discover Rainfall + Air. All completed; this is not a dead end. If revisiting that recipe, compare the expected pair directly rather than adding more explanatory prose. See the [current outcome](<../archive/2026.11.05 creation study/production/2026.11.05-revision/art-revision-outcome.md#logical-iteration-during-artwork>).
 
 Trial these possible clues from the 20 November checkpoint review with fresh players and normal partner highlights. Look for whether the visible goal gives players a reason to try the first required operation.

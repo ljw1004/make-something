@@ -459,7 +459,7 @@ Continents are formed. Mountain ranges rise. Volcanoes erupt, on land and under 
 **Combinations**
 - Stone crust [transform] + Fire -> Moving plates
 - Moving plates [transform] + Earth -> Continent
-- Moving plates [transform] + Water -> Trench
+- Moving plates [transform] + Ocean [transform] -> Trench
 - Moving plates [transform] + Fire -> Volcano
 - Volcano [transform] + Ocean [transform] -> Hydrothermal vent
 - Continent [transform] + Rainfall [transform] -> Weathered rock
@@ -804,7 +804,8 @@ Kelp grips submerged rock and grows in cool water rich in nutrients. Corals buil
 **Goals**
 - Grow a kelp forest -- Kelp forest
 - next: Hollow a sea cave with waves -- `cave`
-- Bring kelp nurseries and coral reefs together along the coast -- Living coast
+- Let corals build a limestone reef -- Coral reef
+- next: Bring kelp nurseries and coral reefs together along the coast -- Living coast
 
 **Items**
 - Kelp forest
@@ -1005,7 +1006,7 @@ Wind turns rain into a storm and brings down trees. Fungi feed on fallen wood, r
 **Goals**
 - Return nutrients from dead wood to growing plants -- Renewing forest
 - next: Produce rain from water released by the forest -- Forest rain
-- Bury carbon stored in peat -- Buried carbon
+- Bury peat beneath sediment to store its carbon -- Buried carbon
 
 **Items**
 - Fallen wood
@@ -1067,7 +1068,7 @@ Wind turns rain into a storm and brings down trees. Fungi feed on fallen wood, r
   Peat preserves some of the carbon plants took from the atmosphere while growing. This makes a wetland both a living habitat and a long-term store of past growth. Draining or burning peat can release that stored carbon again.
 - Buried carbon
   - icon: ![Buried carbon](assets/icons/buried-carbon.webp) (circular)
-  Plants took carbon from the air as they grew. Buried peat can keep some of that carbon underground for millions of years.
+  Layers of sediment bury the peat. Carbon that the plants took from the air can stay underground for millions of years.
 
   ---
 
@@ -1093,7 +1094,7 @@ Wind turns rain into a storm and brings down trees. Fungi feed on fallen wood, r
 - Decomposition [transform] + Soil [transform] -> Returned nutrients
 - Returned nutrients [transform] + Roots [transform] -> Renewing forest
 - Wetland [transform] + Fallen wood [transform] -> Peat
-- Peat [transform] + Earth -> Buried carbon
+- Peat [transform] + Sediment [transform] -> Buried carbon
 - Renewing forest [transform] + Clouds [transform] -> Forest rain
 
 ## Insects in the forest
@@ -1342,7 +1343,7 @@ Flowers grow in sunlight. Insects carry pollen between them, helping seeds form.
 
   **Seed dispersal**
 
-  Animals eat fruit and carry its seeds away from the parent plant. Seeds dropped or passed undamaged can reach new places where plants may grow.
+  A small mammal can carry fruit away from the parent plant before eating it. Seeds that it drops or passes in its dung may sprout in new places.
 - Flowering forest
   - icon: ![Flowering forest](assets/icons/large-flowering-forest.webp) (circular)
 
@@ -1359,7 +1360,7 @@ Flowers grow in sunlight. Insects carry pollen between them, helping seeds form.
 - Seeds [transform] + Water -> Seedling
 - Seeds [transform] + Air -> Windborne seeds
 - Seeds [transform] + Flowers -> Fruit
-- Fruit [transform] + Limbed vertebrates [transform] -> Seed dispersal
+- Fruit [transform] + Small furred animals [transform] -> Seed dispersal
 - Seed dispersal [transform] + Renewing forest [transform] -> Flowering forest
 
 ## Seasons and landscapes
@@ -1503,7 +1504,7 @@ The Earth's tilt changes how sunlight falls through the year. Moving plates rais
 - Rain shadow [transform] + Shore plants [transform] -> Grassland
 - Mountain range [transform] + Water -> Glacier
 - Glacier [preserve] + Mountain range [transform] -> Valley
-- Valley [transform] + Rivers [transform] -> Braided river
+- Valley [transform] + Sediment [transform] -> Braided river
 
 ## Grassland food webs
 
@@ -1534,16 +1535,6 @@ Grass feeds herds, and scent on the wind helps hunters find them. Insects feed o
   **Scent tracking**
 
   Air carries scent from other animals. A mammal's sense of smell lets it follow that scent toward food or detect a nearby predator.
-- Hunting mammals
-  - icon: ![Hunting mammals](assets/icons/hunting-mammals.webp) (circular)
-
-  ---
-
-  **Hunting mammals**
-
-  Some mammals locate prey using scent as well as sight and hearing. Successful hunting depends on more than finding an animal: a hunter must catch it and gain enough food to cover the energy spent.
-
-  Predators depend on prey populations, which depend on their own food supplies. A change in vegetation can therefore affect carnivores even when they never eat plants themselves.
 - Predator and prey
   - icon: ![Predator and prey](assets/icons/predator-and-prey.webp) (circular)
 
@@ -1551,7 +1542,7 @@ Grass feeds herds, and scent on the wind helps hunters find them. Insects feed o
 
   **Predator and prey**
 
-  Hunting mammals feed on the grazing herds. The hunters depend on finding enough prey, while grazers survive by avoiding or escaping them. Changes in either population can also affect the plants the grazers eat.
+  A hunting mammal can follow a herd by the scent it leaves on the wind. The hunter still has to catch its prey, while a grazer that detects the hunter in time may escape. Changes in either population can also affect the plants the grazers eat.
 - Dung
   - icon: ![Dung](assets/icons/dung.webp) (circular)
 
@@ -1605,8 +1596,7 @@ Grass feeds herds, and scent on the wind helps hunters find them. Insects feed o
 **Combinations**
 - Grassland [transform] + Limbed vertebrates [transform] -> Grazing herds
 - Small furred animals [transform] + Air -> Scent tracking
-- Small furred animals [transform] + Scent tracking [transform] -> Hunting mammals
-- Hunting mammals [transform] + Grazing herds [transform] -> Predator and prey
+- Scent tracking [transform] + Grazing herds [transform] -> Predator and prey
 - Grazing herds [transform] + Grassland [transform] -> Dung
 - Dung [transform] + Insects [transform] -> Dung beetles
 - Dung beetles [transform] + Soil [transform] -> Fertile grassland
@@ -1617,7 +1607,7 @@ Grass feeds herds, and scent on the wind helps hunters find them. Insects feed o
 
 background: ![Separated coasts](assets/backgrounds/c18-separated-coasts.webp)
 
-Birds cross mountains and follow the seasons to new feeding grounds. Some settle on islands, where their songs change over generations. Each population needs a food web to support it.
+As the seasons change, birds travel to places where food is plentiful. Some settle on islands, where their songs change over generations. Each population needs a food web to support it.
 
 **Goals**
 - Support island birds with a food web -- Many-voiced world
@@ -1628,14 +1618,6 @@ Birds cross mountains and follow the seasons to new feeding grounds. Some settle
   - hitbox: (center 592.8px, 455.76px) (size 312px, 303.84px)
 
 **Items**
-- Far-ranging birds
-  - icon: ![Far-ranging birds](assets/icons/far-ranging-birds.webp) (circular)
-
-  ---
-
-  **Far-ranging birds**
-
-  Birds cross mountain barriers to reach feeding and breeding grounds. Their flights connect places that are difficult for animals on foot to reach.
 - Seasonal journeys
   - icon: ![Seasonal journeys](assets/icons/seasonal-journeys.webp) (circular)
   Birds follow seasonal changes in food and daylight, travelling between feeding and breeding grounds. These regular journeys are migrations.
@@ -1680,8 +1662,7 @@ Birds cross mountains and follow the seasons to new feeding grounds. Some settle
   Birdsong makes some of this diversity audible. The singers depend on the food webs around them.
 
 **Combinations**
-- Birds [transform] + Mountain range [transform] -> Far-ranging birds
-- Far-ranging birds [transform] + Seasons [transform] -> Seasonal journeys
+- Birds [transform] + Seasons [transform] -> Seasonal journeys
 - Seasonal journeys [transform] + Islands [transform] -> Island life
 - Island life [transform] @ Variation [preserve] -> Different songs
 - Different songs [transform] + Food web [transform] -> Many-voiced world
@@ -1743,7 +1724,7 @@ An asteroid strikes the living world. Dust blocks sunlight, plants die, and the 
 
 background: ![Impact winter](assets/backgrounds/c20-impact-winter.webp)
 
-The forest falls, but fungi still feed on its dead wood. Fallen trunks shelter small mammals, which gather seeds for food. Uneaten seeds can sprout in the soil.
+As the impact winter darkens the sky, trees in the flowering forest die and fall. Fungi still feed on their wood. Fallen trunks shelter small mammals, which gather seeds for food. Uneaten seeds can sprout in the soil.
 
 **Goals**
 - Help small mammals survive -- Small survivors
@@ -1804,7 +1785,7 @@ The forest falls, but fungi still feed on its dead wood. Fallen trunks shelter s
   Uneaten seeds lie in soil where they can take root. As conditions improve, they germinate and produce new shoots. A seed bank in the soil can help vegetation recover after drought, fire or other disturbance.
 
 **Combinations**
-- Impact winter [transform] + First forest [transform] -> Fallen forest
+- Impact winter [transform] + Flowering forest [transform] -> Fallen forest
 - Fallen forest [transform] + Fungi [transform] -> Deadwood refuge
 - Deadwood refuge [transform] + Small furred animals [transform] -> Small survivors
 - Small survivors [transform] + Seeds [transform] -> Seed cache
@@ -1899,25 +1880,15 @@ Fungi return nutrients to the soil around new shoots. Insects pollinate the grow
   A bat's wing is skin stretched across greatly lengthened fingers and other parts of the body. Its shoulder, arm and hand are modified mammal structures. Bats achieve powered flight; they do more than glide from a height.
 
   Birds and bats inherited forelimbs from a shared vertebrate ancestry, but evolved their flying wings separately. Insect wings have another origin.
-- New food web
-  - icon: ![New food web](assets/icons/new-food-web.webp) (circular)
-
-  ---
-
-  **New food web**
-
-  Recovering forests assemble new feeding relationships as plants and animals return. Pollinators help flowering plants reproduce; fruit feeds animals that may disperse seeds; predators depend on the animals eating plants or one another.
-
-  A lost species need not be replaced by one with exactly the same role. Even where woodland returns, its community and the connections within it may differ from those before the disturbance.
 - Recovering world
   - icon: ![Recovering world](assets/icons/large-recovering-world.webp) (circular)
-  Trees, insects, mammals and decomposers form a forest ecosystem again. Its inhabitants differ from those of the old forest. The great browsers remain extinct.
+  Insects pollinate the forest flowers. Mammals eat the fruit and carry seeds to new ground. The great browsers remain extinct.
 
   ---
 
   **Recovering world**
 
-  After disturbance, surviving and arriving organisms can establish a new forest community. Seeds spread, nutrients return through decay, and food supports animals with different needs.
+  After disturbance, surviving and arriving organisms can establish a new forest community. Insects carry pollen between flowers. Fruit feeds mammals that spread seeds, and fungi break down fallen wood, returning nutrients to the soil.
 
   Recovery may not recreate the former ecosystem. Some species may remain absent, while survivors and newcomers form different relationships.
 
@@ -1929,8 +1900,7 @@ Fungi return nutrients to the soil around new shoots. Insects pollinate the grow
 - Spreading mammals [transform] + Canopy life [transform] -> Tree dwellers
 - Spreading mammals [transform] + Ocean [transform] -> Whales
 - Spreading mammals [transform] + Air -> Bats
-- Returning pollinators [transform] + Spreading mammals [transform] -> New food web
-- New food web [transform] + Pioneer woodland [transform] -> Recovering world
+- Returning pollinators [transform] + Spreading mammals [transform] -> Recovering world
 
 ## An ice age
 
@@ -2107,13 +2077,13 @@ Seeds survive cold seasons without growing. Animals scatter them, and those that
 
 background: ![New forests](assets/backgrounds/c23-new-forests.webp)
 
-Animals watch for predators and remember when fruit ripens. A frightened animal calls out; companions learn the warning and take shelter together.
+Animals watch for predators from the forest branches and remember when fruit ripens. When one calls in alarm, its companions learn the warning and take cover among the trees.
 
 **Goals**
 - Remember a route to fruit -- Learned path
 - Call the alarm -- Call
 - next: Learn that the call means danger -- Shared warning
-- next: Take shelter together -- Social group
+- next: Take shelter together in the trees -- Social group
 
 **Items**
 - Attention
@@ -2142,7 +2112,7 @@ Animals watch for predators and remember when fruit ripens. A frightened animal 
 
   **Safety**
 
-  Vegetation, burrows and rock crevices can provide cover from predators. Shelter may also limit an animal's view or its access to food. Animals often face a trade-off between feeding in an exposed place and remaining under cover.
+  A tree-dwelling animal can escape a predator on the ground by climbing to a high branch. Dense vegetation, burrows and rock crevices offer other kinds of cover. Shelter may also limit an animal's view or its access to food. Animals often face a trade-off between feeding in an exposed place and remaining under cover.
 - Memory
   - icon: ![Memory](assets/icons/memory.webp) (circular)
   An animal recognizes a season it has lived through before. It uses what it learned to find food or avoid danger.
@@ -2197,7 +2167,7 @@ Animals watch for predators and remember when fruit ripens. A frightened animal 
 **Combinations**
 - `eyes` [transform] + Tree dwellers [transform] -> Attention
 - Attention [transform] + Predator and prey [transform] -> Fear
-- Fear [transform] + Sheltered oasis [transform] -> Safety
+- Fear [transform] + New forests [transform] -> Safety
 - Attention [transform] + Seasons [transform] -> Memory
 - Memory [transform] + Returning fruit [transform] -> Learned path
 - Fear [transform] + Air -> Call

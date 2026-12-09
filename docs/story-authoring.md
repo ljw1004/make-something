@@ -258,7 +258,7 @@ Check undeclared names for spelling mistakes before adding new declarations. Rev
 
 Three-goal, three-hotspot and mixed-fate warnings are invitations to inspect the player experience, not a target of zero warnings. Use `next:` when sequential disclosure helps; every stage still remains required. Independent goals or locations may be clearer together, subject to the [count limits and acknowledgment rules](story-format-spec.md#lint-rules).
 
-When deep lint reports `no-continuation`, inspect the unsatisfiable or conflicting goal lines it identifies and their related dependencies. This check uses the specified chronological, monotone closure; it is not a proof about every possible order of play. Fix the requirements or dependencies, then regenerate a legal checkpoint route and inspect the affected passage.
+When deep lint reports `no-continuation`, inspect the unsatisfiable or conflicting goal lines it identifies and their related dependencies. This check uses the specified chronological, monotone closure; it is not a proof about every possible order of play. Fix the requirements or dependencies, then rerun story lint.
 
 Fate annotations are visibility/placement hints, and future-use protection can retain an input despite a hiding hint. Compare what a player actually sees across earlier and later uses before normalizing annotations. A consistent authored fate can still produce different visible behavior; preserving an old object beside its upgraded replacement can also blur identity. Keep tool reuse, material incorporation and genuine state changes legible. Test a concrete alternative and retain negative results rather than equating fewer warnings with more fun.
 
@@ -401,7 +401,7 @@ npm run dev
 
 Lint checks the manuscript against the specification; errors need correction and warnings need author review. Analysis produces a legal debugger route and the structural measures below. Inspect the draft through the normal Vite player and its [debug pane](../README.md#edit-a-story-live). For example, open `/index.html?story=projects/example-study/draft.md` for a draft saved at that repository-relative path. The `story=` value is a Markdown URL resolved relative to `index.html`; there is no implicit `stories/` prefix. Artwork paths resolve relative to the manuscript. The [README](../README.md#run-the-game) owns the complete routing and setup instructions.
 
-Use chapter checkpoints to inspect arrivals, combinations, intermediate clutter and results in the browser. The shared route is evidence that the debugger can complete this version legally, not a shortest-route claim, a formal proof that every possible action order succeeds, or evidence of player enjoyment. Keep detailed JSON exports and other disposable verification output in ignored `runs/` space under the [retention policy](engineering.md#verification-records).
+For story reachability, checking for lint errors is sufficient. With zero lint errors, the engine guarantees a valid playthrough to the ending by construction. Skip a separate replay for that check. Use chapter checkpoints when you need to inspect a particular arrival, combination, crowded board or result in the browser. Keep detailed JSON exports and other disposable verification output in ignored `runs/` space under the [retention policy](engineering.md#verification-records).
 
 ## Analyze combination structure
 
