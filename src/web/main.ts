@@ -934,6 +934,14 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       event.stopPropagation();
     }
   }
+  dialogLayer.addEventListener('mousedown', event => {
+    const choice = event.target instanceof Element && event.target.closest<HTMLButtonElement>('.restart-options button');
+    if (choice && event.button === 0) {
+      // WebKit otherwise focuses the dialog and hides the choice before its click.
+      event.preventDefault();
+      choice.focus({preventScroll:true});
+    }
+  }, {signal});
   for (const type of ['pointerdown', 'focusin', 'wheel', 'scroll']) {
     document.addEventListener(type, dismissOutsideRestart, {capture:true, passive:true, signal});
   }

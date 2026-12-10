@@ -40,6 +40,22 @@ async function openFixture(page: Page, touch = false, source = manuscript) {
   if (touch) await start.tap(); else await start.click();
 }
 
+test.describe('Goals restart menu', () => {
+  test.use({isMobile:true, hasTouch:true});
+
+  test('tapping Restart story opens the confirmation', async ({page}) => {
+    await openFixture(page, true);
+    const button = (name: string) => page.getByRole('button', {name, exact:true});
+    await button('Begin').tap();
+    await button('Read this chapter').tap();
+    await button('Restart').tap();
+    await button('Restart story...').tap();
+    await expect(page.getByRole('heading', {name:'Restart this story?'})).toBeVisible();
+    await button('Restart story').tap();
+    await expect(button('Begin')).toBeVisible();
+  });
+});
+
 test.describe('reading popup swipes', () => {
   test.use({hasTouch:true});
   for (const input of ['mouse', 'touch'] as const) {
