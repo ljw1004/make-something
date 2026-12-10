@@ -7,13 +7,13 @@ Build a word from its meaning. Discover where its pieces come from, then try the
 > NOTE: The study's coverage table identifies the source-list family, popup examples, word-list matches and every playable practice word. Spelling variants can change at a join. A stem such as *duct* can occur inside a word even when it is not a word by itself.
 
 ## Before, after, away
-background: ![A soccer captain wipes off her face paint as the coach holds up a changed match date.](assets/01-postpone.png)
+background: ![Two teammates move a soccer-ball magnet from Saturday to Sunday as rain falls over the pitch.](assets/01-postpone.png)
 
 *Chapter 1.*
 
 *Learn the roots, and you'll be able to figure out meaning.*
 
-> NOTE: Background concept — postpone. The whole student section has painted their faces for tonight’s soccer final. Rain streaks the bus windows. The captain wipes one cheek with her sleeve as the coach holds up the new match date.
+> NOTE: Background concept — postpone. Rain has postponed the match. Two teammates grin as one moves the soccer-ball magnet from Saturday’s square to Sunday’s.
 
 **Goals**
 - Outside the usual range -- `word-abnormal`
@@ -1837,13 +1837,13 @@ background: ![A grandmother’s cooking video carries the same caption in Spanis
 - `intro-semi` [consume] + `part-lingual` [transform] -> `extra-semilingual`
 
 ## Speaking and believing
-background: ![Four suspect sketches include three masked strangers and one older woman with a teacup.](assets/09-predict.png)
+background: ![Rain falls on distant hills as a girl opens her umbrella on dry ground.](assets/09-predict.png)
 
 *Chapter 9.*
 
 *dict, cred, voc, octopus*
 
-> NOTE: Background concept — predict. At a mystery-movie sleepover, everyone sketches their suspect before they unpause the film. Three slips show the masked stranger. One shows the sweet old lady serving tea.
+> NOTE: Background concept — predict. A girl spots a squall coming over the hills and opens her umbrella before the first drops reach her.
 
 **Goals**
 - Say what will happen ahead of time -- `word-predict`
@@ -2700,13 +2700,13 @@ background: ![A diver’s breath hangs in the air at the edge of the board.](ass
 - `intro-ex` [consume] + `part-dict` [transform] -> `extra-edict`
 
 ## Two meanings of in-
-background: ![A referee points out a toe over the sideline to a friend.](assets/12-impartial.png)
+background: ![A student referee crouches to check a friend’s cleat print against the chalk sideline.](assets/12-impartial.png)
 
 *Chapter 12.*
 
 *im- (not), transient*
 
-> NOTE: Background concept — impartial. The student referee calls a toe over the sideline. The player wearing the other half of her best-friends necklace gives her a look. The toe print is still there in the chalk.
+> NOTE: Background concept — impartial. A student referee crouches to see exactly where her friend stepped. A cleat print beyond the chalk settles the call.
 
 **Goals**
 - Judging fairly without taking sides -- `word-impartial`
@@ -5698,13 +5698,13 @@ background: ![A basketball player’s left-handed shot sits beside tallies for b
 - `intro-auto` [consume] + `part-centric` [transform] -> `extra-autocentric`
 
 ## Hands, feet and movement
-background: ![Readers have marked the margins beside a basement door in a worn spiral notebook.](assets/23-manuscript.png)
+background: ![Two handwritten pages of a novel show its opening lines and a pencilled revision.](assets/23-manuscript.png)
 
 *Chapter 23.*
 
 *ven, manu, ped, ambivalent*
 
-> NOTE: Background concept — manuscript. A horror fan has filled a spiral notebook with her first scary story. The corners have gone soft from being passed around. In the margin by the hand-drawn basement door, three readers have left tiny screams.
+> NOTE: Background concept — manuscript. The first page of a novel begins “Chapter One.” On another loose sheet, the writer has crossed out a phrase and pencilled in a better one.
 
 **Goals**
 - Come together for a meeting -- `word-convene`
@@ -6452,13 +6452,13 @@ background: ![A third friend pulls a chair between two people arguing over lunch
 - `part-ad` [consume] + `part-vene` [transform] -> `extra-advene`
 
 ## High, low, tiny
-background: ![A microscope and phone enlarge the loops of thread in a jacket cuff.](assets/26-microscope.png)
+background: ![An optical microscope holds a sliver of onion peel on the left. Its brick-shaped cells fill the view on the right.](assets/26-microscope.png)
 
 *Chapter 26.*
 
 *hyper-, hypo-, micro-, subscript*
 
-> NOTE: Background concept — microscope. At a thrift-flip club, a phone mounted over a microscope fills the screen with interlocking loops of blue and silver thread. Beside it lies the source of that glittering landscape: one cuff of a prom jacket.
+> NOTE: Background concept — microscope. A sliver of onion skin sits on a glass slide. Through the microscope, the nearly transparent peel resolves into rows of brick-shaped cells.
 
 **Goals**
 - Unusually active and unable to stay still -- `word-hyperactive`
@@ -6713,13 +6713,13 @@ background: ![A microscope and phone enlarge the loops of thread in a jacket cuf
 - `intro-micro` [consume] + `part-script` [transform] -> `extra-microscript`
 
 ## Seeing light and color
-background: ![A sweep of eye colour matches a test mark on the artist’s wrist.](assets/27-chromatic.png)
+background: ![A fan of rose and plum swatches echoes the bands of shadow over a dancer’s eye.](assets/27-chromatic.png)
 
 *Chapter 27.*
 
 *luc, chrom, spect*
 
-> NOTE: Background concept — chromatic. Backstage before a dance showcase, a teen opens a makeup palette. The swoop of color above her teammate’s eye matches the fan of shades she tested along her own wrist.
+> NOTE: Background concept — chromatic. Backstage at a dance showcase, a fan of pigment swatches lies beside the dressing mirror. The shades repeat above a dancer’s eye.
 
 **Goals**
 - So clearly expressed that it is easy to understand -- `word-lucid`
@@ -6927,7 +6927,7 @@ background: ![A film crew records the snap of celery for a cardboard monster.](a
 
   From Greek *homos*, “same.”
   • *homophone*, a word that sounds the same as another but has a different meaning
-  • *homogeneous*, alike in kind or uniform in composition throughout
+  • *homogeneous*, alike in kind, or uniform in composition throughout
   • *homograph*, a word spelled like another with a different meaning
 
 - `part-phone` phone
@@ -7033,7 +7033,7 @@ background: ![A film crew records the snap of celery for a cardboard monster.](a
 
   **homo-** from Greek *homos*, “same”
   • *homophone*, a word that sounds the same as another but has a different meaning
-  • *homogeneous*, alike in kind or uniform in composition throughout
+  • *homogeneous*, alike in kind, or uniform in composition throughout
   • *homograph*, a word spelled like another with a different meaning
 
   ---
@@ -8170,13 +8170,13 @@ background: ![One sibling offers a dumpling to the other across a game controlle
 - `part-anti` [consume] + `part-verse` [transform] -> `extra-antiverse`
 
 ## Good, bad and wrong
-background: ![A tilting tripod sends the row of dancers’ sneakers diagonal on screen.](assets/33-malfunction.png)
+background: ![A ribbon of tangled tape trails from a cassette into the open player.](assets/33-malfunction.png)
 
 *Chapter 33.*
 
 *bene-, mal-, mis-*
 
-> NOTE: Background concept — malfunction. Halfway through filming a dance, the tripod hinge gives way. On the phone screen there’s a perfect diagonal row of sneakers and one startled face leaning in sideways.
+> NOTE: Background concept — malfunction. The cassette player has eaten the tape. The cassette comes out, but a loop of magnetic ribbon is still caught inside the player.
 
 **Goals**
 - Someone who gives money or other help to a person or cause -- `word-benefactor`
@@ -8932,13 +8932,13 @@ background: ![A notebook flipbook shows a pigeon taking flight with a stolen fry
 - `part-contra` [consume] + `part-fit` [transform] -> `extra-counterfeit`
 
 ## Holding on and letting go
-background: ![A climber reaches a hold above a trail of chalk prints.](assets/36-tenacious.png)
+background: ![A trail of chalk marks leads to a climber gripping a coral hold on the right of an overhang.](assets/36-tenacious.png)
 
 *Chapter 36.*
 
 *cap, ten, flex*
 
-> NOTE: Background concept — tenacious. On a bouldering wall, chalk prints show six previous tries at the same faraway hold. This time the climber’s fingers curl over it. Her friend on the mat has both fists in the air.
+> NOTE: Background concept — tenacious. Chalk marks trace the attempts along a bouldering traverse. This time the climber’s fingers curl over the coral hold at the far right while a friend watches from the mat.
 
 **Goals**
 - Hold someone’s attention completely -- `word-captivate`
@@ -9135,13 +9135,13 @@ background: ![A climber reaches a hold above a trail of chalk prints.](assets/36
 - `part-mal` [consume] + `part-ate` [transform] -> `extra-malate`
 
 ## One, all and beyond
-background: ![Friends look out over the ferry rail toward the Seattle skyline.](assets/37-panorama.png)
+background: ![Three friends watch the Seattle skyline from a ferry. At their right, a girl photographs the view.](assets/37-panorama.png)
 
 *Chapter 37.*
 
 *uni-, pan-, extra-*
 
-> NOTE: Background concept — panorama. From the windy top deck of a Seattle ferry, friends lean on the rail as the whole skyline opens up. One takes a long panoramic shot; the others have lowered their phones to look.
+> NOTE: Background concept — panorama. From the windy top deck of a Seattle ferry, three friends lean on the rail as the whole skyline opens up. At the far right, a fourth lifts her camera.
 
 **Goals**
 - Staying the same throughout -- `word-uniform`
@@ -9875,16 +9875,16 @@ background: ![Two stargazers spot a bright streak among the fixed stars.](assets
 - `part-re` [consume] + `part-al` [transform] -> `extra-real`
 
 ## Words in the wild
-background: ![A writer tapes a ticket and a photo strip into a zine about her life.](assets/40-autobiography.png)
+background: ![A young writer records a memory beside her own photo strip and ferry ticket.](assets/40-autobiography.png)
 
 *Chapter 40.*
 
 *auto-, homogeneous, magnanimous*
 
-> NOTE: Background concept — autobiography. A teen is making the first page of a zine about her own life. She tapes down a ferry ticket and a photo-booth strip, then handwrites what happened just after the last picture was taken.
+> NOTE: Background concept — autobiography. A teen is making a zine about her own life. Her ferry ticket and photo-booth strip are already taped down. Beside them she writes what happened just after the last picture was taken.
 
 **Goals**
-- Alike in kind or uniform in composition throughout -- `word-homogeneous`
+- Alike in kind, or uniform in composition throughout -- `word-homogeneous`
 - next: The size, extent or importance of something -- `word-magnitude`
 - next: Able to live forever -- `word-immortal`
 - Made up of differing kinds of parts or uneven in composition -- `word-heterogeneous`
