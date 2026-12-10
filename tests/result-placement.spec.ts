@@ -139,3 +139,54 @@ background: ![page](page.svg)
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.reload();await expect(result).toBeVisible();expect(await result.boundingBox()).toEqual(bounds);
 });
+
+test.describe('Cookbook on a notched phone', () => {
+  test.use({viewport:{width:390,height:844}, reducedMotion:'reduce'});
+
+  test.beforeEach(async ({page}) => {
+    const session = await page.context().newCDPSession(page);
+    await session.send('Emulation.setSafeAreaInsetsOverride', {insets:{top:47,bottom:34}});
+    await page.goto('/index.html?story=stories/cookbook/cookbook.md');
+  });
+
+  test('porridge settles below the flatbread left in the cooker', async ({page}) => {
+    await jumpToChapter(page, 'Breakfast', true);
+    await page.getByRole('button', {name:'Begin',exact:true}).click();
+    const item = (name:string) => page.locator(`[data-item="name:${name}"]`);
+    const stove = page.locator('[data-hotspot="name:Cookstove"]');
+    await item('Grain').dragTo(item('Millstone'));
+    await item('Flour').dragTo(item('Water'));
+    await item('Dough').dragTo(stove);
+    const flatbread = (await item('Flatbread').boundingBox())!;
+    await item('Grain').dragTo(item('Water'));
+    await item('Soaked grain').dragTo(stove, {targetPosition:{x:15,y:45}});
+
+    const porridge = item('Porridge');
+    await expect(porridge).toBeVisible();
+    expect((await porridge.boundingBox())!.y).toBeGreaterThanOrEqual(flatbread.y + flatbread.height - 1);
+    expect((await porridge.locator('.icon-name').boundingBox())!.y).toBeGreaterThanOrEqual(47);
+    expect(await item('Flatbread').boundingBox()).toEqual(flatbread);
+  });
+
+  test('butter clears the bread oven with its name below the notch', async ({page}) => {
+    await jumpToChapter(page, 'Dairy', true);
+    await page.getByRole('button', {name:'Begin',exact:true}).click();
+    const item = (name:string) => page.locator(`[data-item="name:${name}"]`);
+    const station = (name:string) => page.locator(`[data-hotspot="name:${name}"]`);
+    await item('Cream').dragTo(station('Butter churn'));
+    const churn = (await station('Butter churn').boundingBox())!;
+    const butter = (await item('Butter').boundingBox())!;
+    expect(butter.y + butter.height / 2).toBeCloseTo(churn.y + churn.height / 2, 0);
+    await item('Cream').dragTo(item('Whisk'));
+    await item('Yoghurt starter').dragTo(station('Warm shelf'));
+    await item('Milk').dragTo(item('Yoghurt starter'));
+    await page.getByRole('button', {name:'Continue story'}).click();
+    await page.getByRole('button', {name:'Begin',exact:true}).click();
+
+    await item('Butter').hover();
+    const badge = (await item('Butter').locator('.icon-name').boundingBox())!;
+    expect(badge.y).toBeGreaterThanOrEqual(47);
+    const oven = (await page.locator('[data-hotspot="id:bakehouse-oven-bread"]').boundingBox())!;
+    expect(badge.y).toBeGreaterThanOrEqual(oven.y + oven.height - 1);
+  });
+});

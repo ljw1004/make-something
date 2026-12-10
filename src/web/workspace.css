@@ -1,5 +1,11 @@
 #workspace { display: flex; height: 100dvh; width: 100%; min-width: 0; overflow: hidden; }
-#workspace > #app { flex: 1 1 auto; min-width: 0; background:#000; }
+#workspace > #app {
+  flex: 1 1 auto; min-width: 0; background:#000;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
 #workspace.editor-open > #app { flex: 0 0 390px; min-width: 390px; }
 .game-surface, .game-dialog-layer { position: absolute; inset: 0; }
 .game-surface { touch-action:none; }

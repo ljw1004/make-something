@@ -38,7 +38,7 @@ import { IconNames } from './icon-names.ts';
 import {coverArtwork, currentArtwork, changedArtwork, lookaheadArtwork, placementArtwork, readingImages, scrollbackArtwork, resultArtwork} from './artwork-plan.ts';
 import { arrivalLayout } from './arrival-layout.ts';
 import { SlipArtwork, slipDrop } from './drop-slip.ts';
-import { fitOnBoard, placeCreation, placeHotspotCreation, placeNearCentre, placeAtCentre, viewportBoard, sceneSize, scenePoint, type BoardRect } from './board-geometry.ts';
+import { fitOnBoard, placeCreation, placeHotspotCreation, placeNearCentre, placeAtCentre, viewportBoard, safeBoardBounds, sceneSize, scenePoint, type BoardRect } from './board-geometry.ts';
 import { partnerHints } from './partner-hints.ts';
 import {createDropResolver, immediateDropTargets, type DropResolution, type DropTarget} from './drop-target.ts';
 import {DragTrace} from './drag-trace.ts';
@@ -199,6 +199,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   const mobileDebug = new MobileDebug(jumpToCheckpoint, updateEditingIndicators);
   const imageGeometry = (image?: string) => viewportBoard(app.clientWidth, app.clientHeight, itemArtwork.dimensions(image, asset));
   const boardGeometry = (chapter = state.chapter) => imageGeometry(background(story, chapter));
+  let safeInsets = {top:0, right:0, bottom:0, left:0};
+  const safeBounds = (geometry: ReturnType<typeof boardGeometry>) => safeBoardBounds(geometry, safeInsets);
   const elementGeometry = (element: HTMLElement) => boardGeometry(Number(element.closest<HTMLElement>('[data-chapter]')!.dataset.chapter));
   const name = (id: string) => label(story, state, id);
   const key = () => storyProgressKey(documentURL);
@@ -1137,10 +1139,12 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const rect = chapterHotspotRegion(chapter, hotspot, location);
       if (!containsPoint(rect, centre)) return;
     }
-    const size = {width: el.offsetWidth, height: el.offsetHeight};
+    const board = safeBounds(geometry);
+    const bounds = kind === 'create' ? iconNames.creationBounds(el, board) : board;
+    const size = layoutSize(el);
     const occupied = chapterItemRects(chapter, id);
-    if (kind === 'place') return placeAtCentre(centre, size, occupied, geometry.bounds);
-    if (placeAtCentre(centre, size, [], geometry.bounds)) return placeNearCentre(centre, size, occupied, geometry.bounds);
+    if (kind === 'place') return placeAtCentre(centre, size, occupied, bounds);
+    if (placeAtCentre(centre, size, [], bounds)) return placeNearCentre(centre, size, occupied, bounds, board);
   }
   function commit(action: Action, presentation: {swipeFrom?: number; openWonderEntry?: boolean; browseTo?: number} = {}) { try {
     if (!committed || pendingArtwork || (chapterSlide && !(action.type === 'dismiss' && dialogContext?.kind === 'pending' && state.pending[0]?.kind === 'chapter'))) return;
@@ -1197,15 +1201,16 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
           const station = action.type === 'combine' ? action.hotspot : undefined;
           const hotspot = station ?? (receiver && isFixed(story, receiver) ? receiver.id : receiver?.hotspot);
           const geometry = boardGeometry(token.chapter);
-          const size = {width: element.offsetWidth, height: element.offsetHeight};
-          const bounds = iconNames.creationBounds(element, geometry.bounds);
+          const size = layoutSize(element);
+          const board = safeBounds(geometry);
+          const bounds = iconNames.creationBounds(element, board);
           let position = authoredPosition('create', born, hotspot, token.chapter);
           if (!position && receivingRect && receiver) {
             const survives = state.tokens[receiver.id].status === 'available';
             const items = chapterItemRects(token.chapter, born, receiver.id);
             const otherHotspots = survives ? chapterObstacles(token.chapter, station) : [];
             position = survives && station
-              ? placeHotspotCreation(receivingRect, size, {board: geometry.bounds, bounds, items, otherHotspots})
+              ? placeHotspotCreation(receivingRect, size, {board, bounds, items, otherHotspots})
               : placeCreation(receivingRect, size, !survives, bounds, [...items, ...otherHotspots]);
           }
           if (!position) {
@@ -1213,7 +1218,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
               ? hotspotCentre(fixedPresentation(token.chapter, hotspot), activeHotspots(story, token.chapter).indexOf(hotspot), geometry.bounds, geometry.scene)
               : undefined;
             position = centre && station && !receiver
-              ? placeNearCentre(centre, size, chapterItemRects(token.chapter, born), bounds)
+              ? placeNearCentre(centre, size, chapterItemRects(token.chapter, born), bounds, board)
               : fitOnBoard(centre ? centre.x - size.width / 2 : token.x, centre ? centre.y - size.height / 2 : token.y, size.width, size.height, bounds);
           }
           token.x=position.x;token.y=position.y;positionTile(element,token);element.classList.add('born');
@@ -1231,10 +1236,12 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     return {x: parseFloat(element.style.left) + elementGeometry(element).bounds.x, y: parseFloat(element.style.top), width: element.offsetWidth, height: element.offsetHeight};
   }
   function positionTile(element: HTMLElement, position: {x: number; y: number}) {
-    const bounds = elementGeometry(element).bounds;
-    const fitted = fitOnBoard(position.x, position.y, element.offsetWidth, element.offsetHeight, bounds);
+    const geometry = elementGeometry(element), {bounds} = geometry;
+    const board = safeBounds(geometry);
+    const size = layoutSize(element);
+    const fitted = fitOnBoard(position.x, position.y, size.width, size.height, board);
     element.style.left = `${fitted.x - bounds.x}px`; element.style.top = `${fitted.y}px`;
-    iconNames.position(element, bounds.width);
+    iconNames.position(element, board.width, board.x - bounds.x, board.y);
   }
 
   /** One viewport per history entry, with independently fitted/cropped scene contents. */
@@ -1284,7 +1291,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const hotspots=[...chapterObstacles(state.chapter), ...hotspotBadges];
     const goals=app.querySelector<HTMLElement>('.hud-stack,.chapter-next');
     const goalsTop=goals?(measuredRect(goals).top-measuredRect(panel(state.chapter)!).top)/geometry.scale:geometry.bounds.height;
-    const layout=arrivalLayout(descriptions,{bounds:geometry.bounds,scene:geometry.scene,goalsTop,previousChapter,hotspots,checkpoint:checkpointLayout});
+    const layout=arrivalLayout(descriptions,{bounds:safeBounds(geometry),scene:geometry.scene,goalsTop,previousChapter,hotspots,checkpoint:checkpointLayout});
     state.arrivalDivider=layout.divider!==undefined;
     for(const t of tokens){const p=layout.positions.get(t.id)!;t.x=p.x;t.y=p.y;positionTile(tile(t.id)!,t);}
     const divider=panel(state.chapter)?.querySelector<HTMLElement>('.arrival-divider');
@@ -1343,6 +1350,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function render(arrival=false,finish=true,checkpointLayout=false,arrivalSource?:State){
     if (starting) return;
+    const style = getComputedStyle(app);
+    const inset = (side: string) => parseFloat(style.getPropertyValue('--safe-' + side)) || 0;
+    safeInsets = {top:inset('top'), right:inset('right'), bottom:inset('bottom'), left:inset('left')};
     if (chapterSlide && (chapterSlide.state !== state || chapterSlide.story !== story)) finishChapterSlide(false);
     scheduleArtwork();
     inputTrace?.record('render:start',{arrival,finish,checkpointLayout});
@@ -1380,8 +1390,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const hotspotBadges: BoardRect[] = [];
     const arrivalPanel = arrival ? panel(state.chapter) : undefined;
     for (const element of surface.querySelectorAll<HTMLElement>('.hotspot-icon')) {
-      const {bounds} = elementGeometry(element);
-      const badge = iconNames.position(element, bounds.width);
+      const geometry = elementGeometry(element), {bounds} = geometry;
+      const board = safeBounds(geometry);
+      const badge = iconNames.position(element, board.width, board.x - bounds.x, board.y);
       if (badge && arrivalPanel?.contains(element)) hotspotBadges.push({...badge, x: bounds.x + badge.x});
     }
     if(arrival){packArrival(checkpointLayout,arrivalSource,hotspotBadges);if(finish)chapterSession=captureChapter(state,itemOrder);}
@@ -1715,7 +1726,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     finishCarryMotion(d,destination.chapter);
     if(action)commit(action);
     else if(!ambiguous.length){
-      const {bounds} = boardGeometry(destination.chapter);
+      const bounds = safeBounds(boardGeometry(destination.chapter));
       const size = layoutSize(d.el);
       const release = fitOnBoard(destination.position.x, destination.position.y, size.width, size.height, bounds);
       const hotspot = target?.dataset.hotspot;

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {viewportBoard} from '../src/web/board-geometry.ts';
+import {safeBoardBounds, viewportBoard} from '../src/web/board-geometry.ts';
 
 test('portrait classification includes exactly 9:16 and uses the actual pane', () => {
   assert.equal(viewportBoard(390,844,{width:900,height:1600}).cover,true);
@@ -22,4 +22,12 @@ test('phone filling crops sides or bottom, while a desktop exposes the complete 
   const landscape=viewportBoard(390,844,{width:1024,height:768});
   assert.equal(landscape.width,390); assert.equal(landscape.height,292.5);
   assert.equal(landscape.top,(844-292.5)/2);
+});
+
+test('safe bounds subtract only exposed insets and convert screen pixels to scene units', () => {
+  const insets = {top:48, right:12, bottom:34, left:20};
+  const cropped = viewportBoard(640, 1688);
+  assert.deepEqual(safeBoardBounds(cropped, insets), {x:45,y:24,width:304,height:803});
+  const letterboxed = viewportBoard(390, 844, {width:1024,height:768});
+  assert.deepEqual(safeBoardBounds(letterboxed, insets), {x:20,y:0,width:358,height:292.5});
 });

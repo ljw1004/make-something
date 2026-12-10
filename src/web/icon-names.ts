@@ -9,7 +9,7 @@ export class IconNames {
     if (!label) return;
     const previous = label.style.cssText;
     label.style.display = 'block'; label.style.visibility = 'hidden';
-    this.measurements.set(element, {label, width: label.offsetWidth, height: label.offsetHeight, ownerWidth: element.offsetWidth, ownerHeight: element.offsetHeight});
+    this.measurements.set(element, {label, width: label.offsetWidth, height: parseFloat(getComputedStyle(label).height), ownerWidth: element.offsetWidth, ownerHeight: element.offsetHeight});
     label.style.cssText = previous;
   }
 
@@ -25,18 +25,18 @@ export class IconNames {
   }
 
   /** Position the resting badge and return its rectangle in panel coordinates. */
-  position(element: HTMLElement, boardWidth: number): BoardRect | undefined {
+  position(element: HTMLElement, boardWidth: number, boardLeft = 0, boardTop = 0): BoardRect | undefined {
     const measured = this.measurements.get(element); if (!measured) return;
     // Item left is its edge; a hotspot's authored left is its centre.
     const x = parseFloat(element.style.left) - (element.dataset.hotspot ? measured.ownerWidth / 2 : 0);
     const centered = (measured.ownerWidth - measured.width) / 2;
-    const left = Math.max(-x, Math.min(boardWidth - x - measured.width, centered));
+    const left = Math.max(boardLeft - x, Math.min(boardLeft + boardWidth - x - measured.width, centered));
     measured.label.style.left = `${left}px`;
     measured.label.style.transform = 'none';
     // At the top edge the resting badge can overlap the image to stay legible.
     const y = parseFloat(element.style.top) - (element.dataset.hotspot ? measured.ownerHeight / 2 : 0);
-    measured.label.style.top = y < measured.height ? `${-y}px` : 'auto';
-    measured.label.style.bottom = y < measured.height ? 'auto' : '100%';
-    return {x: x + left, y: Math.max(0, y - measured.height), width: measured.width, height: measured.height};
+    measured.label.style.top = y - boardTop < measured.height ? `${boardTop - y}px` : 'auto';
+    measured.label.style.bottom = y - boardTop < measured.height ? 'auto' : '100%';
+    return {x: x + left, y: Math.max(boardTop, y - measured.height), width: measured.width, height: measured.height};
   }
 }

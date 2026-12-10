@@ -30,6 +30,18 @@ export function viewportBoard(width: number, height: number, image?: {width:numb
     labelScale: cover ? 1 / scale : 1, cardScale: Math.min(itemScale, cover ? width / referenceBoard.width / scale : 1)};
 }
 
+interface SafeInsets {top:number;right:number;bottom:number;left:number}
+
+/** Insets are in viewport pixels. A letterbox margin may already clear them. */
+export function safeBoardBounds({bounds, scale, left, top}: ReturnType<typeof viewportBoard>, insets: SafeInsets): BoardRect {
+  const insetLeft = Math.max(0, insets.left - left) / scale;
+  const insetRight = Math.max(0, insets.right - left) / scale;
+  const insetTop = Math.max(0, insets.top - top) / scale;
+  const insetBottom = Math.max(0, insets.bottom - top) / scale;
+  return {x: bounds.x + insetLeft, y: bounds.y + insetTop,
+    width: Math.max(0, bounds.width - insetLeft - insetRight), height: Math.max(0, bounds.height - insetTop - insetBottom)};
+}
+
 /** Coordinates remain in the reference scene; only the visible drop bounds change. */
 export function fitOnBoard(x: number, y: number, width: number, height: number, bounds = referenceBoard) {
   return {
@@ -68,13 +80,21 @@ function overlapArea(position: Point, size: ImageSize, obstacle: BoardRect) {
   return width * height;
 }
 
-export function placeNearCentre(centre: Point, result: ImageSize, occupied: BoardRect[], bounds: BoardRect): Point {
+/** Top includes the measured badge headroom reserved in the image bounds. */
+function verticalEdgeCost(y: number, height: number, bounds: BoardRect, board: BoardRect) {
+  const margin = Math.max(1, board.height / 10);
+  return Math.max(0, margin - (y - bounds.y), y + height - (board.y + board.height - margin)) / margin;
+}
+
+export function placeNearCentre(centre: Point, result: ImageSize, occupied: BoardRect[], bounds: BoardRect, board = bounds): Point {
   const fit = (x: number, y: number) => fitOnBoard(x, y, result.width, result.height, bounds);
   const origin = fit(centre.x - result.width / 2, centre.y - result.height / 2);
   const overlap = (position: Point) => occupied.reduce((sum, obstacle) => sum + overlapArea(position, result, obstacle), 0);
   const epsilon = 1e-6;
-  let best = origin, bestOverlap = overlap(origin), bestDistance = 0;
-  if (bestOverlap <= epsilon) return origin;
+  if (overlap(origin) <= epsilon) return origin;
+  const cost = (position: Point) => overlap(position) / Math.max(1, result.width * result.height)
+    + verticalEdgeCost(position.y, result.height, bounds, board);
+  let best = origin, bestCost = cost(origin), bestDistance = 0;
 
   // A clear position closest to the origin can be reached by aligning with item edges.
   const xs = new Set([origin.x]), ys = new Set([origin.y]);
@@ -86,9 +106,9 @@ export function placeNearCentre(centre: Point, result: ImageSize, occupied: Boar
   }
   for (const x of xs) for (const y of ys) {
     const position = {x, y};
-    const area = overlap(position), distance = (x - origin.x) ** 2 + (y - origin.y) ** 2;
-    if (area < bestOverlap - epsilon || (Math.abs(area - bestOverlap) <= epsilon && distance < bestDistance)) {
-      best = position; bestOverlap = area; bestDistance = distance;
+    const score = cost(position), distance = (x - origin.x) ** 2 + (y - origin.y) ** 2;
+    if (score < bestCost - epsilon || (Math.abs(score - bestCost) <= epsilon && distance < bestDistance)) {
+      best = position; bestCost = score; bestDistance = distance;
     }
   }
   return best;
@@ -126,14 +146,12 @@ export function placeHotspotCreation(receiver: BoardRect, result: ImageSize, {bo
   const epsilon = 1e-6;
   const {corners, sides} = creationCandidates(receiver, result);
   const area = Math.max(1, result.width * result.height);
-  const margin = Math.max(epsilon, board.height / 10);
-  const badge = bounds.y - board.y;
   const compare = (a: number, b: number) => Math.abs(a - b) > epsilon ? a - b : 0;
 
   const candidates = [...corners, ...sides].map((raw, index) => {
     const position = fitOnBoard(raw.x, raw.y, result.width, result.height, bounds);
     const fits = compare(raw.x, position.x) === 0 && compare(raw.y, position.y) === 0;
-    const edge = Math.max(0, board.y + margin - (position.y - badge), position.y + result.height - (board.y + board.height - margin)) / margin;
+    const edge = verticalEdgeCost(position.y, result.height, bounds, board);
     let itemOverlap = 0, mostCoveredItem = 0;
     for (const item of items) {
       const overlap = overlapArea(position, result, item);

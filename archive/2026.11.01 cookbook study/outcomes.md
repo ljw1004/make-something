@@ -1,6 +1,23 @@
 # Cookbook outcomes
 
-These summaries record the development decisions of 1 November 2026. Run inputs and outputs have been discarded. They are not replayable evidence or automatic validation of later changes; use the [instructions](verification.md) for new work.
+These summaries record the development decisions of 1 November 2026 and dated follow-up work. Run inputs and outputs have been discarded. They are not replayable evidence or automatic validation of later changes; use the [instructions](verification.md) for new work.
+
+## Illustrated combination audit
+
+On 9 December 2026, fresh Sol 6.2 reviewers read every combination in the Cookbook artwork at `27995a50`. The parser supplied 197 explicit recipes and 14 serving placements across 37 chapters. Chapter 38 displays the finished book and contains no combination. Each case showed the labelled input, tool or station, result, and up to three relevant earlier combinations. Each reviewer saw one target and the question “Does this combination make sense?” The [contact sheets](2026.12.09-combination-sheets.pdf) follow manuscript order with PDF bookmarks for chapters and individual results. Page numbers are case numbers.
+
+| Page | What the pictures show | Audit finding |
+|---|---|---|
+| [14 · Sliced cucumber](2026.12.09-combination-sheets.pdf#page=14) | Two detached cucumber rounds sit beside the whole cucumber before the knife is used. | The first blind reader spotted both rounds. A second reader of the same sheet accepted the recipe without mentioning them. Show the intact cucumber alone and reserve rounds for the result. |
+| [79 · Chopped mushrooms](2026.12.09-combination-sheets.pdf#page=79) | Two intact mushrooms and a cut half precede the knife. The output is a plate of small dice. | Found on direct inspection. The half anticipates cutting, although the dice remain distinct. Neither ordinary-sheet reader mentioned the half. Whole mushrooms would give the knife a clearer job. |
+| [111 · Processed fruit jar](2026.12.09-combination-sheets.pdf#page=111) | The filled jar enters the bath with the lid hanging open. Only the output shows it closed. | A blind reader flagged the order. Show the filled jar with its lid fitted on the input side, and preserve a distinct cue for the processed result. |
+| [122 · Almond-filled puff pastry](2026.12.09-combination-sheets.pdf#page=122) | Chapter 17 already baked the laminated dough into a puff pastry square. Chapter 22 adds marzipan, and the finished illustration looks baked around its filling. | A blind reader suggested showing the baked square split and filled. That would preserve the existing recipe and make the order visible. |
+
+Seven fresh reviewers repeated the knife cases with enlarged **Before** and **After** strips. The cucumber reader identified the premature slices. The mushroom reader described the dice and again missed the cut half. The trifle reader noticed that the [sponge cubes appear taller than the thin sheet](2026.12.09-combination-sheets.pdf#page=152). The strips resize each item independently, so they can raise a scale question but cannot settle its in-game dimensions.
+
+Some apparent cuts serve a different purpose. The [hollow choux bun](2026.12.09-combination-sheets.pdf#page=149) exposes an empty cavity that the next ingredient visibly fills. That cut face helps explain the action. The [ice-cream cake](2026.12.09-combination-sheets.pdf#page=191) has a missing wedge and loose crumbs just before meringue covers a whole dome. That serving pose is more ambiguous. Treat it as an editorial judgment alongside the literal whole-to-slices case.
+
+This pass reviewed illustrated sequences. A “yes” often came with a cooking explanation and no observation about either icon. The pilot and repeat demonstrate both the value and the limits of the single question. Findings for future artwork work are tracked in the [editorial backlog](../../projects/backlog.md#cookbook-illustrated-preparations).
 
 ## Design examples and study retirement
 

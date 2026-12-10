@@ -136,14 +136,14 @@ test('placement respects cropped bounds and keeps oversized neighbours on the bo
   assert(position.y>=bounds.y&&position.y+result.height<=bounds.y+bounds.height);
 });
 
-test('a single-item hotspot result uses its fitted centre or moves to the nearest clear position', () => {
+test('a single-item hotspot result keeps an empty centre and prefers clear space away from the top edge', () => {
   const bounds = {x:100, y:30, width:120, height:90};
   const centre = {x:100, y:40};
   const result = {width:30, height:20};
   const occupant = {x:100, y:30, ...result};
   assert.deepEqual(placeNearCentre(centre, result, [], bounds), {x:100, y:30});
   assert.deepEqual(placeNearCentre(centre, result, [occupant], bounds), {x:100, y:50});
-  assert.deepEqual(placeNearCentre(centre, result, [occupant, {...occupant, y:50}], bounds), {x:130, y:30});
+  assert.deepEqual(placeNearCentre(centre, result, [occupant, {...occupant, y:50}], bounds), {x:130, y:50});
 });
 
 test('a single-item hotspot result reduces overlap when no clear position fits', () => {

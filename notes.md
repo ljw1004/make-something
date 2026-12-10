@@ -2628,3 +2628,7 @@ At a 390px browser width, dragging Tides onto Stone crust produced the 64px Tida
 The user found that the sand flats suggested a vast estuary. The result is now Intertidal Shore. Its close view shows newly exposed wet rock and a single hollow holding seawater. A goal-directed replay created the renamed shore, Stromatolites and Coral.
 
 After comparing both icons at playing size, the user selected the original ochre headland and rock pools for Intertidal Shore.
+
+## 9 December 2026 — Cookbook illustrated combination audit
+
+The reported cucumber slices in Home-made bread prompted a blind Sol 6.2 review of all 211 combinations at `27995a50`. The same cucumber sheet elicited both a precise visual diagnosis and an unqualified recipe endorsement. The [study outcome and illustrated sheets](<archive/2026.11.01 cookbook study/outcomes.md#illustrated-combination-audit>) record the findings and the seven knife follow-ups. The [icon guide](docs/icon-guide.md#audit-an-illustrated-combination-across-chapters) describes the reusable review.
