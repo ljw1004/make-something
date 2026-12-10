@@ -2439,6 +2439,7 @@ The work is done. It is time to rest, and sing.
 - Social group (center 390px, 945.28px)
   - icon: ![Gathered people](assets/hotspots/receiver.png)
   - hitbox: (center 390px, 945.28px) (size 592.8px, 236.32px)
+  - create: Song of creation (center 390px, 490px)
 
 **Items**
 - Shared song
