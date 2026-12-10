@@ -35,7 +35,8 @@ button,select{font:inherit;color:inherit}button{cursor:pointer}
 /* The world is the whole viewport; the HUD never takes layout height. */
 .viewport{overflow-anchor:none;position:absolute;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none}
 .viewport.chapter-motion:not(.chapter-carry){clip-path:inset(0 var(--chapter-motion-inset))}
-.chapter-motion :is(.scene-panel,.chapter-panel):not(.chapter-motion-panel){visibility:hidden}
+.chapter-motion :is(.scene-page,.chapter-panel):not(.chapter-motion-panel){visibility:hidden}
+.chapter-motion .scene-page{clip-path:inset(0 var(--page-inset))}
 .chapter-carry .scene-layer{clip-path:var(--chapter-carry-clip)}
 .chapter-items-frame,.chapter-items{position:absolute;inset:0}
 .chapter-carry .chapter-items-frame{left:var(--chapter-items-left,0px);right:var(--chapter-items-right,0px);overflow:clip}
@@ -197,6 +198,8 @@ dialog button,dialog select{min-height:44px}
 .world{position:relative;margin:0 auto;overflow:clip}
 .scene-layer,.board.fixed-locations{width:100%;height:100%;margin:0;isolation:isolate}
 .scene-layer{position:absolute;top:0;left:0;z-index:0;pointer-events:none}
+.scene-page{position:absolute;top:0;height:100%}
+.scene-page .chapter-next{pointer-events:auto}
 /* Transparent board space passes input through to goals and the debug control. */
 .board.fixed-locations{z-index:3;pointer-events:none}
 .chapter-panel .thing,.chapter-panel .hotspot{pointer-events:auto}
@@ -396,11 +399,17 @@ body:has(> #catalogue-app){background:#000}
 @media (prefers-reduced-motion:reduce){.carousel-slide.is-settling{transition:none}}
 .carousel-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;user-select:none}
 .carousel-art[src$="/dictionary/assets/cover.png"] {
-  /* The book ends at row 722 of the 1170 × 2080 cover. Move it halfway
-     towards the dots, whose visible top is 22px above the bar. */
+  /* The book ends at row 722 of the 1170 × 2080 cover.
+     The visible tops of the dots are 22px above the bar. */
   --book-bottom: max(61.71cqw, 34.71cqh);
+  --gap-above-dots: calc(var(--carousel-bar-top) - 22px - var(--book-bottom));
   background: #2f395a;
-  object-position: center max(0px, calc((var(--carousel-bar-top) - 22px - var(--book-bottom)) / 2));
+  object-position: center max(0px, calc(var(--gap-above-dots) / 2));
+}
+@container (min-width: 600px) and (min-aspect-ratio: 2/3) and (orientation: portrait) {
+  .carousel-art[src$="/dictionary/assets/cover.png"] {
+    object-position: center calc(var(--gap-above-dots) - 4px);
+  }
 }
 .carousel-panel{position:absolute;top:var(--carousel-bar-top);inset-inline:0;max-height:calc(100% - var(--carousel-bar-top) - max(2cqh, var(--carousel-footer-space, 0px)));display:flex;flex-direction:column}
 .carousel-description-frame{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -447,7 +456,7 @@ gap: 0;
   border:0;border-left:1px solid #c6b99e;border-radius:0;box-shadow:none
 }
 .device-preview-choice{display:flex;align-items:center;gap:12px;margin-block:12px}
-.device-preview-choice select{min-height:36px;font:inherit}
+.device-preview-choice select{min-width:0;max-width:100%;min-height:36px;font:inherit}
 .carousel-viewport{position:absolute;inset:0;overflow:hidden}
 @media(min-width:900px){
   #catalogue-app:has(> .catalogue-debug-panel[open]:not(:modal)), #catalogue-app:has(+ .editor-open), #workspace.editor-open{
@@ -471,16 +480,30 @@ gap: 0;
 :root[data-device-preview] #workspace > .story-editor{margin-left:var(--preview-area-width)}
 :root[data-device-preview] .catalogue-debug-panel[open]:not(:modal){left:var(--preview-area-width)}
 
-:root[data-device-preview="iphone"] :is(.carousel-viewport, #workspace > #app){
-  border-radius:47.33px;
+:root[data-device-preview="iphone"]{
+  --screen-radius:47.33px;--status-height:47px;
+  --status-background:url('./iphone-status.svg?inline') center top / 390px 47px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 162 34'%3E%3Cpath d='M0 0h162c-4 0-6 2-6 6v6c0 12-9 22-22 22H28C15 34 6 24 6 12V6c0-4-2-6-6-6Z'/%3E%3C/svg%3E") center top / 162px 34px no-repeat;
 }
+:root[data-device-preview="iphone-17-pro"]{
+  --screen-radius:62px;--status-height:62px;
+  --status-background:url('./iphone-status.svg?inline') center top 8px / 390px 47px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 126 37'%3E%3Crect width='126' height='37' rx='18.5'/%3E%3C/svg%3E") center top 11px / 126px 37px no-repeat;
+}
+:root[data-device-preview^="ipad-"]{
+  --screen-radius:30px;--status-height:32px;
+  --status-background:url('./ipad-status.svg?inline') center top / 100% 32px no-repeat;
+}
+:root[data-device-preview^="ipad-a16-"]{--screen-radius:25px}
+:root[data-device-preview] :is(.carousel-viewport, #workspace > #app){border-radius:var(--screen-radius)}
 /* During story entry the transparent player sits over the moving carousel. */
-:root[data-device-preview="iphone"] :is(#catalogue-app:not(:has(+ #workspace)) > .carousel-viewport, #workspace > #app)::after{
-  content:"";position:absolute;inset:0 0 auto;height:47px;z-index:1001;pointer-events:none;
-  background:url('./iphone-13-pro-status.svg?inline') center top / 100% 100% no-repeat;
+:root[data-device-preview] :is(#catalogue-app:not(:has(+ #workspace)) > .carousel-viewport, #workspace > #app)::after{
+  content:"";position:absolute;inset:0 0 auto;height:var(--status-height);z-index:1001;pointer-events:none;
+  background:var(--status-background);
 }
-:root[data-device-preview="iphone"] .carousel-frame > .catalogue-debug{top:47px}
-:root[data-device-preview="iphone"] #workspace .debug-toggle{top:max(47px,calc(var(--frame-top,0px) + 4px))}
+:root[data-device-preview] .carousel-frame > .catalogue-debug{top:var(--status-height)}
+:root[data-device-preview] #workspace > #app{--safe-top:var(--status-height)}
+:root[data-device-preview] #workspace .debug-toggle{top:max(var(--status-height),calc(var(--frame-top,0px) + 4px))}
 
 .carousel-repeat-arrows{position:absolute;inset:0;z-index:4;pointer-events:none}
 .carousel-repeat-arrows[hidden]{display:none}

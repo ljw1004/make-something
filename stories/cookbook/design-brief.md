@@ -8,7 +8,7 @@ Write a practical cookbook. Make doughs, sauces, fillings, pastries and cakes. T
 
 Keep the cover wording: “Write a cookbook. Make doughs, sauces, fillings, pastries and cakes.” Chapter introductions are brief captions. A useful title names the subject or marks the occasion and normally occupies its own italic paragraph, without a full stop. A title alone can be enough. Do not follow it with a redundant list of dishes: the goals already provide the task. Breakfast’s “Juice, porridge, bread.” and Home-made bread’s expression of appetite earn their place.
 
-Use an occasional short quotation from a chef, cookbook author or culinary teacher when it explains why a technique works, offers a judgment the player can use, or brings the food to life through a concrete observation or anecdote. Prefer a sentence that reads on its own. Place it alongside the relevant cooking step and credit the speaker and source in the chapter prose.
+Use an occasional short quotation from a chef, cookbook author or culinary teacher when it explains why a technique works, offers a judgment the player can use, or brings the food to life through a concrete observation or anecdote. Prefer a sentence that reads on its own. Place it alongside the relevant cooking step and credit the speaker and linked source inline after the closing quotation mark.
 
 ## Cooking and progression
 

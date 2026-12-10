@@ -53,6 +53,7 @@ function hotspotOverlap(tile: Rect, hotspot: HotspotRegion): number {
 }
 
 interface PlacementPreferences {
+  carriedBounds?: Rect;
   softHotspots?: HotspotRegion[];
   goals?: Rect;
   /** Only for artwork physically larger than the visible panel. Never shrink it. */
@@ -61,10 +62,20 @@ interface PlacementPreferences {
 type Cost = [itemOverlap:number,hotspotOverlap:number,goalOverlap:number,displacement:number];
 const compareCost = (a: Cost,b: Cost) => a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3];
 const addCost = (a: Cost,b: Cost): Cost => [a[0]+b[0],a[1]+b[1],a[2]+b[2],a[3]+b[3]];
-function placementCost(tile: Rect, preferred: Rect, occupied: Rect[], threshold: number, preferences: PlacementPreferences): Cost {
+function relocationCost(tile: Rect, preferred: ArrivalTile, board?: Rect) {
+  const displacement = distance(tile, preferred);
+  if (!board || preferred.fresh || displacement === 0) return displacement;
+  // Each unit of the footprint inside a vertical edge band counts as an extra
+  // unit of travel. An item that can stay where the player left it costs zero.
+  const margin = board.height / 10;
+  const depth = Math.max(0, board.y + margin - tile.y, bottom(tile) - (bottom(board) - margin));
+  return depth ? (Math.sqrt(displacement) + depth) ** 2 : displacement;
+}
+
+function placementCost(tile: Rect, preferred: ArrivalTile, occupied: Rect[], threshold: number, preferences: PlacementPreferences): Cost {
   return [threshold>.1?coveredFraction(tile,occupied)+occupied.reduce((sum,r)=>sum+overlapArea(tile,r)/Math.max(EPS,area(r)),0):0,
     (preferences.softHotspots??[]).reduce((sum,h)=>sum+hotspotOverlap(tile,h),0),
-    preferences.goals?overlapArea(tile,preferences.goals):0,distance(tile,preferred)];
+    preferences.goals?overlapArea(tile,preferences.goals):0,relocationCost(tile,preferred,preferences.carriedBounds)];
 }
 
 /** Union, rather than a sum or a pairwise test: several neighbours share one budget. */
@@ -104,7 +115,7 @@ function freeIntervals(tile: Rect, y: number, bounds: Rect, obstacles: HotspotRe
 }
 
 /** Nearby positions, boundary contacts and a fine grid; circles use exact x clearance. */
-function candidates(tile: Rect, bounds: Rect, obstacles: HotspotRegion[], neighbours: Rect[], step=12, screen=bounds): Rect[] {
+function candidates(tile: Rect, bounds: Rect, obstacles: HotspotRegion[], neighbours: Rect[], step=12): Rect[] {
   if(tile.width>bounds.width+EPS||tile.height>bounds.height+EPS)return [];
   const clampY=(y:number)=>Math.max(bounds.y,Math.min(bottom(bounds)-tile.height,y));
   const edges=[...obstacles,...neighbours];
@@ -116,7 +127,7 @@ function candidates(tile: Rect, bounds: Rect, obstacles: HotspotRegion[], neighb
   for(const y of ys)for(const [left,end] of freeIntervals(tile,y,bounds,obstacles)) {
     for(const x of new Set([left,end,...xs.map(x=>Math.max(left,Math.min(end,x)))]))result.push({...tile,x,y});
   }
-  return result.sort((a,b)=>distance(a,tile)-distance(b,tile)||centrality(a,screen)-centrality(b,screen)||a.y-b.y||a.x-b.x);
+  return result;
 }
 
 /** Find even a narrow station-free pocket when testing a clearance constraint.
@@ -181,7 +192,7 @@ function reserveSupplies(fresh: ArrivalTile[], fixed: ArrivalTile[], carried: Ar
     for(const width of [bounds.width,bounds.width*.75,bounds.width*.5])for(const order of orders){
       const template=shelves(order,width),w=Math.max(...template.map(right)),h=Math.max(...template.map(bottom));
       const block={x:bounds.x+(bounds.width-w)/2,y:bottom(bounds)-h-EDGE,width:w,height:h};
-      const locations=candidates(block,supplyBounds,[],[...fixed,...hotspots]).sort((a,b)=>b.y-a.y||centrality(a,bounds)-centrality(b,bounds));
+      const locations=candidates(block,supplyBounds,[],[...fixed,...hotspots]).sort((a,b)=>b.y-a.y||centrality(a,bounds)-centrality(b,bounds)||a.x-b.x);
       for(const location of locations){
         if(best&&location.y<best.barrier.y+GAP-EPS)break;
         const supplies=template.map(t=>({...t,x:t.x+location.x,y:t.y+location.y}));
@@ -209,7 +220,7 @@ function placeGroup(group: ArrivalTile[], fixed: ArrivalTile[], bounds: Rect, ho
       for(const state of states){
         const occupied=[...fixed,...state.placed];
         const available=preferences.overflow?{...bounds,width:Math.max(bounds.width,tile.width),height:Math.max(bounds.height,tile.height)}:bounds;
-        const choices=candidates(tile,available,hotspots,[...occupied,...group,...(preferences.softHotspots??[])],12,screen);
+        const choices=candidates(tile,available,hotspots,[...occupied,...group,...(preferences.softHotspots??[])]);
         // A visible badge may use the top comfort margin without displacing an
         // already settled image. Keep all real board and obstacle constraints.
         if(tile.headroom&&tile.y<bounds.y){
@@ -217,7 +228,7 @@ function placeGroup(group: ArrivalTile[], fixed: ArrivalTile[], bounds: Rect, ho
           if(fits(tile,{...bounds,y:top,height:bottom(bounds)-top})&&hotspots.every(h=>!overlapsHotspot(tile,h)))choices.unshift(tile);
         }
         const ranked=choices.map(p=>({p,cost:placementCost(p,tile,occupied,threshold,preferences)}));
-        if(threshold>.1||preferences.softHotspots?.length||preferences.goals)ranked.sort((a,b)=>compareCost(a.cost,b.cost)||centrality(a.p,screen)-centrality(b.p,screen));
+        ranked.sort((a,b)=>compareCost(a.cost,b.cost)||centrality(a.p,screen)-centrality(b.p,screen)||a.p.y-b.p.y||a.p.x-b.p.x);
         let count=0;
         for(const {p,cost} of ranked){
           if(gap&&occupied.some(r=>touches({x:p.x-gap,y:p.y-gap,width:p.width+2*gap,height:p.height+2*gap},r)))continue;
@@ -258,7 +269,7 @@ function repackGroup(group: ArrivalTile[], fixed: ArrivalTile[], bounds: Rect, h
 }
 
 /** Try the usual supply reservation and chapter priorities without concealing items. */
-function tryArrival(tiles: ArrivalTile[], options: ArrivalOptions, working: Rect, fixed: ArrivalTile[]): ArrivalLayout | undefined {
+function tryArrival(tiles: ArrivalTile[], options: ArrivalOptions, working: Rect, fixed: ArrivalTile[], preferences: PlacementPreferences): ArrivalLayout | undefined {
   const {bounds,hotspots,previousChapter}=options;
   if(options.checkpoint){
     const preferred=checkpointPreferences(tiles.filter(t=>!t.fixed&&!(t.fresh&&t.start)),working,bounds);
@@ -292,12 +303,12 @@ function tryArrival(tiles: ArrivalTile[], options: ArrivalOptions, working: Rect
     let region=tiles.some(t=>t.fresh)&&chapter!==previousChapter?{...upper,height:Math.max(0,Math.min(bottom(upper),bounds.y+bounds.height*2/3)-upper.y)}:upper;
     // An old object too tall for two-thirds can still fit the available board.
     if(group.some(t=>!hotspotSpace(t,region,obstacles)))region=upper;
-    let result=placeGroup(group,placed,region,obstacles,.1,bounds);
+    let result=placeGroup(group,placed,region,obstacles,.1,bounds,0,preferences);
     // The upper two-thirds are a preference, not a reason to conceal an object.
-    if(!result&&region.height<upper.height)result=placeGroup(group,placed,upper,obstacles,.1,bounds);
+    if(!result&&region.height<upper.height)result=placeGroup(group,placed,upper,obstacles,.1,bounds,0,preferences);
     if(!result){
       const ordered=[...carried].sort((a,b)=>(b.fromChapter??previousChapter??-1)-(a.fromChapter??previousChapter??-1));
-      const joint=repackGroup(ordered,fixed,upper,obstacles,bounds);
+      const joint=repackGroup(ordered,fixed,upper,obstacles,bounds,.1,preferences);
       if(!joint)return;
       placed.splice(fixed.length,placed.length-fixed.length,...joint);
       break;
@@ -321,6 +332,7 @@ function tryArrival(tiles: ArrivalTile[], options: ArrivalOptions, working: Rect
 function layoutFootprints(tiles: ArrivalTile[], options: ArrivalOptions): ArrivalLayout {
   const {bounds,hotspots}=options,scene=options.scene??{width:390,height:844};
   const fixed=tiles.filter(t=>t.fixed||t.fresh&&t.start).map(t=>t.fresh&&t.start?{...t,x:t.start.x*scene.width-t.width/2,y:t.start.y*scene.height-t.height/2}:{...t});
+  const preferences: PlacementPreferences = {carriedBounds: options.checkpoint ? undefined : bounds};
   const movable=tiles.filter(t=>!t.fixed&&!(t.fresh&&t.start));
   // A wide item may consume the side comfort inset without covering the goals.
   const inset=movable.some(t=>t.width>bounds.width-16)?0:8;
@@ -335,19 +347,19 @@ function layoutFootprints(tiles: ArrivalTile[], options: ArrivalOptions): Arriva
   // Give up the goal gap before the goals themselves, and retry all movable
   // objects if their separate chapter/supply reservations cannot coexist.
   for(const gap of [GAP,EDGE,0]){
-    const region=working(gap),ordinary=tryArrival(tiles,options,region,fixed);
+    const region=working(gap),ordinary=tryArrival(tiles,options,region,fixed,preferences);
     if(ordinary)return ordinary;
-    const joint=repackGroup(preferred(region),fixed,region,hotspots,bounds);
+    const joint=repackGroup(preferred(region),fixed,region,hotspots,bounds,.1,preferences);
     if(joint)return arrivalResult([...fixed,...joint],false);
   }
   const goals={x:bounds.x,y:Math.max(bounds.y,options.goalsTop),width:bounds.width,height:Math.max(0,bottom(bounds)-Math.max(bounds.y,options.goalsTop))};
   const seed=preferred(working(0));
-  const overGoals=repackGroup(seed,fixed,bounds,hotspots,bounds,.1,{goals});
+  const overGoals=repackGroup(seed,fixed,bounds,hotspots,bounds,.1,{...preferences,goals});
   if(overGoals)return arrivalResult([...fixed,...overGoals],true);
   // Expose as much of each receiving area as possible before accepting greater
   // item overlap. These positions are visual only; no hotspot action is made.
   for(const threshold of [.1,.15,.25,.4,.6,1]){
-    const placed=repackGroup(seed,fixed,bounds,[],bounds,threshold,{goals,softHotspots:hotspots,overflow:threshold===1});
+    const placed=repackGroup(seed,fixed,bounds,[],bounds,threshold,{...preferences,goals,softHotspots:hotspots,overflow:threshold===1});
     if(placed)return arrivalResult([...fixed,...placed],true);
   }
   // At allowance 1 and with oversized artwork admitted, every candidate fits.

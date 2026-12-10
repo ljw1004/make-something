@@ -204,9 +204,8 @@ export class TutorialOverlay {
   }
 
   private scene(cue: TutorialCue, host: DOMRect) {
-    // Goals live in the HUD. Items can also belong to an earlier, differently framed scene.
-    const anchor = cue.kind === 'explore' ? cue.partners?.[0] : cue.target;
-    const chapter = anchor?.closest('.chapter-panel');
+    const anchor = cue.kind === 'explore' ? cue.partners?.[0] ?? cue.target : cue.target;
+    const chapter = anchor.closest('.chapter-panel') ?? anchor.closest('.scene-page')?.querySelector('.scene-panel');
     if (chapter) return this.rect(chapter);
     const viewport = this.host.querySelector<HTMLElement>('.viewport');
     const position = viewport ? Math.round(viewport.scrollLeft / viewport.clientWidth) : 0;

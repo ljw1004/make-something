@@ -16,7 +16,7 @@ background: ![Two teammates move a soccer-ball magnet from Saturday to Sunday as
 > NOTE: Background concept — postpone. Rain has postponed the match. Two teammates grin as one moves the soccer-ball magnet from Saturday’s square to Sunday’s.
 
 **Goals**
-- Outside the usual range -- `word-abnormal`
+- Different from what’s typical -- `word-abnormal`
 - next: Put a plan off until a later time -- `word-postpone`
 - Bring an oven to the right temperature before the bread goes in -- `word-preheat`
 
@@ -28,7 +28,7 @@ background: ![Two teammates move a soccer-ball magnet from Saturday to Sunday as
   **ab-**
 
   From Latin *ab*, “away from.”
-  • *abnormal*, away from the usual pattern
+  • *abnormal*, different from what’s typical
   • *abduct*, lead someone away by force
   • *abstain*, hold back from taking part
 
@@ -39,7 +39,7 @@ background: ![Two teammates move a soccer-ball magnet from Saturday to Sunday as
   **normal**
 
   Usual or expected, from Latin *norma*, a rule or carpenter’s square.
-  • *abnormal*, outside the usual range
+  • *abnormal*, different from what’s typical
   • *normality*, the state of being usual
   • *normalize*, bring back to the usual state
 
@@ -90,7 +90,7 @@ background: ![Two teammates move a soccer-ball magnet from Saturday to Sunday as
 - `word-abnormal` abnormal
 
   **ab-** from Latin *ab*, “away from”
-  • *abnormal*, away from the usual pattern
+  • *abnormal*, different from what’s typical
   • *abduct*, lead someone away by force
   • *abstain*, hold back from taking part
 
@@ -98,7 +98,7 @@ background: ![Two teammates move a soccer-ball magnet from Saturday to Sunday as
 
   **abnormal**
 
-  Outside the usual range.
+  Different from what’s typical.
 
   From
   • **ab-**, away from (Latin *ab*)
@@ -263,7 +263,7 @@ background: ![Two friends with matching bracelets meet palms at a train window.]
   **ab-**
 
   From Latin *ab*, “away from.”
-  • *abnormal*, away from the usual pattern
+  • *abnormal*, different from what’s typical
   • *abduct*, lead someone away by force
   • *abstain*, hold back from taking part
 
@@ -9724,7 +9724,7 @@ background: ![Two stargazers spot a bright streak among the fixed stars.](assets
   **abs-**
 
   From Latin *ab*, “away from.” The same family includes **ab-**.
-  • *abnormal*, away from the usual pattern
+  • *abnormal*, different from what’s typical
   • *abduct*, lead someone away by force
   • *abstain*, hold back from taking part
 

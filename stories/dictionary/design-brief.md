@@ -61,7 +61,7 @@ The encyclopedia entry for *abnormal* uses this layout.
 
 **abnormal**
 
-Outside the usual range.
+Different from what’s typical.
 
 From
 

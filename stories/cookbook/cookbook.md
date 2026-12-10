@@ -178,7 +178,7 @@ background: ![Yoghurt, thick and fresh](assets/cooks-pen/backgrounds/cucumber-di
 **Combinations**
 - Unstrained yoghurt + Straining cloth [preserve] -> Yoghurt
 - Yoghurt [transform] + Herbs -> Herbed yoghurt
-- Flatbread + Herbed yoghurt [transform] -> Flatbread with herbed yoghurt
+- Flatbread [consume] + Herbed yoghurt [transform] -> Flatbread with herbed yoghurt
 - Yoghurt + Sliced cucumber [preserve] -> Cucumber yoghurt
 
 ## Vinegar and salad dressing
@@ -186,8 +186,7 @@ background: ![A little sharpness](assets/cooks-pen/backgrounds/apples-into-sharp
 
 *Vinegar and dressing*
 
-“If something is heavy or fatty on the tongue, add some vinegar or lemon or another type of acid.”
-— Andrew Carmellini, [The Flavor Bible](https://www.hachettebookgroup.com/titles/andrew-dornenburg/the-flavor-bible/9780316118408/)
+“If something is heavy or fatty on the tongue, add some vinegar or lemon or another type of acid.” — Andrew Carmellini, [The Flavor Bible](https://www.hachettebookgroup.com/titles/andrew-dornenburg/the-flavor-bible/9780316118408/)
 
 **Goals**
 - Make cider vinegar.
@@ -267,8 +266,7 @@ background: ![A pot of broth](assets/cooks-pen/backgrounds/onions-and-a-bowl-of-
 
 *Onion soup*
 
-“This humble onion soup does it for me every time – I love the lid-like, giant crunchy croutons.”
-— Jamie Oliver, [Jamie at Home](https://www.jamieoliver.com/recipes/vegetables/english-onion-soup-with-sage-and-cheddar/)
+“This humble onion soup does it for me every time – I love the lid-like, giant crunchy croutons.” — Jamie Oliver, [Jamie at Home](https://www.jamieoliver.com/recipes/vegetables/english-onion-soup-with-sage-and-cheddar/)
 
 **Goals**
 - Cook bread soup. -- Bread soup
@@ -327,29 +325,43 @@ background: ![Roots, beans and crisp edges](assets/cooks-pen/backgrounds/roasted
 **Hotspots**
 - `roasting-oven-roast` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/roasting-oven-roast.png)
+  - create: Bean stew (center 390px, 327.76000656px)
   - create: Roasted roots (center 390px, 327.76000656px)
   - create: Croutons (center 390px, 327.76000656px)
 
 **Items**
 - `roasting-oven-roast` Oven
 - Olive oil
-- Cooked beans
-  - icon: ![Cooked beans](assets/cooks-pen/items/cooked-beans.png)
+- Soaked beans
+  - icon: ![Soaked beans](assets/cooks-pen/items/cooked-beans.png)
 - Vegetable broth
   - icon: ![Vegetable broth](assets/cooks-pen/items/vegetable-broth.png)
 - Root vegetables
 - Flatbread
 - Bread cubes
+- Uncooked bean stew
+  - icon: ![Soaked beans in vegetable broth in a casserole](assets/rework/items/uncooked-bean-stew.png)
 - Bean stew with roasted roots
   - icon: ![Bean stew with roasted roots](assets/cooks-pen/items/bean-stew-with-roasted-roots.png)
+- Bean flatbread
+  - icon: ![Flatbread filled with beans](assets/rework/items/bean-flatbread.png)
+- Root flatbread
+  - icon: ![Flatbread filled with roasted roots](assets/rework/items/root-flatbread.png)
 - Root-and-bean flatbread
   - icon: ![Root-and-bean flatbread](assets/cooks-pen/items/root-and-bean-flatbread.png)
 
 **Combinations**
-- Cooked beans [preserve] + Vegetable broth -> Bean stew
+- Soaked beans [preserve] + Vegetable broth -> Uncooked bean stew
+- Uncooked bean stew [transform] @ `roasting-oven-roast` -> Bean stew
 - Root vegetables + Olive oil @ `roasting-oven-roast` -> Roasted roots
 - Bean stew + Roasted roots -> Bean stew with roasted roots
-- Flatbread + Bean stew with roasted roots [consume] -> Root-and-bean flatbread
+- Flatbread [consume] + Bean stew -> Bean flatbread
+- Flatbread [consume] + Roasted roots -> Root flatbread
+- Flatbread [consume] + Bean stew with roasted roots [consume] -> Root-and-bean flatbread
+- Bean flatbread [transform] + Roasted roots -> Root-and-bean flatbread
+- Root flatbread [transform] + Bean stew -> Root-and-bean flatbread
+- Bean flatbread [transform] + Bean stew with roasted roots [consume] -> Root-and-bean flatbread
+- Root flatbread [transform] + Bean stew with roasted roots [consume] -> Root-and-bean flatbread
 - Bread cubes [transform] @ `roasting-oven-roast` -> Croutons
 
 ## Salads and mustard dressing
@@ -357,8 +369,7 @@ background: ![A salad wants contrast](assets/cooks-pen/backgrounds/leaves-mustar
 
 *Salads*
 
-“In order to make the best salad, you have to consider how it fits into the meal.”
-— Samin Nosrat, [Salt, Fat, Acid, Heat](https://studylib.net/doc/27607393/salt-fat-acid-heat-pdf#:~:text=Acid%20Balance%20in%20a%20Meal)
+“In order to make the best salad, you have to consider how it fits into the meal.” — Samin Nosrat, [Salt, Fat, Acid, Heat](https://studylib.net/doc/27607393/salt-fat-acid-heat-pdf#:~:text=Acid%20Balance%20in%20a%20Meal)
 
 **Goals**
 - Dress a roasted-root salad. -- Roasted-root salad
@@ -496,8 +507,7 @@ background: ![Scones for tea](assets/cooks-pen/backgrounds/scones-jam-and-cream.
 
 *Baking for tea*
 
-“In France, brown butter is called beurre noisette: hazelnut butter, referring to the preferred color of the browned solids.”
-— PJ Hamel, [King Arthur Baking](https://www.kingarthurbaking.com/blog/2020/01/08/brown-butter)
+“In France, brown butter is called beurre noisette: hazelnut butter, referring to the preferred color of the browned solids.” — PJ Hamel, [King Arthur Baking](https://www.kingarthurbaking.com/blog/2020/01/08/brown-butter)
 
 **Goals**
 - Bake scones. -- Scones
@@ -650,8 +660,7 @@ background: ![Pasta at the table](assets/cooks-pen/backgrounds/herb-butter-and-p
 
 *Two pastas*
 
-“The oil or butter must thoroughly and evenly coat every strand, reach into every crevice, and with it carry the flavors of the sauce.”
-— Marcella Hazan, [Marcella Cucina](https://app.ckbk.com/section/marc71032c03s001ss004sss004/tossing)
+“The oil or butter must thoroughly and evenly coat every strand, reach into every crevice, and with it carry the flavors of the sauce.” — Marcella Hazan, [Marcella Cucina](https://app.ckbk.com/section/marc71032c03s001ss004sss004/tossing)
 
 **Goals**
 - Finish noodles with toasted crumbs. -- Noodles with toasted crumbs
@@ -738,8 +747,7 @@ background: ![What pastry can hold](assets/cooks-pen/backgrounds/pastry-shells-a
 
 *Pies and tarts*
 
-“Steam, created when the moisture in the dough layers is heated, is responsible for the spectacular rising power of puff pastry.”
-— Wayne Gisslen, [Professional Baking](https://app.ckbk.com/section/prof83497c14s001ss002/puff-pastry)
+“Steam, created when the moisture in the dough layers is heated, is responsible for the spectacular rising power of puff pastry.” — Wayne Gisslen, [Professional Baking](https://app.ckbk.com/section/prof83497c14s001ss002/puff-pastry)
 
 **Goals**
 - Bake a bean pie. -- Bean pie
@@ -899,7 +907,7 @@ background: ![What keeping really means](assets/cooks-pen/backgrounds/fruit-kept
 - Apples in syrup
   - icon: ![Apples in syrup](assets/cooks-pen/items/apples-in-syrup.png)
 - Unprocessed fruit jar
-  - icon: ![Open jar filled with apples in syrup](assets/cooks-pen/items/fruit-filled-jar.png)
+  - icon: ![Lidded jar filled with pale apple wedges in syrup](assets/cooks-pen/items/fruit-filled-jar.png)
 - Processed fruit jar
   - icon: ![Processed fruit jar](assets/cooks-pen/items/processed-fruit-jar.png)
 - Stew-filled tin
@@ -1086,8 +1094,7 @@ background: ![Bread soaked, pastry filled](assets/cooks-pen/backgrounds/bread-pu
 
 *Bread pudding and fruit tarts*
 
-“My mother always made it with cheap white sliced bread, but I’ve experimented with all sorts: baguette, panettone, brioche and croissant.”
-— Gordon Ramsay, [Bread and Butter Pudding](https://www.gordonramsay.com/gr/recipes/category/dessert?start=16#:~:text=My%20mother%20always%20made%20it)
+“My mother always made it with cheap white sliced bread, but I’ve experimented with all sorts: baguette, panettone, brioche and croissant.” — Gordon Ramsay, [Bread and Butter Pudding](https://www.gordonramsay.com/gr/recipes/category/dessert?start=16#:~:text=My%20mother%20always%20made%20it)
 
 **Goals**
 - Fill a fruit cream tart. -- Fruit cream tart
@@ -1144,8 +1151,7 @@ background: ![Steam does the lifting](assets/cooks-pen/backgrounds/the-hollow-ch
 
 *Choux pastry*
 
-“The steam expands and the pastry doubles in size and becomes hollow.”
-— Susan Reid, [King Arthur Baking](https://www.kingarthurbaking.com/blog/2018/06/12/pate-a-choux-perfected)
+“The steam expands and the pastry doubles in size and becomes hollow.” — Susan Reid, [King Arthur Baking](https://www.kingarthurbaking.com/blog/2018/06/12/pate-a-choux-perfected)
 
 **Goals**
 - Bake hollow choux buns. -- Hollow choux buns
@@ -1382,8 +1388,7 @@ background: ![Cold changes things](assets/cooks-pen/backgrounds/three-kinds-of-f
 
 *Ice cream and sorbet*
 
-“Sugar doesn’t just sweeten sorbet—it’s also responsible for sorbet’s structure.”
-— Max Falkowitz, [Serious Eats](https://www.seriouseats.com/how-to-make-the-best-sorbet)
+“Sugar doesn’t just sweeten sorbet—it’s also responsible for sorbet’s structure.” — Max Falkowitz, [Serious Eats](https://www.seriouseats.com/how-to-make-the-best-sorbet)
 
 **Goals**
 - (three goals are a lot but okay here because three prepared bases teach the same churn operation through different frozen results)
@@ -1478,8 +1483,7 @@ background: ![Ice cream dressed for dinner](assets/cooks-pen/backgrounds/baked-a
 
 *Sundaes and Baked Alaska*
 
-“The meringue protects the ice cream at the center from melting in the heat of the oven.”
-— Andrea Geary, [Cook’s Illustrated](https://americastestkitchen.github.io/pdfs/Article_BakedAlaska.pdf#page=2)
+“The meringue protects the ice cream at the center from melting in the heat of the oven.” — Andrea Geary, [Cook’s Illustrated](https://americastestkitchen.github.io/pdfs/Article_BakedAlaska.pdf#page=2)
 
 **Goals**
 - Finish a sundae.

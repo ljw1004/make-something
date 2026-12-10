@@ -225,7 +225,7 @@ test('Start and Continue keep the sidebar boundary while the story loads at iPad
   await page.goto('/index.html');
   await page.getByRole('button', {name:'History of ideas', exact:true}).click();
   await page.getByRole('button', {name:'Toggle carousel debug panel'}).click();
-  await page.getByLabel('Screen dimensions').selectOption('ipad-portrait');
+  await page.getByLabel('Screen dimensions').selectOption('ipad-m5-portrait');
   const cover = page.locator('.story-carousel');
   const app = page.locator('#app');
   const editor = page.getByRole('textbox', {name:'Story Markdown'});
@@ -233,7 +233,7 @@ test('Start and Continue keep the sidebar boundary while the story loads at iPad
   const size = (el: HTMLElement) => [el.clientWidth, el.clientHeight];
   const pane = await cover.boundingBox();
   expect(pane!.width).toBeCloseTo(550, 1);
-  expect(await cover.evaluate(size)).toEqual([1024,1366]);
+  expect(await cover.evaluate(size)).toEqual([1032,1376]);
   await expect(card).toContainText('Start');
   await card.click();
   await expect(page.locator('.story-entry-loading')).toBeVisible();
@@ -253,11 +253,11 @@ test('Start and Continue keep the sidebar boundary while the story loads at iPad
   await expect(editor).toBeVisible();
   expect(await app.boundingBox()).toEqual(pane);
   await page.getByRole('button',{name:'Close debug panel'}).click();
-  expect(await app.evaluate(size)).toEqual([1024,1366]);
+  expect(await app.evaluate(size)).toEqual([1032,1376]);
   expect((await app.boundingBox())!.height).toBeCloseTo(800,1);
   await page.reload();
   await expect(page.locator('.chapter-panel')).toBeVisible();
-  expect(await app.evaluate(size)).toEqual([1024,1366]);
+  expect(await app.evaluate(size)).toEqual([1032,1376]);
   await expect(editor).toHaveCount(0);
 });
 
@@ -269,15 +269,25 @@ test('the carousel popup remembers device dimensions across close and reload and
   const cover = page.locator('.story-carousel');
   const size = () => cover.evaluate(el => [el.clientWidth,el.clientHeight]);
   await toggle.click();
-  await choice.selectOption('iphone');
-  expect(await size()).toEqual([390,844]);
-  await choice.selectOption('ipad-landscape');
-  expect(await size()).toEqual([1366,1024]);
+  const viewport = page.locator('.carousel-viewport');
+  for (const [id, width, height] of [
+    ['iphone',390,844], ['iphone-17-pro',402,874],
+    ['ipad-a16-portrait',820,1180], ['ipad-a16-landscape',1180,820],
+    ['ipad-m5-portrait',1032,1376], ['ipad-m5-landscape',1376,1032],
+  ] as const) {
+    await choice.selectOption(id);
+    expect(await size()).toEqual([width,height]);
+    expect(await viewport.evaluate(el => {
+      const overlay = getComputedStyle(el,'::after');
+      return parseFloat(getComputedStyle(el).borderTopLeftRadius) > 0 &&
+        overlay.backgroundImage.includes('data:image/svg+xml') && overlay.pointerEvents === 'none';
+    })).toBe(true);
+  }
   await page.getByRole('button',{name:'Close',exact:true}).click();
   await page.reload();
-  expect(await size()).toEqual([1366,1024]);
+  expect(await size()).toEqual([1376,1032]);
   await toggle.click();
-  await expect(choice).toHaveValue('ipad-landscape');
+  await expect(choice).toHaveValue('ipad-m5-landscape');
   await page.setViewportSize({width:1000,height:700});
   await expect(page.locator('.catalogue-debug-panel:not(:modal)')).toBeVisible();
   expect((await cover.boundingBox())!.width).toBeCloseTo(500,1);
@@ -288,7 +298,7 @@ test('the carousel popup remembers device dimensions across close and reload and
 });
 
 test('the scaled Creation opening preserves item placement and goal size at iPad portrait dimensions', async ({page, browser}) => {
-  const reference = await browser.newPage({viewport:{width:1024,height:1366}});
+  const reference = await browser.newPage({viewport:{width:1032,height:1376}});
   try {
     await page.setViewportSize({width:1100,height:800});
     async function opening(view: Page, pinned: boolean) {
@@ -296,7 +306,7 @@ test('the scaled Creation opening preserves item placement and goal size at iPad
       await view.getByRole('button',{name:'Creation',exact:true}).click();
       if (pinned) {
         await view.getByRole('button',{name:'Toggle carousel debug panel'}).click();
-        await view.getByLabel('Screen dimensions').selectOption('ipad-portrait');
+        await view.getByLabel('Screen dimensions').selectOption('ipad-m5-portrait');
       }
       await view.locator('.carousel-slide:visible a[data-story]').click();
       await view.getByRole('button',{name:'Begin',exact:true}).click();

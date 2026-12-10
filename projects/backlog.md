@@ -38,10 +38,6 @@ Optional future physical specificity: if a more literal Mars surface-copying sce
 
 An approximate 200-decision campaign remains an inherited research ambition, not a minimum enforced by the engine or evidence about current stories. Assess actual decisions and experience under the [evaluation method](../docs/fun-and-evaluation.md).
 
-### Cookbook illustrated preparations
-
-For the next Cookbook art pass, show only intact cucumber before slicing (sheet 14) and intact mushrooms before chopping (79). Show the lid fitted on the filled fruit jar before it enters the bath (111). Depict the already-baked puff pastry split to receive its marzipan (122). Recheck the producing and consuming combinations after each change. The [illustrated audit](<../archive/2026.11.01 cookbook study/outcomes.md#illustrated-combination-audit>) links directly to each sheet.
-
 ## Format and tooling ideas
 
 - Detect incompatible saved progress after a manuscript changes at the same URL. Live-story reconciliation can retain consumed inputs required by revised recipes, so compatible pairs are offered from an already-blocked position and raise “This action would remove every continuation through the remaining story.” Distinguish this from a fresh-story lint failure and provide an explicit recovery path while preserving drafts and requiring the existing confirmation before discarding progress. Keep reversible live editing intact. [Anatomy diagnosis and user-confirmed restart recovery](anatomy/working-notes.md#prototype-saved-progress-mismatch-reported-after-the-rewrite).

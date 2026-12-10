@@ -176,7 +176,10 @@ Make a housing.
   await tile('Kit').dragTo(tile('Tool'));
   await checkContrast('dark');
   await page.locator('.viewport').evaluate(viewport => { viewport.scrollLeft = 0; });
-  await checkContrast('light');
+  await expect(canvas).not.toBeInViewport();
+  await page.keyboard.press('ArrowRight');
+  await expect(canvas).toBeInViewport();
+  await checkContrast('dark');
 });
 
 test('bug and red pencil remain visible during dragging and usable above overlapping items', async ({page}) => {

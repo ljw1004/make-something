@@ -29,6 +29,16 @@ test('mixed chapter positions are reconciled even with no new supplies; the late
   assert.deepEqual(result,arrivalLayout([old,recent],options),'deterministic arrival');
 });
 
+test('a shorter move above the oven yields to clear space farther inside the board',()=>{
+  const butter=tile('butter',250,132,{width:60,height:32,headroom:22});
+  const oven={x:180,y:94,width:205,height:112};
+  // Both spots fit. The image can move 70 up or 96 down, including its name.
+  const above=oven.y-butter.height,below=oven.y+oven.height+butter.headroom!;
+  assert(above-butter.headroom!>=options.bounds.y && butter.y-above<below-butter.y);
+  const {result}=layout([butter],{hotspots:[oven]});
+  assert.deepEqual(result.positions.get('butter'),{x:butter.x,y:below});
+});
+
 test('new supplies have reserved room above goals; recent items move minimally and old rectangles stay in the top two-thirds',()=>{
   const tiles=[tile('recent',40,640),tile('old',220,660,{fromChapter:1}),tile('new',0,0,{fresh:true,width:120,height:100})];
   const {result,placed}=layout(tiles);

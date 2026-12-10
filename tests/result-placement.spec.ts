@@ -168,7 +168,15 @@ test.describe('Cookbook on a notched phone', () => {
     expect(await item('Flatbread').boundingBox()).toEqual(flatbread);
   });
 
-  test('butter clears the bread oven with its name below the notch', async ({page}) => {
+  for (const display of ['native insets', 'iPhone preview'] as const) test(`butter clears the bread oven with ${display}`, async ({page}) => {
+    if (display === 'iPhone preview') {
+      const session = await page.context().newCDPSession(page);
+      await session.send('Emulation.setSafeAreaInsetsOverride', {insets:{}});
+      await page.evaluate(() => localStorage.setItem('make-something-device-preview-v1', 'iphone'));
+      await page.reload();
+      await expect(page.locator('html')).toHaveAttribute('data-device-preview', 'iphone');
+      expect(await page.locator('#app').evaluate(el => getComputedStyle(el).getPropertyValue('--safe-top').trim())).toBe('47px');
+    }
     await jumpToChapter(page, 'Dairy', true);
     await page.getByRole('button', {name:'Begin',exact:true}).click();
     const item = (name:string) => page.locator(`[data-item="name:${name}"]`);

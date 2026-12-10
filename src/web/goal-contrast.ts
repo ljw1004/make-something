@@ -9,33 +9,24 @@ interface SceneSample {
   destination: ImageRegion;
 }
 
-function sceneSamples(viewport: HTMLElement, panel: DOMRect, scale: number, margin: number): SceneSample[] {
-  const frame = layoutRect(viewport, scale);
-  const moving = viewport.classList.contains('chapter-motion');
-  const inset = moving
-    ? parseFloat(getComputedStyle(viewport).getPropertyValue('--chapter-motion-inset')) || 0 : 0;
-  const selector = moving
-    ? '.scene-panel.chapter-motion-panel > .scene-art' : '.scene-panel > .scene-art';
-  const samples: SceneSample[] = [];
-  for (const art of viewport.querySelectorAll<HTMLImageElement>(selector)) {
-    if (!art.complete || !art.naturalWidth) continue;
-    const scene = layoutRect(art.parentElement!, scale);
-    const left = Math.max(panel.left - margin, frame.left + inset, scene.left);
-    const top = Math.max(panel.top - margin, frame.top, scene.top);
-    const right = Math.min(panel.right + margin, frame.right - inset, scene.right);
-    const bottom = Math.min(panel.bottom + margin, frame.bottom, scene.bottom);
-    if (left >= right || top >= bottom) continue;
-    const image = layoutRect(art, scale);
-    const fit = Math.max(image.width / art.naturalWidth, image.height / art.naturalHeight);
-    // The scene uses a center/top crop, clipped to its own chapter frame.
-    const imageLeft = (image.left + image.right - art.naturalWidth * fit) / 2;
-    samples.push({
-      art,
-      source: [(left - imageLeft) / fit, (top - image.top) / fit, (right - left) / fit, (bottom - top) / fit],
-      destination: [left - panel.left + margin, top - panel.top + margin, right - left, bottom - top],
-    });
-  }
-  return samples;
+function sceneSample(canvas: HTMLCanvasElement, panel: DOMRect, scale: number, margin: number): SceneSample | undefined {
+  const art = canvas.closest('.scene-page')?.querySelector<HTMLImageElement>('.scene-art');
+  if (!art?.complete || !art.naturalWidth) return;
+  const scene = layoutRect(art.parentElement!, scale);
+  const left = Math.max(panel.left - margin, scene.left);
+  const top = Math.max(panel.top - margin, scene.top);
+  const right = Math.min(panel.right + margin, scene.right);
+  const bottom = Math.min(panel.bottom + margin, scene.bottom);
+  if (left >= right || top >= bottom) return;
+  const image = layoutRect(art, scale);
+  const fit = Math.max(image.width / art.naturalWidth, image.height / art.naturalHeight);
+  // The scene uses a center/top crop, clipped to its own chapter frame.
+  const imageLeft = (image.left + image.right - art.naturalWidth * fit) / 2;
+  return {
+    art,
+    source: [(left - imageLeft) / fit, (top - image.top) / fit, (right - left) / fit, (bottom - top) / fit],
+    destination: [left - panel.left + margin, top - panel.top + margin, right - left, bottom - top],
+  };
 }
 
 interface GoalFootprint {
@@ -128,8 +119,7 @@ export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
   let frame = 0;
   function refresh() {
     const canvas = surface.querySelector<HTMLCanvasElement>('.objective-backdrop');
-    const viewport = surface.querySelector<HTMLElement>('.viewport');
-    if (!canvas || !viewport || !painter) { previousCanvas = undefined; return; }
+    if (!canvas || !painter) { previousCanvas = undefined; return; }
     const scale = previewScale(surface);
     const panel = layoutRect(canvas, scale);
     if (!panel.width || !panel.height) return;
@@ -137,22 +127,21 @@ export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
     const margin = Math.max(1, Math.round(2.5 * resolution));
     const padding = margin / resolution;
     const width = Math.ceil(panel.width * resolution), height = Math.ceil(panel.height * resolution);
-    const scenes = sceneSamples(viewport, panel, scale, padding);
+    const scene = sceneSample(canvas, panel, scale, padding);
     const footprints = goalFootprints(canvas, scale, resolution, margin);
-    const signature = JSON.stringify([width, height, footprints, scenes.map(({art, source, destination}) =>
-      [art.currentSrc, ...source, ...destination].map(value => typeof value === 'number' ? Math.round(value * 4) / 4 : value))]);
+    const signature = JSON.stringify([width, height, footprints, scene?.art.currentSrc,
+      scene && [...scene.source, ...scene.destination].map(value => Math.round(value * 4) / 4)]);
     if (canvas === previousCanvas && signature === previousSample) return;
     previousCanvas = canvas; previousSample = signature;
     const output = canvas.getContext('2d');
     if (!output) return;
     try {
-      if (scenes.length) {
+      if (scene) {
         sample.width = width + margin * 2; sample.height = height + margin * 2;
         painter.fillStyle = '#000';
         painter.fillRect(0, 0, sample.width, sample.height);
-        for (const {art, source, destination: [left, top, drawnWidth, drawnHeight]} of scenes) {
-          painter.drawImage(art, ...source, left * resolution, top * resolution, drawnWidth * resolution, drawnHeight * resolution);
-        }
+        const [left, top, drawnWidth, drawnHeight] = scene.destination;
+        painter.drawImage(scene.art, ...scene.source, left * resolution, top * resolution, drawnWidth * resolution, drawnHeight * resolution);
         const pixels = painter.getImageData(0, 0, sample.width, sample.height);
         blurBackdrop(pixels, margin);
         const ink = tintBackdrop(pixels, footprints);

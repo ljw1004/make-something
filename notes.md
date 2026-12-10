@@ -2632,3 +2632,5 @@ After comparing both icons at playing size, the user selected the original ochre
 ## 9 December 2026 — Cookbook illustrated combination audit
 
 The reported cucumber slices in Home-made bread prompted a blind Sol 6.2 review of all 211 combinations at `27995a50`. The same cucumber sheet elicited both a precise visual diagnosis and an unqualified recipe endorsement. The [study outcome and illustrated sheets](<archive/2026.11.01 cookbook study/outcomes.md#illustrated-combination-audit>) record the findings and the seven knife follow-ups. The [icon guide](docs/icon-guide.md#audit-an-illustrated-combination-across-chapters) describes the reusable review.
+
+The user requested all four redraws. The [follow-up outcome](<archive/2026.11.01 cookbook study/outcomes.md#four-preparation-redraws>) records the revised illustrations and their fresh combination and standalone readings.

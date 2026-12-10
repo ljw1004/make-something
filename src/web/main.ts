@@ -512,7 +512,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const chapter = state.visited[index];
       const shift = (index - position) * distance;
       const offset = expectedScroll - index * width + shift;
-      for (const panel of viewport.querySelectorAll<HTMLElement>(`.scene-panel[data-chapter="${chapter}"], .chapter-panel[data-chapter="${chapter}"]`)) {
+      for (const panel of viewport.querySelectorAll<HTMLElement>(`.scene-page[data-chapter="${chapter}"], .chapter-panel[data-chapter="${chapter}"]`)) {
         panel.style.translate = `${offset}px`;
         panel.classList.add('chapter-motion-panel');
         if (carrying && panel.matches('.chapter-panel')) {
@@ -1257,12 +1257,16 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       'goals-height':`${Math.min(140,Math.max(66,geometry.height*.24))}px`,
     })) app.style.setProperty(`--${key}`,value);
   }
-  function worldHTML(scenes: {chapter: number; image?: string; content: string; label: string}[]) {
+  function worldHTML(scenes: {chapter: number; image?: string; content: string; label: string}[], chapterControls = '') {
     const frames = scenes.map(scene => ({...scene,geometry:imageGeometry(scene.image)}));
-    // Separate stacking contexts let the fixed goals sit between scenery and objects.
-    const scenery = frames.map(({chapter,image,geometry},position) => `<div class="scene-panel" data-chapter="${chapter}" style="${panelStyle(geometry,position)}">${image ? `<img class="scene-art" src="${escape(asset(image))}" alt="">` : ''}</div>`).join('');
+    // The page moves the fitted art and its unscaled controls together below all objects.
+    const scenery = frames.map(({chapter,image,geometry},position) => `
+      <div class="scene-page" data-chapter="${chapter}" style="left:${position * app.clientWidth}px;width:${app.clientWidth}px;--page-inset:${geometry.left}px">
+        <div class="scene-panel" data-chapter="${chapter}" style="${panelStyle(geometry,0)}">${image ? `<img class="scene-art" src="${escape(asset(image))}" alt="">` : ''}</div>
+        ${chapter === state.chapter ? chapterControls : ''}
+      </div>`).join('');
     const chapters = frames.map(({chapter,content,label,geometry},position) => `<section class="chapter-panel" data-chapter="${chapter}" style="${panelStyle(geometry,position)}" aria-label="${escape(label)}"><div class="chapter-items-frame"><div class="chapter-items">${content}</div></div></section>`).join('');
-    return `<div class="world" data-panel-width="${app.clientWidth}" style="width:${scenes.length*app.clientWidth}px;height:100%"><div class="scene-layer" aria-hidden="true">${scenery}</div><div class="board fixed-locations">${chapters}</div></div>`;
+    return `<div class="world" data-panel-width="${app.clientWidth}" style="width:${scenes.length*app.clientWidth}px;height:100%"><div class="scene-layer">${scenery}</div><div class="board fixed-locations">${chapters}</div></div>`;
   }
   function chapterHotspotRegion(chapter: number, id: string, element: HTMLElement) {
     const {bounds, scene} = boardGeometry(chapter);
@@ -1371,15 +1375,16 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const leaving=goalView?.phase==='leaving',showGoals=goalView?.phase==='goals'||leaving||state.completed;
     const gold=new Set<string>();for(const {goal:g,done} of goals)if(done)for(const c of g.conditions)if(matches(state.tokens[c.item.id],c.item)&&(!c.hotspot||state.tokens[c.item.id].hotspot===c.hotspot)){gold.add(c.item.id);if(c.hotspot)gold.add(c.hotspot);}
     frameControls(geometry);
+    const chapterControls = `${showGoals?`<div class="hud-stack location-hud ${leaving?'goals-leaving':''}" style="--goal-exit-duration:${goalPulseDuration}ms" ${leaving?'aria-hidden="true"':''}><button class="objective-overlay" ${leaving?'disabled':''} data-command="story" aria-label="Read this chapter"><canvas class="objective-backdrop" aria-hidden="true"></canvas><span class="objectives">${goals.map(({goal,done},index)=>`<span class="objective-line ${done?'done':''}" data-goal-row="${index}"><span class="goal-checkbox" aria-hidden="true">${done?'✓':''}</span><span class="goal-text">${escape(goal.text)}</span><span class="sr-only">${done?'Completed':'Not completed'}</span></span>`).join('')}${state.completed?'<span class="objective-line ending">The End</span>':''}</span></button></div>`:''}${goalView?.phase!=='goals'&&!state.completed?`<button class="chapter-next ${leaving?'entering':''}" data-command="advance" aria-label="Continue story"><span>→</span></button>`:''}`;
     reconcile(surface,`<div class="viewport">${worldHTML(state.visited.map((chapter,position)=>{
       const geometry=boardGeometry(chapter);
       return {chapter,image:background(story,chapter),label:`${story.title} scene ${position+1}`,content:`${presentHotspots(story,state,chapter).map(id=>fixedHTML(chapter,id)).join('')}${availableTokens(state).filter(t=>t.chapter===chapter&&!isFixed(story,t)).map(t=>{
         const item=story.items[t.id],appearance=itemPresentation(story,state.chapter,t.id,state),applicable=browserReadings(story,state,t.id).some(reading=>reading.encyclopedia.trim()),selected=tile(t.id)?.classList.contains('reading-selected'),visual=itemArtwork.visual(item,t.slots,name,asset,geometry,appearance.icon);
         return `<button class="thing ${visual.className} ${creationLabels.has(t.id)?'newly-created':''} ${selected?'reading-selected pressed':''} ${chapter===state.chapter&&gold.has(t.id)?'goal-met':''}" data-item="${escape(t.id)}" style="left:${t.x}px;top:${t.y}px;z-index:${3+itemOrder.indexOf(t.id)};${visual.style}" aria-label="${escape(name(t.id))}">${visual.html}${applicable?'<span class="reading-indicator" aria-hidden="true">' + openBook + '</span>':''}</button>`;
       }).join('')}${chapter===state.chapter&&state.arrivalDivider&&state.newItems.length?`<div class="arrival-divider" style="top:${Math.max(65,Math.min(...state.newItems.map(id=>state.tokens[id]?.y??844))-18)}px"><span>new items</span></div>`:''}`};
-    }))}</div>${showGoals?`<div class="hud-stack location-hud ${leaving?'goals-leaving':''}" style="--goal-exit-duration:${goalPulseDuration}ms" ${leaving?'aria-hidden="true"':''}><button class="objective-overlay" ${leaving?'disabled':''} data-command="story" aria-label="Read this chapter"><canvas class="objective-backdrop" aria-hidden="true"></canvas><span class="objectives">${goals.map(({goal,done},index)=>`<span class="objective-line ${done?'done':''}" data-goal-row="${index}"><span class="goal-checkbox" aria-hidden="true">${done?'✓':''}</span><span class="goal-text">${escape(goal.text)}</span><span class="sr-only">${done?'Completed':'Not completed'}</span></span>`).join('')}${state.completed?'<span class="objective-line ending">The End</span>':''}</span></button></div>`:''}${goalView?.phase!=='goals'&&!state.completed?`<button class="chapter-next ${leaving?'entering':''}" data-command="advance" aria-label="Continue story"><span>→</span></button>`:''}`);
+    }), chapterControls)}</div>`);
     const viewport=app.querySelector<HTMLElement>('.viewport')!;viewport.onscroll=()=>{if(chapterSlide||boardPress||Number(app.querySelector<HTMLElement>('.world')?.dataset.panelWidth)!==app.clientWidth)return;scheduleTutorialUpdate();if(viewport.scrollLeft!==expectedScroll){expectedScroll=viewport.scrollLeft;rememberInteraction();save();}}
-    // Measure the destination panel against the fixed HUD at its settled offset.
+    // Measure the destination panel with its goals at its settled offset.
     // animateChapterSlide restores the starting offset in the same task, before paint.
     if (arrival) scrollToCurrentChapter();
     else if (chapterSlide) positionChapterMotion(chapterSlide.position);

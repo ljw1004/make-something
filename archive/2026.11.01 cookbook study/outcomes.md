@@ -17,7 +17,13 @@ Seven fresh reviewers repeated the knife cases with enlarged **Before** and **Af
 
 Some apparent cuts serve a different purpose. The [hollow choux bun](2026.12.09-combination-sheets.pdf#page=149) exposes an empty cavity that the next ingredient visibly fills. That cut face helps explain the action. The [ice-cream cake](2026.12.09-combination-sheets.pdf#page=191) has a missing wedge and loose crumbs just before meringue covers a whole dome. That serving pose is more ambiguous. Treat it as an editorial judgment alongside the literal whole-to-slices case.
 
-This pass reviewed illustrated sequences. A “yes” often came with a cooking explanation and no observation about either icon. The pilot and repeat demonstrate both the value and the limits of the single question. Findings for future artwork work are tracked in the [editorial backlog](../../projects/backlog.md#cookbook-illustrated-preparations).
+This pass reviewed illustrated sequences. A “yes” often came with a cooking explanation and no observation about either icon. The pilot and repeat demonstrate both the value and the limits of the single question.
+
+### Four preparation redraws
+
+On 9 December 2026 the four flagged illustrations were replaced. The cucumber and both mushrooms are intact. The filled jar enters the bath with its lid fitted; its pale angular apple wedges distinguish it from the softer golden contents of the processed jar. The baked pastry square now has two flaky halves with a smooth marzipan layer visible along both open sides. The [production record](rework-art/2026.12.09-illustrated-preparations/README.md) shows the replacements and preserves their prompts and sources. The audit PDF shows the earlier artwork.
+
+Five fresh Sol 6.2 reviewers saw the two knife recipes, jar filling, jar processing and pastry assembly with the revised icons at game size. Each found the combination plausible. The pastry reader qualified its answer on whether the square had been split. A separate reader viewing the standalone illustration described two slabs of flaky pastry sandwiching a thick pale filling. Cookbook lint reported zero errors and 15 author-review warnings on the working manuscript.
 
 ## Design examples and study retirement
 

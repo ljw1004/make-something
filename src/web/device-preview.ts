@@ -4,12 +4,19 @@ import {standaloneDisplay} from './home-screen.ts';
 export const previewDevices = [
   {id:'auto', label:'Auto', width:0, height:0},
   {id:'iphone', label:'iPhone 13 Pro', width:390, height:844},
-  {id:'ipad-portrait', label:'iPad portrait', width:1024, height:1366},
-  {id:'ipad-landscape', label:'iPad landscape', width:1366, height:1024},
+  {id:'iphone-17-pro', label:'iPhone 17 Pro', width:402, height:874},
+  {id:'ipad-a16-portrait', label:'iPad (A16) portrait', width:820, height:1180},
+  {id:'ipad-a16-landscape', label:'iPad (A16) landscape', width:1180, height:820},
+  {id:'ipad-m5-portrait', label:'iPad Pro 13″ (M5) portrait', width:1032, height:1376},
+  {id:'ipad-m5-landscape', label:'iPad Pro 13″ (M5) landscape', width:1376, height:1032},
 ] as const;
 const key = 'make-something-device-preview-v1';
 const root = document.documentElement;
-const deviceFor = (id: string | null) => previewDevices.find(device => device.id === id) ?? previewDevices[0];
+function deviceFor(id: string | null) {
+  if (id === 'ipad-portrait') id = 'ipad-m5-portrait';
+  if (id === 'ipad-landscape') id = 'ipad-m5-landscape';
+  return previewDevices.find(device => device.id === id) ?? previewDevices[0];
+}
 export let selectedDevice = deviceFor(null);
 
 function apply() {

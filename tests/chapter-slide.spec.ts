@@ -223,9 +223,11 @@ test('a left swipe advances a ready chapter and shows its pinned intro, while vi
     await swipe(120,280);
     await expect.poll(async () => (await view(page)).left).toBe(0);
     await expect(dialog).toHaveCount(0);
+    await expect(page.locator('.chapter-next')).not.toBeInViewport();
     await swipe(280,120);
     await expect.poll(async () => (await view(page)).left).toBe(390);
     await expect(dialog).toHaveCount(0);
+    await expect(page.locator('.chapter-next')).toBeInViewport();
   } finally { await context.close(); }
 });
 
@@ -269,7 +271,7 @@ test('chapter drags complete at 65 CSS pixels and flicks can travel less', async
   expect(await view(page)).toMatchObject({left:2000,panels:3});
 });
 
-test('wide chapter swipes move adjacent artwork and keep the goals visible', async ({page}) => {
+test('wide chapter swipes carry the goals away and back with their artwork', async ({page}) => {
   await page.setViewportSize({width:1200,height:844});
   const source = manuscript.replace('- Have B -- B\n**Items**\n- B',
     '- Finish -- Result\n**Items**\n- B\n- C\n**Combinations**\n- B + C -> Result');
@@ -278,7 +280,7 @@ test('wide chapter swipes move adjacent artwork and keep the goals visible', asy
   await page.getByRole('button',{name:'Begin',exact:true}).click();
   await expect.poll(async () => (await view(page)).left).toBe(1200);
   const goals = page.locator('.location-hud');
-  const goalPosition = await goals.boundingBox();
+  const goalPosition = (await goals.boundingBox())!;
 
   await page.mouse.move(480,90);
   await page.mouse.down();
@@ -289,12 +291,19 @@ test('wide chapter swipes move adjacent artwork and keep the goals visible', asy
   expect(earlier.x + earlier.width).toBeCloseTo(600, 1);
   expect(later.x).toBeCloseTo(earlier.x + earlier.width, 1);
   await expect(page.locator('.viewport')).toHaveCSS('clip-path', 'inset(0px 405px)');
-  expect(await goals.boundingBox()).toEqual(goalPosition);
+  expect((await goals.boundingBox())!.x).toBeCloseTo(goalPosition.x + 195, 1);
   await page.mouse.up();
-  expect(await goals.evaluate(node => ({
-    sliding: node.closest('.game-surface')!.classList.contains('chapter-sliding'),
-    visibility: getComputedStyle(node).visibility,
-  }))).toEqual({sliding:true, visibility:'visible'});
-  await expect.poll(async () => (await view(page)).left).toBe(0);
-  await expect(page.locator('.viewport')).not.toHaveClass(/chapter-motion/);
+  await expect.poll(async () => (await view(page)).sliding).toBe(false);
+  expect((await view(page)).left).toBe(0);
+  await expect(goals).not.toBeInViewport();
+
+  await page.mouse.move(675,90);
+  await page.mouse.down();
+  await page.mouse.move(480,90,{steps:5});
+  expect((await goals.boundingBox())!.x).toBeCloseTo(goalPosition.x + 195, 1);
+  await page.mouse.up();
+  await expect.poll(async () => (await view(page)).sliding).toBe(false);
+  expect(await goals.boundingBox()).toEqual(goalPosition);
+  await goals.getByRole('button').click();
+  await expect(page.getByRole('dialog')).toContainText('Second introduction.');
 });
