@@ -7,14 +7,14 @@ The table covers 109 of the 110 source entries. The elementary prefix *non-* was
 
 | Source entry | Introduction | Popup examples | Required gameplay words |
 | --- | ---: | --- | --- |
-| a-, an- | 34 | **atypical**, **apathetic**, **apathy** | **atypical** (34), **apathy** (37) |
+| a-, an- | 34 | **atypical**, **apathetic**, anonymous | **atypical** (34), **apathy** (37) |
 | ab- | 1 | **abnormal**, abduct, **abstain** | **abnormal** (1), **absolve** (2), abduct (10), **abrupt** (10), **abstain** (39) |
-| ambi- | 22 | ambidextrous, **ambivalent**, ambivert | ambidextrous (22), **ambivalent** (23), ambivert (23) |
-| anti- | 31 | antifreeze, **antagonist**, **antidote** | antifreeze (31), **antidote** (32) |
+| ambi- | 22 | ambidextrous, **ambivalent**, **ambiguous** | ambidextrous (22), **ambivalent** (23), ambivert (23) |
+| anti- | 31 | antifreeze, **antagonist**, antithesis | antifreeze (31), **antidote** (32) |
 | auto- | 22 | autopilot, autobiography, autograph | autopilot (22), autobiography (40) |
-| bene- | 33 | benefactor, **benevolent**, **benefit** | benefactor (33), **benefit** (35), **benevolent** (35) |
-| bi- | 8 | bilingual, bicycle, bisect | bilingual (8), bisect (12) |
-| circum- | 25 | **circumvent**, **circumspect**, circumnavigate | **circumvent** (25), circumnavigate (29), **circumspect** (29) |
+| bene- | 33 | benefactor, **benevolent**, benediction | benefactor (33), **benefit** (35), **benevolent** (35) |
+| bi- | 8 | bilingual, bicycle, biennial | bilingual (8), bisect (12) |
+| circum- | 25 | **circumvent**, circumference, circumnavigate | **circumvent** (25), circumnavigate (29), **circumspect** (29) |
 | co-, com-, con- | 13 | coauthor, **coherent**, **concord** | coauthor (13), **concede** (14), conduct (14), **compel** (16), **condescend** (23), convene (23), confident (31) |
 | contra-, counter- | 31 | counterweight, **counterfeit**, **contradict** | counterweight (31), **contradict** (35) |
 | de- | 7 | defrost, **deplete**, **debunk** | defrost (7), **debunk** (8), **decipher** (8), **deviate** (8), **condescend** (23) |
@@ -38,15 +38,15 @@ The table covers 109 of the 110 source entries. The elementary prefix *non-* was
 | mis- | 33 | misspell, misnomer, misjudge | misspell (33), misnomer (39) |
 | mono- | 19 | monotone, monotonous, monochrome | monotone (19), monochrome (28) |
 | multi- | 19 | multitask, multicolor, multilingual | multitask (19) |
-| omni- | 19 | omnipresent, omnivore, omniscient | omnipresent (19), omniscient (20), omnivore (20) |
+| omni- | 19 | omnipresent, omnivore, omnidirectional | omnipresent (19), omniscient (20), omnivore (20) |
 | pan- | 37 | panorama, panoramic, pantheon | panorama (37) |
 | post- | 1 | postpone, postseason, postgame | postpone (1), postscript (17) |
 | pre- | 1 | preheat, predict, precaution | preheat (1), predict (9) |
 | pro- | 13 | promote, **proficient**, proceed | promote (13), **proficient** (15), project (15) |
 | re- | 5 | rewind, **replenish**, reconsider | rewind (5), recede (13), remit (13), **replenish** (13), revoke (13), repulse (16), retract (18), revise (18), revive (18), reflect (39), renovate (39), retain (39) |
-| semi- | 8 | semicircle, semifinal, semisweet | semicircle (8), semifinal (9) |
+| semi- | 8 | semicircle, semiconscious, semisweet | semicircle (8), semifinal (9) |
 | sub- | 18 | subzero, **submissive**, subscript | subzero (18), submarine (26), subscript (26), subterranean (26) |
-| super- | 18 | supervise, superhuman, **superfluous** | supervise (18), **superfluous** (19) |
+| super- | 18 | supervise, superhuman, **superficial** | supervise (18), **superfluous** (19) |
 | trans- | 11 | transplant, **transient**, transport | transplant (11), **transient** (12), transport (12), transmit (13), transcript (17) |
 | un- | 5 | unwind, **unprecedented**, **unyielding** | unwind (5), **unfounded** (6), **unyielding** (6) |
 | uni- | 37 | **uniform**, **unanimous**, unicycle | **uniform** (37) |
@@ -61,55 +61,55 @@ The table covers 109 of the 110 source entries. The elementary prefix *non-* was
 | aud | 17 | **audible**, audience, auditory | **audible** (17), auditory (19), inaudible (21) |
 | bell | 32 | **belligerent**, antebellum, rebellion | **belligerent** (32), bellicose (33) |
 | bibli | 15 | bibliomania, bibliography, bibliophile | bibliomania (15), bibliography (17), bibliophile (36) |
-| bio | 16 | biology, biosphere, biography | biology (16), biography (17), autobiography (40) |
-| cap, capt | 36 | **captivate**, capture, capacity | **captivate** (36), capacity (38) |
+| bio | 16 | biology, biosphere, biodegradable | biology (16), biography (17), autobiography (40) |
+| cap, capt | 36 | **captivate**, capture, capacious | **captivate** (36), capacity (38) |
 | carn | 20 | carnivore, carnal, incarnate | carnivore (20) |
-| ced, cess | 13 | recede, **concede**, **unprecedented** | recede (13), **concede** (14) |
-| chrom | 27 | chromatic, polychrome, monochrome | chromatic (27), monochrome (28), polychrome (28) |
-| chron | 29 | **chronic**, chronicle, chronology | **chronic** (29), chronology (31) |
-| cred | 9 | **credible**, **discredit**, credence | **credible** (9), **discredit** (10), credence (11) |
+| ced, cess | 13 | recede, cession, **unprecedented** | recede (13), **concede** (14) |
+| chrom | 27 | chromatic, achromatic, monochrome | chromatic (27), monochrome (28), polychrome (28) |
+| chron | 29 | **chronic**, chronicle, synchronize | **chronic** (29), chronology (31) |
+| cred | 9 | **credible**, **discredit**, credulous | **credible** (9), **discredit** (10), credence (11) |
 | dent | 20 | dentist, dental, denture | dentist (20) |
 | derm | 20 | dermal, dermatology, epidermis | dermal (20), hypodermic (30) |
 | dict | 9 | predict, **contradict**, **abdicate** | predict (9), **diction** (11), **contradict** (35) |
-| duc, duct | 10 | abduct, ductile, conduct | abduct (10), conduct (14), ductile (14) |
+| duc, duct | 10 | abduct, ductile, aqueduct | abduct (10), conduct (14), ductile (14) |
 | ego | 22 | egocentric, egoism, egoist | egocentric (22), egoism (34) |
-| fid | 30 | fidelity, confide, confident | fidelity (30), confident (31) |
+| fid | 30 | fidelity, confide, diffident | fidelity (30), confident (31) |
 | flect, flex | 36 | flexible, deflect, reflect | flexible (36), reflect (39) |
 | gen | 35 | generate, **genuine**, genesis | generate (35), heterogeneous (40), homogeneous (40) |
 | graph, gram | 15 | graphite, biography, autograph | graphite (15), bibliography (17), biography (17), autobiography (40) |
-| ject | 14 | eject, projectile, project | eject (14), inject (15), project (15) |
-| loqu, locu | 34 | **loquacious**, **eloquent**, interlocutor | **loquacious** (34), interlocutor (37) |
+| ject | 14 | eject, projectile, trajectory | eject (14), inject (15), project (15) |
+| loqu, locu | 34 | **loquacious**, **eloquent**, elocution | **loquacious** (34), interlocutor (37) |
 | luc, lum | 27 | **lucid**, luminary, translucent | **lucid** (27), illuminate (30) |
-| magn | 38 | magnify, magnitude, magnanimous | magnify (38), magnanimous (40), magnitude (40) |
+| magn | 38 | magnify, magnitude, magnificent | magnify (38), magnanimous (40), magnitude (40) |
 | man | 23 | manuscript, manufacture, manicure | manuscript (23), manual (27) |
 | mar | 24 | marine, mariner, submarine | marine (24), submarine (26) |
 | max | 38 | maximum, maximize, maximal | maximum (38) |
 | mit, miss | 10 | missive, **submissive**, transmit | missive (10), remit (13), transmit (13) |
-| mort | 39 | mortal, mortality, immortal | mortal (39), immortal (40) |
-| nom, nomin | 34 | nominate, nominal, misnomer | nominate (34), misnomer (39) |
-| nov | 35 | **novice**, **innovative**, renovate | **novice** (35), renovate (39) |
-| numer | 38 | numerous, enumerate, numeral | numerous (38), numeral (39) |
-| oct | 8 | octagon, octopus, octet | octagon (8), octopus (9) |
+| mort | 39 | mortal, mortality, postmortem | mortal (39), immortal (40) |
+| nom, nomin | 34 | nominate, nominal, nomenclature | nominate (34), misnomer (39) |
+| nov | 35 | **novice**, **innovative**, novel | **novice** (35), renovate (39) |
+| numer | 38 | numerous, enumerate, numerator | numerous (38), numeral (39) |
+| oct | 8 | octagon, octogenarian, octet | octagon (8), octopus (9) |
 | pac | 32 | **pacify**, pacifier, pacifist | **pacify** (32), pacific (33), pacifism (34) |
-| path | 21 | sympathy, **apathetic**, **apathy** | sympathy (21), **apathy** (37) |
+| path | 21 | sympathy, **apathetic**, empathy | sympathy (21), **apathy** (37) |
 | ped | 23 | pedal, **impede**, pedestrian | pedal (23), **impede** (24) |
-| pel, puls | 14 | pulsate, **compel**, repulse | pulsate (14), **compel** (16), repulse (16) |
-| phil | 32 | philanthropy, philosophy, bibliophile | philanthropy (32), bibliophile (36) |
-| phob | 21 | **xenophobia**, arachnophobia, claustrophobia | **xenophobia** (21), arachnophobia (25), claustrophobia (25) |
+| pel, puls | 14 | pulsate, **compel**, propulsion | pulsate (14), **compel** (16), repulse (16) |
+| phil | 32 | philanthropy, philosophy, audiophile | philanthropy (32), bibliophile (36) |
+| phob | 21 | **xenophobia**, acrophobia, claustrophobia | **xenophobia** (21), arachnophobia (25), claustrophobia (25) |
 | port | 10 | portable, porter, export | portable (10), export (12), transport (12) |
-| rupt | 7 | rupture, **abrupt**, disrupt | rupture (7), **abrupt** (10), disrupt (10) |
+| rupt | 7 | rupture, **abrupt**, erupt | rupture (7), **abrupt** (10), disrupt (10) |
 | scend, scent | 18 | ascend, **condescend**, ascent | ascend (18), **condescend** (23) |
 | scrib, script | 15 | inscribe, manuscript, transcript | inscribe (15), postscript (17), transcript (17), manuscript (23), subscript (26) |
 | sect | 7 | dissect, sector, bisect | dissect (7), bisect (12), intersect (27) |
 | spec, spect | 27 | spectator, **conspicuous**, **circumspect** | spectator (27), **circumspect** (29), inspect (29) |
 | tact, tang | 17 | **tangible**, **intact**, tactile | **tangible** (17), **intact** (21), intangible (21) |
 | ten, tain | 36 | **tenacious**, **abstain**, retain | **tenacious** (36), **abstain** (39), retain (39) |
-| terr | 24 | terrain, terrarium, subterranean | terrain (24), subterranean (26) |
+| terr | 24 | terrain, terrarium, terrestrial | terrain (24), subterranean (26) |
 | tract | 14 | tractor, attract, extract | tractor (14), retract (18), distract (22) |
 | ven, vent | 23 | convene, **circumvent**, intervene | convene (23), advent (25), **circumvent** (25), intervene (25) |
 | ver | 30 | verify, **veracity**, verdict | verify (30), **veracity** (38) |
 | vid, vis | 17 | visible, evident, visual | visible (17), supervise (18), revise (18) |
-| viv, vit | 16 | **vivid**, revive, vital | **vivid** (16), revive (18), vital (20) |
+| viv, vit | 16 | **vivid**, vivacious, vital | **vivid** (16), revive (18), vital (20) |
 | voc, vok | 9 | vocal, **advocate**, vocation | vocal (9), **advocate** (12), revoke (13) |
 | zo | 16 | zoology, zooplankton, zoologist | zoology (16) |
 
@@ -122,10 +122,10 @@ The table covers 109 of the 110 source entries. The elementary prefix *non-* was
 | -ify, -ize | 6 | **rectify**, **amplify**, **scrutinize** | **rectify** (6), **amplify** (7), verify (30), **pacify** (32), magnify (38) |
 | -ism | 30 | optimism, skepticism, realism | optimism (30), egoism (34), pacifism (34) |
 | -ist | 6 | soloist, **antagonist**, novelist | soloist (6), dentist (20) |
-| -ity | 3 | **brevity**, **clarity**, **veracity** | **brevity** (3), **adversity** (4), **clarity** (4), fidelity (30), **animosity** (38), capacity (38), **veracity** (38) |
-| -less | 2 | **hapless**, **listless**, **relentless** | **hapless** (2), **listless** (3), **relentless** (3) |
+| -ity | 3 | **brevity**, scarcity, **veracity** | **brevity** (3), **adversity** (4), **clarity** (4), fidelity (30), **animosity** (38), capacity (38), **veracity** (38) |
+| -less | 2 | **hapless**, **listless**, ruthless | **hapless** (2), **listless** (3), **relentless** (3) |
 | -ous, -ious | 4 | **perilous**, **momentous**, **laborious** | **perilous** (4), **momentous** (5), **ominous** (5), **zealous** (5), ambidextrous (22), amorous (22), **loquacious** (34), **tenacious** (36), numerous (38), magnanimous (40) |
-| -tion, -sion | 6 | elation, **diction**, **compilation** | elation (6), **compilation** (7), **diction** (11) |
+| -tion, -sion | 6 | elation, **diction**, translation | elation (6), **compilation** (7), **diction** (11) |
 
 ## Chapter sequence
 

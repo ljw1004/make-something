@@ -254,7 +254,7 @@ background: ![Two friends with matching bracelets meet palms at a train window.]
   From Old English *lēas*, “without.”
   • *hapless*, without **hap**, an old word for luck
   • *listless*, lacking energy or interest
-  • *relentless*, continuing without easing up
+  • *ruthless*, showing no pity (**ruth** once meant “pity”)
 
 - `part-ab` ab-
 
@@ -312,7 +312,7 @@ background: ![Two friends with matching bracelets meet palms at a train window.]
   **-less** from Old English *lēas*, “without”
   • *hapless*, without **hap**, an old word for luck
   • *listless*, lacking energy or interest
-  • *relentless*, continuing without easing up
+  • *ruthless*, showing no pity (**ruth** once meant “pity”)
 
   ---
 
@@ -439,7 +439,7 @@ background: ![A four-word phone message lies beside a page of crossed-out apolog
   From Old English *lēas*, “without.”
   • *hapless*, without **hap**, an old word for luck
   • *listless*, lacking energy or interest
-  • *relentless*, continuing without easing up
+  • *ruthless*, showing no pity (**ruth** once meant “pity”)
 
 - `part-brev` brev
 
@@ -460,7 +460,7 @@ background: ![A four-word phone message lies beside a page of crossed-out apolog
 
   From Latin *-itas*, “state or quality.”
   • *brevity*, shortness — think of a *brief* reply
-  • *clarity*, the quality of being easy to understand
+  • *scarcity*, the condition of being in short supply
   • *veracity*, the quality of telling the truth
 
 - `part-relent` relent
@@ -513,7 +513,7 @@ background: ![A four-word phone message lies beside a page of crossed-out apolog
 
   **-ity** from Latin *-itas*, “state or quality”
   • *brevity*, shortness — think of a *brief* reply
-  • *clarity*, the quality of being easy to understand
+  • *scarcity*, the condition of being in short supply
   • *veracity*, the quality of telling the truth
 
   ---
@@ -647,7 +647,7 @@ background: ![An open book shows a climber reaching across a crumbling ice bridg
 
   From Latin *-itas*, “state or quality.”
   • *brevity*, shortness — think of a *brief* reply
-  • *clarity*, the quality of being easy to understand
+  • *scarcity*, the condition of being in short supply
   • *veracity*, the quality of telling the truth
 
 - `part-vulner` vulner
@@ -1135,7 +1135,7 @@ background: ![One friend lifts the other as they spot their names on the cast li
   From Latin *-tio*, “an act or its result.” The ending in *diction* is **-ion**, joined to **dict**. Related forms include **-tion** and **-sion**.
   • *elation*, a feeling of great joy
   • *diction*, choice of words
-  • *compilation*, a collection assembled from several sources
+  • *translation*, putting words into another language, or the text that results
 
 - `part-founded` founded
 
@@ -1204,7 +1204,7 @@ background: ![One friend lifts the other as they spot their names on the cast li
   **-tion / -sion** from Latin *-tio*, “an act or its result.” The ending in *diction* is **-ion**, joined to **dict**.
   • *elation*, a feeling of great joy
   • *diction*, choice of words
-  • *compilation*, a collection assembled from several sources
+  • *translation*, putting words into another language, or the text that results
 
   ---
 
@@ -1337,7 +1337,7 @@ background: ![Two hands fit a broken skateboard together across a split dragon d
   From Latin *rumpere*, *ruptus*, “break.”
   • *rupture*, a tear or break in something that held together
   • *abrupt*, sudden or unexpectedly brief
-  • *disrupt*, interrupt the normal course of an event
+  • *erupt*, burst out, as lava does from a volcano
 
 - `part-ure` -ure
 
@@ -1370,7 +1370,7 @@ background: ![Two hands fit a broken skateboard together across a split dragon d
   From Latin *-tio*, “an act or its result.” The ending in *diction* is **-ion**, joined to **dict**. Related forms include **-tion** and **-sion**.
   • *elation*, a feeling of great joy
   • *diction*, choice of words
-  • *compilation*, a collection assembled from several sources
+  • *translation*, putting words into another language, or the text that results
 
 - `part-dis` dis-
 
@@ -1443,7 +1443,7 @@ background: ![Two hands fit a broken skateboard together across a split dragon d
   **rupt** from Latin *rumpere*, *ruptus*, “break”
   • *rupture*, a tear or break in something that held together
   • *abrupt*, sudden or unexpectedly brief
-  • *disrupt*, interrupt the normal course of an event
+  • *erupt*, burst out, as lava does from a volcano
 
   ---
 
@@ -1600,7 +1600,7 @@ background: ![A grandmother’s cooking video carries the same caption in Spanis
   From Latin *bis*, “two or twice.”
   • *bilingual*, able to use two languages
   • *bicycle*, a pedal-powered vehicle with two wheels
-  • *bisect*, cut into two equal parts
+  • *biennial*, happening once every two years
 
 - `part-lingual` lingual
 
@@ -1643,7 +1643,7 @@ background: ![A grandmother’s cooking video carries the same caption in Spanis
 
   From Latin *semi-*, “half or partly.”
   • *semicircle*, half of a round disk or its outline
-  • *semifinal*, a contest that decides who advances to the final
+  • *semiconscious*, only partly awake or aware
   • *semisweet*, moderately sweet
 
 - `part-circle` circle
@@ -1676,7 +1676,7 @@ background: ![A grandmother’s cooking video carries the same caption in Spanis
 
   From Greek *oktō* and Latin *octo*, “eight.” Related forms include **oct** and **octo**.
   • *octagon*, a flat figure with eight sides
-  • *octopus*, a sea animal with eight arms
+  • *octogenarian*, someone in their eighties
   • *octet*, a group of eight, often performers
 
 - `part-gon` gon
@@ -1706,7 +1706,7 @@ background: ![A grandmother’s cooking video carries the same caption in Spanis
   **bi-** from Latin *bis*, “two or twice”
   • *bilingual*, able to use two languages
   • *bicycle*, a pedal-powered vehicle with two wheels
-  • *bisect*, cut into two equal parts
+  • *biennial*, happening once every two years
 
   ---
 
@@ -1738,7 +1738,7 @@ background: ![A grandmother’s cooking video carries the same caption in Spanis
 
   **semi-** from Latin *semi-*, “half or partly”
   • *semicircle*, half of a round disk or its outline
-  • *semifinal*, a contest that decides who advances to the final
+  • *semiconscious*, only partly awake or aware
   • *semisweet*, moderately sweet
 
   ---
@@ -1767,7 +1767,7 @@ background: ![A grandmother’s cooking video carries the same caption in Spanis
 
   **oct / octo** from Greek *oktō* and Latin *octo*, “eight”
   • *octagon*, a flat figure with eight sides
-  • *octopus*, a sea animal with eight arms
+  • *octogenarian*, someone in their eighties
   • *octet*, a group of eight, often performers
 
   ---
@@ -1878,7 +1878,7 @@ background: ![Rain falls on distant hills as a girl opens her umbrella on dry gr
 
   From Latin *semi-*, “half or partly.”
   • *semicircle*, half of a round disk or its outline
-  • *semifinal*, a contest that decides who advances to the final
+  • *semiconscious*, only partly awake or aware
   • *semisweet*, moderately sweet
 
 - `part-final` final
@@ -1901,7 +1901,7 @@ background: ![Rain falls on distant hills as a girl opens her umbrella on dry gr
   From Latin *credere*, “believe or trust.”
   • *credible*, believable or worthy of trust
   • *discredit*, cause someone or something to lose trust or respect
-  • *credence*, belief given to a claim or witness
+  • *credulous*, too ready to believe what someone says
 
 - `part-octo` octo
 
@@ -1911,7 +1911,7 @@ background: ![Rain falls on distant hills as a girl opens her umbrella on dry gr
 
   From Greek *oktō* and Latin *octo*, “eight.” The same family includes **oct**.
   • *octagon*, a flat figure with eight sides
-  • *octopus*, a sea animal with eight arms
+  • *octogenarian*, someone in their eighties
   • *octet*, a group of eight, often performers
 
 - `part-pus` pus
@@ -1981,7 +1981,7 @@ background: ![Rain falls on distant hills as a girl opens her umbrella on dry gr
   **cred** from Latin *credere*, “believe or trust”
   • *credible*, believable or worthy of trust
   • *discredit*, cause someone or something to lose trust or respect
-  • *credence*, belief given to a claim or witness
+  • *credulous*, too ready to believe what someone says
 
   ---
 
@@ -2140,7 +2140,7 @@ background: ![A folded heart peeks out of a locker while its sender looks back.]
   From Latin *ducere*, *ductus*, “lead or draw.” The same family includes **duc**.
   • *abduct*, lead someone away by force
   • *ductile*, able to be drawn into wire without breaking
-  • *conduct*, lead musicians through a performance
+  • *aqueduct*, a channel that carries water from one place to another
 
 - `part-rupt` rupt
 
@@ -2151,7 +2151,7 @@ background: ![A folded heart peeks out of a locker while its sender looks back.]
   From Latin *rumpere*, *ruptus*, “break.”
   • *rupture*, a tear or break in something that held together
   • *abrupt*, sudden or unexpectedly brief
-  • *disrupt*, interrupt the normal course of an event
+  • *erupt*, burst out, as lava does from a volcano
 
 - `intro-port` port
 
@@ -2213,7 +2213,7 @@ background: ![A folded heart peeks out of a locker while its sender looks back.]
   **duc / duct** from Latin *ducere*, *ductus*, “lead or draw”
   • *abduct*, lead someone away by force
   • *ductile*, able to be drawn into wire without breaking
-  • *conduct*, lead musicians through a performance
+  • *aqueduct*, a channel that carries water from one place to another
 
   ---
 
@@ -2475,7 +2475,7 @@ background: ![A diver’s breath hangs in the air at the edge of the board.](ass
   From Latin *-tio*, “an act or its result.” The ending in *diction* is **-ion**, joined to **dict**. Related forms include **-tion** and **-sion**.
   • *elation*, a feeling of great joy
   • *diction*, choice of words
-  • *compilation*, a collection assembled from several sources
+  • *translation*, putting words into another language, or the text that results
 
 - `intro-ex` ex-
 
@@ -2508,7 +2508,7 @@ background: ![A diver’s breath hangs in the air at the edge of the board.](ass
   From Latin *credere*, “believe or trust.”
   • *credible*, believable or worthy of trust
   • *discredit*, cause someone or something to lose trust or respect
-  • *credence*, belief given to a claim or witness
+  • *credulous*, too ready to believe what someone says
 
 - `part-ence` -ence
 
@@ -2754,7 +2754,7 @@ background: ![A student referee crouches to check a friend’s cleat print again
   From Latin *bis*, “two or twice.”
   • *bilingual*, able to use two languages
   • *bicycle*, a pedal-powered vehicle with two wheels
-  • *bisect*, cut into two equal parts
+  • *biennial*, happening once every two years
 
 - `part-sect` sect
 
@@ -3098,7 +3098,7 @@ background: ![Two friends draw facing pages of a haunted-house comic.](assets/13
 
   From Latin *cedere*, *cessus*, “go or yield.” Related forms include **ced** and **cess**.
   • *recede*, move back or grow more distant
-  • *concede*, give up a point
+  • *cession*, the act of giving up land or rights to someone else
   • *unprecedented*, without any earlier example to go by
 
 - `part-mit` mit
@@ -3178,7 +3178,7 @@ background: ![Two friends draw facing pages of a haunted-house comic.](assets/13
 
   **ced / cess** from Latin *cedere*, *cessus*, “go or yield”
   • *recede*, move back or grow more distant
-  • *concede*, give up a point
+  • *cession*, the act of giving up land or rights to someone else
   • *unprecedented*, without any earlier example to go by
 
   ---
@@ -3400,7 +3400,7 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
   From Latin *ducere*, *ductus*, “lead or draw.” The same family includes **duc**.
   • *abduct*, lead someone away by force
   • *ductile*, able to be drawn into wire without breaking
-  • *conduct*, lead musicians through a performance
+  • *aqueduct*, a channel that carries water from one place to another
 
 - `part-ile` -ile
 
@@ -3433,7 +3433,7 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
   From Latin *jacere*, *jactus*, “throw.”
   • *eject*, force something out of its place
   • *projectile*, an object launched through the air
-  • *project*, cast an image onto a surface
+  • *trajectory*, the path an object follows after it is thrown or launched
 
 - `part-con` con-
 
@@ -3455,7 +3455,7 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
   From Latin *pellere*, *pulsus*, “push or drive.” The same family includes **pel**.
   • *pulsate*, beat or throb in a regular rhythm
   • *compel*, force someone to act
-  • *repulse*, drive an attack back
+  • *propulsion*, the act of driving something forward
 
 - `part-ate` -ate
 
@@ -3476,7 +3476,7 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
 
   From Latin *cedere*, *cessus*, “go or yield.” Related forms include **ced** and **cess**.
   • *recede*, move back or grow more distant
-  • *concede*, give up a point
+  • *cession*, the act of giving up land or rights to someone else
   • *unprecedented*, without any earlier example to go by
 
 - `word-tractor` tractor
@@ -3517,7 +3517,7 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
   **ject** from Latin *jacere*, *jactus*, “throw”
   • *eject*, force something out of its place
   • *projectile*, an object launched through the air
-  • *project*, cast an image onto a surface
+  • *trajectory*, the path an object follows after it is thrown or launched
 
   ---
 
@@ -3550,7 +3550,7 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
   **pel / puls** from Latin *pellere*, *pulsus*, “push or drive”
   • *pulsate*, beat or throb in a regular rhythm
   • *compel*, force someone to act
-  • *repulse*, drive an attack back
+  • *propulsion*, the act of driving something forward
 
   ---
 
@@ -3759,7 +3759,7 @@ background: ![A reader tries to squeeze one more novel onto a crowded shelf.](as
   From Latin *jacere*, *jactus*, “throw.”
   • *eject*, force something out of its place
   • *projectile*, an object launched through the air
-  • *project*, cast an image onto a surface
+  • *trajectory*, the path an object follows after it is thrown or launched
 
 - `intro-graph` graph
 
@@ -3824,7 +3824,7 @@ background: ![A reader tries to squeeze one more novel onto a crowded shelf.](as
 
   From Latin *cedere*, *cessus*, “go or yield.” Related forms include **ced** and **cess**.
   • *recede*, move back or grow more distant
-  • *concede*, give up a point
+  • *cession*, the act of giving up land or rights to someone else
   • *unprecedented*, without any earlier example to go by
 
 - `part-ficient` ficient
@@ -4019,7 +4019,7 @@ background: ![A camera and field sketches record raccoons in a skate bowl.](asse
   From Greek *bios*, “life.”
   • *biology*, the study of living things
   • *biosphere*, all the regions of Earth that support life
-  • *biography*, a written account of a life
+  • *biodegradable*, able to be broken down by living organisms
 
 - `part-logy` -logy
 
@@ -4052,7 +4052,7 @@ background: ![A camera and field sketches record raccoons in a skate bowl.](asse
   From Latin *pellere*, *pulsus*, “push or drive.” The same family includes **puls**.
   • *pulsate*, beat or throb in a regular rhythm
   • *compel*, force someone to act
-  • *repulse*, drive an attack back
+  • *propulsion*, the act of driving something forward
 
 - `intro-zoo` zoo
 
@@ -4074,7 +4074,7 @@ background: ![A camera and field sketches record raccoons in a skate bowl.](asse
   From Latin *pellere*, *pulsus*, “push or drive.” Related forms include **pel** and **puls**.
   • *pulsate*, beat or throb in a regular rhythm
   • *compel*, force someone to act
-  • *repulse*, drive an attack back
+  • *propulsion*, the act of driving something forward
 
 - `intro-viv` viv
 
@@ -4084,7 +4084,7 @@ background: ![A camera and field sketches record raccoons in a skate bowl.](asse
 
   From Latin *vivere* and *vita*, “live; life.” The same family includes **vit**.
   • *vivid*, strikingly lifelike
-  • *revive*, bring back to life or consciousness
+  • *vivacious*, lively and full of energy
   • *vital*, essential to staying alive
 
 - `part-id` -id
@@ -4103,7 +4103,7 @@ background: ![A camera and field sketches record raccoons in a skate bowl.](asse
   **bio** from Greek *bios*, “life”
   • *biology*, the study of living things
   • *biosphere*, all the regions of Earth that support life
-  • *biography*, a written account of a life
+  • *biodegradable*, able to be broken down by living organisms
 
   ---
 
@@ -4167,7 +4167,7 @@ background: ![A camera and field sketches record raccoons in a skate bowl.](asse
 
   **viv / vit** from Latin *vivere* and *vita*, “live; life”
   • *vivid*, strikingly lifelike
-  • *revive*, bring back to life or consciousness
+  • *vivacious*, lively and full of energy
   • *vital*, essential to staying alive
 
   ---
@@ -4302,7 +4302,7 @@ background: ![A friend adds a small message under a much larger yearbook autogra
   From Greek *bios*, “life.”
   • *biology*, the study of living things
   • *biosphere*, all the regions of Earth that support life
-  • *biography*, a written account of a life
+  • *biodegradable*, able to be broken down by living organisms
 
 - `part-graphy` graphy
 
@@ -4531,7 +4531,7 @@ background: ![A comic artist models the hand of a small hero catching a bus.](as
   From Latin *super*, “above or beyond.”
   • *supervise*, watch over someone’s work
   • *superhuman*, beyond what an ordinary person can do
-  • *superfluous*, more than the situation calls for
+  • *superficial*, concerned only with what shows on the surface
 
 - `part-human` human
 
@@ -4552,7 +4552,7 @@ background: ![A comic artist models the hand of a small hero catching a bus.](as
 
   From Latin *vivere* and *vita*, “live; life.” Related forms include **viv** and **vit**.
   • *vivid*, strikingly lifelike
-  • *revive*, bring back to life or consciousness
+  • *vivacious*, lively and full of energy
   • *vital*, essential to staying alive
 
 - `part-a-up` a- (toward)
@@ -4702,7 +4702,7 @@ background: ![A comic artist models the hand of a small hero catching a bus.](as
   **super-** from Latin *super*, “above or beyond”
   • *supervise*, watch over someone’s work
   • *superhuman*, beyond what an ordinary person can do
-  • *superfluous*, more than the situation calls for
+  • *superficial*, concerned only with what shows on the surface
 
   ---
 
@@ -4863,7 +4863,7 @@ background: ![The same star-shaped sunglasses appear on a phone, an ad and a jac
   From Latin *super*, “above or beyond.”
   • *supervise*, watch over someone’s work
   • *superhuman*, beyond what an ordinary person can do
-  • *superfluous*, more than the situation calls for
+  • *superficial*, concerned only with what shows on the surface
 
 - `part-fluous` fluous
 
@@ -4885,7 +4885,7 @@ background: ![The same star-shaped sunglasses appear on a phone, an ad and a jac
   From Latin *omnis*, “all.”
   • *omnipresent*, present everywhere at once
   • *omnivore*, an animal that eats both plants and animals
-  • *omniscient*, knowing everything
+  • *omnidirectional*, working in all directions, like a microphone that picks up sound from every side
 
 - `part-present` present
 
@@ -4965,7 +4965,7 @@ background: ![The same star-shaped sunglasses appear on a phone, an ad and a jac
   **omni-** from Latin *omnis*, “all”
   • *omnipresent*, present everywhere at once
   • *omnivore*, an animal that eats both plants and animals
-  • *omniscient*, knowing everything
+  • *omnidirectional*, working in all directions, like a microphone that picks up sound from every side
 
   ---
 
@@ -5066,7 +5066,7 @@ background: ![A dinosaur on screen and a cat stealing chicken both bare their te
 
   From Latin *vivere* and *vita*, “live; life.” The same family includes **viv**.
   • *vivid*, strikingly lifelike
-  • *revive*, bring back to life or consciousness
+  • *vivacious*, lively and full of energy
   • *vital*, essential to staying alive
 
 - `intro-dent` dent
@@ -5133,7 +5133,7 @@ background: ![A dinosaur on screen and a cat stealing chicken both bare their te
   From Latin *omnis*, “all.”
   • *omnipresent*, present everywhere at once
   • *omnivore*, an animal that eats both plants and animals
-  • *omniscient*, knowing everything
+  • *omnidirectional*, working in all directions, like a microphone that picks up sound from every side
 
 - `part-scient` scient
 
@@ -5372,7 +5372,7 @@ background: ![A runner lowers a medal to the curb beside a teammate.](assets/21-
   From Greek *pathos*, “feeling or suffering.” The same family includes **path**.
   • *sympathy*, concern for someone else’s troubles
   • *apathetic*, showing little feeling
-  • *apathy*, a lack of interest or feeling
+  • *empathy*, understanding another person’s feelings from their point of view
 
 - `part-tact` tact
 
@@ -5404,7 +5404,7 @@ background: ![A runner lowers a medal to the curb beside a teammate.](assets/21-
 
   From Greek *phobos*, “fear.” The same family includes **phob**.
   • *xenophobia*, hostility toward people seen as foreign
-  • *arachnophobia*, an intense fear of spiders
+  • *acrophobia*, an intense fear of heights
   • *claustrophobia*, an intense fear of enclosed spaces
 
 - `word-amiable` amiable
@@ -5449,7 +5449,7 @@ background: ![A runner lowers a medal to the curb beside a teammate.](assets/21-
   **path** from Greek *pathos*, “feeling or suffering”
   • *sympathy*, concern for someone else’s troubles
   • *apathetic*, showing little feeling
-  • *apathy*, a lack of interest or feeling
+  • *empathy*, understanding another person’s feelings from their point of view
 
   ---
 
@@ -5481,7 +5481,7 @@ background: ![A runner lowers a medal to the curb beside a teammate.](assets/21-
 
   **phob** from Greek *phobos*, “fear”
   • *xenophobia*, hostility toward people seen as foreign
-  • *arachnophobia*, an intense fear of spiders
+  • *acrophobia*, an intense fear of heights
   • *claustrophobia*, an intense fear of enclosed spaces
 
   ---
@@ -5595,7 +5595,7 @@ background: ![A basketball player’s left-handed shot sits beside tallies for b
   From Latin *ambi-*, “both or on both sides.”
   • *ambidextrous*, skillful with either hand
   • *ambivalent*, having mixed feelings about a choice
-  • *ambivert*, someone with both outgoing and reserved tendencies
+  • *ambiguous*, open to more than one interpretation
 
 - `part-dextrous` dextrous
 
@@ -5676,7 +5676,7 @@ background: ![A basketball player’s left-handed shot sits beside tallies for b
   **ambi-** from Latin *ambi-*, “both or on both sides”
   • *ambidextrous*, skillful with either hand
   • *ambivalent*, having mixed feelings about a choice
-  • *ambivert*, someone with both outgoing and reserved tendencies
+  • *ambiguous*, open to more than one interpretation
 
   ---
 
@@ -5769,7 +5769,7 @@ background: ![Two handwritten pages of a novel show its opening lines and a penc
   From Latin *ambi-*, “both or on both sides.”
   • *ambidextrous*, skillful with either hand
   • *ambivalent*, having mixed feelings about a choice
-  • *ambivert*, someone with both outgoing and reserved tendencies
+  • *ambiguous*, open to more than one interpretation
 
 - `part-valent` valent
 
@@ -6082,7 +6082,7 @@ background: ![A bike wheel pauses where a rocky track and a smooth trail diverge
   From Latin *terra*, “earth or land.”
   • *terrain*, the shape and surface of a stretch of land
   • *terrarium*, a glass container for growing land plants
-  • *subterranean*, located beneath the ground
+  • *terrestrial*, relating to land or to Earth
 
 - `part-ain` -ain
 
@@ -6161,7 +6161,7 @@ background: ![A bike wheel pauses where a rocky track and a smooth trail diverge
   **terr** from Latin *terra*, “earth or land”
   • *terrain*, the shape and surface of a stretch of land
   • *terrarium*, a glass container for growing land plants
-  • *subterranean*, located beneath the ground
+  • *terrestrial*, relating to land or to Earth
 
   ---
 
@@ -6277,7 +6277,7 @@ background: ![A third friend pulls a chair between two people arguing over lunch
 
   From Greek *phobos*, “fear.” The same family includes **phob**.
   • *xenophobia*, hostility toward people seen as foreign
-  • *arachnophobia*, an intense fear of spiders
+  • *acrophobia*, an intense fear of heights
   • *claustrophobia*, an intense fear of enclosed spaces
 
 - `intro-intra` intra-
@@ -6321,7 +6321,7 @@ background: ![A third friend pulls a chair between two people arguing over lunch
 
   From Latin *circum*, “around.”
   • *circumvent*, find a way around a barrier or rule
-  • *circumspect*, careful to consider risks on every side
+  • *circumference*, the distance around a circle
   • *circumnavigate*, travel all the way around a place or object
 
 - `part-vent` vent
@@ -6397,7 +6397,7 @@ background: ![A third friend pulls a chair between two people arguing over lunch
 
   **circum-** from Latin *circum*, “around”
   • *circumvent*, find a way around a barrier or rule
-  • *circumspect*, careful to consider risks on every side
+  • *circumference*, the distance around a circle
   • *circumnavigate*, travel all the way around a place or object
 
   ---
@@ -6770,7 +6770,7 @@ background: ![A fan of rose and plum swatches echoes the bands of shadow over a 
 
   From Greek *chrōma*, “color.”
   • *chromatic*, relating to colors or their arrangement
-  • *polychrome*, decorated in many colors
+  • *achromatic*, without color, as in a black-and-white photograph
   • *monochrome*, shown in shades of just one color
 
 - `part-atic` -atic
@@ -6850,7 +6850,7 @@ background: ![A fan of rose and plum swatches echoes the bands of shadow over a 
 
   **chrom** from Greek *chrōma*, “color”
   • *chromatic*, relating to colors or their arrangement
-  • *polychrome*, decorated in many colors
+  • *achromatic*, without color, as in a black-and-white photograph
   • *monochrome*, shown in shades of just one color
 
   ---
@@ -6971,7 +6971,7 @@ background: ![A film crew records the snap of celery for a cardboard monster.](a
 
   From Greek *chrōma*, “color.” The same family includes **chrom**.
   • *chromatic*, relating to colors or their arrangement
-  • *polychrome*, decorated in many colors
+  • *achromatic*, without color, as in a black-and-white photograph
   • *monochrome*, shown in shades of just one color
 
 - `intro-hetero` hetero-
@@ -7237,7 +7237,7 @@ background: ![A thumb adjusts the crop of a team photo to leave out an address l
   From Greek *chronos*, “time.”
   • *chronic*, lasting a long time or returning over and over
   • *chronicle*, a record in time order
-  • *chronology*, events arranged in the order they happened
+  • *synchronize*, make things happen at the same time
 
 - `part-ic` -ic
 
@@ -7258,7 +7258,7 @@ background: ![A thumb adjusts the crop of a team photo to leave out an address l
 
   From Latin *circum*, “around.”
   • *circumvent*, find a way around a barrier or rule
-  • *circumspect*, careful to consider risks on every side
+  • *circumference*, the distance around a circle
   • *circumnavigate*, travel all the way around a place or object
 
 - `part-navigate` navigate
@@ -7331,7 +7331,7 @@ background: ![A thumb adjusts the crop of a team photo to leave out an address l
   **chron** from Greek *chronos*, “time”
   • *chronic*, lasting a long time or returning over and over
   • *chronicle*, a record in time order
-  • *chronology*, events arranged in the order they happened
+  • *synchronize*, make things happen at the same time
 
   ---
 
@@ -7489,7 +7489,7 @@ background: ![A fan compares two posts with the same stage photo and different y
   From Latin *fides*, “faith or trust.” The same family includes **fid**.
   • *fidelity*, steadfast loyalty to a person or promise
   • *confide*, tell someone a secret in trust
-  • *confident*, feeling sure about an ability or an outcome
+  • *diffident*, hesitant because you doubt yourself
 
 - `part-hypo` hypo-
 
@@ -7575,7 +7575,7 @@ background: ![A fan compares two posts with the same stage photo and different y
   **fid** from Latin *fides*, “faith or trust”
   • *fidelity*, steadfast loyalty to a person or promise
   • *confide*, tell someone a secret in trust
-  • *confident*, feeling sure about an ability or an outcome
+  • *diffident*, hesitant because you doubt yourself
 
   ---
 
@@ -7723,7 +7723,7 @@ background: ![A painted moon rises on stage as a stack of weights descends.](ass
   From Greek *anti*, “against.”
   • *antifreeze*, a substance added to a liquid to lower its freezing point
   • *antagonist*, someone who opposes another
-  • *antidote*, a substance that counteracts a poison
+  • *antithesis*, the exact opposite of something
 
 - `part-freeze` freeze
 
@@ -7745,7 +7745,7 @@ background: ![A painted moon rises on stage as a stack of weights descends.](ass
   From Greek *chronos*, “time.” The same family includes **chron**.
   • *chronic*, lasting a long time or returning over and over
   • *chronicle*, a record in time order
-  • *chronology*, events arranged in the order they happened
+  • *synchronize*, make things happen at the same time
 
 - `intro-counter` counter-
 
@@ -7807,7 +7807,7 @@ background: ![A painted moon rises on stage as a stack of weights descends.](ass
   **anti-** from Greek *anti*, “against”
   • *antifreeze*, a substance added to a liquid to lower its freezing point
   • *antagonist*, someone who opposes another
-  • *antidote*, a substance that counteracts a poison
+  • *antithesis*, the exact opposite of something
 
   ---
 
@@ -7967,7 +7967,7 @@ background: ![One sibling offers a dumpling to the other across a game controlle
   From Greek *philos*, “loving or fond of.”
   • *philanthropy*, using time, money or other resources to improve people’s lives
   • *philosophy*, the study whose name means love of wisdom
-  • *bibliophile*, someone who loves collecting or reading books
+  • *audiophile*, someone who loves high-quality sound
 
 - `part-anthropy` anthropy
 
@@ -7989,7 +7989,7 @@ background: ![One sibling offers a dumpling to the other across a game controlle
   From Greek *anti*, “against.”
   • *antifreeze*, a substance added to a liquid to lower its freezing point
   • *antagonist*, someone who opposes another
-  • *antidote*, a substance that counteracts a poison
+  • *antithesis*, the exact opposite of something
 
 - `part-dote` dote
 
@@ -8061,7 +8061,7 @@ background: ![One sibling offers a dumpling to the other across a game controlle
   **phil** from Greek *philos*, “loving or fond of”
   • *philanthropy*, using time, money or other resources to improve people’s lives
   • *philosophy*, the study whose name means love of wisdom
-  • *bibliophile*, someone who loves collecting or reading books
+  • *audiophile*, someone who loves high-quality sound
 
   ---
 
@@ -8210,7 +8210,7 @@ background: ![A ribbon of tangled tape trails from a cassette into the open play
   From Latin *bene*, “well or good.”
   • *benefactor*, someone who gives money or other help to a person or cause
   • *benevolent*, kind and wishing others well
-  • *benefit*, an advantage gained from something
+  • *benediction*, a spoken blessing
 
 - `part-factor` factor
 
@@ -8316,7 +8316,7 @@ background: ![A ribbon of tangled tape trails from a cassette into the open play
   **bene-** from Latin *bene*, “well or good”
   • *benefactor*, someone who gives money or other help to a person or cause
   • *benevolent*, kind and wishing others well
-  • *benefit*, an advantage gained from something
+  • *benediction*, a spoken blessing
 
   ---
 
@@ -8479,7 +8479,7 @@ background: ![A film festival nomination recognises the sound technician coiling
   From Latin *nomen*, *nominis*, “name.” The same family includes **nom**.
   • *nominate*, put someone forward for a position, honor or award
   • *nominal*, existing in name only
-  • *misnomer*, a name that gives the wrong impression
+  • *nomenclature*, a system of names used in a particular field
 
 - `part-ego` ego
 
@@ -8512,7 +8512,7 @@ background: ![A film festival nomination recognises the sound technician coiling
   From Latin *loqui*, “speak.” The same family includes **locu**.
   • *loquacious*, inclined to talk a great deal
   • *eloquent*, able to express ideas gracefully and persuasively
-  • *interlocutor*, a person taking part in a conversation
+  • *elocution*, the art of speaking clearly and expressively
 
 - `part-acious` -acious
 
@@ -8534,7 +8534,7 @@ background: ![A film festival nomination recognises the sound technician coiling
   From Greek *a-*, *an-*, “without or not.” The same family includes **an-**.
   • *atypical*, departing from the usual pattern
   • *apathetic*, showing little interest
-  • *apathy*, a lack of interest or feeling
+  • *anonymous*, with the person’s name unknown or withheld
 
 - `part-typical` typical
 
@@ -8563,7 +8563,7 @@ background: ![A film festival nomination recognises the sound technician coiling
   **nom / nomin** from Latin *nomen*, *nominis*, “name”
   • *nominate*, put someone forward for a position, honor or award
   • *nominal*, existing in name only
-  • *misnomer*, a name that gives the wrong impression
+  • *nomenclature*, a system of names used in a particular field
 
   ---
 
@@ -8592,7 +8592,7 @@ background: ![A film festival nomination recognises the sound technician coiling
   **loqu / locu** from Latin *loqui*, “speak”
   • *loquacious*, inclined to talk a great deal
   • *eloquent*, able to express ideas gracefully and persuasively
-  • *interlocutor*, a person taking part in a conversation
+  • *elocution*, the art of speaking clearly and expressively
 
   ---
 
@@ -8635,7 +8635,7 @@ background: ![A film festival nomination recognises the sound technician coiling
   **a- / an-** from Greek *a-*, *an-*, “without or not”
   • *atypical*, departing from the usual pattern
   • *apathetic*, showing little interest
-  • *apathy*, a lack of interest or feeling
+  • *anonymous*, with the person’s name unknown or withheld
 
   ---
 
@@ -8735,7 +8735,7 @@ background: ![A notebook flipbook shows a pigeon taking flight with a stolen fry
   From Latin *novus*, “new.”
   • *novice*, someone just beginning to learn a skill
   • *innovative*, introducing a fresh approach
-  • *renovate*, restore something to good condition
+  • *novel*, new or original, as in *a novel idea*
 
 - `part-ice` -ice
 
@@ -8756,7 +8756,7 @@ background: ![A notebook flipbook shows a pigeon taking flight with a stolen fry
   From Latin *bene*, “well or good.”
   • *benefactor*, someone who gives money or other help to a person or cause
   • *benevolent*, kind and wishing others well
-  • *benefit*, an advantage gained from something
+  • *benediction*, a spoken blessing
 
 - `part-volent` volent
 
@@ -8825,7 +8825,7 @@ background: ![A notebook flipbook shows a pigeon taking flight with a stolen fry
   **nov** from Latin *novus*, “new”
   • *novice*, someone just beginning to learn a skill
   • *innovative*, introducing a fresh approach
-  • *renovate*, restore something to good condition
+  • *novel*, new or original, as in *a novel idea*
 
   ---
 
@@ -8967,7 +8967,7 @@ background: ![A trail of chalk marks leads to a climber gripping a coral hold on
   From Latin *capere*, *captus*, “take or seize.” Related forms include **cap** and **capt**.
   • *captivate*, hold someone’s attention
   • *capture*, catch or take control of someone or something
-  • *capacity*, the greatest amount something can hold
+  • *capacious*, roomy enough to hold a great deal
 
 - `part-phile` phile
 
@@ -9029,7 +9029,7 @@ background: ![A trail of chalk marks leads to a climber gripping a coral hold on
   **cap / capt** from Latin *capere*, *captus*, “take or seize”
   • *captivate*, hold someone’s attention
   • *capture*, catch or take control of someone or something
-  • *capacity*, the greatest amount something can hold
+  • *capacious*, roomy enough to hold a great deal
 
   ---
 
@@ -9192,7 +9192,7 @@ background: ![Three friends watch the Seattle skyline from a ferry. At their rig
   From Greek *a-*, *an-*, “without or not.” The same family includes **an-**.
   • *atypical*, departing from the usual pattern
   • *apathetic*, showing little interest
-  • *apathy*, a lack of interest or feeling
+  • *anonymous*, with the person’s name unknown or withheld
 
 - `part-pathy` pathy
 
@@ -9203,7 +9203,7 @@ background: ![Three friends watch the Seattle skyline from a ferry. At their rig
   From Greek *pathos*, “feeling or suffering.” The same family includes **path**.
   • *sympathy*, concern for someone else’s troubles
   • *apathetic*, showing little feeling
-  • *apathy*, a lack of interest or feeling
+  • *empathy*, understanding another person’s feelings from their point of view
 
 - `intro-pan` pan-
 
@@ -9395,7 +9395,7 @@ background: ![A phone lens reveals a tiny dragon painted on a fingernail.](asset
   From Latin *magnus*, “large or great.”
   • *magnify*, make something look bigger
   • *magnitude*, the size, extent or importance of something
-  • *magnanimous*, generous in spirit, especially toward a rival
+  • *magnificent*, grand or splendid
 
 - `part-verac` verac
 
@@ -9450,7 +9450,7 @@ background: ![A phone lens reveals a tiny dragon painted on a fingernail.](asset
   From Latin *numerus*, “number.”
   • *numerous*, existing in large numbers
   • *enumerate*, list things one by one
-  • *numeral*, a symbol that stands for a number
+  • *numerator*, the top number in a fraction, which counts how many parts are taken
 
 - `part-capac` capac
 
@@ -9468,7 +9468,7 @@ background: ![A phone lens reveals a tiny dragon painted on a fingernail.](asset
   **magn** from Latin *magnus*, “large or great”
   • *magnify*, make something look bigger
   • *magnitude*, the size, extent or importance of something
-  • *magnanimous*, generous in spirit, especially toward a rival
+  • *magnificent*, grand or splendid
 
   ---
 
@@ -9532,7 +9532,7 @@ background: ![A phone lens reveals a tiny dragon painted on a fingernail.](asset
   **numer** from Latin *numerus*, “number”
   • *numerous*, existing in large numbers
   • *enumerate*, list things one by one
-  • *numeral*, a symbol that stands for a number
+  • *numerator*, the top number in a fraction, which counts how many parts are taken
 
   ---
 
@@ -9649,7 +9649,7 @@ background: ![Two stargazers spot a bright streak among the fixed stars.](assets
   From Latin *mors*, *mortis*, “death.”
   • *mortal*, subject to death
   • *mortality*, the condition of being subject to death
-  • *immortal*, able to live forever
+  • *postmortem*, an examination carried out after death
 
 - `part-mis` mis-
 
@@ -9715,7 +9715,7 @@ background: ![Two stargazers spot a bright streak among the fixed stars.](assets
   From Latin *numerus*, “number.”
   • *numerous*, existing in large numbers
   • *enumerate*, list things one by one
-  • *numeral*, a symbol that stands for a number
+  • *numerator*, the top number in a fraction, which counts how many parts are taken
 
 - `part-abs` abs-
 
@@ -9733,7 +9733,7 @@ background: ![Two stargazers spot a bright streak among the fixed stars.](assets
   **mort** from Latin *mors*, *mortis*, “death”
   • *mortal*, subject to death
   • *mortality*, the condition of being subject to death
-  • *immortal*, able to live forever
+  • *postmortem*, an examination carried out after death
 
   ---
 
@@ -9943,7 +9943,7 @@ background: ![A young writer records a memory beside her own photo strip and fer
   From Latin *magnus*, “large or great.”
   • *magnify*, make something look bigger
   • *magnitude*, the size, extent or importance of something
-  • *magnanimous*, generous in spirit, especially toward a rival
+  • *magnificent*, grand or splendid
 
 - `part-itude` -itude
 

@@ -4,11 +4,43 @@ The question for each required build is **what must the player bring to mind to 
 
 ## What changes the decision
 
-- **Keep a first attempt at recall.** Chapter 38 shows *numeral* on the **numer** card. Chapter 39 asks for “a symbol that stands for a number.” This is the first time the player has to build *numeral* and the only later required use of **numer**. Keep it. A future build of *enumerate* could test whether the learner can use the same root in a fresh word.
-- **Let two familiar pieces make a choice.** Keep *bisect* even though two earlier popups use it. Keep *export* and *transport* together in chapter 12. Both can use **port**. The difference between shipping goods out and carrying them across gives the player a reason to recall the prefix. Whether a particular player took that route is an empirical question. [Chapter 12 playtest](playtests/2026.12.09_10.22.56/chapter12_report.md)
+- **Keep a first attempt at recall.** Chapter 38 teaches **numer** through *numerous*, *enumerate* and *numerator*. Chapter 39 asks for “a symbol that stands for a number.” The player gets to build *numeral*, the only later required use of **numer**.
+- **Let two familiar pieces make a choice.** The **sect** card gives *bisect* as a worked example. The **bi-** card uses *biennial*, leaving the player to bring “two” and “cut” together again for *bisect*. Keep *export* and *transport* together in chapter 12. Both can use **port**. The difference between shipping goods out and carrying them across gives the player a reason to recall the prefix. Whether a particular player took that route is an empirical question. [Chapter 12 playtest](playtests/2026.12.09_10.22.56/chapter12_report.md)
 - **Check what remains after a proposed cut.** Of the 109 selected families in the coverage table, 94 have a required build in a later chapter. The original 34 proposed cuts would have removed that opportunity for 11 families: **auto-, mal-, mono-, semi-, aud, chron, mar, mort, numer, port** and **viv/vit**. Keep a later build for each of those families. Count a word left optional as practice for the players who actually choose it. An example in the encyclopedia counts as exposure. [Family coverage](coverage.md)
 - **Look for a shortcut before calling a word trivial.** In chapter 21, the board supplies the whole word **audible** and labels the other tile **in- (not)**. Building *inaudible* asks less about **aud** than choosing the **audit** stem for a clue about hearing in chapter 19. If one of these builds needs to go, preserve the latter. Conversely, an easy first use such as *novice* lets a learner see the familiar word as “someone new.”
 - **Give explanations a job in the next decision.** The **tract** card on *tractor* introduces “pull.” Later, *retract* asks the player to take a statement back and *distract* asks them to draw attention away. Their popups can explain the extension after the choice. Likewise, retain the final *autobiography* build: the player must supply “self” to change whose life the book describes, eighteen chapters after meeting **auto-**.
+
+## Which popup examples give away a later clue?
+
+I compared the three example words on each family’s actual introduction card (two on comparison cards) with its later required words and their goal text. I also checked which other earlier cards mentioned the same answer. Of 109 families, 15 have no later required build. Of the 94 with later practice, 49 introduced every later answer by name, 27 introduced some, and 18 introduced none. The figures describe the manuscript before the edits below. Optional discoveries, chapter headings and looking up a tile can give a player additional clues.
+
+### The 49 families that previewed every later answer
+
+**32 introductions changed.** Each change exchanges one example for another. The word on the left is still a required build. The [coverage table](coverage.md) gives each revised set of examples and the chapter where its practice occurs.
+
+| Why make the exchange? | Original example → new example |
+| --- | --- |
+| Keep one side of a choice as a worked example. Before chapter 28 the player sees *monochrome* as a model for working out *polychrome*. Before chapter 23, *ambivalent* provides a model for *ambivert*. | **chrom** *polychrome* → *achromatic*, **ambi-** *ambivert* → *ambiguous*, **omni-** *omniscient* → *omnidirectional*, **phob** *arachnophobia* → *acrophobia* |
+| Give the next chapter a familiar meaning to retrieve in a different word. A *cession* illustrates yielding something. Now *concede* asks what it means to yield a point. | **anti-** *antidote* → *antithesis*, **semi-** *semifinal* → *semiconscious*, **super-** *superfluous* → *superficial*, **ced/cess** *concede* → *cession*, **fid** *confident* → *diffident*, **oct** *octopus* → *octogenarian*, **mort** *immortal* → *postmortem*, **numer** *numeral* → *numerator* |
+| Teach a spelling or sense the player will need. *Capacious* gives **capac** its “hold” sense before the bottle clue. *Elocution* lets the player meet the **locu** spelling ahead of *interlocutor*. | **cap/capt** *capacity* → *capacious*, **loqu/locu** *interlocutor* → *elocution*, **nov** *renovate* → *novel*, **pel/puls** *repulse* → *propulsion*, **duc/duct** *conduct* → *aqueduct*, **viv/vit** *revive* → *vivacious* |
+| Let another family supply a useful first sighting. *Bisect* remains on **sect**, *circumspect* on **spect**, *misnomer* on **mis-**, and *bibliophile* on **bibli**. For *apathy*, earlier cards still teach the related adjective *apathetic*. | **bi-** *bisect* → *biennial*, **circum-** *circumspect* → *circumference*, **nom/nomin** *misnomer* → *nomenclature*, **phil** *bibliophile* → *audiophile*, **a-/an-** *apathy* → *anonymous*, **path** *apathy* → *empathy* |
+| Use the third example to broaden the family. *Credulous* raises a different question from *credible* about who does the believing. *Synchronize* makes time common to two events. Later, *chronology* asks the player to arrange events in time. | **cred** *credence* → *credulous*, **chron** *chronology* → *synchronize*, **bene-** *benefit* → *benediction*, **magn** *magnanimous* → *magnificent*, **rupt** *disrupt* → *erupt*, **terr** *subterranean* → *terrestrial* |
+| Keep one rich example and save its companion for the build. *Listless* illustrates an unexpected sense of **list**. *Diction* shows what happens where **dict** meets the ending. | **-less** *relentless* → *ruthless*, **-tion/-sion** *compilation* → *translation* |
+
+**17 introductions kept their examples.** These are deliberate returns.
+
+| Families | What the player still has to do |
+| --- | --- |
+| **auto-, pre-, ego** | Apply “self” to an already built *biography* eighteen chapters later, use “before” with **dict** eight chapters later, or distinguish *egoism* from *pacifism* twelve chapters later. |
+| **contra-/counter-, di-, am/amic** | Recover a second form or sense. *Contradict* shows **contra-** beside the introductory **counter-**. *Diverse* illustrates Latin “apart” alongside the Greek “two” of *dioxide*. *Amorous* and *amicable* distinguish romantic love from being on friendly terms. |
+| **homo-, hetero-, mono-** | Choose between unlike and alike in the chapter 40 pair, or between one and many colors in chapter 28. The *polychrome* half of the color pair is now held back. |
+| **mis-, bibli** | Keep one early vocabulary example. The later naming card now introduces *nomenclature*, and the later love card introduces *audiophile*. *Misnomer* and *bibliophile* still bring the two families together in play. |
+| **flect/flex, mar, ten/tain** | The returning board asks what is sent back in *reflect*, lets **sub-** act on *marine*, or distinguishes holding back (*abstain*) from holding on (*retain*). |
+| **ped, scend/scent, ver** | *Impede* and *condescend* are useful prep-list illustrations precisely because their modern meanings are hard to guess from “foot” and “climb.” *Veracity* is an abstract truth word that chapter 38 asks the player to form alongside *capacity*, eight chapters after **ver**. |
+
+### Families with some later answers already on the card
+
+Three of the 27 mixed cases also had a clear change. **Bio** now illustrates *biodegradable*. The earlier **graph** card supplies *biography* once. **Ject** uses *trajectory*, so the next board can ask the player what “throw” contributes to *project*. **-ity** uses *scarcity*, giving a model for naming a quality before the next chapter asks for *clarity*. Every revised card that previously had a prep-list example still has at least one. Other previews still illustrate a difficult sense or a live distinction. For example, *momentous* teaches the “importance” sense of **moment**, and *transport* later shares **port** with *export*.
 
 ## Changes made after the review
 
