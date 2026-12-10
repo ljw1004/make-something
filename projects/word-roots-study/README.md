@@ -4,17 +4,17 @@ Dictionary Game is a text-tile vocabulary game for eighth graders preparing for 
 
 The [coverage table and chapter sequence](coverage.md) identify the popup examples and required constructions for 43 selected prefix entries, all 57 root entries and all nine suffix entries. An exact match is marked against the prep site's vocabulary list. These are words from the site's practice material. [Source families](https://hsptcentral.com/vocabulary/roots) · [Practice vocabulary](https://hsptcentral.com/vocabulary/word-list)
 
-The 40 vocabulary chapters have 224 required words and 109 optional combinations. Three existing combinations also explain alternate readings. The opening chapter starts with six tiles. Across the legal reference route, chapter 2 begins with eight tiles, chapter 3 with seven and the peak is ten. The packing check also counts every distinct ingredient needed in a chapter, including earlier words used as ingredients. Each chapter fits within ten even under this conservative count.
+The 40 vocabulary chapters have 218 required words and 115 optional combinations. Three existing combinations also explain alternate readings. The opening chapter starts with six tiles. Across the legal reference route, chapter 2 begins with eight tiles, chapter 3 with seven and the peak is ten. The packing check also counts every distinct ingredient needed in a chapter, including earlier words used as ingredients. Each chapter fits within ten even under this conservative count.
 
-Every family has its own first-use card with three examples by default. The two meanings of **im-** and the pair **hyper-** and **hypo-** each get two examples and a one-line comparison. Fifteen families have one required gameplay word, 39 have two and 55 have three or more. Concentrating practice in harder families keeps room for contrasts such as *concede* and *recede*. Seventy-one required builds are exact headwords on the prep site's word list. Each vocabulary chapter’s author comment describes the scene illustrated on its board.
+Every family has its own first-use card with three examples by default. The two meanings of **im-** and the pair **hyper-** and **hypo-** each get two examples and a one-line comparison. Fifteen families have one required gameplay word, 41 have two and 53 have three or more. Concentrating practice in harder families keeps room for contrasts such as *concede* and *recede*. Sixty-nine required builds are exact headwords on the prep site's word list. Each vocabulary chapter’s author comment describes the scene illustrated on its board.
 
 Every part tile has a stand-alone encyclopedia entry with its origin and examples. For a taught family these match its first-use popup, including any comparison note. A finished word has its own definition and the origins of its parts. Selected builds also have short discoveries about the whole word. In chapter 39, *misnomer* reunites the *mis-* and *nom/nomin* families and explains how the French verb for naming fits the word.
 
 The [grade-four familiarity audit](grade-four-audit.md) records the decision to remove *non-* and identifies the next candidates for review.
 
-The [gameplay word audit](gameplay-word-audit.md) gives a keep, rework or cut decision for each required word at the point where the player builds it.
+The [gameplay word audit](gameplay-word-audit.md) records which choices changed and where each affected family still gets required practice. Of the 109 families, 94 return as a required build in a later chapter.
 
-The [construction audit](construction-audit.md) accounts for the 224 required builds, including words whose meaning changes substantially between their roots and modern English.
+The [construction audit](construction-audit.md) examined the earlier set of 224 required builds, including words whose meaning changes substantially between their roots and modern English.
 
 [Playtest findings and all 40 chapter scores](working-notes.md) · [Run versions and reports](playtests/README.md)
 

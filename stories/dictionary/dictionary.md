@@ -18,7 +18,7 @@ background: ![Two teammates move a soccer-ball magnet from Saturday to Sunday as
 **Goals**
 - Outside the usual range -- `word-abnormal`
 - next: Put a plan off until a later time -- `word-postpone`
-- Heat something in advance -- `word-preheat`
+- Bring an oven to the right temperature before the bread goes in -- `word-preheat`
 
 **Items**
 - `intro-ab` ab-
@@ -187,8 +187,7 @@ background: ![Two friends with matching bracelets meet palms at a train window.]
 **Goals**
 - Full of longing for something out of reach -- `word-wistful`
 - next: Having bad luck -- `word-hapless`
-- Have existed earlier than something else -- `word-predate`
-- next: Free someone from blame or responsibility -- `word-absolve`
+- Free someone from blame or responsibility -- `word-absolve`
 
 **Items**
 - `part-wist` wist
@@ -395,7 +394,7 @@ background: ![A four-word phone message lies beside a page of crossed-out apolog
 - Able to withstand wear or damage over time -- `word-durable`
 - next: Shortness in time or expression -- `word-brevity`
 - Lacking energy or interest -- `word-listless`
-- next: Continuing without easing up -- `word-relentless`
+- next: Describe pressure that never lets up -- `word-relentless`
 
 **Items**
 - `part-dur-e` dur
@@ -529,6 +528,10 @@ background: ![A four-word phone message lies beside a page of crossed-out apolog
 
 - `word-relentless` relentless
 
+  **Relentless**
+  • To **relent** is to soften or ease up.
+  • An opponent can relent. **Relentless** pressure gives you no break.
+
   ---
 
   **relentless**
@@ -577,8 +580,7 @@ background: ![An open book shows a climber reaching across a crumbling ice bridg
 - Full of danger -- `word-perilous`
 - next: The quality of being easy to understand -- `word-clarity`
 - next: Possible to do in practice -- `word-feasible`
-- Able to adjust when circumstances change -- `word-adaptable`
-- next: Open to being hurt or harmed -- `word-vulnerable`
+- Open to being hurt or harmed -- `word-vulnerable`
 - next: Hardship or serious difficulty -- `word-adversity`
 
 **Items**
@@ -789,9 +791,9 @@ background: ![A paused skate clip shows daylight beneath a sneaker.](assets/05-r
 > NOTE: Background concept — rewind. Two friends hunch over a skate clip, dragging the video back to the landing. One swears her foot never touched the ground. In the paused frame there’s a sliver of daylight beneath her sneaker.
 
 **Goals**
-- Open or spread out something folded -- `word-unfold`
-- next: Run a recording back toward its beginning -- `word-rewind`
-- next: Hold a different opinion -- `word-disagree`
+- Loosen a cord that has been wrapped around a reel -- `extra-unwind`
+- next: Take a recording back to a passage you want to hear again -- `word-rewind`
+- next: Reach different conclusions about the same question -- `word-disagree`
 - Of great importance or consequence -- `word-momentous`
 - next: Showing intense enthusiasm for a cause -- `word-zealous`
 - next: Suggesting that something bad is about to happen -- `word-ominous`
@@ -804,7 +806,7 @@ background: ![A paused skate clip shows daylight beneath a sneaker.](assets/05-r
   **un-**
 
   From Old English *un-* and *on-*, “not; reverse an action.”
-  • *unfold*, open or spread out something folded
+  • *unwind*, undo the turns in a coiled rope
   • *unprecedented*, without an earlier example
   • *unyielding*, refusing to give way under pressure
 
@@ -909,11 +911,6 @@ background: ![A paused skate clip shows daylight beneath a sneaker.](assets/05-r
 
 - `word-unfold` unfold
 
-  **un-** from Old English *un-* and *on-*, “not; reverse an action”
-  • *unfold*, open or spread out something folded
-  • *unprecedented*, without an earlier example
-  • *unyielding*, refusing to give way under pressure
-
   ---
 
   **unfold**
@@ -1007,6 +1004,11 @@ background: ![A paused skate clip shows daylight beneath a sneaker.](assets/05-r
 
 - `extra-unwind` unwind
 
+  **un-** from Old English *un-* and *on-*, “not; reverse an action”
+  • *unwind*, undo the turns in a coiled rope
+  • *unprecedented*, without an earlier example
+  • *unyielding*, refusing to give way under pressure
+
   ---
 
   **unwind**
@@ -1064,7 +1066,7 @@ background: ![One friend lifts the other as they spot their names on the cast li
 **Goals**
 - Put a mistake right -- `word-rectify`
 - next: A feeling of great joy -- `word-elation`
-- next: A performer featured individually, either alone or with accompaniment -- `word-soloist`
+- next: The one musician playing the featured part while the orchestra accompanies them -- `word-soloist`
 - Refusing to give way under pressure -- `word-unyielding`
 - next: Unsupported by facts or evidence -- `word-unfounded`
 
@@ -1098,7 +1100,7 @@ background: ![One friend lifts the other as they spot their names on the cast li
   **un-**
 
   From Old English *un-* and *on-*, “not; reverse an action.”
-  • *unfold*, open or spread out something folded
+  • *unwind*, undo the turns in a coiled rope
   • *unprecedented*, without an earlier example
   • *unyielding*, refusing to give way under pressure
 
@@ -1321,7 +1323,7 @@ background: ![Two hands fit a broken skateboard together across a split dragon d
 **Goals**
 - A tear or break in something that held together -- `word-rupture`
 - next: Cut apart a specimen to examine its structure -- `word-dissect`
-- next: Remove a layer of ice -- `word-defrost`
+- next: Clear the ice from a frozen windshield -- `word-defrost`
 - A collection assembled from several sources -- `word-compilation`
 - next: Make a sound louder or a signal stronger -- `word-amplify`
 
@@ -1582,9 +1584,9 @@ background: ![A grandmother’s cooking video carries the same caption in Spanis
 
 **Goals**
 - Able to use two languages -- `word-bilingual`
-- next: Half of a round disk or its outline -- `word-semicircle`
+- next: The shape of either piece when a disk is cut along its diameter -- `word-semicircle`
 - next: A flat figure with eight sides -- `word-octagon`
-- Expose a false claim or belief -- `word-debunk`
+- Show that a widely repeated claim is nonsense -- `word-debunk`
 - next: Work out the meaning of a coded message -- `word-decipher`
 - next: Turn aside from the intended route -- `word-deviate`
 
@@ -1717,6 +1719,10 @@ background: ![A grandmother’s cooking video carries the same caption in Spanis
   • **lingual**, having to do with a tongue or language, from Latin *lingua*, tongue
 
 - `word-debunk` debunk
+
+  **Debunk**
+  • **Bunk** is an old word for nonsense.
+  • To **debunk** a story is to strip away its claim to be true.
 
   ---
 
@@ -2120,7 +2126,6 @@ background: ![A folded heart peeks out of a locker while its sender looks back.]
 - Take someone away by force -- `word-abduct`
 - next: Easy to carry from place to place -- `word-portable`
 - next: A letter or other written message -- `word-missive`
-- next: Pay no attention to something -- `word-disregard`
 - Sudden or unexpectedly brief -- `word-abrupt`
 - next: Cause someone or something to lose trust or respect -- `word-discredit`
 - next: Interrupt the normal course of an event -- `word-disrupt`
@@ -2689,15 +2694,15 @@ background: ![A diver’s breath hangs in the air at the edge of the board.](ass
   Latin *edicere* meant “to speak out” or “proclaim.” The prefix is spelled **e-** here.
 
 **Combinations**
-- `intro-im-into` [consume] + `part-merse` [transform] -> `word-immerse`
+- `intro-im-into` [preserve] + `part-merse` [transform] -> `word-immerse`
 - `part-dict` [consume] + `part-ion` [transform] -> `word-diction`
-- `intro-ex` [consume] + `part-hale` [transform] -> `word-exhale`
+- `intro-ex` [preserve] + `part-hale` [preserve] -> `word-exhale`
 - `part-cred` [consume] + `part-ence` [transform] -> `word-credence`
-- `intro-trans` [consume] + `part-plant` [transform] -> `word-transplant`
-- `intro-im-into` [consume] + `part-plant` [transform] -> `extra-implant`
-- `intro-ex` [consume] + `part-plant` [transform] -> `extra-explant`
-- `intro-im-into` [consume] + `part-hale` [transform] -> `extra-inhale`
-- `intro-ex` [consume] + `part-dict` [transform] -> `extra-edict`
+- `intro-trans` [consume] + `part-plant` [preserve] -> `word-transplant`
+- `intro-im-into` [preserve] + `part-plant` [preserve] -> `extra-implant`
+- `intro-ex` [preserve] + `part-plant` [preserve] -> `extra-explant`
+- `intro-im-into` [preserve] + `part-hale` [preserve] -> `extra-inhale`
+- `intro-ex` [preserve] + `part-dict` [transform] -> `extra-edict`
 
 ## Two meanings of in-
 background: ![A student referee crouches to check a friend’s cleat print against the chalk sideline.](assets/12-impartial.png)
@@ -2978,13 +2983,13 @@ background: ![A student referee crouches to check a friend’s cleat print again
   A curious dog stepping closer to a new sound shows an adient response.
 
 **Combinations**
-- `intro-im-neg` [consume] + `part-partial` [transform] -> `word-impartial`
+- `intro-im-neg` [preserve] + `part-partial` [transform] -> `word-impartial`
 - `part-bi` [consume] + `part-sect` [transform] -> `word-bisect`
 - `part-ad` [consume] + `part-vocate` [transform] -> `word-advocate`
 - `part-ex` [consume] + `part-port` [transform] -> `word-export`
 - `part-trans` [consume] + `part-port` [transform] -> `word-transport`
 - `part-trans` [consume] + `part-ient` [transform] -> `word-transient`
-- `intro-im-neg` [consume] + `part-port` [transform] -> `extra-import`
+- `intro-im-neg` [preserve] + `part-port` [transform] -> `extra-import`
 - `part-trans` [consume] + `part-sect` [transform] -> `extra-transect`
 - `part-ex` [consume] + `part-sect` [transform] -> `extra-exsect`
 - `part-ad` [consume] + `part-ient` [transform] -> `extra-adient`
@@ -3000,7 +3005,7 @@ background: ![Two friends draw facing pages of a haunted-house comic.](assets/13
 
 **Goals**
 - Move someone up to a higher rank -- `word-promote`
-- next: Write a work together with another person -- `word-coauthor`
+- next: Share the writing credit for a book you helped create -- `word-coauthor`
 - next: Move back or grow more distant -- `word-recede`
 - next: Send money owed to someone -- `word-remit`
 - Fill up a supply that has run low -- `word-replenish`
@@ -3360,7 +3365,7 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
 - next: Force something out of its place -- `word-eject`
 - next: Beat or throb in a regular rhythm -- `word-pulsate`
 - Able to be drawn into wire without breaking -- `word-ductile`
-- next: Lead musicians through a performance -- `word-conduct`
+- next: Guide an orchestra through a change of tempo -- `word-conduct`
 - next: Yield a point to the other side -- `word-concede`
 
 **Items**
@@ -3525,6 +3530,10 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
   • **ject**, throw, from Latin *jacere*, *jactus*
 
 - `word-conduct` conduct
+
+  **Conduct**
+  • Latin *ducere* meant “to lead.”
+  • A conductor leads with a gesture. The musicians make the sound.
 
   ---
 
@@ -3715,8 +3724,7 @@ background: ![A reader tries to squeeze one more novel onto a crowded shelf.](as
 - next: An overwhelming passion for collecting books -- `word-bibliomania`
 - next: Skilled enough to do a job well -- `word-proficient`
 - Force a fluid into something -- `word-inject`
-- next: Cast an image onto a surface -- `word-project`
-- next: Go forward with what you were doing -- `word-proceed`
+- next: Cast a small image onto a distant screen -- `word-project`
 
 **Items**
 - `part-in-into` in- (into)
@@ -3877,6 +3885,10 @@ background: ![A reader tries to squeeze one more novel onto a crowded shelf.](as
   • **-ite**, an ending used to name minerals, from Greek *-itēs*
 
 - `word-project` project
+
+  **Project**
+  • Latin *jacere* meant “to throw.” Add **pro-**, “forward.”
+  • A projector throws light forward to put an image on a wall.
 
   ---
 
@@ -4464,17 +4476,17 @@ background: ![A comic artist models the hand of a small hero catching a bus.](as
 
 *Chapter 18.*
 
-*sub-, super-, scend, retract*
+*sub-, super-, scend*
 
 > NOTE: Background concept — superhuman. A teen making a superhero comic inks a small girl catching the underside of a falling city bus. On the facing page the artist’s own hand is the model for the hero’s giant outstretched palm.
 
 **Goals**
-- Below zero on a thermometer -- `word-subzero`
-- next: Beyond what an ordinary person can do -- `word-superhuman`
+- Describe a temperature of minus eight degrees -- `word-subzero`
+- next: Oversee the work of a group of volunteers -- `extra-supervise`
 - next: Climb to a higher point -- `word-ascend`
 - Formally take back a statement -- `word-retract`
 - next: Bring back to life or consciousness -- `word-revive`
-- next: Look over a draft and change it -- `word-revise`
+- next: Give a first draft a second look and change what could be clearer -- `word-revise`
 
 **Items**
 - `intro-sub` sub-
@@ -4517,8 +4529,8 @@ background: ![A comic artist models the hand of a small hero catching a bus.](as
   **super-**
 
   From Latin *super*, “above or beyond.”
+  • *supervise*, watch over someone’s work
   • *superhuman*, beyond what an ordinary person can do
-  • *superficial*, only on the surface
   • *superfluous*, more than the situation calls for
 
 - `part-human` human
@@ -4612,11 +4624,6 @@ background: ![A comic artist models the hand of a small hero catching a bus.](as
 
 - `word-superhuman` superhuman
 
-  **super-** from Latin *super*, “above or beyond”
-  • *superhuman*, beyond what an ordinary person can do
-  • *superficial*, only on the surface
-  • *superfluous*, more than the situation calls for
-
   ---
 
   **superhuman**
@@ -4658,6 +4665,10 @@ background: ![A comic artist models the hand of a small hero catching a bus.](as
 
 - `word-revise` revise
 
+  **Revise**
+  • **Re-** means “again.” Latin *visere* meant “to look at.”
+  • When you revise a draft, you look at it again with changes in mind.
+
   ---
 
   **revise**
@@ -4688,9 +4699,10 @@ background: ![A comic artist models the hand of a small hero catching a bus.](as
 
 - `extra-supervise` supervise
 
-  **Supervise**
-  • Oversee someone’s work or an activity.
-  • The pieces mean “over” and “see.” To *oversee* gives the same picture in English.
+  **super-** from Latin *super*, “above or beyond”
+  • *supervise*, watch over someone’s work
+  • *superhuman*, beyond what an ordinary person can do
+  • *superfluous*, more than the situation calls for
 
   ---
 
@@ -4770,7 +4782,7 @@ background: ![The same star-shaped sunglasses appear on a phone, an ad and a jac
 
 **Goals**
 - A voice that stays on one pitch -- `word-monotone`
-- next: Do several jobs at once -- `word-multitask`
+- next: Do two jobs at once, such as keeping score while announcing a game -- `word-multitask`
 - next: Present everywhere at once -- `word-omnipresent`
 - Having to do with hearing -- `word-auditory`
 - next: More than the situation calls for -- `word-superfluous`
@@ -4849,8 +4861,8 @@ background: ![The same star-shaped sunglasses appear on a phone, an ad and a jac
   **super-**
 
   From Latin *super*, “above or beyond.”
+  • *supervise*, watch over someone’s work
   • *superhuman*, beyond what an ordinary person can do
-  • *superficial*, only on the surface
   • *superfluous*, more than the situation calls for
 
 - `part-fluous` fluous
@@ -5032,7 +5044,6 @@ background: ![A dinosaur on screen and a cat stealing chicken both bare their te
 - next: An animal that feeds mainly on other animals -- `word-carnivore`
 - next: Knowing everything -- `word-omniscient`
 - Essential to staying alive -- `word-vital`
-- next: Having to do with sight -- `word-visual`
 - next: An animal that eats both plants and animals -- `word-omnivore`
 
 **Items**
@@ -5311,11 +5322,11 @@ background: ![A runner lowers a medal to the curb beside a teammate.](assets/21-
 
 **Goals**
 - Friendly and easy to get along with -- `word-amiable`
+- next: Describe an advantage, such as trust, that nobody can touch -- `word-intangible`
 - next: Concern for someone else’s troubles -- `word-sympathy`
-- next: Fear or hostility toward people seen as foreign -- `word-xenophobia`
-- Unable to be heard -- `word-inaudible`
+- Describe a whistle a dog can hear but its owner cannot -- `word-inaudible`
 - next: Still whole and untouched by damage -- `word-intact`
-- next: Impossible to touch or hold physically -- `word-intangible`
+- next: Fear or hostility toward people seen as foreign -- `word-xenophobia`
 
 **Items**
 - `intro-ami` ami
@@ -6479,7 +6490,7 @@ background: ![An optical microscope holds a sliver of onion peel on the left. It
   • *hyperactive*, unusually active and unable to stay still
   • *hyperthermia*, an abnormally high body temperature
 
-  Not to be confused with **hypo-** meaning “below”, e.g. in *hypothermia* body temperature is too low.
+  Not to be confused with **hypo-** meaning “below,” as in *hypoactive*, less active than usual.
 
 - `part-active` active
 
@@ -6564,7 +6575,7 @@ background: ![An optical microscope holds a sliver of onion peel on the left. It
   • *hyperactive*, unusually active and unable to stay still
   • *hyperthermia*, an abnormally high body temperature
 
-  Not to be confused with **hypo-** meaning “below”, e.g. in *hypothermia* body temperature is too low.
+  Not to be confused with **hypo-** meaning “below,” as in *hypoactive*, less active than usual.
 
   ---
 
@@ -6657,7 +6668,7 @@ background: ![An optical microscope holds a sliver of onion peel on the left. It
 
   **Hyperthermia**
   • An abnormally high body temperature.
-  • Not to be confused with **hypo-** meaning “below.” In *hypothermia*, body temperature falls too low.
+  • Not to be confused with **hypo-** meaning “below,” as in *hypoactive*, less active than usual.
 
   ---
 
@@ -6669,7 +6680,7 @@ background: ![An optical microscope holds a sliver of onion peel on the left. It
   • **hyper-**, over or excessively, from Greek *hyper*
   • **thermia**, a condition involving heat or temperature, from Greek *thermē*, heat
 
-  Not to be confused with **hypo-** meaning “below.” In *hypothermia*, body temperature falls too low.
+  Not to be confused with **hypo-** meaning “below,” as in *hypoactive*, less active than usual.
 
 - `extra-hypoactive` hypoactive
 
@@ -6702,14 +6713,14 @@ background: ![An optical microscope holds a sliver of onion peel on the left. It
   • **script**, write, from Latin *scribere*, *scriptus*
 
 **Combinations**
-- `intro-hyper` [consume] + `part-active` [transform] -> `word-hyperactive`
+- `intro-hyper` [preserve] + `part-active` [preserve] -> `word-hyperactive`
 - `part-sub` [consume] + `part-script` [transform] -> `word-subscript`
-- `intro-hypo` [consume] + `part-thermia` [transform] -> `word-hypothermia`
+- `intro-hypo` [preserve] + `part-thermia` [preserve] -> `word-hypothermia`
 - `part-sub` [consume] + `word-marine` [transform] -> `word-submarine`
 - `intro-micro` [consume] + `part-scope` [transform] -> `word-microscope`
 - `part-sub` [consume] + `part-terranean` [transform] -> `word-subterranean`
-- `intro-hyper` [consume] + `part-thermia` [transform] -> `extra-hyperthermia`
-- `intro-hypo` [consume] + `part-active` [transform] -> `extra-hypoactive`
+- `intro-hyper` [preserve] + `part-thermia` [preserve] -> `extra-hyperthermia`
+- `intro-hypo` [preserve] + `part-active` [preserve] -> `extra-hypoactive`
 - `intro-micro` [consume] + `part-script` [transform] -> `extra-microscript`
 
 ## Seeing light and color
@@ -6726,7 +6737,7 @@ background: ![A fan of rose and plum swatches echoes the bands of shadow over a 
 - next: Relating to colors or their arrangement -- `word-chromatic`
 - next: Someone who watches an event -- `word-spectator`
 - Meet or cross one another -- `word-intersect`
-- next: Done by hand -- `word-manual`
+- next: Describe work done by someone’s hands -- `word-manual`
 
 **Items**
 - `intro-luc` luc
@@ -7211,7 +7222,7 @@ background: ![A thumb adjusts the crop of a team photo to leave out an address l
 **Goals**
 - Lasting a long time or returning over and over -- `word-chronic`
 - next: Predict what is likely to happen using the information available -- `word-forecast`
-- next: A point halfway between two ends -- `word-midpoint`
+- next: The spot exactly as far from one end of a bridge as from the other -- `word-midpoint`
 - Travel all the way around a place or object -- `word-circumnavigate`
 - next: Careful to consider risks on every side -- `word-circumspect`
 - next: Examine something carefully -- `word-inspect`
@@ -7697,10 +7708,10 @@ background: ![A painted moon rises on stage as a stack of weights descends.](ass
 
 **Goals**
 - A substance added to a liquid to lower its freezing point -- `word-antifreeze`
-- next: A weight that balances a load on the other side -- `word-counterweight`
+- next: The load on the back of a crane that balances what it lifts -- `word-counterweight`
 - next: An oxide with two oxygen atoms per molecule or formula unit -- `word-dioxide`
 - Events arranged in the order they happened -- `word-chronology`
-- next: Feeling sure about an ability or an outcome -- `word-confident`
+- next: Sure of yourself because you trust your own ability -- `word-confident`
 
 **Items**
 - `intro-anti` anti-
@@ -7944,7 +7955,7 @@ background: ![One sibling offers a dumpling to the other across a game controlle
 - next: Hostile and itching for a fight -- `word-belligerent`
 - next: Calm someone who is angry or upset -- `word-pacify`
 - A substance that counteracts a poison -- `word-antidote`
-- next: Varied; made up of different kinds -- `word-diverse`
+- next: Describe a collection whose pieces come from many different traditions -- `word-diverse`
 
 **Items**
 - `intro-phil` phil
@@ -7999,7 +8010,7 @@ background: ![One sibling offers a dumpling to the other across a game controlle
   From Latin *bellum*, “war.” The same family includes **bell**.
   • *belligerent*, literally “waging war,” now eager to fight
   • *antebellum*, belonging to the period before a war
-  • *bellicose*, eager to start a quarrel or fight
+  • *rebellion*, an uprising against those in power
 
 - `part-gerent` gerent
 
@@ -8043,7 +8054,7 @@ background: ![One sibling offers a dumpling to the other across a game controlle
   From Latin *pax*, *pacis*, “peace.”
   • *pacify*, calm someone who is angry or upset
   • *pacifier*, something given to a baby to soothe it
-  • *pacific*, peaceful and inclined to avoid conflict
+  • *pacifist*, someone who opposes war on principle
 
 - `word-philanthropy` philanthropy
 
@@ -8083,7 +8094,7 @@ background: ![One sibling offers a dumpling to the other across a game controlle
   **bell** from Latin *bellum*, “war”
   • *belligerent*, literally “waging war,” now eager to fight
   • *antebellum*, belonging to the period before a war
-  • *bellicose*, eager to start a quarrel or fight
+  • *rebellion*, an uprising against those in power
 
   ---
 
@@ -8096,6 +8107,10 @@ background: ![One sibling offers a dumpling to the other across a game controlle
   • **gerent**, carrying on or waging, from Latin *gerere*, to carry on
 
 - `word-diverse` diverse
+
+  **Diverse**
+  • Latin *diversus* meant “turned in different directions.”
+  • Today a **diverse** group includes people of many different kinds.
 
   ---
 
@@ -8112,7 +8127,7 @@ background: ![One sibling offers a dumpling to the other across a game controlle
   **pac** from Latin *pax*, *pacis*, “peace”
   • *pacify*, calm someone who is angry or upset
   • *pacifier*, something given to a baby to soothe it
-  • *pacific*, peaceful and inclined to avoid conflict
+  • *pacifist*, someone who opposes war on principle
 
   ---
 
@@ -8180,8 +8195,8 @@ background: ![A ribbon of tangled tape trails from a cassette into the open play
 
 **Goals**
 - Someone who gives money or other help to a person or cause -- `word-benefactor`
-- next: Fail to work properly -- `word-malfunction`
-- next: Write a word with the wrong letters -- `word-misspell`
+- next: Someone who deliberately does harm or commits a crime -- `extra-malefactor`
+- next: Make the mistake of writing “necessary” with two c’s -- `word-misspell`
 - Eager to start a quarrel or fight -- `word-bellicose`
 - next: Peaceful and inclined to avoid conflict -- `word-pacific`
 
@@ -8217,7 +8232,7 @@ background: ![A ribbon of tangled tape trails from a cassette into the open play
   From Latin *bellum*, “war.” The same family includes **bell**.
   • *belligerent*, literally “waging war,” now eager to fight
   • *antebellum*, belonging to the period before a war
-  • *bellicose*, eager to start a quarrel or fight
+  • *rebellion*, an uprising against those in power
 
 - `part-ose` -ose
 
@@ -8237,9 +8252,9 @@ background: ![A ribbon of tangled tape trails from a cassette into the open play
   **mal-**
 
   From Latin *male*, “badly or ill.”
-  • *malfunction*, fail to work properly
+  • *malefactor*, someone who does harm (**male-** + **factor**, “doer”)
   • *malicious*, intending harm
-  • *malcontent*, someone dissatisfied with the way things are
+  • *malfunction*, fail to work properly
 
 - `part-function` function
 
@@ -8261,7 +8276,7 @@ background: ![A ribbon of tangled tape trails from a cassette into the open play
   From Latin *pax*, *pacis*, “peace.” The same family includes **pac**.
   • *pacify*, calm someone who is angry or upset
   • *pacifier*, something given to a baby to soothe it
-  • *pacific*, peaceful and inclined to avoid conflict
+  • *pacifist*, someone who opposes war on principle
 
 - `part-fic` -fic
 
@@ -8327,11 +8342,6 @@ background: ![A ribbon of tangled tape trails from a cassette into the open play
 
 - `word-malfunction` malfunction
 
-  **mal-** from Latin *male*, “badly or ill”
-  • *malfunction*, fail to work properly
-  • *malicious*, intending harm
-  • *malcontent*, someone dissatisfied with the way things are
-
   ---
 
   **malfunction**
@@ -8373,9 +8383,10 @@ background: ![A ribbon of tangled tape trails from a cassette into the open play
 
 - `extra-malefactor` malefactor
 
-  **Malefactor**
-  • Someone who does wrong, especially someone who commits a crime.
-  • A *benefactor* does good. A *malefactor* does harm. The prefix appears as **male-** here.
+  **mal-** from Latin *male*, “badly or ill”
+  • *malefactor*, someone who does harm (**male-** + **factor**, “doer”)
+  • *malicious*, intending harm
+  • *malfunction*, fail to work properly
 
   ---
 
@@ -8457,7 +8468,6 @@ background: ![A film festival nomination recognises the sound technician coiling
 - next: Departing from the usual pattern -- `word-atypical`
 - The principle of putting your own interests first -- `word-egoism`
 - next: The belief that disputes should be settled without war -- `word-pacifism`
-- next: An approach to art that shows everyday life as it is -- `word-realism`
 
 **Items**
 - `intro-nomin` nomin
@@ -8988,9 +8998,9 @@ background: ![A trail of chalk marks leads to a climber gripping a coral hold on
   **mal-**
 
   From Latin *male*, “badly or ill.”
-  • *malfunction*, fail to work properly
+  • *malefactor*, someone who does harm (**male-** + **factor**, “doer”)
   • *malicious*, intending harm
-  • *malcontent*, someone dissatisfied with the way things are
+  • *malfunction*, fail to work properly
 
 - `part-nutrition` nutrition
 
@@ -9369,11 +9379,11 @@ background: ![A phone lens reveals a tiny dragon painted on a fingernail.](asset
 
 **Goals**
 - Make something look bigger -- `word-magnify`
-- next: The highest value in a range -- `word-maximum`
+- next: The upper limit on what a bridge can carry -- `word-maximum`
 - next: Existing in large numbers -- `word-numerous`
 - The quality of telling the truth -- `word-veracity`
 - next: A feeling of strong ill will -- `word-animosity`
-- next: The greatest amount something can hold -- `word-capacity`
+- next: The amount a bottle holds when filled to the brim -- `word-capacity`
 
 **Items**
 - `intro-magn` magn

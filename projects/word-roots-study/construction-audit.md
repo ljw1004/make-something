@@ -1,5 +1,7 @@
 # Which word builds need an explanation?
 
+This review describes the earlier 224-goal manuscript. The [gameplay audit](gameplay-word-audit.md) records the subsequent decisions about active recall, including which words became optional.
+
 I reviewed every pair of ingredients against its goal. The question was whether an eighth grader could explain what each part contributes **after** getting the right answer. Recognizing *renovate* still leaves *novate* unexplained. Recognizing *magnanimous* gives little help with Latin *animus*, “spirit.”
 
 All 224 playable words have a two-part explanation in the encyclopedia. The first column below marks the 33 words with an additional whole-word discovery. The middle column records 98 other builds with an unfamiliar stem, a spelling change or a historical sense worth looking up. A short first-use example already does some of that work for words such as *postpone*, *hapless*, *brevity* and *intramural*. The final column contains the 93 builds where the current root teaching and ordinary practice seemed sufficient. These are editorial judgments about these particular clues.

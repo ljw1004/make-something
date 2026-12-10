@@ -1,5 +1,21 @@
 # Dictionary Game playtest notes
 
+## Active recall in the revised boards
+
+Fresh players used the terminal game for short, unscored chapter trials. The first pass sampled chapter 5 in fast mode and chapters 11, 12, 18, 26 and 33 in detailed mode. Four new players revisited chapters 11, 18, 26 and 33 after edits. Each player had the usual checkpoint history. The follow-ups in 11 and 26 invited an optional experiment. These observations can tell us whether an experiment works and what prompted a particular choice. They do not measure how often students will experiment spontaneously, what they remember the next day or a change in the formal Fun score.
+
+| Chapter | What happened and what changed |
+| --- | --- |
+| 5 | The fast player considered both *unwind* and *rewind* for a reel. “Loosen” settled the first choice. Returning to an earlier passage settled the second. The numbered menu supplied the candidate words. |
+| 11–12 | The first chapter 11 player wanted to make *implant* after making *immerse*, but **im-** had disappeared. The revised board keeps the pieces available. A fresh player made *immerse → implant → exhale → explant → transplant* and explained both detours from “into” and “out.” In chapter 12 a different player tried the misleading **im- (not)** with **port** and saw the correct “into” reading. The final board also accepts that experiment immediately after *impartial*. |
+| 18 | A player distinguished **vise** from **vive** but reported that the opening named *retract* before the clue. The revised opening names the three new families. A fresh player then built *retract*, *revive* and *revise* and described how “back” and “look” guided the choices. |
+| 26 | The first player wanted to try *hyperthermia* after making *hyperactive*. The **hyper-** tile was gone, and the card had just named the next required answer. The revised card contrasts *hypoactive*. A fresh player tried both optional words, *hyperthermia* and *hypoactive*, before combining **hypo-** and **thermia** for the low-temperature clue. |
+| 33 | A player reused **factor** to change a giver into a wrongdoer, then recognized *bellicose* and *pacific* from the preceding cards. Chapter 32 now illustrates **bell** with *rebellion* and **pac** with *pacifist*. A fresh player again switched the prefix on **factor**, recognized *bellicose*, and connected **paci** with peace to recover *pacific*. |
+
+On the final manuscript (`ba1ba381`), legal replay reached the end card through all 40 vocabulary chapters. The largest opening board had ten tiles. Each optional opening choice was tried on a fresh copy of that board, and every resulting chapter could still be finished. Separate ordered checks covered the experiments after *immerse*, *exhale*, *impartial* and both temperature cards. Lint reported one unused declaration for the closing dictionary illustration and zero errors. [Decisions by word](gameplay-word-audit.md) · [Current family coverage](coverage.md)
+
+## Earlier scored runs
+
 **Keep the older meanings that make a familiar word click.** All six players who tested chapter 3's shorter opening valued learning that *list* once meant “desire.” In chapter 39 of Dictionary Game, six out of six linked *renovate* with *novice* and said this helped them understand *nov*. All six in chapter 40 valued the magnanimous winner crediting her rival. Across both chapters the six players in each mode completed the boards. [fast report](playtests/2026.12.09_10.42.38/report.md) and [detailed report](playtests/2026.12.09_10.42.39/report.md).
 
 **The strongest opportunity is a fresh word after an example.** On the full version, *benefit* and *numeral* sometimes felt like recalling an exact word and definition from the preceding lessons. Chapter 35's *generate* earned its place because birth and origin helped explain a familiar verb. In the current manuscript *benefit* gets its own explanation of *fit*. On a future pass, keep the three short examples on each first-use card but try replacing one exact answer in a preceding card with a sibling word. Chapter 38’s *numeral* example is a candidate, leaving chapter 39’s clue as a chance to retrieve *numer*. The current *-itude* tile and *magnitude* encyclopedia define the ending; the three latest detailed players still lacked that connection during the build.
