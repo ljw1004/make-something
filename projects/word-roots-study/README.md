@@ -14,6 +14,8 @@ The [grade-four familiarity audit](grade-four-audit.md) records the decision to 
 
 The [gameplay word audit](gameplay-word-audit.md) records which choices changed and where each affected family still gets required practice. Of the 109 families, 94 return as a required build in a later chapter.
 
+The [goal wording audit](goal-audit.md) records 117 revised definitions across 218 clues and two goals with competing builds.
+
 The [construction audit](construction-audit.md) examined the earlier set of 224 required builds, including words whose meaning changes substantially between their roots and modern English.
 
 [Playtest findings and all 40 chapter scores](working-notes.md) · [Run versions and reports](playtests/README.md)

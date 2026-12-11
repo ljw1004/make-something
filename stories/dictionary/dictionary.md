@@ -17,8 +17,8 @@ background: ![Two teammates move a soccer-ball magnet from Saturday to Sunday as
 
 **Goals**
 - Different from what’s typical -- `word-abnormal`
-- next: Put a plan off until a later time -- `word-postpone`
-- Bring an oven to the right temperature before the bread goes in -- `word-preheat`
+- next: Put off until later -- `word-postpone`
+- Heat in advance -- `word-preheat`
 
 **Items**
 - `intro-ab` ab-
@@ -185,7 +185,7 @@ background: ![Two friends with matching bracelets meet palms at a train window.]
 > NOTE: Background concept — wistful. From the platform, a girl presses her palm to the train window. Her best friend meets it from the other side. They’re wearing the friendship bracelets they made all summer.
 
 **Goals**
-- Full of longing for something out of reach -- `word-wistful`
+- Feeling a gentle sadness mixed with longing -- `word-wistful`
 - next: Having bad luck -- `word-hapless`
 - Free someone from blame or responsibility -- `word-absolve`
 
@@ -394,7 +394,7 @@ background: ![A four-word phone message lies beside a page of crossed-out apolog
 - Able to withstand wear or damage over time -- `word-durable`
 - next: Shortness in time or expression -- `word-brevity`
 - Lacking energy or interest -- `word-listless`
-- next: Describe pressure that never lets up -- `word-relentless`
+- next: Never letting up -- `word-relentless`
 
 **Items**
 - `part-dur-e` dur
@@ -580,8 +580,8 @@ background: ![An open book shows a climber reaching across a crumbling ice bridg
 - Full of danger -- `word-perilous`
 - next: The quality of being easy to understand -- `word-clarity`
 - next: Possible to do in practice -- `word-feasible`
-- Open to being hurt or harmed -- `word-vulnerable`
-- next: Hardship or serious difficulty -- `word-adversity`
+- Open to harm -- `word-vulnerable`
+- next: Hardship -- `word-adversity`
 
 **Items**
 - `part-peril` peril
@@ -791,12 +791,12 @@ background: ![A paused skate clip shows daylight beneath a sneaker.](assets/05-r
 > NOTE: Background concept — rewind. Two friends hunch over a skate clip, dragging the video back to the landing. One swears her foot never touched the ground. In the paused frame there’s a sliver of daylight beneath her sneaker.
 
 **Goals**
-- Loosen a cord that has been wrapped around a reel -- `extra-unwind`
-- next: Take a recording back to a passage you want to hear again -- `word-rewind`
-- next: Reach different conclusions about the same question -- `word-disagree`
-- Of great importance or consequence -- `word-momentous`
-- next: Showing intense enthusiasm for a cause -- `word-zealous`
-- next: Suggesting that something bad is about to happen -- `word-ominous`
+- Uncoil something -- `extra-unwind`
+- next: Run a recording back to an earlier point -- `word-rewind`
+- next: Hold a different opinion -- `word-disagree`
+- Of great importance -- `word-momentous`
+- next: Showing intense enthusiasm -- `word-zealous`
+- next: Suggesting trouble ahead -- `word-ominous`
 
 **Items**
 - `intro-un` un-
@@ -1064,9 +1064,9 @@ background: ![One friend lifts the other as they spot their names on the cast li
 > NOTE: Background concept — elation. Two friends find both their names on the cast list. One is still pointing at the second name when the other lifts her clean off the floor.
 
 **Goals**
-- Put a mistake right -- `word-rectify`
-- next: A feeling of great joy -- `word-elation`
-- next: The one musician playing the featured part while the orchestra accompanies them -- `word-soloist`
+- Put something right -- `word-rectify`
+- next: Great joy -- `word-elation`
+- next: A performer with a featured part for one -- `word-soloist`
 - Refusing to give way under pressure -- `word-unyielding`
 - next: Unsupported by facts or evidence -- `word-unfounded`
 
@@ -1321,11 +1321,11 @@ background: ![Two hands fit a broken skateboard together across a split dragon d
 > NOTE: Background concept — rupture. At the lip of the half-pipe a skater holds up a deck snapped clean in two. Her friend fits the halves together; the painted dragon across the bottom has a gap through its grin.
 
 **Goals**
-- A tear or break in something that held together -- `word-rupture`
-- next: Cut apart a specimen to examine its structure -- `word-dissect`
-- next: Clear the ice from a frozen windshield -- `word-defrost`
-- A collection assembled from several sources -- `word-compilation`
-- next: Make a sound louder or a signal stronger -- `word-amplify`
+- A tear or break -- `word-rupture`
+- next: Cut apart to study the structure -- `word-dissect`
+- next: Remove ice or frost -- `word-defrost`
+- A collection brought together in one work -- `word-compilation`
+- next: Make louder or stronger -- `word-amplify`
 
 **Items**
 - `intro-rupt` rupt
@@ -1584,11 +1584,11 @@ background: ![A grandmother’s cooking video carries the same caption in Spanis
 
 **Goals**
 - Able to use two languages -- `word-bilingual`
-- next: The shape of either piece when a disk is cut along its diameter -- `word-semicircle`
+- next: Half a circle -- `word-semicircle`
 - next: A flat figure with eight sides -- `word-octagon`
-- Show that a widely repeated claim is nonsense -- `word-debunk`
-- next: Work out the meaning of a coded message -- `word-decipher`
-- next: Turn aside from the intended route -- `word-deviate`
+- Expose a claim or belief as false -- `word-debunk`
+- next: Make sense of something coded or hard to read -- `word-decipher`
+- next: Stray from a course or standard -- `word-deviate`
 
 **Items**
 - `intro-bi` bi-
@@ -1852,9 +1852,9 @@ background: ![Rain falls on distant hills as a girl opens her umbrella on dry gr
 > NOTE: Background concept — predict. A girl spots a squall coming over the hills and opens her umbrella before the first drops reach her.
 
 **Goals**
-- Say what will happen ahead of time -- `word-predict`
-- next: Believable or worthy of trust -- `word-credible`
-- next: Spoken aloud or produced by the voice -- `word-vocal`
+- Say what you think will happen -- `word-predict`
+- next: Believable -- `word-credible`
+- next: Relating to or produced by the voice -- `word-vocal`
 - A contest that decides who advances to the final -- `word-semifinal`
 - next: A sea animal with eight arms -- `word-octopus`
 
@@ -2123,12 +2123,12 @@ background: ![A folded heart peeks out of a locker while its sender looks back.]
 > NOTE: Background concept — missive. Somebody has gone to the trouble of folding a letter into a tiny paper heart. It’s sticking out of a locker vent. At the far end of the hall, its sender is pretending to tie a shoe.
 
 **Goals**
-- Take someone away by force -- `word-abduct`
-- next: Easy to carry from place to place -- `word-portable`
+- Take someone away by force or trickery -- `word-abduct`
+- next: Easy to carry -- `word-portable`
 - next: A letter or other written message -- `word-missive`
-- Sudden or unexpectedly brief -- `word-abrupt`
-- next: Cause someone or something to lose trust or respect -- `word-discredit`
-- next: Interrupt the normal course of an event -- `word-disrupt`
+- Sudden or curt -- `word-abrupt`
+- next: Make someone or something seem less trustworthy -- `word-discredit`
+- next: Interrupt the normal course of something -- `word-disrupt`
 
 **Items**
 - `intro-duct` duct
@@ -2426,10 +2426,10 @@ background: ![A diver’s breath hangs in the air at the edge of the board.](ass
 
 **Goals**
 - Plunge completely into a liquid -- `word-immerse`
-- next: Breathe air out -- `word-exhale`
+- next: Breathe out -- `word-exhale`
 - next: Move a plant from one place to grow in another -- `word-transplant`
-- The choice and use of words in speech or writing -- `word-diction`
-- next: Belief given to a claim or witness -- `word-credence`
+- Choice of words in speech or writing -- `word-diction`
+- next: Belief that something is true -- `word-credence`
 
 **Items**
 - `intro-im-into` im- (into)
@@ -2714,11 +2714,11 @@ background: ![A student referee crouches to check a friend’s cleat print again
 > NOTE: Background concept — impartial. A student referee crouches to see exactly where her friend stepped. A cleat print beyond the chalk settles the call.
 
 **Goals**
-- Judging fairly without taking sides -- `word-impartial`
-- next: Speak up publicly for a cause -- `word-advocate`
-- next: Carry goods or people from place to place -- `word-transport`
-- Cut into two equal parts -- `word-bisect`
-- next: Ship goods out of a country for sale -- `word-export`
+- Fair to all sides -- `word-impartial`
+- next: Speak in support of someone or something -- `word-advocate`
+- next: Carry from place to place -- `word-transport`
+- Divide into two equal parts -- `word-bisect`
+- next: Supply goods or services to another country -- `word-export`
 - next: Passing through or lasting only a short time -- `word-transient`
 
 **Items**
@@ -3004,13 +3004,13 @@ background: ![Two friends draw facing pages of a haunted-house comic.](assets/13
 > NOTE: Background concept — coauthor. Two friends writing a haunted-house comic have traded notebooks across a café table. One has drawn a door beneath the stairs; the other is sketching what lives behind it. Both names share the cover.
 
 **Goals**
-- Move someone up to a higher rank -- `word-promote`
-- next: Share the writing credit for a book you helped create -- `word-coauthor`
+- Raise to a higher rank -- `word-promote`
+- next: Write with another person -- `word-coauthor`
 - next: Move back or grow more distant -- `word-recede`
-- next: Send money owed to someone -- `word-remit`
-- Fill up a supply that has run low -- `word-replenish`
-- next: Officially take back permission -- `word-revoke`
-- next: Send or pass something from one place or person to another -- `word-transmit`
+- next: Send money -- `word-remit`
+- Fill up again -- `word-replenish`
+- next: Officially cancel or take back -- `word-revoke`
+- next: Send from one place or person to another -- `word-transmit`
 
 **Items**
 - `intro-pro` pro-
@@ -3362,11 +3362,11 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
 
 **Goals**
 - A vehicle built to pull heavy loads -- `word-tractor`
-- next: Force something out of its place -- `word-eject`
+- next: Throw out -- `word-eject`
 - next: Beat or throb in a regular rhythm -- `word-pulsate`
 - Able to be drawn into wire without breaking -- `word-ductile`
-- next: Guide an orchestra through a change of tempo -- `word-conduct`
-- next: Yield a point to the other side -- `word-concede`
+- next: Lead a group of musicians -- `word-conduct`
+- next: Admit or yield a point -- `word-concede`
 
 **Items**
 - `intro-tract` tract
@@ -3719,12 +3719,12 @@ background: ![A reader tries to squeeze one more novel onto a crowded shelf.](as
 > NOTE: Background concept — bibliomania. A fantasy reader tries to slide one last sprayed-edge novel onto the shelf. Every inch is taken. Even the nightstand is a stack of books with a reading lamp balanced on top.
 
 **Goals**
-- Write or carve words on a surface -- `word-inscribe`
-- next: A soft, dark form of carbon used in pencils -- `word-graphite`
+- Write or carve on a surface -- `word-inscribe`
+- next: A soft, dark form of carbon -- `word-graphite`
 - next: An overwhelming passion for collecting books -- `word-bibliomania`
-- next: Skilled enough to do a job well -- `word-proficient`
+- next: Skilled at something -- `word-proficient`
 - Force a fluid into something -- `word-inject`
-- next: Cast a small image onto a distant screen -- `word-project`
+- next: Cast an image onto a surface -- `word-project`
 
 **Items**
 - `part-in-into` in- (into)
@@ -4231,9 +4231,9 @@ background: ![A friend adds a small message under a much larger yearbook autogra
 **Goals**
 - Able to be heard -- `word-audible`
 - next: Able to be seen -- `word-visible`
-- next: Able to be touched or felt -- `word-tangible`
+- next: Able to be touched -- `word-tangible`
 - next: A list of sources used in a work or written about a subject -- `word-bibliography`
-- An extra note at the end of a letter -- `word-postscript`
+- A note added after the main text -- `word-postscript`
 - next: A written record of spoken words -- `word-transcript`
 - next: A written account of someone’s life -- `word-biography`
 
@@ -4481,12 +4481,12 @@ background: ![A comic artist models the hand of a small hero catching a bus.](as
 > NOTE: Background concept — superhuman. A teen making a superhero comic inks a small girl catching the underside of a falling city bus. On the facing page the artist’s own hand is the model for the hero’s giant outstretched palm.
 
 **Goals**
-- Describe a temperature of minus eight degrees -- `word-subzero`
-- next: Oversee the work of a group of volunteers -- `extra-supervise`
-- next: Climb to a higher point -- `word-ascend`
-- Formally take back a statement -- `word-retract`
+- Below zero degrees -- `word-subzero`
+- next: Oversee someone’s work or an activity -- `extra-supervise`
+- next: Rise or move upward -- `word-ascend`
+- Take back a statement -- `word-retract`
 - next: Bring back to life or consciousness -- `word-revive`
-- next: Give a first draft a second look and change what could be clearer -- `word-revise`
+- next: Make changes to improve or correct something -- `word-revise`
 
 **Items**
 - `intro-sub` sub-
@@ -4781,8 +4781,8 @@ background: ![The same star-shaped sunglasses appear on a phone, an ad and a jac
 > NOTE: Background concept — omnipresent. On the bus ride home, the same influencer’s purple star sunglasses stare out from a phone, a shelter ad and the jacket patch on the kid in the next seat.
 
 **Goals**
-- A voice that stays on one pitch -- `word-monotone`
-- next: Do two jobs at once, such as keeping score while announcing a game -- `word-multitask`
+- A sound that stays on one pitch -- `word-monotone`
+- next: Do several things at once -- `word-multitask`
 - next: Present everywhere at once -- `word-omnipresent`
 - Having to do with hearing -- `word-auditory`
 - next: More than the situation calls for -- `word-superfluous`
@@ -5040,7 +5040,7 @@ background: ![A dinosaur on screen and a cat stealing chicken both bare their te
 
 **Goals**
 - Having to do with the skin -- `word-dermal`
-- next: Someone who treats teeth -- `word-dentist`
+- next: Someone trained to care for teeth and gums -- `word-dentist`
 - next: An animal that feeds mainly on other animals -- `word-carnivore`
 - next: Knowing everything -- `word-omniscient`
 - Essential to staying alive -- `word-vital`
@@ -5322,10 +5322,10 @@ background: ![A runner lowers a medal to the curb beside a teammate.](assets/21-
 
 **Goals**
 - Friendly and easy to get along with -- `word-amiable`
-- next: Describe an advantage, such as trust, that nobody can touch -- `word-intangible`
+- next: Impossible to touch -- `word-intangible`
 - next: Concern for someone else’s troubles -- `word-sympathy`
-- Describe a whistle a dog can hear but its owner cannot -- `word-inaudible`
-- next: Still whole and untouched by damage -- `word-intact`
+- Impossible to hear -- `word-inaudible`
+- next: Whole and undamaged -- `word-intact`
 - next: Fear or hostility toward people seen as foreign -- `word-xenophobia`
 
 **Items**
@@ -5527,8 +5527,8 @@ background: ![A basketball player’s left-handed shot sits beside tallies for b
 - Equipment that steers a vehicle by itself -- `word-autopilot`
 - next: Seeing everything from your own point of view -- `word-egocentric`
 - next: Equally skillful with either hand -- `word-ambidextrous`
-- Draw someone’s attention away from what they are doing -- `word-distract`
-- next: Showing romantic love -- `word-amorous`
+- Draw someone’s attention away -- `word-distract`
+- next: Feeling or showing romantic attraction -- `word-amorous`
 
 **Items**
 - `intro-auto` auto-
@@ -5721,8 +5721,8 @@ background: ![Two handwritten pages of a novel show its opening lines and a penc
 - Come together for a meeting -- `word-convene`
 - next: A handwritten document or a draft prepared for publication -- `word-manuscript`
 - next: A lever operated with a foot -- `word-pedal`
-- Speak to someone as though they were beneath you -- `word-condescend`
-- next: Having mixed feelings about a choice -- `word-ambivalent`
+- Treat someone as though they were beneath you -- `word-condescend`
+- next: Having mixed feelings -- `word-ambivalent`
 - next: Someone with both outgoing and reserved tendencies -- `word-ambivert`
 
 **Items**
@@ -5988,11 +5988,11 @@ background: ![A bike wheel pauses where a rocky track and a smooth trail diverge
 > NOTE: Background concept — terrain. A mountain biker at the trail fork eyes the two ways down. One bends through wet roots and rocks, the other follows a ribbon of packed earth. Mud clings to the tread of her front tire.
 
 **Goals**
-- A tank for keeping water animals alive -- `word-aquarium`
+- A tank for aquatic life -- `word-aquarium`
 - next: Having to do with the sea -- `word-marine`
-- next: The shape and surface of a stretch of land -- `word-terrain`
+- next: Land and its physical features -- `word-terrain`
 - Friendly and free of hostility -- `word-amicable`
-- next: Get in the way of someone’s progress -- `word-impede`
+- next: Hinder progress -- `word-impede`
 
 **Items**
 - `intro-aqu` aqu
@@ -6228,9 +6228,9 @@ background: ![A third friend pulls a chair between two people arguing over lunch
 > NOTE: Background concept — intervene. Two friends are arguing in the cafeteria. A third pulls her chair into the space between them and sets her tray down. People at the next table start putting their phones away.
 
 **Goals**
-- Get involved in a situation to influence what happens -- `word-intervene`
-- next: Taking place within a single school or institution -- `word-intramural`
-- next: Find a way around a barrier or rule -- `word-circumvent`
+- Step in to influence what happens -- `word-intervene`
+- next: Among members of one institution -- `word-intramural`
+- next: Find a way around an obstacle -- `word-circumvent`
 - An intense fear of spiders -- `word-arachnophobia`
 - next: An intense fear of enclosed spaces -- `word-claustrophobia`
 - next: The arrival or beginning of something significant -- `word-advent`
@@ -6472,11 +6472,11 @@ background: ![An optical microscope holds a sliver of onion peel on the left. It
 > NOTE: Background concept — microscope. A sliver of onion skin sits on a glass slide. Through the microscope, the nearly transparent peel resolves into rows of brick-shaped cells.
 
 **Goals**
-- Unusually active and unable to stay still -- `word-hyperactive`
+- Excessively active -- `word-hyperactive`
 - next: A dangerously low body temperature -- `word-hypothermia`
-- next: An instrument that makes tiny objects or details visible -- `word-microscope`
+- next: An instrument that magnifies tiny details -- `word-microscope`
 - A character written below the usual line -- `word-subscript`
-- next: A vessel that travels beneath the waves -- `word-submarine`
+- next: A vessel designed to travel underwater -- `word-submarine`
 - next: Located beneath the ground -- `word-subterranean`
 
 **Items**
@@ -6733,11 +6733,11 @@ background: ![A fan of rose and plum swatches echoes the bands of shadow over a 
 > NOTE: Background concept — chromatic. Backstage at a dance showcase, a fan of pigment swatches lies beside the dressing mirror. The shades repeat above a dancer’s eye.
 
 **Goals**
-- So clearly expressed that it is easy to understand -- `word-lucid`
-- next: Relating to colors or their arrangement -- `word-chromatic`
+- Clear and easy to understand -- `word-lucid`
+- next: Relating to color -- `word-chromatic`
 - next: Someone who watches an event -- `word-spectator`
 - Meet or cross one another -- `word-intersect`
-- next: Describe work done by someone’s hands -- `word-manual`
+- next: Done by hand -- `word-manual`
 
 **Items**
 - `intro-luc` luc
@@ -6923,11 +6923,11 @@ background: ![A film crew records the snap of celery for a cardboard monster.](a
 
 **Goals**
 - A word that sounds the same as another but has a different meaning -- `word-homophone`
-- next: Holding beliefs outside an accepted tradition -- `word-heterodox`
-- next: Exactly as far from one point as from another -- `word-equidistant`
-- Shown in shades of just one color -- `word-monochrome`
-- next: A device that picks up sound for recording or amplification -- `word-microphone`
-- next: Decorated in many colors -- `word-polychrome`
+- next: At odds with accepted beliefs -- `word-heterodox`
+- next: At equal distances -- `word-equidistant`
+- In just one color or its shades -- `word-monochrome`
+- next: A device that turns sound into an electrical signal -- `word-microphone`
+- next: Having many colors -- `word-polychrome`
 
 **Items**
 - `intro-homo` homo-
@@ -7221,8 +7221,8 @@ background: ![A thumb adjusts the crop of a team photo to leave out an address l
 
 **Goals**
 - Lasting a long time or returning over and over -- `word-chronic`
-- next: Predict what is likely to happen using the information available -- `word-forecast`
-- next: The spot exactly as far from one end of a bridge as from the other -- `word-midpoint`
+- next: Predict what is likely to happen -- `word-forecast`
+- next: A point halfway between two ends -- `word-midpoint`
 - Travel all the way around a place or object -- `word-circumnavigate`
 - next: Careful to consider risks on every side -- `word-circumspect`
 - next: Examine something carefully -- `word-inspect`
@@ -7473,11 +7473,11 @@ background: ![A fan compares two posts with the same stage photo and different y
 > NOTE: Background concept — verify. A cropped screenshot says the headliner cancelled. A fan has the venue’s original post open beside it. Same photo, same stage, different year. Her thumb pauses above the group-chat send arrow.
 
 **Goals**
-- Steadfast loyalty to a person or promise -- `word-fidelity`
-- next: Establish by checking that something is true or accurate -- `word-verify`
+- Steadfast loyalty -- `word-fidelity`
+- next: Check that something is true or accurate -- `word-verify`
 - next: A tendency to expect good outcomes -- `word-optimism`
 - Relating to the area just beneath the skin -- `word-hypodermic`
-- next: Shed light on a dark space or make an idea clear -- `word-illuminate`
+- next: Light up or make clear -- `word-illuminate`
 
 **Items**
 - `intro-fidel` fidel
@@ -7708,10 +7708,10 @@ background: ![A painted moon rises on stage as a stack of weights descends.](ass
 
 **Goals**
 - A substance added to a liquid to lower its freezing point -- `word-antifreeze`
-- next: The load on the back of a crane that balances what it lifts -- `word-counterweight`
+- next: A weight that balances another load -- `word-counterweight`
 - next: An oxide with two oxygen atoms per molecule or formula unit -- `word-dioxide`
 - Events arranged in the order they happened -- `word-chronology`
-- next: Sure of yourself because you trust your own ability -- `word-confident`
+- next: Feeling sure of yourself or of an outcome -- `word-confident`
 
 **Items**
 - `intro-anti` anti-
@@ -7951,11 +7951,11 @@ background: ![One sibling offers a dumpling to the other across a game controlle
 > NOTE: Background concept — pacify. Two siblings have lost the co-op final. One is still gripping the controller with both fists. The other offers a peace treaty across the couch: the last dumpling balanced on a pair of chopsticks.
 
 **Goals**
-- Using time, money or other resources to improve people’s lives -- `word-philanthropy`
+- Generous giving to help others -- `word-philanthropy`
 - next: Hostile and itching for a fight -- `word-belligerent`
-- next: Calm someone who is angry or upset -- `word-pacify`
+- next: Restore calm or peace -- `word-pacify`
 - A substance that counteracts a poison -- `word-antidote`
-- next: Describe a collection whose pieces come from many different traditions -- `word-diverse`
+- next: Varied in kind -- `word-diverse`
 
 **Items**
 - `intro-phil` phil
@@ -8194,9 +8194,9 @@ background: ![A ribbon of tangled tape trails from a cassette into the open play
 > NOTE: Background concept — malfunction. The cassette player has eaten the tape. The cassette comes out, but a loop of magnetic ribbon is still caught inside the player.
 
 **Goals**
-- Someone who gives money or other help to a person or cause -- `word-benefactor`
+- Someone who gives help or support -- `word-benefactor`
 - next: Someone who deliberately does harm or commits a crime -- `extra-malefactor`
-- next: Make the mistake of writing “necessary” with two c’s -- `word-misspell`
+- next: Spell a word incorrectly -- `word-misspell`
 - Eager to start a quarrel or fight -- `word-bellicose`
 - next: Peaceful and inclined to avoid conflict -- `word-pacific`
 
@@ -8463,8 +8463,8 @@ background: ![A film festival nomination recognises the sound technician coiling
 > NOTE: Background concept — nominate. The school film festival has a crew award. On the nomination slip, the lead actor is writing the name of the kid who made the rain sounds, still at the back coiling cables after the screening.
 
 **Goals**
-- Put someone forward for a position, honor or award -- `word-nominate`
-- next: Inclined to talk a great deal -- `word-loquacious`
+- Put forward for a position, honor or award -- `word-nominate`
+- next: Very talkative -- `word-loquacious`
 - next: Departing from the usual pattern -- `word-atypical`
 - The principle of putting your own interests first -- `word-egoism`
 - next: The belief that disputes should be settled without war -- `word-pacifism`
@@ -8697,11 +8697,11 @@ background: ![A notebook flipbook shows a pigeon taking flight with a stolen fry
 
 **Goals**
 - Bring to life or give the appearance of movement -- `word-animate`
-- next: Someone just beginning to learn a skill -- `word-novice`
+- next: A beginner -- `word-novice`
 - next: Produce or bring into existence -- `word-generate`
-- Say something incompatible with another claim -- `word-contradict`
+- Say or show the opposite -- `word-contradict`
 - next: Kind and wishing others well -- `word-benevolent`
-- next: An advantage gained from something -- `word-benefit`
+- next: An advantage -- `word-benefit`
 
 **Items**
 - `intro-anim` anim
@@ -8954,7 +8954,7 @@ background: ![A trail of chalk marks leads to a climber gripping a coral hold on
 - Hold someone’s attention completely -- `word-captivate`
 - next: Holding on firmly despite difficulty -- `word-tenacious`
 - next: Able to bend without breaking -- `word-flexible`
-- Someone who loves collecting or reading books -- `word-bibliophile`
+- Someone who loves books -- `word-bibliophile`
 - next: Poor health caused by too little, too much or the wrong balance of nutrients -- `word-malnutrition`
 
 **Items**
@@ -9156,7 +9156,7 @@ background: ![Three friends watch the Seattle skyline from a ferry. At their rig
 **Goals**
 - Staying the same throughout -- `word-uniform`
 - next: A wide, sweeping view -- `word-panorama`
-- next: Remarkably far beyond the ordinary -- `word-extraordinary`
+- next: Far beyond what is usual -- `word-extraordinary`
 - A lack of interest or feeling -- `word-apathy`
 - next: A person taking part in a conversation -- `word-interlocutor`
 
@@ -9379,11 +9379,11 @@ background: ![A phone lens reveals a tiny dragon painted on a fingernail.](asset
 
 **Goals**
 - Make something look bigger -- `word-magnify`
-- next: The upper limit on what a bridge can carry -- `word-maximum`
-- next: Existing in large numbers -- `word-numerous`
-- The quality of telling the truth -- `word-veracity`
-- next: A feeling of strong ill will -- `word-animosity`
-- next: The amount a bottle holds when filled to the brim -- `word-capacity`
+- next: The greatest possible amount or value -- `word-maximum`
+- next: Many in number -- `word-numerous`
+- Truthfulness -- `word-veracity`
+- next: Strong ill will -- `word-animosity`
+- next: The amount something can hold -- `word-capacity`
 
 **Items**
 - `intro-magn` magn
@@ -9633,10 +9633,10 @@ background: ![Two stargazers spot a bright streak among the fixed stars.](assets
 **Goals**
 - Subject to death -- `word-mortal`
 - next: Restore something to good condition -- `word-renovate`
-- next: Send light bouncing back from a surface -- `word-reflect`
-- next: Deliberately choose not to do or have something -- `word-abstain`
+- next: Send light or sound back from a surface -- `word-reflect`
+- next: Choose not to do or have something -- `word-abstain`
 - A name that gives the wrong impression -- `word-misnomer`
-- next: Keep possession of something -- `word-retain`
+- next: Keep -- `word-retain`
 - next: A symbol that stands for a number -- `word-numeral`
 
 **Items**
@@ -9894,11 +9894,11 @@ background: ![A young writer records a memory beside her own photo strip and fer
 > NOTE: Background concept — autobiography. A teen is making a zine about her own life. Her ferry ticket and photo-booth strip are already taped down. Beside them she writes what happened just after the last picture was taken.
 
 **Goals**
-- Alike in kind, or uniform in composition throughout -- `word-homogeneous`
+- Of the same kind throughout -- `word-homogeneous`
 - next: The size, extent or importance of something -- `word-magnitude`
 - next: Able to live forever -- `word-immortal`
-- Made up of differing kinds of parts or uneven in composition -- `word-heterogeneous`
-- next: Generous in spirit, especially toward a rival -- `word-magnanimous`
+- Made up of different kinds of parts -- `word-heterogeneous`
+- next: Generous in spirit -- `word-magnanimous`
 - next: A written account of the author’s own life -- `word-autobiography`
 
 **Items**
