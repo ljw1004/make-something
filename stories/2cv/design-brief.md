@@ -1,4 +1,4 @@
-# Build a 2CV
+# Citroën 2CV
 
 A curious first-time mechanic gets an April 1952 French Type A saloon in pieces. The hook is discovering how many jobs one small car can give the same part. By the end, a player can trace why the road can turn the wipers, why a pull can squash a spring, and why the other plug sparks on the wrong stroke. Let those connections emerge in the player's hands. [Purpose](../../README.md#philosophy) · [Fitted specification](../../archive/2026.12.12%202cv%20study/technical-accuracy.md)
 
@@ -48,7 +48,7 @@ Open each selected entry in isolation. Give it its own clear English name, a pic
 
 ## Drawing the car
 
-Let the finished car introduce the story. Leave the title and description to the carousel and keep the ground free of lettering. Retain the painted sign and registration on the car. Check the [cover framing](../../docs/ux.md#catalogue-and-story-identity) on iPhone, portrait iPad and desktop. Use the watercolour farm gate to foreshadow the drive across the field. Use one picture for all three layouts. Center the car at (390, 428) on the 780 × 1688 cover. Leave the distant hills clear of the roof and let the gate show behind the bonnet. The front tyre can reach the title bar on a portrait tablet.
+Let the finished car introduce the story. Leave the title and description to the carousel and keep the ground free of lettering. Retain the painted sign and registration on the car. Check the [cover framing](../../docs/ux.md#catalogue-and-story-identity) on iPhone, portrait iPad and desktop. Use the watercolour farm gate to foreshadow the drive across the field. Use one picture for all three layouts. Center the car at (390, 428) on the 780 × 1688 cover. Leave the distant hills clear of the roof and let the gate show behind the bonnet. Use the shared top alignment on portrait tablets so the space between the front tyre and the banner scales with the artwork.
 
 The [design examples](design-examples.png) show three phone boards at the same scale. Compare the fan and its hub in Chapter 5, the painted door in Chapter 31 and the parts ready to fit to the rolling chassis in Chapter 37.
 

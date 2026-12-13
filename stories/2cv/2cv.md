@@ -1,4 +1,4 @@
-# ![A grey 2CV](assets/icon.png) Build a 2CV
+# ![A grey 2CV](assets/icon.png) Citroën 2CV
 
 background: ![The finished grey 2CV at a farm gate](assets/cover.webp)
 

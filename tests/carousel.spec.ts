@@ -199,6 +199,23 @@ test('carousel wraps, swipes across the artwork, and launches a touch tutorial',
   } finally { await context.close(); }
 });
 
+test('carousel covers align at the top and use their own aspect ratios in a wide pane', async ({page}) => {
+  await page.goto('/');
+  const art = page.locator('.carousel-slide:visible .carousel-art');
+  for (const name of ['Citroën 2CV', 'Dictionary Game']) {
+    await page.setViewportSize({width:1032, height:1376});
+    await page.getByRole('button', {name, exact:true}).click();
+    const ratio = await art.evaluate(async (img: HTMLImageElement) => {
+      await img.decode();
+      return img.naturalWidth / img.naturalHeight;
+    });
+    await expect(art).toHaveCSS('object-position', '50% 0%');
+    await expect.poll(async () => (await art.boundingBox())?.y).toBe(0);
+    await page.setViewportSize({width:1440, height:900});
+    await expect.poll(async () => (await art.boundingBox())?.width).toBeCloseTo(900 * ratio, 0);
+  }
+});
+
 test('the carousel banner follows the cover scale and leaves room for the Theology description', async ({page}) => {
   await page.goto('/');
   await page.getByRole('button', {name:'Theology', exact:true}).click();
@@ -235,15 +252,15 @@ test('carousel selections preserve the address and history and persist by manusc
   const active = page.locator('.carousel-slide:visible');
   expect(await active.locator('.carousel-dots button').evaluateAll(dots =>
     dots.map(dot => dot.getAttribute('aria-label')))).toEqual([
-    'Cookbook', 'Creation', 'Settlement', 'Build a 2CV', 'Mission to Mars', 'Dictionary Game', 'Theology',
-    'Anatomy', 'History of ideas', 'Build a Bullet', 'Build an MGB',
+    'Cookbook', 'Creation', 'Settlement', 'Citroën 2CV', 'Mission to Mars', 'Dictionary Game', 'Theology',
+    'Anatomy', 'History of ideas', 'Royal Enfield Bullet', 'MGB Roadster',
   ]);
   const mark = await page.evaluate(() => {
     history.replaceState({testMarker:true}, '');
     return history.length;
   });
   await page.getByRole('button', {name:'Previous story'}).click();
-  await expect(active.getByRole('heading')).toHaveText('Build an MGB');
+  await expect(active.getByRole('heading')).toHaveText('MGB Roadster');
   await expect(page).toHaveURL(address);
   await page.getByRole('button', {name:'Theology', exact:true}).click();
   await expect(active.getByRole('heading')).toHaveText('Theology');

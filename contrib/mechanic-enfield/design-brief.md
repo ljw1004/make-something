@@ -1,4 +1,4 @@
-# Build a Bullet
+# Royal Enfield Bullet
 
 A rider can recognise an old Bullet before it comes round the corner. How can one cylinder keep two wheels going when only one stroke in four supplies power? Start with a piston on a bench. Follow a single offset pin through the build. By the time the finished bike comes to life, a newcomer should be able to point from that pin to the mass that carries it round, the valve that lets the engine breathe out and the chain that pulls the back wheel.
 

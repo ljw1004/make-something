@@ -5,7 +5,7 @@ import {isHomeScreenApp, setHomeScreenIdentity} from './home-screen.ts';
 import {watchCarouselContrast} from './carousel-contrast.ts';
 import {plainNavigation, revealCatalogue, takeCatalogueReturn} from './document-navigation.ts';
 import {connectCataloguePlayer} from './catalogue-player.ts';
-import {referenceBoard, viewportBoard} from './board-geometry.ts';
+import {viewportBoard} from './board-geometry.ts';
 import {catalogueStoryStatus} from './chapter-recovery.ts';
 import {storyProgressKey} from './progress-keys.ts';
 import {hasEnteredStory, recordTutorialShown} from './tutorial-progress.ts';
@@ -72,9 +72,7 @@ export function mountCatalogue(app: HTMLDivElement) {
     function measure() {
       const art = slides[current].querySelector<HTMLImageElement>('.carousel-art');
       const dimensions = art?.naturalWidth ? {width: art.naturalWidth, height: art.naturalHeight} : undefined;
-      // Crop the Dictionary's extra side margins just as on iPhone, keeping the gutters steady.
-      const scene = art?.src.endsWith('/dictionary/assets/cover.png') ? referenceBoard : dimensions;
-      const geometry = viewportBoard(carousel!.clientWidth, carousel!.clientHeight, scene);
+      const geometry = viewportBoard(carousel!.clientWidth, carousel!.clientHeight, dimensions);
       frame!.style.width = `${geometry.width}px`;
       frame!.style.height = `${geometry.height}px`;
     }

@@ -1,4 +1,4 @@
-# ![British Racing Green MGB with tan seats](assets/icon.png) Build an MGB
+# ![British Racing Green MGB with tan seats](assets/icon.png) MGB Roadster
 
 background: ![The finished MGB and its working parts](assets/cover.png)
 

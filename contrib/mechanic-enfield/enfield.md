@@ -1,4 +1,4 @@
-# ![Gold-lined Bullet tank](icon.png) Build a Bullet
+# ![Gold-lined Bullet tank](icon.png) Royal Enfield Bullet
 
 background: ![Black and gold Bullet](assets/cover.png)
 
