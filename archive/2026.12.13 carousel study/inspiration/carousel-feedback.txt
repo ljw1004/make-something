@@ -1,0 +1,169 @@
+Yes — **that sounds much more promising**.
+
+And I think your objection to my earlier suggestion is correct: **interaction conventions should stay stable**. If left/right/start move around or change character from page to page, you lose ease of use and the UI starts feeling precious. So I’d now say:
+
+- **keep the control layout consistent**
+- **keep the interaction grammar consistent**
+- **change the material/typography so it stops feeling generic**
+
+That seems the right direction.
+
+## My view
+
+The problem is **not** that you have a consistent button bar.
+
+The problem is that the current bar reads as:
+- flat
+- generic
+- app-like
+- a bit “LLM mockup default”
+
+A **glass or frosted panel** could solve a lot of that, because it would:
+- preserve consistency across all pages
+- adapt better to different backgrounds
+- feel lighter and less like a stock HTML block
+- let the artwork remain present underneath
+
+So, yes: **glass background + better font** is a strong move.
+
+## What kind of glass
+
+I would avoid trendy “extreme glassmorphism” with:
+- very strong blur
+- bright white glow
+- obvious gradient edges
+- lots of shine
+
+That can look just as default-LLM-ish, only in a more 2023 way.
+
+Instead I’d go for something like:
+
+- **dark translucent panel**
+- **modest blur**
+- **soft border or inner highlight**
+- **subtle shadow**
+- **rounded corners still okay, but perhaps a little less pillowy**
+
+In other words: not “wow, glass!”, but “this is a refined translucent overlay”.
+
+A good target feeling is:
+- **quiet**
+- **editorial**
+- **elevated**
+- **legible over many kinds of artwork**
+
+## Font: this matters a lot
+
+I think changing the font may help even more than changing the panel.
+
+Right now the typography is doing a lot of the “basic mockup” signalling.
+
+### What I’d try
+Use **two fonts**, not one:
+
+- **Display font for the story title**
+- **Readable text font for description and controls**
+
+That gives hierarchy and intentionality.
+
+### Likely good combinations
+- **Elegant serif title + clean sans body**
+- or **humanist sans title + humanist sans body**
+- or **slightly literary serif title + restrained sans body**
+
+I would probably *not* use:
+- geometric-tech startup sans for everything
+- quirky display fonts
+- overt fantasy / historical fonts matching each story
+- fonts that vary by screen
+
+The title font can give personality while the rest stays stable.
+
+## A design principle I think fits your game
+
+You want:
+
+**same UI language, different worlds**
+
+So:
+- same left arrow
+- same right arrow
+- same start/continue placement
+- same pagination system
+- same support/privacy placement
+- same general composition
+
+But:
+- different background world
+- perhaps different title
+- different story blurb
+- maybe slightly tuned panel opacity depending on background brightness
+
+That’s coherent and user-friendly.
+
+## Things I would specifically change
+
+### Keep
+- centered title
+- left/right arrows
+- one clear start/continue action
+- consistent layout across screens
+
+### Change
+- flat green block → translucent dark glass/frosted panel
+- defaultish sans title → more distinctive title font
+- description text → smaller, with improved line breaks and narrower measure
+- dots → slightly quieter
+- support/privacy → smaller and less visually prominent
+
+## One subtle issue: “Start” still needs to feel button-like
+
+If you switch from a heavy green block to a lighter glass panel, be careful not to make the screen look beautiful but ambiguous.
+
+You need the user to instantly understand:
+- left/right browse stories
+- tap center to enter
+
+So the central action must still read clearly as actionable.
+
+You can do that without a giant solid slab. For example:
+- title large
+- “Start” or “Continue” clearly beneath
+- perhaps a small icon or slightly separated treatment
+- the whole panel tappable
+
+## My honest opinion
+
+I think **glass + typography refresh** is a much better next experiment than a full redesign.
+
+It preserves:
+- your layout
+- your usability
+- your consistency
+
+while addressing:
+- the “AI default style” criticism
+- the generic app-mockup feel
+- the mismatch between beautiful artwork and generic controls
+
+## If I were advising very concretely
+
+I’d test this in order:
+
+1. **Keep layout exactly the same**
+2. Replace green with **dark translucent frosted panel**
+3. Change title font
+4. Refine body text size/line length/line spacing
+5. Quiet the dots and footer links
+6. Re-evaluate before changing anything else
+
+That way you’ll know whether the real culprit was the panel, the typography, or both.
+
+## One caution
+
+The only blocker in my advice is that I **haven’t interactively tested legibility across all eleven screens**; I’m reasoning from the screenshots you showed. So if you go glass, you may discover that some backgrounds need slightly different opacity or blur levels. My recommendation is therefore: **keep the component consistent, but allow small per-screen tuning for readability if needed**.
+
+If you like, I can do one of two things next:
+
+1. suggest **specific font pairings** that would fit this game, or  
+2. give you a **very concrete visual spec** for the glass panel and typography.

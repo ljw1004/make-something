@@ -38,4 +38,8 @@ Soften untreated playable backgrounds with **22% warm cream (`#fffaf0`)**, baked
 
 Keep the full rectangle of each item icon in the [shared drop calculation](../../docs/ux.md#work-surface-and-dragging) so equal-sized tiles slip alike in either order. In the final PNGs, including fitting overlays, replace only fully transparent pixels with black at alpha 1 out of 255. Preserve all existing colour and opacity in the drawing.
 
+The [cover](assets/cover.webp) shows the start of the story. A fire burns in front of a rough reed lean-to beside gathered sticks. The work of founding a settlement still lies ahead. Keep the shelter and hearth on the dry home bank, the river behind them, the forked willow on the left and the twin poplars across the water. Leave out people, modern framing, permanent buildings, bridges and planted fields.
+
+Preserve the woodcut's broken ink edges, directional gouges and broad shapes in muted ochre, olive, slate blue and charcoal. Keep the pale sandy ground's grain, cut marks and perspective visible across the wash behind the dark lettering. The change of light should be perceptible but gentle, as on the pavement of the Citroën cover. Check this at both phone and wider portrait sizes. Leave the opening play surface unchanged.
+
 The catalogue icon pairs a timber cottage with a complete apple tree standing in front of it. Show the tree's trunk rooted in the foreground and keep its branches visibly separate from the roof; the tree must not appear to grow out of the house.

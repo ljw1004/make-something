@@ -68,6 +68,17 @@ export function mountCatalogue(app: HTMLDivElement) {
     }
     const contrast = watchCarouselContrast(frame);
 
+    // The link's content box excludes the arrow gutters. Scaling the heading
+    // leaves its natural width measurable and keeps the launch button still.
+    const fitTitles = new ResizeObserver(entries => {
+      for (const {target, contentRect} of entries) {
+        const title = target.querySelector('h2')!;
+        if (!contentRect.width || !title.offsetWidth) continue;
+        title.style.scale = String(Math.min(1, contentRect.width / title.offsetWidth));
+      }
+    });
+    storyLinks.forEach(link => fitTitles.observe(link));
+
     let current = 0;
     function measure() {
       const art = slides[current].querySelector<HTMLImageElement>('.carousel-art');
@@ -231,7 +242,14 @@ export function mountCatalogue(app: HTMLDivElement) {
       });
     }
     window.addEventListener('pageshow', event => { if (event.persisted) restoreSlide(); });
-    slides.forEach(slide => slide.querySelector('img.carousel-art')?.addEventListener('load', measure));
+    slides.forEach(slide => {
+      const art = slide.querySelector<HTMLImageElement>('.carousel-art');
+      art?.addEventListener('load', () => {
+        measure();
+        // WebKit can fire load before the cover pixels are available to canvas.
+        void art.decode().then(contrast.schedule, contrast.schedule);
+      });
+    });
     new ResizeObserver(measure).observe(carousel);
     slides.forEach(slide => {
       for (const [name, step] of [['prev', -1], ['next', 1]] as const) {

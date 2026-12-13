@@ -216,6 +216,27 @@ test('carousel covers align at the top and use their own aspect ratios in a wide
   }
 });
 
+test('long carousel titles fit on one line between the arrows and regain their size on wider covers', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  await page.getByRole('button', {name:'Royal Enfield Bullet', exact:true}).click();
+  const slide = page.locator('.carousel-slide:visible');
+  const fit = () => slide.evaluate(el => {
+    const title = el.querySelector('h2')!;
+    const box = title.getBoundingClientRect();
+    const left = el.querySelector('.carousel-prev')!.getBoundingClientRect().right;
+    const right = el.querySelector('.carousel-next')!.getBoundingClientRect().left;
+    return {
+      oneLine: title.offsetHeight <= parseFloat(getComputedStyle(title).lineHeight) + 1,
+      fits: box.left >= left - 1 && box.right <= right + 1,
+      shrunk: box.width < title.offsetWidth - 1,
+    };
+  });
+  await expect.poll(fit).toEqual({oneLine:true, fits:true, shrunk:true});
+  await page.setViewportSize({width:820, height:1180});
+  await expect.poll(fit).toEqual({oneLine:true, fits:true, shrunk:false});
+});
+
 test('the carousel banner follows the cover scale and leaves room for the Theology description', async ({page}) => {
   await page.goto('/');
   await page.getByRole('button', {name:'Theology', exact:true}).click();
@@ -441,11 +462,11 @@ test('the carousel blur follows visible text and keeps long descriptions scrolla
 test('the subtitle chooses ink for the card and the footer links have separate blurs', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   const cover = (art: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844">${art}</svg>`;
-  await page.route('**/backgrounds/breakfast.webp', route => route.fulfill({contentType:'image/svg+xml', body:cover(`
+  await page.route('**/cookbook/assets/cover.webp', route => route.fulfill({contentType:'image/svg+xml', body:cover(`
     <rect width="390" height="844" fill="white"/>
     <rect x="185" width="20" height="650" fill="black"/>
     <rect x="195" y="740" width="195" height="104" fill="black"/>`)}));
-  await page.route('**/settlement/assets/backgrounds/01.webp', route => route.fulfill({contentType:'image/svg+xml', body:cover(`
+  await page.route('**/settlement/assets/cover.webp', route => route.fulfill({contentType:'image/svg+xml', body:cover(`
     <rect width="390" height="844" fill="black"/>
     <rect x="185" width="20" height="650" fill="white"/>`)}));
   await page.goto('/');
@@ -454,6 +475,7 @@ test('the subtitle chooses ink for the card and the footer links have separate b
   const support = active.getByRole('link', {name:'Support'});
   const privacy = active.getByRole('link', {name:'Privacy'});
   await expect(description).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect(description).toHaveCSS('font-weight', '500');
   await expect(support).toHaveCSS('color', 'rgb(0, 0, 0)');
   await expect(privacy).toHaveCSS('color', 'rgb(0, 0, 0)');
   const sampleLine = () => active.evaluate(slide => {
@@ -480,6 +502,7 @@ test('the subtitle chooses ink for the card and the footer links have separate b
   // With white type the last passing grey is 118. The surrounding black survives.
   expect(await sampleLine()).toEqual([[118,118,118,255],[0,0,0,255]]);
   await expect(description).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(description).toHaveCSS('font-weight', '400');
   await expect(support).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(privacy).toHaveCSS('color', 'rgb(255, 255, 255)');
 });

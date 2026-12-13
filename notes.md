@@ -2678,3 +2678,19 @@ Measured the stored key and value on 11 legal reference routes, with planner coo
 The build, focused Node and Chromium/WebKit checks, and revision replay of complete generated routes for all 11 stories passed. Bundled offline resume passed in iPhone 17 and iPad Pro simulators. A separate simulator timing probe used a Cookbook save with ten extra moves per combination and full redo. Reopening took 2.1–2.6 seconds. Redo and Undo through keyboard dispatch and a changed stored value took 19–35 ms. Physical touch and OS gesture conflicts remain unverified.
 
 Broader runs exposed existing failures in the Settlement bread hint and browser arrival layout, dragging and targeting checks. Baseline runs reproduced these failures. Two native tests assume three footer controls where the app has two. The native suite passed on both simulators in a disposable copy using two-control expectations. The repository retains the original footer assertions. No hosted or store release.
+
+## 13 December 2026 — Carousel covers
+
+The [carousel study](<archive/2026.12.13 carousel study/README.md>) records the selections and their sources. Settlement gained its own cover so the opening fire could appear without changing the playable clearing. Mars shows the approach from the lander and History of ideas uses the sunlit armillary sphere. The first chapters are unchanged.
+
+The production build, eight focused carousel checks and the iOS offline resource audit passed. Chromium rendered all three web covers and WebKit rendered the two bundled covers at 390 × 844 and 1032 × 1376 with no description overflow. These were browser checks. Detailed lint returned zero errors and 23 warnings for Settlement, four for Mars and one for Ideas. The warnings concern item use, optional construction opportunities and the 20,000-state fixed-item analysis limit in Settlement and Mars. None concerns cover artwork.
+
+## 13 December 2026 — Gameplay videos
+
+The original demo (`b9bd0b49`) and portrait previews (`c36d2b73`, `644220df`) used chapter checkpoints, staged item positions, Playwright touch gestures in Chromium, a touch ring, chapter headings and a dissolve to the app icon. FFmpeg assembled the frames. The local production scripts were in `runs/demo-cut/` and `runs/store-previews/`. The music auditions in `runs/music-auditions/` explain why their original score scripts differ from the [released soundtrack](README.md#make-something-worthwhile) in `c86e4ff2`.
+
+The recut uses the current saved history format and a separate capture for each aspect ratio. The two store cuts use the bundled catalogue. Capture each gesture at 30 fps, waiting for the result artwork and dismissing any discovery before taking the release frame. This keeps the Mars release clean. Make Stars before dragging Fire to the Void so only the Sun target lights up. After the glacier, swipe from Mars to Citroën 2CV, fit the reverse idler and cut from the running gear train to the car crossing the field. Sample the animated WebPs at their authored frame durations. The drive takes the place of the encyclopedia ending.
+
+The local recut scripts in `runs/recut/` use Vite on port 5274. Run `node runs/recut/prepare.mjs` once, then `DEMO_DEVICE=demo node runs/recut/film.mjs bread brick mars sun glacier cover gear road title` and `python3 runs/recut/export.py demo`. Repeat the last two commands with `iphone` and `ipad`. These local scripts are outside Git. The exports take the AAC track and credit metadata from the corresponding MP4 in `assets/`. The demo uses H.264 High 4.0 at CRF 17 and the previews use 11 Mbps CBR. The [README](README.md#make-something-worthwhile) links all three files.
+
+All three files decoded through the last frame. Checked the Mars release, single Creation target, carousel swipe and both 2CV animations. The audio streams matched the December 3 exports byte for byte. These are Chromium captures. No store upload or publication.

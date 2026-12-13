@@ -2,7 +2,7 @@
 
 background: ![An open dictionary on a midnight-blue background, with two columns of black type curving across each white page.](assets/cover.png)
 
-Build a word from its meaning. Discover where its pieces come from, then try them in a different word.
+Build a word from its meaning. Learn etymologies and roots, so you can figure out new words.
 
 > NOTE: The study's coverage table identifies the source-list family, popup examples, word-list matches and every playable practice word. Spelling variants can change at a join. A stem such as *duct* can occur inside a word even when it is not a word by itself.
 

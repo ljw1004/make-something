@@ -1,5 +1,6 @@
 # ![An apple tree in front of a timber cottage](icon.png) Settlement
 
+background: ![A fire burns beside a reed shelter on the near bank of a brook](assets/cover.webp)
 dialogs: ![Oatmeal rag paper](assets/dialogs.webp)
 
 You are a settler at the dawn of history. Found your land's first settlement.

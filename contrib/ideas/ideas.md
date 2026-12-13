@@ -1,6 +1,6 @@
 # ![A brass armillary sphere on a book](icon.png) History of ideas
 
-background: ![A moonlit river and ziggurat seen from the Mesopotamian archive](assets/cover.webp)
+background: ![A brass armillary sphere casts a shadow of interlocking rings on a sunlit ledge](assets/cover.webp)
 dialogs: ![Pale celadon book paper](assets/dialogs.webp)
 
 Follow questions across centuries: what explains an eclipse, what makes a life good, and when should a rule change? Combine evidence, arguments and inventions to discover how ideas meet—and what each encounter makes possible.

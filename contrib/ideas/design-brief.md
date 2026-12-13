@@ -35,7 +35,7 @@ The imagined observatory and community should apply the earlier methods to concr
 
 ## Presentation and evaluation
 
-The [cover](assets/cover.webp) shows the moon over the Mesopotamian archive, with enough sky to keep the moon clear of the phone’s status bar. Keep the [opening scene](assets/atlas-mesopotamian-watch-archive.webp) framed higher to leave room for play on the desk.
+The [cover](assets/cover.webp) shows a brass armillary sphere in daylight. Its rings and their cast shadow show how a physical model can represent the sky. Keep the sphere and shadow together above the title, with quiet sunlit stone behind the text. Leave people out of this composition. The [opening scene](assets/atlas-mesopotamian-watch-archive.webp) takes the player to the Mesopotamian archive with room for play on the desk.
 
 Apply the shared [iteration process](../../docs/story-authoring.md#develop-a-story) and [intellectual synthesis and changing perspectives](../../docs/story-authoring.md#intellectual-synthesis-and-changing-perspectives) technique. This brief records the story's particular voice, scope and educational aims; the shared guide owns the reusable review procedure.
 
