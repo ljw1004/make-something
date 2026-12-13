@@ -38,14 +38,6 @@ Optional future physical specificity: if a more literal Mars surface-copying sce
 
 An approximate 200-decision campaign remains an inherited research ambition, not a minimum enforced by the engine or evidence about current stories. Assess actual decisions and experience under the [evaluation method](../docs/fun-and-evaluation.md).
 
-## Story history
-
-Implement the [history plan](history-plan.md), including recovery for the [Anatomy saved-progress mismatch](anatomy-study/working-notes.md#prototype-saved-progress-mismatch-reported-after-the-rewrite). The [player and authoring contract](../docs/ux.md) records the agreed behavior. Resolve the following during design and testing.
-
-- Choose hidden Redo inputs. Candidates include Cmd+Shift+Z, Ctrl+Y or Ctrl+Shift+Z and a three-finger tap. Check platform gesture conflicts. Decide how to handle additional moves made *while undone*, especially ones that change hotspot membership. A direct Undo → Redo must restore the original position exactly.
-- Check full per-story history against the storage and latency targets. Decide how to handle unusually long runs.
-- Decide whether restarting the active chapter should require confirmation when Redo still contains later chapters.
-
 ## Format and tooling ideas
 
 These are proposals, not existing tools or syntax:

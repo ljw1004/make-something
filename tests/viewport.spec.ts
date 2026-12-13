@@ -109,7 +109,7 @@ test('latest-chapter pickups follow the pointer past the top, fit on release and
   // Let the native scroll event save the final position before navigating away.
   await expect.poll(()=>page.evaluate(()=>{
     const key=Object.keys(localStorage).find(key=>key.startsWith('combination-progress-v2:'));
-    return key?JSON.parse(localStorage.getItem(key)!).anchor.chapterView:undefined;
+    return key?JSON.parse(localStorage.getItem(key)!).view.chapterView:undefined;
   })).toBe(1);
   await page.reload();
   await expectCurrentFits(page, 2);
@@ -278,14 +278,11 @@ test('advancing and resizing keep the latest chapter at the right while scrollba
   await page.setViewportSize({width:320,height:740});
   await expectCurrentFits(page, 3);
   await page.reload(); await expectCurrentFits(page, 3);
-  await page.evaluate(() => {
-    const key = Object.keys(localStorage).find(key => key.startsWith('combination-progress-v2:'))!;
-    const saved = JSON.parse(localStorage.getItem(key)!);
-    delete saved.anchor.chapterView; saved.anchor.viewportHeight = 740; saved.anchor.scrollTop = 740;
-    localStorage.setItem(key, JSON.stringify(saved));
-  });
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(() => scrollLeft(page)).toBe(320);
+  await expect(page.locator('.game-surface')).not.toHaveClass(/chapter-sliding/);
   await page.reload();
-  await expect.poll(() => scrollLeft(page)).toBe(320); // A saved vertical offset converts by its original panel height.
+  await expect.poll(() => scrollLeft(page)).toBe(320);
   await page.keyboard.press('ArrowLeft');
   await expect.poll(() => scrollLeft(page)).toBe(0);
   await expect(page.locator('.game-surface')).not.toHaveClass(/chapter-sliding/);
@@ -294,7 +291,7 @@ test('advancing and resizing keep the latest chapter at the right while scrollba
   // Confirm the history view was recorded before resizing.
   await expect.poll(() => page.evaluate(() => {
     const key = Object.keys(localStorage).find(key => key.startsWith('combination-progress-v2:'))!;
-    return JSON.parse(localStorage.getItem(key)!).anchor.chapterView;
+    return JSON.parse(localStorage.getItem(key)!).view.chapterView;
   })).toBe(1);
   await page.setViewportSize({width:390,height:664});
   await expect.poll(() => page.locator('.viewport').evaluate(el => el.scrollLeft)).toBe(390);

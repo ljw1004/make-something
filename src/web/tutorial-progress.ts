@@ -50,12 +50,12 @@ export function recordStoryEntry(catalogue: string) {
 }
 
 /** A saved first chapter already means entry, even when its cover still says Start. */
-export function hasEnteredStory(catalogue: string, hasEarlierSave: boolean) {
+export function hasEnteredStory(catalogue: string) {
   if (sessionEntries.has(catalogue)) return true;
   try {
     const status = localStorage.getItem(entryKey(catalogue));
     if (status !== null) return status === 'entered';
-    if (!hasEarlierSave && !(Number(localStorage.getItem(openingKey(catalogue))) > 0)) return false;
+    if (!(Number(localStorage.getItem(openingKey(catalogue))) > 0)) return false;
     recordStoryEntry(catalogue);
     return true;
   } catch { return false; }

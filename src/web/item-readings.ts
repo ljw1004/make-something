@@ -16,10 +16,11 @@ export function hasEncyclopediaExtension(story: Story, state: State, id: string,
 }
 
 /** Use real dismiss actions so reload/checkpoint replay retains the same history. */
-export function dismissTextOnlyWonders(story: Story, initial: State): State {
+export function dismissTextOnlyWonders(story: Story, initial: State, dismissals?: State[]): State {
   let state = initial;
   while (state.pending[0]?.kind === 'wonder' && !browserItemText(state.pending[0].markdown)) {
     state = act(story, state, {type: 'dismiss'});
+    dismissals?.push(state);
   }
   return state;
 }

@@ -43,6 +43,102 @@ async function openFixture(page: Page, touch = false, source = manuscript) {
 test.describe('Goals restart menu', () => {
   test.use({isMobile:true, hasTouch:true});
 
+  test('earlier goals retain their bridge, reading and measured restart after reload', async ({page}) => {
+    await openFixture(page, true, `# Bread
+dialogs: ![Paper](illustration.svg)
+## Mill
+Grind the grain.
+**Goals**
+- Grind -- Flour
+**Items**
+- Grain
+
+  Read about grain.
+
+- Stone
+- Flour
+**Combinations**
+- Grain [transform] + Stone [preserve] -> Flour
+## Pantry
+[If skipped] The flour is ready.
+**Goals**
+- Stock up -- Flour
+## Bakery
+Mix the dough.
+--
+The dough is resting.
+
+${'Give it time to rise.\n\n'.repeat(24)}
+**Goals**
+- Find ingredients -- Flour
+- next: Mix -- Dough
+**Items**
+- Water
+- Dough
+**Combinations**
+- Flour [transform] + Water [consume] -> Dough
+## Oven
+Bake the bread.
+**Goals**
+- Bake -- Loaf
+**Items**
+- Heat
+- Loaf
+**Combinations**
+- Dough [transform] + Heat [preserve] -> Loaf
+`);
+    const button = (name: string) => page.getByRole('button', {name, exact:true});
+    const dialog = page.getByRole('dialog'), prose = dialog.locator('.reading-text');
+    const item = (name: string) => page.locator(`[data-item="name:${name}"]`);
+    const bakery = page.locator('.scene-page[data-chapter="2"]');
+    await button('Begin').tap();
+    await item('Grain').dragTo(item('Stone'));
+    await button('Continue story').tap();
+    await expect(dialog).toContainText('The flour is ready.');
+    await button('Begin').tap();
+    const arrival = await item('Flour').boundingBox();
+    await item('Flour').dragTo(item('Water'));
+    await button('Continue story').tap();
+    await button('Begin').tap();
+    await page.reload();
+    await expect(page.locator('.scene-page')).toHaveCount(3);
+    await page.keyboard.press('ArrowLeft');
+    await expect(bakery).toBeInViewport();
+    await expect(bakery.locator('.objective-line.done .goal-text')).toHaveText(['Mix']);
+    await bakery.getByRole('button').tap();
+    await expect(prose).toContainText('The flour is ready.');
+    await expect(prose).toContainText('The dough is resting.');
+    await button('Encyclopedia').tap();
+    await button('Close').tap();
+    await expect(bakery).toBeInViewport();
+    await bakery.getByRole('button').tap();
+    await prose.evaluate(el => { el.scrollTop = 130; });
+    const ask = async () => {
+      await button('Restart').tap();
+      await button('Restart from this chapter...').tap();
+      await expect(dialog.getByRole('heading')).toHaveText('Restart from this chapter?');
+    };
+    await ask();
+    await expect(dialog).not.toContainText(/\d/);
+    const confirm = button('Restart from this chapter');
+    await expect(confirm).toHaveCSS('background-color','rgb(135, 45, 56)');
+    await expect(confirm).toHaveCSS('color','rgb(255, 255, 255)');
+    await button('Cancel').tap();
+    await expect(prose).toContainText('The dough is resting.');
+    expect(await prose.evaluate(el => el.scrollTop)).toBe(130);
+    await expect(item('Dough')).toHaveCount(1);
+    await expect(item('Flour')).toHaveCount(0);
+    await ask();
+    await confirm.tap();
+    await expect(dialog).toContainText('Mix the dough.');
+    await expect(dialog).toContainText('The flour is ready.');
+    await button('Begin').tap();
+    await expect(page.locator('.scene-page')).toHaveCount(2);
+    await expect(item('Heat')).toHaveCount(0);
+    expect(await item('Flour').boundingBox()).toEqual(arrival);
+    await expect(item('Water')).toBeInViewport();
+  });
+
   test('tapping Restart story opens the confirmation', async ({page}) => {
     await openFixture(page, true);
     const button = (name: string) => page.getByRole('button', {name, exact:true});

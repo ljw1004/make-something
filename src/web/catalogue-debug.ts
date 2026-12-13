@@ -1,7 +1,8 @@
+import {resettable} from './chapter-recovery.ts';
 import {previewDevices, selectDevice, selectedDevice} from './device-preview.ts';
 import {browserDebugAvailable, debugGlyph, debugSidebarOpen, desktopDebug, rememberDebugSidebar} from './debug-control.ts';
 import {standaloneDisplay} from './home-screen.ts';
-import {legacyProgressKey, storyProgressKey} from './progress-keys.ts';
+import {storyProgressKey} from './progress-keys.ts';
 import {catalogueTutorialCount, resetCatalogueTutorials} from './tutorial-progress.ts';
 
 export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalogue: string, manuscripts: string[], refreshLinks: () => void) {
@@ -42,9 +43,8 @@ export function mountCatalogueDebug(app: HTMLElement, frame: HTMLElement, catalo
     try {
       resetCatalogueTutorials(catalogue, manuscripts);
       for (const manuscript of manuscripts) {
-        const legacy = legacyProgressKey(manuscript);
-        if (legacy) localStorage.removeItem(legacy);
-        localStorage.removeItem(storyProgressKey(manuscript));
+        const key = storyProgressKey(manuscript);
+        if (resettable(localStorage.getItem(key))) localStorage.removeItem(key);
       }
       error.textContent = '';
     } catch {

@@ -96,7 +96,7 @@ async function expectTextOverlay(bulb: ReturnType<Page['locator']>) {
   expect(Math.abs(geometry.bottom - geometry.textBottom)).toBeLessThan(6);
 }
 
-async function beginDelayedDeletion(page: Page) {
+async function delayPublication(page: Page, body: string) {
   let release!: () => void;
   let requested!: () => void;
   const responseGate = new Promise<void>(resolve => { release = resolve; });
@@ -104,8 +104,13 @@ async function beginDelayedDeletion(page: Page) {
   await page.route('**/fixture/story.md', async route => {
     requested();
     await responseGate;
-    await route.fulfill({contentType: 'text/markdown', body: manuscript});
+    await route.fulfill({contentType: 'text/markdown', body});
   }, {times: 1});
+  return {release, requestStarted};
+}
+
+async function beginDelayedDeletion(page: Page) {
+  const {release, requestStarted} = await delayPublication(page, manuscript);
   await page.getByRole('button', {name: 'Delete draft…', exact: true}).click();
   await page.getByRole('button', {name: 'Delete saved draft', exact: true}).click();
   await requestStarted;
@@ -144,8 +149,8 @@ test('live edits update the current view and survive temporary deletion of its c
   await expect(page.locator('dialog')).toContainText('This reading also updates live.');
   await page.getByRole('button', { name: 'Close', exact: true }).click();
 
-  await edit(page, explained.replace('Assemble the kit -- `kit`', 'Assemble the kit -- `frame`'));
-  await expect(page.getByRole('button', { name: 'Continue story' })).toBeVisible();
+  await edit(page, explained.replace('Assemble the kit -- `kit`', 'Use the frame -- `frame`'));
+  await expect(page.locator('.objective-line')).toContainText('Use the frame');
   await expect(page.locator('dialog')).toHaveCount(0);
   await card.dblclick();
   await expect(page.locator('dialog')).toContainText('This reading also updates live.');
@@ -165,20 +170,79 @@ test('live edits update the current view and survive temporary deletion of its c
   await expect(page.locator('.chapter-panel[data-chapter="1"]')).toHaveCount(1);
   const withoutField = explained.split('\n## Field')[0];
   await edit(page, withoutField);
+  await expect(page.getByRole('button', {name: 'Chapter', exact: true})).not.toHaveText('2. Field');
+  // Deleting the current chapter leaves the played board alone. An explicit
+  // checkpoint can still start a position from the truncated manuscript.
+  await jumpToChapter(page, 'Workshop');
   await expect(page.locator('.chapter-panel[data-chapter="1"]')).toHaveCount(0);
   await edit(page, explained);
-  await expect(page.locator('.chapter-panel[data-chapter="1"]')).toHaveCount(1);
-
-  // A deliberate game action establishes a new anchor; text recovery must not
-  // jump back past it when the deleted chapter is subsequently restored.
-  await edit(page, withoutField);
-  await expect(page.locator('.chapter-panel[data-chapter="1"]')).toHaveCount(0);
-  await card.dragTo(page.locator('.viewport'), { targetPosition: { x: 260, y: 520 } });
-  await edit(page, explained);
+  await expect(page.locator('dialog')).toContainText('The workshop has changed.');
   await expect(page.locator('.chapter-panel[data-chapter="1"]')).toHaveCount(0);
 });
 
-test('drafts save before preview, reopen on desktop, and only explicit deletion removes them', async ({ page }) => {
+test('publication changes flag local edits and equality clears the conflict without masking later updates', async ({page}) => {
+  await serveFixture(page);
+  await page.goto('/index.html?story=fixture/story.md');
+  await openEditor(page);
+  const local = manuscript.replace('Workshop introduction.', 'Local work.');
+  const toggle = page.getByRole('button', {name: 'Toggle debug panel'});
+  await edit(page, local);
+  await expect(toggle).toHaveClass(/edit-indicator/);
+  await toggle.click();
+  await serveFixture(page, manuscript.replace('Workshop introduction.', 'Published later.'));
+  await toggle.click();
+  await expect(page.locator('.editor-save-status')).toContainText('published story changed');
+  const editor = page.getByRole('textbox', {name: 'Story Markdown'});
+  await expect(editor).toContainText('Local work.');
+  await page.reload();
+  await expect(page.locator('.editor-save-status')).toContainText('published story changed');
+  await expect(editor).toContainText('Local work.');
+  await toggle.click();
+  await serveFixture(page, local);
+  await toggle.click();
+  await expect(toggle).not.toHaveClass(/edit-indicator/);
+  await expect(page.locator('.editor-save-status')).toBeHidden();
+  await serveFixture(page, manuscript.replace('Workshop introduction.', 'Newest publication.'));
+  await page.reload();
+  await expect(editor).toContainText('Newest publication.');
+  await expect(toggle).not.toHaveClass(/edit-indicator/);
+});
+
+test('a delayed publication checks the latest text after the editor reopens', async ({page}) => {
+  await openFixture(page);
+  const toggle = page.getByRole('button', {name: 'Toggle debug panel'});
+  await toggle.click();
+  const download = await delayPublication(page, manuscript.replace('Workshop introduction.', 'Changed remotely.'));
+  await toggle.click();
+  await download.requestStarted;
+  await edit(page, manuscript.replace('Workshop introduction.', 'Typed while waiting.'));
+  download.release();
+  await expect(page.locator('.editor-save-status')).toContainText('published story changed');
+  await expect(page.getByRole('textbox', {name: 'Story Markdown'})).toContainText('Typed while waiting.');
+  await expect(toggle).toHaveClass(/edit-indicator/);
+});
+
+test('loading a saved copy restores its original publication and keeps the current work', async ({page}) => {
+  await openFixture(page);
+  const first = manuscript.replace('Workshop introduction.', 'Old draft.');
+  await edit(page, first);
+  const published = manuscript.replace('Workshop introduction.', 'Revised publication.');
+  await serveFixture(page, published);
+  await page.reload();
+  const status = page.locator('.editor-save-status');
+  await expect(status).toContainText('published story changed');
+  await edit(page, published);
+  const second = published.replace('Revised publication.', 'New draft.');
+  await edit(page, second);
+  await expect(status).toBeHidden();
+  await page.locator('.editor-recoveries summary').click();
+  await page.getByRole('button', {name: 'Load saved copy'}).click();
+  await expect(page.getByRole('textbox', {name: 'Story Markdown'})).toContainText('Old draft.');
+  await expect(status).toContainText('published story changed');
+  expect(await savedText(page, second)).toBe(true);
+});
+
+test('drafts save before preview and text undo survives resizing and checkpoint jumps', async ({ page }) => {
   await openFixture(page);
   const toggle = page.getByRole('button', {name: 'Toggle debug panel'});
   const deleteDraft = page.getByRole('button', {name: 'Delete draft…', exact: true});
@@ -233,7 +297,11 @@ test('drafts save before preview, reopen on desktop, and only explicit deletion 
   await page.getByRole('textbox', {name: 'Story Markdown'}).focus();
   await page.keyboard.press('ControlOrMeta+z');
   await expect(page.getByRole('textbox', {name: 'Story Markdown'})).toContainText('Workshop introduction.');
+  await expect(toggle).not.toHaveClass(/edit-indicator/);
+  await expect(deleteDraft).toBeHidden();
   await page.keyboard.press('ControlOrMeta+Shift+z');
+  await expect(toggle).toHaveClass(/edit-indicator/);
+  await expect(deleteDraft).toBeVisible();
   await expect(page.getByRole('textbox', {name: 'Story Markdown'})).toContainText('A durable draft introduction.');
   await jumpToChapter(page, 'Workshop');
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
@@ -252,9 +320,13 @@ test('drafts save before preview, reopen on desktop, and only explicit deletion 
   await jumpToChapter(page, 'Workshop');
   await expect(page.locator('dialog')).toContainText('A durable draft introduction.');
   await page.getByRole('button', { name: 'Begin', exact: true }).click();
-  await openEditor(page);
+});
 
-  const invalid = changed + '\n'.repeat(80) + '**Goals**\n- Missing condition\n';
+test('invalid and empty drafts survive reload and deletion is cancelled on local and remote changes', async ({page}) => {
+  await openFixture(page);
+  const toggle = page.getByRole('button', {name: 'Toggle debug panel'});
+  const deleteDraft = page.getByRole('button', {name: 'Delete draft…', exact: true});
+  const invalid = manuscript + '\n'.repeat(80) + '**Goals**\n- Missing condition\n';
   await edit(page, invalid);
   const diagnostic = page.locator('.editor-diagnostic[data-severity="error"]').filter({ hasText: 'empty-goal' }).first();
   await expect(diagnostic).toBeVisible();
@@ -276,7 +348,7 @@ test('drafts save before preview, reopen on desktop, and only explicit deletion 
   await expect(page.getByRole('textbox', { name: 'Story Markdown' })).toHaveText('');
 
   const releaseLocalDelete = await beginDelayedDeletion(page);
-  const newer = changed.replace('A durable draft introduction.', 'New edit made during deletion.');
+  const newer = manuscript.replace('Workshop introduction.', 'New edit made during deletion.');
   await edit(page, newer);
   expect(await savedText(page, newer)).toBe(true);
   releaseLocalDelete();
@@ -934,78 +1006,54 @@ test('checkpoint quick actions open at the caret and require a keyboard menu cho
   await expect(page.locator('dialog')).toContainText('Field introduction.');
 });
 
-test('successive renames keep readers live and edited play retains its reset baseline', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
-  const chain = `# Editing a construction
-
-## Workshop
-
-background: ![workshop](assets/bg.svg)
-
-Build a two-stage construction.
-
-**Goals**
-- Finish the chain -- E
-
-**Items**
-- Frame
-
-  First explanation.
-
-- Tool
-- C
-- D
-- E
-
-**Combinations**
-- Frame [preserve] + Tool [preserve] -> C
-- C [preserve] + Tool [preserve] -> D
-- D [preserve] + Tool [preserve] -> E
-`;
-  await serveFixture(page, chain);
-  await page.goto('/index.html?story=fixture/story.md');
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
-  await page.getByRole('button', { name: 'Begin', exact: true }).click();
-  await openEditor(page);
-  await page.locator('[data-item="name:Frame"]').dblclick();
-  await expect(page.locator('dialog')).toContainText('First explanation.');
-  const renamed = chain.replaceAll('Frame', 'First rename').replace('First explanation.', 'Second explanation.');
-  await edit(page, renamed);
-  await expect(page.locator('dialog')).toContainText('Second explanation.');
-  const renamedAgain = renamed.replaceAll('First rename', 'Second rename').replace('Second explanation.', 'Third explanation.');
-  await edit(page, renamedAgain);
-  await expect(page.locator('dialog')).toContainText('Third explanation.');
-  await expect(page.locator('[data-item="name:Second rename"]')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Close', exact: true }).click();
-
-  const combine = async (a: string, b: string) => page.locator(`[data-item="name:${a}"]`).dragTo(page.locator(`[data-item="name:${b}"]`));
-  await combine('Second rename', 'Tool');
-  await expect(page.locator('[data-item="name:C"]')).toHaveCount(1);
-  await edit(page, renamedAgain.replace('Finish the chain', 'Complete the chain'));
-  await expect(page.locator('.objective-line')).toContainText('Complete the chain');
-  await combine('C', 'Tool');
-  await expect(page.locator('[data-item="name:D"]')).toHaveCount(1);
-  await page.reload();
-  await expect(page.locator('[data-item="name:D"]')).toHaveCount(1);
-
-  await page.getByRole('button', { name: 'Read this chapter' }).click();
-  await page.getByRole('button', {name: 'Restart', exact: true}).click();
-  await page.getByRole('button', { name: 'Restart chapter' }).click();
-  await page.getByRole('button', { name: 'Begin', exact: true }).click();
-  await expect(page.locator('[data-item="name:C"]')).toHaveCount(0);
-  await expect(page.getByRole('textbox', { name: 'Story Markdown' })).toContainText('Complete the chain');
-  await combine('Second rename', 'Tool');
-  await expect(page.locator('[data-item="name:C"]')).toHaveCount(1);
+test('edits preserve the board, checkpoints use the draft and clean re-entry restores published play', async ({page}) => {
+  await openFixture(page);
+  const progress = () => page.evaluate(() =>
+    Object.entries(localStorage).filter(([key]) => key.startsWith('combination-progress-v2:')));
+  const published = await progress();
+  expect(published).toHaveLength(1);
+  const frame = page.locator('[data-item="id:frame"]');
+  const tool = page.locator('[data-item="id:tool"]');
+  const kit = page.locator('[data-item="id:kit"]');
+  const original = await frame.boundingBox();
+  const changed = manuscript.replace('Build the kit', 'Use a gauge').replace('- `tool` Tool', '- `tool` Tool\n- Gauge');
+  await edit(page, changed);
+  await expect(page.locator('.objective-line')).toContainText('Use a gauge');
+  const gauge = page.locator('[data-item="name:Gauge"]');
+  await expect(gauge).toHaveCount(0);
+  expect(await frame.boundingBox()).toEqual(original);
   await jumpToChapter(page, 'Workshop');
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
-  await expect(page.locator('[data-item="name:C"]')).toHaveCount(0);
-  await expect(page.locator('[data-item="name:Second rename"]')).toHaveCount(1);
+  await expect(gauge).toBeVisible();
+  await frame.dragTo(tool);
+  await expect(kit).toBeVisible();
+  expect(await progress()).toEqual(published);
+  await page.reload();
+  await page.getByRole('button', {name: 'Start', exact: true}).click();
+  await page.getByRole('button', {name: 'Begin', exact: true}).click();
+  await expect(gauge).toBeVisible();
+  await expect(kit).toHaveCount(0);
+  await edit(page, manuscript);
+  await expect(page.locator('.debug-toggle')).not.toHaveClass(/edit-indicator/);
+  await jumpToChapter(page, 'Field');
+  await expect(kit).toHaveCount(1);
+  expect(await progress()).toEqual(published);
+  await page.reload();
+  await expect(frame).toBeVisible();
+  await expect(kit).toHaveCount(0);
+  await expect(gauge).toHaveCount(0);
+  expect(await frame.boundingBox()).toEqual(original);
+});
 
+test('a checkpoint can preview a different draft after an incompatible edit', async ({page}) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await openFixture(page);
   // Incomplete experiments may exceed the engine's explicit analysis bound.
   // The preview must remain usable rather than throw from hover/drag handlers.
   const limit = ['# Analysis limit', '## Workshop', '**Goals**'];
-  for (let i = 0; i < 14; i++) limit.push(`- Finish ${i} -- Done ${i}`);
+  limit.push('- Finish -- Done 0', '## Further experiments', '**Goals**');
+  for (let i = 1; i < 14; i++) limit.push(`- Finish ${i} -- Done ${i}`);
   limit.push('**Combinations**');
   for (let i = 0; i < 14; i++) limit.push(
     `- Seed ${i} [preserve] + Left tool ${i} [preserve] -> A ${i} (exclusive with B ${i})`,
@@ -1014,7 +1062,25 @@ Build a two-stage construction.
     `- B ${i} [preserve] + Join tool ${i} [preserve] -> Done ${i}`,
   );
   await edit(page, limit.join('\n'));
+  await jumpToChapter(page, 'Workshop');
   await page.locator('[data-item="name:Seed 0"]').hover();
   await expect(page.locator('.editor-preview-status')).toContainText('exact branch-analysis limit');
   expect(errors).toEqual([]);
+});
+
+test('a clean editor refresh keeps saving the running publication until re-entry', async ({page}) => {
+  await openFixture(page);
+  const toggle = page.getByRole('button', {name: 'Toggle debug panel'});
+  await toggle.click();
+  await serveFixture(page, manuscript.replace('Workshop introduction.', 'New introduction.'));
+  const refreshed = page.waitForResponse('**/fixture/story.md');
+  await toggle.click();
+  await refreshed;
+  await page.locator('[data-item="id:frame"]').dragTo(page.locator('[data-item="id:tool"]'));
+  const kit = page.locator('[data-item="id:kit"]');
+  await expect(kit).toBeVisible();
+  await expect(toggle).not.toHaveClass(/edit-indicator/);
+  await page.reload();
+  await expect(kit).toBeVisible();
+  await expect(page.getByRole('textbox', {name: 'Story Markdown'})).toContainText('New introduction.');
 });

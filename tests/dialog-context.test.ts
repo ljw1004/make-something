@@ -1,15 +1,16 @@
-import { test } from 'node:test';
+import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import { restoreDialogContext } from '../src/web/dialog-context.ts';
+import {restoreCarouselResume} from '../src/web/dialog-context.ts';
 
-test('legacy manual reading anchors resume as a book detail without changing pending wonders', () => {
-  assert.deepEqual(restoreDialogContext({ kind: 'reading', item: 'name:Stone' }), { kind: 'encyclopedia', item: 'name:Stone', detail: true });
-  assert.deepEqual(restoreDialogContext({ kind: 'reading', item: 'name:Stone', fromEncyclopedia: true }), { kind: 'encyclopedia', item: 'name:Stone', detail: true });
-  assert.deepEqual(restoreDialogContext({ kind: 'pending' }), { kind: 'pending' });
-  assert.deepEqual(restoreDialogContext({ kind: 'encyclopedia', item: 'name:Stone', detail: false }), { kind: 'encyclopedia', item: 'name:Stone', detail: false });
-});
-
-test('invalid or obsolete dialog anchors do not create unreachable reader modes', () => {
-  for (const value of [null, 'reading', {}, { kind: 'debug' }, { kind: 'reading' }, { kind: 'reading', item: 3 }]) assert.equal(restoreDialogContext(value), undefined);
-  assert.deepEqual(restoreDialogContext({ kind: 'encyclopedia', item: 3, detail: 'yes' }), { kind: 'encyclopedia', item: undefined, detail: false });
+test('a resumed reading belongs to a visited chapter and cannot hide a pending discovery', () => {
+  const chapter = {kind:'chapter', chapter:2, scrollTop:75};
+  const visited = [0,2,3];
+  assert.deepEqual(restoreCarouselResume(chapter, undefined, visited), chapter);
+  for (const invalid of [undefined, 1, 4, '2', null, NaN, -1]) {
+    assert.equal(restoreCarouselResume({...chapter, chapter:invalid}, undefined, visited), undefined);
+  }
+  assert.equal(restoreCarouselResume(chapter, 'wonder', visited), undefined);
+  assert.equal(restoreCarouselResume({kind:'pending', key:'wrong'}, 'wonder', visited), undefined);
+  assert.deepEqual(restoreCarouselResume({kind:'pending', key:'wonder', scrollTop:-2}, 'wonder', visited),
+    {kind:'pending', key:'wonder', scrollTop:0});
 });

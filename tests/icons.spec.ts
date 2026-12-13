@@ -1,3 +1,4 @@
+import {savedGame} from './saved-game.ts';
 import {test, expect, type Page} from '@playwright/test';
 import {openDebugPanel} from './debug-helpers.ts';
 
@@ -77,7 +78,7 @@ test('automatic arrivals avoid an upper station, while a deliberate placement th
   await page.reload();
   await expect(window).toBeVisible();
   expect(await window.boundingBox()).toEqual(placed);
-  const state=await page.evaluate(()=>JSON.parse(Object.entries(localStorage).find(([key])=>key.startsWith('combination-progress-v2:'))![1]).state);
+  const state=await savedGame(page);
   expect(state.tokens['name:Window'].hotspot).toBe('name:Workbench');
 });
 
@@ -629,11 +630,10 @@ test('rearranging an occupant preserves its released position and hotspot member
   await openFixture(page, placedCellar);
   const dough = page.locator('[data-item="name:Dough"]'), cellar = page.locator('[data-hotspot="name:Warm cellar"]');
   const board = (await page.locator('.chapter-panel').boundingBox())!;
-  const membership = () => page.evaluate(() => {
-    const state = JSON.parse(Object.entries(localStorage).find(([key]) => key.startsWith('combination-progress-v2:'))![1]).state;
-    const token = state.tokens['name:Dough'];
-    return {chapter: token.chapter, hotspot: token.hotspot};
-  });
+  const membership = async () => {
+    const token=(await savedGame(page)).tokens['name:Dough'];
+    return {chapter:token.chapter,hotspot:token.hotspot};
+  };
   await dough.dragTo(cellar);
   const anchor = await itemCentre(page, 'Dough');
   expect(anchor.x).toBeCloseTo(390*.70,0); expect(anchor.y).toBeCloseTo(844*.65,0);
@@ -748,4 +748,37 @@ test('a touch drop on the bare hotspot combines with its snapped occupant on a n
     await expect(page.locator('[data-item="name:Risen dough"]')).toBeVisible();
     expect((await itemCentre(page,'Risen dough')).x).toBeCloseTo(390*.78,0);
   } finally { await context.close(); }
+});
+
+test('a moved hotspot keeps its ingredient at the revised placement through reload', async ({page}) => {
+  await openFixture(page,placedCellar);
+  const dough=page.locator('[data-item="name:Dough"]');
+  await dough.dragTo(page.locator('[data-hotspot="name:Warm cellar"]'));
+  expect((await itemCentre(page,'Dough')).x).toBeCloseTo(273,0);
+  const revised=placedCellar.replace('292.5px','130px').replace('273px','115px').replace('304.2px','150px');
+  await page.route('**/icon-fixture/story.md',route=>route.fulfill({contentType:'text/markdown',body:revised}));
+  for (let i=0;i<2;i++) {
+    await page.reload();
+    await expect(dough).toBeVisible();
+    expect((await itemCentre(page,'Dough')).x).toBeCloseTo(115,0);
+  }
+  await page.locator('[data-item="name:Wild starter"]').dragTo(dough);
+  const risen=page.locator('[data-item="name:Risen dough"]');
+  await expect(risen).toBeVisible();
+  await page.route('**/icon-fixture/story.md',route=>route.fulfill({contentType:'text/markdown',body:placedCellar}));
+  await page.reload();
+  await expect(risen).toBeVisible();
+  expect((await itemCentre(page,'Risen dough')).x).toBeCloseTo(304.2,0);
+});
+
+test('a new supply uses its authored centre without displacing existing ingredients on revision', async ({page})=>{
+  await openFixture(page,cellarManuscript);
+  const before=await itemCentre(page,'Dough');
+  const revised=cellarManuscript.replace('- Salt\n','- Spoon\n  - icon: ![spoon](assets/spoon.svg) (center 190px, 432px)\n- Salt\n');
+  await page.route('**/icon-fixture/story.md',route=>route.fulfill({contentType:'text/markdown',body:revised}));
+  await page.reload();
+  await expect(page.locator('[data-item="name:Spoon"]')).toBeVisible();
+  expect(await itemCentre(page,'Dough')).toEqual(before);
+  expect((await itemCentre(page,'Spoon')).x).toBeCloseTo(190,0);
+  expect((await itemCentre(page,'Spoon')).y).toBeCloseTo(432,0);
 });

@@ -119,8 +119,10 @@ export class GoalPulses {
 
   private pulse(indices: number[], changed: boolean) {
     const reduced = this.environment().reducedMotion;
+    const scene = this.root.querySelector<HTMLElement>('.scene-page[data-active]');
+    if (!scene) return;
     for (const index of indices) {
-      const row = this.root.querySelector<HTMLElement>(`[data-goal-row="${index}"]`);
+      const row = scene.querySelector<HTMLElement>(`[data-goal-row="${index}"]`);
       if (!row) continue;
       const style = getComputedStyle(row), bounds = row.getBoundingClientRect(), host = this.root.getBoundingClientRect();
       // Long goals stay inside the game pane at full expansion; no text reflows.
@@ -134,7 +136,7 @@ export class GoalPulses {
       const start = {...rest,offset:0,easing:'ease-out'}, flash = {...peak,offset:.22,easing:'ease-in-out'};
       const end = {...rest,offset:1};
       // Switch light ink and its backing together while the glow and scale ease.
-      const frames = this.root.dataset.goalInk === 'dark' ? [start,flash,end] : [
+      const frames = scene.dataset.goalInk === 'dark' ? [start,flash,end] : [
         start,{...restTone,offset:.08},{...peakTone,offset:.08},flash,
         {...peakTone,offset:.52},{...restTone,offset:.52},end,
       ];

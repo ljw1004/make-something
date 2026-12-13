@@ -60,6 +60,29 @@ final class BundledGameTests: XCTestCase {
         XCTAssertEqual(layout["footerSizes"] as? [String], [subtitleSize, subtitleSize, subtitleSize])
     }
 
+    func testBundledHistoryResumesWithTheOpeningReadingDismissed() async throws {
+        let store = WKWebsiteDataStore.nonPersistent()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let controller = UIViewController()
+        window.rootViewController = controller
+        var game = GameWebView(dataStore: store)
+        controller.view = game
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        let cookbook = try XCTUnwrap(URL(string: "?story=stories/cookbook/cookbook.md", relativeTo: BundledWebsite.catalogue)?.absoluteURL)
+        game.load(URLRequest(url: cookbook))
+        try await wait("!!document.querySelector('.story-start')", in: game)
+        _ = try await game.evaluateJavaScript("document.querySelector('.story-start').click()")
+        try await wait("!!document.querySelector('dialog[open] button')", in: game)
+        _ = try await game.evaluateJavaScript("document.querySelector('dialog[open] button').click()")
+        try await wait("!!document.querySelector('[data-item]') && !document.querySelector('dialog[open], .save-alert')", in: game)
+        game = GameWebView(dataStore: store)
+        controller.view = game
+        game.load(URLRequest(url: cookbook))
+        try await wait("!!document.querySelector('[data-item]') && !document.querySelector('.story-start, dialog[open], .save-alert')", in: game)
+    }
+
     func testProductionCatalogueAndBoards() async throws {
         let game = GameWebView(dataStore: .nonPersistent())
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)

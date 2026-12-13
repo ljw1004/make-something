@@ -7,7 +7,7 @@ import {plainNavigation, revealCatalogue, takeCatalogueReturn} from './document-
 import {connectCataloguePlayer} from './catalogue-player.ts';
 import {referenceBoard, viewportBoard} from './board-geometry.ts';
 import {catalogueStoryStatus} from './chapter-recovery.ts';
-import {legacyProgressKey, storyProgressKey} from './progress-keys.ts';
+import {storyProgressKey} from './progress-keys.ts';
 import {hasEnteredStory, recordTutorialShown} from './tutorial-progress.ts';
 import {selectedStory, selectStory} from './carousel-selection.ts';
 import {completesSwipe, SwipeMotion} from './swipe.ts';
@@ -33,19 +33,16 @@ export function mountCatalogue(app: HTMLDivElement) {
     }
   }
   function refreshLinks() {
-    let hasEarlierSave = false;
     storyLinks.forEach((link, index) => {
       const manuscript = manuscripts[index];
-      const legacy = legacyProgressKey(manuscript);
       let canContinue = false;
       try {
-        const status = catalogueStoryStatus(localStorage.getItem(storyProgressKey(manuscript)) ?? (legacy ? localStorage.getItem(legacy) : null));
+        const status = catalogueStoryStatus(localStorage.getItem(storyProgressKey(manuscript)));
         canContinue = status.canContinue;
-        hasEarlierSave ||= status.earlierEntry;
       } catch { /* A blocked storage area should not block access to the stories. */ }
       link.querySelector('[data-launch-label]')!.textContent = canContinue ? 'Continue' : 'Start';
     });
-    const pending = !hasEnteredStory(catalogue, hasEarlierSave);
+    const pending = !hasEnteredStory(catalogue);
     app.classList.toggle('tutorial-start', pending);
     if (pending) recordStartCue();
   }

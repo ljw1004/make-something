@@ -26,11 +26,15 @@ export function coverArtwork(story: Story): string[] {
   return cover ? [cover] : [];
 }
 
+export function boardArtwork(story:Story, state:State, chapter:number) {
+  return [...sceneImages(story,chapter,state),
+    ...availableTokens(state).filter(token=>token.chapter===chapter).flatMap(token=>itemImages(story,state,token))];
+}
+
 /** Only the chapter being laid out and the reading about to appear can block entry. */
 export function currentArtwork(story: Story, state: State): string[] {
   const notice=state.pending.find(n=>n.kind==='chapter'||browserItemText(n.markdown));
-  return [...sceneImages(story, state.chapter, state),
-    ...availableTokens(state).filter(token => token.chapter === state.chapter).flatMap(token => itemImages(story, state, token)),
+  return [...boardArtwork(story,state,state.chapter),
     ...readingImages(notice?.kind==='wonder'?browserItemText(notice.markdown):notice?.markdown??'')];
 }
 

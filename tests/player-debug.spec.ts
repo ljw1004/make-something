@@ -43,7 +43,7 @@ test('carousel debug resets this catalogue’s tutorials and all listed stories 
     for (const key of [...clear, ...keep]) localStorage.setItem(key, 'saved');
     const progress = [...document.querySelectorAll<HTMLAnchorElement>('a[data-story]')].map(link => {
       const key = 'combination-progress-v2:' + url(link.dataset.story!);
-      localStorage.setItem(key, JSON.stringify({state:{chapter:0}, chapterSession:{combined:true}}));
+      localStorage.setItem(key, JSON.stringify({version:1,canContinue:true}));
       return key;
     });
     for (const [story, kind] of [[path, 'drag'], [path, 'explore'], ['stories/cookbook/cookbook.md', 'explore'], [path, 'hotspot'], [path, 'options']]) {

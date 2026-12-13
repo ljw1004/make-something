@@ -2,7 +2,7 @@ import {layoutRect, previewScale} from './device-preview.ts';
 import { combinationHaptic } from './haptics.ts';
 import {validCentre} from '../story/coordinates.ts';
 import {coordinateEntries} from '../lint/coordinates.ts';
-import { restoreCarouselResume, restoreDialogContext, type CarouselResume, type DialogContext } from './dialog-context.ts';
+import { restoreCarouselResume, type CarouselResume, type DialogContext } from './dialog-context.ts';
 import './style.css';
 import './workspace.css';
 import './item-artwork.css';
@@ -19,23 +19,24 @@ import {browserDebugAvailable, debugGlyph, desktopDebug} from './debug-control.t
 import { LiveDiagnostics } from './live-diagnostics.ts';
 import { markdown, escape } from './markdown.ts';
 import { reconcile } from './reconcile.ts';
-import { saveProgress } from './persistence.ts';
+import { saveProgress, Progress } from './persistence.ts';
+import {Run, type Pickup, type View} from './history.ts';
 import { encyclopediaBook } from './encyclopedia-book.ts';
 import { ReadingSwipe } from './reading-swipe.ts';
-import { encyclopediaEntries, openBook, restoreEncyclopediaHistory, remapEncyclopediaHistory, type EncyclopediaHistory } from './encyclopedia.ts';
+import { encyclopediaEntries, openBook, restoreEncyclopediaHistory, type EncyclopediaHistory } from './encyclopedia.ts';
 import { ItemFeedback } from './item-feedback.ts';
 import { restoreItemOrder } from './item-order.ts';
 import {browserItemText} from '../story/text-only.ts';
 import {browserReadings, dismissTextOnlyWonders, hasEncyclopediaExtension} from './item-readings.ts';
 import { readingBody, goalPresentation, type GoalPresentation } from './presentation.ts';
-import { captureChapter, chapterEntry, restorePresentation, restoreChapterSession, isNoopMove, noteChapterAction, chapterCombinationCount, displayedGoals, type ChapterSession } from './chapter-session.ts';
-import { DraftStore, loadStoryDocument, resolveStoryURL, resolveStoryAsset, storyQuery } from './story-document.ts';
+import { captureChapter, isNoopMove, noteChapterAction, displayedGoals, type ChapterSession } from './chapter-session.ts';
+import { DraftStore, fingerprint, loadStoryDocument, resolveStoryURL, resolveStoryAsset, storyQuery } from './story-document.ts';
 import { AuthoringSession } from './authoring.ts';
 import { MobileDebug } from './mobile-debug.ts';
-import { recoverPreviewStory, reconcileLiveStory, restoreLiveState, type LiveStoryUpdate } from './live-story.ts';
+import { recoverPreviewStory, previewNotices } from './live-story.ts';
 import { ItemArtwork } from './item-artwork.ts';
 import { IconNames } from './icon-names.ts';
-import {coverArtwork, currentArtwork, changedArtwork, lookaheadArtwork, placementArtwork, readingImages, scrollbackArtwork, resultArtwork} from './artwork-plan.ts';
+import {boardArtwork, coverArtwork, currentArtwork, changedArtwork, lookaheadArtwork, placementArtwork, readingImages, scrollbackArtwork, resultArtwork} from './artwork-plan.ts';
 import { arrivalLayout } from './arrival-layout.ts';
 import { SlipArtwork, slipDrop } from './drop-slip.ts';
 import { fitOnBoard, placeCreation, placeHotspotCreation, placeNearCentre, placeAtCentre, viewportBoard, safeBoardBounds, sceneSize, scenePoint, type BoardRect } from './board-geometry.ts';
@@ -45,13 +46,13 @@ import {DragTrace} from './drag-trace.ts';
 import {DragEdgeScroll} from './drag-scroll.ts';
 import {containsPoint, hotspotCentre, hotspotRect, hotspotHTML, hotspotProbeHTML, measureHotspots} from './hotspot-view.ts';
 import {tutorialAction, hotspotTutorials, completesHotspotTutorial} from '../engine/tutorial.ts';
-import {legacyProgressKey, storyProgressKey} from './progress-keys.ts';
-import {recordStoryEntry, isTutorialKind, recordTutorialShown, TutorialProgress, type TutorialKind} from './tutorial-progress.ts';
+import {storyProgressKey} from './progress-keys.ts';
+import {recordStoryEntry, recordTutorialShown, TutorialProgress, type TutorialKind} from './tutorial-progress.ts';
 import {chooseChapterLesson} from './chapter-tutorial.ts';
 import {TutorialOverlay} from './tutorial-overlay.ts';
 import {GoalPulses,goalPulseDuration} from './goal-pulses.ts';
 import {watchGoalContrast} from './goal-contrast.ts';
-import { guardGameInput } from './game-input.ts';
+import { guardGameInput, historyShortcut, HistoryTap, swipeSlop } from './game-input.ts';
 import {setHomeScreenIdentity, standaloneDisplay} from './home-screen.ts';
 import {finishCarouselLaunch, readCarouselLaunch, type CarouselActivation} from './carousel-launch.ts';
 import {leaveForCatalogue, plainNavigation} from './document-navigation.ts';
@@ -104,9 +105,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   let tutorialSaveError = '', progressSaveError = '';
   let story: Story, state: State, chapterSession: ChapterSession, authoring: AuthoringSession | undefined;
   let manuscriptBaseURL = '';
-  let documentURL = '', storyID = '', legacySaveKey = '', previewText = '', hash = '', saveError = '', editedSnapshot = false;
-  interface Anchor { text: string; story: Story; state: State; chapterSession: ChapterSession; itemOrder: string[]; chapterView?: number; scrollTop?: number; viewportHeight?: number; dialog?: DialogContext; encyclopedia: EncyclopediaHistory }
-  let anchor: Anchor;
+  let documentURL = '', storyID = '', previewText = '', saveError = '';
+  let measuring = false, previewing = false, progress: Progress | undefined, run: Run | undefined;
   let itemOrder: string[] = [];
   let expectedScroll = 0;
   // Presentation only: engine progression and arrival layout are committed once,
@@ -164,10 +164,10 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   window.addEventListener('online', () => {
     itemArtwork.retryFailures();
-    if (starting || !state) return;
+    if (starting || loadFailed || leaving || !state) return;
     const source = story, before = state;
     const prepared = itemArtwork.prepare(storyStarted ? currentArtwork(story, state) : coverArtwork(story), asset);
-    if (prepared) void prepared.then(() => { if (!signal.aborted && story === source && state === before) render(false, false); });
+    if (prepared) void prepared.then(() => { if (!signal.aborted && !starting && !loadFailed && !leaving && story === source && state === before) render(false, false); });
     preloadedState = undefined; scheduleArtwork();
   }, {signal});
   function scheduleArtwork() {
@@ -181,7 +181,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
           itemArtwork.preload(lookaheadArtwork(story, state, storyStarted), asset);
           if (storyStarted) {
             const source = story, before = state, prepared = itemArtwork.prepare(scrollbackArtwork(story, state), asset);
-            if (prepared) void prepared.then(() => { if (!signal.aborted && story === source && state === before) render(false, false); });
+            if (prepared) void prepared.then(() => { if (!signal.aborted && !starting && !loadFailed && !leaving && story === source && state === before) render(false, false); });
           }
         }
         catch { /* Incomplete drafts still display their current chapter. */ }
@@ -208,7 +208,6 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     try { return resolveStoryAsset(path, authoring?.assetBaseURL ?? manuscriptBaseURL); }
     catch { return 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"/%3E'; }
   };
-  function fingerprint(text: string) { let value = 2166136261; for (const c of text) value = Math.imul(value ^ c.charCodeAt(0), 16777619); return (value >>> 0).toString(16); }
   function parse(text: string): Story {
     try { return parseStory(text, { id: storyID, file: documentURL }); }
     catch (error) {
@@ -231,16 +230,147 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) settleGoalEntrance(); goalPulses.refreshMotion(); }, {signal});
 
-  function rememberInteraction() {
-    if (!state) return;
-    anchor = { text: previewText, story, state: structuredClone(state), chapterSession: structuredClone(chapterSession), itemOrder: [...itemOrder], chapterView: chapterSlide?.to ?? boardPress?.index ?? expectedScroll / Math.max(1, app.clientWidth), dialog: dialogContext && {...dialogContext}, encyclopedia: {...encyclopediaHistory} };
+  function currentView(): View {
+    return {chapterView:chapterSlide?.to ?? boardPress?.index ?? expectedScroll / Math.max(1,app.clientWidth),
+      encyclopedia:{...encyclopediaHistory},carouselResume,chapterLesson};
   }
+  function chapterVisit(index:number):ChapterSession {
+    return index===state.chapter ? chapterSession : run?.visits.get(index) ?? chapterSession;
+  }
+  function hasLaterRedo() { return !previewing && !!run?.data.future.some(f=>f.chapter>state.chapter); }
   function save() {
-    if (!storyStarted || !committed) return;
-    saveProgress(() => localStorage.setItem(key(), JSON.stringify({
-      hash, state, chapterSession, itemOrder, editedSnapshot, encyclopedia: encyclopediaHistory, carouselResume, chapterLesson, entryTracked:true,
-      anchor: anchor && { text: anchor.text, state: anchor.state, chapterSession: anchor.chapterSession, itemOrder: anchor.itemOrder, chapterView: anchor.chapterView, dialog: anchor.dialog, encyclopedia: anchor.encyclopedia },
-    })), showSaveError);
+    if (measuring || !storyStarted || !committed || previewing || starting || loadFailed || !run || run.state!==state) return;
+    const settled = run;
+    saveProgress(() => progress!.write(settled,currentView()),showSaveError);
+  }
+  function recordOpening() {
+    if (previewing) return;
+    run = new Run(story);
+    run.record(state);
+    chapterSession=run.session; itemOrder=run.order;
+  }
+  function dismissNotice() {
+    state = act(story,state,{type:'dismiss'});
+    if (!previewing) run?.record(state,{type:'dismiss'});
+  }
+  function installRun(candidate:Run,view:View) {
+    run=candidate; state=run.state; itemOrder=run.order;
+    chapterSession=run.session;
+    chapterLesson=view.chapterLesson;
+    encyclopediaHistory=restoreEncyclopediaHistory(view.encyclopedia);
+    encyclopediaScroll=0;
+  }
+  function presentRun(candidate:Run,view:View,restart=false) {
+    withArtwork([...currentArtwork(story,candidate.state),...scrollbackArtwork(story,candidate.state),...layoutArtwork(candidate)],()=>{
+      resetGoalView(); clearCreationLabels(); feedback.clear(); closeDialog();
+      carouselResume=undefined; installRun(candidate,view);
+      renderRestored(true);
+      setScroll(view.chapterView*app.clientWidth);
+      if (restart && !dialogContext) showChapterEntry();
+      authoring?.revealCurrentChapter();
+      save();
+    });
+  }
+  function layoutArtwork(candidate:Run) {
+    const paths:string[]=[];
+    for (const visit of candidate.visits.values()) {
+      const step=candidate.data.past[visit.cut-1];
+      if (step.divider===undefined || step.place) paths.push(...currentArtwork(story,visit.entry));
+    }
+    // A corrected move or creation may be on an earlier board, or the
+    // item may already be consumed at the cursor. Load its scene as it was.
+    if (candidate.data.past.some(s=>s.place && s.arrival===undefined)) {
+      const replay=new Run(story);
+      for (const step of candidate.data.past) {
+        replay.apply(step);
+        if (step.place && step.arrival===undefined) {
+          paths.push(...boardArtwork(story,replay.state,replay.state.tokens[step.place[0]].chapter));
+        }
+      }
+    }
+    return paths;
+  }
+  /** The planner supplies actions without image dimensions. Measure each missing
+   * layout where it occurred, before applying later moves or acknowledgments. */
+  function renderRestored(finish:boolean) {
+    const original=run!;
+    const {past,chapters,future}=original.data;
+    const needsLayout=past.some(step=>step.place || step.arrival!==undefined && step.divider===undefined);
+    if (needsLayout) {
+      const replay=new Run(story,chapters);
+      measuring=true;
+      try {
+        for (const step of past) {
+          replay.apply(step);
+          const pack=step.arrival!==undefined && step.divider===undefined;
+          if (!pack && !step.place) continue;
+          // Draw just the affected scene. Do not display readings or credit tutorials.
+          const chapter=step.place ? replay.state.tokens[step.place[0]]?.chapter : replay.state.chapter;
+          if (chapter===undefined) continue;
+          state={...replay.state,visited:[chapter]};
+          itemOrder=replay.order;
+          resetGoalView();
+          // A revised arrival only needs space for new supplies and carries.
+          // Keep items with compatible saved placements fixed during packing.
+          const added=step.arrival!==undefined && step.place?.some(id=>!state.tokens[id].hotspot);
+          render(added ? step.place : pack,false,pack);
+          replay.state.arrivalDivider=state.arrivalDivider;
+          for (const id of step.place ?? []) {
+            const token=state.tokens[id], element=tile(id);
+            if (!token || !element) continue;
+            const board=safeBounds(boardGeometry(token.chapter)), size=layoutSize(element);
+            const centre={x:token.x+size.width/2,y:token.y+size.height/2};
+            if (token.hotspot) {
+              const target=panel(token.chapter)?.querySelector<HTMLElement>(`[data-hotspot="${CSS.escape(token.hotspot)}"]`);
+              if (!target) continue;
+              const region=chapterHotspotRegion(token.chapter,token.hotspot,target);
+              if (containsPoint(region,centre)) continue;
+              const point=authoredPosition(step.action?.type==='combine' ? 'create' : 'place',id,token.hotspot,token.chapter) ??
+                fitOnBoard(region.x+(region.width-size.width)/2,region.y+(region.height-size.height)/2,size.width,size.height,board);
+              Object.assign(token,point);
+              if (step.action?.type==='move') Object.assign(step.action,point);
+              if (step.action?.type==='combine') step.positions=[[id,token.x,token.y]];
+              positionTile(element,token);
+              continue;
+            }
+            const occupied=[...chapterItemRects(token.chapter,id),...chapterObstacles(token.chapter)];
+            Object.assign(token,placeNearCentre(centre,size,occupied,iconNames.creationBounds(element,board),board));
+            step.positions=(step.positions ?? []).filter(([item])=>item!==id);
+            step.positions.push([id,token.x,token.y]);
+            positionTile(element,token);
+          }
+          delete step.place;
+          if (step.arrival!==undefined) replay.measureArrival();
+        }
+        replay.data.future=future;
+        run=replay.finish();
+      } finally {
+        measuring=false; resetGoalView();
+        state=run!.state; itemOrder=run!.order; chapterSession=run!.session;
+      }
+    }
+    render(false,finish);
+  }
+  function navigateHistory(direction:'undo'|'redo') {
+    if (!run || previewing || pendingArtwork || dialogContext || starting || leaving) return;
+    try {
+      const next=run.navigate(direction,currentView());
+      if (next) presentRun(next.run,next.view);
+    } catch (error) { actionError(error); }
+  }
+  function restartVisit(index:number) {
+    if (previewing) {
+      if (index===state.chapter) {
+        closeDialog(); resetGoalView(); clearCreationLabels();
+        state=structuredClone(chapterSession.entry); itemOrder=chapterSession.itemOrder ?? [];
+        chapterSession=captureChapter(state,itemOrder); render(); scrollToCurrentChapter();
+      }
+      return;
+    }
+    const visit=run?.visits.get(index);
+    if (!run || !visit) return;
+    const candidate=run.prefix(visit.cut).finish();
+    presentRun(candidate,{chapterView:candidate.state.visited.length-1,encyclopedia:{...encyclopediaHistory}},true);
   }
   function updateTutorial() {
     try { updateTutorialCue(); }
@@ -248,7 +378,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function updateTutorialCue() {
     tutorialOverlay.dragging(!!drag || !!hotspotPress);
-    if (chapterSlide || !entranceSettled || !storyStarted || !tutorialProgress || dialogContext || state.pending.length || mobileDebug.isOpen) {
+    if (previewing || chapterSlide || !entranceSettled || !storyStarted || !tutorialProgress || dialogContext || state.pending.length || mobileDebug.isOpen) {
       tutorialOverlay.show(); return;
     }
     const {combinations, completion} = tutorialProgress;
@@ -264,7 +394,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
           if (tutorialOverlay.show({kind:'explore', target:drag.el, partners})) return;
         }
       } else if ((remainingGoals || !hotspotPress) && goalView?.phase === 'goals' && !state.completed) {
-        const goals = surface.querySelector<HTMLElement>('.objective-overlay:not(:disabled)');
+        const goals = surface.querySelector<HTMLElement>('.scene-page[data-active] .objective-overlay:not(:disabled)');
         if (goals && tutorialOverlay.show({kind:remainingGoals ? 'remaining-goals' : 'explore', target:goals})) return;
       }
       tutorialOverlay.show(); return;
@@ -287,7 +417,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (chapterLesson?.chapter !== state.chapter) rememberChapterLesson(chooseChapterLesson(story, chapterSession.entry, completion, tutorialProgress.goalsOpened));
     const lesson = chapterLesson?.kind;
     if (lesson === 'options') {
-      const goals = surface.querySelector<HTMLElement>('.objective-overlay:not(:disabled)');
+      const goals = surface.querySelector<HTMLElement>('.scene-page[data-active] .objective-overlay:not(:disabled)');
       if (chapterSession.combinations >= 2 && !tutorialProgress.goalsOpened && goalView?.phase === 'goals' && !state.completed && goals &&
           tutorialOverlay.show({kind:'options', target:goals})) return;
       tutorialOverlay.show(); return;
@@ -373,7 +503,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function layoutChanged() {
     updateEditingIndicators();
-    if (state) { render(false, false); checkText(story, previewText); }
+    if (state) { render(false, false); checkText(pausedDraft ?? story, previewText); }
   }
 
   let diagnostics: LiveDiagnostics | undefined;
@@ -406,7 +536,12 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     }
     finally { probe.remove(); }
   }
+  let pausedDraft: Story | undefined;
+  let openReadings: {story: Story; pending: State['pending']; actions: State['actions']} | undefined;
   function schedulePreview() {
+    // A clean text undo cannot turn a disposable test board into published play.
+    run=undefined; progress=undefined;
+    previewing = true;
     cancelArtworkWait();
     diagnostics?.invalidate();
     clearTimeout(previewTimer);
@@ -416,56 +551,48 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (!authoring || authoring.text === previewText) return;
     clearTimeout(previewTimer); previewTimer = undefined; applyText(authoring.text);
   }
-  function reconcileChapterSession(update: LiveStoryUpdate): ChapterSession {
-    const entry = reconcileLiveStory(anchor.story, update.story, anchor.chapterSession.entry).state;
-    return {
-      entry: entry.chapter === state.chapter ? entry : structuredClone(state),
-      combinations: update.chapterRemoved ? 0 : anchor.chapterSession.combinations,
-      itemOrder: entry.chapter === state.chapter ? restoreItemOrder(Object.keys(entry.tokens), anchor.chapterSession.itemOrder, update.items) : [...itemOrder],
-    };
-  }
   function applyText(text: string) {
     const parsed = parse(text), next = recoverPreviewStory(parsed);
+    previewText = text;
     updateHomeScreenIdentity(parsed);
     checkText(parsed, text);
     cancelGesture('story-preview'); feedback.clear(); clearCreationLabels();
+    authoring?.setPreviewStatus('');
     if (!storyStarted) {
-      // There is no played inventory to preserve on a cover. Begin the edited
-      // manuscript afresh rather than carrying supplies from an unstarted draft.
-      story = next; state = newGame(story); chapterSession = captureChapter(state); itemOrder = [];
-      previewText = text; hash = fingerprint(text); editedSnapshot = false;
-      authoring?.setPreviewStatus(''); render(false, false); rememberInteraction();
-      const prepared = itemArtwork.prepare(coverArtwork(story), asset);
-      if (prepared) void prepared.then(() => { if (!signal.aborted && previewText === text) render(false, false); });
-      return;
+      // Before Start there is no played inventory to preserve.
+      state = newGame(next); chapterSession = captureChapter(state); itemOrder = [];
+    } else {
+      // Keep the last drawable board until the author restores the definitions
+      // or explicitly requests a new checkpoint from the edited manuscript.
+      if (state.visited.some(chapter => !next.chapters[chapter]) || Object.keys(state.tokens).some(id => !next.items[id])) {
+        pausedDraft = next;
+        return;
+      }
+      // Temporarily hiding a popup in the editor must not dismiss it. An
+      // actual game action (including dismissal) replaces the action list.
+      if (openReadings?.actions !== state.actions) {
+        openReadings = {story, pending: state.pending, actions: state.actions};
+      }
     }
-    // An automatic reading can open after the last game interaction. Preview
-    // the visible dialog, using the anchor to recover missing readings and to
-    // map encyclopedia item IDs from the original manuscript.
-    const context = !dialogContext || dialogContext.kind === 'encyclopedia' ? anchor.dialog : dialogContext;
-    const update = reconcileLiveStory(anchor.story, next, anchor.state);
-    story = update.story; state = update.state; previewText = text; hash = fingerprint(text); editedSnapshot = true;
-    itemOrder = restoreItemOrder(Object.keys(state.tokens), anchor.itemOrder, update.items);
-    chapterSession = reconcileChapterSession(update);
-    dialogContext = context?.kind === 'encyclopedia' ? { ...context, item: context.item ? update.items.get(context.item) ?? context.item : undefined } : context;
-    encyclopediaHistory = remapEncyclopediaHistory(anchor.encyclopedia, update.items);
-    authoring?.setPreviewStatus(update.chapterRemoved ? 'The current chapter is temporarily missing. Restoring it brings you back until you interact with the game.' : '');
-    render(false, false);
-    const prepared = itemArtwork.prepare(currentArtwork(story, state), asset);
-    if (prepared) void prepared.then(() => { if (!signal.aborted && previewText === text) { render(false, false); refreshDialog(); } });
-    setScroll(anchorScroll());
-    refreshDialog();
-    save();
+    story = next;
+    pausedDraft = undefined;
+    if (storyStarted && openReadings) {
+      state = {...state, pending: previewNotices(openReadings.story, next, openReadings.pending, chapterIntroduction)};
+    }
+    function redraw() {
+      render(false, false);
+      if (storyStarted) refreshDialog();
+    }
+    redraw();
+    const prepared = itemArtwork.prepare(storyStarted ? currentArtwork(story, state) : coverArtwork(story), asset);
+    if (prepared) void prepared.then(() => {
+      if (!signal.aborted && story === next && authoring?.text === text) redraw();
+    });
   }
   function setScroll(left: number) {
     const viewport = app.querySelector<HTMLElement>('.viewport');
     if (viewport) { viewport.scrollLeft = left; expectedScroll = viewport.scrollLeft; }
     scheduleGoalContrast();
-  }
-  function anchorScroll() {
-    // Legacy anchors do not identify their viewport, so resume their active chapter.
-    const position = anchor.chapterView ?? (anchor.viewportHeight && (anchor.scrollTop ?? 0) / anchor.viewportHeight) ?? state.visited.length - 1;
-    return position * app.clientWidth;
   }
   function scrollToCurrentChapter() { setScroll(Math.max(0, (state.visited.length - 1) * app.clientWidth)); }
 
@@ -546,7 +673,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     surface.inert = !!dialogContext || !!pendingArtwork;
     surface.classList.remove('chapter-sliding');
     if (arrive && state === slide.state && story === slide.story) {
-      setScroll(slide.to * app.clientWidth); showPending(); rememberInteraction(); save();
+      setScroll(slide.to * app.clientWidth); showPending(); save();
       scheduleTutorialUpdate();
     }
   }
@@ -572,13 +699,13 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const to = Math.max(0, Math.min(state.visited.length - 1, position));
     const from = expectedScroll;
     if (reducedMotion.matches || from === to * app.clientWidth) {
-      setScroll(to * app.clientWidth); rememberInteraction(); save(); scheduleTutorialUpdate();
+      setScroll(to * app.clientWidth); save(); scheduleTutorialUpdate();
       return;
     }
     const fraction = from / app.clientWidth;
     chapterSlide = {state, story, from:fraction, to, position:fraction, started:0, frame:0};
     animateChapterSlide();
-    rememberInteraction(); save();
+    save();
   }
   function swipeChapter(position: number, from?: number) {
     if (position === state.visited.length && chapterComplete(story, state) && !state.completed) {
@@ -615,10 +742,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     document.documentElement.classList.remove('story-entry-bootstrap');
     try {
       documentURL = resolveStoryURL(options?.url ?? location.href);
-      const path = new URL(documentURL).pathname;
-      // Only the former story.md route may inherit a folder-keyed legacy save.
-      storyID = path.endsWith('/story.md') ? path.split('/').at(-2) || 'story' : documentURL;
-      legacySaveKey = legacyProgressKey(documentURL);
+      storyID = documentURL;
+      progress = undefined; run = undefined;
       const {fromCarousel, modality, skipCover, resumeEntry, activation} = entryContext ??= options
         ? {fromCarousel:true, modality:options.modality, skipCover:true, activation:options.activation}
         : readCarouselLaunch(documentURL, catalogueURL);
@@ -637,84 +762,73 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         onText: schedulePreview, onLayout: layoutChanged, onDraft: updateEditingIndicators,
         currentChapterLine: () => {
           flushPreview();
-          return story.chapters[state.chapter]?.source.line;
+          return (pausedDraft ?? story).chapters[state.chapter]?.source.line;
         },
         onCheckpoint: line => {
           flushPreview();
-          const index = story.chapters.findIndex(chapter => chapter.source.line === line);
+          const index = (pausedDraft ?? story).chapters.findIndex(chapter => chapter.source.line === line);
           if (index >= 0) jumpToCheckpoint(index);
         },
       });
-      previewText = document.text; hash = fingerprint(previewText);
-      const parsed = parse(previewText); story = recoverPreviewStory(parsed);
+      previewText = document.text; previewing = document.edited;
+      const parsed = parse(previewText);
+      // Partial manuscripts are useful in the developer editor. Never run save recovery
+      // or commit a synthetic preview over a published game.
+      if (!previewing && (!parsed.chapters.length || parsed.diagnostics.some(d=>d.severity==='error'))) {
+        if (!browserDebugAvailable() || localStorage.getItem(key())!==null) {
+          throw new Error('The story could not be read. Try again after the manuscript has been corrected.');
+        }
+        previewing=true;
+      }
+      story = previewing ? recoverPreviewStory(parsed) : parsed;
       identity = parsed;
       if (committed) updateHomeScreenIdentity(parsed);
       state = newGame(story); chapterSession = captureChapter(state);
-      let loaded = false;
-      try {
-        const saved = JSON.parse(localStorage.getItem(key()) ?? (legacySaveKey ? localStorage.getItem(legacySaveKey) : null) ?? 'null');
-        encyclopediaHistory = restoreEncyclopediaHistory(saved?.encyclopedia);
-        if (saved?.anchor && typeof saved.anchor.text === 'string') {
-          const source = recoverPreviewStory(parse(saved.anchor.text));
-          const prior = restoreLiveState(source, saved.anchor.state);
-          if (prior) {
-            const entry = restoreLiveState(source, saved.anchor.chapterSession?.entry) ?? prior;
-            anchor = { text: saved.anchor.text, story: source, state: prior, chapterSession: { entry, combinations: chapterCombinationCount(prior, saved.anchor.chapterSession), itemOrder: restoreItemOrder(Object.keys(entry.tokens), saved.anchor.chapterSession?.itemOrder) }, itemOrder: restoreItemOrder(Object.keys(prior.tokens), saved.anchor.itemOrder), chapterView: Number.isFinite(saved.anchor.chapterView) ? saved.anchor.chapterView : undefined, scrollTop: Number.isFinite(saved.anchor.scrollTop) ? saved.anchor.scrollTop : 0, viewportHeight: Number.isFinite(saved.anchor.viewportHeight) && saved.anchor.viewportHeight > 0 ? saved.anchor.viewportHeight : undefined, dialog: restoreDialogContext(saved.anchor.dialog), encyclopedia: restoreEncyclopediaHistory(saved.anchor.encyclopedia) };
+      let loaded=false, savedView:View|undefined;
+      if (!previewing) {
+        progress = new Progress(key(),documentURL,fingerprint(previewText));
+        const restored=progress.load(story);
+        if (restored) {
+          loaded=true; savedView=restored.view;
+          installRun(restored.run,savedView);
+          if (activation==='swipe-start' || activation==='swipe-continue') {
+            entryResume=restoreCarouselResume(savedView.carouselResume,state.pending[0]?.key,state.visited);
           }
         }
-        if (saved?.hash === hash) {
-          const restored = saved.editedSnapshot ? restoreLiveState(story, saved.state) : restorePresentation(story, saved.state);
-          if (restored) {
-            const lesson = saved.chapterLesson;
-            // The chapter keeps its lesson even if the player returns through a different entry point.
-            if (lesson?.chapter === restored.chapter && isTutorialKind(lesson.kind)) chapterLesson = lesson;
-            state = restored; editedSnapshot = !!saved.editedSnapshot;
-            itemOrder = restoreItemOrder(Object.keys(state.tokens), saved.itemOrder);
-            if (editedSnapshot) {
-              const entry = restoreLiveState(story, saved.chapterSession?.entry) ?? structuredClone(state);
-              chapterSession = {entry, combinations: chapterCombinationCount(state, saved.chapterSession),
-                itemOrder: restoreItemOrder(Object.keys(entry.tokens), saved.chapterSession?.itemOrder)};
-            } else {
-              chapterSession = restoreChapterSession(story, state, saved.chapterSession) ??
-                {...captureChapter(chapterEntry(story, state)), combinations: chapterCombinationCount(state)};
-            }
-            if (activation === 'swipe-start' || activation === 'swipe-continue') {
-              entryResume = restoreCarouselResume(saved.carouselResume, state.pending[0]?.key);
-            }
-            loaded = true;
-          }
-        }
-      } catch { saveError = 'The saved game could not be restored. Your Markdown draft is intact.'; }
-      if (!loaded && anchor) {
-        const update = reconcileLiveStory(anchor.story, story, anchor.state); story = update.story; state = update.state;
-        itemOrder = restoreItemOrder(Object.keys(state.tokens), anchor.itemOrder, update.items);
-        encyclopediaHistory = remapEncyclopediaHistory(anchor.encyclopedia, update.items);
-        chapterSession = reconcileChapterSession(update); editedSnapshot = true; loaded = true;
       }
       storyStarted = loaded || !!skipCover || !!resumeEntry;
       if (!loaded) encyclopediaHistory = {};
       // An explicit carousel launch opens the introduction and skips unread
       // discoveries. Record dismissals so the old wonders stay gone on replay.
       if (activation === 'tap') {
-        while (state.pending[0]?.kind === 'wonder') state = act(story, state, {type:'dismiss'});
+        while (state.pending[0]?.kind === 'wonder') dismissNotice();
       }
       showEntryIntroduction = activation === 'tap' || activation === 'swipe-start';
       const omitIntroduction = !entryResume && activation === 'swipe-continue' && state.pending[0]?.kind === 'chapter';
       const visibleState = omitIntroduction ? {...state, pending:state.pending.slice(1)} : state;
-      const entryProse = entryResume?.kind === 'chapter' || entryResume?.kind === 'entry' ||
+      const entryProse = entryResume?.kind === 'chapter' ? chapterIntroduction(entryResume.chapter) : entryResume?.kind === 'entry' ||
         (!entryResume && showEntryIntroduction && state.pending[0]?.kind !== 'chapter') ? chapterIntroduction() : '';
       const paths = storyStarted ? [...currentArtwork(story, visibleState), ...readingImages(entryProse)] : coverArtwork(story);
+      const resumeChapter=entryResume?.kind==='chapter' ? entryResume.chapter :
+        savedView && activation!=='tap' ? state.visited[Math.round(savedView.chapterView)] : undefined;
+      if (resumeChapter!==undefined && resumeChapter!==state.chapter) paths.push(...boardArtwork(story,state,resumeChapter));
+      if (run) paths.push(...layoutArtwork(run));
       await itemArtwork.prepare(paths, asset);
       if (signal.aborted || leaving) return;
       starting = false; loadFailed = false;
       clearTimeout(loading);
-      render(!loaded, !omitIntroduction && (!loaded || !skipCover));
-      if (omitIntroduction) {
-        if (!loaded) chapterSession = captureChapter(state, itemOrder);
-        state = act(story, state, {type:'dismiss'});
+      if (loaded) renderRestored(!omitIntroduction && !skipCover);
+      else {
+        render(true,!omitIntroduction);
+        if (storyStarted) recordOpening();
       }
-      if (skipCover || (loaded && fromCarousel && state.completed)) scrollToCurrentChapter();
-      else setScroll(anchor ? anchorScroll() : Math.max(0, (state.visited.length - 1) * app.clientWidth));
+      if (omitIntroduction) {
+        if (previewing) chapterSession = captureChapter(state, itemOrder);
+        dismissNotice();
+      }
+      if (entryResume?.kind==='chapter') setScroll(state.visited.indexOf(entryResume.chapter)*app.clientWidth);
+      else if (!savedView || activation==='tap' || (fromCarousel && state.completed && !entryResume)) scrollToCurrentChapter();
+      else setScroll(savedView.chapterView * app.clientWidth);
       if (options) {
         if (committed) persistEntry();
         if (entranceSettled) finishEntry();
@@ -722,8 +836,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       }
       previewEntryReading();
       if (!entryShown) showPending();
-      if (storyStarted) recordStoryEntry(catalogueURL.href);
-      if (!anchor || skipCover) rememberInteraction();
+      if (storyStarted && !previewing) recordStoryEntry(catalogueURL.href);
       save();
       finishCarouselLaunch();
       checkText(parsed, previewText);
@@ -738,7 +851,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       clearTimeout(loading);
       loadFailed = true;
       starting = false;
-      surface.innerHTML = `<div class="load-error"><h1>Story could not be loaded</h1><p>${escape((error as Error).message)}</p><button data-command="retry">Try again</button></div>`;
+      surface.innerHTML = `<div class="load-error"><h1>Story could not be loaded</h1><p>${escape((error as Error).message)}</p><button data-command="retry">Try again</button>${progress?.canReplace ? '<button data-command="confirm-reset-story">Restart story…</button>' : ''}</div>`;
     }
   }
   function previewEntryReading() {
@@ -746,7 +859,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     entryShown = true;
     if (!entryResume || entryResume.kind === 'entry') showChapterEntry(true);
     else if (entryResume.kind === 'pending') showPending(true);
-    else if (entryResume.kind === 'chapter') modal(chapterContent(), 'intertitle chapter-popup', {kind:'chapter'});
+    else if (entryResume.kind === 'chapter') showChapterReading(entryResume.chapter);
     const readingScroll = readingScrollContainer();
     if (readingScroll && entryResume && entryResume.kind !== 'board') readingScroll.scrollTop = entryResume.scrollTop;
   }
@@ -757,9 +870,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function persistEntry() {
     if (starting || loadFailed) return;
-    if (storyStarted) recordStoryEntry(catalogueURL.href);
+    if (storyStarted && !previewing) recordStoryEntry(catalogueURL.href);
     if (identity) updateHomeScreenIdentity(identity);
-    rememberInteraction();
     save();
     finishCarouselLaunch();
   }
@@ -782,7 +894,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const kind = dialogContext?.kind;
     const scrollTop = readingScrollContainer()?.scrollTop ?? 0;
     if (kind === 'pending' && state.pending[0]) return {kind, key:state.pending[0].key, scrollTop};
-    if (kind === 'entry' || kind === 'chapter') return {kind, scrollTop};
+    if (kind === 'entry') return {kind, scrollTop};
+    if (dialogContext?.kind === 'chapter') return {kind:'chapter', chapter:dialogContext.chapter, scrollTop};
     if (!kind) return state.pending[0] ? {kind:'pending', key:state.pending[0].key, scrollTop:0} : {kind:'board'};
   }
   function goHome(cause: 'swipe' | 'home' | 'ending-home', offset = 0) {
@@ -792,16 +905,15 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       flushPreview();
       finishChapterSlide();
       if (cause === 'swipe' && wonderOpen()) {
-        state = dismissTextOnlyWonders(story, act(story, state, {type:'dismiss'}));
+        dismissNotice();
+        while (state.pending[0]?.kind==='wonder' && !browserItemText(state.pending[0].markdown)) dismissNotice();
         closeDialog();
       }
-      if (cause === 'ending-home' && dialogContext?.kind === 'pending') state = act(story, state, {type:'dismiss'});
+      if (cause === 'ending-home' && dialogContext?.kind === 'pending') dismissNotice();
       carouselResume = cause === 'ending-home' ? {kind:'board'} : captureCarouselResume();
       if (cause === 'swipe' && dialogContext) dialogLayer.inert = true;
       else closeDialog();
-      rememberInteraction();
-      anchor.dialog = undefined;
-      save();
+        save();
     }
     leaving = true;
     if (options) options.home();
@@ -883,8 +995,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       ? `<a class="wonder-book-link chapter-book-icon" href="#encyclopedia-detail" data-command="wonder-entry" aria-label="Encyclopedia">${openBook}</a>` : '';
     return `${readingBody(browserItemText(notice.markdown), asset)}<div class="dialog-actions wonder-actions"><button data-command="dismiss">Continue</button></div>${bookLink}`;
   }
-  function chapterIntroduction() {
-    return chapterText(story, chapterSession.entry, state.chapter, chapterSession.combinations > 0);
+  function chapterIntroduction(chapter = state.chapter) {
+    const visit = chapter === state.chapter ? chapterSession : chapterVisit(chapter);
+    return chapterText(story, visit.entry, chapter, visit.combinations > 0);
   }
   function chapterEntryContent(text: string, command: 'dismiss' | 'close') {
     const ending = state.completed;
@@ -908,15 +1021,15 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     modal(pendingContent(), notice.kind === 'wonder' ? 'wonder' : 'intertitle', { kind: 'pending' });
     if (notice.kind === 'wonder') encyclopediaHistory.wonder = notice.item;
   }
-  function chapterContent() {
-    const text = chapterIntroduction();
+  function chapterContent(chapter: number) {
+    const text = chapterIntroduction(chapter);
     const encyclopedia = encyclopediaEntries(story, state).length
       ? `<button class="chapter-encyclopedia" data-command="encyclopedia">${encyclopediaLabel}</button>`
       : '';
     const restart = `<div class="restart-control">
       <button class="recovery-action" data-command="restart-options" aria-expanded="false" aria-controls="restart-options"><span class="popup-action-icon" aria-hidden="true">${popupRestartIcon}</span><span class="popup-action-label">Restart</span></button>
       <div id="restart-options" class="restart-options" role="group" aria-label="Restart options">
-        <button data-command="reset-chapter">Restart chapter</button>
+        <button data-command="reset-chapter" ${previewing && chapter!==state.chapter ? 'disabled' : ''}>${chapter === state.chapter ? 'Restart chapter' : 'Restart from this chapter...'}</button>
         <button data-command="confirm-reset-story">Restart story...</button>
       </div></div>`;
     const header = `<header class="chapter-popup-header"><button class="chapter-close" data-command="close" aria-label="Close" title="Close"><span aria-hidden="true">×</span></button></header>`;
@@ -969,12 +1082,33 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const footer = dialogLayer.querySelector<HTMLElement>('.chapter-actions');
     if (footer) fitChapterFooter(footer);
   });
-  function reopenChapter() { flushPreview(); modal(chapterContent(), 'intertitle chapter-popup', { kind: 'chapter' }); rememberInteraction(); }
-  function confirmRestart() {
+  function canReadChapter(chapter: number) {
+    return state.visited.includes(chapter) && !!story.chapters[chapter];
+  }
+  function showChapterReading(chapter: number, scrollTop?: number) {
+    if (!canReadChapter(chapter)) { closeDialog(); return; }
+    modal(chapterContent(chapter), 'intertitle chapter-popup', {kind:'chapter', chapter});
+    const scroller = readingScrollContainer();
+    if (scroller && scrollTop !== undefined) scroller.scrollTop = scrollTop;
+  }
+  function cancelRestart() {
+    if (dialogContext?.kind !== 'confirm') return;
+    if (loadFailed) closeDialog();
+    else showChapterReading(dialogContext.chapter, dialogContext.scrollTop);
+  }
+  function confirmRestart(restart: 'chapter' | 'story' = 'story') {
+    if (!loadFailed && dialogContext?.kind !== 'chapter') return;
+    const chapter = dialogContext?.kind === 'chapter' ? dialogContext.chapter : state.chapter;
+    const context: DialogContext = {kind:'confirm', chapter, restart, scrollTop:readingScrollContainer()?.scrollTop ?? 0};
+    const cancel = '<button data-command="cancel-restart">Cancel</button>';
+    if (restart === 'chapter') {
+      modal(`<h1>Restart from this chapter?</h1><p>This discards your work in this chapter and all later chapters. You keep your progress in earlier chapters. This cannot be undone.</p><div class="dialog-actions">${cancel}<button class="danger" data-command="restart-from-chapter">Restart from this chapter</button></div>`, 'ordinary', context);
+      return;
+    }
     const lessons = entryContext?.fromCarousel
       ? 'Your tutorial progress carries over.'
       : 'The opening tutorials carry over. This story’s hotspot and encyclopedia tutorials start over.';
-    modal(`<h1>Restart this story?</h1><p>This removes all progress in this story on this device, including completed chapters, discoveries and item positions. ${lessons} Your Markdown draft is kept. You will return to the first chapter’s introduction. This cannot be undone. Your other stories are unchanged.</p><div class="dialog-actions"><button data-command="cancel-reset-story">Cancel</button><button class="danger" data-command="reset-story">Restart story</button></div>`, 'ordinary', {kind:'confirm'});
+    modal(`<h1>Restart this story?</h1><p>This removes all progress in this story on this device, including completed chapters, discoveries and item positions. ${lessons} Your Markdown draft is kept. You will return to the first chapter’s introduction. This cannot be undone. Your other stories are unchanged.</p><div class="dialog-actions">${cancel}<button class="danger" data-command="reset-story">Restart story</button></div>`, 'ordinary', context);
   }
   const readingSwipe = new ReadingSwipe(dialogLayer,
     () => {
@@ -1036,26 +1170,27 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (!entries.length) { dismissReading(); return; }
     item = [item, encyclopediaHistory.wonder, encyclopediaHistory.selected].find(id => entries.some(entry => entry.id === id)) ?? entries[0].id;
     const reading = dialogLayer.querySelector('.encyclopedia-reading'), scroll = previous?.item === item ? reading?.scrollTop ?? 0 : 0;
-    const context: DialogContext = { kind: 'encyclopedia', item, detail };
+    const chapter = dialogContext?.kind === 'chapter' ? dialogContext.chapter : previous?.chapter;
+    const context: DialogContext = {kind:'encyclopedia', chapter, item, detail};
     modal(encyclopediaBook(story, state, item, detail, asset), 'encyclopedia', context);
     const nextReading = dialogLayer.querySelector('.encyclopedia-reading'); if (nextReading) nextReading.scrollTop = scroll;
     if (!previous) revealEncyclopediaSelection();
     if (focus && !editing) focusBookPage();
     if (focus) {
       if (detail || bookIsSpread()) encyclopediaHistory.selected = item;
-      rememberInteraction(); save();
+      save();
     }
   }
   function backToEncyclopediaIndex() {
     if (dialogContext?.kind === 'encyclopedia') openEncyclopedia(dialogContext.item, false);
   }
   function dismissReading() {
-    closeDialog(); showPending(); rememberInteraction(); save();
+    closeDialog(); showPending(); save();
   }
   function read(id: string) {
     flushPreview();
     if (!browserReadings(story, state, id).some(reading => reading.encyclopedia.trim())) return false;
-    tutorialProgress?.finish('encyclopediaDone');
+    if (!previewing) tutorialProgress?.finish('encyclopediaDone');
     openEncyclopedia(id, true);
     return true;
   }
@@ -1074,7 +1209,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (desktopDebug.matches) { authoring.toggle(); return; }
     if (mobileDebug.isOpen) { mobileDebug.close(); return; }
     flushPreview(); cancelGesture('debug-panel'); feedback.clear();
-    mobileDebug.open(story.chapters.map(chapter => chapter.name), state.chapter);
+    mobileDebug.open((pausedDraft ?? story).chapters.map(chapter => chapter.name), state.chapter);
     updateEditingIndicators();
   }
   window.addEventListener('pageshow', event => {
@@ -1089,26 +1224,30 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     try {
       cancelArtworkWait();
       flushPreview();
-      const next = checkpoint(story, index);
-      next.seen.push(...next.pending.filter(notice => notice.kind === 'wonder').map(notice => notice.key));
-      next.pending = next.pending.filter(notice => notice.kind === 'chapter');
-      withArtwork(currentArtwork(story, next), () => {
+      const source = pausedDraft ?? story;
+      const next = checkpoint(source, index);
+      const generated = previewing ? undefined : Run.generated(source,next);
+      withArtwork([...currentArtwork(source,next),...generated ? layoutArtwork(generated) : []], () => {
         resetGoalView(); cancelGesture('checkpoint'); clearCreationLabels();
-        chapterLesson = undefined;
-        state = next; itemOrder = []; editedSnapshot = false; storyStarted = true;
-        closeDialog(); render(true, true, true); rememberInteraction(); save();
+        story = source; pausedDraft = undefined;
+        carouselResume = undefined; storyStarted = true;
+        if (generated) installRun(generated,{chapterView:next.visited.length-1});
+        else { state = next; itemOrder = []; chapterLesson = undefined; }
+        closeDialog();
+        if (previewing) render(true,true,true);
+        else { renderRestored(true); scrollToCurrentChapter(); }
+        save();
       });
     } catch (error) { modal(`<p>${escape((error as Error).message)}</p><button data-command="close">Close</button>`); }
   }
   function refreshDialog() {
-    state = dismissTextOnlyWonders(story, state);
     if (dialogContext?.kind === 'pending') {
       if (state.pending.length) openPendingReading();
       else closeDialog();
     } else if (dialogContext?.kind === 'entry') modal(chapterEntryContent(chapterIntroduction(), 'close'), 'intertitle', dialogContext);
-    else if (dialogContext?.kind === 'chapter') modal(chapterContent(), 'intertitle chapter-popup', dialogContext);
+    else if (dialogContext?.kind === 'chapter') showChapterReading(dialogContext.chapter);
     else if (dialogContext?.kind === 'encyclopedia') openEncyclopedia(dialogContext.item, !!dialogContext.detail, false);
-    else if (dialogContext?.kind === 'confirm') confirmRestart();
+    else if (dialogContext?.kind === 'confirm') cancelRestart();
     if (!dialogContext) showPending();
   }
   // Arrival packing works in the untransformed scene. Measuring a scaled client
@@ -1146,7 +1285,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (kind === 'place') return placeAtCentre(centre, size, occupied, bounds);
     if (placeAtCentre(centre, size, [], bounds)) return placeNearCentre(centre, size, occupied, bounds, board);
   }
-  function commit(action: Action, presentation: {swipeFrom?: number; openWonderEntry?: boolean; browseTo?: number} = {}) { try {
+  function commit(action: Action, presentation: {pickup?: Pickup; swipeFrom?: number; openWonderEntry?: boolean; browseTo?: number} = {}) { try {
     if (!committed || pendingArtwork || (chapterSlide && !(action.type === 'dismiss' && dialogContext?.kind === 'pending' && state.pending[0]?.kind === 'chapter'))) return;
     inputTrace?.record('commit:start',{action});
     flushPreview();
@@ -1164,7 +1303,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     withArtwork([...currentArtwork(story, next), ...resultArtwork(story, before, action), ...changedArtwork(story, before, next)], () => {
       const receiver=action.type==='combine'&&action.b?state.tokens[action.b]:undefined,receivingTile=receiver?tile(receiver.id):undefined;
       const receivingRect=receiver&&receivingTile?tileRect(receivingTile):undefined;
-      state = next; noteChapterAction(chapterSession, action);
+      const dismissals:State[]=[];
+      state = dismissTextOnlyWonders(story,next,dismissals);
+      if (previewing) noteChapterAction(chapterSession,action);
       // Dismissing the incoming reading is allowed without interrupting the board.
       if (chapterSlide && action.type === 'dismiss') chapterSlide.state = state;
       inputTrace?.record('commit:applied',{action});
@@ -1175,11 +1316,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       }
       if (action.type === 'combine') {
         combinationHaptic();
-        if (tutorialProgress?.combined() && state.chapter === 0 && !chapterComplete(story, state)) {
+        if (!previewing && tutorialProgress?.combined() && state.chapter === 0 && !chapterComplete(story, state)) {
           rememberChapterLesson('remaining-goals');
         }
       }
-      if (completesHotspotTutorial(action)) tutorialProgress?.finish('hotspotDone');
+      if (!previewing && completesHotspotTutorial(action)) tutorialProgress?.finish('hotspotDone');
       if (previous !== state.chapter) { chapterLesson = undefined; clearCreationLabels(); }
       if (born) announceCreation(born);
       const wonderItem = presentation.openWonderEntry && before.pending[0]?.item;
@@ -1225,8 +1366,17 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
           scheduleTutorialUpdate();
         }
       }
+      if (!previewing && run) {
+        const boundary=action.type==='combine' ? presentation.pickup : undefined;
+        // Hidden readings were dismissed before display. The measured placement
+        // belongs to the creation, and each dismissal is already an accepted state.
+        next.tokens=state.tokens;
+        run.record(next,action,boundary);
+        for (const dismissed of dismissals) run.record(dismissed,{type:'dismiss'});
+        chapterSession=run.session; itemOrder=run.order; scheduleTutorialUpdate();
+      }
       if (previous !== state.chapter) authoring?.revealCurrentChapter();
-      rememberInteraction(); save();
+      save();
       inputTrace?.record('commit:finished',{action});
     });
   } catch (error) { inputTrace?.record('commit:error',{message:(error as Error).message,stack:(error as Error).stack}); modal(`<p>${escape((error as Error).message)}</p><button data-command="close">Close</button>`); } }
@@ -1249,21 +1399,25 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const {scale, bounds, scene, left, top, labelScale, cardScale} = geometry;
     return `left:${position*app.clientWidth+left}px;top:${top}px;--board-scale:${scale};--label-scale:${labelScale};--card-scale:${cardScale};--panel-width:${bounds.width}px;--panel-height:${bounds.height}px;--scene-height:${scene.height}px;--scene-left:${-bounds.x}px`;
   }
-  function frameControls(geometry: ReturnType<typeof boardGeometry>) {
+  function frameProperties(geometry: ReturnType<typeof boardGeometry>) {
     const hudScale = geometry.cover ? 1 : geometry.scale;
-    for (const [key,value] of Object.entries({
+    return {
       'frame-left':`${geometry.left}px`, 'frame-top':`${geometry.top}px`, 'hud-scale':String(hudScale),
       'frame-width':`${geometry.width}px`,
       'goals-height':`${Math.min(140,Math.max(66,geometry.height*.24))}px`,
-    })) app.style.setProperty(`--${key}`,value);
+    };
   }
-  function worldHTML(scenes: {chapter: number; image?: string; content: string; label: string}[], chapterControls = '') {
+  function frameControls(geometry: ReturnType<typeof boardGeometry>) {
+    for (const [key,value] of Object.entries(frameProperties(geometry))) app.style.setProperty(`--${key}`,value);
+  }
+  function worldHTML(scenes: {chapter: number; image?: string; content: string; label: string; controls?: string}[]) {
     const frames = scenes.map(scene => ({...scene,geometry:imageGeometry(scene.image)}));
     // The page moves the fitted art and its unscaled controls together below all objects.
-    const scenery = frames.map(({chapter,image,geometry},position) => `
-      <div class="scene-page" data-chapter="${chapter}" style="left:${position * app.clientWidth}px;width:${app.clientWidth}px;--page-inset:${geometry.left}px">
+    const scenery = frames.map(({chapter,image,geometry,controls},position) => `
+      <div class="scene-page" data-chapter="${chapter}" ${chapter === state.chapter ? 'data-active' : ''}
+          style="left:${position * app.clientWidth}px;width:${app.clientWidth}px;--page-inset:${geometry.left}px;${Object.entries(frameProperties(geometry)).map(([key,value])=>`--${key}:${value}`).join(';')}">
         <div class="scene-panel" data-chapter="${chapter}" style="${panelStyle(geometry,0)}">${image ? `<img class="scene-art" src="${escape(asset(image))}" alt="">` : ''}</div>
-        ${chapter === state.chapter ? chapterControls : ''}
+        ${controls ?? ''}
       </div>`).join('');
     const chapters = frames.map(({chapter,content,label,geometry},position) => `<section class="chapter-panel" data-chapter="${chapter}" style="${panelStyle(geometry,position)}" aria-label="${escape(label)}"><div class="chapter-items-frame"><div class="chapter-items">${content}</div></div></section>`).join('');
     return `<div class="world" data-panel-width="${app.clientWidth}" style="width:${scenes.length*app.clientWidth}px;height:100%"><div class="scene-layer">${scenery}</div><div class="board fixed-locations">${chapters}</div></div>`;
@@ -1279,21 +1433,22 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       return chapterHotspotRegion(chapter, id, el);
     });
   }
-  function packArrival(checkpointLayout: boolean, source: State | undefined, hotspotBadges: BoardRect[]){
+  function packArrival(checkpointLayout: boolean, source: State | undefined, hotspotBadges: BoardRect[], added?:string[]){
     const tokens=availableTokens(state).filter(t=>t.chapter===state.chapter&&!isFixed(story,t)),fresh=new Set(state.newItems);
     const geometry=boardGeometry(),primitives=indexStory(story).primitives;
     const previousChapter=source?.chapter??state.visited.at(-2);
     const descriptions=tokens.map(t=>{
-      const position=story.items[t.id].icon?.position;
+      const retained=!!added && !added.includes(t.id);
+      const position=retained ? undefined : story.items[t.id].icon?.position;
       const start=primitives.has(t.id)&&position&&validCentre(position,geometry.scene.image)?{x:position.x/(geometry.scene.image?.width??geometry.scene.width),y:position.y/(geometry.scene.image?.height??geometry.scene.height)}:undefined;
       const element=tile(t.id)!;
       return {id:t.id,x:t.x,y:t.y,...layoutSize(element),
         headroom:iconNames.headroom(element),
         fresh:fresh.has(t.id),start,fromChapter:source?.tokens[t.id]?.chapter??previousChapter,
-        fixed:!!t.hotspot&&!story.chapters[state.chapter].image};
+        fixed:retained || !!t.hotspot&&!story.chapters[state.chapter].image};
     });
     const hotspots=[...chapterObstacles(state.chapter), ...hotspotBadges];
-    const goals=app.querySelector<HTMLElement>('.hud-stack,.chapter-next');
+    const goals=surface.querySelector<HTMLElement>('.scene-page[data-active] :is(.hud-stack,.chapter-next)');
     const goalsTop=goals?(measuredRect(goals).top-measuredRect(panel(state.chapter)!).top)/geometry.scale:geometry.bounds.height;
     const layout=arrivalLayout(descriptions,{bounds:safeBounds(geometry),scene:geometry.scene,goalsTop,previousChapter,hotspots,checkpoint:checkpointLayout});
     state.arrivalDivider=layout.divider!==undefined;
@@ -1314,9 +1469,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (storyStarted) return;
     flushPreview();
     withArtwork(currentArtwork(story, state), () => {
-      recordStoryEntry(catalogueURL.href);
+      if (!previewing) recordStoryEntry(catalogueURL.href);
       storyStarted = true; resetGoalView();
-      render(true); rememberInteraction(); save();
+      render(true); recordOpening(); save();
     });
   }
   function restartStory() {
@@ -1324,23 +1479,21 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const next = newGame(story);
     withArtwork(currentArtwork(story, next), () => {
       resetGoalView(); closeDialog(); cancelGesture('restart-story'); feedback.clear(); clearCreationLabels();
-      storyStarted = true; state = next; chapterSession = captureChapter(state); itemOrder = []; editedSnapshot = false;
-      encyclopediaHistory = {}; encyclopediaScroll = 0;
+      const replacing=loadFailed;
+      loadFailed=false; storyStarted = true; state = next; chapterSession = captureChapter(state); itemOrder = [];
+      encyclopediaHistory = {}; encyclopediaScroll = 0; carouselResume = undefined;
       chapterLesson = undefined;
-      tutorialProgress?.reset();
-      if (legacySaveKey) saveProgress(() => localStorage.removeItem(legacySaveKey!), showSaveError);
-      render(true); showChapterEntry(); rememberInteraction(); save();
+      render(true); recordOpening();
+      if (!dialogContext) showChapterEntry();
+      save();
+      if (replacing && progressSaveError) {
+        closeDialog(); loadFailed=true;
+        surface.innerHTML='<div class="load-error"><p>Progress could not be saved.</p><button data-command="retry">Try again</button></div>';
+        return;
+      }
+      if (!previewing) tutorialProgress?.reset();
+      if (replacing) prepareStoryDebug();
       authoring?.revealCurrentChapter();
-    });
-  }
-  function restartChapter() {
-    const next = structuredClone(chapterSession.entry);
-    withArtwork(currentArtwork(story, next), () => {
-      clearCreationLabels(); resetGoalView(); closeDialog(); state = next;
-      itemOrder = restoreItemOrder(Object.keys(state.tokens), chapterSession.itemOrder);
-      if (editedSnapshot) state.actions = [];
-      chapterSession = captureChapter(state, itemOrder);
-      render(); scrollToCurrentChapter(); rememberInteraction(); save();
     });
   }
   function fixedPresentation(chapter:number,id:string){
@@ -1352,38 +1505,52 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const fixedVisual={...visual,className:visual.icon?visual.className.replace('icon-thing','hotspot-icon').replace('icon-circular','hotspot-circular'):''};
     return hotspotHTML(h,activeHotspots(story,chapter).indexOf(id),fixedVisual,boardGeometry(chapter).bounds,boardGeometry(chapter).scene);
   }
-  function render(arrival=false,finish=true,checkpointLayout=false,arrivalSource?:State){
+  function chapterControls(chapter: number, goals: ReturnType<typeof displayedGoals>) {
+    const active = chapter === state.chapter;
+    const leaving = active && goalView?.phase === 'leaving';
+    const ending = active && state.completed;
+    const arrow = active && !ending && goalView?.phase !== 'goals'
+      ? `<button class="chapter-next ${leaving ? 'entering' : ''}" data-command="advance" aria-label="Continue story"><span>→</span></button>` : '';
+    if (arrow && !leaving) return arrow;
+    const rows = goals.map(({goal,done}, index) =>
+      `<span class="objective-line ${done ? 'done' : ''}" data-goal-row="${index}"><span class="goal-checkbox" aria-hidden="true">${done ? '✓' : ''}</span><span class="goal-text">${escape(goal.text)}</span><span class="sr-only">${done ? 'Completed' : 'Not completed'}</span></span>`).join('');
+    const label = active ? 'Read this chapter' : `Read ${story.chapters[chapter].name}`;
+    return `<div class="hud-stack location-hud ${leaving ? 'goals-leaving' : ''}" style="--goal-exit-duration:${goalPulseDuration}ms" ${leaving ? 'aria-hidden="true"' : ''}>
+      <button class="objective-overlay" ${leaving ? 'disabled' : ''} data-command="story" aria-label="${escape(label)}"><canvas class="objective-backdrop" aria-hidden="true"></canvas><span class="objectives">${rows}${ending ? '<span class="objective-line ending">The End</span>' : ''}</span></button>
+    </div>${arrow}`;
+  }
+  function render(arrival:boolean|string[]=false,finish=true,checkpointLayout=false,arrivalSource?:State){
     if (starting) return;
     const style = getComputedStyle(app);
     const inset = (side: string) => parseFloat(style.getPropertyValue('--safe-' + side)) || 0;
     safeInsets = {top:inset('top'), right:inset('right'), bottom:inset('bottom'), left:inset('left')};
     if (chapterSlide && (chapterSlide.state !== state || chapterSlide.story !== story)) finishChapterSlide(false);
-    scheduleArtwork();
+    if (!measuring) scheduleArtwork();
     inputTrace?.record('render:start',{arrival,finish,checkpointLayout});
     if (!storyStarted) { renderLanding(); return; }
-    state = dismissTextOnlyWonders(story, state);
-    // Rendering may acknowledge hidden-only notices without changing the arrival.
     if (chapterSlide) chapterSlide.state = state;
     itemOrder = restoreItemOrder(Object.keys(state.tokens), itemOrder);
     const oldWidth=Number(app.querySelector<HTMLElement>('.world')?.dataset.panelWidth)||app.clientWidth;
     const scroll=expectedScroll*app.clientWidth/oldWidth;
     const goals=displayedGoals(story,state),finished=chapterComplete(story,state),geometry=boardGeometry();
-    goalPulses.observe(story,state);
+    if (!measuring) goalPulses.observe(story,state);
     const nextView=goalPresentation(goalView,`${story.id}:${state.chapter}`,finished&&!state.completed,reducedMotion.matches);
     const changedView=goalView?.key!==nextView.key||goalView.phase!==nextView.phase;
     if(changedView){cancelGoalTimers();goalView=nextView;}
-    const leaving=goalView?.phase==='leaving',showGoals=goalView?.phase==='goals'||leaving||state.completed;
+    const leaving=goalView?.phase==='leaving';
     const gold=new Set<string>();for(const {goal:g,done} of goals)if(done)for(const c of g.conditions)if(matches(state.tokens[c.item.id],c.item)&&(!c.hotspot||state.tokens[c.item.id].hotspot===c.hotspot)){gold.add(c.item.id);if(c.hotspot)gold.add(c.hotspot);}
     frameControls(geometry);
-    const chapterControls = `${showGoals?`<div class="hud-stack location-hud ${leaving?'goals-leaving':''}" style="--goal-exit-duration:${goalPulseDuration}ms" ${leaving?'aria-hidden="true"':''}><button class="objective-overlay" ${leaving?'disabled':''} data-command="story" aria-label="Read this chapter"><canvas class="objective-backdrop" aria-hidden="true"></canvas><span class="objectives">${goals.map(({goal,done},index)=>`<span class="objective-line ${done?'done':''}" data-goal-row="${index}"><span class="goal-checkbox" aria-hidden="true">${done?'✓':''}</span><span class="goal-text">${escape(goal.text)}</span><span class="sr-only">${done?'Completed':'Not completed'}</span></span>`).join('')}${state.completed?'<span class="objective-line ending">The End</span>':''}</span></button></div>`:''}${goalView?.phase!=='goals'&&!state.completed?`<button class="chapter-next ${leaving?'entering':''}" data-command="advance" aria-label="Continue story"><span>→</span></button>`:''}`;
     reconcile(surface,`<div class="viewport">${worldHTML(state.visited.map((chapter,position)=>{
       const geometry=boardGeometry(chapter);
-      return {chapter,image:background(story,chapter),label:`${story.title} scene ${position+1}`,content:`${presentHotspots(story,state,chapter).map(id=>fixedHTML(chapter,id)).join('')}${availableTokens(state).filter(t=>t.chapter===chapter&&!isFixed(story,t)).map(t=>{
+      const departure=run?.visits.get(chapter)?.departure;
+      const controls = chapterControls(chapter, chapter === state.chapter ? goals :
+        displayedGoals(story,departure ? {...state,achieved:departure} : state,chapter));
+      return {chapter,controls,image:background(story,chapter),label:`${story.title} scene ${position+1}`,content:`${presentHotspots(story,state,chapter).map(id=>fixedHTML(chapter,id)).join('')}${availableTokens(state).filter(t=>t.chapter===chapter&&!isFixed(story,t)).map(t=>{
         const item=story.items[t.id],appearance=itemPresentation(story,state.chapter,t.id,state),applicable=browserReadings(story,state,t.id).some(reading=>reading.encyclopedia.trim()),selected=tile(t.id)?.classList.contains('reading-selected'),visual=itemArtwork.visual(item,t.slots,name,asset,geometry,appearance.icon);
         return `<button class="thing ${visual.className} ${creationLabels.has(t.id)?'newly-created':''} ${selected?'reading-selected pressed':''} ${chapter===state.chapter&&gold.has(t.id)?'goal-met':''}" data-item="${escape(t.id)}" style="left:${t.x}px;top:${t.y}px;z-index:${3+itemOrder.indexOf(t.id)};${visual.style}" aria-label="${escape(name(t.id))}">${visual.html}${applicable?'<span class="reading-indicator" aria-hidden="true">' + openBook + '</span>':''}</button>`;
       }).join('')}${chapter===state.chapter&&state.arrivalDivider&&state.newItems.length?`<div class="arrival-divider" style="top:${Math.max(65,Math.min(...state.newItems.map(id=>state.tokens[id]?.y??844))-18)}px"><span>new items</span></div>`:''}`};
-    }), chapterControls)}</div>`);
-    const viewport=app.querySelector<HTMLElement>('.viewport')!;viewport.onscroll=()=>{if(chapterSlide||boardPress||Number(app.querySelector<HTMLElement>('.world')?.dataset.panelWidth)!==app.clientWidth)return;scheduleTutorialUpdate();if(viewport.scrollLeft!==expectedScroll){expectedScroll=viewport.scrollLeft;rememberInteraction();save();}}
+    }))}</div>`);
+    const viewport=app.querySelector<HTMLElement>('.viewport')!;viewport.onscroll=()=>{if(chapterSlide||boardPress||Number(app.querySelector<HTMLElement>('.world')?.dataset.panelWidth)!==app.clientWidth)return;scheduleTutorialUpdate();if(viewport.scrollLeft!==expectedScroll){expectedScroll=viewport.scrollLeft;save();}}
     // Measure the destination panel with its goals at its settled offset.
     // animateChapterSlide restores the starting offset in the same task, before paint.
     if (arrival) scrollToCurrentChapter();
@@ -1400,11 +1567,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const badge = iconNames.position(element, board.width, board.x - bounds.x, board.y);
       if (badge && arrivalPanel?.contains(element)) hotspotBadges.push({...badge, x: bounds.x + badge.x});
     }
-    if(arrival){packArrival(checkpointLayout,arrivalSource,hotspotBadges);if(finish)chapterSession=captureChapter(state,itemOrder);}
+    if(arrival){packArrival(checkpointLayout,arrivalSource,hotspotBadges,Array.isArray(arrival) ? arrival : undefined);if(previewing && finish)chapterSession=captureChapter(state,itemOrder);}
     for(const token of availableTokens(state)){const element=tile(token.id);if(element)positionTile(element,token);}
     if (drag?.moved) previewDrag(drag);
     if(changedView&&leaving)animateGoalEntrance();if(finish)showPending();
-    updateEditingIndicators();
+    if (!measuring) updateEditingIndicators();
     inputTrace?.record('render:finished');
   }
   // Item IDs are name:/id: identities; the separate prefix keeps hotspot feedback unambiguous.
@@ -1425,6 +1592,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     pointer:number; el:HTMLElement; startX:number; startY:number; moved:boolean;
   }
   interface Drag extends PointerPress {
+    pickup?:Pickup;
     id:string; grabX:number; grabY:number; sizeChapter:number;
     point:Pick<PointerEvent,'clientX'|'clientY'>; lockedChapter?:number; edgeScroll?:DragEdgeScroll;
     edgePosition?:number; edgeSettlement?:{frame:number; to:number};
@@ -1446,7 +1614,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const scale = previewScale(app);
     const dx = (event.clientX - press.x) / scale, dy = (event.clientY - press.y) / scale;
     if (!press.axis) {
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < swipeSlop) return;
       press.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
       if (event.type === 'pointermove') app.setPointerCapture(event.pointerId);
     }
@@ -1515,8 +1683,22 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   let hotspotPress:(PointerPress&{key:string})|undefined;
   const feedback=new ItemFeedback(highlight,()=>clearHighlights());
   let suppressReleaseClick=false;
-  // Suppress the native click belonging to the double-tap that opened a reader.
-  document.addEventListener('pointerdown',()=>{suppressReleaseClick=false;},{capture:true, signal});
+  const historyTap = new HistoryTap();
+  function onEmptyBoard(target: Element) {
+    return !dialogContext && !target.closest('[data-item], [data-hotspot], button, a[href], .hud-stack, input, textarea, select, [contenteditable]');
+  }
+  function boardReady() {
+    return committed && entranceSettled && storyStarted && !starting && !leaving && !loadFailed && !pendingArtwork &&
+      !chapterSlide && !dialogContext && !mobileDebug.isOpen && !drag && !hotspotPress;
+  }
+  // See every contact before controls, capture or the primary-pointer filter can consume it.
+  document.addEventListener('pointerdown', event => {
+    suppressReleaseClick = false;
+    if (event.pointerType !== 'touch') return historyTap.cancel();
+    const target = event.target;
+    historyTap.down(event, boardReady() && !previewing && target instanceof Element &&
+      surface.contains(target) && onEmptyBoard(target), previewScale(app));
+  }, {capture:true, signal});
   function sizeCarriedItem(d: Drag, chapter: number) {
     if (d.sizeChapter === chapter) return;
     d.sizeChapter = chapter;
@@ -1572,9 +1754,15 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     }
   }
   document.addEventListener('keydown', event => {
-    if (!entranceSettled || !storyStarted || dialogContext || chapterSlide || boardPress || drag || hotspotPress ||
-       (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') ||
+    if (!boardReady() || boardPress || historyTap.active ||
        (event.target !== document.body && !app.contains(event.target as Node))) return;
+    const direction = !previewing && historyShortcut(event);
+    if (direction) {
+      event.preventDefault();
+      navigateHistory(direction);
+      return;
+    }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     browseChapter(Math.round(expectedScroll / app.clientWidth) + (event.key === 'ArrowLeft' ? -1 : 1));
   }, {signal});
@@ -1582,11 +1770,16 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (leaving || chapterSlide || !committed || (!entranceSettled && !starting)) return;
     tutorialOverlay.modality(e.pointerType);
     const el=(e.target as Element).closest<HTMLElement>('[data-item],[data-hotspot]');
-    if (boardPress && boardPress.id !== e.pointerId) { endBoard(undefined, true); return; }
+    const emptyBoard = onEmptyBoard(e.target as Element);
+    if (boardPress && boardPress.id !== e.pointerId) {
+      // Keep the primary swipe live until the touches actually qualify as a tap.
+      if (emptyBoard && e.pointerType === 'touch') return;
+      endBoard(undefined, true);
+      if (!el) return;
+    }
     const kind = dialogContext?.kind;
     const backdrop = e.target === dialogBackdrop && maySwipeHome() &&
       (kind === 'entry' || kind === 'chapter' || kind === 'pending');
-    const emptyBoard = !dialogContext && !el && !(e.target as Element).closest('button, a[href], .hud-stack');
     if ((emptyBoard || backdrop) && !boardPress && !drag && !hotspotPress && !pendingArtwork && e.isPrimary && e.button === 0) {
       boardPress = {id:e.pointerId, x:e.clientX, y:e.clientY, motion:new SwipeMotion(e, previewScale(app)), index:Math.round(expectedScroll / app.clientWidth),
         left:expectedScroll, delta:0, backdrop};
@@ -1599,12 +1792,13 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     e.preventDefault();
     if(el.dataset.hotspot){hotspotPress={key:feedbackKey(el),pointer:e.pointerId,el,startX:e.clientX,startY:e.clientY,moved:false};feedback.begin(hotspotPress.key);app.setPointerCapture(e.pointerId);inputTrace?.record('hotspot:begin');updateTutorial();return;}
     const id=el.dataset.item!;feedback.begin(id);
-    itemOrder = [...itemOrder.filter(item => item !== id), id];
+    const pickup = previewing ? undefined : run?.raise(id,currentView());
+    itemOrder = pickup ? run!.order : [...itemOrder.filter(item => item !== id), id];
     app.querySelectorAll<HTMLElement>('[data-item]').forEach(item => { item.style.zIndex = String(3 + itemOrder.indexOf(item.dataset.item!)); });
-    rememberInteraction(); save();
+    save();
     const bounds=el.getBoundingClientRect(),boardScale=elementGeometry(el).scale*previewScale(app);
     // Pickup location, not encounter history or the panel crossed mid-drag, owns the restriction.
-    drag={id,pointer:e.pointerId,el,startX:e.clientX,startY:e.clientY,grabX:(e.clientX-bounds.left)/bounds.width,grabY:(e.clientY-bounds.top)/bounds.height,sizeChapter:state.tokens[id].chapter,moved:false,point:{clientX:e.clientX,clientY:e.clientY},lockedChapter:state.tokens[id].chapter===state.chapter?state.chapter:undefined};
+    drag={id,pickup,pointer:e.pointerId,el,startX:e.clientX,startY:e.clientY,grabX:(e.clientX-bounds.left)/bounds.width,grabY:(e.clientY-bounds.top)/bounds.height,sizeChapter:state.tokens[id].chapter,moved:false,point:{clientX:e.clientX,clientY:e.clientY},lockedChapter:state.tokens[id].chapter===state.chapter?state.chapter:undefined};
     if(drag.lockedChapter===undefined){
       const gesture=drag;
       const viewport = app.querySelector<HTMLElement>('.viewport')!;
@@ -1622,6 +1816,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     updateTutorial();
   });
   document.addEventListener('pointermove',e=>{
+    historyTap.track(e);
     trackBoard(e);
     if(hotspotPress?.pointer===e.pointerId){hotspotPress.moved ||= movedEnough(hotspotPress,e);return;}
     if(!drag||e.pointerId!==drag.pointer)return;
@@ -1652,7 +1847,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       clearChapterMotion();
       setScroll(to * app.clientWidth);
       previewDrag(d);
-      rememberInteraction(); save();
+      save();
     };
     if (from === to || reducedMotion.matches || document.hidden) { finish(); return; }
 
@@ -1678,7 +1873,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const index = destination === undefined ? settlement?.to ?? Math.round(d.edgePosition) : state.visited.indexOf(destination);
       setScroll(index * app.clientWidth);
     }
-    rememberInteraction(); save();
+    save();
   }
   function previewDrag(d:Drag){
     const destination=dragDestination(d,d.point),source=d.el.closest<HTMLElement>('[data-chapter]')!.getBoundingClientRect(),size=elementGeometry(d.el).scale;
@@ -1729,7 +1924,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     d.el.style.removeProperty('scale');d.el.style.removeProperty('transform-origin');
     d.el.classList.remove('dragging');app.classList.remove('is-dragging');
     finishCarryMotion(d,destination.chapter);
-    if(action)commit(action);
+    if(action)commit(action,{pickup:d.pickup});
     else if(!ambiguous.length){
       const bounds = safeBounds(boardGeometry(destination.chapter));
       const size = layoutSize(d.el);
@@ -1763,11 +1958,19 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if(!document.querySelector('dialog')&&state.tokens[d.id]?.status==='available')feedback.release(d.id,false);else feedback.clear();
   }
   document.addEventListener('pointerup', e => {
-    endBoard(e); endDrag(e); updateTutorial();
-  }, {signal});document.addEventListener('pointercancel',e=>{endBoard(e,true);endDrag(e,true);updateTutorial();}, {signal});
-  function cancelGesture(reason:string){inputTrace?.record('gesture:cancel',{reason});endBoard(undefined,true);if(hotspotPress){const pointer=hotspotPress.pointer;hotspotPress=undefined;releaseCapture(pointer);feedback.clear();}if(drag){const d=drag;drag=undefined;d.edgeScroll?.stop();releaseCapture(d.pointer);finishCarryMotion(d);restoreGestureTile(d);feedback.clear();}updateTutorial();}
+    const direction = historyTap.up(e);
+    endBoard(e); endDrag(e);
+    if (direction && boardReady() && !boardPress) navigateHistory(direction);
+    else updateTutorial();
+  }, {signal});
+  document.addEventListener('pointercancel',e=>{historyTap.cancel();endBoard(e,true);endDrag(e,true);updateTutorial();}, {signal});
+  function cancelGesture(reason:string){
+    historyTap.cancel();
+    inputTrace?.record('gesture:cancel',{reason});endBoard(undefined,true);if(hotspotPress){const pointer=hotspotPress.pointer;hotspotPress=undefined;releaseCapture(pointer);feedback.clear();}if(drag){const d=drag;drag=undefined;d.edgeScroll?.stop();releaseCapture(d.pointer);finishCarryMotion(d);restoreGestureTile(d);feedback.clear();}updateTutorial();
+  }
   window.addEventListener('blur',()=>{cancelGesture('window-blur');feedback.clear();}, {signal});
   document.addEventListener('visibilitychange', () => {
+    if (document.hidden) historyTap.cancel();
     if (document.hidden && boardPress?.backdrop) endBoard(undefined, true);
     updateTutorial();
   }, {signal});
@@ -1823,12 +2026,24 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       }
     }
     else if(command==='confirm-reset-story')confirmRestart();
-    else if(command==='cancel-reset-story')reopenChapter();
-    else if(command==='reset-story')restartStory();
-    else if(command==='reset-chapter'){closeRestartOptions(true);restartChapter();}
+    else if(command==='cancel-restart')cancelRestart();
+    else if(command==='reset-story' && dialogContext?.kind==='confirm' && dialogContext.restart==='story')restartStory();
+    else if(command==='reset-chapter' && dialogContext?.kind==='chapter'){
+      const {chapter} = dialogContext;
+      closeRestartOptions(true);
+      if (chapter !== state.chapter || hasLaterRedo()) confirmRestart('chapter');
+      else restartVisit(chapter);
+    }
+    else if(command==='restart-from-chapter' && dialogContext?.kind==='confirm' && dialogContext.restart==='chapter'){
+      const {chapter} = dialogContext;
+      if (canReadChapter(chapter) && (chapter !== state.chapter || hasLaterRedo())) restartVisit(chapter);
+      else cancelRestart();
+    }
     else if(command==='story'){
-      tutorialProgress?.openedGoals();
-      goalPulses.resetCounter(); reopenChapter();
+      const chapter = Number(target.closest<HTMLElement>('.scene-page')?.dataset.chapter);
+      if (!canReadChapter(chapter)) return;
+      if (!previewing) tutorialProgress?.openedGoals();
+      goalPulses.resetCounter(); showChapterReading(chapter); save();
     }
     else if(command==='encyclopedia')openEncyclopedia();
     else if(command==='encyclopedia-read') {
@@ -1854,6 +2069,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   gameResize.observe(app);
   function escapeDialog() {
     if (closeRestartOptions(true)) return;
+    if (dialogContext?.kind === 'confirm') { cancelRestart(); return; }
     if (dialogContext?.kind === 'pending') commit({ type: 'dismiss' });
     else if (dialogContext?.kind === 'encyclopedia' && dialogContext.detail && !bookIsSpread()) backToEncyclopediaIndex();
     else dismissReading();

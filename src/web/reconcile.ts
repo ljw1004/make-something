@@ -9,7 +9,8 @@ export function reconcile(parent:Element,html:string){
   function sync(target:Node,desired:Node){
     if(target.nodeType===Node.TEXT_NODE){if(target.textContent!==desired.textContent)target.textContent=desired.textContent;return;}
     if(target instanceof Element&&desired instanceof Element){
-      for(const attr of [...target.attributes])if(!desired.hasAttribute(attr.name))target.removeAttribute(attr.name);
+      // The canvas and its sampled ink survive redraws together.
+      for(const attr of [...target.attributes])if(attr.name!=='data-goal-ink'&&!desired.hasAttribute(attr.name))target.removeAttribute(attr.name);
       for(const attr of [...desired.attributes])if(target.getAttribute(attr.name)!==attr.value)target.setAttribute(attr.name,attr.value);
     }
     const old=new Map([...target.childNodes].map((n,i)=>[key(n,i),n]));

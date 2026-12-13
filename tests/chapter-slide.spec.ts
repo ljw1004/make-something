@@ -151,9 +151,9 @@ test('Home from the immediate ending reading settles the board before navigation
     const moving = surface.classList.contains('chapter-sliding');
     document.querySelector<HTMLElement>('[data-command="ending-home"]')!.click();
     const saved = JSON.parse(Object.entries(localStorage).find(([key]) => key.startsWith('combination-progress-v2:'))![1]);
-    return {moving, settled:!surface.classList.contains('chapter-sliding'), pending:saved.state.pending, atDestination:saved.anchor.chapterView === 1};
+    return {moving, settled:!surface.classList.contains('chapter-sliding'), resume:saved.view.carouselResume.kind, atDestination:saved.view.chapterView === 1};
   });
-  expect(settled).toEqual({moving:true, settled:true, pending:[], atDestination:true});
+  expect(settled).toEqual({moving:true, settled:true, resume:'board', atDestination:true});
   await expect(page).toHaveURL(/\/index.html$/);
 });
 
@@ -279,7 +279,8 @@ test('wide chapter swipes carry the goals away and back with their artwork', asy
   await advance(page);
   await page.getByRole('button',{name:'Begin',exact:true}).click();
   await expect.poll(async () => (await view(page)).left).toBe(1200);
-  const goals = page.locator('.location-hud');
+  const goals = page.locator('.scene-page[data-active] .location-hud');
+  const previousGoals = page.locator('.scene-page[data-chapter="0"] .location-hud');
   const goalPosition = (await goals.boundingBox())!;
 
   await page.mouse.move(480,90);
@@ -296,6 +297,8 @@ test('wide chapter swipes carry the goals away and back with their artwork', asy
   await expect.poll(async () => (await view(page)).sliding).toBe(false);
   expect((await view(page)).left).toBe(0);
   await expect(goals).not.toBeInViewport();
+  await expect(previousGoals).toBeInViewport();
+  await expect(previousGoals.locator('.goal-checkbox')).toHaveText('✓');
 
   await page.mouse.move(675,90);
   await page.mouse.down();

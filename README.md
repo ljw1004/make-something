@@ -26,7 +26,7 @@ npx playwright install chromium webkit
 npm run dev
 ```
 
-Open the local address printed by Vite. Drag things together; compatible partners are highlighted without revealing the future result. Goals sit at the bottom and become the next-chapter arrow when complete. Reopen the chapter text through its goals to restart the chapter or story; automatic chapter introductions show only **Begin**. The discreet bug icon toggles the debug pane for live story editing and checkpoint jumps. See [UX](docs/ux.md) for the interaction and recovery rules.
+Open the local address printed by Vite. Drag things together; compatible partners are highlighted without revealing the future result. Goals sit at the bottom and become the next-chapter arrow when complete. Swipe back to read a completed chapter through its checked goals. Restarting there asks for confirmation before discarding later work. The discreet bug icon toggles the debug pane for live story editing and checkpoint jumps. See [UX](docs/ux.md) for the interaction and recovery rules.
 
 Seven icon styles are retained as [reference collections](archive/icon-generation/icon-sets/), each with its own description and preview.
 
@@ -139,13 +139,13 @@ The chapter dropdown above the editor normally follows your caret; [gameplay cha
 
 On screens narrower than 900px, the icon opens a compact **Jump to chapter** picker instead. Tap a chapter to generate its checkpoint; the current chapter is highlighted. The Markdown editor is unavailable at that width. Local drafts still power the game and retain their red-pencil indicator. Resizing back to desktop restores the editor session.
 
-Each draft shadows its original story URL in this browser. Closing the editor, restarting the game and reloading keep the draft. **Delete draft…** is a separate, confirmed action that reloads the original file. To export your Markdown, focus the text, select all (Cmd+A or Ctrl+A), and copy (Cmd+C or Ctrl+C) into a file for you to publish yourself. Nothing uploads automatically.
+A differing draft shadows its original story URL in this browser. Matching the latest download clears the red pencil, including on text Undo. If the download has changed since editing began, the editor flags the conflict and keeps your text. Closing the editor, restarting the game and reloading keep the draft. **Delete draft…** is a separate, confirmed action that reloads the original file. To export your Markdown, focus the text, select all (Cmd+A or Ctrl+A), and copy (Cmd+C or Ctrl+C) into a file for you to publish yourself. Nothing uploads automatically.
 
 Cmd+F (Ctrl+F on other platforms) opens Find/Replace. The count reads **3 of 15** for a selected match, or **? of 15** after moving the caret elsewhere; previous/next searches from that position. See [UX](docs/ux.md#debug-pane) for the complete search behavior.
 
 Item, hotspot and chapter references appear in blue; `> NOTE:` comments appear in muted grey italics. Hover a reference for its descriptions, properties, creating/using combinations and goals; chapter hover shows its introduction, position and goals. Hover a Markdown image for a preview. Hold Cmd (Ctrl off macOS) to underline a reference, then click to go to its declaration. Clicking a declaration, or a reference with no declaration, opens a live references list beneath the editor. F12 follows the same navigation; Shift+F12 opens references directly. See [UX](docs/ux.md#debug-pane) for declaration, reference-list and keyboard behavior.
 
-Invalid Markdown still produces a best-effort preview. Temporarily deleting the current chapter can move that preview elsewhere; restoring the text returns to the previous game position until you interact with the game. Game actions, deliberate reading/dismissal and scrolling establish a new position. Editing alone does not commit these provisional changes.
+Invalid Markdown still produces a best-effort preview. Editing leaves the items in place, even if the new rules make play impossible. Choose a checkpoint to rebuild the board. Draft test play is disposable. On the next visit with clean text the published game resumes.
 
 Fast diagnostics update shortly after typing; continuation and exclusivity analysis runs in one background worker. Squiggles have hover explanations. The scrollable diagnostics list stays in source order; click an entry to select its text and show its compact related-location bullets. Clicking it again collapses the bullets while keeping it selected. Only the selected diagnostic's related locations are shown. Existing diagnostics and related locations follow insertions/deletions while updated analysis is pending.
 

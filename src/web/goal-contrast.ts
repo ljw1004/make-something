@@ -115,12 +115,23 @@ function tintBackdrop({data, width, height}: ImageData, footprints: GoalFootprin
 export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
   const sample = document.createElement('canvas');
   const painter = sample.getContext('2d', {willReadFrequently: true});
-  let previousCanvas: HTMLCanvasElement | undefined, previousSample = '';
+  const samples = new WeakMap<HTMLCanvasElement, string>();
   let frame = 0;
   function refresh() {
-    const canvas = surface.querySelector<HTMLCanvasElement>('.objective-backdrop');
-    if (!canvas || !painter) { previousCanvas = undefined; return; }
+    const viewport = surface.querySelector<HTMLElement>('.viewport');
+    const pages = viewport?.querySelector('.scene-layer')?.children;
+    if (!viewport?.clientWidth || !pages) return;
+    // The two adjacent viewport slots travel together, even with fitted artwork.
+    const position = viewport.scrollLeft / viewport.clientWidth;
     const scale = previewScale(surface);
+    for (let index = Math.floor(position); index <= Math.ceil(position); index++) {
+      const page = pages[index] as HTMLElement | undefined;
+      const canvas = page?.querySelector<HTMLCanvasElement>('.objective-backdrop');
+      if (page && canvas) paint(page, canvas, scale);
+    }
+  }
+  function paint(page: HTMLElement, canvas: HTMLCanvasElement, scale: number) {
+    if (!painter) return;
     const panel = layoutRect(canvas, scale);
     if (!panel.width || !panel.height) return;
     const resolution = Math.min(1, 320 / panel.width);
@@ -131,8 +142,8 @@ export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
     const footprints = goalFootprints(canvas, scale, resolution, margin);
     const signature = JSON.stringify([width, height, footprints, scene?.art.currentSrc,
       scene && [...scene.source, ...scene.destination].map(value => Math.round(value * 4) / 4)]);
-    if (canvas === previousCanvas && signature === previousSample) return;
-    previousCanvas = canvas; previousSample = signature;
+    if (samples.get(canvas) === signature) return;
+    samples.set(canvas, signature);
     const output = canvas.getContext('2d');
     if (!output) return;
     try {
@@ -147,14 +158,14 @@ export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
         const ink = tintBackdrop(pixels, footprints);
         painter.putImageData(pixels, 0, 0);
         output.drawImage(sample, margin, margin, width, height, 0, 0, canvas.width, canvas.height);
-        surface.dataset.goalInk = ink;
+        page.dataset.goalInk = ink;
         return;
       }
     } catch (error) {
       if (!(error instanceof DOMException) || error.name !== 'SecurityError') throw error;
     }
     output.clearRect(0, 0, canvas.width, canvas.height);
-    delete surface.dataset.goalInk;
+    delete page.dataset.goalInk;
   }
   function schedule() {
     if (signal.aborted || frame) return;

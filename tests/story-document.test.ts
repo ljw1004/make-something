@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {DraftStore, resolveStoryURL, resolveStoryAsset, loadStoryDocument} from '../src/web/story-document.ts';
+import {DraftStore, fingerprint, resolveStoryURL, resolveStoryAsset, loadStoryDocument} from '../src/web/story-document.ts';
 import type {DraftStorage} from '../src/web/story-document.ts';
 
 class Storage implements DraftStorage {
@@ -62,12 +62,19 @@ test('stories sharing artwork keep independent drafts, while routes to the same 
   assert.equal(second.read().draft?.text, 'Second manuscript');
 });
 
-test('cached invalid and empty drafts override the server without a network request, and explicit deletion removes all branches', async () => {
+const offline = async () => { throw new Error('Offline'); };
+const serve = (text: string) => async () => new Response(text);
+
+test('cached invalid and empty drafts survive a failed download, and explicit deletion removes all branches', async () => {
   const storage = new Storage(), draft = new DraftStore(url, {storage, sessionId: 'tab-one'});
-  const forbiddenFetch = (async () => { throw new Error('Must not fetch over a draft'); }) as typeof fetch;
   for (const text of ['# Incomplete\n**Goals**\n- ', '']) {
     assert.equal(draft.save(text).persisted, true);
-    const loaded = await loadStoryDocument(url, new DraftStore(url, {storage}), forbiddenFetch);
+    const store = new DraftStore(url, {storage});
+    const loaded = await loadStoryDocument(url, store, offline);
+    assert.match(store.compare(loaded.text).message, /could not be checked/);
+    const rechecked = await loadStoryDocument(url, store, serve('Publication'));
+    assert.equal(rechecked.text, text);
+    assert.match(store.compare(rechecked.text).message, /unknown/);
     assert.equal(loaded.text, text); assert.equal(loaded.edited, true);
   }
   assert.equal(new DraftStore('https://example.test/other/mars/story.md', {storage}).read().draft, undefined);
@@ -80,7 +87,7 @@ test('an old draft with an external artwork base keeps its text and uses the man
   for (const key of storage.values.keys()) {
     storage.setItem(key, JSON.stringify({...record, assetBaseURL: 'https://art.test/elsewhere/story.md'}));
   }
-  const loaded = await loadStoryDocument(url, new DraftStore(url, {storage}));
+  const loaded = await loadStoryDocument(url, new DraftStore(url, {storage}), offline);
   assert.equal(loaded.text, 'My draft');
   assert.equal(loaded.assetBaseURL, url);
 });
@@ -129,7 +136,7 @@ test('network loading handles unavailable files and HTML fallbacks, and retains 
   assert.equal(loaded.assetBaseURL, 'https://example.test/released/mars/story.md');
   assert.equal(loaded.edited, false);
   draft.save('# Edited story');
-  assert.equal((await loadStoryDocument(url, new DraftStore(url, {storage}))).assetBaseURL, loaded.assetBaseURL);
+  assert.equal((await loadStoryDocument(url, new DraftStore(url, {storage}), offline)).assetBaseURL, loaded.assetBaseURL);
   draft.delete();
   await assert.rejects(loadStoryDocument(url, draft, async () => new Response('', {status: 404})), /HTTP 404/);
   await assert.rejects(loadStoryDocument(url, draft, async () => new Response('<!doctype html>', {headers: {'content-type': 'text/html'}})), /HTML page/);
@@ -149,4 +156,58 @@ test('restoring a recovery preserves the current buffer even after further edits
   const blocked = draft.replace('Something else');
   assert.equal(blocked.replaced, false); assert.equal(blocked.persisted, false);
   assert.equal(draft.read().draft?.text, 'New work only in memory');
+});
+
+test('draft bases normalize line endings alone, preserve each copy and let later downloads replace clean text', async () => {
+  const storage = new Storage();
+  const tab = () => new DraftStore(url, {storage});
+  const first = tab();
+  await loadStoryDocument(url, first, serve('A\r\n'));
+  const copy = first.save('A \n').record;
+  assert.equal(copy.base, fingerprint('A\n'));
+  assert.deepEqual(first.compare(copy.text), {edited: true, message: ''});
+  const second = tab();
+  assert.equal((await loadStoryDocument(url, second, serve('B'))).text, copy.text);
+  assert.match(second.compare(copy.text).message, /changed since editing/);
+  assert.equal(second.save('B').record.clean, true);
+  assert.deepEqual(second.compare('B'), {edited: false, message: ''});
+  const after = tab();
+  const next = await loadStoryDocument(url, after, serve('C'));
+  assert.equal(next.text, 'C');
+  assert.equal(next.edited, false);
+  assert.equal(after.save('My C').record.base, fingerprint('C'));
+  const original = after.read().recoveries.find(item => item.revision === copy.revision)!;
+  assert.equal(after.replace(copy.text, original).record.base, fingerprint('A\n'));
+  assert.match(after.compare(copy.text).message, /changed since editing/);
+  assert.ok(after.read().recoveries.some(record => record.text === 'My C' && record.base === fingerprint('C')));
+});
+
+test('a publication catching up to a draft clears it on load and refresh without promoting an earlier copy', async () => {
+  for (const refresh of [true, false]) {
+    const storage = new Storage(), tab = () => new DraftStore(url, {storage});
+    const first = tab();
+    await loadStoryDocument(url, first, serve('A'));
+    first.save('Older work');
+    const second = tab();
+    await loadStoryDocument(url, second, serve('A'));
+    second.save('New work\n');
+    const third = tab();
+    if (refresh) {
+      await loadStoryDocument(url, third, serve('B'));
+      assert.match(third.compare('New work\n').message, /changed since editing/);
+      third.refreshPublication({assetBaseURL: url, text: 'New work\r\n'}, 'New work\n');
+    } else {
+      const result = await loadStoryDocument(url, third, serve('New work\r\n'));
+      assert.equal(result.edited, false);
+      assert.equal(result.text, 'New work\r\n');
+    }
+    assert.deepEqual(third.compare('New work\n'), {edited: false, message: ''});
+    assert.equal(tab().read().draft?.clean, true);
+    assert.equal((await loadStoryDocument(url, tab(), serve('Updated'))).text, 'Updated');
+    assert.ok(tab().read().recoveries.some(record => record.text === 'Older work'));
+  }
+});
+
+test('publication fingerprints use all bytes of supplementary characters', () => {
+  assert.notEqual(fingerprint('🧰'), fingerprint('🧱'));
 });

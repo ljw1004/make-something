@@ -1,3 +1,4 @@
+import {savedGame} from './saved-game.ts';
 import {test, expect, type Page, type Locator} from '@playwright/test';
 import {jumpToChapter} from './debug-helpers.ts';
 
@@ -198,10 +199,7 @@ test('exploration waits for the first player combination even when a checkpoint 
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await tile(page, 'X').dragTo(tile(page, 'Y'));
   await expect(cue(page, 'explore')).toBeVisible();
-  expect(await page.evaluate(() => {
-    const key = Object.keys(localStorage).find(key => key.startsWith('combination-progress-v2:'))!;
-    return JSON.parse(localStorage.getItem(key)!).state.actions.some((action: {type: string; b?: string; hotspot?: string}) => action.type === 'combine' && action.b && action.hotspot);
-  })).toBe(true);
+  expect((await savedGame(page)).actions.some(a => a.type==='combine' && a.b && a.hotspot)).toBe(true);
   await page.reload();
   await expect(cue(page, 'explore')).toBeVisible();
   expect((await accomplishments(page)).hotspotDone).not.toBe(true);

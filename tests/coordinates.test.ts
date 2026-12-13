@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {parseStory} from '../src/story/parser.ts';
 import {lintCoordinateGeometry} from '../src/lint/coordinates.ts';
 import {scenePoint, sceneSize} from '../src/web/board-geometry.ts';
-import {recoverPreviewStory, restoreLiveState} from '../src/web/live-story.ts';
-import {act, newGame} from '../src/engine/game.ts';
+import {recoverPreviewStory} from '../src/web/live-story.ts';
+import {act, newGame, replay} from '../src/engine/game.ts';
 import {hotspotPresentation} from '../src/engine/presentation.ts';
 import {hotspotCentre} from '../src/web/hotspot-view.ts';
 
@@ -83,7 +83,7 @@ background: ![room](room.png)
   assert(diagnostics[1].message.includes('Later'));
 });
 
-test('fixed replacements and edited snapshots preserve pixel centers and automatic anchors', () => {
+test('fixed replacements and replay preserve pixel centers and automatic anchors', () => {
   for (const authored of [true,false]) {
     const story = parseStory(source.replace('  - hitbox: (center 512.5px, 384.25px) (size 200px, 100px)\n','')
       .replace('**Goals**','- Result\n**Goals**').replace(authored ? 'UNUSED' : ' (center 512px, 384px)',''));
@@ -91,7 +91,7 @@ test('fixed replacements and edited snapshots preserve pixel centers and automat
     state = act(story,state,{type:'combine',a:'name:A',hotspot:'name:H'});
     const position = state.tokens['name:Result'].fixedPosition!;
     assert.deepEqual(position,authored ? {x:512,y:384} : {x:.19,y:.70,relativePosition:true});
-    const restored = restoreLiveState(story,JSON.parse(JSON.stringify(state)))!;
+    const restored = replay(story, state.actions);
     assert(restored);
     const surface = hotspotPresentation(story,restored,0,'name:Result');
     assert.deepEqual(hotspotCentre(surface,1,undefined,sceneSize({width:1024,height:768})),authored ? {x:195,y:146.25} : {x:74.1,y:204.75});

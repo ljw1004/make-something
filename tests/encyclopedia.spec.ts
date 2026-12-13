@@ -654,8 +654,8 @@ test('story restart clears wonder history and the previous selection', async ({ 
   await expect(page.locator('.encyclopedia-list [aria-current]')).toHaveText('Grain');
   await expect(page.locator('.encyclopedia-reading')).toHaveText('A grain explanation.');
   const history = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find(key => key.startsWith('combination') && JSON.parse(localStorage.getItem(key)!).state);
-    return key && JSON.parse(localStorage.getItem(key)!).encyclopedia;
+    const key = Object.keys(localStorage).find(key => key.startsWith('combination-progress-v2:'));
+    return key && JSON.parse(localStorage.getItem(key)!).view.encyclopedia;
   });
   expect(history).toEqual({ selected: 'name:Grain' });
 });

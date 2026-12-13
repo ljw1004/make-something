@@ -92,14 +92,14 @@ test('returning after a real entry retires Start for the session when storage is
   await expect(action.locator('svg')).toHaveCSS('animation-name', 'none');
 });
 
-test('an older chapter-one save retires the Start cue before the first combination', async ({page}) => {
+test('a pre-release save leaves the catalogue at Start', async ({page}) => {
   await page.addInitScript(() => {
     const url = new URL('stories/cookbook/cookbook.md', location.href).href;
-    localStorage.setItem('combination-progress-v2:' + encodeURIComponent(url), JSON.stringify({state:{chapter:0, actions:[]}}));
+    localStorage.setItem('combination-progress-v2:' + encodeURIComponent(url), JSON.stringify({hash:'old',state:{version:1,chapter:0, actions:[]}}));
   });
   await page.goto('/');
   await expect(card(page).locator('.carousel-action')).toHaveText('Start');
-  await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'none');
+  await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
 });
 
 test('a Start swipe previews the introduction and a Continue swipe opens the board directly', async ({browser}) => {
@@ -211,6 +211,61 @@ test('backdrop swipes leave and resume chapter readings without taking over gest
     // The card still says Start because no combination has been made.
     await expect(reading).toHaveCount(0);
   } finally { await context.close(); }
+});
+
+test('Home preserves an earlier reading on swipe entry and restart protects later work in redo', async ({page}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator,'platform',{value:'Win32'}));
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const source = fixture.replace('Make a kit.', 'Make a kit.\n--\n' + 'Check the finished kit.\n\n'.repeat(30));
+  await serveStory(page, source + `
+## Outside
+Try the kit.
+**Items**
+- Wood
+- Shelf
+**Goals**
+- Fit a shelf -- Shelf
+**Combinations**
+- Kit + Wood -> Shelf
+`);
+  const button = (name: string) => page.getByRole('button', {name, exact:true});
+  const first = page.locator('.scene-page[data-chapter="0"]');
+  const prose = page.locator('.chapter-popup .reading-text');
+  await page.goto('/');
+  await card(page).click();
+  await begin(page).click();
+  await button('Frame').dragTo(button('Tool'));
+  await button('Continue story').click();
+  await begin(page).click();
+  await page.keyboard.press('ArrowLeft');
+  await first.getByRole('button').click();
+  await prose.evaluate(el => { el.scrollTop = 120; });
+  await page.getByRole('link', {name:'Home'}).click();
+  await expect(card(page)).toBeVisible();
+  await page.mouse.move(20,650);
+  await page.mouse.down();
+  await page.mouse.move(20,450,{steps:4});
+  await page.mouse.up();
+  await expect(prose).toContainText('Check the finished kit.');
+  expect(await prose.evaluate(el => el.scrollTop)).toBe(120);
+  await button('Restart').click();
+  await button('Restart story...').click();
+  await page.keyboard.press('Escape');
+  await expect(prose).toContainText('Check the finished kit.');
+  expect(await prose.evaluate(el => el.scrollTop)).toBe(120);
+  await button('Close').click();
+  await expect(first).toBeInViewport();
+  await page.keyboard.press('Control+z');
+  await button('Read this chapter').click();
+  await button('Restart').click();
+  await button('Restart chapter').click();
+  await expect(page.getByRole('heading', {name:'Restart from this chapter?'})).toBeVisible();
+  await button('Cancel').click();
+  await expect(prose).toContainText('Make a kit.');
+  await button('Close').click();
+  await page.keyboard.press('Control+y');
+  await expect(first).toBeInViewport();
+  await expect(page.locator('[data-item="name:Wood"]')).toHaveCount(1);
 });
 
 test('vertical touch swipes scroll long readings and dismiss on a fresh swipe past an edge', async ({browser}) => {

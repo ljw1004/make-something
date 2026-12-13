@@ -31,7 +31,7 @@ button,select{font:inherit;color:inherit}button{cursor:pointer}
 :where(#app, #app *, #catalogue-app, #catalogue-app *, .mobile-debug, .mobile-debug *):focus{outline:none}
 #app,#catalogue-app{height:100dvh;position:relative;overflow:hidden;container:game / size}
 /* Gameplay measures --frame-width; carousel text queries its artwork frame directly. */
-#app,#catalogue-app{--goal-font-size:clamp(1rem,calc(var(--frame-width,100cqw) * .039),1.125rem)}
+#app,#catalogue-app,.scene-page{--goal-font-size:clamp(1rem,calc(var(--frame-width,100cqw) * .039),1.125rem)}
 /* The world is the whole viewport; the HUD never takes layout height. */
 .viewport{overflow-anchor:none;position:absolute;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none}
 .viewport.chapter-motion:not(.chapter-carry){clip-path:inset(0 var(--chapter-motion-inset))}
@@ -56,7 +56,7 @@ button,select{font:inherit;color:inherit}button{cursor:pointer}
   user-select:none;-webkit-user-select:none;pointer-events:none;
   --goal-ink:#fffdf8;--goal-done-ink:#eef1ee;--goal-surface:#222825;
 }
-[data-goal-ink="dark"] .hud-stack{
+.scene-page[data-goal-ink="dark"] .hud-stack{
   --goal-ink:#151817;--goal-done-ink:#2a302d;--goal-surface:#f5eddf;
 }
 .debug-button{z-index:4}

@@ -1,3 +1,4 @@
+import {savedGame} from './saved-game.ts';
 import {test,expect,type Page} from '@playwright/test';
 import {jumpToChapter} from './debug-helpers.ts';
 
@@ -43,7 +44,7 @@ async function open(page:Page){
   await page.getByRole('button',{name:'Start',exact:true}).click();
   await page.getByRole('button',{name:'Begin',exact:true}).click();
 }
-const saved=(page:Page)=>page.evaluate(()=>JSON.parse(Object.entries(localStorage).find(([key])=>key.startsWith('combination-progress-v2:'))![1]).state);
+const saved=savedGame;
 async function drop(page:Page,item:string,x:number,y:number){
   const box=(await page.locator(`[data-item="name:${item}"]`).boundingBox())!;
   await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
@@ -196,7 +197,7 @@ ${['First','Second','Third'].map(name=>`- ${name}\n  - icon: ![piece](piece.svg)
     }
     if(height===600)expect(placed.some(t=>t.bottom>goals.y)).toBe(true);
     if(height===540)expect(placed.some(t=>t.y<station.y+station.height-.1)).toBe(true);
-    const currentState=()=>page.evaluate(path=>JSON.parse(Object.entries(localStorage).find(([key])=>key.startsWith('combination-progress-v2:')&&decodeURIComponent(key).endsWith(path))![1]).state,`short-phone/${height}.md`);
+    const currentState=()=>savedGame(page);
     const state=await currentState();
     expect(state.achieved).toEqual([]);
     for(const name of ['First','Second','Third'])expect(state.tokens[`name:${name}`].hotspot).toBeUndefined();

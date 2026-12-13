@@ -18,6 +18,10 @@ Keep one archive home per story study or project, using its earliest archive dat
 
 Supplied inspiration photographs, artwork and selected style references are valuable project material under the [retention policy](../docs/engineering.md#verification-records). Keep their originals in an indexed `inspiration/` or reference collection even when they were not used in the final artwork. When consolidating, inventory retained files before moving them, preserve distinct work and original image bytes, and verify against the original files or Git objects. Update navigation and supported export paths; keep historical prompts, source hashes and frozen reports identifiable as records of their original versions. Record provenance and any recovery limits in the project index or [working notes](../notes.md).
 
+### Story history
+
+The [design brief](<2026.12.12 story history/history.md>) and [implementation plan](<2026.12.12 story history/history-plan.md>) cover earlier chapter readings, combination history, publication recovery and developer drafts. See the [verification outcomes](../notes.md#12-december-2026--story-history-and-publication-recovery) and the [current player controls](../docs/ux.md#gameplay-undo-and-redo).
+
 ### Royal Enfield Bullet
 
 The [Enfield study](<2026.12.12 enfield study/README.md>) preserves the workshop models, parts survey, reviews, playtests and [reference collection](<2026.12.12 enfield study/references/README.md>). The [playable story](../contrib/mechanic-enfield/enfield.md), [design brief](../contrib/mechanic-enfield/design-brief.md) and [three moments of play](../contrib/mechanic-enfield/design-examples.png) live together in the web collection.

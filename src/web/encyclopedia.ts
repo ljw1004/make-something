@@ -14,13 +14,6 @@ export function restoreEncyclopediaHistory(value: unknown): EncyclopediaHistory 
   };
 }
 
-export function remapEncyclopediaHistory(history: EncyclopediaHistory, items: Map<string, string>): EncyclopediaHistory {
-  return {
-    wonder: history.wonder ? items.get(history.wonder) ?? history.wonder : undefined,
-    selected: history.selected ? items.get(history.selected) ?? history.selected : undefined,
-  };
-}
-
 /** Readings follow encounter chronology, not current placement or label spelling.
  * Unknown legacy edited history stays explicit rather than inventing a chapter. */
 export function encyclopediaEntries(story: Story, state: State): { id: string; name: string; chapter: number | null }[] {

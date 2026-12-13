@@ -4,7 +4,6 @@ import { parseStory } from '../src/story/parser.ts';
 import { act, chapterComplete, newGame, replay, visibleGoals } from '../src/engine/game.ts';
 import { continuationPossible } from '../src/engine/analysis.ts';
 import { displayedGoals } from '../src/web/chapter-session.ts';
-import { reconcileLiveStory } from '../src/web/live-story.ts';
 import { observe } from '../src/playtest/observe.ts';
 import { checkpoint } from '../src/debug/checkpoint.ts';
 import type { Story } from '../src/story/types.ts';
@@ -24,9 +23,6 @@ test('early final achievement neither hides its predecessor nor completes a next
   assert.deepEqual(displayedGoals(s, state).map(r => [r.goal.text, r.done]), [['First', false]]);
   assert.equal(observe(s, state).canAdvance, false);
   assert.throws(() => act(s, state, { type: 'advance' }), /unfinished goals/);
-  const projected = reconcileLiveStory(s, s, state).state;
-  assert.equal(chapterComplete(s, projected), false);
-  assert.deepEqual(visibleGoals(s, projected).map(g => g.text), ['First']);
   state = move(s, state, 'A', 'Bench');
   assert.equal(chapterComplete(s, state), true);
   assert.deepEqual(displayedGoals(s, state).map(r => [r.goal.text, r.done]), [['Last', true]]);

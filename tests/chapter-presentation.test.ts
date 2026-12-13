@@ -11,7 +11,6 @@ import {board} from '../src/playtest/adventure.ts';
 import {detailedObjects, detailedTurn} from '../src/playtest/detailed.ts';
 import {currentArtwork, lookaheadArtwork, scrollbackArtwork} from '../src/web/artwork-plan.ts';
 import {chapterHeadings} from '../src/web/editor-chapters.ts';
-import {reconcileLiveStory} from '../src/web/live-story.ts';
 import {changingArray} from './fixtures/chapter-presentation.ts';
 
 const errors = (text: string) => lintStory(parseStory(text), {analysis: false}).filter(d => d.severity === 'error');
@@ -130,14 +129,9 @@ test('lint rejects identity collisions, ambiguous titles, conflicting changes, m
   assert.equal(unknown.slice(diagnostic.span.from, diagnostic.span.to), '`unknown`');
 });
 
-test('chapter IDs preserve live progress through simultaneous title changes and chapter reordering', () => {
-  const before = parseStory(changingArray), state = checkpoint(before, 1);
+test('chapter titles update in the editor after a rename and reordering', () => {
   const first = changingArray.indexOf('## `storm`'), second = changingArray.indexOf('## Aftermath'), last = changingArray.indexOf('## `clear`');
   const reordered = changingArray.slice(0, first) + changingArray.slice(second, last) + changingArray.slice(first, second) + changingArray.slice(last);
   const text = reordered.replaceAll('Amber: Dawn', 'Red noon');
-  const after = parseStory(text), update = reconcileLiveStory(before, after, state);
-  assert.equal(update.chapters.get(1), 2);
-  assert.equal(update.state.chapter, 2);
-  assert.equal(label(after, update.state, 'id:array'), 'Dust-covered solar array');
   assert.deepEqual(chapterHeadings(Text.of(text.split('\n'))).map(c => c.heading), ['Landing','Aftermath','Red noon','Clear skies']);
 });

@@ -7,7 +7,6 @@ import {lintStoryImages} from '../src/lint/images.ts';
 import {act, newGame, replay} from '../src/engine/game.ts';
 import {hasCreated, hotspotPresentation} from '../src/engine/presentation.ts';
 import {changedArtwork, currentArtwork, lookaheadArtwork, placementArtwork, resultArtwork} from '../src/web/artwork-plan.ts';
-import {reconcileLiveStory} from '../src/web/live-story.ts';
 import {conditionalWorld} from './fixtures/conditional-hotspot.ts';
 
 const impact = {type: 'combine', a: 'id:asteroid', hotspot: 'id:world'} as const;
@@ -41,9 +40,8 @@ test('hotspot rules inherit with a scene, remain local to its presentation and s
   const fallback = parseStory(conditionalWorld.replace('  - icon: ![before](before.svg)\n',''));
   assert.equal(hotspotPresentation(fallback,newGame(fallback),0,'id:world').icon?.url,'default.svg');
   const edited = parseStory(conditionalWorld.replace('impact.svg','edited.svg'));
-  const live = reconcileLiveStory(story,edited,state);
-  assert.equal(hotspotPresentation(edited,live.state,0,'id:world').icon?.url,'edited.svg');
-  assert.equal(live.state.tokens['id:moon'].status,'consume');
+  assert.equal(hotspotPresentation(edited,state,0,'id:world').icon?.url,'edited.svg');
+  assert.equal(state.tokens['id:moon'].status,'consume');
 });
 
 test('creation references include supplies, fitted parts and qualified compounds after retirement', () => {

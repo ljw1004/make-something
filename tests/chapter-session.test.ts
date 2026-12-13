@@ -1,9 +1,10 @@
+import {Run} from '../src/web/history.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {saveProgress} from '../src/web/persistence.ts';
 import {parseStory} from '../src/story/parser.ts';
 import {newGame,act,chapterText} from '../src/engine/game.ts';
-import {captureChapter,chapterEntry,restorePresentation,restoreChapterSession,isNoopMove,noteChapterAction,chapterCombinationCount,displayedGoals} from '../src/web/chapter-session.ts';
+import {captureChapter,isNoopMove,noteChapterAction,displayedGoals} from '../src/web/chapter-session.ts';
 const story=parseStory(`# Session
 ## First
 background: ![room](room.webp)
@@ -39,50 +40,36 @@ test('chapter sessions track successful combinations and preserve the arrival sn
   assert(isNoopMove(state,noop));noteChapterAction(session,noop);assert.equal(session.combinations,0);
   const move={...noop,x:90,hotspot:'name:Bench'};noteChapterAction(session,move);state=act(story,state,move);
   assert.equal(session.combinations,0);
-  assert.equal(restoreChapterSession(story,state,JSON.parse(JSON.stringify(session)))!.combinations,0);
+  assert.equal(Run.generated(story,state).session.combinations,0);
   const combine={type:'combine' as const,a:'name:A',b:'name:B'};
   state=act(story,state,combine);noteChapterAction(session,combine);
   assert.equal(session.combinations,1);
-  const loaded=restoreChapterSession(story,state,JSON.parse(JSON.stringify(session)))!;
-  assert.equal(loaded.combinations,1);assert.equal(loaded.entry.tokens['name:A'].x,40);assert.equal(loaded.entry.tokens['name:A'].y,270);
-  assert.equal(chapterCombinationCount({...state,actions:[]},loaded),1,'live edits retain the combination count when replay history is cleared');
-  const reset=captureChapter(loaded.entry);assert.equal(reset.combinations,0);
-  assert.deepEqual(reset.entry,session.entry);
-});
-test('legacy saves infer combinations in the current chapter rather than trusting movement flags',()=>{
-  let state=newGame(story);
-  const saved={entry:structuredClone(state),changed:true};
-  state=act(story,state,{type:'dismiss'});
-  state=act(story,state,{type:'move',item:'name:A',chapter:0,x:100,y:600,hotspot:'name:Bench'});
-  assert.equal(restoreChapterSession(story,state,saved)!.combinations,0);
-  state=act(story,state,{type:'combine',a:'name:A',b:'name:B'});
-  assert.equal(restoreChapterSession(story,state,saved)!.combinations,1);
-  state=act(story,state,{type:'advance'});
-  assert.equal(state.chapter,2);
-  saved.entry=structuredClone(state);
-  state=act(story,state,{type:'move',item:'name:A',chapter:2,x:90,y:400});
-  assert.equal(restoreChapterSession(story,state,saved)!.combinations,0);
+  assert.equal(session.entry.tokens['name:A'].x,40);
+  assert.equal(session.entry.tokens['name:A'].y,270);
 });
 test('snapshot reconstruction uses actual visited boundaries including skipped chapters and preserves scrollback geometry',()=>{
   let state=newGame(story);state=act(story,state,{type:'dismiss'});
   state=act(story,state,{type:'combine',a:'name:A',b:'name:B'});
   state=act(story,state,{type:'move',item:'name:A',chapter:0,x:100,y:600,hotspot:'name:Bench'});
+  state=act(story,state,{type:'move',item:'name:B',chapter:0,x:71,y:333});
   state=act(story,state,{type:'advance'});assert.equal(state.chapter,2);
-  const boundary=chapterEntry(story,state);assert.equal(boundary.chapter,2);assert.deepEqual(boundary.actions,state.actions);
-  state.tokens['name:B'].x=71;state.tokens['name:B'].y=333;
-  const session=captureChapter(state);assert.equal(session.combinations,0);
-  const loaded=restoreChapterSession(story,state,JSON.parse(JSON.stringify(session)))!;
-  assert.equal(loaded.entry.tokens['name:B'].x,71);assert.equal(loaded.entry.tokens['name:B'].y,333);
-  assert.deepEqual(restorePresentation(story,loaded.entry),loaded.entry);
-  assert.equal(restoreChapterSession(story,newGame(story),session),undefined);
-  assert.equal(restoreChapterSession(story,state,{entry:{},changed:false}),undefined);
+  const run=Run.generated(story,state);
+  run.state.tokens['name:E'].x=211; run.state.tokens['name:E'].y=400;
+  run.measureArrival();
+  const loaded=Run.replay(story,run.data);
+  assert.deepEqual([...loaded.visits.keys()],[0,2]);
+  assert.equal(loaded.visits.get(0)?.combinations,1);
+  assert.equal(loaded.session.combinations,0);
+  assert.equal(loaded.session.entry.tokens['name:E'].x,211);
+  assert.equal(loaded.session.entry.tokens['name:B'].x,71);
+  assert.equal(loaded.session.entry.tokens['name:B'].y,333);
 });
 test('edge placements survive actions, no-op detection and saved presentation without text-card caps',()=>{
   const move={type:'move' as const,item:'name:A',chapter:0,x:321.5,y:781.25};
   const state=act(story,newGame(story),move);
   assert.equal(state.tokens['name:A'].x,move.x);assert.equal(state.tokens['name:A'].y,move.y);
   assert(isNoopMove(state,move));assert(!isNoopMove(state,{...move,x:320}));
-  const loaded=restorePresentation(story,JSON.parse(JSON.stringify(state)));
+  const loaded=Run.generated(story,state).state;
   assert.deepEqual(loaded,state);
   assert.throws(()=>act(story,state,{...move,x:Infinity}),/finite/);
 });

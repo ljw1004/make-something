@@ -75,5 +75,6 @@ test('live edits can hide and restore a pending reading without losing the const
  await page.getByRole('button',{name:'Continue',exact:true}).click();
  await page.reload();
  await expect(page.locator('[data-item="name:C"]')).toBeVisible();
- await expect(page.getByRole('dialog')).toHaveCount(0);
+ // Dismissing a disposable preview does not acknowledge the published wonder.
+ await expect(page.locator('dialog.wonder .reading-text')).toHaveText('Visible result.');
 });

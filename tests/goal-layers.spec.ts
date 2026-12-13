@@ -118,13 +118,14 @@ Make a housing.
     </svg>`});
   });
   const tile = (name: string) => page.getByRole('button', {name, exact: true});
-  const surface = page.locator('.game-surface');
-  const canvas = page.locator('.objective-backdrop');
-  const checkContrast = async (ink: 'light' | 'dark') => {
-    await expect(surface).toHaveAttribute('data-goal-ink', ink);
-    await expect(page.locator('.objective-line.done .goal-checkbox')).toHaveText('✓');
-    await expect.poll(() => page.locator('.objective-line.done').evaluate(row =>
-      row.getAnimations().some(animation => animation.id === 'goal-pulse'))).toBe(false);
+  const active = page.locator('.scene-page[data-active]');
+  const earlier = page.locator('.scene-page:not([data-active])');
+  const checkContrast = async (ink: 'light' | 'dark', scene = active) => {
+    await expect(scene).toHaveAttribute('data-goal-ink', ink);
+    const canvas = scene.locator('.objective-backdrop');
+    await expect(scene.locator('.objective-line.done .goal-checkbox')).toHaveText(scene === active ? ['✓'] : ['✓','✓']);
+    await expect.poll(() => scene.locator('.objective-line.done').evaluateAll(rows =>
+      rows.some(row => row.getAnimations().some(animation => animation.id === 'goal-pulse')))).toBe(false);
     const {ratios, font, weight} = await canvas.evaluate((backdrop: HTMLCanvasElement, ink) => {
       const luminance = (r: number, g: number, b: number) => {
         const [red, green, blue] = [r,g,b].map(byte => {
@@ -175,10 +176,14 @@ Make a housing.
   await tile('Begin').click();
   await tile('Kit').dragTo(tile('Tool'));
   await checkContrast('dark');
+  await page.locator('.viewport').evaluate(viewport => { viewport.scrollLeft = viewport.clientWidth / 2; });
+  await checkContrast('light', earlier);
+  await checkContrast('dark');
   await page.locator('.viewport').evaluate(viewport => { viewport.scrollLeft = 0; });
-  await expect(canvas).not.toBeInViewport();
+  await expect(active).not.toBeInViewport();
+  await expect(earlier).toBeInViewport();
   await page.keyboard.press('ArrowRight');
-  await expect(canvas).toBeInViewport();
+  await expect(active).toBeInViewport();
   await checkContrast('dark');
 });
 
@@ -191,14 +196,9 @@ test('bug and red pencil remain visible during dragging and usable above overlap
       await openDebugPanel(page);
       const editor = page.getByRole('textbox', {name: 'Story Markdown'});
       await editor.focus(); await page.keyboard.press('ControlOrMeta+A');
-      await page.keyboard.insertText(manuscript.replace('Arrange the pieces.', 'Arrange these pieces.'));
+      await page.keyboard.insertText(manuscript.replace('Put the finished piece', 'Place the finished piece'));
       await expect(debug).toHaveClass(/edit-indicator/);
-      // The pencil confirms the raw draft save; wait for its debounced game
-      // preview too, since applying that preview cancels any active gesture.
-      await expect.poll(() => page.evaluate(() => {
-        const key = Object.keys(localStorage).find(key => key.startsWith('combination-progress-v2:'))!;
-        return JSON.parse(localStorage.getItem(key)!).editedSnapshot;
-      })).toBe(true);
+      await expect(page.locator('.objective-line')).toContainText('Place the finished piece');
       await page.getByRole('button', {name: 'Close debug panel'}).click();
     } else await expect(debug).not.toHaveClass(/edit-indicator/);
     const source = (await tile.boundingBox())!, control = (await debug.boundingBox())!;

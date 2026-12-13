@@ -9,7 +9,7 @@ import {choose, renderFrame, startAdventure} from '../src/playtest/adventure.ts'
 import {encyclopediaEntries} from '../src/web/encyclopedia.ts';
 import {encyclopediaBook} from '../src/web/encyclopedia-book.ts';
 import {currentArtwork, resultArtwork} from '../src/web/artwork-plan.ts';
-import {reconcileLiveStory} from '../src/web/live-story.ts';
+import {previewNotices} from '../src/web/live-story.ts';
 import {StoryLanguageDocument} from '../src/story/language-service.ts';
 
 const manuscript = (reading: string) => `# Wonders
@@ -109,15 +109,13 @@ test('live popup edits refresh only that half, remove empty popups, and retain a
   const before = parseStory(manuscript('Brief.\n---\nExplanation.'));
   const built = act(before, newGame(before), combination);
   const edited = parseStory(manuscript('Updated.\n---\nExpanded explanation.'));
-  assert.deepEqual(reconcileLiveStory(before, edited, built).state.pending.map(n => n.markdown), ['Updated.']);
+  const preview = (story: typeof before, state = built) => previewNotices(before, story, state.pending, () => '');
+  assert.deepEqual(preview(edited).map(n => n.markdown), ['Updated.']);
   const silent = parseStory(manuscript('---\nExpanded explanation.'));
-  const updated = reconcileLiveStory(before, silent, built);
-  assert.equal(updated.state.pending.length, 0);
-  assert.deepEqual(encyclopediaEntries(silent, updated.state).map(entry => entry.name), ['Result']);
-  const dismissed = act(before, built, {type: 'dismiss'});
-  const restored = reconcileLiveStory(silent, edited, reconcileLiveStory(before, silent, dismissed).state).state;
-  assert.equal(restored.pending.length, 0);
-  assert.equal(restored.seen.filter(key => key.startsWith('wonder:')).length, 1);
+  assert.deepEqual(preview(silent), []);
+  assert.deepEqual(encyclopediaEntries(silent, built).map(entry => entry.name), ['Result']);
+  assert.deepEqual(preview(edited, act(before, built, {type: 'dismiss'})), []);
+  assert.equal(built.pending[0].markdown, 'Brief.');
 });
 
 test('text play and completed checkpoint history expose only the popup half', () => {

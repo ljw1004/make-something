@@ -1,7 +1,7 @@
 import type { Diagnostic } from '../story/types.ts';
 import { debugSidebarOpen, rememberDebugSidebar } from './debug-control.ts';
 import { createStoryEditor, type StoryEditor } from './editor.ts';
-import { DraftStore, loadStoryDocument, resolveStoryAsset, type StoryDocument } from './story-document.ts';
+import { DraftStore, downloadPublication, type DraftWrite, type Publication, editorText, resolveStoryAsset, type StoryDocument } from './story-document.ts';
 
 interface Callbacks {
   onText(text: string): void;
@@ -27,6 +27,9 @@ export class AuthoringSession {
   private saveKind: 'saved' | 'error' | 'info';
   private previewMessage = '';
   private changeRevision = 0;
+  private request = 0;
+  private pendingPublication?: Publication;
+  private otherTab = '';
 
   constructor(document: StoryDocument, store: DraftStore, private parent: HTMLElement, private callbacks: Callbacks) {
     this.url = document.url;
@@ -39,13 +42,16 @@ export class AuthoringSession {
     window.addEventListener('beforeunload', event => {
       if (this.store.unsaved) { event.preventDefault(); event.returnValue = ''; }
     }, {signal: this.lifecycle.signal});
+    window.addEventListener('focus', () => {
+      if (this.isOpen) void this.refreshPublication();
+    }, {signal: this.lifecycle.signal});
     window.addEventListener('storage', event => {
       if (!this.store.affectsStorageKey(event.key)) return;
       this.refreshRecoveries();
       const latest = this.store.read().draft;
-      if (latest && latest.text !== this.text) {
-        this.editor?.setPreviewStatus('Another tab saved a different draft. Your open buffer is unchanged; use Saved copies to compare.');
-      }
+      this.otherTab = latest && editorText(latest.text) !== editorText(this.text)
+        ? 'Another tab saved a different draft. Use Saved copies to compare.' : '';
+      this.updateStatus();
     }, {signal: this.lifecycle.signal});
   }
 
@@ -80,15 +86,15 @@ export class AuthoringSession {
         onCheckpoint: line => this.callbacks.onCheckpoint(line),
         onDelete: () => { void this.deleteDraft(); },
       });
-      this.editor.setEdited(this.edited);
       this.editor.setDiagnostics(this.diagnostics);
-      this.editor.setStatus(this.saveMessage, this.saveKind);
+      this.updateStatus();
       this.editor.setPreviewStatus(this.previewMessage);
       this.refreshRecoveries();
     }
     this.isOpen = true;
     this.parent.classList.add('editor-open');
     this.editor.setOpen(true, chapterLine);
+    void this.refreshPublication();
     this.callbacks.onLayout();
     // Best effort: browsers may refuse persistence; saves still report their actual result.
     void navigator.storage?.persist?.().catch(() => false);
@@ -105,18 +111,54 @@ export class AuthoringSession {
     if (line !== undefined) this.editor?.revealChapter(line);
   }
 
-  private change(text: string) {
+  private updateStatus(write?: DraftWrite) {
+    if (write) {
+      this.saveMessage = write.error ?? write.warning ?? '';
+      this.saveKind = write.persisted ? 'saved' : 'error';
+    }
+    const {edited, message} = this.store.compare(this.text);
+    this.edited = edited;
+    this.editor?.setEdited(edited);
+    this.editor?.setStatus([this.saveMessage, message, this.otherTab].filter(Boolean).join(' '), this.saveKind);
+    this.callbacks.onDraft(edited);
+  }
+
+  private usePendingPublication() {
+    if (this.pendingPublication) {
+      this.store.refreshPublication(this.pendingPublication, this.text);
+      this.pendingPublication = undefined;
+    }
+  }
+
+  private change(text: string, replacement?: DraftWrite) {
     // The durable write happens synchronously in CodeMirror's input transaction.
+    this.usePendingPublication();
+    const saved = replacement ?? this.store.save(text);
     this.text = text;
     this.changeRevision++;
-    const saved = this.store.save(text);
-    this.edited = true;
-    this.editor?.setEdited(this.edited);
-    this.saveMessage = saved.error ?? saved.warning ?? '';
-    this.saveKind = saved.persisted ? 'saved' : 'error';
-    this.editor?.setStatus(this.saveMessage, this.saveKind);
-    this.callbacks.onDraft(true);
+    if (replacement) {
+      this.otherTab = '';
+      this.assetBaseURL = replacement.record.assetBaseURL;
+      this.editor?.setText(text);
+    }
     this.callbacks.onText(text);
+    this.updateStatus(saved);
+    this.refreshRecoveries();
+  }
+
+  private async refreshPublication() {
+    const request = ++this.request;
+    const publication = await downloadPublication(this.url).catch(() => undefined);
+    if (!this.isOpen || request !== this.request || this.lifecycle.signal.aborted) return;
+    // Compare the open buffer at response time, including intervening edits.
+    if (publication && !this.edited && editorText(this.text) !== editorText(publication.text)) {
+      // Keep the running published game on its own revision until re-entry.
+      // If the developer starts editing, compare against the new download.
+      this.pendingPublication = publication;
+      return;
+    }
+    if (publication) this.pendingPublication = undefined;
+    this.updateStatus(this.store.refreshPublication(publication, this.text));
   }
 
   setDiagnostics(diagnostics: Diagnostic[], phase: 'fast' | 'complete' = 'complete') {
@@ -133,27 +175,20 @@ export class AuthoringSession {
 
   private refreshRecoveries() {
     const saved = this.store.read();
-    const copies = [saved.draft, ...saved.recoveries].filter(record => record && record.text !== this.text);
+    const current = editorText(this.text);
+    const copies = [saved.draft, ...saved.recoveries].filter(record => record !== undefined)
+      .filter(record => editorText(record.text) !== current);
     this.editor?.setRecoveries([
-      ...copies.map(record => ({ id: record!.revision, text: record!.text, label: `Saved ${new Date(record!.updatedAt).toLocaleString()}` })),
+      ...copies.map(record => ({ id: record.revision, text: record.text, label: `Saved ${new Date(record.updatedAt).toLocaleString()}` })),
       ...saved.damaged.map(record => ({ id: record.key, text: record.raw, label: 'Unreadable saved record — raw recovery data' })),
-    ], text => {
-      const replacement = this.store.replace(text);
+    ], (text, id) => {
+      this.usePendingPublication();
+      const replacement = this.store.replace(text, copies.find(copy => copy.revision === id), this.text);
       if (!replacement.replaced) {
         this.editor?.setStatus(replacement.error ?? 'Keep a copy of the current buffer before replacing it.', 'error');
         return;
       }
-      this.text = text;
-      this.changeRevision++;
-      this.edited = true;
-      this.editor?.setEdited(this.edited);
-      this.editor?.setText(text);
-      this.saveMessage = replacement.error ?? '';
-      this.saveKind = replacement.persisted ? 'saved' : 'error';
-      this.editor?.setStatus(this.saveMessage, this.saveKind);
-      this.refreshRecoveries();
-      this.callbacks.onDraft(true);
-      this.callbacks.onText(text);
+      this.change(text, replacement);
     });
   }
 
@@ -162,7 +197,8 @@ export class AuthoringSession {
       const revision = this.changeRevision;
       const savedRevision = this.store.read().draft?.revision;
       // Retrieve the original first; a failed request must not destroy the draft.
-      const original = await loadStoryDocument(this.url, new DraftStore(this.url, { storage: null }));
+      const original = await downloadPublication(this.url);
+      if (this.lifecycle.signal.aborted) return;
       if (revision !== this.changeRevision || savedRevision !== this.store.read().draft?.revision) {
         this.editor?.setStatus('Deletion cancelled: the draft changed while the original story was loading. Your edits are kept.', 'info');
         return;
@@ -172,16 +208,16 @@ export class AuthoringSession {
       this.text = original.text;
       this.changeRevision++;
       this.assetBaseURL = original.assetBaseURL;
-      this.store.setAssetBaseURL(original.assetBaseURL);
-      this.edited = false;
-      this.editor?.setEdited(this.edited);
+      this.request++;
+      this.otherTab = '';
+      this.pendingPublication = undefined;
+      this.store.setPublication(original);
       this.editor?.setText(this.text);
       this.saveMessage = '';
       this.saveKind = 'info';
-      this.editor?.setStatus(this.saveMessage, this.saveKind);
-      this.refreshRecoveries();
-      this.callbacks.onDraft(false);
       this.callbacks.onText(this.text);
+      this.updateStatus();
+      this.refreshRecoveries();
     } catch (error) {
       this.editor?.setStatus(`${(error as Error).message} Your current text is still open.`, 'error');
     }

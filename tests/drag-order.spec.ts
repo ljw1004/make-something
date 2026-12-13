@@ -212,10 +212,10 @@ test('Creation chapter one slips Fire and Proto-Earth over the spent Void in eit
   await expectCentredSlip(page, world, fire, space);
 });
 
-test('live renaming and draft reload preserve stacking; chapter reset restores arrival order', async ({page}) => {
+test('editing and a clean reload preserve stacking, chapter reset restores arrival order', async ({page}) => {
   await page.setViewportSize({width: 1100, height: 844});
   const text = await openFixture(page); await openDebugPanel(page);
-  const a = item(page, 'A'), b = item(page, 'B'), c = item(page, 'C'), renamed = item(page, 'Bee');
+  const a = item(page, 'A'), b = item(page, 'B'), c = item(page, 'C');
   const arrival = await a.boundingBox();
   expect(await zIndex(a)).toBeLessThan(await zIndex(b));
   expect(await zIndex(b)).toBeLessThan(await zIndex(c));
@@ -225,11 +225,13 @@ test('live renaming and draft reload preserve stacking; chapter reset restores a
   expect(await topAt(page, overlap)).toBe('name:A');
   const editor = page.getByRole('textbox', {name: 'Story Markdown'});
   await editor.focus(); await page.keyboard.press('ControlOrMeta+A');
-  await page.keyboard.insertText(text.replace(/\bB\b/g, 'Bee'));
-  await expect(renamed).toBeVisible(); await expect(b).toHaveCount(0);
+  await page.keyboard.insertText(text.replace('Make E', 'Create E'));
+  await expect(page.locator('.objective-line').last()).toContainText('Create E');
   expect(await topAt(page, overlap)).toBe('name:A');
-  expect(await zIndex(renamed)).toBeLessThan(await zIndex(a));
-  await page.reload(); await expect(renamed).toBeVisible();
+  expect(await zIndex(b)).toBeLessThan(await zIndex(a));
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect(page.locator('.debug-toggle')).not.toHaveClass(/edit-indicator/);
+  await page.reload(); await expect(b).toBeVisible();
   expect(await a.boundingBox()).toEqual(placed);
   expect(await topAt(page, overlap)).toBe('name:A');
   await page.getByRole('button', {name: 'Read this chapter'}).click();
@@ -237,8 +239,8 @@ test('live renaming and draft reload preserve stacking; chapter reset restores a
   await page.getByRole('button', {name: 'Restart chapter'}).click();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   expect(await a.boundingBox()).toEqual(arrival);
-  expect(await zIndex(a)).toBeLessThan(await zIndex(renamed));
-  expect(await zIndex(renamed)).toBeLessThan(await zIndex(c));
+  expect(await zIndex(a)).toBeLessThan(await zIndex(b));
+  expect(await zIndex(b)).toBeLessThan(await zIndex(c));
 });
 
 test('touch overlap stays at release and cancellation restores position without undoing pickup order', async ({browser}) => {
