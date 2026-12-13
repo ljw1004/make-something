@@ -97,6 +97,27 @@ for (const icons of [false, true]) test(`${icons ? 'icons' : 'cards'} keep incom
   expect(await topAt(page, {x: overlap.x + 9, y: overlap.y})).toBe('name:B');
 });
 
+test('drop coverage counts alpha 1 and leaves alpha 0 empty', async ({page}) => {
+  await page.goto('/');
+  const mask = await page.evaluate(async () => {
+    const {SlipArtwork} = await import('../src/web/drop-slip.ts');
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 32;
+    const ctx = canvas.getContext('2d')!;
+    ctx.globalAlpha = 1 / 255;
+    ctx.fillRect(0, 0, 16, 32);
+    const image = new Image();
+    image.src = canvas.toDataURL();
+    await image.decode();
+    const tile = document.createElement('div');
+    const stack = tile.appendChild(document.createElement('span'));
+    stack.className = 'icon-stack';
+    stack.append(image);
+    return new SlipArtwork().mask(tile);
+  });
+  expect(mask).toEqual([{x:0, y:0, width:.5, height:1}]);
+});
+
 test('a failed drop slips the released icon back and saves the exposed receiver', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await openFixture(page, true);
@@ -184,9 +205,12 @@ test('Settlement chapter one slips Air and Plant in either order after making Gr
   const air = item(page, 'Air'), plant = item(page, 'Plant');
   await air.dragTo(item(page, 'Water'));
   await item(page, 'Earth').dragTo(item(page, 'Rain'));
+  const next = page.getByRole('button', {name:'Continue', exact:true});
+  await next.click();
   await expect(plant).toBeVisible();
   await moveTo(page, plant, 170, 530);
   await air.dragTo(plant);
+  await next.click();
   await expect(item(page, 'Grain')).toBeVisible();
   await moveTo(page, item(page, 'Grain'), 285, 630);
   await expectCentredSlip(page, air, plant);

@@ -15,7 +15,7 @@ function silhouette(pixels: Uint8ClampedArray): BoardRect[] {
     const row = new Map<number, BoardRect>();
     for (let x = 0; x < maskSize;) {
       const start = x;
-      while (x < maskSize && pixels[(y * maskSize + x) * 4 + 3] >= 128) x++;
+      while (x < maskSize && pixels[(y * maskSize + x) * 4 + 3] > 0) x++;
       if (x === start) { x++; continue; }
       const key = start * (maskSize + 1) + x;
       const run = previous.get(key) ?? {x:start / maskSize, y:y / maskSize, width:(x - start) / maskSize, height:0};
@@ -31,8 +31,7 @@ function silhouette(pixels: Uint8ClampedArray): BoardRect[] {
 export class SlipArtwork {
   private masks = new Map<string, BoardRect[]>();
 
-  mask(tile: HTMLElement, useTileOutline: boolean): BoardRect[] {
-    if (useTileOutline) return fullTile;
+  mask(tile: HTMLElement): BoardRect[] {
     const layers = [...tile.querySelectorAll<HTMLImageElement>('.icon-stack img')];
     if (!layers.length) return fullTile;
     const key = JSON.stringify(layers.map(layer => layer.currentSrc || layer.src));

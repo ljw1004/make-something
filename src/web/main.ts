@@ -1933,12 +1933,10 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       let slip;
       if (!usefulPlacement) {
         const region = hotspot && target ? chapterHotspotRegion(destination.chapter, hotspot, target) : undefined;
-        const useTileOutline = new URL(documentURL).pathname.endsWith('/stories/settlement/settlement.md');
-        const mask = (el: HTMLElement) => slipArtwork.mask(el, useTileOutline);
         const neighbours = [...destination.scene.querySelectorAll<HTMLElement>('[data-item]')]
           .filter(el => el.dataset.item !== d.id)
-          .map(el => ({rect:{...tileRect(el), ...layoutSize(el)}, mask:() => mask(el)}));
-        slip = slipDrop({rect:{...release, ...size}, mask:() => mask(d.el)}, neighbours,
+          .map(el => ({rect:{...tileRect(el), ...layoutSize(el)}, mask:() => slipArtwork.mask(el)}));
+        slip = slipDrop({rect:{...release, ...size}, mask:() => slipArtwork.mask(d.el)}, neighbours,
           bounds, {x:d.startX - e.clientX, y:d.startY - e.clientY}, region);
       }
       commit({type:'move', item:d.id, chapter:destination.chapter, ...(slip ?? release), ...(hotspot ? {hotspot} : {})});

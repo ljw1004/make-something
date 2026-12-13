@@ -36,4 +36,6 @@ Keep the final room's palette close to the original muted ochres. Show printed s
 
 Soften untreated playable backgrounds with **22% warm cream (`#fffaf0`)**, baked into the artwork once. Preserve the woodcut detail without blur or additional colour grading, and keep item and hotspot artwork at its original strength. This gives the icons more separation from the scenery while retaining the integrated landscape and Water's opening position in the river. Export the final room at the selected master's soft ochre palette. The [UX artwork contract](../../docs/ux.md#item-artwork) governs rendering.
 
+Keep the full rectangle of each item icon in the [shared drop calculation](../../docs/ux.md#work-surface-and-dragging) so equal-sized tiles slip alike in either order. In the final PNGs, including fitting overlays, replace only fully transparent pixels with black at alpha 1 out of 255. Preserve all existing colour and opacity in the drawing.
+
 The catalogue icon pairs a timber cottage with a complete apple tree standing in front of it. Show the tree's trunk rooted in the foreground and keep its branches visibly separate from the roof; the tree must not appear to grow out of the house.
