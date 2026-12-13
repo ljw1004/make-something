@@ -6,6 +6,8 @@ An educational combination story told as historical fiction for curious high-sch
 
 The catalogue icon is an open manuscript with a quill and a prominent illuminated cross. Preserve the book as the central image while making the story's Christian theological subject explicit.
 
+The [cover](assets/cover.webp) shows the vault above the twin arches of Augustine’s study. Keep the sunlit window above the banner. The [opening chapter](assets/theology-augustine-study.webp) keeps more of the desk in view for play.
+
 ## Let the arguments earn their force
 
 Present the dilemmas as live questions. A reader familiar with a tradition’s conclusions but unfamiliar with its history should be able to find an opposing argument reasonable before encountering a reply. A Catholic reader finding the Cathar argument persuasive, then reconsidering it through Aquinas, would be a meaningful possible outcome. It is a design hypothesis, not an observed result or a requirement that every reader reach the same judgment.

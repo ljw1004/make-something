@@ -1,5 +1,6 @@
 # ![A mixing bowl with dough and a wooden spoon](icon.png) Cookbook
 
+background: ![Herbs, onions and mushrooms on pale marble, with fresh pasta and ravioli along the lower edge](assets/cover.webp)
 dialogs: ![Warm watercolor paper](assets/dialogs.webp)
 
 Write a cookbook. Make doughs, sauces, fillings, pastries and cakes.

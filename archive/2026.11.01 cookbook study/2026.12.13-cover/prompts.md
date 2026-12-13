@@ -1,0 +1,29 @@
+# Cookbook cover studies
+
+These five proposals use the built-in ImageGen tool. Each generation used the shared direction followed by the individual prompt below. The contact sheets use the catalogue controls over the unlettered artwork.
+
+## Shared direction
+
+Full-bleed original illustration, extremely tall narrow 9:19 portrait aspect ratio. Artwork ONLY for a serious cookery book. Zero words, letters, numerals, marks of authorship, typography, frame, border, graphic panels, interfaces or book mockup.
+Visual voice of a striking 1930s British printed cookery manual. A precise and lively illustrator's dip pen, sensitive broken contours in very dark ink, wiry directional hatching, transparent watercolour washes with bold shapes of colour and crisp reserved highlights on slightly toothy paper. Confident observational drawing with tactile detail, graphic and unsentimental, uncompromising crop. No photography, no CGI, no yellow antique filter, no grunge overlay, no cute lifestyle styling, no kitchen scenery, no flowers, no accessories.
+The TOP SQUARE, i.e. upper 45% of this very tall page, is the entire main illustration, filled right up to the top edge. Put the main focus a quarter of the way down the page. Through 46-76% height leave a calm area of continuous working surface, quiet and low contrast, for type that will be added separately. No dividing lines or fades, a single continuous image. A secondary detail enters only from the very bottom edge.
+
+## 1. [The flour well](art/flour-well.png)
+
+View vertically down at a dark almost-black walnut pastry board. A huge ragged crater of white flour fills the top square from edge to edge. Nestled inside the well, exactly THREE rich orange raw egg yolks in a gleaming pool of transparent egg white. A handsome old steel fork enters diagonally from the upper right edge, its four tines just rupturing one yolk, dragging a brilliant saffron streak through flour. Two intact. Clumps of flour and scuff marks on the dark wood. Strong almost abstract image of pasta being made. Continue the dark board downwards. At the very FOOT a few loose flat wide pale yellow freshly cut tagliatelle ribbons and a dusting of flour curl in from off the bottom edge.
+
+## 2. [Beef Wellington](art/wellington.png)
+
+A monumental close-up of a just-cut Beef Wellington seen obliquely at a low angle like a specimen in a natural history volume. The long golden baked pastry cylinder recedes out of frame at the upper left. The huge oval end facing us is the focal point: a single continuous rosy pink beef tenderloin with fine muscle grain, a thin seared edge, a distinct ring of dark finely minced mushroom duxelles, encased in flaky layers of deeply burnished golden puff pastry with scored diamond pattern on top. One thick slice tipped forward. A few shattered golden pastry flakes. Make it delicious, beautifully rendered and entirely legible in cross-section. Resting on a pale ivory carving board with a thin cool grey shadow. Continue the board downwards. Along the very FOOT, a cropped silver two-tined carving fork with dark handle and a few crisp pastry flakes.
+
+## 3. [Working hands](art/working-hands.png)
+
+Extreme close-up of a baker's pair of strong adult flour-dusted hands actively kneading one pale elastic mass of bread dough on a well-used, flour-streaked blue-grey slate work surface. Sleeves rolled up, forearms entering from the top left and top right, seen looking down from the baker's perspective. Heel of one palm driving firmly into the dough while the other hand folds a thick lip of dough over it, visibly stretching the taut skin into striations and dimples. Observant, truthful hand anatomy, knuckles, tendons, grounded weight and movement. Hands and dough fill the entire upper square. No face or body. Calm slate down the page with ghostly flour streaks. At the very bottom an extreme cropped detail of torn open golden crust and the irregular aerated crumb of a fresh loaf, the baked result.
+
+## 4. [The cookery plate](art/reference-plate.png)
+
+An exquisite colour plate in a culinary atlas on clean ivory paper. A tightly composed ensemble of SIX precise unlabelled specimen drawings of foods sliced open to reveal their construction. Fill the upper square in an artfully interlocking arrangement, rhythm of large and small shapes, almost touching, like a superb natural history plate. A magnificent jam-and-cream Swiss roll spiral of crimson and cream in golden sponge, a choux puff split open showing cream, a single crimped raviolo cut to expose dark mushroom filling, a sharp triangular wedge of chocolate layer cake with ganache, a small raised pie section showing meat beneath the pastry lid, and a wedge of Baked Alaska with white toasted meringue peaks and pale ice cream over sponge. Subtle hatch shadows. No dishes or cutlery. Continue the blank ivory paper down the page. At the very bottom edge alone introduce a study of two cut ripe purple plums and a fanned sliced red apple.
+
+## 5. [Pouring caramel](art/caramel.png)
+
+Extreme close-up of a gleaming hammered copper saucepan tilting in from off the upper LEFT corner, the long riveted dark iron handle exiting diagonally at the upper right. A clear view of the elliptical silvery tinned rim and luminous intense burnt-orange liquid just spilling over the lip. The pan is huge and cropped hard by the page edges, filling the upper third. A single gorgeous long translucent twisting ribbon of golden caramel falls vertically from the lip, narrowing to a very thin continuous amber thread through the quiet middle of the page, a little to the right of centre. At the very foot it pools in glossy overlapping amber loops on a very pale cool marble slab. Emphasise the amazing range of copper and amber against cool nearly white negative space. Hard, precise white highlights, dark reflected shapes, no supporting props, no hands, no other objects.

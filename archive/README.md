@@ -77,6 +77,8 @@ The [evidence index](<2026.10.30 authenticity improvements/authenticity-evidence
 
 ### Cookbook study
 
+The [catalogue cover collection](<2026.11.01 cookbook study/2026.12.13-cover/README.md>) preserves the selected Fresh pasta on marble painting and its layout studies.
+
 [`2026.11.01 cookbook study/`](<2026.11.01 cookbook study/README.md>) preserves the completed cookbook adaptation, Cook’s Pen comparisons, production source art and prompts, page and station development, serving-room compositions, and concise verification outcomes. The user accepted the story and requested retirement on 1 November 2026. Scripts and embedded source paths record the former project layout; they are historical production material, not current regeneration instructions. The live [story](../stories/cookbook/cookbook.md), [design brief](../stories/cookbook/design-brief.md) and [three-page visual reference](../stories/cookbook/design-examples.png) remain outside the archive. Unresolved human-validation questions remain in the [backlog](../projects/backlog.md#icon-recognition-awaiting-human-trials).
 
 ### Mars study

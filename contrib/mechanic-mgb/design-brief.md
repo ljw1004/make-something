@@ -183,7 +183,9 @@ Build the British car with **right-hand drive**. Take left and right from the dr
 
 Finish the roadster in **British Racing Green with tan leather seats**. Carry the same enamel from the first loose sill and door skins through the wing panels, bonnet, boot, whole-car rewards and cover. Show the same leather and darker piping on loose upholstery, installed seats and the finished cockpit. Keep the dark folding hood, chrome, rubber, red lamps and blue fitting marks distinct from the body colour.
 
-On the cover, show the roadster beside the racetrack grandstand, facing left in a low three-quarter view. Let the sky reflect across the glossy green wings and bonnet.
+On the carousel cover, show the roadster facing left beside the racetrack grandstand. Use view D, 48° from side-on towards the front and 14° above level. This matches the track's perspective and keeps the triangular vent window frame clear of the driver's backrest so both seats read at the same rake. Let the sky reflect across the glossy green wings and bonnet.
+
+On the 390 pt reference cover, keep the car 340 pt wide and shift it and its shadow 12 pt right of centre. This leaves 37 pt in front and 13 pt behind the rear bumper. Check the framing on iPhone and portrait iPad.
 
 ### Check the build against the real car
 

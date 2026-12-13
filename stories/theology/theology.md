@@ -1,5 +1,6 @@
 # ![An open manuscript with a cross and quill](icon.png) Theology
 
+background: ![Sunlight through the twin arches of Augustine’s study](assets/cover.webp)
 dialogs: ![Light ivory vellum](assets/dialogs.webp)
 
 You are Augustine, Aquinas, Martin Luther. How will you respond to the arguments of your day? Why does evil exist? Can we do good without God’s help? What happens at Communion? Replay these great debates from their perspectives. Share their struggles to reconcile faith, reason, and the ideas of their time.
