@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The slender rollers seem suited to supporting the joined gears on their shaft, advancing the first goal.",
+    "choice": 1,
+    "expectation": "I expect the bearings to fit inside the joined gears, perhaps allowing them to turn around the fixed shaft.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "This could start fitting a freely spinning gear, but I chose to build the joined gear row first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rollers line the gear cluster's hollow ends, suggesting the fixed shaft can pass through them.",
+    "reaction": "The fit makes sense from their shapes.",
+    "step": 2,
+    "reason": "Fit the shaft through the supported gear cluster to advance the first goal.",
+    "choice": 1,
+    "expectation": "I expect the joined gears to turn around the fixed shaft on the rollers.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "It advances the other goal, but I want to finish mounting the lower gears first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The joined gears turn together around the stationary shaft; the new goal is to bring the two rows of teeth together.",
+    "reaction": "The stationary mark makes the motion clear.",
+    "step": 3,
+    "reason": "Fit second gear to the output shaft to start building the other row.",
+    "choice": 1,
+    "expectation": "I expect second gear to sit on the output shaft while remaining free to spin.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The lower gear row could go into the case now, but I want to prepare the other row first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Second gear turns around a smooth section of the output shaft, confirming it is free to spin.",
+    "reaction": "The picture makes the loose fit clear.",
+    "step": 4,
+    "reason": "Add third gear to complete the goal of fitting both freely spinning gears.",
+    "choice": 1,
+    "expectation": "I expect third gear to sit on the output shaft and spin freely as well.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The lower gears can go into the case, but I want to finish the output shaft first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both gears spin independently of the output shaft, as shown by their moving stripes and the stationary shaft mark.",
+    "reaction": "The marks make the loose fit easy to picture.",
+    "step": 5,
+    "reason": "Add the input shaft to continue assembling the gearbox shafts.",
+    "choice": 1,
+    "expectation": "I expect the input shaft to join the output shaft assembly, though I am unsure how their motions will connect.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Putting the lower gears in the case also advances assembly, but I chose to continue with the shafts first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The input and output shafts meet in line, with their gears adjacent; their motion connection is still unclear.",
+    "reaction": "I am curious how the two gear rows will connect.",
+    "step": 6,
+    "reason": "This is the only offered combination, and placing the lower gears in the case should advance the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect the lower gear row to mount inside the case, ready to meet the other gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower gear row is mounted in the case, ready to meet the other shafts.",
+    "reaction": "The fixed shaft reaching both walls makes its placement clear.",
+    "step": 7,
+    "reason": "This is the only offered combination, and it should bring the gear rows together.",
+    "choice": 1,
+    "expectation": "I expect the shafts to fit into the case with their gear teeth meshing with the lower row.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two gear rows mesh and turn in opposite directions, showing how motion passes between them.",
+    "reaction": "The opposing rotation is easy to picture from the meshing teeth.",
+    "step": 8,
+    "reason": "This is the only offered combination; adding the reverse gear should complete more of the gearbox.",
+    "choice": 1,
+    "expectation": "I expect the small gear and pin to fit into the case, possibly providing a way to reverse rotation, though I am unsure how.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The reverse gear sits beside the two rows, and the chapter is complete. I still do not know how it reverses the output or how a gear is selected.",
+    "reaction": "The loose gears are intriguing, but the reverse gear's role remains unclear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Meshing the two rows made it clear that their teeth transfer motion and the rows turn in opposite directions.",
+        "steps": [
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Joining the input and output shafts showed their positions but did not explain how their motions connect.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The lower gears turn together around a stationary shaft, while the upper gears can spin around their shaft without turning it.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Adding the reverse gear had an apparent purpose from its label, but its placement did not show how it reverses motion.",
+        "steps": [
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would like to see how choosing a gear connects a loose wheel to the output shaft, since this chapter leaves that question open.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

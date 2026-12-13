@@ -1,0 +1,147 @@
+[
+  {
+    "step": 1,
+    "reason": "The toothed wheel looks suited to fitting on the camshaft, a first step toward keeping it in time with the crank.",
+    "choice": 1,
+    "expectation": "I expect the large sprocket to attach to the camshaft; I don't yet know how the timing will be set.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark plugs may help prepare the cylinder head, but I want to address the timing goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sprocket is now on the camshaft, ready to be combined with the crank assembly.",
+    "reaction": "The fitting was as expected; I’m curious how the two shafts will be synchronized.",
+    "step": 2,
+    "reason": "Combining the camshaft with the crank assembly should advance the timing goal.",
+    "choice": 1,
+    "expectation": "I expect the camshaft to be positioned alongside the crank, though the chain may still be needed to link their motion.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The plugs could prepare the head, but I want to continue assembling the timing mechanism."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The camshaft is positioned alongside the crank, but their motion is not yet linked.",
+    "reaction": "The placement makes sense; I’m curious how the wheels and chain set the timing.",
+    "step": 3,
+    "reason": "The small sprocket appears to fit the crank and should prepare it for the timing chain.",
+    "choice": 1,
+    "expectation": "I expect the small sprocket to attach to the crank, leaving the chain to connect it to the large wheel.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark plugs would prepare the head, but I want to continue with the timing mechanism."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both sprockets are in the same plane, with their marks facing each other; the chain can now link them.",
+    "reaction": "The matching marks suggest an alignment, though I don't yet know exactly how they set the timing.",
+    "step": 4,
+    "reason": "The timing chain should connect the two toothed wheels and advance the timing goal.",
+    "choice": 1,
+    "expectation": "I expect the chain to loop around both sprockets so the crank can turn the camshaft; it may still need tensioning.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark plugs would prepare the head, but I want to finish linking the shafts first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The chain links the wheels, and the smaller wheel turns twice for each turn of the larger one.",
+    "reaction": "The two-to-one motion is clear, though I don't yet know how it coordinates the valves with the strokes.",
+    "step": 5,
+    "reason": "The tensioner should hold the chain in place and finish preparing the timing link.",
+    "choice": 1,
+    "expectation": "I expect the curved shoe to press against the chain and keep it taut.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark plugs still need fitting, but I want to finish the chain assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shoe takes up slack in the chain, completing the timing goal and revealing the four-stroke goal.",
+    "reaction": "The tensioner's purpose is clear from the picture; I'm curious how the four strokes fit together.",
+    "step": 6,
+    "reason": "Fitting the spark plugs is the only offered combination and should help prepare the head.",
+    "choice": 1,
+    "expectation": "I expect the plugs to fit into the cylinder head; I don't yet know how the game will show their role in the strokes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plugs are fitted in the head, with their tips inside the chambers. The gasket is the next available part for preparing the head.",
+    "reaction": "The placement is clear, though the plugs' role in the strokes hasn't yet been shown.",
+    "step": 7,
+    "reason": "The gasket is the only offered combination and appears suited to joining the head to the block.",
+    "choice": 1,
+    "expectation": "I expect the gasket to fit against the head, aligning its large holes with the chambers; I assume it helps seal the joint.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gasket frames the chambers and seals gas at the joint, completing the head preparation goal.",
+    "reaction": "The picture and explanation confirm why the sheet has large holes.",
+    "step": 8,
+    "reason": "This is the only offered combination, and joining the head to the block should advance the four-stroke goal.",
+    "choice": 1,
+    "expectation": "I expect the head and gasket to fit onto the block, bringing the valves and plugs above the cylinders; I’m unsure whether this alone will show all four strokes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed engine connects the two-to-one shaft motion to four piston trips: filling, compression, the burning-gas push and exhaust.",
+    "reaction": "The cutaway brings the separate parts together, though the flash's connection to the spark plug is implied rather than explained.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Joining the head to the block was most worthwhile: the resulting sequence shows what the four strokes accomplish and relates them to the crank and cam turns.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Placing the camshaft in the block felt mostly preparatory; it showed where the shaft sits but not yet how it controls the valves.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The smaller wheel turns twice per large-wheel turn; the completed engine then relates those two crank turns to one cam turn over four strokes.",
+        "steps": [
+          4,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, but I relied on the timing-chain label and matching marks to infer their purpose; the exact role of the marks wasn't explained.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I'd be curious to see how the engine's motion reaches the wheels, though several assembly steps were predictable from the offered combinations.",
+        "steps": [
+          2,
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

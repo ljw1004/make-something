@@ -1,0 +1,99 @@
+[
+  {
+    "step": 1,
+    "reason": "Only option. Fit the backing shell before the wheels.",
+    "choice": 1,
+    "expectation": "The shell spans the engine and gearbox.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture a wheel on each shaft.",
+    "reaction": "The open shell makes the layout clear.",
+    "step": 2,
+    "reason": "Start with the part explicitly called a sprocket.",
+    "choice": 1,
+    "expectation": "The small wheel fits the engine shaft.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The clutch drum had teeth so it might be the other sprocket."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "That leaves the wide end for the clutch.",
+    "reaction": "I like how the sizes match the chain loop.",
+    "step": 3,
+    "reason": "Only fitting offered and the clutch is named as missing.",
+    "choice": 1,
+    "expectation": "The clutch drum serves as the large sprocket on the gearbox shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The goal confirms the clutch supplies the second toothed wheel.",
+    "reaction": "Satisfying to account for the missing sprocket.",
+    "step": 4,
+    "reason": "The only move links the wheels so one can pull the other around.",
+    "choice": 1,
+    "expectation": "The smaller engine wheel drives the larger clutch wheel more slowly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "That confirms the chain reduces speed before the gearbox.",
+    "reaction": "Good payoff, though I still do not know what duplex means.",
+    "step": 5,
+    "reason": "Only move left. The magnet and coils suggest using rotation to generate electricity.",
+    "choice": 1,
+    "expectation": "Maybe the alternator spins on the faster shaft. I am unsure why the drive needs it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the alternator sits but still cannot say what it powers.",
+    "reaction": "The ending felt abrupt after the moving chain.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the chain let me predict the speed difference from wheel sizes and see it confirmed.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Power unit was already the result before the goal was complete. Seeing the same name again made the finish hard to anticipate.",
+        "steps": [
+          1,
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The clutch drum itself supplied the second sprocket. I had only seen one part named sprocket.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The alternator was the only move. Its position makes sense, but why it completes this goal is unclear. Duplex also went unexplained.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. Now that I can follow rotation to the clutch, I want to see how it reaches the back wheel through the gearbox.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

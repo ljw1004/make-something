@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The exhaust branches have two outlets, matching the two tubes of the downpipe.",
+    "choice": {
+      "combine": "Twin exhaust downpipe",
+      "with": "Exhaust branches"
+    },
+    "expectation": "The downpipe should connect to the branches to begin the exhaust path.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The downpipe joins the branches and becomes one tube, so the exhaust can continue toward the silencers.",
+    "reaction": "The two-to-one connection is clear from the picture.",
+    "step": 2,
+    "reason": "The front and rear silencers appear to be successive sections of the exhaust pipe.",
+    "choice": {
+      "combine": "Front silencer and pipe",
+      "with": "Rear silencer"
+    },
+    "expectation": "The two silencer sections should join into a longer exhaust ending at the tailpipe.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two silencers now form one continuous pipe section, ready to join the downpipe.",
+    "reaction": "The exhaust path is taking shape as expected.",
+    "step": 3,
+    "reason": "The branches and downpipe should connect to the silencer section to complete the exhaust.",
+    "choice": {
+      "combine": "Branches with downpipe",
+      "with": "Two exhaust silencers"
+    },
+    "expectation": "The joined sections should run from the exhaust branches to the tailpipe.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The complete exhaust meets the first goal; it will eventually need fitting to the engine alongside the intake and spark leads.",
+    "reaction": "The continuous path from branches to tailpipe is clear.",
+    "step": 4,
+    "reason": "The cable should connect the accelerator pedal to the carburettors' air valves.",
+    "choice": {
+      "combine": "Accelerator pedal",
+      "with": "Accelerator cable"
+    },
+    "expectation": "The cable will attach to the pedal, ready to operate the air valves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pedal now has a pull cable that can be connected to the carburettors.",
+    "reaction": "The hooked wire makes the pedal connection clear.",
+    "step": 5,
+    "reason": "The twin carburettors have a linkage joining their throttle discs, making them the likely cable connection.",
+    "choice": {
+      "combine": "Pedal with pull cable",
+      "with": "Twin carburettors with fuel"
+    },
+    "expectation": "The pedal cable will connect to the linkage and operate both air valves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pedal cable now moves both air-valve plates together, completing the accelerator goal.",
+    "reaction": "The shared linkage makes the connection easy to follow.",
+    "step": 6,
+    "reason": "The rear drive assembly includes the engine, so the pedal-linked carburettors should fit to it.",
+    "choice": {
+      "combine": "Pedal-linked carburettors",
+      "with": "Rear drive on wheels"
+    },
+    "expectation": "The carburettors and their pedal linkage will attach to the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The carburettors are now attached to the engine, leaving the ignition and exhaust to fit.",
+    "reaction": "The intake placement is clear from the picture.",
+    "step": 7,
+    "reason": "The ignition assembly supplies the four spark plugs on the engine.",
+    "choice": {
+      "combine": "Ignition for four cylinders",
+      "with": "Engine with fuel intake"
+    },
+    "expectation": "The ignition and its plug leads will connect to the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The ignition leads now connect the distributor to the four plugs; the exhaust remains to be fitted.",
+    "reaction": "The four separate leads make the connection clear.",
+    "step": 8,
+    "reason": "The complete exhaust branches should attach to the engine to carry away the used gases.",
+    "choice": {
+      "combine": "Complete exhaust pipe",
+      "with": "Engine with spark leads"
+    },
+    "expectation": "The exhaust will attach to the engine, completing the intake, ignition and exhaust installation.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The exhaust is now fitted, completing the path from the engine past the rear axle and completing the chapter. I can trace fresh mixture into the engine and used gases out through the exhaust.",
+    "reaction": "Seeing the separate assemblies come together made the overall path clearer.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the pedal cable to the carburettors showed how one pedal moves both air-valve plates together; I can now predict that they open together when the pedal dips.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Joining the two silencer sections was straightforward but did not explain what the silencers do; I mainly followed their names and pipe shapes.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The two exhaust pipes from the branches merge into one tube before reaching the silencers; that layout became clear only after fitting them.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, though I relied on the front and rear silencer labels to choose their order rather than understanding their internal workings.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would choose to continue: connecting the pedal to both air valves and tracing the exhaust made the separate parts easier to understand as a system.",
+        "steps": [
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

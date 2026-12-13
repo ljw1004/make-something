@@ -1,0 +1,94 @@
+[
+  {
+    "step": 1,
+    "reason": "Only option. The crank gear should give the cam wheels teeth to engage.",
+    "choice": 1,
+    "expectation": "A small gear turns with the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gear sits at the crank centre as expected.",
+    "reaction": "Curious whether the dots show how to line up the teeth.",
+    "step": 2,
+    "reason": "Exhaust is the only cam offered and gets me halfway to the goal.",
+    "choice": 1,
+    "expectation": "A larger exhaust wheel meshes with the small gear, perhaps using a dot for alignment.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I assume pinion means the small crank gear. The larger wheel would turn slower.",
+    "reaction": "The size difference makes sense, though I missed any sign of the dots.",
+    "step": 3,
+    "reason": "Only move and it fills the named gap.",
+    "choice": 1,
+    "expectation": "The inlet wheel touches the other side of the small gear and completes the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now think the inlet wheel touches the exhaust wheel directly. One cam turn matches the two crank turns per piston push.",
+    "reaction": "The opposite directions made me rethink the layout.",
+    "step": 4,
+    "reason": "Only move. The sliding foot might ride the raised part of a wheel.",
+    "choice": 1,
+    "expectation": "The turning cams lift rods toward the head.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rods run outside the cylinder, but I still have to guess what lifts them.",
+    "reaction": "I wanted to see the sliding foot move.",
+    "step": 5,
+    "reason": "Only move. The rocker arms in the head look like levers the rods could push.",
+    "choice": 1,
+    "expectation": "The rods tip the arms to open the valves at different times, completing the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The same upward piston motion can do two different jobs. I infer it pushes gas out or squeezes it inside.",
+    "reaction": "Seeing the two rises side by side made the half speed matter.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the head tied the gear ratio to something I could picture, two piston rises with different valve positions.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The rods appeared beside the barrel just when I wanted to see how a turning wheel lifts a rod. I still cannot explain how the follower meets the lobe.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "I expected both cams to touch the crank gear. Opposite rotation suggested the cams drive each other instead.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Every move was prescribed. Exhaust first made more sense in hindsight, but I still cannot explain the dots or how the valves get timed. I guessed pinion meant crank gear.",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. The two different rises made me want to see what goes into the cylinder and what gives the piston its push. I would like an actual choice along the way.",
+        "steps": [
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

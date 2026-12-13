@@ -1,0 +1,149 @@
+[
+  {
+    "step": 1,
+    "reason": "The hoop fits the grooves around the piston.",
+    "choice": {
+      "combine": "Piston ring",
+      "with": "Piston"
+    },
+    "expectation": "The ring should sit in a groove.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "One action filled all three grooves. I still do not know what the rings do.",
+    "reaction": "Surprised to see three bands from one hoop.",
+    "step": 2,
+    "reason": "The goal names this pair and the disc has an off-centre hole.",
+    "choice": {
+      "combine": "Crankpin",
+      "with": "Flywheel"
+    },
+    "expectation": "The pin will travel in a circle when the wheel turns.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture the crank as the wheel with its projecting pin.",
+    "reaction": "The name makes more sense now.",
+    "step": 3,
+    "reason": "The bare large eye could take the bronze sleeve to match the lined small eye.",
+    "choice": {
+      "combine": "Floating bush",
+      "with": "Connecting rod"
+    },
+    "expectation": "The sleeve should line the large hole ready for the crankpin.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Piston pivot pin",
+          "with": "Connecting rod"
+        },
+        "reason": "The picture explicitly matches their diameters."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the bush fits but cannot explain what floats.",
+    "reaction": "Satisfying to spot the bronze clue.",
+    "step": 4,
+    "reason": "The pivot pin matches the small eye.",
+    "choice": {
+      "combine": "Piston pivot pin",
+      "with": "Connecting rod"
+    },
+    "expectation": "The pin should pass through the small eye so the rod can swing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I may need to align the rod with the piston before inserting the pin.",
+    "reaction": "Confusing after such an explicit fit clue.",
+    "step": 5,
+    "reason": "The piston says it is ready for the rod.",
+    "choice": {
+      "combine": "Piston ready for its rod",
+      "with": "Connecting rod"
+    },
+    "expectation": "The small eye should line up with the piston hole.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Connecting rod",
+          "with": "Crank"
+        },
+        "reason": "The large eye is also ready for its pin."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I see the pin needs to pass through both parts together.",
+    "reaction": "Seeing the eye through the hole cleared up the order.",
+    "step": 6,
+    "reason": "The holes are aligned now.",
+    "choice": {
+      "combine": "Piston pivot pin",
+      "with": "Unpinned piston and rod"
+    },
+    "expectation": "The pin should hold them together while allowing the rod to pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Only the free large eye remains to connect.",
+    "reaction": "The flush fit was satisfying.",
+    "step": 7,
+    "reason": "The free eye fits over the projecting crankpin. These are the last two pieces.",
+    "choice": {
+      "combine": "Piston and rod",
+      "with": "Crank"
+    },
+    "expectation": "Pushing the piston should turn the wheel through the rod and offset pin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the big end moving in a circle while the piston moves straight up and down. I still cannot explain why it gets one push every two turns.",
+    "reaction": "I liked seeing both motions described together.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Matching the bronze sleeve to the bare eye was a puzzle I could solve without knowing the word bush. The final motion showed where that eye travels.",
+        "steps": [
+          3,
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The ring went on easily but I learned nothing about what the rings do.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "One hoop filled all three grooves.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "The matching pin initially did nothing. Seeing the rod through the piston hole made the order understandable. I still cannot tell what makes the bush floating.",
+        "steps": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. Now that I can picture the crank turning, I want to find out what keeps it going between pushes and how it drives the back wheel.",
+        "steps": [
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

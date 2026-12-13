@@ -1,0 +1,148 @@
+[
+  {
+    "step": 1,
+    "reason": "The flat spiral spring appears designed to fit the needle's shaft and return it.",
+    "choice": {
+      "combine": "Needle return spring",
+      "with": "Metal cup and needle"
+    },
+    "expectation": "The spring will attach to the needle assembly so it can return toward zero.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring is fitted around the pointer shaft; the magnet is still needed for the speed needle goal.",
+    "reaction": "The pictured spring placement matches what I expected.",
+    "step": 2,
+    "reason": "The remaining goal calls for a magnet with the needle assembly, so these are the natural next pair.",
+    "choice": {
+      "combine": "Speedometer magnet",
+      "with": "Cup with hairspring"
+    },
+    "expectation": "The magnet will join the cup and needle assembly while remaining on its separate spindle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The magnet sits inside the cup without touching it, completing the needle assembly; how it moves the needle is not yet explained.",
+    "reaction": "I’m curious how the separate magnet drives the pointer.",
+    "step": 3,
+    "reason": "The mileage goal explicitly calls for gearing the number wheels together, so the carry gears are the clearest match.",
+    "choice": {
+      "combine": "Mileage carry gears",
+      "with": "Mileage number wheels"
+    },
+    "expectation": "The small gears will link the number wheels so one can advance another.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The carry gears now sit between adjacent number wheels; the mileage goal is not yet marked complete.",
+    "reaction": "Their placement makes the connection between neighbouring wheels clearer.",
+    "step": 4,
+    "reason": "The reduction gears are the remaining mileage-specific parts and appear to drive the linked wheels.",
+    "choice": {
+      "combine": "Mileage reduction gears",
+      "with": "Interlinked number wheels"
+    },
+    "expectation": "The reduction gears will connect to the number wheels and complete their gearing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The reduction gears complete the mileage counter; their off-centre peg and lever step it forward.",
+    "reaction": "The stepping motion makes the counter easier to picture.",
+    "step": 5,
+    "reason": "The drive shaft seems likely to turn the magnet inside the needle cup, connecting the speed reading to the cable.",
+    "choice": {
+      "combine": "Speedometer drive shaft",
+      "with": "Magnet inside needle cup"
+    },
+    "expectation": "The shaft will attach to the magnet so it can spin inside the cup.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft connects to the mileage counter instead, with its spiral ridge driving the gear and lever; my proposed magnet connection was wrong.",
+    "reaction": "I was surprised the compatibility feedback automatically made the other connection.",
+    "step": 6,
+    "reason": "The dial and case should house the needle mechanism, with the pointer fitting through the dial.",
+    "choice": {
+      "combine": "Magnet inside needle cup",
+      "with": "Speedometer dial and case"
+    },
+    "expectation": "The cup and needle assembly will fit into the speedometer case behind the dial.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The needle assembly joins the mileage mechanism before either goes into the case; the picture does not yet explain how the magnet moves the needle.",
+    "reaction": "I was surprised by another automatic connection, though the combined arrangement is clearer.",
+    "step": 7,
+    "reason": "The assembled speed and mileage works now appear ready to fit behind the dial and into the case.",
+    "choice": {
+      "combine": "Speed and mileage works",
+      "with": "Speedometer dial and case"
+    },
+    "expectation": "The works will fit into the case, with the needle and number wheels visible on the dial.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The needle and mileage wheels are now visible on the dial; the cable remains to be connected.",
+    "reaction": "The finished dial brings the two readings together clearly.",
+    "step": 8,
+    "reason": "The remaining goal is to connect the spinning cable, and its square tip matches the drive shaft socket.",
+    "choice": {
+      "combine": "Speedometer cable",
+      "with": "Speedometer"
+    },
+    "expectation": "The cable will connect to the speedometer drive so it can operate both readings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable completes both readings, and the explanation clarifies that the spinning magnet tugs the cup without touching it while the spring balances the pull.",
+    "reaction": "That non-contact connection resolved my main question, although how the magnet produces the tug remains unexplained.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the cable brought the two readings together and explained why the speed needle can settle and return to zero while the mileage stays put.",
+        "steps": [
+          1,
+          2,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The two incorrect assembly-order guesses were less rewarding: the feedback made the only available connections automatically, but did not explain why the proposed order was impossible.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the magnet sits clear of the cup yet can tug it around; I can now describe the spring balancing that pull, but not the physical cause of the pull.",
+        "steps": [
+          2,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Joining the needle assembly to the mileage mechanism before fitting the case felt like an unexplained assembly-order requirement. I relied on compatibility feedback rather than understanding why.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter: the counter's stepping lever and the eventual explanation of the needle made me curious about other everyday mechanisms, despite the opaque assembly order.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,49 @@
+# Rings and oblique-split rod cap for the existing piston-joint.sculta meshes.
+units("mm")
+
+def ring_steel(part) = part | smooth(38) | mat("piston_ring_steel",color=(0.22,0.26,0.30),metallic=0.91,roughness=0.28)
+def rod_steel(part) = part | smooth(40) | mat("machined_cap_steel",color=(0.63,0.65,0.66),metallic=0.72,roughness=0.46)
+def shell_metal(part) = part | smooth(35) | mat("bearing_alloy",color=(0.59,0.58,0.51),metallic=0.81,roughness=0.28)
+
+# The radial gaps through all four rings stay open.
+def compression_ring(clearance) = revolve([(37.0+clearance,53.01),(40.35+clearance,53.01),
+  (40.62+clearance,53.32),(40.62+clearance,54.65),(40.39+clearance,54.94),
+  (37.0+clearance,54.94),(37.0+clearance,53.01)],segs=128)
+_second_ring = revolve([(37.02,46.18),(40.09,46.18),(40.62,46.34),(40.62,47.08),
+  (40.44,48.20),(37.02,48.20),(37.02,46.18)],segs=128)
+end_gap_top = ring_steel(compression_ring(0) | cut(box(1.48,17,10,at=(0,-39,54))))
+end_gap_second = ring_steel(_second_ring | cut(box(1.63,17,10,at=(0,-39,47.2))))
+# The loose ring springs open before the cylinder bore narrows the gap.
+loose_compression_ring = ring_steel(compression_ring(0.66) | cut(box(5.6,17,10,at=(0,-39,54))))
+
+# The two narrow wiping rails are supported by a slotted centre web.
+_oil_blank = revolve([(36.96,37.63),(40.24,37.63),(40.62,37.86),(40.62,38.37),
+  (39.63,38.49),(39.63,40.53),(40.62,40.65),(40.62,41.14),
+  (40.25,41.31),(36.96,41.31),(36.96,37.63)],segs=128)
+_drain = box(8,4.7,1.56,at=(39,0,39.51))
+_drains = _drain | radial(24,r=0,axis=z)
+oil_ring = ring_steel(_oil_blank | cut(_drains) | cut(box(1.95,14,7,at=(0,-40,39.5))))
+
+# The cap mates with the rod's 15-degree split. Here (0,0,0) is the big eye.
+_eye_blank = revolve([(0,-12.6),(30.7,-12.6),(32.5,-11.15),(33.4,-8.9),
+  (33.7,0),(33.4,8.9),(32.5,11.15),(30.7,12.6),(0,12.6)],segs=112)
+  | rot(90,0,0)
+_cap_lug = revolve([(0,-11.75),(5.8,-11.75),(7.4,-10.6),(8.4,-8.8),
+  (8.9,-4.4),(7.7,0.1),(0,0.1)],segs=64)
+_big_bore = revolve([(0,-20),(24.9,-20),(24.9,-12.6),(24.15,-11.8),
+  (24.15,11.8),(24.9,12.6),(24.9,20),(0,20)],segs=112) | rot(90,0,0)
+_bolt_holes = cyl(4.45,29,segs=48,at=(-32,0,0)) | add(cyl(4.45,29,segs=48,at=(32,0,0)))
+_cap = _eye_blank | add(_cap_lug,at=(-32,0,0)) | add(_cap_lug,at=(32,0,0))
+  | cut(box(118,51,85,at=(0,0,42.5))) | cut(_big_bore) | cut(_bolt_holes)
+rod_cap = rod_steel(_cap | rot(0,-15,0))
+
+# The shells split on the cap face and embrace the polished rod journal.
+_rod_shell = revolve([(22.0,-11.82),(23.63,-11.82),(24.02,-11.42),(24.02,11.42),
+  (23.63,11.82),(22.0,11.82),(21.9,11.4),(21.9,-11.4),(22.0,-11.82)],segs=96)
+  | rot(90,0,0)
+rod_upper_shell = shell_metal(_rod_shell | cut(box(56,32,38,at=(0,0,-19.04))) | rot(0,-15,0))
+rod_lower_shell = shell_metal(_rod_shell | cut(box(56,32,38,at=(0,0,19.04))) | rot(0,-15,0))
+
+_cap_screw = cyl(6.25,4.25,segs=6,at=(32,0,-13.85))
+  | add(cyl(6.2,1.6,segs=48,at=(32,0,-11.48))) | add(cyl(4.15,18.5,segs=48,at=(32,0,-3.8)))
+rod_fasteners = rod_steel(_cap_screw | add(_cap_screw | mirror(x)) | rot(0,-15,0))

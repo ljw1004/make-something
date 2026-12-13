@@ -1,7 +1,7 @@
 import type {Ref, Story} from '../story/types.ts';
 import type {Action, State} from '../engine/types.ts';
-import {activeHotspots, background, chapterNeeds, indexStory} from '../engine/analysis.ts';
-import {availableTokens, chapterComplete, legalActions, recipeFor} from '../engine/game.ts';
+import {activeHotspots, background, chapterArrival, chapterNeeds, indexStory} from '../engine/analysis.ts';
+import {availableTokens, legalActions, recipeFor} from '../engine/game.ts';
 import {hotspotIconVariants, hotspotPresentation, itemPresentation} from '../engine/presentation.ts';
 import {markdown} from './markdown.ts';
 import {hotspotDefinition, isFixed, presentHotspots} from '../engine/fixed-items.ts';
@@ -53,7 +53,7 @@ export function lookaheadArtwork(story: Story, state: State, started: boolean): 
   if (!started) return currentArtwork(story, state);
   const paths = legalActions(story, state).flatMap(action => resultArtwork(story, state, action));
   let chapter = state.chapter + 1;
-  while (chapter < story.chapters.length && story.chapters[chapter].goals.length && chapterComplete(story, state, chapter)) chapter++;
+  while (chapter < story.chapters.length && chapterArrival(story, state, chapter) === 'skip') chapter++;
   if (chapter < story.chapters.length) {
     const primitives = indexStory(story).primitives;
     const arriving = {...state, chapter, tokens: {...state.tokens}};

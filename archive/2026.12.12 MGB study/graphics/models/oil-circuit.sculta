@@ -1,0 +1,67 @@
+# This set uses the installed pose. The gallery is sectioned along its length
+# to expose amber oil and the branches toward the main bearings.
+units("mm")
+
+def steel(part) = part | smooth(32)
+  | mat("brazed oil pipe steel",color=(0.42,0.44,0.41),metallic=0.72,roughness=0.46)
+def amber(part) = part | smooth(35)
+  | mat("warm oil",color=(0.79,0.40,0.07),metallic=0.33,roughness=0.3)
+def rubber(part) = part | smooth(42)
+  | mat("woven oil hose",color=(0.11,0.13,0.12),metallic=0.07,roughness=0.77)
+
+filter_canister = revolve([(0,-206),(18,-206),(27,-203),(31,-199),
+  (32,-193),(32,-121),(33,-120),(33,-115),(30,-113),(0,-113)],segs=96)
+  | move(108,-139,0)
+  | smooth(35)
+  | mat("filter green enamel",color=(0.25,0.33,0.26),metallic=0.42,roughness=0.38)
+
+filter_head = steel((box(79,77,15,at=(108,-133,-106)) | bevel(outer_rim,5,segs=3))
+  | add(cyl(12,16,segs=12,z0=-96,at=(92,-146,0)))
+  | add(box(40,29,16,at=(108,-90,-106))))
+
+def cooler_tank(y) = steel((box(40,18,51,at=(451,y,-334)) | bevel(outer_rim,3,segs=2))
+  | add(cyl(8,12,z0=-311,segs=12,at=(450,y,0))))
+cooler_left = cooler_tank(-99)
+cooler_right = cooler_tank(99)
+
+cooler_plate = box(35,190,2,at=(451,0,-356))
+  | bevel(vertical,1,segs=2)
+  | mat("drawn cooler aluminium",color=(0.57,0.58,0.53),metallic=0.66,roughness=0.47)
+cooler_flat_tube = box(23,192,4.5,at=(451,0,-352))
+  | bevel(vertical,1.2,segs=2)
+  | mat("cooler pass aluminium",color=(0.43,0.45,0.43),metallic=0.61,roughness=0.47)
+
+cooler_to_filter = rubber(tube(bezier([(92,-146,-80),(92,-169,-30),(188,-204,-44),
+  (288,-198,-127),(421,-154,-172),(450,-102,-247),(450,-99,-299)],segs=50),r=5.8))
+# Unfiltered oil leaves the rear of the block. The longer hose passes
+# under the fan and then around the outside of the filter canister.
+block_to_cooler = rubber(tube(bezier([(450,99,-299),(450,99,-252),(384,83,-269),
+  (355,-74,-294),(293,-192,-273),(143,-218,-211),(-48,-215,-162),
+  (-182,-157,-151),(-182,-93,-151)],segs=72),r=5.8))
+rear_union = steel(cyl(12,29,segs=6,z0=0) | rot(-90,0,0) | move(-182,-98,-151))
+pump_passage = amber(tube([(-155,-5,-289),(-155,-52,-265),(-182,-63,-176),
+  (-182,-73,-151),(-182,-93,-151)],r=3.9))
+filter_return = amber(tube([(108,-139,-116),(108,-134,-106),(108,-82,-106),
+  (108,-58,-157),(108,-17,-194)],r=3.9))
+
+def gallery_shell(part) = part | smooth(30)
+  | mat("open gallery iron",color=(0.37,0.36,0.32),metallic=0.65,roughness=0.52)
+
+sectioned_gallery = gallery_shell(pipe(7.8,4.9,395,segs=64,z0=-199)
+  | rot(0,90,0) | move(0,-17,-194)
+  | cut(box(404,12,22,at=(0,-23,-194))))
+
+gallery_oil = amber(cyl(3.9,395,segs=48,z0=-199) | rot(0,90,0) | move(0,-17,-194))
+
+def branch_path(x) = [(x,-17,-194),(x,-14,-204),(x,-7,-213),(x,0,-225)]
+gallery_branch = amber(tube(branch_path(0),r=2.2))
+
+# The 26.28 mm crank journal and 26.4 mm liner clearance are illustrative.
+# Expose a short widened annulus beside the bearing's cut edge.
+bearing_oil = amber(pipe(27.1,26.28,4,segs=96,z0=-2) | rot(0,90,0)
+  | move(0,0,-251))
+
+pickup_oil = amber(tube([(-136,-77,-371),(-136,-77,-354),(-138,-78,-346),
+  (-143,-79,-339),(-147,-80,-332),(-151,-80,-323),(-154,-80,-313),
+  (-155,-79,-303),(-155,-74,-296),(-155,-68,-291),(-155,-60,-289),
+  (-155,-51,-289)],r=2.8))

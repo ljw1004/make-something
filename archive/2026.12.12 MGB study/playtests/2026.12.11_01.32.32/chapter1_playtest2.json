@@ -1,0 +1,137 @@
+[
+  {
+    "step": 1,
+    "reason": "The thin hoops seem to fit the grooves around the piston, matching the first goal.",
+    "choice": 1,
+    "expectation": "I expect the sealing rings to fit around the piston; I don't yet know whether the separate oil ring is also needed.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The curved bearings seem suited to the block's saddles, but I chose to start with the piston."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sealing rings fit the upper grooves, leaving a wider groove that may take the oil ring.",
+    "reaction": "The visible empty groove makes the next fitting clear.",
+    "step": 2,
+    "reason": "The wider oil ring appears to match the remaining groove and should complete the piston rings.",
+    "choice": 1,
+    "expectation": "I expect the oil ring to fit in the lower groove, though its drain slots' purpose isn't yet clear.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The bearings also address a goal, but I want to finish the piston first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rings have distinct jobs: the upper rings keep hot gas above the piston, while the slotted ring wipes excess oil from the cylinder wall.",
+    "reaction": "That explanation makes the two ring shapes more meaningful.",
+    "step": 3,
+    "reason": "The connecting rod looks like a way to link the piston to the crank and pursue the new goal.",
+    "choice": 2,
+    "expectation": "I expect the rod to attach to the piston, perhaps using the pivot pin, though I don't yet know how the attachment works.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The bearings address the other goal, but I want to follow the piston-to-crank connection first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod's small eye lines up with the holes in the piston, suggesting the pin can join them.",
+    "reaction": "The daylight through the aligned holes makes the next step clear.",
+    "step": 4,
+    "reason": "The pivot pin appears to fit through the aligned holes and secure the rod to the piston.",
+    "choice": 2,
+    "expectation": "I expect the pin to connect the rod and piston while allowing the joint to pivot.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The bearings still need fitting, but I want to finish the piston-to-rod joint first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pin joins the rod to the piston while letting the rod swing, as expected.",
+    "reaction": "Seeing the joint swing makes its purpose clear.",
+    "step": 5,
+    "reason": "The bearings are the only offered combination and address the remaining bearing goal.",
+    "choice": 1,
+    "expectation": "I expect the smooth linings and caps to fit the block's curved saddles, preparing them to support the crankshaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The smooth linings sit in both the block's curved seats and the matching caps, ready to cradle the crankshaft.",
+    "reaction": "The paired half-linings make the bearing arrangement easier to picture.",
+    "step": 6,
+    "reason": "The crankshaft is the only offered combination and should fit into the lined bearings.",
+    "choice": 1,
+    "expectation": "I expect the shaft to be supported by the lined seats and caps while remaining free to turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The caps support the crankshaft along its center line, leaving the offset pins exposed for a possible rod connection.",
+    "reaction": "The offset pins make me curious how the piston's straight motion will turn the shaft.",
+    "step": 7,
+    "reason": "This is the only offered combination and should connect the piston and rod to the crankshaft.",
+    "choice": 1,
+    "expectation": "I expect the rod's open end to meet an offset pin, though the separate rod cap may still be needed to secure it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod cups one side of an offset crank pin, leaving the other side open for the cap.",
+    "reaction": "The exposed pin makes the cap's likely role clear.",
+    "step": 8,
+    "reason": "The cap is the only offered combination and should secure the rod around the pin.",
+    "choice": 1,
+    "expectation": "I expect the cap to close around the pin while allowing the joint to move, connecting the piston's motion to the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed assembly shows how the swinging rod links the piston's straight movement to the offset pin's circular path, turning the crank.",
+    "reaction": "The cutaway makes the motion easier to picture and brings the separate fittings together.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the rod around the crank pin was most worthwhile: the resulting cutaway explains how straight piston motion connects to rotation.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the bearings and then the crank was clear but less engaging because each was the only offered combination.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The rings have different jobs: the upper rings keep hot gas above the piston, while the slotted ring wipes excess oil from the cylinder wall.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt particularly arbitrary. The available-option labels guided me, though, so I didn't independently discover which parts were compatible.",
+        "steps": []
+      },
+      "continue": {
+        "text": "Yes. The final motion explanation made me curious to see how the turning shaft ultimately drives a wheel.",
+        "steps": [
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

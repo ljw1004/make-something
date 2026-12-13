@@ -1,0 +1,142 @@
+[
+  {
+    "step": 1,
+    "reason": "The small gears look as though their centre holes fit over the carrier’s pegs, starting the nested gear assembly.",
+    "choice": 1,
+    "expectation": "I expect the planet gears to sit on the carrier and turn around its pegs; how they slow the engine is not yet clear.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The brake ring and housing also address a goal, but I want to see the gear arrangement first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The planet gears sit on the carrier pegs, leaving a central space for the sun gear.",
+    "reaction": "The remaining space makes the next fitting easy to picture.",
+    "step": 2,
+    "reason": "The sun gear appears sized to fill the centre and mesh with the surrounding planet gears.",
+    "choice": 1,
+    "expectation": "I expect the sun gear to sit in the middle with its teeth touching the planet gears.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The brake ring also advances a goal, but I want to finish the gear arrangement first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sun gear fills the centre and meshes with the planet gears, leaving the outer ring to complete the arrangement.",
+    "reaction": "The nested gears are easy to picture, though their effect on speed is still unclear.",
+    "step": 3,
+    "reason": "The outer ring's inward-facing teeth appear designed to mesh with the planets around the outside.",
+    "choice": 1,
+    "expectation": "I expect the ring to surround and engage the planet gears; I don't yet know how the assembly changes speed.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The brake ring advances the other goal, but I want to complete the nested gears first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer ring meshes with the planet gears, completing the nested arrangement; the goal now is to fit it behind the gearbox.",
+    "reaction": "The inward-facing teeth make the fit clear, but the speed change remains unexplained.",
+    "step": 4,
+    "reason": "The brake ring and housing address the remaining goal of providing a surface for the cone to grip.",
+    "choice": 1,
+    "expectation": "I expect the brake ring to fit inside the housing, leaving its sloping surface accessible to the cone.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cone can also be added to the gears, but I want to prepare its gripping surface first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake ring lines the housing opening and provides the cone's gripping surface.",
+    "reaction": "The matching sloped surfaces are easy to picture, though their effect on the gears remains unclear.",
+    "step": 5,
+    "reason": "This is the only offered combination, and it brings the cone together with the gear assembly.",
+    "choice": 1,
+    "expectation": "I expect the cone to attach to the nested gears; I don't yet know how it controls their motion.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone sits on the central gear's hub, positioning its lined faces to meet the brake ring.",
+    "reaction": "I can picture the fit, but not yet how gripping changes the speed.",
+    "step": 6,
+    "reason": "The only offered combination puts the gear assembly into the housing with its matching brake surface.",
+    "choice": 1,
+    "expectation": "I expect the cone and brake ring to line up inside the housing; their effect on the gears is still uncertain.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone and fixed ring now face each other inside the housing, ready to grip.",
+    "reaction": "The arrangement is clear, but how it changes speed remains uncertain.",
+    "step": 7,
+    "reason": "This is the only offered combination; the pistons and switch valve may provide a way to move the cone.",
+    "choice": 1,
+    "expectation": "I expect the pistons and valve to attach to the housing and control the cone, though I don't know exactly how.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil-driven pistons pull the cone against the fixed ring, stopping the centre gear while the outer gears keep turning. I still can't predict the resulting speed change.",
+    "reaction": "The brake's role is clearer, although the gearing's speed effect remains puzzling.",
+    "step": 8,
+    "reason": "The only offered combination fits the working overdrive behind the gearbox, as the goal requests.",
+    "choice": 1,
+    "expectation": "I expect the overdrive to attach to the gearbox and perhaps show how it allows slower engine speed while cruising.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Holding the centre gear still lets the planet gears push the outer ring ahead, so the output turns faster and the same road speed needs fewer engine turns.",
+    "reaction": "The input and output marks finally made the purpose of the nested gears clearer.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the overdrive to the gearbox was most worthwhile: the moving marks and explanation connected the gear arrangement to fewer engine turns at the same road speed.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Putting the cone and housing together was a fairly predictable fitting; their speed-changing role remained unclear at that point.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The pistons use the cone like a brake to stop the centre gear while the outer gears continue turning. I had not expected braking a gear to help produce a faster output.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt entirely arbitrary, but I relied on the offered combination and the cone's label when attaching it to the gears; its purpose was not yet explained.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. The final explanation made the mechanism more understandable, and I would be curious to see another car relationship built up this way, though some intermediate fittings were predictable.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The return spring appears to fit the needle's shaft, directly addressing the first goal.",
+    "choice": {
+      "combine": "Needle return spring",
+      "with": "Metal cup and needle"
+    },
+    "expectation": "The spring will attach to the needle assembly so the pointer can return.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring is now on the pointer shaft; the magnet is still needed for the goal.",
+    "reaction": "The pictured spring placement makes sense.",
+    "step": 2,
+    "reason": "The goal explicitly pairs the magnet with the spring-equipped needle assembly.",
+    "choice": {
+      "combine": "Speedometer magnet",
+      "with": "Cup with hairspring"
+    },
+    "expectation": "The magnet will join the cup and needle assembly, though I don't yet know how it moves the needle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The magnet sits inside the cup without touching it; how it moves the needle remains unclear. The cable is now a goal.",
+    "reaction": "I'm curious how the separated parts interact.",
+    "step": 3,
+    "reason": "The mileage goal directly suggests joining the carry gears to the numbered wheels.",
+    "choice": {
+      "combine": "Mileage carry gears",
+      "with": "Mileage number wheels"
+    },
+    "expectation": "The small gears will link the number wheels so their digits can carry over.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The carry gears now sit between adjacent number wheels, linking them; the reduction gears are still available.",
+    "reaction": "Their placement makes the connection between neighbouring wheels clearer.",
+    "step": 4,
+    "reason": "The mileage reduction gears look like the next part of the number-wheel mechanism.",
+    "choice": {
+      "combine": "Mileage reduction gears",
+      "with": "Interlinked number wheels"
+    },
+    "expectation": "The reduction gears will connect to the number wheels and slow their movement relative to the drive.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The reduction mechanism steps the mileage counter forward slowly, completing that goal. The spinning cable still needs connecting.",
+    "reaction": "The off-centre peg and rocking lever make the stepping motion clearer.",
+    "step": 5,
+    "reason": "The magnet has a separate spindle, so the drive shaft looks like a plausible way to turn it.",
+    "choice": {
+      "combine": "Speedometer drive shaft",
+      "with": "Magnet inside needle cup"
+    },
+    "expectation": "The shaft will connect to the magnet spindle so the cable can eventually turn it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft drives the mileage counter rather than attaching directly to the magnet; its square socket can receive the cable.",
+    "reaction": "I was surprised by the automatic combination, but the picture clarifies the shaft's role.",
+    "step": 6,
+    "reason": "Both readings come from one cable, so the needle mechanism likely joins the shaft-driven counter.",
+    "choice": {
+      "combine": "Magnet inside needle cup",
+      "with": "Mile counter with shaft"
+    },
+    "expectation": "The needle mechanism and mileage counter will join around the shared drive.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The needle mechanism and mileage counter now share an assembly; the dial, case and cable remain to be fitted.",
+    "reaction": "The shared layout is clearer, though the magnet's action is still unexplained.",
+    "step": 7,
+    "reason": "The dial and case should enclose the assembled speed and mileage mechanisms.",
+    "choice": {
+      "combine": "Speedometer dial and case",
+      "with": "Speed and mileage works"
+    },
+    "expectation": "The works will fit behind the dial, with the needle and number wheels visible.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dial and case now house the needle and mileage wheels; the cable remains to be connected.",
+    "reaction": "The completed dial makes the two readings easy to distinguish.",
+    "step": 8,
+    "reason": "The cable's square tip matches the drive shaft socket, and connecting it is the remaining goal.",
+    "choice": {
+      "combine": "Speedometer cable",
+      "with": "Speedometer"
+    },
+    "expectation": "The cable will connect to the speedometer drive and turn its mechanisms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable completes the speedometer. The result explains that the spinning magnet tugs the cup against the spring without touching it, while the mileage reading stays put.",
+    "reaction": "The non-contact pull answered my main question, though I still don't understand how the magnet produces it.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the cable was most worthwhile: it tied the two readings together and explained why the speed needle settles against the spring.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the dial and case was straightforward, but taught me less about the mechanism than the other steps.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the drive shaft connected first to the mileage counter rather than directly to the magnet. The final explanation also revealed that the magnet pulls the cup without touching it.",
+        "steps": [
+          5,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The shaft's connection to the counter was not obvious to me before trying it; the compatibility feedback made the choice automatically, although the resulting picture explained the connection.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue: tracing the cable to two different readings was interesting, even though the magnetic interaction needs more explanation for a beginner.",
+        "steps": [
+          4,
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

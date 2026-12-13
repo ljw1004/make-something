@@ -1,0 +1,155 @@
+[
+  {
+    "step": 1,
+    "reason": "The rubber seal's groove looks suited to the edge of the windscreen glass, a first step toward bracing it.",
+    "choice": {
+      "combine": "Windscreen seal",
+      "with": "Windscreen glass"
+    },
+    "expectation": "The seal will fit around the glass.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The seal now borders the glass, ready for the frame.",
+    "reaction": "The edging fitted as expected.",
+    "step": 2,
+    "reason": "The frame rails and posts should surround and support the edged glass.",
+    "choice": {
+      "combine": "Windscreen frame pieces",
+      "with": "Glass with rubber edging"
+    },
+    "expectation": "The frame will fit around the sealed windscreen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The glass is framed, leaving the centre brace to complete the front window.",
+    "reaction": "The frame fitted as expected.",
+    "step": 3,
+    "reason": "The centre brace rod is the remaining part explicitly meant to brace the window.",
+    "choice": {
+      "combine": "Centre brace rod",
+      "with": "Framed front window"
+    },
+    "expectation": "The rod will brace the framed windscreen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The centre rod spans the framed glass, completing the brace; the roof must now fasten to the windscreen.",
+    "reaction": "The rod's position makes the brace clear.",
+    "step": 4,
+    "reason": "The pivoted side hinges look suited to joining the three roof hoops into a folding frame.",
+    "choice": {
+      "combine": "Folding side hinges",
+      "with": "Three roof hoops"
+    },
+    "expectation": "The hinges will join the hoops while allowing them to fold.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hinged bars join the three hoops into a folding roof frame.",
+    "reaction": "The folding structure is easy to picture.",
+    "step": 5,
+    "reason": "The front roof rail should attach to the frame and provide catches for the windscreen.",
+    "choice": {
+      "combine": "Roof rail and catches",
+      "with": "Three-hoop roof frame"
+    },
+    "expectation": "The rail will fit to the front of the roof frame.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front rail is attached to the folding frame, with its catches ready to secure it.",
+    "reaction": "The catches' position makes their purpose clearer.",
+    "step": 6,
+    "reason": "The fabric needs the hoops to give the soft top its shape.",
+    "choice": {
+      "combine": "Soft top with rear window",
+      "with": "Roof frame with catches"
+    },
+    "expectation": "The fabric will fit over the roof frame.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fabric now stretches over the hoops, forming the folding soft top.",
+    "reaction": "The hoops’ role in shaping the fabric is clear.",
+    "step": 7,
+    "reason": "The windscreen posts extend below its frame, suggesting they mount on the body before the roof catches onto it.",
+    "choice": {
+      "combine": "Braced front window",
+      "with": "Body with working doors"
+    },
+    "expectation": "The braced windscreen will attach to the front of the body.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Folding soft top",
+          "with": "Braced front window"
+        },
+        "reason": "The roof catches may attach directly to the windscreen, but mounting the window first seems more likely."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The windscreen is mounted on the body, ready for the folding roof.",
+    "reaction": "The mounting worked as expected.",
+    "step": 8,
+    "reason": "The roof frame has catches at its front edge, and the windscreen is now in place to receive them.",
+    "choice": {
+      "combine": "Folding soft top",
+      "with": "Body with windscreen"
+    },
+    "expectation": "The roof will attach to the body and fasten at the windscreen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The roof is fastened to the windscreen, and the final description explains how its catches and hinged links let the hoops fold behind the seats. All goals are complete.",
+    "reaction": "It was satisfying to see how the shaped roof can fold away.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Joining the hoops with the folding hinges was most worthwhile: it made the roof’s supporting structure easy to picture, and the final result explained how it folds.",
+        "steps": [
+          4,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the seal and frame was straightforward but less revealing than building the folding mechanism.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I could predict that the hoops would shape the fabric, but the final description clarified that they nest behind the seats with the cloth between them.",
+        "steps": [
+          6,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The centre brace was clearly identified by its label, but the game did not explain exactly how the rod braces the glass.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would choose to continue: the descriptions made the folding mechanism understandable without specialist vocabulary, and I would be curious to see another everyday mechanism explained this way.",
+        "steps": [
+          4,
+          6,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

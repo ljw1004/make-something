@@ -1,0 +1,16 @@
+# Exploded piston and pivot pin. Dimensions in mm, illustrative rather than factory measurements.
+units("mm")
+
+# Start with the closed crown, hollow the skirt from below, then cut three ring grooves.
+piston = cyl(38,64,segs=96,z0=0)
+  | cut(cyl(32,61,segs=96,z0=-3))
+  | cut(pipe(42,35,4,segs=96,z0=40))
+  | cut(pipe(42,35,3,segs=96,z0=48))
+  | cut(pipe(42,35,3,segs=96,z0=55))
+  | cut(cyl(10,110,axis=y,segs=64),at=(0,0,23))
+  | mat("aluminium",color=(0.69,0.73,0.78),metallic=0.82,roughness=0.32)
+
+pivot_pin = pipe(9.85,5.4,57,segs=64)
+  | rot(90,0,0)
+  | move(0,-77,23)
+  | mat("steel",color=(0.40,0.46,0.52),metallic=0.9,roughness=0.21)

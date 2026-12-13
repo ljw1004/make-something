@@ -1,0 +1,111 @@
+[
+  {
+    "step": 1,
+    "reason": "The crank is already inside the engine and the crank gear matches the goal.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Engine"
+    },
+    "expectation": "The small gear should turn with the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dots look like alignment marks for the next gear.",
+    "reaction": "I like that the empty shaft gives the dots a direction.",
+    "step": 2,
+    "reason": "Only the exhaust wheel has a matching pair of dots.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The two pairs should meet and leave a single dot pointing to the inlet position.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet wheel should mesh with the exhaust wheel directly.",
+    "reaction": "Satisfying to see both marks end up where I predicted.",
+    "step": 3,
+    "reason": "The inlet wheel has the remaining single dot.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The single dots should meet and both wheels should turn at the same speed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Twice the teeth explains half speed. Each bump comes round once per two crank turns, matching the piston push interval.",
+    "reaction": "That made the opening speed fact click.",
+    "step": 4,
+    "reason": "The flat feet look like surfaces the rotating bumps could lift.",
+    "choice": {
+      "combine": "Pushrods",
+      "with": "Engine"
+    },
+    "expectation": "Each rod should rise as its bump passes underneath.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now see how a turning wheel produces an upward push toward the head.",
+    "reaction": "Curious whether the rocker reverses that push.",
+    "step": 5,
+    "reason": "The head is the only remaining part and holds the pivoting arms over the valves.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine"
+    },
+    "expectation": "The rods should lift one end of each rocker so the other end presses a valve down.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two upward trips now look different to me. One traps gas and the other lets exhaust out.",
+    "reaction": "Seeing the same piston movement do two jobs was the payoff.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The tooth count explained why each bump comes around only once in two crank turns. That gave the valves a way to behave differently on successive piston rises.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the small gear took little thought because the goal named it. The dots became interesting right after that.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I had been watching the rods. What struck me at the end was that the piston rises twice with different valves open or shut.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "No pairing felt arbitrary. I could match the dots but could not explain how their positions set the exact opening times. I still could not name all four strokes or say when the inlet opens on the downward trips.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. Following the motion from gear teeth to a valve made me curious how the crank also turns the back wheel.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

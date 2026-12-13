@@ -1,0 +1,160 @@
+[
+  {
+    "step": 1,
+    "reason": "The spokes should connect the steering wheel's central hub to its outer rim.",
+    "choice": {
+      "combine": "Steering wheel spokes",
+      "with": "Steering wheel hub"
+    },
+    "expectation": "The spokes will attach to the hub, leaving their outer ends ready for the rim.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spokes are attached to the hub, with their outer ends ready for the rim.",
+    "reaction": "That fit was as expected.",
+    "step": 2,
+    "reason": "The rim should attach to the free outer ends of the spokes.",
+    "choice": {
+      "combine": "Steering wheel rim",
+      "with": "Wire-spoked hub"
+    },
+    "expectation": "The rim will complete the wire-spoked steering wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rim completed the steering wheel, and the next goal is to connect it to the front hubs.",
+    "reaction": "The result matched the visible fit.",
+    "step": 3,
+    "reason": "The small gear's teeth should mesh with the row of teeth on the bar.",
+    "choice": {
+      "combine": "Steering pinion",
+      "with": "Steering rack bar"
+    },
+    "expectation": "The gear and bar will mesh so turning the gear can move the bar sideways.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pinion meshes with the rack, ready to be fitted in the case.",
+    "reaction": "The teeth met as expected.",
+    "step": 4,
+    "reason": "The rack case should house the meshed bar and gear.",
+    "choice": {
+      "combine": "Pinion on rack",
+      "with": "Steering rack case"
+    },
+    "expectation": "The bar and gear will fit inside the case, with the pinion shaft accessible through its angled opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rack and pinion are housed, with the bar ends and pinion shaft accessible for connections.",
+    "reaction": "The case fit as expected.",
+    "step": 5,
+    "reason": "The steering column should connect the wheel to the pinion shaft.",
+    "choice": {
+      "combine": "Steering column",
+      "with": "Cased steering rack"
+    },
+    "expectation": "The column will attach to the pinion so it can turn the gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The column had to join the wheel first; its joint is now free to connect to the rack.",
+    "reaction": "I had guessed the order wrong, but the automatic fit clarified it.",
+    "step": 6,
+    "reason": "The column's free joint should connect the steering wheel to the rack's pinion shaft.",
+    "choice": {
+      "combine": "Wheel on column",
+      "with": "Cased steering rack"
+    },
+    "expectation": "The column will connect to the pinion so turning the wheel can move the rack.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wheel and column cannot currently be combined with anything, so another part likely needs fitting first.",
+    "reaction": "The blocked connection was unexpected; its required order is unclear.",
+    "step": 7,
+    "reason": "The rack bar projects at both ends, suggesting the steering rods attach there before it connects to the hubs.",
+    "choice": {
+      "combine": "Steering rods",
+      "with": "Cased steering rack"
+    },
+    "expectation": "The rods will connect to the ends of the rack, ready to link it to the front hubs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The steering rods are attached to the rack, leaving their jointed ends available for the hubs.",
+    "reaction": "The fit matched the visible layout.",
+    "step": 8,
+    "reason": "The rods should connect the rack to the swivelling front hubs.",
+    "choice": {
+      "combine": "Rack with steering rods",
+      "with": "Hubs on suspension"
+    },
+    "expectation": "The rods will link the rack to the hubs so sideways rack movement can steer them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rack needed the wheel and column attached before it could join the hubs; the steering gear is now assembled.",
+    "reaction": "The required order was surprising, but the automatic combination made it clear.",
+    "step": 9,
+    "reason": "The steering rods can now connect the assembled steering gear to the swivelling hubs.",
+    "choice": {
+      "combine": "Steering gear",
+      "with": "Hubs on suspension"
+    },
+    "expectation": "The rods will link the rack to the hubs, allowing the steering wheel to turn them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed assembly shows how turning the wheel slides the toothed bar, with one rod pushing and the other pulling the front hubs.",
+    "reaction": "Seeing the whole steering movement explained was satisfying.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the steering gear to the suspension was most worthwhile: the final explanation makes the change from turning to sideways movement and then to steering understandable.",
+        "steps": [
+          3,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying to connect the wheel and column to the cased rack was least worthwhile: it failed without explaining what was missing.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the steering rods had to be fitted before the column could connect to the rack; the compatibility feedback revealed the order.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "That assembly order felt arbitrary from the visible parts: the column joint and pinion shaft already seemed ready to connect. I also relied on the label ‘pinion’ to identify the small gear.",
+        "steps": [
+          3,
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another mechanism explained through its movement, though I would hope its required assembly order is clearer.",
+        "steps": [
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The fins look like they can fit between the tubes, so this seems a useful start on the radiator.",
+    "choice": 1,
+    "expectation": "I expect the folded strips to join the tubes with spaces for air; I’m unsure exactly how they fit.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Building the water pump also serves a goal, but I want to see the radiator first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fins bridge the tubes while leaving air gaps, so I can continue building the radiator.",
+    "reaction": "The clear gaps make the arrangement easy to picture.",
+    "step": 2,
+    "reason": "The tanks appear to fit onto the open ends of the radiator tubes.",
+    "choice": 1,
+    "expectation": "I expect the tanks to connect the tube ends and provide hose connections, though I’m unsure of the precise flow.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The pump also needs building, but I want to finish the radiator first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tanks connect the tube ends, and the new goal points toward linking the radiator to the engine.",
+    "reaction": "The hose necks make the next connection easy to picture.",
+    "step": 3,
+    "reason": "The hoses appear to fit the radiator's two necks and should help connect it to the engine.",
+    "choice": 3,
+    "expectation": "I expect the hoses to attach to the radiator, ready to carry liquid between it and the engine.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The pump also needs building, but I want to prepare the radiator connections first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hoses are attached to the radiator but still need connecting to the engine.",
+    "reaction": "Their positions make the intended connection clear.",
+    "step": 4,
+    "reason": "The impeller appears to fit inside the housing, starting the water pump needed for the goal.",
+    "choice": 1,
+    "expectation": "I expect a pump with the bladed wheel inside its housing; I’m unsure how it will connect to the fan.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The heat valve also needs fitting, but I want to build the pump first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cutaway shows liquid entering the spinning wheel near its centre and leaving at the rim; the fan connection is still to be made.",
+    "reaction": "The blue streak makes the pump's flow easier to picture.",
+    "step": 5,
+    "reason": "The fan, pulley and belt appear to be the next pieces for the goal of turning the fan and pump together.",
+    "choice": 1,
+    "expectation": "I expect the fan and pulley to attach to the pump shaft, with the belt ready to drive them; I’m unsure exactly how.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The heat valve also needs fitting, but I want to finish the pump assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump wheel share a shaft, while the belt is still loose.",
+    "reaction": "The shared shaft makes their joint motion clear, though the belt connection remains to be made.",
+    "step": 6,
+    "reason": "The heat valve is the only offered combination and should prepare the engine's outlet.",
+    "choice": 1,
+    "expectation": "I expect the valve and cover to fit at the top of the engine, providing a route for warm water; I’m unsure how the valve opens.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heat valve is a thermostat: it opens a route to the radiator when the water gets hot.",
+    "reaction": "The lifting disc and tracer beads make its role clear.",
+    "step": 7,
+    "reason": "This is the only offered combination and should attach the pump and fan to the engine.",
+    "choice": 1,
+    "expectation": "I expect the pump to mount on the engine and the belt to connect its pulley to a drive, though I’m unsure exactly how.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The belt connects the crank pulley to the pump pulley, turning the pump and fan together.",
+    "reaction": "The two pulleys make the drive connection easy to picture.",
+    "step": 8,
+    "reason": "This is the only offered combination and should connect the radiator hoses to the engine.",
+    "choice": 1,
+    "expectation": "I expect a connected cooling circuit carrying hot water to the radiator and cooled water back to the engine, though I’m unsure of the exact hose connections.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed circuit shows hot water entering the top tank, cooling through the tubes and returning to the engine; the fins transfer heat to air.",
+    "reaction": "Following the tracer beads made the whole cooling route satisfying and easy to picture.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the radiator brought the pieces together: I can now explain how heat travels from the water through the fins to the air.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Attaching the hoses was straightforward but less informative on its own; their engine connections only became clear later.",
+        "steps": [
+          3,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "The pump cutaway surprised me: liquid enters near the spinning wheel’s centre and leaves at its rim.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, though I followed the offered heat-valve combination without knowing how the valve opened; the result explained its thermostat role.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. The connected cooling circuit made me curious to see how other car systems fit together, though the last few choices were obligatory.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

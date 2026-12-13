@@ -1,0 +1,51 @@
+# The four-lobe inner rotor runs on a shaft 2.9 mm off the outer-ring axis.
+units("mm")
+
+def polar(a,r) = (r*cos(a),r*sin(a))
+def circle(r,n=128) = [polar(2*pi*i/n,r) for i in range(n)]
+def ring_radius(a) = 27.5-3.6*cos(5*a)
+# The inner radii approximate the swept envelope of the five-lobe cavity.
+# The outer rotor advances four fifths as fast as the inner one. Sample the
+# limiting radius over a revolution, then allow 0.18 mm running clearance.
+def inner_radius(a) = 23.806-2.975*cos(4*a)-0.059*cos(8*a)+0.083*cos(12*a)-0.039*cos(16*a)-0.005*cos(20*a)+0.016*cos(24*a)-0.007*cos(28*a)
+
+_inner_outline = [polar(i*pi/96,inner_radius(i*pi/96)) for i in range(192)]
+_outer_outline = [polar(i*pi/96,ring_radius(i*pi/96)) for i in range(192)]
+_drive_bore = [polar(i*pi/3+pi/6,5.7) for i in range(6)]
+
+inner_rotor = extrude2d(_inner_outline,0,11,holes=[_drive_bore])
+  | move(2.9,0,0)
+  | smooth(32)
+  | mat("machined rotor steel",color=(0.44,0.49,0.52),metallic=0.79,roughness=0.32)
+
+outer_rotor = extrude2d(circle(36),0,11,holes=[_outer_outline])
+  | smooth(32)
+  | mat("sintered outer ring",color=(0.34,0.39,0.42),metallic=0.68,roughness=0.45)
+
+def kidney_point(i,a0,a1) = polar((a0+(a1-a0)*(42.5-abs(i-42.5))/42)*pi/180,26.45+2.45*(42.5-i)/abs(42.5-i))
+def kidney(a0,a1) = extrude2d([kidney_point(i,a0,a1) for i in range(86)],-24,1)
+
+_casting = loft([(-23,circle(31)),(-19,circle(35)),(-14,circle(40)),
+  (9,circle(42)),(12,circle(41))])
+_port_boss = cyl(9,14,segs=64,z0=32) | rot(90,0,0) | move(0,0,-15)
+_port_opening = cyl(5.5,25,segs=48,z0=24) | rot(90,0,0) | move(0,0,-15)
+
+pump_body = _casting
+  | add(_port_boss)
+  | cut(cyl(36.3,17,segs=128,z0=-1.5))
+  | cut(cyl(5.9,24,segs=64,z0=-24,at=(2.9,0,0)))
+  | cut(kidney(37,162))
+  | cut(kidney(198,323))
+  | cut(_port_opening)
+  | smooth(34)
+  | mat("grey pump iron",color=(0.4,0.43,0.42),metallic=0.57,roughness=0.61)
+
+pump_stud = revolve([(0,-25),(3.3,-25),(4.9,-23),(4.9,5),
+  (4.3,8),(0,8)],segs=64)
+  | move(2.9,0,0)
+  | smooth(28)
+  | mat("rotor shaft steel",color=(0.33,0.36,0.38),metallic=0.81,roughness=0.3)
+
+# Oil visible through the moving pockets in the open pump cutaway.
+pocket_oil = pipe(31.3,17.3,0.7,segs=96,z0=0.1)
+  | mat("oil in rotor pockets",color=(0.81,0.43,0.09),metallic=0.08,roughness=0.45)

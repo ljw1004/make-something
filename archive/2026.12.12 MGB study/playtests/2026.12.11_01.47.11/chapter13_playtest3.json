@@ -1,0 +1,140 @@
+[
+  {
+    "step": 1,
+    "reason": "Mounting the small gears on the carrier seems like a practical first step toward nesting them inside the ring.",
+    "choice": 1,
+    "expectation": "The gears will fit onto the carrier's pegs, probably allowing them to turn.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The brake ring also addresses a goal, but I want to assemble the gear set first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The small gears sit on the carrier pegs, leaving the middle open for another part.",
+    "reaction": "The empty centre makes the next fitting easy to picture.",
+    "step": 2,
+    "reason": "The sun gear seems sized to fill the space between the planet gears.",
+    "choice": 1,
+    "expectation": "The sun gear will fit in the middle and its teeth may meet the surrounding gears.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The brake ring also serves a goal, but I want to finish assembling the gears first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The central gear meshes with the surrounding small gears, as expected; the outer ring is the next part of the gear set.",
+    "reaction": "The interlocking teeth are easy to picture.",
+    "step": 3,
+    "reason": "The inward-facing teeth of the outer ring should fit around the planet gears and complete the nesting goal.",
+    "choice": 1,
+    "expectation": "The ring will surround the small gears and mesh with their outer teeth.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The brake ring is also needed, but I want to finish the gear set first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer ring meshes with the planet gears, completing the nesting goal; fitting the overdrive behind the gearbox is now a goal.",
+    "reaction": "The inward-facing teeth make the arrangement clear, though I don't yet know how it slows the engine.",
+    "step": 4,
+    "reason": "The fixed brake ring and housing seem like a useful next step toward giving the cone a surface to grip.",
+    "choice": 1,
+    "expectation": "The brake ring will fit inside the housing, leaving its sloping face available for the cone.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The sliding cone also needs fitting, but I want to prepare its gripping surface first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake ring now lines the housing, completing the gripping-surface goal.",
+    "reaction": "The matching sloping surfaces make the intended grip easier to picture.",
+    "step": 5,
+    "reason": "This is the only offered combination, and it should fit the cone to the gear set.",
+    "choice": 1,
+    "expectation": "The cone will attach to the nested gears; I don't yet know how it controls their motion.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone sits on the central gear's hub, ready to meet the brake ring; its effect on the gears is still unclear.",
+    "reaction": "The cutaway clarifies where the cone fits.",
+    "step": 6,
+    "reason": "This is the only offered combination, and it should bring the cone and brake ring together.",
+    "choice": 1,
+    "expectation": "The gear set will fit inside the housing, positioning the lined cone against the sloping brake ring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone and fixed ring face each other inside the housing, but how they engage remains unclear.",
+    "reaction": "Their alignment is easy to picture.",
+    "step": 7,
+    "reason": "This is the only offered combination; the pistons and valve may provide a way to move the cone.",
+    "choice": 1,
+    "expectation": "The pistons and switch valve will fit to the housing and may operate the sliding cone, though I don't yet know how.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Oil-powered pistons pull the cone against the fixed ring, stopping the centre gear while the outer gears continue turning. I still don't know how that changes the speed ratio.",
+    "reaction": "The brake-like action is clear, though the slower-engine relationship remains unexplained.",
+    "step": 8,
+    "reason": "This is the only offered combination and should fit the overdrive behind the gearbox.",
+    "choice": 1,
+    "expectation": "The overdrive will attach to the gearbox, perhaps showing how it lets the engine turn more slowly at cruising speed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The final result connects the held centre gear to a faster-turning output, explaining why the same road speed takes fewer engine turns.",
+    "reaction": "The moving marks and description of the small gears walking around the centre made the speed change clearer.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the overdrive to the gearbox was most worthwhile: the input and output marks finally showed the speed relationship the chapter set out to explain.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Positioning the cone opposite the brake ring felt like a predictable intermediate fitting; it did not yet explain how the parts controlled the gears.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that braking the central gear lets the outer ring move ahead, rather than simply stopping the whole gear set.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The oil pistons and switch valve were initially a guess based on their labels; their purpose became clear only when the result showed the pistons pulling the cone.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the final explanation resolved a question I had during assembly, and I would be curious to see another mechanism explained through its motion.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

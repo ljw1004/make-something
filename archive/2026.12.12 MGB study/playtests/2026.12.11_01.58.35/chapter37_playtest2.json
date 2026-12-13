@@ -1,0 +1,130 @@
+[
+  {
+    "step": 1,
+    "reason": "Connect the wiring to the dashboard to advance the stated goal.",
+    "choice": 1,
+    "expectation": "The dashboard instruments or warning light will be connected to the wiring, though I don't know exactly which connections will be shown.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The heater also advances a goal, but I chose to start with the dashboard wiring."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dashboard wiring is connected, and the remaining cabin work can proceed.",
+    "reaction": "The picture makes the wire branches to the gauges and lamps clear.",
+    "step": 2,
+    "reason": "Fit the heater to the car to advance the cabin trim goal.",
+    "choice": 1,
+    "expectation": "The heater and its vents will be installed in the car, though the exact connections may not be shown.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater is in the car, with ducts to the windscreen and a vent by the floor; the cabin trim can now be fitted.",
+    "reaction": "The cutaway makes the two air destinations easy to picture.",
+    "step": 3,
+    "reason": "Fit the carpets and trim to advance the cabin goal.",
+    "choice": 1,
+    "expectation": "The carpets and panels will be fitted inside the car, though I don't know which details will be shown.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater and cabin trim goal is complete; the wired dashboard can now be fitted.",
+    "reaction": "The carpet fitting around the tunnel and seat rails is easy to picture.",
+    "step": 4,
+    "reason": "Install the wired dashboard to progress toward the finished driver's seat.",
+    "choice": 3,
+    "expectation": "The dashboard will be fitted in the carpeted cabin, though I don't know which connections will be shown.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The instruments are installed, and the boot has space beside the spare wheel for tools.",
+    "reaction": "The spare wheel makes the remaining tools feel purposeful.",
+    "step": 5,
+    "reason": "Assemble the jack and crank for the boot.",
+    "choice": 1,
+    "expectation": "The handle will fit the jack so it can be operated; I don't yet know how it engages the car.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Packing the wheel hammer also fits the boot task, but I'll assemble the jack first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crank fits the jack, though how its lifting peg engages the car remains unclear.",
+    "reaction": "The assembled jack is easy to picture.",
+    "step": 6,
+    "reason": "Pack the wheel hammer; it is the only available combination.",
+    "choice": 1,
+    "expectation": "The hammer will go into the tool bag, likely for use on the two-eared wheel nuts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hammer is packed, and the explanation shows how its soft face strikes the wheel nut's ears without the nut taking the dent.",
+    "reaction": "The matching shapes and purpose of the copper face are clear now.",
+    "step": 7,
+    "reason": "Combine the bag and jack; it is the only available combination and prepares the tools for the boot.",
+    "choice": 1,
+    "expectation": "The jack and hammer will form a tool bundle, though I don't know how they will be packed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The jack, crank and hammer are together and ready to go in the car.",
+    "reaction": "The tools lying alongside the bag make the bundle easy to picture.",
+    "step": 8,
+    "reason": "Put the wheel tools in the MGB; this is the only available combination.",
+    "choice": 1,
+    "expectation": "The tools will be stowed beside the spare wheel, completing the car, though the exact result is uncertain.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The car is complete; the final cutaway connects the piston’s straight movement to the turning shaft and rear wheels, though it does not show where the tools were stowed.",
+    "reaction": "The return to the piston is a satisfying way to see the finished car as a connected whole.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Packing the wheel hammer was most worthwhile: the explanation made the two ears on the wheel nut and the soft copper face understandable together.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Combining the jack and tool bag felt like routine packing, with little new to learn.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The copper hammer face takes the dent when striking the wheel nut’s ears; I had relied on the matching-tool hint before that explanation.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The jack’s horizontal lifting peg remained unexplained: I could see it, but not how it engages the car.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter for more concrete explanations like the wheel hammer, although the final packing sequence was mostly predictable.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

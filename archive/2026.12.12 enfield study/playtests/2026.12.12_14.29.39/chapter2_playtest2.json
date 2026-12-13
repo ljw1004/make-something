@@ -1,0 +1,109 @@
+[
+  {
+    "step": 1,
+    "reason": "The round seat in the back wall matches the ring of rollers.",
+    "choice": {
+      "combine": "Main bearing",
+      "with": "Crankcase"
+    },
+    "expectation": "The bearing should sit in the wall ready to support a turning part.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Base gasket",
+          "with": "Iron barrel"
+        },
+        "reason": "The matching hole also looks straightforward."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new case name tells me the crank can go in now.",
+    "reaction": "I liked seeing the rollers frame the opening.",
+    "step": 2,
+    "reason": "I want to see how the crank sits before covering the piston.",
+    "choice": {
+      "combine": "Piston and crank",
+      "with": "Crankcase ready for the crank"
+    },
+    "expectation": "The crank should turn in the bearing with the piston sticking out above the flat top.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Base gasket",
+          "with": "Iron barrel"
+        },
+        "reason": "I could prepare the barrel first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I can picture the shaft passing through the bearing and carrying the flywheel.",
+    "reaction": "Satisfying to see where the rollers come into play even without a goal for this step.",
+    "step": 3,
+    "reason": "The gasket matches the barrel base and that face will be hard to reach once the barrel is down.",
+    "choice": {
+      "combine": "Base gasket",
+      "with": "Iron barrel"
+    },
+    "expectation": "The thin gasket should fit around the opening without blocking the piston.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The goal confirms the gasket is fitted even though the barrel name stayed the same.",
+    "reaction": "I guessed flange meant the bottom lip. The seam tells me little about what the gasket does.",
+    "step": 4,
+    "reason": "The remaining goal names the only pair left. The upright piston should fit the hollow cylinder.",
+    "choice": {
+      "combine": "Iron barrel",
+      "with": "Crankcase and piston"
+    },
+    "expectation": "The barrel should slide over the piston and sandwich the gasket against the flat case top.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cutaway showed how the cylinder guides the piston. I still did not see the joint at the base.",
+    "reaction": "I liked getting to see the motion inside after covering the piston.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the crank was the one connection I got to predict without a goal naming the pair. Learning that the flywheel sits on a shaft in the ring of rollers made the bearing useful to me.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The gasket result gave me a seam and a new word, flange. I think it means the projecting rim at the bottom, but I could only place it by context.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I expected the crank to turn in the bearing, but had not pictured a separate shaft carrying the flywheel. That detail helped me distinguish the support from the off-centre pin that moves the rod.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The fits all made sense. The gasket was easy to place by shape, but I can only guess it seals the joint. I cannot tell what would leak without it.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can now picture the piston sliding in the barrel and the flywheel turning below. I want to see what gives the piston its push only once in two turns.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

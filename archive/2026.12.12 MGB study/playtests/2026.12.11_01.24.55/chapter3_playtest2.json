@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "I'll start keeping the camshaft in step with the crank by fitting its toothed wheel.",
+    "choice": 1,
+    "expectation": "I expect the large sprocket to attach to the camshaft, ready for the timing chain; I don't yet know how the timing will be set.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark plugs may prepare the head, but I want to tackle the shaft timing first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The large sprocket is attached to the camshaft, so I can now place it with the crank assembly.",
+    "reaction": "The result matched what I expected.",
+    "step": 2,
+    "reason": "I'll bring the camshaft and crank together to continue working on their timing.",
+    "choice": 1,
+    "expectation": "I expect the camshaft to fit into the engine block near the crank; I don't yet know how their timing marks will align.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The plugs should help prepare the head, but I want to continue with the shafts first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The camshaft is now alongside the cylinders, with its large wheel at the front; the crank still needs its sprocket.",
+    "reaction": "Its position beside the cylinders is clearer now.",
+    "step": 3,
+    "reason": "I'll fit the small sprocket to the crank so the two shafts can eventually be linked.",
+    "choice": 1,
+    "expectation": "I expect the small wheel to attach to the crank near the large wheel, ready for the chain; I'm unsure how their marks should align.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark plugs would prepare the head, but I'd rather continue assembling the timing connection."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both sprockets are in the same plane, with their timing dots facing each other, ready to be linked.",
+    "reaction": "The facing dots make their alignment clear, though I don't yet know why that position matters.",
+    "step": 4,
+    "reason": "I'll connect the two sprockets with the timing chain to keep the shafts in step.",
+    "choice": 1,
+    "expectation": "I expect the chain to loop around both wheels so they turn together; I'm unsure how their different sizes affect their speeds.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark plugs also need fitting, but I want to finish linking the shafts first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The chain links the wheels, and the smaller wheel turns twice for each turn of the larger one.",
+    "reaction": "The moving marks make the different speeds clear; I don't yet know how that controls the valves.",
+    "step": 5,
+    "reason": "I'll add the tensioner to continue assembling the timing connection.",
+    "choice": 1,
+    "expectation": "I expect its curved shoe to press against the chain and keep it taut.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark plugs still need fitting, but I want to finish the chain assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shoe takes up slack in the chain, completing the shaft-timing goal and revealing the four-stroke goal.",
+    "reaction": "The picture makes the tensioner's purpose clear.",
+    "step": 6,
+    "reason": "I'll fit the spark plugs to prepare the cylinder head; it's the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect the plugs to fit into the head near the valves, though I don't yet know how they relate to the four strokes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plugs are fitted, with their tips inside the chambers; the head still needs its gasket.",
+    "reaction": "The picture shows where the plug tips sit, though it doesn't yet explain when they spark.",
+    "step": 7,
+    "reason": "I'll add the head gasket to prepare the head to meet the block; it's the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect the gasket to fit against the head with its large holes aligned with the chambers, ready to join the block.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gasket now frames the chambers, completing preparation of the head.",
+    "reaction": "The aligned holes make its placement clear, though its precise function hasn't been explained.",
+    "step": 8,
+    "reason": "I'll join the prepared head to the block; it's the only offered combination and should advance the four-stroke goal.",
+    "choice": 1,
+    "expectation": "I expect the head and gasket to fit over the cylinders, bringing the valves and plugs into position; I'm unsure whether this will demonstrate the four strokes immediately.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed engine shows why the two upward trips differ: both valves stay shut to squeeze the fresh charge, while the exhaust valve opens on the next rise to let spent gas out.",
+    "reaction": "The contrast is satisfying, though the two downward strokes and the spark's timing remain unexplained.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Joining the head to the block was most worthwhile: the cutaway connected the valve timing to the piston's two different upward trips.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the spark plugs was less informative: their position was clear, but not when they spark or how they contribute to the cycle.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The smaller wheel's mark goes around twice for each lap of the larger wheel's mark; the final cutaway then showed different valve behavior on successive upward trips.",
+        "steps": [
+          4,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The gasket's placement was clear from the matching holes, but its precise purpose wasn't explained, so I followed the goal and the offered action rather than understanding its function.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would continue: the pictures made the linked wheels and differing upward trips understandable, and I'm curious about the missing downward strokes and spark timing.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

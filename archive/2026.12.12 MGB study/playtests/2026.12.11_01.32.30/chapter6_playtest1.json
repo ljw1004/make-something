@@ -1,0 +1,157 @@
+[
+  {
+    "step": 1,
+    "reason": "The diaphragm and spring-backed rod appear to make the flexible wall described in the goal.",
+    "choice": {
+      "combine": "Diaphragm rod and spring",
+      "with": "Flexible pump diaphragm"
+    },
+    "expectation": "The diaphragm should attach to the rod so the spring can push it back.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring-backed diaphragm completes the flexible-wall goal; the one-way path remains.",
+    "reaction": "The rod and disc moving together makes the connection clear.",
+    "step": 2,
+    "reason": "The inlet valve appears designed to fit one of the pump chamber's passages.",
+    "choice": {
+      "combine": "One-way inlet valve",
+      "with": "Fuel pump chamber"
+    },
+    "expectation": "The inlet valve should fit the chamber and allow petrol to enter in one direction.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet disc is in place and lifts into the chamber; the outlet still needs a one-way valve.",
+    "reaction": "The disc's movement makes the inlet direction clear.",
+    "step": 3,
+    "reason": "The outlet valve should fit the chamber's remaining passage.",
+    "choice": {
+      "combine": "One-way outlet valve",
+      "with": "Pump chamber with inlet valve"
+    },
+    "expectation": "The outlet valve will allow petrol to leave the chamber without flowing back.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both valves are fitted, giving petrol a one-way path through the chamber; the new goal is to pump it from the tank.",
+    "reaction": "The opposite movements of the discs make their roles clearer.",
+    "step": 4,
+    "reason": "The spring-backed diaphragm should form the moving wall of the pump chamber.",
+    "choice": {
+      "combine": "Spring-backed diaphragm",
+      "with": "Pump chamber with both valves"
+    },
+    "expectation": "The diaphragm will attach to the chamber so its movement can draw petrol in and push it out.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The diaphragm first needed the switched electromagnet; together they form a drive whose switch opens as the plate moves.",
+    "reaction": "I was surprised the chamber could not be attached first, but the moving plate and switch give the drive a clearer purpose.",
+    "step": 5,
+    "reason": "The electric diaphragm drive should now fit the valved pump chamber to move petrol through it.",
+    "choice": {
+      "combine": "Electric diaphragm drive",
+      "with": "Pump chamber with both valves"
+    },
+    "expectation": "The drive will attach to the chamber and move its flexible wall to pump petrol.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The electric drive and valved chamber now form a pump; the flexing disc changes the chamber's size as the valves lift in turn.",
+    "reaction": "The growing and shrinking chamber makes the pumping action clearer.",
+    "step": 6,
+    "reason": "The pickup tube appears intended to reach petrol inside the rear tank.",
+    "choice": {
+      "combine": "Tank pickup tube",
+      "with": "Rear petrol tank"
+    },
+    "expectation": "The tube will fit into the tank so petrol can be drawn out.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pickup tube now reaches near the tank floor, ready to supply the pump.",
+    "reaction": "Its position makes the pickup's purpose clear.",
+    "step": 7,
+    "reason": "The fuel pump needs a connection to the tank pickup to draw petrol.",
+    "choice": {
+      "combine": "SU electric fuel pump",
+      "with": "Pickup inside petrol tank"
+    },
+    "expectation": "The pump will connect to the pickup so it can draw petrol from the tank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump has no currently available combination, so I need to prepare the tank connection first.",
+    "reaction": "I expected the pump to attach directly, so the result was surprising.",
+    "step": 8,
+    "reason": "The long petrol pipes may connect to the tank pickup before the pump can be added.",
+    "choice": {
+      "combine": "Long petrol pipes",
+      "with": "Pickup inside petrol tank"
+    },
+    "expectation": "The pipes will connect to the tank pickup to carry petrol forward.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The long pipes are now connected to the tank pickup, leaving the pump to be added.",
+    "reaction": "The pipe run makes the connection from the rear tank clearer.",
+    "step": 9,
+    "reason": "With the tank and pipes joined, I expect the fuel pump can now connect to them.",
+    "choice": {
+      "combine": "Tank with petrol pipes",
+      "with": "SU electric fuel pump"
+    },
+    "expectation": "The pump will connect to the tank and pipes to send petrol forwards.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed pump sends petrol forward and pauses when fuel holds the diaphragm back; ticking resumes as the engine uses fuel.",
+    "reaction": "The explanation answers the chapter's opening question, although the bowls were not otherwise introduced.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Assembling the drive and valved chamber made the pump's action understandable: the flexible wall changes the chamber's size while the valves lift in turn.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed attempt to connect the pump directly to the tank was confusing: it gave no indication that the pipes needed fitting first.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "Full bowls shut their inlet valves and fuel holds the diaphragm back, stopping the pump until fuel is used. The bowls themselves were unfamiliar and not explained further.",
+        "steps": [
+          9
+        ]
+      },
+      "arbitrary": {
+        "text": "Having to attach the electromagnet before fitting the diaphragm to the chamber felt like an unexplained assembly-order requirement, though the automatic combination showed what to do.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see where the petrol goes next, although I would want unfamiliar parts such as the bowls explained.",
+        "steps": [
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

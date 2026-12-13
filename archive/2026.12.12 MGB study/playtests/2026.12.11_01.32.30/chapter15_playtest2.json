@@ -1,0 +1,254 @@
+[
+  {
+    "step": 1,
+    "reason": "The slender rollers look sized to line the bearing cups, a plausible first step toward a tilting joint.",
+    "choice": {
+      "combine": "Needle rollers",
+      "with": "Bearing cups"
+    },
+    "expectation": "The rollers will fit inside the cups to help the joint move smoothly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rollers line the cups, so the cups can now be fitted to the joint cross.",
+    "reaction": "The result matches the shapes I expected.",
+    "step": 2,
+    "reason": "The cross has four round arms that appear suited to the roller-lined cups.",
+    "choice": {
+      "combine": "Roller-lined cups",
+      "with": "Joint cross"
+    },
+    "expectation": "The cups will fit over the cross arms to form bearings for the tilting joint.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The roller-lined cups could not be combined directly with the cross, so the joint may need another part first.",
+    "reaction": "That was unexpected from their shapes.",
+    "step": 3,
+    "reason": "The cross arms appear to fit between the flange fork's two ears; I am guessing the cups come later.",
+    "choice": {
+      "combine": "Joint cross",
+      "with": "Flange fork"
+    },
+    "expectation": "The cross will fit into the fork as the start of a tilting joint.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Joint cross"
+        },
+        "reason": "Checking its partners could clarify the assembly order."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cross fits in the flange fork first, leaving openings for the cups.",
+    "reaction": "The empty openings make the assembly order clearer.",
+    "step": 4,
+    "reason": "The roller-lined cups should fit into the fork openings around the cross arms.",
+    "choice": {
+      "combine": "Roller-lined cups",
+      "with": "Loose cross in flange fork"
+    },
+    "expectation": "The cups will support the cross in the fork while allowing it to pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cups secure two cross arms in the flange fork, completing the tilting joint; the other arms remain exposed.",
+    "reaction": "The capped arms make the pivot arrangement clearer.",
+    "step": 5,
+    "reason": "The sliding fork has internal grooves that appear to match the drive shaft tube's ridged end.",
+    "choice": {
+      "combine": "Sliding fork",
+      "with": "Drive shaft tube"
+    },
+    "expectation": "The fork will slide along the ridged end of the shaft, allowing its length to change.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sliding fork needed a cross before it could join the shaft; the compatibility feedback fitted one automatically.",
+    "reaction": "I was surprised that the joint comes before the sliding connection.",
+    "step": 6,
+    "reason": "As with the flange fork, the exposed cross arms appear ready for roller-lined cups.",
+    "choice": {
+      "combine": "Roller-lined cups",
+      "with": "Sliding fork with loose cross"
+    },
+    "expectation": "The cups will support the cross in the sliding fork's ears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cups cannot be fitted to the sliding fork's cross at this stage, so its assembly order differs from the flange fork's.",
+    "reaction": "That is surprising after the similar-looking previous joint.",
+    "step": 7,
+    "reason": "Inspecting the sliding fork should reveal what must be attached next.",
+    "choice": {
+      "inspect": "Sliding fork with loose cross"
+    },
+    "expectation": "The compatibility list will clarify the next part of the joint.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sliding joint needs both forks around the cross before the cups are fitted; inspection assembled them automatically.",
+    "reaction": "The four open holes clarify why the cups were not accepted earlier.",
+    "step": 8,
+    "reason": "The roller-lined cups should now fit the four open holes around the cross pegs.",
+    "choice": {
+      "combine": "Roller-lined cups",
+      "with": "Loose sliding joint"
+    },
+    "expectation": "The cups will secure the cross in both forks while allowing the joint to tilt.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cups completed the joint, leaving an open sleeve that appears ready to receive the shaft.",
+    "reaction": "The two forks now make the joint's arrangement clearer.",
+    "step": 9,
+    "reason": "The open sleeve and the shaft's ridged end suggest a sliding connection.",
+    "choice": {
+      "combine": "Sliding end joint",
+      "with": "Drive shaft tube"
+    },
+    "expectation": "The sleeve will slide over the ridged shaft end, allowing the connection to change length.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed sliding joint cannot yet be joined directly to the shaft, so another fitting may be needed first.",
+    "reaction": "That was unexpected given the matching sleeve and ridges.",
+    "step": 10,
+    "reason": "Inspecting the shaft should reveal what it can accept next.",
+    "choice": {
+      "inspect": "Drive shaft tube"
+    },
+    "expectation": "The compatibility list will show the next available connection for the shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft first needed the flange pivot fitted to its fork; inspection performed that connection automatically.",
+    "reaction": "The required order was not obvious from the sliding sleeve.",
+    "step": 11,
+    "reason": "The shaft now has its other end joint, so its ridged end may be ready for the sliding sleeve.",
+    "choice": {
+      "combine": "Sliding end joint",
+      "with": "Tube with end joint"
+    },
+    "expectation": "The sleeve will slide over the shaft's ridged end, allowing the shaft to change length.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Fitting the other end joint first allowed the sliding sleeve to join the tube, completing the shaft's sliding end.",
+    "reaction": "The sliding connection now matches what I expected, though the required order was not obvious.",
+    "step": 12,
+    "reason": "The shaft should connect the gearbox to the rear axle, so I will try attaching it to the gearbox first.",
+    "choice": {
+      "combine": "Propeller shaft",
+      "with": "Gearbox with overdrive"
+    },
+    "expectation": "One flange will attach to the gearbox, leaving the other end available for the rear axle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft had to connect to the rear axle first; the compatibility feedback did that automatically.",
+    "reaction": "The required order was not obvious to me.",
+    "step": 13,
+    "reason": "The shaft now projects forward from the axle, so I will connect it to the gearbox.",
+    "choice": {
+      "combine": "Rear axle with shaft",
+      "with": "Gearbox with overdrive"
+    },
+    "expectation": "The shaft will connect the rear axle to the gearbox.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The axle and shaft cannot yet connect directly to the gearbox, so another assembly step is needed.",
+    "reaction": "The required order is still unclear.",
+    "step": 14,
+    "reason": "The clutch sits between the engine and gearbox, so connecting them first is a plausible next step.",
+    "choice": {
+      "combine": "Gearbox with overdrive",
+      "with": "Pedal-operated engine clutch"
+    },
+    "expectation": "The gearbox will attach to the engine through the clutch, ready to connect to the rear axle.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Gearbox with overdrive"
+        },
+        "reason": "Its compatibility list could confirm the required order."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gearbox is now attached to the engine, leaving its overdrive end pointing toward the shaft.",
+    "reaction": "That connection makes the remaining assembly clearer.",
+    "step": 15,
+    "reason": "The shaft projecting from the rear axle should now reach the assembled engine and gearbox.",
+    "choice": {
+      "combine": "Rear axle with shaft",
+      "with": "Engine and gearbox"
+    },
+    "expectation": "The shaft will connect the gearbox to the rear axle while accommodating changes in angle and distance.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed assembly confirms that joints at both ends accommodate changing angles while the sliding middle accommodates changing distance, carrying the twist to the rear axle.",
+    "reaction": "It was satisfying to see the separate joint and sliding pieces serve the chapter’s original question.",
+    "step": 16,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Completing the shaft and connecting it to the axle made the relationship between bending, sliding and transmitting rotation clear. I can now predict why the connection needs both kinds of movement.",
+        "steps": [
+          11,
+          15
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Repeatedly finding that plausible connections were unavailable until another assembly was completed felt confusing and repetitive, especially when the sleeve and ridged shaft already looked compatible.",
+        "steps": [
+          9,
+          10,
+          13
+        ]
+      },
+      "surprise": {
+        "text": "The sliding joint needed both forks around the cross before accepting the cups, unlike the earlier flange pivot, which accepted cups with one fork in place.",
+        "steps": [
+          4,
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Fitting the shaft’s other end joint before joining its sliding sleeve felt like an unexplained ordering requirement; the matching shapes alone did not suggest it.",
+        "steps": [
+          9,
+          10,
+          11
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see more mechanisms explained through their movement, although I would hope for clearer cues about required assembly order.",
+        "steps": [
+          8,
+          11,
+          15
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

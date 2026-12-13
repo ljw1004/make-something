@@ -1,0 +1,136 @@
+[
+  {
+    "step": 1,
+    "reason": "The crank should drive the toothed wheels, so I need a gear on it.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Engine"
+    },
+    "expectation": "The engine will have a small gear ready to mesh with a cam wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now try meshing a cam with the crank gear.",
+    "reaction": "The picture confirms where the gear went despite the unchanged name.",
+    "step": 2,
+    "reason": "I guess the two dots mark two contacts, one with the crank and one with the other cam.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The exhaust wheel will mesh with the small gear.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Inlet cam wheel",
+          "with": "Engine"
+        },
+        "reason": "Both wheels have teeth and I am unsure what the dots mean."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I take pinion to mean the small crank gear. The engine name gives the next fit.",
+    "reaction": "The larger wheel makes slower turning plausible, though I cannot check half speed.",
+    "step": 3,
+    "reason": "The engine explicitly lacks the inlet cam.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "It will mesh with the exhaust wheel and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both cams turn once per piston push cycle, in opposite directions.",
+    "reaction": "That connected the opening speed fact to the earlier two crank turns for me.",
+    "step": 4,
+    "reason": "The cylinder head should put the valves above the piston before I link them to the cams.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine"
+    },
+    "expectation": "The head will sit on the barrel with the rocker arms ready for the rods.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Pushrod and follower",
+          "with": "Engine"
+        },
+        "reason": "The sliding foot could sit on a cam first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rods must go on first by elimination.",
+    "reaction": "I still do not see why the head has to wait.",
+    "step": 5,
+    "reason": "Only the rod and engine remain as a possible pair.",
+    "choice": {
+      "combine": "Pushrod and follower",
+      "with": "Engine"
+    },
+    "expectation": "The cam bumps will lift the sliding feet and rods.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I see where the rods reach but have yet to see the feet move.",
+    "reaction": "The new name clears up when to retry.",
+    "step": 6,
+    "reason": "The head is the only piece left and the engine now calls for it.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine"
+    },
+    "expectation": "The rods will tip the rocker arms to open the valves at different times.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can distinguish the two upward strokes by the valves now. I still cannot describe both downward strokes.",
+    "reaction": "Seeing the same piston motion do two different jobs was satisfying.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The final fit showed why timing matters. A rising piston can push gas out through an open valve or squeeze it with both shut.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed head fit gave no clue what was missing. The next picture showed rod position but left me guessing how the cam bump lifts the foot and whether that foot is the follower.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The cams turn opposite ways yet both keep the same pace of one turn per two crank turns.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "I could not explain why the rods had to precede the head. My guess about the dots went unconfirmed, and I only inferred that pinion meant the small gear.",
+        "steps": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the valves through the downward strokes and see what gives the piston its push.",
+        "steps": [
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "step": 1,
+    "reason": "The large toothed wheel looks like a way to connect the camshaft to the timing chain, advancing the goal of keeping it in step with the crank.",
+    "choice": 1,
+    "expectation": "I expect the wheel to fit onto the camshaft; I’m not yet sure how the timing will be set.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark plugs may help prepare the cylinder head, but I want to tackle the shaft timing first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The large toothed wheel is now on the camshaft, ready to be joined to the moving pistons and crank.",
+    "reaction": "The fitting was straightforward; I’m curious how the shafts will be kept in step.",
+    "step": 2,
+    "reason": "Joining the camshaft to the crank assembly advances the timing goal.",
+    "choice": 1,
+    "expectation": "I expect the camshaft to be positioned alongside the crank, though I don't yet know how they will be linked.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark plugs should help prepare the head, but I want to continue the timing assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The camshaft sits alongside the cylinders, with its large wheel at the front; it still needs a link to the crank.",
+    "reaction": "Its position makes sense, and I'm curious how the wheels will connect.",
+    "step": 3,
+    "reason": "The small crank sprocket should give the chain a wheel on the crank to connect to the camshaft wheel.",
+    "choice": 1,
+    "expectation": "I expect the small toothed wheel to fit onto the crank, probably at the front near the larger wheel.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The plugs also prepare the head, but I want to finish the timing connection first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both toothed wheels are aligned at the front, with their timing dots facing each other, ready for the chain.",
+    "reaction": "The facing dots suggest an alignment rule, though I don't yet know why that position matters.",
+    "step": 4,
+    "reason": "The chain should link the two wheels and keep the shafts moving together.",
+    "choice": 1,
+    "expectation": "I expect the chain to loop around both sprockets; the different wheel sizes may make the shafts turn at different speeds.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The plugs help prepare the head, but I want to finish linking the shafts first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The chain links the wheels, and the smaller wheel turns twice for each turn of the larger one. I can now see how their different sizes keep the shafts at different speeds.",
+    "reaction": "Seeing the two-to-one motion makes the timing connection clearer.",
+    "step": 5,
+    "reason": "The tensioner seems like the next part needed to keep the chain in place.",
+    "choice": 1,
+    "expectation": "I expect its curved shoe to press against the chain and keep it from hanging loose, though I don't know exactly how it fits.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The plugs still need fitting, but I want to finish the chain assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shoe takes up slack in the chain, completing the timing goal and revealing the four-stroke goal.",
+    "reaction": "The shoe's contact with the chain makes its purpose clear.",
+    "step": 6,
+    "reason": "This is the only offered combination, and fitting the plugs should help prepare the cylinder head.",
+    "choice": 1,
+    "expectation": "I expect the plugs to fit into the head with the valves, though I don't yet know how they contribute to the four strokes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plugs are fitted with their tips inside the chambers; their role in the cycle is still unclear.",
+    "reaction": "I can see where the plugs go, but not yet what happens at their tips.",
+    "step": 7,
+    "reason": "This is the only offered combination; the gasket appears to prepare the head to meet the block.",
+    "choice": 1,
+    "expectation": "I expect the gasket to fit against the head with its large holes aligned with the chambers, though I’m not sure exactly how it seals the joint.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gasket frames the chambers and completes preparation of the head for the block.",
+    "reaction": "The aligned holes make the fitting clear, though the sealing mechanism remains unexplained.",
+    "step": 8,
+    "reason": "This is the only offered combination, and it should join the prepared head to the engine block.",
+    "choice": 1,
+    "expectation": "I expect the head and gasket to fit onto the block, bringing the valves and plugs over the cylinders; I’m unsure whether that alone will demonstrate all four strokes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Joining the head to the block completed the engine. I can now distinguish the two upward trips: one squeezes the fresh charge with both valves shut; the other releases exhaust through an open valve. The result does not show all four strokes in detail.",
+    "reaction": "The contrast between the two rises clarified the chapter’s opening question, though I still wonder what happens on both downward trips.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the timing chain was most worthwhile: the picture showed the smaller wheel turning twice for each turn of the larger one, making the shafts’ different speeds understandable.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the spark plugs was less informative: their tips ended up in the chambers, but their role in the cycle remained unclear.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The two upward piston trips do different jobs: one compresses the fresh charge with valves shut, while the other lets exhaust escape.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "No fitting felt purposeless, but I relied on the gasket label and its matching holes; how it seals the joint was not explained.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would choose to continue: the chain’s two-to-one motion and the different upward strokes made me curious about how the rest of the cycle works.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

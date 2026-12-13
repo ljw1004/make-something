@@ -1,0 +1,99 @@
+[
+  {
+    "step": 1,
+    "reason": "The many turns around iron remind me of a transformer. I want to see how it makes high voltage.",
+    "choice": 1,
+    "expectation": "The fine sleeve fits over the core, leaving room for the heavy winding.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fine turns are in place. I can add the outer sleeve.",
+    "reaction": "A neat fit as expected.",
+    "step": 2,
+    "reason": "Both windings should share the iron core to make the coil.",
+    "choice": 1,
+    "expectation": "The red turns go outside the fine copper and complete the ignition coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil is complete. I need to see what triggers the spark.",
+    "reaction": "I wanted more than a description of the layers.",
+    "step": 3,
+    "reason": "The hinged contacts look like a switch that could interrupt current in the coil.",
+    "choice": 2,
+    "expectation": "The cam opens the switch, perhaps causing a voltage pulse.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The cap fits the plug, but I am more curious about the switch."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The switch is on the low-voltage side. I still need the plug ready.",
+    "reaction": "The unchanged coil name made me check the picture for what changed.",
+    "step": 4,
+    "reason": "Only move available and it meets the lead goal.",
+    "choice": 1,
+    "expectation": "The rubber cap slips over the plug with the cable free to connect to the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The capped plug is ready to connect.",
+    "reaction": "Easy to picture the snug grip.",
+    "step": 5,
+    "reason": "The only move links the plug to the likely high-voltage output.",
+    "choice": 1,
+    "expectation": "A spark jumps the gap when the switch opens, though I have seen no power source.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The flash confirms the spark comes when the contacts open.",
+    "reaction": "Satisfying to see the two gaps in action together.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the switch open just as the plug flashed gave the contact breaker a clear job.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The second winding just repeated the wrapping picture. I wanted to know why one wire is finer and has more turns.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The low-voltage wire made me notice how little voltage the switch handles compared with the plug.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The fits made sense. I guessed from school science which winding takes power. I still cannot explain from the chapter where current comes from or how breaking it produces thousands of volts.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what turns the breaker cam so the plug fires at the right point in the piston stroke.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

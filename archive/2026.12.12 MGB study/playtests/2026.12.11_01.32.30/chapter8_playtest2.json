@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The hollow thick-wire winding looks sized to fit around the iron core, starting the coil.",
+    "choice": {
+      "combine": "Thick-wire winding",
+      "with": "Ignition coil core"
+    },
+    "expectation": "The winding will fit around the core, forming part of the ignition coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The thick-wire winding fits around the core; the fine-wire winding is the remaining visible coil part.",
+    "reaction": "The result matched the pictured shapes.",
+    "step": 2,
+    "reason": "The fine-wire winding appears to complete the coil around the first winding and core.",
+    "choice": {
+      "combine": "Fine-wire winding",
+      "with": "Core with first winding"
+    },
+    "expectation": "The fine-wire winding will be added to make the ignition coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two windings around the iron core make the ignition coil; the next goal is to route its sparks.",
+    "reaction": "The layered cutaway makes the coil's construction clearer, though not yet how it produces a spark.",
+    "step": 3,
+    "reason": "The hooked springs and pivoting weights look like parts of the same moving mechanism.",
+    "choice": {
+      "combine": "Distributor weight springs",
+      "with": "Swing-out timing weights"
+    },
+    "expectation": "The springs will attach to the weights and pull against their outward movement.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs connect the weights to posts and stretch as the weights swing apart; their timing role is still unclear.",
+    "reaction": "The movement matches what I expected.",
+    "step": 4,
+    "reason": "The four-bump cam and ignition points look like the parts needed to open the switch four times per turn.",
+    "choice": {
+      "combine": "Four-bump timing cam",
+      "with": "Ignition points and condenser"
+    },
+    "expectation": "The cam will operate the contacts as its four bumps pass them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cam first fits onto the spring-loaded weights; their outward movement shifts its timing mark ahead of the shaft's mark.",
+    "reaction": "I was surprised the weights had to be fitted before the points; why the timing shifts is still unclear.",
+    "step": 5,
+    "reason": "With the cam mounted, the ignition points appear ready to be opened by its four bumps.",
+    "choice": {
+      "combine": "Cam on timing weights",
+      "with": "Ignition points and condenser"
+    },
+    "expectation": "The mounted cam will operate the contacts four times per turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The mounted cam opens the contact pads four times per turn, completing the switch goal.",
+    "reaction": "The bump-and-switch motion is clear, though the condenser's role is still unexplained.",
+    "step": 6,
+    "reason": "The rotor's central strip and the cap's four contacts suggest they work together to direct sparks to the leads.",
+    "choice": {
+      "combine": "Spark distributor rotor",
+      "with": "Distributor cap and leads"
+    },
+    "expectation": "The rotor will fit inside the cap to direct sparks to its four contacts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor fits onto the distributor spindle above the points before the cap goes on.",
+    "reaction": "The shared spindle makes the rotor's turning motion clearer; I had guessed the assembly order incorrectly.",
+    "step": 7,
+    "reason": "The cap's four contacts should surround the mounted rotor and connect it to the leads.",
+    "choice": {
+      "combine": "Distributor cap and leads",
+      "with": "Rotor above the points"
+    },
+    "expectation": "The cap will fit over the rotor, allowing its tip to pass the four contacts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cap surrounds the rotor, whose tip passes a separate contact for each plug lead.",
+    "reaction": "The cutaway makes the distribution path easier to picture.",
+    "step": 8,
+    "reason": "The ignition coil supplies the spark and the distributor routes it to the plug leads, so they should connect.",
+    "choice": {
+      "combine": "Ignition coil",
+      "with": "Distributor with plug leads"
+    },
+    "expectation": "The coil will connect to the distributor so sparks can be sent to the four leads.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil connects to the cap, and the turning rotor directs sparks to the four leads in turn; all goals are complete.",
+    "reaction": "The shared-coil arrangement is clearer, although how the coil produces a spark remains unexplained.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the cam to the contacts made the four-times-per-turn switch motion easy to picture: each bump lifts the switch arm.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Building the coil showed its layered construction but did not explain how the windings produce a spark.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I expected the cam to fit directly to the points, but it first attached to spring-loaded weights that shift its timing mark. Why that shift is needed remains unclear.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The condenser came bundled with the points without an explanation of its role, so its purpose felt unclear rather than obviously connected to my choice.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the visible moving parts made the switch and distributor understandable, and I would be curious to see whether later chapters explain the electrical side as clearly.",
+        "steps": [
+          5,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

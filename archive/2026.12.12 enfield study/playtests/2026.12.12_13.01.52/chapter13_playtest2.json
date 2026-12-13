@@ -1,0 +1,158 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal names both pieces.",
+    "choice": {
+      "combine": "Inner tube",
+      "with": "Ribbed front tyre"
+    },
+    "expectation": "The tube should fit inside the tyre.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tyre is ready to go on the rim later.",
+    "reaction": "Straightforward fit.",
+    "step": 2,
+    "reason": "The bent wire head looks like it could catch in a small hub hole.",
+    "choice": {
+      "combine": "Front spoke",
+      "with": "Front hub and drum"
+    },
+    "expectation": "The spokes should spread out from the hub.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front spoke",
+          "with": "Front rim"
+        },
+        "reason": "The rim also has holes for the wire ends."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Neither end of the spoke can go on yet. I will try filling the drum first.",
+    "reaction": "Surprised that both sets of holes are unusable.",
+    "step": 3,
+    "reason": "The previous chapter said the brake shoes push out inside the drum.",
+    "choice": {
+      "combine": "Front brake",
+      "with": "Front hub and drum"
+    },
+    "expectation": "The shoes should sit inside the hub with the link outside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I will try positioning the two circles before adding spokes.",
+    "reaction": "Two plausible fits ruled out with no clue why.",
+    "step": 4,
+    "reason": "The hub and rim need to line up for the wires to span them.",
+    "choice": {
+      "combine": "Front hub and drum",
+      "with": "Front rim"
+    },
+    "expectation": "A centred hub inside a loose rim, ready for spokes.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front tyre",
+          "with": "Front rim"
+        },
+        "reason": "The tyre should fit the rim too."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two rows of holes are now one target.",
+    "reaction": "The gap makes the next move clear.",
+    "step": 5,
+    "reason": "The wire can bridge the gap between the holes.",
+    "choice": {
+      "combine": "Front spoke",
+      "with": "Front hub inside rim"
+    },
+    "expectation": "Spokes will tie the rim to the hub so they turn together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spokes are in. The wheel name points to the tyre next.",
+    "reaction": "Satisfying to close that gap.",
+    "step": 6,
+    "reason": "The wheel explicitly names the missing tyre.",
+    "choice": {
+      "combine": "Front tyre",
+      "with": "Front wheel without tyre"
+    },
+    "expectation": "The tyre will sit around the rim leaving the drum open.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front brake",
+          "with": "Front wheel without tyre"
+        },
+        "reason": "The new goal calls for the brake."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Only the brake and wheel remain.",
+    "reaction": "The open drum confirms where the brake goes.",
+    "step": 7,
+    "reason": "The shoes fit inside the drum and this is the only pair left.",
+    "choice": {
+      "combine": "Front brake",
+      "with": "Front wheel with open drum"
+    },
+    "expectation": "The brake will fill the drum with its arms accessible outside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake plate doubles as the hub cover. All goals are complete.",
+    "reaction": "Nice to see the linked arms again.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the gap and then bridging it with wires helped me picture how slowing the hub slows the rim.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The second identical rejection left me guessing what had to change before the brake would fit.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I could combine two circles with empty space between them before adding anything to hold them together.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "I still cannot explain why I could not hook one spoke into the hub first or fit the brake while the drum was already open. I guessed that flange meant the edge with holes.",
+        "steps": [
+          2,
+          3,
+          4,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what pulls the linked arms and what holds the brake plate still while the wheel turns.",
+        "steps": [
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

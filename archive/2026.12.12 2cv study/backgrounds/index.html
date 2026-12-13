@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La 2 CV · Workshop surfaces</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f6;color:#202831;font:15px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{max-width:1660px;padding:28px clamp(12px,3vw,48px) 44px;margin:auto}
+header,nav,.caption{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+h1{font:normal clamp(26px,3vw,38px)/1.2 Georgia,serif;margin:0 0 6px}
+p{color:#46525d;margin:0}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:none;padding:0}
+nav{gap:5px;flex-wrap:wrap}
+nav button,dialog button{padding:10px 14px;font-size:14px;border-radius:7px;background:#e2e6e9}
+button:hover{color:#214e81}
+button[aria-pressed=true]{color:white;background:#213a52}
+button:focus-visible{outline:3px solid #396fa5;outline-offset:3px}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 16px}
+img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.preview{display:block;aspect-ratio:390/844;outline:1px solid #0001;outline-offset:-1px;background-size:500% var(--sheet-height);background-image:url(parts.webp)}
+#grid.plain .preview{background-image:url(plain.webp)}
+.caption{padding-top:10px;gap:9px;font-weight:550;line-height:1.2;font-size:clamp(13px,1.2vw,18px);text-align:left}
+.number{color:#626e7a;font-variant-numeric:tabular-nums;font-weight:400}
+dialog{border:none;padding:0;background:#f4f5f6;max-height:100dvh;max-width:100vw;color:inherit}
+dialog::backdrop{background:#101922da}
+.viewer{display:flex;align-items:center;flex-direction:column;padding:10px;gap:10px}
+#detail{width:min(calc((100dvh - 126px)*390/844),calc(100vw - 20px),520px)}
+#detail img{outline:1px solid #0001}
+dialog h2{font-size:16px;font-weight:550;margin:0}
+dialog button{min-width:42px}
+@media(max-width:920px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}nav button,dialog button{padding:9px}header{margin-bottom:18px}.caption{gap:5px}}
+</style>
+<main>
+<header>
+ <div><h1>La 2 CV · The dynamo and cooling fan</h1>
+ <p>Chapter 5 at the same scale on each surface. Select a picture to look closer.</p></div>
+ <nav aria-label="View">
+  <a href="contact.png">PNG contact sheet</a>
+  <button id="parts" aria-pressed="true">With parts</button>
+  <button id="plain" aria-pressed="false">Surfaces only</button>
+  <button id="current">Original bench</button>
+ </nav>
+</header>
+<div id="grid"></div>
+</main>
+<dialog aria-labelledby="title">
+ <div class="viewer">
+  <h2 id="title" aria-live="polite"></h2>
+  <div id="detail"><img alt=""></div>
+  <nav aria-label="Compare surfaces">
+   <button id="prev" aria-label="Previous surface">←</button>
+   <button id="compare" aria-pressed="false">Original bench</button>
+   <button id="next" aria-label="Next surface">→</button>
+   <button id="close">Close</button>
+  </nav>
+ </div>
+</dialog>
+<script>
+const surfaces=[
+ ['00-original','Original bench'],['01-bench','Blue workbench'],['02-zinc','Zinc counter'],
+ ['03-green','Bottle green'],['04-seyes','Seyès paper'],['05-vichy','Vichy cotton'],
+ ['06-slate','Slate'],['07-twill','Bleu de travail'],['08-celadon','Celadon enamel'],
+ ['09-paper','Printer’s paper'],['10-lino','Aubergine lino'],
+ ['11-garage','Garage cement'],['12-remise','Packed earth'],['13-torchon','Striped torchon'],
+ ['14-earth','Packed earth'],['15-brick','Herringbone brick'],['16-lawn','Front lawn'],
+ ['17-tan','Paris garden path'],
+ ['18-oxide','Iron oxide'],['19-chestnut','Chestnut'],['20-ochre','Yellow ochre'],
+ ['21-wine','Wine lees'],['22-sage','Sage green'],['23-blue','Faïence blue'],
+ ['24-grit','Fine grit'],['25-gravel','Loose gravel'],['26-yard','Worn yard'],
+ ['27-luxembourg','Luxembourg'],['28-tuileries','Tuileries'],['29-track','Worn track'],
+ ['30-packed','Hard-packed track'],['31-fine','Fine limestone'],['32-worn','Worn limestone'],
+ ['33-soft','Softened gravel'],['34-grain','Compacted earth'],
+ ['35-cour','Workshop yard'],['36-court','Packed yard'],
+ ['37-scuffed','Scuffed yard'],['38-trodden','Well-trodden yard'],
+ ['39-earth','Worn earth'],['40-light','Light scuffed yard']
+]
+const get=id=>document.getElementById(id)
+const dialog=document.querySelector('dialog')
+let selected=1, original=false, parts=true
+function file(i){
+ return !parts && !i ? '../manivelle/art/bench.jpg' : (parts?'views/':'surfaces/')+surfaces[i][0]+'.jpg'
+}
+function populate(value){
+ parts=value
+ get('parts').setAttribute('aria-pressed',value)
+ get('plain').setAttribute('aria-pressed',!value)
+ get('grid').classList.toggle('plain',!parts)
+ if(get('grid').childElementCount)return
+ // Preview sheets hold five columns in catalogue order.
+ const rows=Math.ceil((surfaces.length-1)/5)
+ get('grid').style.setProperty('--sheet-height',rows*100+'%')
+ surfaces.slice(1).forEach(([id,name],index)=>{
+  const button=document.createElement('button')
+  button.innerHTML='<span class="preview"></span><span class="caption"><span class="number">'+id.slice(0,2)+'</span>'+name+'</span>'
+  button.firstElementChild.style.backgroundPosition=(index%5)*25+'% '+Math.floor(index/5)*100/(rows-1)+'%'
+  button.onclick=()=>{selected=index+1;original=false;show()}
+  get('grid').append(button)
+ })
+}
+function show(){
+ const index=original?0:selected
+ get('detail').firstElementChild.src=file(index)
+ get('title').textContent=(index?surfaces[index][0].slice(0,2)+'  ·  ':'')+surfaces[index][1]
+ get('compare').setAttribute('aria-pressed',original)
+ if(!dialog.open)dialog.showModal()
+}
+function step(delta){
+ const count=surfaces.length-1
+ selected=1+(selected-1+delta+count)%count
+ original=false
+ show()
+}
+get('prev').onclick=()=>step(-1)
+get('next').onclick=()=>step(1)
+get('compare').onclick=()=>{original=!original;show()}
+get('current').onclick=()=>{original=true;show()}
+get('parts').onclick=()=>populate(true)
+get('plain').onclick=()=>populate(false)
+get('close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+dialog.onkeydown=e=>{
+ if(e.key==='ArrowRight')step(1)
+ if(e.key==='ArrowLeft')step(-1)
+}
+populate(true)
+</script>
+</html>

@@ -1,0 +1,147 @@
+[
+  {
+    "step": 1,
+    "reason": "The release rod appears sized to run inside the hollow handbrake handle, helping make the lever catch and release.",
+    "choice": {
+      "combine": "Release button and rod",
+      "with": "Handbrake lever"
+    },
+    "expectation": "The button and rod will fit into the lever.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The button and rod fit inside the lever, with the rod reaching towards the pivot where the catch likely belongs.",
+    "reaction": "The visible rod path makes the next connection plausible.",
+    "step": 2,
+    "reason": "The pivoting catch should connect to the rod at the lever's foot.",
+    "choice": {
+      "combine": "Handbrake catch",
+      "with": "Lever with button"
+    },
+    "expectation": "The catch will fit at the lever pivot and connect to the release rod.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The release rod reaches the pointed catch at the lever pivot, leaving the ratchet teeth as its likely mating surface.",
+    "reaction": "The connection is clear from the described picture.",
+    "step": 3,
+    "reason": "The catch's pointed finger should engage the saw-like ratchet teeth to hold the lever.",
+    "choice": {
+      "combine": "Ratchet teeth",
+      "with": "Lever with catch"
+    },
+    "expectation": "The catch will engage the teeth and hold the lever until the button releases it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The catch now sits in the ratchet and the lever goal is complete; the parking brake still needs connecting to the axle.",
+    "reaction": "The notch makes the holding mechanism easy to picture.",
+    "step": 4,
+    "reason": "The short cross-axle cable and balance levers appear to belong together to reach both sides.",
+    "choice": {
+      "combine": "Cross-axle cable",
+      "with": "Cable balance levers"
+    },
+    "expectation": "The cable will attach to the balance levers as part of the connection to both rear brakes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The short cable attaches to the pivoted balance levers; the long cable is still needed to connect them to the hand lever.",
+    "reaction": "The sideways cable makes the layout easier to picture.",
+    "step": 5,
+    "reason": "The long cable likely connects the hand lever to the balance mechanism.",
+    "choice": {
+      "combine": "Long handbrake cable",
+      "with": "Balance lever and cable"
+    },
+    "expectation": "The long cable will attach to the balance levers to transmit the hand lever's pull.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The long cable joins the balance mechanism, completing the route to both sides; it still needs to operate the rear brakes.",
+    "reaction": "The description makes the split cable route clearer.",
+    "step": 6,
+    "reason": "The two-way cable should connect to the rear drum brakes to pull their mechanisms.",
+    "choice": {
+      "combine": "Two-way brake cable",
+      "with": "Rear drum brakes"
+    },
+    "expectation": "The cable will attach to the rear brakes on both sides.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable could not yet attach to the brakes; it automatically joined the latching handbrake instead.",
+    "reaction": "The required order was not obvious, but the connection now makes sense.",
+    "step": 7,
+    "reason": "The assembled handbrake and cables should connect to the rear drum brakes.",
+    "choice": {
+      "combine": "Handbrake and cables",
+      "with": "Rear drum brakes"
+    },
+    "expectation": "The cables will connect the hand lever to the rear brake mechanisms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The handbrake cables now reach both drum levers and open the shoes; the assembly still needs fitting to the rear axle.",
+    "reaction": "The described shoe movement makes the cable's purpose clear.",
+    "step": 8,
+    "reason": "The remaining goal is to fit the parking brake to the rear axle, so the drum assembly should join the axle.",
+    "choice": {
+      "combine": "Handbrake on drums",
+      "with": "Engine to rear axle"
+    },
+    "expectation": "The handbrake-equipped drums will fit onto the rear axle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The handbrake-equipped drums are fitted to the axle, completing the goals. The final explanation confirms that the catch holds the brakes on until the button releases it.",
+    "reaction": "The link between the clicks and the brakes staying on is satisfying, though “pawl” is an unfamiliar term for the catch.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the handbrake cables to the drums made the mechanism concrete: raising the lever opens the shoes, while the catch holds the lever in place.",
+        "steps": [
+          3,
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Joining the two cables was less clear than the lever assembly: the described route was visible, but how the balance levers shared the pull was still hard to picture.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The failed attempt to attach the cable directly to the drums instead automatically joined it to the handbrake. I had expected the brake connection to come first.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Requiring the cable to join the handbrake before the drums felt like an ordering rule rather than an obvious physical necessity, although the automatic combination kept progress moving.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would choose to continue: tracing the hand lever through the cables to the shoes made an everyday control more understandable, despite the unclear assembly order.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

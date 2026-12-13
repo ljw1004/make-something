@@ -1,0 +1,127 @@
+[
+  {
+    "step": 1,
+    "reason": "Both valves need springs. I will start with the larger one.",
+    "choice": {
+      "combine": "Valve spring",
+      "with": "Inlet valve"
+    },
+    "expectation": "The coil should fit around the thin stem.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Valve spring",
+          "with": "Exhaust valve"
+        },
+        "reason": "The smaller valve has a similar stem."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring needs something else in place first.",
+    "reaction": "The goal led me straight into a dead end.",
+    "step": 2,
+    "reason": "The casting already has round seats for the valves.",
+    "choice": {
+      "combine": "Inlet valve",
+      "with": "Cylinder head casting"
+    },
+    "expectation": "The broad head should cover one passage.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new name explicitly identifies the missing valve.",
+    "reaction": "Easy to picture the two sides now.",
+    "step": 3,
+    "reason": "The right opening is still empty.",
+    "choice": {
+      "combine": "Exhaust valve",
+      "with": "Head without exhaust valve"
+    },
+    "expectation": "Both stems will stick up ready for springs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can retry the spring on the whole head.",
+    "reaction": "Satisfying to see both stems lined up.",
+    "step": 4,
+    "reason": "The stems are exposed and the name calls for springs.",
+    "choice": {
+      "combine": "Valve spring",
+      "with": "Head without springs"
+    },
+    "expectation": "A coil around each stem should pull the valves back to their seats.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The caps look like places for the levers to press.",
+    "reaction": "Seeing both coils fitted together was satisfying.",
+    "step": 5,
+    "reason": "The new goal names the rocker arms and the head needs them.",
+    "choice": {
+      "combine": "Rocker arm",
+      "with": "Head without rocker arms"
+    },
+    "expectation": "The levers should tip to press the valves down against the springs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The arms touch the stem tips. I still do not know what moves the other ends.",
+    "reaction": "Curious whether the gap is for the little valve.",
+    "step": 6,
+    "reason": "Only the head and compression release remain and the goal asks for the release.",
+    "choice": {
+      "combine": "Compression release",
+      "with": "Cylinder head"
+    },
+    "expectation": "The threaded valve may screw into the gap to let pressure escape.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The release fits the gap as guessed. I still cannot explain when or why to release pressure.",
+    "reaction": "Pleasing fit, though I wanted to see what the lever does.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the coils around the stems and then the rocker arms touching the tips let me picture a lever pushing a valve open and a spring pulling it shut. That motion is still my guess.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The first failure gave me no clue why a spring could not go on a loose valve. The round seats in the opening picture helped me recover.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The gap between the arms turned out to be just where the little brass release went. I had started reading the pictures for clues to the next fit.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The placement made sense, but I fitted the compression release because it was the last part. I cannot explain what operating it does for the rider.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what rocks those arms and how the engine makes the inlet and exhaust open at different times as the crank turns.",
+        "steps": [
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

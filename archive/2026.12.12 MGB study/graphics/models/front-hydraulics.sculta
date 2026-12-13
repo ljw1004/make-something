@@ -1,0 +1,94 @@
+# Caliper and disc use Y as the wheel axis. The pedal pushes into an X-axis master.
+units("mm")
+def seal_stock(p) = p | smooth(35) | mat("black hydraulic seal",color=(.080,.084,.084),metallic=.03,roughness=.77)
+def lining_stock(p) = p | smooth(29) | mat("brown graphite friction lining",color=(.29,.205,.139),metallic=.12,roughness=.84)
+def line_stock(p) = p | smooth(34) | mat("zinc plated steel pipe",color=(.64,.59,.47),metallic=.72,roughness=.44)
+def disc_stock(p) = p | smooth(34) | mat("ground brake disc faces",color=(.59,.626,.62),metallic=.84,roughness=.32)
+
+master_body = iron(revolve([(13,0),(25,0),(28,4),(28,104),(24,118),
+ (23,135),(17,141),(0,141),(0,124),(15,120),(16,107),(16,8),(13,0)],segs=88)
+ | rot(0,90,0) | cut(box(101,35,43,at=(59,15,16)))
+ | add(box(13,73,54,at=(1,0,-2)))
+ | cut(cyl(7,20,segs=48,axis=x,at=(0,25,0)))
+ | cut(cyl(7,20,segs=48,axis=x,at=(0,-25,0)))
+ | cut(cyl(13.4,30,segs=64,axis=x,at=(-1,0,0))))
+_res_outline = [(-35,-24),(35,-24),(45,-17),(45,20),(36,27),(-34,27),(-45,17),(-45,-18)]
+reservoir = iron(loft([(22,[(-17,-17),(17,-17),(21,-11),(21,13),(15,18),(-15,18),(-21,11),(-21,-13)]),
+ (40,_res_outline),(85,_res_outline),(91,_res_outline)]) | cut(box(63,42,58,at=(2,26,57))))
+reservoir_oil = blue(box(67,19,15,at=(0,15,47)))
+reservoir_lid = metal(extrude2d(_res_outline,87,93) | add(cyl(24,11,segs=72,z0=92)))
+master_union = brass(cyl(9,18,segs=6,axis=x) | add(cyl(5,22,segs=40,axis=x)))
+master_piston = metal(revolve([(0,-10),(9,-10),(13,-7),(13,7),(14.9,9),(14.9,25),
+ (12,28),(12,41),(14.8,43),(14.8,48),(0,48)],segs=78) | rot(0,90,0))
+master_cup = seal_stock(revolve([(7,46),(15.6,46),(16.4,52),(14.7,53),
+ (11,48),(7,48),(7,46)],segs=72) | rot(0,90,0))
+master_spring = metal(tube([(10*cos(2*pi*7*i/126),10*sin(2*pi*7*i/126),57+60*i/126)
+ for i in range(127)],r=1.8) | rot(0,90,0))
+master_fluid = blue(cyl(10,35,segs=64,axis=x,at=(97,0,0)))
+pedal_rod = metal(tube([(-52,0,3),(-36,0,4),(8,0,4)],r=6)
+ | add(pipe(10,5,11,segs=42,axis=y,at=(-52,0,3)))
+ | cut(cyl(5.5,20,segs=40,axis=y,at=(-52,0,3))))
+_pedal_profile = [(-56,45),(-37,44),(-33,33),(-37,7),(-53,-35),(-58,-83),
+ (-47,-131),(-28,-183),(-33,-195),(-51,-189),(-74,-131),(-90,-84),(-79,-33),(-65,8)]
+pedal_arm = iron(extrude2d(_pedal_profile,-7,7) | rot(90,0,0)
+ | add(pipe(17,8.5,27,segs=54,axis=y,at=(-47,0,32)))
+ | cut(cyl(8.7,34,segs=52,axis=y,at=(-47,0,32))))
+pedal_pad = seal_stock(box(26,80,64,at=(-37,0,-191)) | rot(0,3,0))
+pedal_rib = metal(box(4,72,4,at=(-54,0,-183)))
+
+# One inlet from the cylinder, two front branches, one union for the rear.
+master_pipe = line_stock(tube([(140,0,0),(176,0,0),(195,13,0),(204,38,0),
+ (232,59,0),(235,89,0),(235,89,-43)],r=4))
+brake_junction = brass(box(28,30,28,at=(235,89,-43)) | bevel(all,3,segs=2)
+ | add(cyl(10,47,segs=6,axis=y,at=(235,89,-43)))
+ | add(cyl(10,22,segs=6,axis=x,at=(218,89,-43)))
+ | add(cyl(10,23,segs=6,at=(235,89,-26)))
+ | cut(cyl(4,55,segs=40,axis=y,at=(235,89,-43)))
+ | cut(cyl(4,34,segs=40,axis=x,at=(221,89,-43)))
+ | cut(cyl(4,33,segs=40,at=(235,89,-29))))
+
+# Opposed pistons face across a 38 mm working slot before pads or disc exist.
+_cal_left = cyl(37,35,segs=64,axis=y,at=(0,-39,0)) | add(box(61,31,69,at=(0,-42,5)))
+_cal_right = cyl(37,35,segs=64,axis=y,at=(0,39,0)) | add(box(61,31,69,at=(0,42,5)))
+caliper_case = iron(_cal_left | add(_cal_right) | add(box(59,110,19,at=(-5,0,38)))
+ | add(box(14,112,13,at=(26,0,34)))
+ | cut(cyl(25.9,36,segs=72,axis=y,at=(0,31,0)))
+ | cut(cyl(25.9,36,segs=72,axis=y,at=(0,-31,0)))
+ | cut(cyl(27.6,7,segs=76,axis=y,at=(0,37,0)))
+ | cut(cyl(27.6,7,segs=76,axis=y,at=(0,-37,0)))
+ | cut(box(48,130,55,at=(0,0,32))))
+caliper_pipe = line_stock(tube([(-23,57,12),(-37,57,23),(-45,44,38),(-45,-37,38),(-35,-55,16),(-23,-55,12)],r=3))
+bleeder = brass(revolve([(0,0),(7,0),(7,6),(4.6,9),(4.6,15),(2.5,19),(0,19)],segs=42))
+caliper_seal = seal_stock(pipe(27.8,23.2,6.6,segs=84))
+caliper_piston = disc_stock(revolve([(0,0),(21.8,0),(24.4,1),(25.65,3),(25.65,28),
+ (24.5,30),(21,30),(21,25),(17,22),(0,22),(0,0)],segs=80))
+_pad = [(-29,-22),(29,-22),(34,-11),(35,11),(26,20),(9,24),(-9,24),(-26,20),(-35,11),(-34,-11)]
+pad_lining = lining_stock(extrude2d(_pad,0,10)
+ | cut(box(4,56,7,at=(0,0,2))))
+pad_back = metal(extrude2d(_pad,10,14) | add(box(71,12,4,at=(0,16,12)))
+ | add(pipe(8,3.7,4,segs=40,at=(-28,25,12)))
+ | add(pipe(8,3.7,4,segs=40,at=(28,25,12))))
+# Two legs from the stationary upright to the inboard caliper half.
+def stay(h) = tube([(-18,-36,h),(-42,-40,h),(-78,-39,h+20),(-105,-41,h+34)],r=10)
+caliper_mount = iron(stay(36) | add(stay(4)))
+caliper_mount_far = iron(caliper_mount | mirror(y))
+_disc = revolve([(34,-10),(50,-10),(53,0),(58,7),(136,7),
+ (140,5.5),(140,-5.5),(136,-7),(64,-7),(59,-15),(55,-20),
+ (34,-20),(34,-10)],segs=120)
+def rotor_bolt(i) = cyl(5.8,49,segs=42,at=(41*cos(i*pi/2+pi/4),41*sin(i*pi/2+pi/4),-15))
+disc = disc_stock(_disc | cut(rotor_bolt(0)) | cut(rotor_bolt(1))
+ | cut(rotor_bolt(2)) | cut(rotor_bolt(3))) | rot(-90,0,0)
+disc_mark = red(box(10,10,3,at=(119,5,6.5))) | rot(-90,0,0)
+
+# Keep the first lengths on the junction in both master-cylinder close-ups.
+near_branch = line_stock(tube([(235,105,-43),(235,178,-43)],r=4.2))
+far_branch = line_stock(tube([(235,73,-43),(235,-8,-43)],r=4.2))
+front_near_pipe = line_stock(tube([(-634,-197,279),(-577,-173,247),(-395,-197,170),(-362,-164,150),
+ (-282,-164,88),(-238,-136,14),(-238,307,14),(-205,370,24),(-165,404,24)],r=4.2))
+front_far_pipe = line_stock(tube([(-634,-383,279),(-577,-408,247),(-395,-383,170),(-367,-414,148),
+ (-290,-427,78),(-205,-420,24),(-165,-404,24)],r=4.2))
+front_near_hose = seal_stock(tube([(-165,404,24),(-155,421,22),(-139,436,28),
+ (-117,450,42),(-103,464,60),(-103,510,62)],r=7.5))
+front_far_hose = seal_stock(front_near_hose | mirror(y))
+front_open_union = brass(cyl(10,18,segs=6,axis=x))
+pressure_bead = blue(sphere(7,segs=32))

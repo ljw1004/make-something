@@ -41,9 +41,13 @@ test('the carousel uses a full-height phone scene and centered black desktop gut
   await expect.poll(async () => (await box(page, '.carousel-frame'))?.width).toBe(390);
   await expect.poll(async () => (await box(page, '.carousel-frame'))?.height).toBe(844);
   await page.setViewportSize({width: 1600, height: 1000});
-  await expect.poll(async () => (await box(page, '.carousel-frame'))?.x).toBeGreaterThan(0);
+  await expect.poll(async () => (await box(page, '.carousel-frame'))?.height).toBe(1000);
   const frame = (await box(page, '.carousel-frame'))!;
+  expect(frame.width).toBeCloseTo(390 * 1000 / 844, 1);
   expect(frame.x + frame.width / 2).toBeCloseTo(800, 0);
+  await page.getByRole('button', {name:'Dictionary Game', exact:true}).click();
+  await page.locator('.is-settled .carousel-art').evaluate((image: HTMLImageElement) => image.decode());
+  expect(await box(page, '.carousel-frame')).toEqual(frame);
   expect(await page.locator('#catalogue-app').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(0, 0, 0)');
 });
 

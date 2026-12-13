@@ -1,0 +1,116 @@
+[
+  {
+    "step": 1,
+    "reason": "The thin rod looks like it fits the hole in the slide base.",
+    "choice": {
+      "combine": "Tapered needle",
+      "with": "Throttle slide"
+    },
+    "expectation": "The point should hang below the slide.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new goal tells me where the point goes. I will seat the tube first.",
+    "reaction": "Satisfying to see the point hanging as expected.",
+    "step": 2,
+    "reason": "The jet has its own goal in the body and should line up with the slide.",
+    "choice": {
+      "combine": "Needle jet",
+      "with": "Carburettor body"
+    },
+    "expectation": "The tube should sit below the slide opening.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Throttle slide",
+          "with": "Needle jet"
+        },
+        "reason": "The point could fit the tube directly, but the body should hold them in line."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tube is lined up for the slide.",
+    "reaction": "The empty bore makes the next fit easy to picture.",
+    "step": 3,
+    "reason": "Lowering the slide into the bore should put the needle in the jet.",
+    "choice": {
+      "combine": "Throttle slide",
+      "with": "Carburettor body"
+    },
+    "expectation": "Lifting the slide should leave a thinner part of the needle inside the tube and more room for petrol.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The empty hinge puts the float on the body before the cup. I still have not seen the slide move.",
+    "reaction": "I had expected the float to attach to the chamber.",
+    "step": 4,
+    "reason": "The hinged amber lobes match the empty hinge under the body.",
+    "choice": {
+      "combine": "Float and valve",
+      "with": "Carburettor without float"
+    },
+    "expectation": "The float should swing up and down and move the little valve needle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The short needle points into the fuel inlet, so rising floats could shut off incoming petrol.",
+    "reaction": "I like finally being able to tell the jobs of the two needles apart.",
+    "step": 5,
+    "reason": "The cup is the only part left and should surround the hanging floats.",
+    "choice": {
+      "combine": "Float chamber",
+      "with": "Carburettor without float chamber"
+    },
+    "expectation": "Petrol should fill the cup until the floats lift the short needle and close the inlet.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I saw how lifting the slide opens the air passage and raises the long needle together. The float shutting off petrol is still my guess.",
+    "reaction": "The moving slide paid off the taper puzzle, but I wanted to see the cup fill.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Putting the long needle into the jet gave me a prediction I could check. When the slide rose, I could picture the thinner tip leaving more room in the tube as more air got through.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "After fitting the chamber I lost sight of the floats. I wanted to see whether rising petrol pushed the short needle into the inlet.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I expected the float to attach to the cup. Seeing the hinge on the body and the short needle pointing into the inlet made that placement click.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The fits made sense. I can identify the jet as the brass tube, but I still cannot explain what draws petrol up through it into the air passage.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the mixture into the engine and see how twisting the throttle actually lifts the slide.",
+        "steps": [
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,125 @@
+[
+  {
+    "step": 1,
+    "reason": "Only option. The long cover looks shaped for the two ends of the primary chaincase.",
+    "choice": 1,
+    "expectation": "The chain and rocker arms will be hidden under their covers.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the clutch under the same cover as the first chain.",
+    "reaction": "Satisfying fit for the long cover.",
+    "step": 2,
+    "reason": "The only move fills the empty centre of the frame.",
+    "choice": 1,
+    "expectation": "The gearbox will sit behind the engine facing the rear wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bare toothed wheel shows where the second chain goes.",
+    "reaction": "I want to see what catches the chain at the gearbox end.",
+    "step": 3,
+    "reason": "Only move. The chain should carry the turning force across the gap.",
+    "choice": 1,
+    "expectation": "A smaller toothed wheel at the gearbox will pull the chain around the rear sprocket.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now trace the second chain from the small gearbox sprocket to the wheel.",
+    "reaction": "Satisfying to see the loose ends joined. I wanted to see the wheel turn too.",
+    "step": 4,
+    "reason": "I want to follow the mixture into the engine before adding the spark.",
+    "choice": 3,
+    "expectation": "The carburettor will connect to the inlet passage in the head.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "I could start with power for the spark, but I want to see the air path first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the carburettor hangs, but I still have to guess where the mixture enters. The empty carrier suggests the battery next.",
+    "reaction": "The jump to the battery distracted me from the inlet.",
+    "step": 5,
+    "reason": "I will follow the carrier hint and put in a power source for ignition.",
+    "choice": 1,
+    "expectation": "The battery will sit in the carrier with wires ready for the coil.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spark was my planned next step, but the empty carrier caught my attention."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The open plug hole points to ignition. I cannot tell where the battery went.",
+    "reaction": "Odd to hear about the carburettor again after fitting a battery.",
+    "step": 6,
+    "reason": "The plug fits that hole and should put the spark near the mixture.",
+    "choice": 1,
+    "expectation": "The plug will sit in the cylinder head with its lead going to the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture the inlet side at the back and the exhaust opening at the front.",
+    "reaction": "Curious how the pipe gets from the front to the back.",
+    "step": 7,
+    "reason": "Only move. The curved pipe should fit the bare exhaust opening.",
+    "choice": 1,
+    "expectation": "The pipe will bend down and back to the silencer alongside the rear wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the pipe curving down from the head to the silencer, though I still cannot explain how the silencer quiets the exhaust.",
+    "reaction": "Seeing both sides of the cylinder described together helped.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the rear chain answered my question about what pulls it. I can picture the small toothed wheel at the gearbox pulling the loop around the rear wheel. That was satisfying even as the only move.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "After I fitted the battery I read about the carburettor behind the cylinder for the second time. I missed seeing the battery in its carrier or where its wires went.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I expected the exhaust to start at the back because that is where I pictured the silencer. The bare opening at the front made the bend in the pipe make sense.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The empty carrier steered me from fuel to the battery. I could follow the hint, but I still cannot explain the electrical connection between the battery and ignition coil or whether fitting one first matters.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see the engine start and both chains move. I can trace the rear chain now, but I still cannot explain how the gearbox passes the turn from the clutch to that small sprocket.",
+        "steps": [
+          1,
+          3,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

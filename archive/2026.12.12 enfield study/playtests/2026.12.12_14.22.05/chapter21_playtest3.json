@@ -1,0 +1,126 @@
+[
+  {
+    "step": 1,
+    "reason": "The only option closes the exposed parts named in the goal.",
+    "choice": 1,
+    "expectation": "The long cover hides the primary chain and the caps cover the rocker arms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the clutch under the same cover as the first chain.",
+    "reaction": "The two rounded ends make sense now.",
+    "step": 2,
+    "reason": "The only move fills the empty frame.",
+    "choice": 1,
+    "expectation": "The engine sits in the middle with the gearbox towards the rear wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bare rear sprocket shows where to run the second chain.",
+    "reaction": "Satisfying to fill that big gap.",
+    "step": 3,
+    "reason": "The only move links the gearbox to the wheel as promised.",
+    "choice": 1,
+    "expectation": "The chain ends join around the rear sprocket and a smaller one on the gearbox.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can trace the second chain from the small gearbox sprocket to the wheel.",
+    "reaction": "It clicked why the first chain could already be covered.",
+    "step": 4,
+    "reason": "I want to follow the fuel through the engine, starting at the inlet.",
+    "choice": 3,
+    "expectation": "The carburettor attaches near the inlet valve on the head.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Could start with electrical power but I want to see where the mixture enters first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where it hangs but cannot see the path to the inlet valve.",
+    "reaction": "The empty battery space drew my attention away from the fuel.",
+    "step": 5,
+    "reason": "Follow that cue and supply power for the spark.",
+    "choice": 1,
+    "expectation": "The battery sits in its carrier with a connection for the coil.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Spark comes next in the fuel sequence but I want to see its power source first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I assume the battery went in. The open plug hole points to ignition.",
+    "reaction": "Confusing to read about the carburettor again with no mention of the battery I fitted.",
+    "step": 6,
+    "reason": "Fill the open hole so the plug can ignite the mixture.",
+    "choice": 1,
+    "expectation": "The plug goes into the cylinder head and its lead runs to the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The red wire confirms the battery feeds the coil. I now know the exhaust exits at the front.",
+    "reaction": "Relieved to get the missing battery connection, though I lost sight of the plug.",
+    "step": 7,
+    "reason": "The only move gives spent gases a route out of the front opening.",
+    "choice": 1,
+    "expectation": "The pipe curves back alongside the bike to the silencer.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the intake behind the cylinder and the exhaust curving down from the front.",
+    "reaction": "The pipe completed the shape, though I hoped to see gases moving.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the rear chain made the two chains easy to distinguish. The first runs under the cover to the clutch and the second runs from the gearbox to the wheel.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "After I fitted the battery the picture repeated the carburettor position and pointed out a plug hole. I had to wait another move for confirmation of the battery connection.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I had pictured the exhaust starting at the back. Finding the bare opening at the front explained the bend in the pipe.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The parts had clear destinations. I followed the empty battery cue, but I cannot tell whether fitting it before ignition matters. I still cannot explain how the gearbox selects what turns the small sprocket or how the silencer quiets the exhaust.",
+        "steps": [
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see the engine start and find out when the rear chain begins moving as the rider lets the clutch out.",
+        "steps": [
+          3,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

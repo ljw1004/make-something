@@ -1,0 +1,47 @@
+# The leaves run fore and aft along X. The axle crosses the model on Y.
+def leaf_skin(p) = p | smooth(30) | mat("oiled spring steel",color=(.32,.35,.34),metallic=.66,roughness=.52)
+# The short strips preserve a common curvature at each stepped tip.
+def spring_point(span,base,i) = (span*((40-abs(40-i))/20-1),
+   base + 105*(span/550*((40-abs(40-i))/20-1))*(span/550*((40-abs(40-i))/20-1)) + 3.1*(40.5-i)/abs(40.5-i))
+def strip(span,base) = leaf_skin(extrude2d([spring_point(span,base,i) for i in range(81)],-24,24) | rot(90,0,0))
+leaf_main = strip(550,0)
+leaf_eye = leaf_skin(pipe(19,10,48,segs=62) | move(0,0,-24) | rot(-90,0,0))
+leaf_bush = rubber(pipe(10,6,50,segs=52) | move(0,0,-25) | rot(-90,0,0))
+leaf_1 = strip(489,-6.5)
+leaf_2 = strip(419,-13)
+leaf_3 = strip(342,-19.5)
+leaf_4 = strip(263,-26)
+leaf_5 = strip(185,-32.5)
+leaf_clip = metal(extrude2d([(-32,-30),(-32,17),(-26,23),(26,23),(32,17),(32,-30),
+  (25,-30),(25,16),(-25,16),(-25,-30)],-9,9) | rot(90,0,90))
+
+# Each shackle cheek carries two crosswise pivot pins.
+shackle_cheek = metal(extrude2d([(-20,9),(-9,18),(9,18),(20,7),(50,-67),
+  (46,-80),(34,-86),(22,-84),(12,-75),(-18,-11)],-4,4) | rot(90,0,0)
+  | cut(cyl(9,14,segs=44,axis=y))
+  | cut(cyl(9,14,segs=44,axis=y,at=(32,0,-72))))
+shackle_pin = metal(cyl(6.1,71,segs=44,axis=y) | add(cyl(11,7,segs=6,axis=y,at=(0,-37,0))))
+shackle_bush = rubber(cyl(10,53,segs=48,axis=y))
+
+spring_saddle = iron(box(135,98,12,at=(0,0,-103)) | bevel(all,5,segs=2)
+  | cut(cyl(7.4,25,segs=44,at=(34,34,-103)))
+  | cut(cyl(7.4,25,segs=44,at=(34,-34,-103)))
+  | cut(cyl(7.4,25,segs=44,at=(-34,34,-103)))
+  | cut(cyl(7.4,25,segs=44,at=(-34,-34,-103))))
+saddle_seat = iron(box(128,61,30,at=(0,0,-47)) | bevel(all,4,segs=2)
+ | cut(cyl(33,78,segs=72,axis=y)))
+u_bolt = metal(tube([(-34, 0, -115), (-34, 0, -1), (-34.0, 0, 0.0), (-33.83628, 0, 3.33258), (-33.3467, 0, 6.63307), (-32.53597, 0, 9.86968), (-31.4119, 0, 13.01124), (-29.98532, 0, 16.02749), (-28.26997, 0, 18.88939), (-26.28236, 0, 21.56937), (-24.04163, 0, 24.04163), (-21.56937, 0, 26.28236), (-18.88939, 0, 28.26997), (-16.02749, 0, 29.98532), (-13.01124, 0, 31.4119), (-9.86968, 0, 32.53597), (-6.63307, 0, 33.3467), (-3.33258, 0, 33.83628), (0.0, 0, 34.0), (3.33258, 0, 33.83628), (6.63307, 0, 33.3467), (9.86968, 0, 32.53597), (13.01124, 0, 31.4119), (16.02749, 0, 29.98532), (18.88939, 0, 28.26997), (21.56937, 0, 26.28236), (24.04163, 0, 24.04163), (26.28236, 0, 21.56937), (28.26997, 0, 18.88939), (29.98532, 0, 16.02749), (31.4119, 0, 13.01124), (32.53597, 0, 9.86968), (33.3467, 0, 6.63307), (33.83628, 0, 3.33258), (34.0, 0, 0.0), (34, 0, -115)],r=6))
+spring_nut = metal(cyl(10.3,11,segs=6) | cut(cyl(5.4,16,segs=40)))
+
+damper_case = iron(box(105,78,93) | bevel(all,13,segs=3)
+ | add(cyl(34,32,segs=64,axis=y,at=(0,44,0)))
+ | add(box(122,95,17,at=(0,-26,-36))))
+damper_cap = metal(cyl(13,14,segs=6,z0=44))
+damper_lever = metal(extrude2d([(31,9),(24,-20),(1,-26),(-177,-65),(-208,-80),
+  (-225,-75),(-228,-61),(-217,-44),(-169,-36),(-24,14),(0,28),(19,25)],-9,9)
+ | rot(90,0,0)
+ | cut(cyl(18,32,segs=46,axis=y))
+ | cut(cyl(9,30,segs=42,axis=y,at=(-208,0,-60))))
+damper_link = metal(tube([(0,0,3),(0,0,159)],r=6.5))
+damper_link_ends = iron(torus(10.4,5.5,segs=48) | rot(90,0,0))
+damper_link_pin = metal(cyl(6.2,30,segs=44,axis=y))

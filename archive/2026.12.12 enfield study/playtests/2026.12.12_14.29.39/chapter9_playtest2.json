@@ -1,0 +1,130 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal names both parts. The ridges might guide the gear as it slides.",
+    "choice": {
+      "combine": "Sliding gear",
+      "with": "Mainshaft"
+    },
+    "expectation": "The gear should slide along the shaft while turning with it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The groove is for the fork. I still have not seen the gear move.",
+    "reaction": "Curious how the fork can hold a spinning part.",
+    "step": 2,
+    "reason": "The fork fingers look like they can straddle the groove on the fitted gear.",
+    "choice": {
+      "combine": "Selector fork",
+      "with": "Mainshaft"
+    },
+    "expectation": "The fork should push the gear sideways when it pivots.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork fits. Now I need to place the shafts in the case.",
+    "reaction": "The still description left me waiting for motion.",
+    "step": 3,
+    "reason": "The casing has two rows of seats and I have the mainshaft ready.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The mainshaft should fill one row and leave room for the shorter shaft.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Layshaft",
+          "with": "Gearbox casing"
+        },
+        "reason": "The other row could go in first too."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shorter shaft goes below the mainshaft.",
+    "reaction": "Satisfying to see the predicted gap.",
+    "step": 4,
+    "reason": "The gearbox names the missing part and the bearings show where it fits.",
+    "choice": {
+      "combine": "Layshaft",
+      "with": "Gearbox without layshaft"
+    },
+    "expectation": "The lower gears should meet the teeth on the upper shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The size pairs remind me of the cam gears. Which wheel drives the other should affect speed.",
+    "reaction": "I want to see how just one pair gets picked.",
+    "step": 5,
+    "reason": "The goal calls for the pedal and it looks like a lever to move the fork.",
+    "choice": {
+      "combine": "Gear pedal",
+      "with": "Gearbox"
+    },
+    "expectation": "Pressing the pedal should move the fork and slide the gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the pedal sticks out but its link to the fork is still a guess.",
+    "reaction": "A little disappointed that nothing shifted.",
+    "step": 6,
+    "reason": "Only the neutral finder remains. Its heel pad matches the opening clue.",
+    "choice": {
+      "combine": "Neutral finder",
+      "with": "Gearbox"
+    },
+    "expectation": "A heel tap should take it out of fourth so the input can spin without driving the output.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rear pedal position makes sense for a heel tap. I still cannot trace what happens inside.",
+    "reaction": "I expected to see the shift into neutral before the chapter ended.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the layshaft put a large gear opposite each small one. I could use the earlier cam example to imagine how different pairs could give different speeds.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both pedal fittings told me where the levers stick out. I kept waiting for one press to show the fork moving the gear.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I thought the groove might guide the gear along the shaft. Seeing the fork sit in it suggested how something outside the shaft could push the gear along.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The fits were clear. I know the layshaft as the lower row of gears but cannot explain its job in carrying power, how the selector fork picks one of four speeds, or how the neutral finder skips straight out of fourth.",
+        "steps": [
+          2,
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see where the clutch connects and which shaft sends power towards the wheel. That might help me follow one gear pair through a turn.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,99 @@
+[
+  {
+    "step": 1,
+    "reason": "The round seat in the back wall matches the bearing rings.",
+    "choice": {
+      "combine": "Main bearing",
+      "with": "Crankcase"
+    },
+    "expectation": "The bearing should fit into the seat.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The case now explicitly invites the crank.",
+    "reaction": "I can picture the rollers letting something turn inside them.",
+    "step": 2,
+    "reason": "I want the crank supported before sliding the barrel over the piston.",
+    "choice": {
+      "combine": "Piston and crank",
+      "with": "Crankcase ready for the crank"
+    },
+    "expectation": "The crank should sit in the bearing with the piston sticking up.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft is the part that runs inside the bearing. The piston is exposed for the next pieces.",
+    "reaction": "The shaft was new to me, and it helped me place the flywheel.",
+    "step": 3,
+    "reason": "The gasket needs to lie under the barrel so I will put it on the flat case top first.",
+    "choice": {
+      "combine": "Base gasket",
+      "with": "Crankcase and piston"
+    },
+    "expectation": "The gasket should slip around the piston and rest on the case.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Base gasket",
+          "with": "Iron barrel"
+        },
+        "reason": "It might also fit on the underside of the barrel."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The game attached the gasket to the barrel automatically. The seam is my clue that it is there.",
+    "reaction": "I still wonder why the other surface would not work and what a flange looks like.",
+    "step": 4,
+    "reason": "The two remaining pieces match the goal and the gasket is already underneath.",
+    "choice": {
+      "combine": "Iron barrel",
+      "with": "Crankcase and piston"
+    },
+    "expectation": "The hollow barrel should slide over the piston and meet the case at the seam.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture the cylinder walls guiding the piston as the crank turns.",
+    "reaction": "It was satisfying to see the moving part inside the finished engine.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the crank made the ring of rollers meaningful. I could picture the shaft turning inside it while the piston stood above the case.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The barrel kept the same name. I had to infer that the narrow seam was the gasket. I still cannot explain what a flange is or what the gasket seals in.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The shaft appeared for the first time when I fitted the crank. That cleared up what actually sits in the bearing.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "I could see why the gasket belonged between the parts. I could not see why it had to go on the barrel first when the case had a flat top.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. Now I can picture the piston sliding in the cylinder, I want to find out what gives it a push only once every two turns.",
+        "steps": [
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

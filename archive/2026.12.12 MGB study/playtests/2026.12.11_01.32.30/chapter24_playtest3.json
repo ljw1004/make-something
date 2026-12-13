@@ -1,0 +1,164 @@
+[
+  {
+    "step": 1,
+    "reason": "The tunnel’s lengthwise hump appears suited to the gap between the two floor panels, directly addressing the second goal.",
+    "choice": {
+      "combine": "Transmission tunnel",
+      "with": "Floor panels and crossbeam"
+    },
+    "expectation": "The tunnel will bridge the central gap in the floor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tunnel bridges the floor gap, completing that goal; the sill beam remains to be built.",
+    "reaction": "The result matched the visible shapes.",
+    "step": 2,
+    "reason": "The partition and inner wall are both long sill components, so joining them is a plausible start on the beam, though I am guessing the order.",
+    "choice": {
+      "combine": "Sill partition",
+      "with": "Inner sill wall"
+    },
+    "expectation": "The partition will fit along the inner sill wall as part of the beam.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The partition now stands beside the inner sill wall, leaving a space that still needs enclosing.",
+    "reaction": "The end view helps me picture the developing beam.",
+    "step": 3,
+    "reason": "The lower rail's channel and ledges suggest it can support the sill pieces; I am guessing the assembly order.",
+    "choice": {
+      "combine": "Lower sill rail",
+      "with": "Sill with partition"
+    },
+    "expectation": "The rail will join the partition and inner wall along their lower edges.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower rail joins the sill assembly, but one side remains open.",
+    "reaction": "The open side makes the remaining panel's likely role clear.",
+    "step": 4,
+    "reason": "The outer sill panel appears to close the open side of the beam.",
+    "choice": {
+      "combine": "Outer sill panel",
+      "with": "Open sill beam"
+    },
+    "expectation": "The panel will enclose the sill beam and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer panel closes the hollow sill beam, and the next goal is to join the front and rear to the floor.",
+    "reaction": "The cutaway makes the enclosed, divided beam easier to picture.",
+    "step": 5,
+    "reason": "The front cockpit wall looks like an upright panel that could join the front of the floor; I am guessing the assembly order.",
+    "choice": {
+      "combine": "Front cockpit wall",
+      "with": "Floor with tunnel"
+    },
+    "expectation": "The cockpit wall will attach at the front of the floor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cockpit wall has no available combination yet, so another part likely needs fitting first.",
+    "reaction": "The required order was not clear from the shapes.",
+    "step": 6,
+    "reason": "The closed sill beam plausibly attaches along the floor edge before the front and rear sections are added.",
+    "choice": {
+      "combine": "Closed sill beam",
+      "with": "Floor with tunnel"
+    },
+    "expectation": "The sill beam will join the floor along its side.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The closed sill beams now run along the floor edges, making the floor assembly more complete.",
+    "reaction": "The paired beams make sense along the floor edges.",
+    "step": 7,
+    "reason": "The cockpit wall may now attach to the strengthened floor; it had no available combination before the sill beams were fitted.",
+    "choice": {
+      "combine": "Front cockpit wall",
+      "with": "Floor with sill beams"
+    },
+    "expectation": "The wall will attach at the front of the floor assembly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cockpit wall now attaches across the floor, confirming it needed an earlier fitting first.",
+    "reaction": "The upright wall is easier to place now.",
+    "step": 8,
+    "reason": "The front rails and arches appear suited to the front of the cockpit assembly, though their fitting order is still a guess.",
+    "choice": {
+      "combine": "Front rails and arches",
+      "with": "Cockpit with front wall"
+    },
+    "expectation": "The rails and arches will attach ahead of the cockpit wall.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front rails and arches now extend from the cockpit wall, leaving the rear section to join.",
+    "reaction": "The open engine bay makes their placement clear.",
+    "step": 9,
+    "reason": "The rear body section is the remaining section needed to join the rear to the floor.",
+    "choice": {
+      "combine": "Rear body section",
+      "with": "Body with front rails"
+    },
+    "expectation": "The rear section will attach behind the cockpit and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rear section completes the body shell, and the explanation connects the enclosed sill sheets to a stiff beam under the door.",
+    "reaction": "The final cutaway explanation made the earlier sill assembly feel purposeful.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the sill beam was most worthwhile: the end view showed its divided hollow section, and the final explanation linked that structure to stiffness under the door.",
+        "steps": [
+          2,
+          3,
+          4,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying the cockpit wall against the floor was frustrating because the required order was not apparent from their shapes.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the cockpit wall could not be fitted until the sill beams were attached to the floor.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The wall's fitting prerequisite felt arbitrary at first; the game showed no available combination but did not explain why the sill beams had to come first.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. The shape-based assembly and brief explanations helped me picture how the body fits together, though I would want clearer guidance when a fitting order is required.",
+        "steps": [
+          3,
+          4,
+          5,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

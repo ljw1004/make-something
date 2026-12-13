@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The sealing rings look sized to fit the grooves around the piston, matching the first goal.",
+    "choice": {
+      "combine": "Piston",
+      "with": "Piston sealing rings"
+    },
+    "expectation": "The sealing rings will fit around the piston.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sealing rings filled the upper grooves, leaving a wider groove that may take the oil-control ring.",
+    "reaction": "The remaining empty groove makes the next fitting clear.",
+    "step": 2,
+    "reason": "The oil-control ring is the remaining hoop and appears suited to the wider groove.",
+    "choice": {
+      "combine": "Piston with sealing rings",
+      "with": "Oil-control ring"
+    },
+    "expectation": "The oil-control ring will fit into the remaining groove.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "All the rings are fitted; the new goal is to connect the piston's movement to the crank.",
+    "reaction": "The slotted band makes the two kinds of ring visibly distinct, though their functions remain unclear.",
+    "step": 3,
+    "reason": "The block's curved saddles appear suited to the bearing linings, matching the remaining bearing goal.",
+    "choice": {
+      "combine": "Engine block",
+      "with": "Bearing caps and linings"
+    },
+    "expectation": "The bearings will fit into the block to help cradle the crankshaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The block now has lined seats and matching caps ready to cradle the crankshaft.",
+    "reaction": "The paired half-linings make the bearing arrangement easier to picture.",
+    "step": 4,
+    "reason": "The crankshaft should fit into the lined seats, directly advancing the bearing goal.",
+    "choice": {
+      "combine": "Block with lined bearings",
+      "with": "Crankshaft"
+    },
+    "expectation": "The crankshaft will be cradled in the lined bearings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crankshaft is now held in lined circular bearings, completing that goal; the piston still needs to be linked to it.",
+    "reaction": "The picture makes the paired seats and caps easier to understand.",
+    "step": 5,
+    "reason": "The pivot pin appears sized to pass through the piston's side hole and the connecting rod's small eye.",
+    "choice": {
+      "combine": "Piston with all its rings",
+      "with": "Piston pivot pin"
+    },
+    "expectation": "The pin will fit into the piston, preparing it to connect to the rod.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod must be positioned inside the piston before the pivot pin can pass through their aligned holes.",
+    "reaction": "The automatic fitting clarified the assembly order.",
+    "step": 6,
+    "reason": "The aligned holes now appear ready for the pivot pin.",
+    "choice": {
+      "combine": "Rod inside piston",
+      "with": "Piston pivot pin"
+    },
+    "expectation": "The pin will pass through the piston and rod to join them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pin joins the rod to the piston while allowing the rod to swing.",
+    "reaction": "The swinging joint makes the connection easier to picture.",
+    "step": 7,
+    "reason": "The rod's open end appears intended to connect the piston to the crankshaft.",
+    "choice": {
+      "combine": "Pinned piston and rod",
+      "with": "Crankshaft in its bearings"
+    },
+    "expectation": "The rod will connect to the crankshaft, perhaps leaving its cap to be fitted afterward.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod now cups the offset crank pin, but its other side remains bare.",
+    "reaction": "The offset connection makes the route from piston movement to shaft rotation clearer.",
+    "step": 8,
+    "reason": "The connecting rod cap's lined half-circle appears suited to close around the exposed side of the pin.",
+    "choice": {
+      "combine": "Open rod end on crank",
+      "with": "Connecting rod cap"
+    },
+    "expectation": "The cap will secure the rod around the crank pin while allowing it to turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The capped rod completes the moving assembly: its upper pivot lets it swing while the lower pin follows the crank around, linking straight piston motion to rotation.",
+    "reaction": "The described motion ties the separate fittings together satisfyingly.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the rod cap was most worthwhile because the resulting motion explains how a straight-moving piston can turn the crank.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the two kinds of piston ring felt less informative: their shapes and positions were clear, but their different functions were not explained.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I expected to insert the pivot pin first, but the rod had to be positioned between the piston holes before the pin could join them.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The required rod-before-pin order was not obvious to me initially, though the aligned holes afterward made it understandable.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would continue to see how this motion reaches the wheels, though I would hope for clearer explanations of parts such as the rings.",
+        "steps": [
+          2,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

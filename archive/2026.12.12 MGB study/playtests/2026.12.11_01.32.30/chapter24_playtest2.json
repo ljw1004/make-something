@@ -1,0 +1,198 @@
+[
+  {
+    "step": 1,
+    "reason": "The partition and inner wall are both long sill pieces, so joining them looks like a practical start on the beam under the door.",
+    "choice": {
+      "combine": "Sill partition",
+      "with": "Inner sill wall"
+    },
+    "expectation": "The partition should attach along the inner sill wall, leaving the beam open for further pieces.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Transmission tunnel",
+          "with": "Floor panels and crossbeam"
+        },
+        "reason": "The hump also looks suited to bridging the floor's central gap."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The partition fits beside the inner sill wall, leaving a space that still needs enclosing.",
+    "reaction": "The end view makes the unfinished beam easier to picture.",
+    "step": 2,
+    "reason": "The lower rail's channel and ledges suggest it can join the sill pieces and help form the beam.",
+    "choice": {
+      "combine": "Lower sill rail",
+      "with": "Sill with partition"
+    },
+    "expectation": "The rail should attach along the bottom of the partitioned sill, leaving the outer panel to close it.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Transmission tunnel",
+          "with": "Floor panels and crossbeam"
+        },
+        "reason": "The tunnel also appears to fit the gap between the floor panels."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower rail forms the bottom edge, but the beam remains open on one side.",
+    "reaction": "The open side makes the next fitting clear.",
+    "step": 3,
+    "reason": "The outer sill panel looks like the remaining skin needed to close the beam.",
+    "choice": {
+      "combine": "Outer sill panel",
+      "with": "Open sill beam"
+    },
+    "expectation": "The outer panel should cover the open side and close the sill beam.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Transmission tunnel",
+          "with": "Floor panels and crossbeam"
+        },
+        "reason": "The tunnel also looks suited to bridging the floor gap."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer panel closed the hollow sill beam, and the next goal is to join the front and rear to the floor.",
+    "reaction": "The cutaway makes the partitioned beam easier to picture.",
+    "step": 4,
+    "reason": "The tunnel's lengthwise hump matches the gap between the two floor panels.",
+    "choice": {
+      "combine": "Transmission tunnel",
+      "with": "Floor panels and crossbeam"
+    },
+    "expectation": "The tunnel should bridge the central gap in the floor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tunnel bridges the floor panels, completing the central floor goal.",
+    "reaction": "The raised hump makes the connection easy to picture.",
+    "step": 5,
+    "reason": "The closed sill beam belongs along the edge of the floor, so joining them looks like a useful step toward assembling the body.",
+    "choice": {
+      "combine": "Closed sill beam",
+      "with": "Floor with tunnel"
+    },
+    "expectation": "The sill beam should attach along the side of the floor.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front cockpit wall",
+          "with": "Floor with tunnel"
+        },
+        "reason": "The upright wall also looks as though it could attach to the floor."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The closed beams now run along both outer edges of the floor, leaving the front and rear to be joined.",
+    "reaction": "The picture clarifies where the sill beams sit.",
+    "step": 6,
+    "reason": "The front cockpit wall looks suited to the front edge of the assembled floor.",
+    "choice": {
+      "combine": "Front cockpit wall",
+      "with": "Floor with sill beams"
+    },
+    "expectation": "The wall should stand across the front of the floor.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rear body section",
+          "with": "Floor with sill beams"
+        },
+        "reason": "The rear section also needs to join the floor."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front wall now spans the floor at the wide end of the tunnel; the front rails and rear section still need joining.",
+    "reaction": "Its position at the wide end is clear from the picture.",
+    "step": 7,
+    "reason": "The front rails and arches appear to extend forward from the newly fitted cockpit wall.",
+    "choice": {
+      "combine": "Front rails and arches",
+      "with": "Cockpit with front wall"
+    },
+    "expectation": "The rails and arches should attach ahead of the cockpit wall.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rear body section",
+          "with": "Cockpit with front wall"
+        },
+        "reason": "The rear section also needs to join the floor."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front rails and arches now extend ahead of the cockpit, leaving the rear section to join.",
+    "reaction": "The open engine bay makes their position clear.",
+    "step": 8,
+    "reason": "The rear body section is the remaining piece needed to join the rear to the floor.",
+    "choice": {
+      "combine": "Rear body section",
+      "with": "Body with front rails"
+    },
+    "expectation": "The rear section should attach behind the cockpit and complete the body structure.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rear section joined the sill beams and completed the body shell. The final explanation identifies the enclosed sill as a stiff beam under the door.",
+    "reaction": "The cutaway and final explanation made the hidden structure more meaningful.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the sill beam was most worthwhile: the successive end views showed how the partition and outer skin form a deep enclosed section, and the final explanation connected it to stiffness beneath the door.",
+        "steps": [
+          1,
+          2,
+          3,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Attaching the front wall and rails was straightforward but less revealing; their positions were clear, though their structural roles received little explanation.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I had not expected the smooth outer sill to hide a partition inside a hollow beam. I can now identify the pieces forming that beam, though I cannot predict how much stiffness each adds.",
+        "steps": [
+          1,
+          3,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Joining the sill to the floor produced beams on both sides from one listed beam. I followed the visible fit, but that multiplication was not explained.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how the body connects to the mechanical parts, especially if later chapters explain their relationships as clearly as the sill construction.",
+        "steps": [
+          3,
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

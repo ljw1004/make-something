@@ -1,0 +1,132 @@
+[
+  {
+    "step": 1,
+    "reason": "I'll start building the spark-supplying coil by placing the thick winding with its core.",
+    "choice": 1,
+    "expectation": "I expect the winding to fit around the iron core; I don't yet know how this produces a spark.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The springs and weights also seem to fit together, but their timing role is less clear to me."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The thick winding fits around the iron core, so I can add the fine winding next.",
+    "reaction": "The fit is clear, though how the coil creates a spark remains unexplained.",
+    "step": 2,
+    "reason": "Adding the fine winding continues the goal of making the ignition coil.",
+    "choice": 1,
+    "expectation": "I expect the fine winding to join the core and thick winding, though I don't know how the two windings work together.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The springs and weights look like another useful assembly, but I want to finish the coil first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil has both windings around one iron centre, but how it supplies a spark is still unclear. The next goal is to send each spark to one plug.",
+    "reaction": "The layered construction is clear, though its electrical function remains unexplained.",
+    "step": 3,
+    "reason": "This is the only offered combination, and it appears to begin the timing mechanism.",
+    "choice": 1,
+    "expectation": "I expect the springs to attach to the pivoting weights, though I don't yet know how they affect timing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs stretch as the weights swing apart, though their effect on spark timing is still unclear.",
+    "reaction": "The movement is easy to picture, but its purpose remains a question.",
+    "step": 4,
+    "reason": "This is the only offered combination and should continue the timing assembly.",
+    "choice": 1,
+    "expectation": "I expect the cam to attach to the sprung weights; I don't yet know how they work together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The swinging weights shift the cam ahead of the shaft, suggesting they change when the switch operates.",
+    "reaction": "The moving marks make the timing shift visible, though I don't yet know what makes the weights swing out.",
+    "step": 5,
+    "reason": "This is the only offered combination and should add the switch to the four-bump cam.",
+    "choice": 1,
+    "expectation": "I expect the cam's bumps to open the contacts as it turns; the condenser's role is still unclear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Each cam bump opens the contacts, explaining how the switch opens four times per turn.",
+    "reaction": "The repeated bump-and-gap motion is straightforward to picture.",
+    "step": 6,
+    "reason": "This is the only offered combination and should advance the goal of sending sparks to individual plugs.",
+    "choice": 1,
+    "expectation": "I expect the rotor to fit onto the distributor and turn with it, though I am unsure how it passes sparks to the plug leads.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor turns on the same spindle as the four-bump cam, linking its position to the switch timing.",
+    "reaction": "The shared spindle makes the relationship easier to picture, though the spark path is still unclear.",
+    "step": 7,
+    "reason": "This is the only offered combination and should connect the rotor to the plug leads.",
+    "choice": 1,
+    "expectation": "I expect the cap to surround the rotor so its metal tip passes the four contacts in turn; I am unsure exactly how the spark crosses to them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor sweeps past four separate contacts, making the route to each plug lead clearer.",
+    "reaction": "The cutaway makes the sequence easy to picture, though the spark transfer itself is still unclear.",
+    "step": 8,
+    "reason": "This is the only offered combination and should connect the spark-supplying coil to the distributor.",
+    "choice": 1,
+    "expectation": "I expect the coil to supply the distributor, which sends sparks to the four leads in turn; I am unsure exactly how the electrical switching produces them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The central wire connects the coil to the distributor, and the turning arm directs sparks to the four leads in turn. How the coil makes a spark remains unexplained.",
+    "reaction": "The final sequence makes sharing one coil easy to picture, though I am still curious about the electrical side.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Adding the cap made the rotor's path past four separate contacts clear; the final connection showed how one coil serves all four leads.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Building the coil showed its layers but did not explain how they produce a spark, so I had to rely on its label and stated purpose.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The swinging weights shift the cam ahead of the shaft, suggesting a change in switch timing; I still don't know what makes the weights swing outward.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The condenser was included with the points, but its purpose was not explained. The compatible-option menu guided that combination rather than my understanding of the condenser.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would choose to continue: the visible movements of the cam and rotor helped me understand their relationship, even though the electrical explanation felt incomplete.",
+        "steps": [
+          5,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

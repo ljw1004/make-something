@@ -1,0 +1,151 @@
+[
+  {
+    "step": 1,
+    "reason": "The folded fins look suited to fitting between the radiator tubes while leaving space for air.",
+    "choice": {
+      "combine": "Radiator tubes",
+      "with": "Folded radiator fins"
+    },
+    "expectation": "The fins and tubes will form the core of the radiator.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fins bridge the tubes while leaving gaps for air; the core still needs its tanks.",
+    "reaction": "The visible air gaps make the arrangement clear.",
+    "step": 2,
+    "reason": "The tanks have hose connections and should close the open ends of the radiator tubes.",
+    "choice": {
+      "combine": "Radiator tubes and fins",
+      "with": "Top and bottom radiator tanks"
+    },
+    "expectation": "The tanks will attach to the core to make a radiator.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tanks complete the radiator, and the next goal is to return cooled liquid to the engine.",
+    "reaction": "The hose necks make the intended connections clearer.",
+    "step": 3,
+    "reason": "The impeller's bladed wheel appears to fit the round pocket in the pump housing.",
+    "choice": {
+      "combine": "Water pump impeller",
+      "with": "Water pump housing"
+    },
+    "expectation": "The impeller will fit inside the housing to make a water pump.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump's spinning wheel directs liquid from its centre toward the outer rim.",
+    "reaction": "The cutaway makes the flow direction clear.",
+    "step": 4,
+    "reason": "The fan, pulley and belt appear intended to drive the pump from its shaft.",
+    "choice": {
+      "combine": "Fan, pulley and belt",
+      "with": "Water pump"
+    },
+    "expectation": "The fan and pulley will attach to the pump so one shaft can turn both.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump wheel share a shaft; the belt is still loose.",
+    "reaction": "The shared shaft makes their joint motion easy to picture.",
+    "step": 5,
+    "reason": "The pump assembly likely needs to attach to the engine to circulate its water.",
+    "choice": {
+      "combine": "Fan on the water pump",
+      "with": "Engine with circulating oil"
+    },
+    "expectation": "The pump and fan will mount on the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump and fan are mounted, and the belt now links the fan and crank pulleys. An open socket remains above the fan.",
+    "reaction": "The belt connection makes the drive easier to picture.",
+    "step": 6,
+    "reason": "The heat valve and outlet cover seem likely to fit the open socket and provide the water's way out of the engine.",
+    "choice": {
+      "combine": "Heat valve and outlet cover",
+      "with": "Engine with pump fitted first"
+    },
+    "expectation": "The valve and cover will fit onto the engine, providing an outlet for warm water.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heat valve opens a route toward the radiator when the water is hot, while the belt can drive the fan and pump even when it is shut.",
+    "reaction": "It is useful to see that the pump can turn before the valve opens.",
+    "step": 7,
+    "reason": "The radiator needs to connect to the engine for cooled liquid to return; the bent hoses appear intended for those connections.",
+    "choice": {
+      "combine": "Bent radiator hoses",
+      "with": "Belt-driven fan and pump"
+    },
+    "expectation": "The hoses will attach to the engine, ready to connect it to the radiator.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Radiator",
+          "with": "Belt-driven fan and pump"
+        },
+        "reason": "The radiator might attach directly before the hoses are fitted."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hoses are attached to the pump and outlet, with their open ends ready for the radiator.",
+    "reaction": "Their positions make the remaining connection clear.",
+    "step": 8,
+    "reason": "The radiator's two hose necks appear to match the two loose hose ends.",
+    "choice": {
+      "combine": "Radiator",
+      "with": "Engine with loose hoses"
+    },
+    "expectation": "The hoses will connect the radiator to the engine and pump, completing the cooling circuit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The radiator completes the circuit: hot water passes down its tubes, heat spreads to the fins and air carries it away before the cooled water returns to the engine.",
+    "reaction": "Following the tracer beads made the cooling path satisfying and easy to picture.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the radiator was most worthwhile because it showed the whole cooling path and explained how the fins transfer heat to the air.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the tanks was straightforward progress, but less informative than seeing the pump and completed circuit work.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I hadn't expected the fan and pump to turn even while the heat valve is shut; the result explained that these are separate functions.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, although fitting the heat valve involved a guess from the open socket and its label; the result then explained its role.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would choose to continue because the cutaways and motion descriptions made the pump and cooling circuit understandable without specialist knowledge.",
+        "steps": [
+          3,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,123 @@
+[
+  {
+    "step": 1,
+    "reason": "The crank needs teeth to drive the cam wheels.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Engine"
+    },
+    "expectation": "The little gear should attach to the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "There is now a gear to mesh with.",
+    "reaction": "The picture confirmed the fit despite the unchanged name.",
+    "step": 2,
+    "reason": "I suspect the two dots mark two contacts, one with the crank and one with the other cam.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The exhaust wheel should engage the crank gear.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Inlet cam wheel",
+          "with": "Engine"
+        },
+        "reason": "Either toothed wheel looks plausible."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I take pinion to mean the little crank gear. The larger wheel makes the slower speed plausible.",
+    "reaction": "I wanted to see where the dots ended up.",
+    "step": 3,
+    "reason": "The engine names the missing wheel.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine without inlet cam"
+    },
+    "expectation": "The inlet wheel should mesh with the exhaust wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I can picture a bump turning rotation into a lift and the rocker passing it to the valve.",
+    "reaction": "The flat foot suddenly made sense.",
+    "step": 4,
+    "reason": "The sliding foot goes against the cam bump.",
+    "choice": {
+      "combine": "Pushrod and follower",
+      "with": "Engine"
+    },
+    "expectation": "The rods should rise alongside the barrel.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Cylinder head",
+          "with": "Engine"
+        },
+        "reason": "The rockers might need to be in place first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two rods are ready to reach the two rockers.",
+    "reaction": "Satisfying to see the matching pair.",
+    "step": 5,
+    "reason": "The head holds the rockers and is the only part left.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine ready for its head"
+    },
+    "expectation": "The rods should tip the rockers and open the valves in turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I see why half speed matters. The piston can rise twice in one cam turn with different valve positions.",
+    "reaction": "The two different rises made the timing click.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Following the bump through the foot, rod and rocker let me predict what would move when the head went on.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The exhaust wheel picture introduced pinion just when I wanted to know where the dots lined up. I guessed it meant the small gear.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The same upward piston motion can happen with a valve open or both shut. That gave the speed difference a purpose.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "I guessed exhaust first from the two dots. I still cannot explain how to align them or tell from the teeth why the speed is exactly half. I think follower means the sliding foot.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what gives the piston its push and where that fits among the four strokes.",
+        "steps": [
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

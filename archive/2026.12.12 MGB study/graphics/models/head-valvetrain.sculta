@@ -1,0 +1,81 @@
+# Valves, concentric springs, rocker gear and tappets for the 18GB.
+# Valve and spring heights are in the fitted pose, about their local Z axes.
+units("mm")
+
+def valve(r) = revolve([(0,10.4),(r-0.5,10.4),(r,11),(r,12.8),
+  (r-2.8,15.7),(r-5.8,17.5),(9,18.7),(6.8,20.4),(5.3,23),
+  (4.3,26.3),(3.96,32),(3.96,101),(3.29,101.3),(3.29,103.45),
+  (3.96,103.8),(3.96,109.1),(3.66,109.6),(0,109.6)],segs=96)
+  | smooth(36)
+  | mat("turned_z valve steel",color=(0.57,0.60,0.62),metallic=0.88,roughness=0.26)
+inlet_valve = valve(19.83)
+exhaust_valve = valve(17.05)
+
+# Reverse the hand of the inner coil. Ease the pitch at the ends to show
+# where the spring meets the cylinder head and the turned retainer.
+def coil_z(t,h) = 69.7+h*(t-0.025*sin(2*pi*t))
+def coil_path(r,h,turns,hand) = [(r*cos(hand*2*pi*turns*i/240),
+  r*sin(hand*2*pi*turns*i/240),coil_z(i/240,h)) for i in range(241)]
+def spring(r,h,turns,hand,wire) = tube(coil_path(r,h,turns,hand),r=wire)
+  | smooth(39)
+  | mat("dark tempered spring steel",color=(0.24,0.28,0.31),metallic=0.8,roughness=0.28)
+inner_spring = spring(9,32.0,6,-1,1.03)
+outer_spring = spring(13.5,31.3,6,1,1.42)
+inner_spring_compressed = spring(9,24.0,6,-1,1.03)
+outer_spring_compressed = spring(13.5,23.3,6,1,1.42)
+
+retainer = revolve([(5.0,98.7),(8.0,98.7),(8.35,100.4),(10.0,100.4),
+  (10.6,101.7),(14.1,101.7),(15.2,102.5),(15.2,104.8),
+  (14.1,105.8),(5.9,105.8),(5.0,98.7)],segs=80) | smooth(38)
+  | mat("turned_z spring retainer",color=(0.52,0.55,0.56),metallic=0.8,roughness=0.33)
+cotter = revolve([(3.95,100.0),(4.75,100.0),(5.94,106.15),
+  (3.95,106.15),(3.95,103.7),(3.32,103.5),(3.32,101.35),
+  (3.95,101.12),(3.95,100.0)],segs=64) | cut(box(14,8,12,at=(0,4.25,104)))
+  | smooth(36) | mat("turned_z spring keeper",color=(0.61,0.49,0.31),metallic=0.8,roughness=0.31)
+
+# Shaft and pedestals use the fitted dimensions. Rocker and adjusting screw
+# use their pivot as the origin so either can tip about world X as one unit.
+rocker_shaft = revolve([(4,-202),(6.6,-202),(7.4,-201),(7.4,-195),
+  (9,-194),(9,194),(7.4,195),(7.4,201),(6.6,202),(4,202),(4,-202)],segs=72)
+  | rot(0,90,0) | move(0,-34,117.2) | smooth(38)
+  | mat("turned_x polished shaft",color=(0.64,0.69,0.70),metallic=0.87,roughness=0.22)
+_stand_column = loft([(65,[(-13,-16),(13,-16),(14,10),(10,15),(-10,15),(-14,10)]),
+  (70,[(-14,-16),(14,-16),(14,10),(10,15),(-10,15),(-14,10)]),
+  (89,[(-9,-11),(9,-11),(9,7),(7,9),(-7,9),(-9,7)]),
+  (117.2,[(-9,-12),(9,-12),(9,11),(7,13),(-7,13),(-9,11)])])
+_stand_boss = cyl(13,18,segs=64,axis=x,at=(0,0,117.2))
+stand = _stand_column | add(_stand_boss)
+  | cut(cyl(9.15,22,segs=64,axis=x,at=(0,0,117.2))) | move(0,-34,0)
+  | smooth(39) | mat("cast rocker pedestal",color=(0.47,0.42,0.35),metallic=0.68,roughness=0.52)
+
+# These cross sections lie in the lever's YZ plane. Their changing outline
+# narrows the forging through its waist and chamfers both side edges.
+def rocker_side(sh) = [(6*sh,-27*sh),(1*sh,-32*sh),(-5*sh,-31*sh),
+  (-10*sh,-25*sh),(-10*sh,-17*sh),(-14*sh,-9*sh),(-16*sh,-1*sh),
+  (-14*sh,8*sh),(-9*sh,14*sh),(-7*sh,24*sh),(-5*sh,34*sh),
+  (-2*sh,39*sh),(3*sh,40*sh),(7*sh,37*sh),(8*sh,32*sh),
+  (5*sh,21*sh),(8*sh,14*sh),(12*sh,8*sh),(14*sh,0),
+  (11*sh,-10*sh),(6*sh,-16*sh),(7*sh,-23*sh)]
+_rocker = loft([(-9,rocker_side(0.91)),(-7,rocker_side(1)),(7,rocker_side(1)),
+  (9,rocker_side(0.91))]) | rot(0,90,0)
+rocker = _rocker | cut(cyl(9.12,24,segs=64,axis=x))
+  | cut(cyl(3.6,30,segs=48,at=(0,-28,1))) | smooth(41)
+  | mat("forged rocker steel",color=(0.41,0.39,0.35),metallic=0.72,roughness=0.42)
+
+adjuster = revolve([(0,1.5),(2.8,2.3),(4.1,4.0),(4.3,5.1),
+  (3.45,7.9),(3.45,19.3),(2.95,20.1),(0,20.1)],segs=48)
+  | add(cyl(6.7,4.8,z0=11,segs=6))
+  | cut(box(7,1.3,2.1,at=(0,0,20.1)))
+  | move(0,-28,-2.2) | smooth(38)
+  | mat("turned_z adjuster",color=(0.59,0.57,0.52),metallic=0.84,roughness=0.28)
+
+tappet = revolve([(0,-128.8),(9.5,-128.8),(10.5,-127.5),(10.7,-126.5),
+  (10.7,-92),(10.5,-91),(10.7,-89.5),(10.7,-77),(9.9,-75.8),
+  (8,-75.8),(7.5,-77.2),(7.5,-97.5),(6.7,-101.9),
+  (4.3,-105.4),(0,-106.5)],segs=80) | smooth(38)
+  | mat("turned_z ground tappet",color=(0.56,0.59,0.62),metallic=0.9,roughness=0.28)
+pushrod = revolve([(0,-106),(2,-105.4),(3.1,-103.9),(3.5,-102),
+  (2.75,-98),(2.67,-83),(2.75,96),(3.05,108),(5.5,111.4),
+  (6.1,113.2),(6.1,117.7),(5.3,118.5),(4.3,118.5),
+  (3.6,116.2),(2.1,114.6),(0,114.2)],segs=72) | smooth(38)
+  | mat("turned_z pushrod steel",color=(0.53,0.53,0.50),metallic=0.85,roughness=0.29)

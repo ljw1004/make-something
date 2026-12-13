@@ -1,0 +1,181 @@
+# Early chrome-bumper MGB roadster. The axle centres sit at X ±1156, Z 295.
+# +X points forward. Each side of the sill remains a named pressing.
+units("mm")
+
+def tunnel_flange_row(s,x,y) = [(x,s*y,341),(x,s*(y+40),333),(x,s*(y+60),333)]
+def front_inner_row(s,x,yb,zb,yt,zt) = [(x,s*yb,zb),(x,s*yt,zt),(x,s*(yt+44),zt+14)]
+def firewall_row(x,y,lo,top) = [(x,y,lo),(x+4,y,top-32),(x+19,y,top),(x+75,y,top+5)]
+# The engine projects aft between the footwells. Return this part of the
+# scuttle forward, leaving the rear of the head clear of the instruments.
+def recess(y,lo,top) = [(401,y,lo),(405,y,top-32),(426,y,top),(508,y,top+4)]
+def cowl_row(y,z) = [(505,y,z),(560,y,z+15),(629,y,z+19),(710,y,z+4)]
+def rear_floor_row(x,z) = [(x,-641,z+8),(x,-448,z+4),(x,-286,z),(x,0,z+2),
+  (x,286,z),(x,448,z+4),(x,641,z+8)]
+def rear_deck_row(x,z) = [(x,-584,z-11),(x,-394,z+3),(x,0,z+16),(x,394,z+3),(x,584,z-11)]
+def rear_apron_row(x,z) = [(x,-627,z+11),(x,-491,z+4),(x,-292,z),(x,0,z-5),
+  (x,292,z),(x,491,z+4),(x,627,z+11)]
+
+def inner(part) = part | smooth(36) | mat("green inner panels",
+  color=(.046,.214,.149), metallic=0.28, roughness=0.44)
+def steel(part) = part | mat("zinc plated steel",
+  color=(0.48,0.50,0.46), metallic=0.70, roughness=0.34)
+def sill_wall(s) = inner(sheet([[(-612,s*609,310),(-612,s*629,310),(-612,s*638,341),(-612,s*638,419),(-612,s*628,435),(-612,s*626,458)],
+  [(672,s*609,310),(672,s*629,310),(672,s*638,341),(672,s*638,419),(672,s*628,435),(672,s*626,458)]],t=6))
+def sill_diaphragm(s) = steel(sheet([[(-612,s*632,438),(-612,s*665,438),(-612,s*681,415),(-612,s*681,330),(-612,s*661,317),(-612,s*639,317)],
+  [(672,s*632,438),(672,s*665,438),(672,s*681,415),(672,s*681,330),(672,s*661,317),(672,s*639,317)]],t=5))
+def sill_lower(s) = inner(sheet([[(-606,s*624,313),(-606,s*660,313),(-606,s*669,300),(-606,s*705,300),(-606,s*711,311),(-606,s*735,311),(-606,s*742,329)],
+  [(670,s*624,313),(670,s*660,313),(670,s*669,300),(670,s*705,300),(670,s*711,311),(670,s*735,311),(670,s*742,329)]],t=7))
+def sill_skin(a,b,s) = coachwork(sheet([[(a,s*646,456),(a,s*699,456),(a,s*731,447),(a,s*747,428),(a,s*752,400),(a,s*749,366),(a,s*742,342),(a,s*732,326),(a,s*710,315),(a,s*706,305)],
+  [(b,s*646,456),(b,s*699,456),(b,s*731,447),(b,s*747,428),(b,s*752,400),(b,s*749,366),(b,s*742,342),(b,s*732,326),(b,s*710,315),(b,s*706,305)]],t=8))
+
+inner_sill_near = sill_wall(-1)
+inner_sill_far = sill_wall(1)
+sill_partition_near = sill_diaphragm(-1)
+sill_partition_far = sill_diaphragm(1)
+lower_sill_near = sill_lower(-1)
+lower_sill_far = sill_lower(1)
+outer_sill_near = sill_skin(-615,673,-1)
+outer_sill_far = sill_skin(-615,673,1)
+# The reward leaves the centre of the outer skin off so the partition can be seen.
+outer_sill_cut_front = sill_skin(240,673,-1)
+outer_sill_cut_rear = sill_skin(-615,-195,-1)
+sill_end_cut = sill_skin(-520,673,-1)
+
+def floor_row(s,x) = [(x,s*156,391),(x,s*184,347),(x,s*218,328),
+  (x,s*334,327),(x,s*486,329),(x,s*614,337),(x,s*635,363)]
+def floor_pan(s) = inner(sheet([floor_row(s,-683),floor_row(s,-590),
+  floor_row(s,-440),floor_row(s,-210),floor_row(s,20),floor_row(s,244),
+  floor_row(s,460),floor_row(s,587),floor_row(s,625)],t=8))
+
+floor_left = floor_pan(-1)
+floor_right = floor_pan(1)
+def flute(y) = loft([(326,[(-543,y-17),(482,y-17),(503,y-7),(503,y+7),
+ (-543,y+17),(-566,y+7),(-566,y-7)]),
+ (339,[(-531,y-11),(472,y-11),(485,y-5),(485,y+5),
+ (-531,y+11),(-546,y+5),(-546,y-5)])])
+ | smooth(26)
+floor_pressing = inner(flute(0))
+floor_crossbeam = inner(loft([(296,[(-293,-629),(-200,-628),(-200,628),(-293,629)]),
+ (311,[(-306,-631),(-182,-631),(-182,631),(-306,631)]),
+ (368,[(-281,-613),(-211,-613),(-211,613),(-281,613)]),
+ (384,[(-267,-592),(-221,-592),(-221,592),(-267,592)])]))
+def tunnel_row(x,base,w,h) = [(x,w*cos(i*pi/20),base+h*sin(i*pi/20)) for i in range(21)]
+tunnel = inner(sheet([
+ tunnel_row(-702,338,150,78),tunnel_row(-448,337,152,92),
+ tunnel_row(-120,337,165,121),tunnel_row(145,339,177,160),
+ tunnel_row(340,341,207,224),tunnel_row(405,344,231,239)],t=9))
+def tunnel_join(s) = inner(sheet([
+ tunnel_flange_row(s,-700,150),tunnel_flange_row(s,-449,152),tunnel_flange_row(s,-120,165),
+ tunnel_flange_row(s,145,177),tunnel_flange_row(s,340,207),tunnel_flange_row(s,405,231)],t=7))
+tunnel_flange_right = tunnel_join(1)
+tunnel_flange_left = tunnel_join(-1)
+
+# Front end. The outer front wings, nose and bonnet are fitted in chapter 33.
+def arch_row(cx,s,x,yi,yo,top,base,r) = [
+  (x,s*yi,top-52),(x,s*(yi+yo)*0.5,top),
+  (x,s*yo,top-30),(x,s*yo,base+sqrt((r*r-(x-cx)*(x-cx)+abs(r*r-(x-cx)*(x-cx)))/2))]
+def front_arch(s) = inner(sheet([
+ arch_row(1156,s,738,454,697,680,301,345),arch_row(1156,s,795,454,704,718,301,345),arch_row(1156,s,815,454,708,737,301,345),
+ arch_row(1156,s,839,454,715,759,301,345),arch_row(1156,s,875,454,720,782,301,345),arch_row(1156,s,935,454,725,804,301,345),
+ arch_row(1156,s,1005,454,730,821,301,345),arch_row(1156,s,1078,454,735,834,301,345),arch_row(1156,s,1156,454,737,837,301,345),
+ arch_row(1156,s,1232,454,735,830,301,345),arch_row(1156,s,1315,454,731,815,301,345),arch_row(1156,s,1380,454,722,790,301,345),
+ arch_row(1156,s,1440,454,715,757,301,345),arch_row(1156,s,1485,454,706,730,301,345),arch_row(1156,s,1501,454,704,711,301,345),
+ arch_row(1156,s,1520,454,700,696,301,345),arch_row(1156,s,1600,454,679,665,301,345),arch_row(1156,s,1744,454,625,638,301,345)],t=11))
+front_arch_left = front_arch(-1)
+front_arch_right = front_arch(1)
+def front_inner_wall(s) = inner(sheet([
+ front_inner_row(s,560,405,370,448,740),front_inner_row(s,690,385,364,452,711),front_inner_row(s,872,370,354,455,749),
+ front_inner_row(s,1088,353,351,454,785),front_inner_row(s,1290,354,351,454,769),front_inner_row(s,1465,371,371,454,695),
+ front_inner_row(s,1710,428,403,452,605)],t=10))
+front_inner_left = front_inner_wall(-1)
+front_inner_right = front_inner_wall(1)
+def front_rail(s) = inner(extrude2d([(545,s*309),(753,s*304),(1291,s*295),
+ (1750,s*391),(1764,s*463),(1289,s*388),(748,s*408),(545,s*411)],317,432)
+ | bevel(all,9,segs=2))
+front_rail_left = front_rail(-1)
+front_rail_right = front_rail(1)
+radiator_support = inner(sheet([
+ [(1745,-592,435),(1765,-408,423),(1765,408,423),(1745,592,435)],
+ [(1730,-608,552),(1768,-429,500),(1768,429,500),(1730,608,552)]],t=13))
+def a_post(s) = coachwork(sheet([
+ [(560,s*638,359),(538,s*722,369),(557,s*742,521),(571,s*727,666),(599,s*700,777)],
+ [(689,s*620,372),(689,s*704,383),(687,s*741,528),(683,s*724,675),(737,s*681,783)],
+ [(737,s*620,372),(737,s*687,393),(736,s*729,532),(732,s*717,685),(770,s*661,779)]],t=12))
+a_post_left = a_post(-1)
+a_post_right = a_post(1)
+
+firewall = inner(sheet([
+ firewall_row(618,-677,385,762),firewall_row(621,-521,364,778),firewall_row(623,-356,346,796),
+ recess(-330,346,799),recess(-231,350,807),recess(-195,468,811),recess(-105,548,815),
+ recess(0,580,818),recess(105,548,815),recess(195,468,811),recess(231,350,807),
+ recess(270,346,803),firewall_row(623,308,346,796),firewall_row(621,521,364,778),
+ firewall_row(618,677,385,762)],t=10)
+ | cut(cyl(26,108,segs=54,axis=x,at=(623,-375,618))))
+cowl = coachwork(sheet([
+ cowl_row(-712,765),cowl_row(-644,787),cowl_row(-567,801),
+ cowl_row(-437,814),cowl_row(-226,821),cowl_row(0,824),
+ cowl_row(226,821),cowl_row(437,814),cowl_row(567,801),
+ cowl_row(644,787),cowl_row(712,765)],t=9))
+# A shared opening in the scuttle and bulkhead for the final cockpit bench.
+_heater_window = box(460,340,338,at=(537,-126,729))
+open_cowl = cowl | cut(_heater_window)
+open_firewall = firewall | cut(_heater_window)
+id_plate = steel(box(6,145,64,at=(630,-374,684)) | bevel(all,5))
+id_stamps = inner(box(3,104,6,at=(634,-374,695))
+ | add(box(3,84,5,at=(634,-381,678)))
+ | add(cyl(4,5,segs=18) | rot(0,90,0) | move(632,-437,709))
+ | add(cyl(4,5,segs=18) | rot(0,90,0) | move(632,-310,709)))
+
+# Rear assembly. The outer wing carries a formed lip around the wheel opening.
+def rear_profile(s,x,yi,yo,top,lower) = [(x,s*yi,top+3),(x,s*(0.58*yi+0.42*yo),top+15),
+   (x,s*(0.22*yi+0.78*yo),top+5),(x,s*(yo-13),top-25),
+   (x,s*yo,lower+0.54*(top-lower)),(x,s*(yo-10),lower),(x,s*(yo-38),lower-5)]
+def rear_quarter(s) = coachwork(sheet([
+ rear_profile(s,-1898,472,606,692,423),rear_profile(s,-1871,501,645,724,400),rear_profile(s,-1810,532,678,762,377),
+ rear_profile(s,-1710,542,711,788,361),rear_profile(s,-1590,526,730,799,345),rear_profile(s,-1509,506,739,807,325),
+ rear_profile(s,-1498,504,741,808,345),rear_profile(s,-1473,504,744,810,421),rear_profile(s,-1430,504,748,812,490),
+ rear_profile(s,-1370,504,752,813,548),rear_profile(s,-1299,500,758,816,601),rear_profile(s,-1233,494,761,818,626),
+ rear_profile(s,-1156,486,761,818,637),rear_profile(s,-1074,472,760,817,622),rear_profile(s,-1000,449,758,815,597),
+ rear_profile(s,-928,468,753,811,549),rear_profile(s,-868,505,748,808,490),rear_profile(s,-839,535,746,806,429),
+ rear_profile(s,-818,561,744,802,369),rear_profile(s,-808,565,743,799,326),rear_profile(s,-744,595,742,794,326),
+ rear_profile(s,-658,618,740,786,326),rear_profile(s,-586,634,737,771,343),rear_profile(s,-566,630,735,748,368)],t=10))
+rear_quarter_left = rear_quarter(-1)
+rear_quarter_right = rear_quarter(1)
+def tub_row(s,x,yo,top) = [(x,s*413,421),(x,s*413,top-52),(x,s*(413+yo)*0.5,top),
+ (x,s*yo,top-30),(x,s*yo,300+sqrt((338*338-(x+1156)*(x+1156)+abs(338*338-(x+1156)*(x+1156)))/2))]
+def rear_tub(s) = inner(sheet([
+ tub_row(s,-1545,670,515),
+ tub_row(s,-1496,683,585),tub_row(s,-1463,696,648),
+ tub_row(s,-1402,709,710),tub_row(s,-1319,727,746),tub_row(s,-1243,738,761),
+ tub_row(s,-1156,739,766),tub_row(s,-1064,733,761),tub_row(s,-991,729,741),
+ tub_row(s,-921,719,707),tub_row(s,-862,710,653),tub_row(s,-824,698,590),
+ tub_row(s,-793,677,532)],t=9))
+rear_tub_left = rear_tub(-1)
+rear_tub_right = rear_tub(1)
+rear_floor = inner(sheet([
+ rear_floor_row(-1866,442),rear_floor_row(-1790,431),rear_floor_row(-1613,431),
+ rear_floor_row(-1493,442),rear_floor_row(-1236,448),rear_floor_row(-1020,485),
+ rear_floor_row(-872,498),rear_floor_row(-735,488),rear_floor_row(-678,397)],t=10))
+rear_heelboard = inner(sheet([
+ [(-673,-632,330),(-673,-433,328),(-673,-180,350),(-673,0,397),(-673,180,350),(-673,433,328),(-673,632,330)],
+ [(-720,-632,365),(-724,-433,371),(-724,-178,402),(-723,0,426),(-724,178,402),(-724,433,371),(-720,632,365)],
+ [(-832,-628,604),(-835,-430,613),(-836,-180,617),(-837,0,619),(-836,180,617),(-835,430,613),(-832,628,604)]],t=9))
+rear_deck_cross_rail = coachwork(sheet([
+ rear_deck_row(-925,792),rear_deck_row(-895,796),rear_deck_row(-823,796),
+ rear_deck_row(-744,785),rear_deck_row(-717,774)],t=11))
+rear_apron = coachwork(sheet([
+ rear_apron_row(-1860,402),rear_apron_row(-1909,434),rear_apron_row(-1930,494),
+ rear_apron_row(-1930,542),rear_apron_row(-1916,619),rear_apron_row(-1900,681),
+ rear_apron_row(-1870,726),rear_apron_row(-1813,757)],t=11))
+def spring_hanger(x,s) = steel(box(130,106,21,at=(x,s*544,395)) | bevel(all,6)
+ | add(extrude2d([(-49,0),(44,0),(36,69),(-35,69)],-8,8) | rot(90,0,0)
+  | move(x,s*500,325))
+ | add(extrude2d([(-49,0),(44,0),(36,69),(-35,69)],-8,8) | rot(90,0,0)
+  | move(x,s*590,325))
+ | cut(cyl(14,115,segs=32) | rot(-90,0,0) | move(x-6,s*545-57,352)))
+spring_hangers = spring_hanger(-692,-1) | add(spring_hanger(-692,1))
+ | add(spring_hanger(-1740,-1)) | add(spring_hanger(-1740,1))
+
+def spot_weld(s) = steel(cyl(5.8,2.7,segs=20) | move(-578,s*644,440) | array(14,step=(93,0,0)))
+spot_weld_near = spot_weld(-1)
+spot_weld_far = spot_weld(1)

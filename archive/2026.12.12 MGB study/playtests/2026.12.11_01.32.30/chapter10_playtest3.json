@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The hub's wide windows look suited to the short cushion springs, suggesting a first step towards the gripping disc.",
+    "choice": {
+      "combine": "Clutch disc hub",
+      "with": "Clutch cushion springs"
+    },
+    "expectation": "The springs will fit into the hub's windows.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs fit into the hub's windows, leaving a sprung hub to join to the friction disc.",
+    "reaction": "The fit was as expected.",
+    "step": 2,
+    "reason": "The friction disc has open slots around its centre and should attach to the sprung hub to make the gripping disc.",
+    "choice": {
+      "combine": "Clutch hub with springs",
+      "with": "Clutch friction disc"
+    },
+    "expectation": "The hub and friction disc will form the clutch disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed disc surrounds the sprung hub, and its parts can twist slightly against the coils. The next goal is to release its grip with the pedal.",
+    "reaction": "The slight twisting clarifies how the springs move, though their purpose is not yet explained.",
+    "step": 3,
+    "reason": "The diaphragm spring and pressure plate appear to be the pieces that press the clutch faces together.",
+    "choice": {
+      "combine": "Clutch diaphragm spring",
+      "with": "Clutch pressure plate"
+    },
+    "expectation": "The spring will fit against the pressure plate to help press the clutch faces together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring sits behind the pressure plate with its fingers accessible through the centre.",
+    "reaction": "The arrangement makes the spring's contact with the plate clear.",
+    "step": 4,
+    "reason": "The cover's central opening and rim appear suited to holding the spring and pressure plate together.",
+    "choice": {
+      "combine": "Clutch cover",
+      "with": "Spring behind pressure plate"
+    },
+    "expectation": "The cover will enclose the spring and pressure plate while leaving the spring fingers accessible.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cover holds the spring and pressure plate together while leaving the spring fingers exposed.",
+    "reaction": "The central opening makes the arrangement clear.",
+    "step": 5,
+    "reason": "The pressure assembly should press the completed clutch disc against the flywheel, so these parts need to come together.",
+    "choice": {
+      "combine": "Complete clutch disc",
+      "with": "Clutch pressure assembly"
+    },
+    "expectation": "The disc will fit inside the pressure assembly, ready to grip the flywheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The disc fits against the flywheel first, rather than directly into the pressure assembly.",
+    "reaction": "The compatibility feedback made the required order clear.",
+    "step": 6,
+    "reason": "The pressure assembly should now fit over the disc against the flywheel.",
+    "choice": {
+      "combine": "Clutch pressure assembly",
+      "with": "Clutch disc against flywheel"
+    },
+    "expectation": "The assembly will hold the disc against the flywheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pressure assembly clamps the lined disc between two faces, so they turn together.",
+    "reaction": "The side-section description makes the grip clear.",
+    "step": 7,
+    "reason": "The release bearing appears suited to the exposed spring fingers and should provide a way to loosen the clutch.",
+    "choice": {
+      "combine": "Release fork and bearing",
+      "with": "Clamped clutch disc"
+    },
+    "expectation": "The bearing and fork will fit against the clutch spring, ready to release the disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork joins the pedal and cylinders first; the pedal moves fluid through the pipe to tip the fork.",
+    "reaction": "The cutaway explains how the pedal reaches the fork, though I guessed the assembly order incorrectly.",
+    "step": 8,
+    "reason": "The pedal-operated fork should now connect to the clamped clutch to release its grip.",
+    "choice": {
+      "combine": "Pedal-operated release fork",
+      "with": "Clamped clutch disc"
+    },
+    "expectation": "Pressing the pedal will move the fork and bearing against the spring, releasing the disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed clutch shows that pushing the spring fingers releases the plate, allowing the engine to turn while the gearbox stands still.",
+    "reaction": "The opening gap and explanation made the release mechanism clear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the pedal-operated fork to the clutch was most worthwhile: I can now follow the movement from pedal and fluid to fork, spring fingers and released disc.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Assembling the sprung disc was less informative: the parts twist against the coils, but their purpose was not explained.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "Pushing the spring fingers inward makes their outer edge release the plate; I would not have predicted that motion from the name alone.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The required assembly order was not obvious to me. I tried the disc with the pressure assembly and the fork with the clamped clutch, but feedback redirected both attempts.",
+        "steps": [
+          5,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how the gearbox uses the clutch's output, provided the next chapter explains its motion as clearly as this one explained release.",
+        "steps": [
+          6,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

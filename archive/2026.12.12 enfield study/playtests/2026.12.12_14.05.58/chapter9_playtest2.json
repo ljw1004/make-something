@@ -1,0 +1,148 @@
+[
+  {
+    "step": 1,
+    "reason": "The case has two rows of seats for the shafts. I will start with the main one.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The mainshaft should occupy one row and leave room for the shorter shaft.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Layshaft",
+          "with": "Gearbox casing"
+        },
+        "reason": "I see no obvious reason one has to go first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sliding gear had to go on while the shaft was loose. I will try the case again.",
+    "reaction": "Surprised that the game fitted the gear for me. The groove looks like a place for the fork.",
+    "step": 2,
+    "reason": "The mainshaft now carries its gear and the goal still calls for both shafts in the case.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The geared shaft should sit in its bearings.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Selector fork",
+          "with": "Mainshaft"
+        },
+        "reason": "The fingers might fit the groove, though I expect the pivot needs support from the case."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork fits the groove before the shaft goes in. I think it pushes the gear along the shaft.",
+    "reaction": "Satisfying to recognize the fit, but odd to get two different results from the same failed move.",
+    "step": 3,
+    "reason": "The layshaft already has its row of gears. I will try seating that one.",
+    "choice": {
+      "combine": "Layshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The shorter shaft should fit one row of seats.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Mainshaft",
+          "with": "Gearbox casing"
+        },
+        "reason": "It might finally be ready, but I have tried that twice."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The layshaft is the lower one. The empty bearings show exactly where the mainshaft goes.",
+    "reaction": "Relieved to get a clear fit.",
+    "step": 4,
+    "reason": "The gearbox now names the missing shaft.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox without mainshaft"
+    },
+    "expectation": "The sliding gear should sit above the lower gears and mesh with one of them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The big and small pairs suggest different turning speeds. I still cannot tell which pair is driving.",
+    "reaction": "Curious how the pedal picks one pair.",
+    "step": 5,
+    "reason": "The new goal explicitly pairs the pedal with the gearbox.",
+    "choice": {
+      "combine": "Gear pedal",
+      "with": "Gearbox"
+    },
+    "expectation": "Pressing the pedal should move the selector fork and slide the gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the pedal sits but still have to guess how it moves the fork.",
+    "reaction": "Disappointed to see only the outside after seeing the gears.",
+    "step": 6,
+    "reason": "The remaining heel pad matches the opening line about tapping into neutral and the last goal.",
+    "choice": {
+      "combine": "Neutral finder",
+      "with": "Gearbox"
+    },
+    "expectation": "The heel lever should let me go from fourth to neutral in one tap.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture reaching the shorter pedal with my heel. I still cannot explain what changes inside in neutral.",
+    "reaction": "I wanted to see that heel tap in action.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the gold fingers settle into the groove let me picture how the fork could push the gear sideways while it spins. I had spotted the fit just before it happened.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both pedal results only told me where the levers sit. After seeing the gear pairs I wanted to watch one shift inside the case.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I tried putting the mainshaft in the case twice and the game fitted a different part for me each time. I had assumed the fork needed the case to support its pivot.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The fork fits the groove, but I could not see why it had to go on before the shaft went into the case. The goal pointed me straight at the case both times.",
+        "steps": [
+          1,
+          2,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the power to the wheel. I can identify the layshaft as the lower row of gears, but I still cannot explain its job, which shaft the clutch turns, or how the pedal selects one of four speeds.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,56 @@
+# Pickup mouth looks down into the sump. Pipe and stamped bell share a bore.
+units("mm")
+
+_feed_path = [(0,-46,-15),(0,-55,-15),(0,-63,-17),(0,-69,-22),
+  (0,-74,-29),(1,-75,-39),(4,-75,-49),(8,-75,-58),(12,-74,-65),
+  (17,-73,-72),(19,-72,-80),(19,-72,-91)]
+
+_pickup_shell = revolve([(29,-99),(32,-98),(33,-94),(32,-90),(27,-85),
+  (20,-83),(10,-80),(6.3,-78),(6.3,-88),(19,-87),(25,-91),(28,-94),
+  (29,-99)],segs=96) | scale(1.22,0.84,1) | move(19,-72,0)
+
+def pickup_steel(part) = part | smooth(32)
+  | mat("stamped pickup steel",color=(0.37,0.4,0.41),metallic=0.76,roughness=0.46)
+
+pickup_bell = pickup_steel(_pickup_shell)
+_bored_pipe = tube(_feed_path,r=7.4)
+  | cut(tube([(0,-43,-15),(0,-46,-15),(0,-55,-15),(0,-63,-17),
+    (0,-69,-22),(0,-74,-29),(1,-75,-39),(4,-75,-49),(8,-75,-58),
+    (12,-74,-65),(17,-73,-72),(19,-72,-80),(19,-72,-94)],r=5.5))
+
+pickup_pipe = pickup_steel(_bored_pipe)
+pickup_pipe_section = pickup_steel(_bored_pipe | cut(tube([(0,-60,-11),
+  (0,-69,-17),(0,-76,-23),(0,-81,-32),(1,-82,-40),(4,-82,-49),
+  (8,-82,-58),(12,-81,-65),(17,-80,-72),(19,-79,-78)],r=6.2)))
+
+# Orthogonal wires stop against the pressed rim. Stagger their heights.
+def half_width(i) = 35.5*sqrt(1-i*i/(8*8))
+def half_depth(i) = 24.6*sqrt(1-i*i/(11*11))
+def screen_wire_x(i) = cyl(0.92,2*half_width(i),segs=10,z0=-half_width(i))
+  | rot(0,90,0) | move(0,i*3.1,0)
+def screen_wire_y(i) = cyl(0.89,2*half_depth(i),segs=10,z0=-half_depth(i))
+  | rot(-90,0,0) | move(i*3.23+0.11,0.09,0.92)
+
+# A connected weave exports as one named mesh.
+_horizontal = screen_wire_x(0)
+  | add(screen_wire_x(-7)) | add(screen_wire_x(-6))
+  | add(screen_wire_x(-5)) | add(screen_wire_x(-4))
+  | add(screen_wire_x(-3)) | add(screen_wire_x(-2))
+  | add(screen_wire_x(-1)) | add(screen_wire_x(1))
+  | add(screen_wire_x(2)) | add(screen_wire_x(3))
+  | add(screen_wire_x(4)) | add(screen_wire_x(5))
+  | add(screen_wire_x(6)) | add(screen_wire_x(7))
+_vertical = screen_wire_y(0)
+  | add(screen_wire_y(-10)) | add(screen_wire_y(-9))
+  | add(screen_wire_y(-8)) | add(screen_wire_y(-7))
+  | add(screen_wire_y(-6)) | add(screen_wire_y(-5))
+  | add(screen_wire_y(-4)) | add(screen_wire_y(-3))
+  | add(screen_wire_y(-2)) | add(screen_wire_y(-1))
+  | add(screen_wire_y(1)) | add(screen_wire_y(2))
+  | add(screen_wire_y(3)) | add(screen_wire_y(4))
+  | add(screen_wire_y(5)) | add(screen_wire_y(6))
+  | add(screen_wire_y(7)) | add(screen_wire_y(8))
+  | add(screen_wire_y(9)) | add(screen_wire_y(10))
+
+pickup_screen = _horizontal | add(_vertical) | move(19,-72,-97)
+  | mat("woven wire",color=(0.69,0.69,0.61),metallic=0.48,roughness=0.49)

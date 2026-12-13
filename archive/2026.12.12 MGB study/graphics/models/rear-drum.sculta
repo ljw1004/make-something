@@ -1,0 +1,77 @@
+# The drum opens toward the steel backplate; local +Z points toward the wheel.
+units("mm")
+def lining(p) = p | smooth(30) | mat("brown brake shoe lining",color=(.31,.203,.11),metallic=.09,roughness=.84)
+def stamped(p) = p | smooth(32) | mat("phosphated stamped steel",color=(.39,.42,.424),metallic=.65,roughness=.47)
+def circle(a,r) = (r*cos(a),r*sin(a))
+def arc_radius(outer,inner,i) = (outer+inner)/2 + (outer-inner)/2 * (40.5-i)/abs(40.5-i)
+def arc_ring(outer,inner,start,finish) = [circle(start+(finish-start)*(40.5-abs(i-40.5))/40,arc_radius(outer,inner,i)) for i in range(82)]
+_shoe_side = arc_ring(106,77,-1.36,1.36)
+_shoe_web = extrude2d(_shoe_side,5,10)
+_flange = extrude2d(arc_ring(108,103,-1.36,1.36),-6,24)
+shoe = stamped(_shoe_web | add(_flange)
+ | cut(cyl(5.1,19,segs=36,at=(73,54,7))) | cut(cyl(5.1,19,segs=36,at=(73,-54,7))))
+shoe_lining = lining(extrude2d(arc_ring(112,107.8,-1.22,1.22),-6,24))
+shoe_left = shoe | scale(-1,1,1)
+shoe_lining_left = shoe_lining | scale(-1,1,1)
+
+def spring_path(i) = (-54+i*(108/182),5.5*cos(2*pi*14*i/182),5.5*sin(2*pi*14*i/182))
+spring = metal(tube([spring_path(i) for i in range(183)],r=1.55)
+ | add(tube([(-75,1,1),(-75,-2,5),(-74,-5,8),(-68,-5,7),(-59,1,2),(-54,5.5,0),(-53,5.4,0)],r=1.55))
+ | add(tube([(53,5.4,0),(54,5.5,0),(63,2,3),(71,-4,6),(74,-4,7),(76,0,4),(76,2,1)],r=1.55)))
+
+_backplate = revolve([(33,-14),(58,-14),(63,-12),(118,-12),
+ (123,-7),(124,5),(121,6),(119,5),(118,-6),(115,-8),(63,-8),
+ (58,-10),(33,-10),(33,-14)],segs=100)
+backplate = stamped(_backplate
+ | cut(cyl(5,15,segs=40,at=(47,0,-12))) | cut(cyl(5,15,segs=40,at=(-47,0,-12)))
+ | cut(cyl(5,15,segs=40,at=(0,47,-12))) | cut(cyl(5,15,segs=40,at=(0,-47,-12)))
+)
+hold_down = metal(cyl(9.7,3,segs=52,z0=8)
+ | add(cyl(5.7,9,segs=48,z0=0)) | cut(box(2.6,10,4,at=(0,0,11))))
+parking_lever = stamped(extrude2d([(-8,2),(9,3),(16,-17),(48,-43),
+ (52,-54),(48,-63),(36,-63),(31,-51),(9,-33),(-2,-16)],-5,4)
+ | cut(cyl(4.9,16,segs=42,at=(41,-54,0))) | cut(cyl(4.7,16,segs=42)))
+lever_pin = metal(cyl(5,17,segs=42,axis=y) | add(cyl(8,3,segs=52,axis=y,at=(0,7,0))))
+lever_nose = stamped(tube([(0,0,0),(0,0,8),(2,0,14),(13,0,14),(17,0,20)],r=4.2))
+lever_strut = stamped(tube([(-73,66,7),(-62,66,3),(45,66,3),(51,58,0)],r=4.2))
+# The same axle-end register that carries the backplate in the installed view.
+axle_register = iron(pipe(19,14,38,segs=56,z0=-31) | add(pipe(53,18,7,segs=72,z0=-21)))
+hub_bearing = metal(pipe(29,19,19,segs=56,z0=-17))
+hub_section = metal(cyl(13.8,65,segs=64,z0=-31))
+
+_wedge_tip = extrude2d([(-7,13),(7,13),(8,23),(3.5,34),(-3.5,34),(-8,23)],-5.5,5.5) | rot(90,0,0)
+wedge = metal(cyl(6,25,segs=64,z0=-9) | add(cyl(8,5,segs=6,z0=-9))
+ | add(_wedge_tip) | add(thread(5.8,7,2.8,7) | move(0,0,-9)))
+adjuster_block = iron(box(58,34,34,at=(0,0,12))
+ | add(cyl(14,20,segs=58,z0=-12))
+ | cut(cyl(9,70,segs=56,axis=x,at=(0,0,22)))
+ | cut(cyl(6.6,44,segs=56,z0=-13))
+ | cut(box(51,29,17,at=(0,-13,31))))
+plunger = metal(cyl(8.8,37,segs=52,axis=x,at=(25,0,22))
+ | cut(box(9,23,13,at=(42,0,21)))
+ | cut(box(12,21,22,at=(6,0,15)) | rot(0,20,0)))
+
+_wheel_cylinder = cyl(15.5,78,segs=72,axis=x)
+ | add(box(51,28,31,at=(0,2,-8)))
+wheel_cylinder = iron(_wheel_cylinder
+ | cut(cyl(11.2,85,segs=64,axis=x))
+ | cut(box(53,30,27,at=(0,-11,18))))
+wheel_cylinder_union = brass(cyl(8.5,10,segs=6,z0=-23) | add(cyl(5,14,segs=44,z0=-28)))
+wheel_cylinder_bleeder = metal(revolve([(0,-6),(5.5,-6),(6,2),(5,9),(2.5,13),(0,13)],segs=44))
+wheel_piston = metal(revolve([(0,16),(8,16),(10.5,19),(10.8,31),
+ (9,35),(9,42),(8,45),(0,45)],segs=68) | rot(0,90,0))
+wheel_cup = rubber(revolve([(3,15),(10.9,15),(10.9,19),(10.1,22),
+ (5,21),(3,15)],segs=72) | rot(0,90,0))
+
+_drum = revolve([(113,-6),(122,-6),(124,-3),(124,27),(122,34),
+ (116,40),(106,44),(28,49),(25,46),(25,39),(106,36),(113,31),(113,-6)],segs=110)
+drum = iron(_drum | cut(cyl(6.4,16,segs=44,at=(37,0,42)))
+ | cut(cyl(6.4,16,segs=44,at=(-37,0,42))) | cut(cyl(6.4,16,segs=44,at=(0,37,42)))
+ | cut(cyl(6.4,16,segs=44,at=(0,-37,42))))
+# Leave the back half of the friction track circular and remove the front
+# web except for a narrow sector clear of the pistons and shoe tips.
+_drum_opening = extrude2d([(0,0),(-200,70),(-196,-168),(12,-215),(212,-159),
+  (225,15),(169,203),(-77,212),(-167,144)],12,57)
+drum_cut = iron(drum | cut(_drum_opening))
+drum_mount = iron(drum | intersect(cyl(49,24,segs=72,z0=30)))
+drum_marker = red(box(8,5,4,at=(121,9,25)))

@@ -39,6 +39,16 @@ export function chapterGoalsSatisfied(chapter: Chapter, satisfied: (goal: Goal) 
   const chains = goalChains(chapter.goals), complete = (chain: Goal[]) => chain.every(satisfied);
   return !chains.length || (chapter.goalOperator === 'and' ? chains.every(complete) : chains.some(complete));
 }
+export function chapterComplete(story: Story, state: State, chapter = state.chapter): boolean {
+  const c = story.chapters[chapter]; if (!c) return true;
+  return chapterGoalsSatisfied(c, g => state.achieved.includes(g.id));
+}
+/** Decide before supplying the chapter or latching any new goals. */
+export function chapterArrival(story: Story, state: State, chapter: number): 'enter' | 'skip' | 'ending' {
+  if (!chapterComplete(story, state, chapter)) return 'enter';
+  if (chapter === story.chapters.length - 1) return 'ending';
+  return story.chapters[chapter].goals.length ? 'skip' : 'enter';
+}
 export function background(story: Story, chapter: number): string | undefined {
   for (let i = chapter; i >= 0; i--) if (story.chapters[i].image) return story.chapters[i].image;
 }
@@ -85,8 +95,7 @@ function possibility(story: Story, state: State, removed: Set<string>, includeCu
     for (const primitive of index.primitives) if (!denied.has(primitive) && !state.tokens[primitive]) available.set(primitive, new Set());
     const fixed = new Set(Object.values(state.tokens).filter(token => isFixed(story, token)).map(token => token.id));
     for (let chapter = state.chapter; chapter < story.chapters.length; chapter++) {
-      const current = story.chapters[chapter];
-      if (chapter > state.chapter && current.goals.length && chapterGoalsSatisfied(current, g => state.achieved.includes(g.id))) continue;
+      if (chapter > state.chapter && chapterArrival(story, state, chapter) === 'skip') continue;
       const hotspots = new Set(activeHotspots(story, chapter));
       for (const id of hotspots) if (available.has(id)) fixed.add(id);
       const usable = (ref: Ref) => hasRef(available, ref) && (!fixed.has(ref.id) || hotspots.has(ref.id));
@@ -156,6 +165,13 @@ export function chapterNeeds(story: Story, state: State, chapter: number): Set<s
   const c = story.chapters[chapter];
   for (const id of fixed) if (state.tokens[id]?.status === 'available') need({id, slots: []});
   for (const ref of chapterSupplies(story, chapter)) need(ref);
+  if (chapterArrival(story, state, chapter) === 'ending') {
+    // Show existing results without supplying ingredients for unused alternatives.
+    for (const goal of c.goals) for (const {item} of goal.conditions) {
+      if (state.tokens[item.id]?.status === 'available') need({id: item.id, slots: []});
+    }
+    return needed;
+  }
   for (const g of c.goals) if (!state.achieved.includes(g.id)) for (const cond of g.conditions) {
     need(cond.item);
     if(cond.hotspot&&fixed.has(cond.hotspot))need({id:cond.hotspot,slots:[]});

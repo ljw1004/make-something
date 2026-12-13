@@ -1,0 +1,136 @@
+[
+  {
+    "step": 1,
+    "reason": "Start building the speed matcher: the sleeve's internal teeth look suited to the hub's outer ridges.",
+    "choice": 1,
+    "expectation": "I expect the sleeve to fit around the hub, possibly sliding along it; I'm not yet sure how it matches speeds.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The forks and rods address the other goal, but I want to understand the speed matcher first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sleeve slides along the hub while turning with it; I still need to see how the rings match speeds.",
+    "reaction": "The sliding-and-turning relationship is clear, but the speed matching remains intriguing.",
+    "step": 2,
+    "reason": "Add the speed-matching rings to continue the current goal.",
+    "choice": 1,
+    "expectation": "I expect the rings to fit beside the sleeve and hub, though I don't yet know how they slow or speed the gears.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The forks and rods address the other goal, but I want to finish the speed matcher first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rings sit on either side of the hub, but how they match speeds is still unexplained. The new goal is to connect all four gears to the lever.",
+    "reaction": "I can picture the sleeve moving toward either ring, but I'm curious how that prevents a crunch.",
+    "step": 3,
+    "reason": "Combine the forks and rods to work toward making them move one at a time.",
+    "choice": 1,
+    "expectation": "I expect the forks to attach to the rods, perhaps showing how the pins prevent simultaneous movement.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "This seems relevant to first and second gears, but the forks address the remaining initial goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rods carry the forks separately, though the picture doesn't explain how the others are held still.",
+    "reaction": "The separate movement is clear, but the mechanism remains unclear.",
+    "step": 4,
+    "reason": "This is the only offered combination and appears to prepare first and second gears.",
+    "choice": 1,
+    "expectation": "I expect the hub and brass ring to fit with the sliding first gear, though I'm unsure how they work together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The big wheel slides along the hub, with a brass ring on one side; its precise role is still unclear.",
+    "reaction": "I can picture the movement, but not yet how it selects the gears.",
+    "step": 5,
+    "reason": "This is the only offered combination and should install the sliding gear in the gearbox.",
+    "choice": 1,
+    "expectation": "I expect the sliding gear to fit onto a gearbox shaft, though I'm unsure how it engages first or second.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sliding wheel selects first by meshing its teeth; in the other direction, the brass ring rubs second gear to match speeds before locking.",
+    "reaction": "The friction explanation makes the speed matcher's purpose much clearer.",
+    "step": 6,
+    "reason": "This is the only offered combination and should add the third and fourth speed matcher to the gearbox.",
+    "choice": 1,
+    "expectation": "I expect the synchroniser to fit onto the gearbox shaft so it can select third or fourth, though its exact engagement is still unclear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The third and fourth speed matcher is now positioned between third gear and the input gear, with a brass rim at each end.",
+    "reaction": "Its placement is clear, though its exact engagement remains unclear.",
+    "step": 7,
+    "reason": "The only offered combination should connect the selector forks to the gearbox's sliding parts.",
+    "choice": 1,
+    "expectation": "I expect the forks to fit into the grooves and move the sliding parts along their shafts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork tips fit into sleeve grooves, so sliding a rod moves a sleeve along the shaft.",
+    "reaction": "The connection between rod movement and sleeve movement is clear.",
+    "step": 8,
+    "reason": "The only offered combination should connect the gear lever to the selectors.",
+    "choice": 1,
+    "expectation": "I expect moving the lever to select a rod and move its fork, allowing a gear to be chosen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lever completes the gearbox; in fourth, a sleeve joins the input and output shafts directly after the ring matches their speeds.",
+    "reaction": "The direct connection in fourth was a useful, unexpected detail.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Installing first and second was most worthwhile: the explanation showed how a brass ring rubs the gear to match its speed before the teeth lock.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Building the third-and-fourth speed matcher was initially less informative: the rings were fitted, but their speed-matching action was not yet explained.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that fourth joins the two shafts directly rather than simply selecting another loose gear.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The forks moving one at a time had a clear purpose, but the result did not explain how the other rods were held still. The offered combination guided me more than an understanding of that mechanism.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. The friction and sleeve explanations made me curious to see how the gearbox connects to the wheels, though I would want similarly clear explanations of the remaining mechanisms.",
+        "steps": [
+          5,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

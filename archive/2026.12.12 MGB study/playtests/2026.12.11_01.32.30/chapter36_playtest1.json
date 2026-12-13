@@ -1,0 +1,148 @@
+[
+  {
+    "step": 1,
+    "reason": "The RPM dial needs a signal from the engine; the spark pulse pickup looks like its intended connection.",
+    "choice": {
+      "combine": "Spark pulse pickup",
+      "with": "Engine-speed dial"
+    },
+    "expectation": "The pickup will connect to the dial so it can register engine speed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pickup completed the engine-speed dial, revealing a goal to bring all four instruments together.",
+    "reaction": "The connection fits the label, though I don't yet know how the pulses move the needle.",
+    "step": 2,
+    "reason": "The road-speed dial should fit one of the dashboard's circular openings.",
+    "choice": {
+      "combine": "Cable-driven speed dial",
+      "with": "Bare dashboard"
+    },
+    "expectation": "The speed dial will be fitted into the dashboard.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The road-speed dial is installed, leaving the other instruments to bring together.",
+    "reaction": "The MPH label makes its role clear.",
+    "step": 3,
+    "reason": "The petrol float should attach to the loop at the end of the float arm.",
+    "choice": {
+      "combine": "Petrol float",
+      "with": "Fuel float arm"
+    },
+    "expectation": "The float will sit on the arm and move it as the fuel level changes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float is attached to the pivoting arm; the sender track looks like the next part of the fuel-level mechanism.",
+    "reaction": "The loop gripping the float makes the attachment clear.",
+    "step": 4,
+    "reason": "The moving float arm likely operates the sender track to transmit the fuel level.",
+    "choice": {
+      "combine": "Float on hinged arm",
+      "with": "Fuel sender track"
+    },
+    "expectation": "The arm will connect to the track so its movement changes the sender's contact position.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float arm now moves a contact on the wound track, forming a tank level sensor.",
+    "reaction": "The linkage is visible, though how the winding affects the dial is not yet clear.",
+    "step": 5,
+    "reason": "The tank level sensor and fuel dial appear to be the two ends of the fuel-level reading.",
+    "choice": {
+      "combine": "Tank level sensor",
+      "with": "Fuel dial"
+    },
+    "expectation": "The sensor will connect to the dial so the pointer can show the fuel level.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float sensor is connected to the fuel dial, and lifting the float moves its needle away from empty.",
+    "reaction": "The movement makes the relationship clear, though the electrical mechanism remains unexplained.",
+    "step": 6,
+    "reason": "The rev counter is a completed instrument and should fit the dashboard alongside the speedometer.",
+    "choice": {
+      "combine": "Rev counter",
+      "with": "Dashboard with speedometer"
+    },
+    "expectation": "The engine-speed dial will be installed next to the road-speed dial.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The RPM dial now sits beside the MPH dial, leaving the smaller openings for the other gauges.",
+    "reaction": "The labels make the two big dials easy to distinguish.",
+    "step": 7,
+    "reason": "The oil and water gauge should fit one of the remaining dashboard openings.",
+    "choice": {
+      "combine": "Oil and water gauge",
+      "with": "Dashboard with two big dials"
+    },
+    "expectation": "The combined oil and water gauge will be installed in a smaller opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil and water gauge is installed, leaving one small dashboard opening for the fuel dial.",
+    "reaction": "The remaining opening makes the next fitting clear.",
+    "step": 8,
+    "reason": "The connected fuel dial is the remaining instrument and should fit the empty opening.",
+    "choice": {
+      "combine": "Float and fuel dial",
+      "with": "Dashboard with engine gauge"
+    },
+    "expectation": "The fuel dial will complete the dashboard instruments.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fuel dial completed the dashboard. The final explanation distinguishes engine speed, which can rise while stationary, from road speed, which remains at zero.",
+    "reaction": "That contrast made the two large dials easier to understand, though how spark pulses move the RPM needle remains unexplained.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the float to the fuel dial showed a useful relationship: as the float rises, the needle moves away from empty.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the remaining gauges into the dashboard was predictable and repetitive, although it completed the assembly.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "The engine-speed needle can rise while the road-speed needle stays at zero; I can now distinguish what they count.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The spark pickup connection was guided by its label; the game did not explain how its pulses operate the needle.",
+        "steps": [
+          1
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see more mechanisms explained through their motion, especially if the electrical connections received the same clarity as the float linkage.",
+        "steps": [
+          4,
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

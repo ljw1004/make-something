@@ -1,0 +1,101 @@
+[
+  {
+    "step": 1,
+    "reason": "The matching dips suggest the foam rests on the pressed base.",
+    "choice": {
+      "combine": "Saddle foam",
+      "with": "Saddle pan"
+    },
+    "expectation": "The padded base should be ready for its cover.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now know the pan is the metal base under the foam.",
+    "reaction": "The matching curves made that fit satisfying.",
+    "step": 2,
+    "reason": "The hollow cover should fit over the foam.",
+    "choice": {
+      "combine": "Saddle cover",
+      "with": "Uncovered saddle"
+    },
+    "expectation": "This should finish the covered saddle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Only the tools goal remains.",
+    "reaction": "I liked the seam appearing underneath, though I still wonder what holds the cover on.",
+    "step": 3,
+    "reason": "The introduction says the tools go in canvas, and the spanner is the only loose tool.",
+    "choice": {
+      "combine": "Ring spanner",
+      "with": "Empty tool roll"
+    },
+    "expectation": "The spanner should slide into one stitched pocket.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Ring spanner",
+          "with": "Empty toolbox"
+        },
+        "reason": "That fits the goal wording but skips the roll."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The roll counts as ready with one visible spanner.",
+    "reaction": "I was a little surprised after seeing three pockets.",
+    "step": 4,
+    "reason": "The packed roll is the only item left that makes sense inside the box.",
+    "choice": {
+      "combine": "Tool roll",
+      "with": "Empty toolbox"
+    },
+    "expectation": "The canvas roll should fit behind the door and complete the tools goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Packing finishes the chapter. Mounting the box comes later.",
+    "reaction": "I was curious why closing the door waits until the box is on the bike.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Matching the dips in the foam and pan let me predict the fit and learn what a saddle pan is.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Putting the roll in the box was obvious. I still could not say which part of the bike the ring spanner fits.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Three pocket heights made me expect tools of different lengths. One spanner was enough to finish packing.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "No combination felt arbitrary. The seam showed where the cover ends, though I still cannot explain how it stays attached.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see how the box fits below the saddle and whether the saddle affects access to the door.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

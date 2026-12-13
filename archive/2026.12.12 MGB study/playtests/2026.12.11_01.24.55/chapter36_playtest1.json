@@ -1,0 +1,143 @@
+[
+  {
+    "step": 1,
+    "reason": "The spark pickup and RPM dial seem to belong together, addressing the engine-speed goal.",
+    "choice": 1,
+    "expectation": "I expect the pickup to connect engine spark pulses to the dial, though I don't yet know how it turns them into a reading.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Fitting the road-speed dial also meets a goal, but I'm more curious about the engine-speed reading."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pickup is clipped to the dial and completes the engine-speed goal, though how pulses move the needle is still unclear.",
+    "reaction": "The wire loop is intriguing, but the picture doesn't explain the reading.",
+    "step": 2,
+    "reason": "Fitting the road-speed dial addresses the remaining dashboard goal.",
+    "choice": 1,
+    "expectation": "I expect the speed dial to fit into a dashboard opening, with its cable behind the panel.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The float and arm appear to start the fuel gauge, but the road-speed dial has an explicit goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The speed dial is mounted with its cable behind the panel; the remaining goal is to bring the instruments together.",
+    "reaction": "The placement was straightforward and matched my expectation.",
+    "step": 3,
+    "reason": "Adding the rev counter brings another instrument into the dashboard.",
+    "choice": 1,
+    "expectation": "I expect the RPM dial to fit beside the speedometer, though its connection to the engine may still need explaining.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The float and arm should start the fuel gauge, but I can fit the existing dial first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The RPM dial is beside the speedometer, leaving smaller openings for the other instruments.",
+    "reaction": "The placement was predictable; the engine-speed connection remains unexplained.",
+    "step": 4,
+    "reason": "The oil and water gauge can fill one of the remaining openings.",
+    "choice": 1,
+    "expectation": "I expect the combined oil and water gauge to fit into a smaller dashboard opening.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The float and arm start the fuel gauge, but the oil and water gauge is already assembled."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil and water gauge fills one small opening, leaving one for another instrument.",
+    "reaction": "Its placement matched my expectation.",
+    "step": 5,
+    "reason": "This is the only offered combination; the float and arm appear to start the fuel gauge.",
+    "choice": 1,
+    "expectation": "I expect the float to attach to the arm so it can rise and fall with the petrol level.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float is attached to a pivoting arm, ready to connect to the sender track.",
+    "reaction": "The attachment is clear, though how it produces a gauge reading remains uncertain.",
+    "step": 6,
+    "reason": "This is the only offered combination; connecting the arm to the sender track should advance the fuel gauge.",
+    "choice": 1,
+    "expectation": "I expect the float's movement to move a contact along the track, though I don't yet know how that changes the dial.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float arm now has a finger resting on the curved winding, but how that changes the reading is still unclear.",
+    "reaction": "The linkage is visible, though its electrical role remains unexplained.",
+    "step": 7,
+    "reason": "This is the only offered combination and should connect the tank sensor to the fuel dial.",
+    "choice": 1,
+    "expectation": "I expect the dial to respond to the float's position, though I don't yet know how the signal works.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rising float moves the fuel needle away from empty, though the electrical mechanism remains unclear.",
+    "reaction": "Seeing the float and needle move together clarifies their relationship.",
+    "step": 8,
+    "reason": "This is the only offered combination and should fill the remaining dashboard opening.",
+    "choice": 1,
+    "expectation": "I expect the fuel dial to fit into the dashboard, bringing the instruments together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dashboard is complete, and I can distinguish engine speed rising with sparks from road speed staying at zero while the car is still.",
+    "reaction": "That contrast is a useful payoff, although how the spark pickup drives its needle remains unclear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the float to the fuel dial made the relationship visible: as the float rises, the needle moves away from empty.",
+        "steps": [
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the already assembled dials was predictable, with little explanation beyond their placement.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The final contrast clarified that the engine-speed needle can rise while the road-speed needle stays at zero.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The sender track's purpose was suggested by its label and the moving finger, but its electrical role was not explained.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would continue for more visible cause-and-effect mechanisms like the fuel float, though I'd want clearer explanations of the electrical parts.",
+        "steps": [
+          1,
+          6,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

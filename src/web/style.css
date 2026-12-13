@@ -333,6 +333,12 @@ dialog button,dialog select{min-height:44px}
 
 /* Covers share the same framing policy as chapters. */
 .story-landing{overflow:hidden}
+.story-landing .scene-art[src$="/2cv/assets/cover.webp"] {
+  /* On short panels keep the front tyre clear of the centered Start button. */
+  height:var(--panel-height);
+  clip-path:none;
+  object-position:center min(0px, calc(var(--panel-height) / 2 - 304px - 32px / var(--board-scale)));
+}
 .story-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;min-width:112px;min-height:48px;padding:10px 24px;border:1px solid #718571;border-radius:8px;background:#fffaf0;color:#35382f;font:20px/1.3 Georgia,serif;box-shadow:0 2px 9px #302b2533}
 
 .chooser img{display:block;max-width:100%;height:auto}
@@ -398,6 +404,13 @@ body:has(> #catalogue-app){background:#000}
 .carousel-slide.is-arrow-settling{transition-duration:var(--carousel-arrow-settle)}
 @media (prefers-reduced-motion:reduce){.carousel-slide.is-settling{transition:none}}
 .carousel-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;user-select:none}
+.carousel-art[src$="/2cv/assets/cover.webp"] {
+  /* Crop 15.5% of any excess height from the sky. Move the image box so
+     contrast sampling follows the same crop as the visible artwork. */
+  height:auto;
+  min-height:100%;
+  top:min(0px, calc(15.5cqh - 15.5cqw * 844 / 390));
+}
 .carousel-art[src$="/dictionary/assets/cover.png"] {
   /* The book ends at row 722 of the 1170 × 2080 cover.
      The visible tops of the dots are 22px above the bar. */

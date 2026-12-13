@@ -1,0 +1,181 @@
+[
+  {
+    "step": 1,
+    "reason": "The oil tube has a free curved section and the needle has a hinged link, suggesting they connect to transmit movement.",
+    "choice": {
+      "combine": "Curved oil gauge tube",
+      "with": "Gauge needle and link"
+    },
+    "expectation": "The link will connect the curved tube to the oil needle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil tube’s free tip is linked to the pointer; the remaining goals include connecting its oil line and assembling the temperature sensor.",
+    "reaction": "The hinged connection is clear, though I have not yet seen how oil pressure moves it.",
+    "step": 2,
+    "reason": "The fine sensor tube and temperature bulb appear to be the two parts named in the temperature goal.",
+    "choice": {
+      "combine": "Temperature bulb",
+      "with": "Fine sensor tube"
+    },
+    "expectation": "The fine tube will connect to the temperature bulb.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bulb is now connected to its fine tube, completing the temperature sensor goal.",
+    "reaction": "The connection is straightforward, though its effect on the needle is still unclear.",
+    "step": 3,
+    "reason": "The bulb's fine tube and the curved temperature tube appear to be parts of the same sensing path.",
+    "choice": {
+      "combine": "Bulb with fine tube",
+      "with": "Curved temperature tube"
+    },
+    "expectation": "The sensor tube will connect the bulb to the curved temperature tube.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bulb assembly cannot currently be combined with anything, so I need to prepare other gauge parts first.",
+    "reaction": "I’m unsure what must be fitted before the temperature sensor can connect.",
+    "step": 4,
+    "reason": "The short oil hose and metal oil pipe look like consecutive parts of the oil line named in the goal.",
+    "choice": {
+      "combine": "Short oil hose",
+      "with": "Metal oil pipe"
+    },
+    "expectation": "The hose and pipe will join to form the oil line.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Curved temperature tube"
+        },
+        "reason": "Checking its partners could clarify how the temperature side is assembled."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hose and pipe now form an oil line that may connect to the oil gauge.",
+    "reaction": "The coupling makes their connection clear.",
+    "step": 5,
+    "reason": "The goal calls for connecting the oil line to its needle, and the needle is already linked to the oil gauge tube.",
+    "choice": {
+      "combine": "Oil pipe with hose",
+      "with": "Oil tube with needle"
+    },
+    "expectation": "The oil line will connect to the curved oil gauge tube.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil line now connects to the curved tube and needle, and the next goal is to put both readings behind one glass.",
+    "reaction": "The connection is clear, although how pressure moves the needle has not yet been shown.",
+    "step": 6,
+    "reason": "The twin-needle case should hold the oil and temperature mechanisms together; I’ll start with the assembled oil needle.",
+    "choice": {
+      "combine": "Oil-fed needle",
+      "with": "Twin-needle case"
+    },
+    "expectation": "The oil needle and its curved tube will fit into the case.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil needle and tube are in the case, leaving room for the temperature mechanism.",
+    "reaction": "The arrangement is clear so far.",
+    "step": 7,
+    "reason": "The curved temperature tube appears to be the remaining mechanism for the second reading, so I’ll try fitting it into the case.",
+    "choice": {
+      "combine": "Curved temperature tube",
+      "with": "Oil needle in case"
+    },
+    "expectation": "The temperature tube will fit beside the oil tube in the case.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The temperature tube needed its own needle and link before fitting into the case; that connection was made automatically.",
+    "reaction": "I had overlooked the second needle, but the linked tip now resembles the oil gauge mechanism.",
+    "step": 8,
+    "reason": "Both needle mechanisms appear ready to share the twin-needle case.",
+    "choice": {
+      "combine": "Temperature tube with needle",
+      "with": "Oil needle in case"
+    },
+    "expectation": "The temperature mechanism will fit beside the oil needle in the case.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The temperature needle needed the bulb and fine tube connected before it could go into the case; that connection happened automatically.",
+    "reaction": "I had tried the bulb too early, so its place in the assembly is clearer now.",
+    "step": 9,
+    "reason": "Both complete needle mechanisms should now fit in the twin-needle case.",
+    "choice": {
+      "combine": "Bulb-linked needle",
+      "with": "Oil needle in case"
+    },
+    "expectation": "The temperature mechanism will fit beside the oil mechanism in the case.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both connected needle mechanisms are now in the case, with their lines emerging from the back.",
+    "reaction": "The separate paths are clearer, though how temperature moves its needle remains unexplained.",
+    "step": 10,
+    "reason": "The dial face and lens should close the case and put both readings behind one glass.",
+    "choice": {
+      "combine": "Oil and water dial face",
+      "with": "Two needles in case"
+    },
+    "expectation": "The shared face and lens will cover both needle mechanisms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both readings are now behind one glass. Oil pressure straightens one curved tube, while pressure from the warm bulb moves the other; each moves its own pointer.",
+    "reaction": "The final explanation made the two similar-looking mechanisms much clearer.",
+    "step": 11,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Finishing the gauge was most worthwhile: the explanation connected the separate lines and curved tubes to the two pointers, so I can now explain the basic path from pressure to a reading.",
+        "steps": [
+          5,
+          9,
+          10
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying to connect the bulb directly to the temperature tube was unproductive: it could not combine yet, and the required intermediate needle was not clear to me.",
+        "steps": [
+          3,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the warm bulb produces pressure to move a curved tube, while engine oil pushes the other tube straighter. The game does not explain what produces the bulb's pressure.",
+        "steps": [
+          10
+        ]
+      },
+      "arbitrary": {
+        "text": "The required assembly order felt a little arbitrary at first: the bulb could not connect until the temperature tube had a needle, though the compatibility feedback eventually showed the sequence.",
+        "steps": [
+          3,
+          7,
+          8
+        ]
+      },
+      "continue": {
+        "text": "I would choose to continue: tracing two separate inputs to their pointers was satisfying once explained, though I would want similarly clear explanations of the less obvious mechanisms.",
+        "steps": [
+          9,
+          10
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

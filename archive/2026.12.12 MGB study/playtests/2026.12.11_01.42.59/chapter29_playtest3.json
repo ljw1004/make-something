@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The return spring and needle share a shaft, matching the first goal.",
+    "choice": {
+      "combine": "Needle return spring",
+      "with": "Metal cup and needle"
+    },
+    "expectation": "The spring should attach to the needle shaft so it can return toward zero.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring now surrounds the pointer shaft; the magnet is still needed for the first goal.",
+    "reaction": "The spring's position makes its connection to the needle clear.",
+    "step": 2,
+    "reason": "The goal pairs the magnet with the sprung needle assembly, though I don't yet know how it moves the cup.",
+    "choice": {
+      "combine": "Speedometer magnet",
+      "with": "Cup with hairspring"
+    },
+    "expectation": "The magnet should fit beside the cup and needle assembly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The magnet fits inside the cup without touching it; how it moves the needle remains unclear.",
+    "reaction": "The small gap is intriguing.",
+    "step": 3,
+    "reason": "The carry gears and number wheels directly match the remaining mileage goal.",
+    "choice": {
+      "combine": "Mileage carry gears",
+      "with": "Mileage number wheels"
+    },
+    "expectation": "The gears should link the number wheels so they can count together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The carry gears link neighbouring number wheels; the reduction gears are still available to drive the count.",
+    "reaction": "Their placement between the wheels is clear, though the counting motion has not yet been shown.",
+    "step": 4,
+    "reason": "The mileage reduction gears are the remaining obvious part of the mileage mechanism.",
+    "choice": {
+      "combine": "Mileage reduction gears",
+      "with": "Interlinked number wheels"
+    },
+    "expectation": "The reduction gears should connect to the number wheels and drive them more slowly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The reduction gear's off-centre peg rocks a lever that advances the mileage counter one tooth at a time.",
+    "reaction": "The stepping motion helps me picture how continuous rotation becomes a count.",
+    "step": 5,
+    "reason": "The magnet has a separate spindle, and the drive shaft looks like the part that could connect it to the cable.",
+    "choice": {
+      "combine": "Speedometer drive shaft",
+      "with": "Magnet inside needle cup"
+    },
+    "expectation": "The drive shaft should connect to the magnet so the cable can eventually spin it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The drive shaft connects to the mile counter instead; its spiral ridge drives the gear beside the stepping lever.",
+    "reaction": "I was surprised the shaft went to the counter first rather than the magnet.",
+    "step": 6,
+    "reason": "The magnet and counter both need the cable's rotation, so their assemblies may fit together.",
+    "choice": {
+      "combine": "Magnet inside needle cup",
+      "with": "Mile counter with shaft"
+    },
+    "expectation": "The magnet assembly should join the counter and share its drive shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The needle cup and mileage counter now form one mechanism above the drive shaft.",
+    "reaction": "The two mechanisms are coming together, although the magnet's effect on the cup is still unexplained.",
+    "step": 7,
+    "reason": "The combined works need the dial and case to become a readable instrument.",
+    "choice": {
+      "combine": "Speedometer dial and case",
+      "with": "Speed and mileage works"
+    },
+    "expectation": "The works should fit behind the dial, with the needle and mileage numbers visible.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dial and case now make both the speed needle and mileage digits readable.",
+    "reaction": "The two displays are clearly brought together, though the magnet's effect remains unexplained.",
+    "step": 8,
+    "reason": "The remaining goal is to connect the spinning cable, and the speedometer has a matching drive socket.",
+    "choice": {
+      "combine": "Speedometer cable",
+      "with": "Speedometer"
+    },
+    "expectation": "The cable should connect to the speedometer and drive its mechanisms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Stopping the cable stops the magnet's tug, so the spring returns the needle to zero while the geared mileage wheels stay put. How the magnet tugs the cup across the gap remains unexplained.",
+    "reaction": "The contrast between the returning needle and the retained mileage is satisfying, but I am still curious about the magnet.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building the geared mile counter showed how an off-centre peg rocks a lever to advance the count, making the conversion from rotation to steps easier to picture.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the magnet left its effect on the cup unclear; even the final explanation calls it a tug without explaining how it crosses the gap.",
+        "steps": [
+          2,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "I expected the drive shaft to connect to the magnet first, but compatibility feedback connected it to the mileage counter instead.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The shaft's initial connection was a guess rather than something I could predict confidently; the automatic compatibility feedback resolved it.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the stepping counter and the contrast between the two displays made me curious about other mechanisms, although I would want clearer explanations of hidden effects.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "step": 1,
+    "reason": "The rollers look sized to fit inside the cups, which may help build the joint that tilts.",
+    "choice": 1,
+    "expectation": "I expect the rollers to line the cups, though I don't yet know how the joint will use them.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Connecting the gearbox to the clutch seems useful, but I want to build the tilting joint first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rollers line the cups as expected; I can now fit them to the joint cross.",
+    "reaction": "The picture makes their arrangement clear, though their role in tilting is still unclear.",
+    "step": 2,
+    "reason": "The cups and cross look like parts of the tilting joint, so I'll continue building it.",
+    "choice": 1,
+    "expectation": "I expect the cups to fit over the cross's arms, though I'm not sure how they allow movement yet.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The gearbox and clutch also need connecting, but I'd rather finish the joint first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cups cap the cross's four arms as expected; a fork can now attach to it.",
+    "reaction": "The fit is clear, though how the rollers help the joint move remains unexplained.",
+    "step": 3,
+    "reason": "The flange fork's two holes look ready to hold opposite ends of the cross.",
+    "choice": 1,
+    "expectation": "I expect the fork to hold two capped arms while allowing the cross to pivot.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The sliding fork also appears to fit, but I chose the flange fork first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The flange holds two cross arms, leaving the other pair free; the tilting-joint goal is complete.",
+    "reaction": "The perpendicular arms suggest how the joint can bend, though the rollers' role remains unclear.",
+    "step": 4,
+    "reason": "The shaft tube has fork ears that may hold the remaining cross arms, connecting it to the flange.",
+    "choice": 2,
+    "expectation": "I expect the tube to attach to the pivot and be able to tilt relative to the flange.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The sliding fork also needs a joint, but I want to attach the flange to the shaft first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tube's fork holds the other two cross arms, connecting it to the flange at a right angle to the first fork.",
+    "reaction": "The two pairs of fork ears make the joint's arrangement easier to picture.",
+    "step": 5,
+    "reason": "The sliding fork needs a cross for the joint at the other end of the shaft.",
+    "choice": 1,
+    "expectation": "I expect the fork to hold two capped arms, leaving the other two free for another connection.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The gearbox and clutch also need connecting, but I want to build the second joint first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sliding fork now holds a capped cross, leaving it ready for another fork.",
+    "reaction": "This repeats the first joint's construction, so the arrangement is easier to predict.",
+    "step": 6,
+    "reason": "The flange fork should attach to the free arms of the cross and complete the second joint.",
+    "choice": 1,
+    "expectation": "I expect a second tilting joint with a sliding sleeve behind it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The second joint now has a flange and an open sleeve, ready to meet the tube.",
+    "reaction": "Its construction matched the first joint, making the result predictable.",
+    "step": 7,
+    "reason": "The sleeve's internal grooves appear to fit the tube's ridged end, forming the sliding connection.",
+    "choice": 1,
+    "expectation": "I expect the sleeve to slide along the ridged tube end, leaving a tilting joint at each end.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The gearbox and clutch also need connecting, but I want to finish the shaft first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sleeve slides along the shaft, completing the sliding-end goal; joints remain at both ends.",
+    "reaction": "The result matches the expected connection and makes the changing distance easier to picture.",
+    "step": 8,
+    "reason": "Connecting the shaft to the rear axle advances the goal of linking it to the engine.",
+    "choice": 2,
+    "expectation": "I expect one shaft flange to attach to the axle, leaving the other end for the gearbox.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The gearbox also needs to connect to the clutch, but I want to attach the finished shaft first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft is attached to the rear axle and projects forward, leaving the gearbox and clutch to connect.",
+    "reaction": "The result matches my expectation, although the flange connection itself isn't described.",
+    "step": 9,
+    "reason": "This is the only offered combination and should connect the gearbox to the engine clutch.",
+    "choice": 1,
+    "expectation": "I expect the gearbox to attach behind the clutch, ready to connect to the shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gearbox is attached to the engine, with its narrow end pointing toward the shaft.",
+    "reaction": "The arrangement is clear and matches my expectation.",
+    "step": 10,
+    "reason": "This is the only offered combination and should connect the engine and gearbox to the rear axle.",
+    "choice": 1,
+    "expectation": "I expect the shaft’s free end to join the gearbox, completing the connection while allowing movement at both ends.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed connection shows how the shaft carries turning motion while its joints bend and its sliding section accommodates changes in distance.",
+    "reaction": "The final explanation brought the two movements together clearly.",
+    "step": 11,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Joining the sliding end to the tube made the changing distance tangible: the sleeve slides along the shaft, with a joint at each end.",
+        "steps": [
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Building the second joint repeated the first joint's construction, so it was predictable rather than especially informative.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The two forks hold perpendicular pairs of cross arms, making the joint's ability to bend easier to picture.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The rollers fit neatly inside the cups, but their role in the joint's movement remained unexplained. I relied on the offered combination rather than understanding why they were needed.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue: seeing the separate joint and sliding mechanisms combine into a connection that accommodates axle movement was satisfying, though I would want clearer explanations of smaller parts.",
+        "steps": [
+          4,
+          7,
+          10
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

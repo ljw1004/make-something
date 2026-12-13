@@ -1,0 +1,124 @@
+[
+  {
+    "step": 1,
+    "reason": "The broad inlet head looks like it could cover one of the empty passage ends.",
+    "choice": {
+      "combine": "Inlet valve",
+      "with": "Cylinder head casting"
+    },
+    "expectation": "The larger valve should sit in one sloping seat.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Valve spring",
+          "with": "Inlet valve"
+        },
+        "reason": "The coil might slip over the stem first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet goes on the left and the stem sticks up where a spring could fit.",
+    "reaction": "The empty right opening makes the next fit obvious.",
+    "step": 2,
+    "reason": "The head names the missing part.",
+    "choice": {
+      "combine": "Exhaust valve",
+      "with": "Head without exhaust valve"
+    },
+    "expectation": "The smaller valve will fill the right opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both stems are ready for springs.",
+    "reaction": "A satisfying matching pair.",
+    "step": 3,
+    "reason": "The coil should slide over the projecting stems.",
+    "choice": {
+      "combine": "Valve spring",
+      "with": "Head without springs"
+    },
+    "expectation": "Springs will hold the valves shut until something pushes the stems.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I see where the coils sit but still have to infer which way they push.",
+    "reaction": "Curious whether the lever will show them working.",
+    "step": 4,
+    "reason": "The head calls for rocker arms and a pivoting lever could press a cap.",
+    "choice": {
+      "combine": "Rocker arm",
+      "with": "Head without rocker arms"
+    },
+    "expectation": "One end of each lever will press a stem down to open a passage.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Compression release",
+          "with": "Head without rocker arms"
+        },
+        "reason": "It is the new goal but I see no matching threaded hole yet."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The arms touch the tips. I still do not know what moves the other ends.",
+    "reaction": "I wanted to see one pivot.",
+    "step": 5,
+    "reason": "Only the head and the goal part remain.",
+    "choice": {
+      "combine": "Compression release",
+      "with": "Cylinder head"
+    },
+    "expectation": "The little valve may screw into the gap to let pressure escape.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The release fits between the arms. I still cannot explain when or why to vent pressure.",
+    "reaction": "Nice to fill that gap, though I wanted to see what the little lever does.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the coils around the stems and the rocker arms touching their tips let me picture a lever pushing a valve down and a spring bringing it back.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The exhaust valve was a repeat fit and the head gave away the answer.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I expected the arms to press the bright spring caps. The picture specifically put them on the stem tips.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The gap suggested where the compression release belonged. I fitted it because it was all that remained and still do not know why the engine needs it.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what rocks those arms and how it times breathing with the piston. So far I can only guess that pressing a stem opens the passage.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "step": 1,
+    "reason": "The two round recesses look like seats for the pump discs.",
+    "choice": {
+      "combine": "Feed pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "The small disc will sit at one end.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Pump spindle",
+          "with": "Timing cover"
+        },
+        "reason": "The shaft might go in the channel first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The disc has to wait. I will try the shaft first.",
+    "reaction": "Surprised that the matching shapes were not enough.",
+    "step": 2,
+    "reason": "The shaft could span the channel with a pin at each recess.",
+    "choice": {
+      "combine": "Pump spindle",
+      "with": "Timing cover"
+    },
+    "expectation": "The pins will be ready for the discs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft spans both seats, so I will retry the disc.",
+    "reaction": "The picture helped because the name stayed the same.",
+    "step": 3,
+    "reason": "The feed plunger might engage one end pin now.",
+    "choice": {
+      "combine": "Feed pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "The small pump will fit over one end of the shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The right seat is for the return pump.",
+    "reaction": "Satisfying to see the first fit work after adding the shaft.",
+    "step": 4,
+    "reason": "The wider disc slot suggests the larger pump that clears the flywheels.",
+    "choice": {
+      "combine": "Return pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "The right seat will fill and complete the pair.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both pumps share a shaft. I want to see what turns it.",
+    "reaction": "Curious how the pins move the plungers.",
+    "step": 5,
+    "reason": "The spindle teeth might engage a gear on the engine.",
+    "choice": {
+      "combine": "Timing cover",
+      "with": "Engine"
+    },
+    "expectation": "The engine will drive both pumps, with the filter still to fit.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Oil filter",
+          "with": "Timing cover"
+        },
+        "reason": "The filter could belong beside the pumps, but I see no empty seat."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The filter belongs below the feed pump and had to go in first.",
+    "reaction": "The automatic fit was useful, though I could not see that space beforehand.",
+    "step": 6,
+    "reason": "The assembled cover and engine are the only pieces left.",
+    "choice": {
+      "combine": "Timing cover",
+      "with": "Engine"
+    },
+    "expectation": "Oil will circulate and I hope to see its path.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can trace a pipe to the head but still cannot follow the oil back.",
+    "reaction": "I wanted to see the pumps moving before the cover hid the gears.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the shaft and then both discs made it easy to picture how one shaft serves two pumps. The wider plunger helped me identify the pump that clears oil from around the flywheels.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The final picture introduced “pump chest” without making clear whether that means the whole cover or just the part around the pumps. I still cannot explain what drives the spindle or how its pins move the plungers.",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I expected a disc to fit its round recess straight away. Trying again after fitting the spindle showed me the order mattered.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Fitting the filter before attaching the cover felt like a guess. Its position below the small pump only became visible after the automatic fit.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. Seeing the pipe reach the head made me curious where the oil goes next and how it gets back to the return pump.",
+        "steps": [
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

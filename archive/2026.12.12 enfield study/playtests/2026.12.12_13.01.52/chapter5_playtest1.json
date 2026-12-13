@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "The shaft could span the channel with a pin at each round recess.",
+    "choice": {
+      "combine": "Pump spindle",
+      "with": "Timing cover"
+    },
+    "expectation": "The pins will line up with the two pump positions.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft spans both openings, so I can fit the discs there.",
+    "reaction": "Satisfying match between the shapes.",
+    "step": 2,
+    "reason": "The small disc should fit one circle and its slot could take the pin.",
+    "choice": {
+      "combine": "Feed pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "The pin will engage the feed pump plunger.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Return pump disc",
+          "with": "Timing cover"
+        },
+        "reason": "The other end looks equally ready."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The right seat is left for the return pump. I still cannot see how the pin moves the plunger.",
+    "reaction": "The empty seat makes the next move clear.",
+    "step": 3,
+    "reason": "The wider slot suggests this is the larger pump that clears oil.",
+    "choice": {
+      "combine": "Return pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "It should fill the right seat and complete the pair.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pumps share a drive. I need to connect them to the engine.",
+    "reaction": "I can picture the wider plunger pushing more oil per stroke.",
+    "step": 4,
+    "reason": "The spindle teeth might mesh with an engine gear behind the timing cover.",
+    "choice": {
+      "combine": "Timing cover",
+      "with": "Engine"
+    },
+    "expectation": "The engine should drive both pumps, leaving the filter to fit.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Oil filter",
+          "with": "Timing cover"
+        },
+        "reason": "The filter might belong in the oil channel before the cover goes on."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The filter fits below the feed pump and had to go in first.",
+    "reaction": "I missed that order. There was no visible cartridge seat.",
+    "step": 5,
+    "reason": "The cover and engine are the only pieces left.",
+    "choice": {
+      "combine": "Timing cover",
+      "with": "Engine"
+    },
+    "expectation": "The pumps should now circulate oil through the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pipe shows a route up to the head. I still cannot tell which gear drives the spindle or how its pins move the plungers.",
+    "reaction": "I wanted to see the pumps move. I can only guess that pump chest means the part of the cover housing them.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing both plungers on one shaft made me think the wider one could clear more oil with each stroke.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The final picture hid the gears just when I wanted to see what turned the pumps.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The filter tucked under the small pump. I had expected to add it after fitting the cover.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Requiring the filter first felt like a guess because I could see no seat for it or reason it would become inaccessible.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. Matching the shaft to the two openings was satisfying, and I am curious how the turning crank eventually drives the back wheel.",
+        "steps": [
+          1,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

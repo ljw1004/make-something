@@ -1,0 +1,131 @@
+[
+  {
+    "step": 1,
+    "reason": "The outward tabs match the slots around the drum rim.",
+    "choice": {
+      "combine": "Friction disc",
+      "with": "Clutch drum"
+    },
+    "expectation": "The disc should turn with the drum.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer slots are occupied. I will build the inner part.",
+    "reaction": "Satisfying fit, though I have yet to see it turn.",
+    "step": 2,
+    "reason": "The steel plate has inward teeth that look suited to the ridges on the hub.",
+    "choice": {
+      "combine": "Steel clutch plate",
+      "with": "Clutch centre"
+    },
+    "expectation": "The plate should fit around the centre.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Each kind of plate now grips a different part.",
+    "reaction": "I like the symmetry of the two fits.",
+    "step": 3,
+    "reason": "Putting the hub inside the drum should bring the two kinds of plates together.",
+    "choice": {
+      "combine": "Clutch centre",
+      "with": "Clutch drum"
+    },
+    "expectation": "The steel plates should alternate with the brown discs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The goal confirms interleaving, but inside sounds like two concentric pieces. I cannot tell where their faces touch.",
+    "reaction": "I wanted a side view here.",
+    "step": 4,
+    "reason": "The three coils match the three pockets on the pressure plate.",
+    "choice": {
+      "combine": "Spring cap",
+      "with": "Pressure plate"
+    },
+    "expectation": "The springs should seat in the pockets.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Pressure plate",
+          "with": "Clutch pack"
+        },
+        "reason": "The plate might need to sit on the pack first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cap must wait. That leaves the plate and pack.",
+    "reaction": "Surprised the matching pockets were no use yet.",
+    "step": 5,
+    "reason": "These are the only two remaining parts that could combine now.",
+    "choice": {
+      "combine": "Pressure plate",
+      "with": "Clutch pack"
+    },
+    "expectation": "The plate should cover the pack with its pockets exposed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Stack clarifies the arrangement. Unclamped suggests the springs supply the squeeze.",
+    "reaction": "The name made the next action feel purposeful.",
+    "step": 6,
+    "reason": "Only the cap and clutch remain. Pressing the stack together should make the surfaces grip.",
+    "choice": {
+      "combine": "Spring cap",
+      "with": "Unclamped clutch"
+    },
+    "expectation": "Spring pressure should make the drum and centre turn together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I see what presses the stack together. I still have to infer that friction makes both parts turn together.",
+    "reaction": "I wanted to see the rider release it at a stop.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Matching outward tabs to the drum and inward teeth to the hub helped me see how friction between plates could link two separate parts.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "A silver disc inside a brown ring sounded like pieces side by side. The later word stack helped me picture what interleaved meant.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Unclamped made me realize the springs supply pressure even before the rider does anything.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The three coils matched the three pockets, but I never learned why the plate had to go on the stack first.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to find out which side connects to the engine and which to the wheel. I still cannot explain how the rider takes pressure off the plates to stop in gear without stalling.",
+        "steps": [
+          3,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

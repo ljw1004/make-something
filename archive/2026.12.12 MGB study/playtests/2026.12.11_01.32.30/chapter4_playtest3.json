@@ -1,0 +1,171 @@
+[
+  {
+    "step": 1,
+    "reason": "The lobed wheel and scalloped ring look shaped to fit together and form the oil-carrying pockets.",
+    "choice": {
+      "combine": "Inner oil pump wheel",
+      "with": "Outer oil pump ring"
+    },
+    "expectation": "The wheel will fit inside the ring, leaving pockets between their edges.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The nested wheels form changing crescent-shaped gaps, suggesting they can carry oil through the pump.",
+    "reaction": "The off-centre fit makes the pockets clearer.",
+    "step": 2,
+    "reason": "The nested wheels should fit into the housing's round recess to make the pump.",
+    "choice": {
+      "combine": "Nested pump wheels",
+      "with": "Oil pump housing"
+    },
+    "expectation": "The wheels will sit in the housing over its curved openings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The changing gaps carry oil from the inlet to the outlet, completing the pump-pocket goal. The next goal is to bring oil to the crankshaft bearings.",
+    "reaction": "The growing and shrinking pockets make the pump's action easier to picture.",
+    "step": 3,
+    "reason": "The plunger and spring look like matching parts of the valve that can release excess pressure.",
+    "choice": {
+      "combine": "Oil valve spring",
+      "with": "Oil valve plunger"
+    },
+    "expectation": "The spring and plunger will form a pressure-relief valve assembly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring and plunger formed a pressure relief valve, completing the excess-pressure goal.",
+    "reaction": "The compressed spring makes the valve's movement easier to picture, though its outlet is not shown.",
+    "step": 4,
+    "reason": "The screened pickup pipe looks like the route for drawing oil from the pan into the pump.",
+    "choice": {
+      "combine": "Oil pickup and screen",
+      "with": "Rotary oil pump"
+    },
+    "expectation": "The pickup will attach to the pump so it can draw oil through the screen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pickup attaches to the pump, with its screened end hanging below it.",
+    "reaction": "The pipe's position makes its intended path toward the oil pan clearer.",
+    "step": 5,
+    "reason": "The pump and pickup should connect to the engine to supply its bearings.",
+    "choice": {
+      "combine": "Oil pump with pickup",
+      "with": "Four-stroke engine"
+    },
+    "expectation": "The pump will fit to the engine with the pickup extending toward the oil pan.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump with pickup cannot currently be combined with anything, so another assembly step is needed first.",
+    "reaction": "That was unexpected; the game did not say what prerequisite is missing.",
+    "step": 6,
+    "reason": "The relief valve may need to be fitted to the engine before the pump can be installed; this is a guess based on its pressure-control role.",
+    "choice": {
+      "combine": "Oil pressure relief valve",
+      "with": "Four-stroke engine"
+    },
+    "expectation": "The valve will fit into the engine's oil system, or the attempt will reveal compatible partners.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Four-stroke engine"
+        },
+        "reason": "Checking the engine's available partners could identify the missing step."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The relief valve fits into a side passage in the engine block, giving me a new assembly to try with the pump.",
+    "reaction": "The cutaway clarifies how the plunger uncovers an opening.",
+    "step": 7,
+    "reason": "The valve is now installed, so the pump with pickup may be ready to join the engine.",
+    "choice": {
+      "combine": "Oil pump with pickup",
+      "with": "Oil valve in engine block"
+    },
+    "expectation": "The pump will attach to the engine, with its pickup extending downward toward the oil pan.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump and pickup fit once the relief valve was installed; the screened pickup now sits below the crankshaft.",
+    "reaction": "The earlier missing prerequisite is clearer, though the game did not explain why that order was required.",
+    "step": 8,
+    "reason": "The pan belongs underneath the engine, where it can hold oil around the pickup.",
+    "choice": {
+      "combine": "Oil pan",
+      "with": "Oil pickup under engine"
+    },
+    "expectation": "The pan will fit under the engine with the screened pickup inside it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pan now holds oil around the pickup screen beneath the crankshaft.",
+    "reaction": "The cutaway makes the pickup's position in the oil clear.",
+    "step": 9,
+    "reason": "The remaining filter and cooler appear to be the next oil-system components to attach to the engine.",
+    "choice": {
+      "combine": "Oil filter and cooler",
+      "with": "Oil pan on engine"
+    },
+    "expectation": "The filter and cooler will connect to the engine's oil system, helping complete the route to the bearings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed oil circuit shows oil traveling from the pan through the pump and a drilled passage to the crankshaft bearings; the filter catches grit before it reaches them.",
+    "reaction": "Seeing the whole route come together was satisfying, although the cooler's role was not explained.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building the pump was most worthwhile: I can now explain how changing pockets between the off-centre wheels carry oil from inlet to outlet.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed attempt to attach the pump was least helpful: it gave no indication of the missing prerequisite or why the order mattered.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the relief valve had to be installed before the pump would attach. The cutaway then showed its plunger uncovering a side passage.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The required installation order felt arbitrary because the game did not explain why the pump could not be fitted first. I guessed where the relief valve belonged from its label and role.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would choose to continue: the pump's moving pockets and the completed oil route made unfamiliar parts understandable, though I would want similarly clear explanations of terms and assembly order.",
+        "steps": [
+          2,
+          5,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "step": 1,
+    "reason": "The central hole in the shiny bowl looks sized for the bulb base.",
+    "choice": {
+      "combine": "Headlamp bulb",
+      "with": "Reflector"
+    },
+    "expectation": "The bulb should sit in the middle so the bowl reflects light forward.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bulb fits and the name gives me the next part.",
+    "reaction": "Satisfying to picture the globe centred in the bowl.",
+    "step": 2,
+    "reason": "The glass disc should cover the open bowl.",
+    "choice": {
+      "combine": "Headlamp lens",
+      "with": "Headlamp without lens"
+    },
+    "expectation": "The chrome rim should hold the lens across the front and complete the lamp.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lamp is complete. I need to join the controls to the housing.",
+    "reaction": "I was curious what the ribs do to the beam.",
+    "step": 3,
+    "reason": "The goal names this pair directly, though I cannot see a clamp on the casting.",
+    "choice": {
+      "combine": "Handlebar",
+      "with": "Casquette"
+    },
+    "expectation": "The straight middle of the bar should attach to the housing.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Headlamp",
+          "with": "Casquette"
+        },
+        "reason": "The round mouth looks ready for the lamp."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bar has to wait. I will fill the openings first.",
+    "reaction": "Surprised that the two things named together in the goal cannot go together yet.",
+    "step": 4,
+    "reason": "The round mouth matches the finished lamp rim.",
+    "choice": {
+      "combine": "Headlamp",
+      "with": "Casquette"
+    },
+    "expectation": "The lamp should face forward with the top socket still empty.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Speedometer",
+          "with": "Casquette"
+        },
+        "reason": "The dial could fit the top socket first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The socket is explicitly for the speedometer.",
+    "reaction": "The two small lamps were a new detail.",
+    "step": 5,
+    "reason": "The named missing dial should face up where the rider can read it.",
+    "choice": {
+      "combine": "Speedometer",
+      "with": "Casquette without speedometer"
+    },
+    "expectation": "The dial will fill the socket and leave the housing ready for the bar.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture the two instruments side by side above the light.",
+    "reaction": "I still wonder what current the ammeter measures here.",
+    "step": 6,
+    "reason": "Only the bar and the filled housing remain, so I will retry the goal pair.",
+    "choice": {
+      "combine": "Handlebar",
+      "with": "Casquette"
+    },
+    "expectation": "The handlebar should now clamp behind the instruments.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bar crosses the top of the casting. That finishes the assembly.",
+    "reaction": "Glad it fit this time, though I still cannot see why the dial had to go in first.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the lamp in front and the dial above made casquette a word I could explain. One housing lets the light face the road and the dial face the rider.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed handlebar attempt told me nothing about what was missing. I had just been given the exact pair as a goal.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I expected a single lamp. The chrome rim ended up between two smaller lights.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The same handlebar and casquette combination worked only after I filled the housing. I saw no reason why the bar would block either opening.",
+        "steps": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to find out what makes the speedometer needle move and what current the ammeter shows. I know where they sit now but cannot explain either connection or how the lens ribs affect the beam.",
+        "steps": [
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

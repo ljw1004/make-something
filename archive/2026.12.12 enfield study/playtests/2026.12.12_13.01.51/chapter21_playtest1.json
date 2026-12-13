@@ -1,0 +1,123 @@
+[
+  {
+    "step": 1,
+    "reason": "Only option, and the visible chain needs its cover.",
+    "choice": 1,
+    "expectation": "The long cover hides the first chain and the caps cover the rocker arms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The clutch shares the chain cover. Now I need the gearbox near the rear wheel.",
+    "reaction": "The two different cover shapes made sense.",
+    "step": 2,
+    "reason": "Only move. Mounting the unit should fix where the rear chain starts.",
+    "choice": 1,
+    "expectation": "The engine fills the frame with the gearbox facing the back wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gearbox is behind the engine as expected.",
+    "reaction": "I recognized the fins but had to guess that single means one cylinder.",
+    "step": 3,
+    "reason": "Only move and the chain should engage the teeth on the rear hub.",
+    "choice": 1,
+    "expectation": "A closed loop lets the gearbox turn the rear wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now trace the second chain from a small gearbox wheel to the rear sprocket.",
+    "reaction": "Satisfying to finally reach the back wheel. The battery prompt caught me off guard.",
+    "step": 4,
+    "reason": "Only move. I see a use for electricity at ignition but no link to the exhaust goal.",
+    "choice": 1,
+    "expectation": "Battery mounted on the frame with wires ready for ignition.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the battery sits but still do not see its connections.",
+    "reaction": "The placement alone felt sparse.",
+    "step": 5,
+    "reason": "I want to follow the electricity from the battery to the spark.",
+    "choice": 1,
+    "expectation": "A wire from the battery feeds the coil and the plug fits into the head.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The inlet might pair with the exhaust goal, but I want to see the wiring first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plug lead is visible but the battery to coil connection remains a guess.",
+    "reaction": "The empty space is a useful clue.",
+    "step": 6,
+    "reason": "Only move. Fill the gap behind the cylinder with the part that supplies air and petrol.",
+    "choice": 1,
+    "expectation": "The carburettor joins the inlet behind the cylinder, leaving the exhaust opening free.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now know the exhaust starts at the front even though the pipe needs to go back.",
+    "reaction": "The curve in the pipe makes sense now. I assume the bowl is the float chamber.",
+    "step": 7,
+    "reason": "Only move. Fit the curved end to the front of the head to carry gases away.",
+    "choice": 1,
+    "expectation": "The pipe bends down and back along the bike to the silencer.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pipe route from head to rear wheel is clear.",
+    "reaction": "Satisfying sweep around the engine.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the rear chain delivered on the opening promise. I can picture the first chain under its cover and the second linking the gearbox to the rear sprocket.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The battery result gave only its position. I chose ignition to follow the wiring and saw just the plug lead. I still cannot explain how the battery connects to the coil or what a loom is.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The exhaust starts at the front of the head. That explained the bend in a pipe that ends beside the back wheel.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "I could see no reason the battery had to precede the exhaust. It was the only move. I also had to guess that finned single meant a one-cylinder engine.",
+        "steps": [
+          2,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes, I want to see the engine start and both chains move. Six of seven moves were forced, so the appeal is seeing the parts work together.",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

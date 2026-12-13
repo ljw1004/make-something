@@ -1,0 +1,142 @@
+[
+  {
+    "step": 1,
+    "reason": "Mounting the small gears on the carrier looks like a first step toward nesting them inside the toothed ring.",
+    "choice": 1,
+    "expectation": "I expect the gears to fit onto the carrier's pegs and turn there; I'm not yet sure how the assembly produces slower engine speed.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The brake ring also addresses a goal, but I want to assemble the gears first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The small gears fit on the carrier, leaving a central space that looks suited to the sun gear.",
+    "reaction": "The remaining space makes the next assembly step easy to picture.",
+    "step": 2,
+    "reason": "I want to fill the centre and continue building the gear set.",
+    "choice": 1,
+    "expectation": "I expect the sun gear to sit in the middle and mesh with the smaller gears, though I don't yet know how they change the speed.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The brake ring serves the other goal, but I want to continue assembling the gears first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sun gear meshes with the surrounding gears, leaving the outer ring as the next piece of the gear set.",
+    "reaction": "The interlocking teeth are easy to picture, though their effect on speed is still unclear.",
+    "step": 3,
+    "reason": "The inward-facing teeth of the outer ring should enclose and meet the planet gears.",
+    "choice": 1,
+    "expectation": "I expect the ring to fit around the planets and mesh with them; I don't yet know how the complete set changes speeds.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The brake ring addresses the other goal, but I want to finish nesting the gears first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer ring meshes with the small gears, completing the nested gear set and revealing the goal of fitting the overdrive behind the gearbox.",
+    "reaction": "The nesting is clear, but how it changes speed remains unclear.",
+    "step": 4,
+    "reason": "The fixed brake ring and housing seem like the first step toward providing the cone with a gripping surface.",
+    "choice": 1,
+    "expectation": "I expect the ring to fit inside the housing, leaving its sloping face available for the cone to grip.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The sliding cone also fits the gear assembly, but I want to prepare its gripping surface first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake ring lines the housing opening, completing the gripping-surface goal.",
+    "reaction": "Its sloping face makes the intended contact with the cone easy to picture.",
+    "step": 5,
+    "reason": "The only offered combination attaches the sliding cone to the gear set.",
+    "choice": 1,
+    "expectation": "I expect the cone to fit onto the gear assembly, though I don't yet know how gripping the brake ring changes its speed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone now sits over the gear set with its lining facing outward, ready to meet the brake ring.",
+    "reaction": "The alignment is clear, but its effect on gear speeds remains uncertain.",
+    "step": 6,
+    "reason": "The only offered combination puts the gear assembly into the housing with its gripping surface.",
+    "choice": 1,
+    "expectation": "I expect the cone's lining to face the sloping brake ring inside the housing; I don't yet know how their contact changes the speed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone and fixed ring now face each other inside the housing, positioning their surfaces to grip.",
+    "reaction": "The arrangement is clear, though the speed change is still unexplained.",
+    "step": 7,
+    "reason": "The only offered combination adds controls to the housed gear set.",
+    "choice": 1,
+    "expectation": "I expect the controls to connect to the sliding cone, perhaps moving it against the fixed ring; I am unsure how they work.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The controls produce a working overdrive in which the centre gear stands still while the small gears travel around it, though the speed relationship remains unclear.",
+    "reaction": "I can picture the motion, but I'm curious how it makes the engine turn more slowly.",
+    "step": 8,
+    "reason": "The only offered combination fits the working overdrive behind the gearbox, completing the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect the overdrive to attach to the gearbox and show how it changes the output speed, though I cannot yet predict the exact motion.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed assembly connects the held centre gear and orbiting small gears to a faster-moving outer ring and fewer engine turns at the same road speed. I still cannot predict the speed ratio or explain exactly how the controls hold the centre gear.",
+    "reaction": "The final explanation helped, though I wanted a clearer connection between the cone and the held gear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the overdrive to the gearbox was most worthwhile: the final explanation connected the nested gears' motion to quieter cruising at the same road speed.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The repeated assembly of the cone and housing was easy to picture but did not explain how their contact affects the gears, leaving several steps feeling like preparation without payoff until the end.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the centre gear stays still while the small gears travel around it; the final explanation says they push the outer ring ahead.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Adding the overdrive controls felt somewhat label-led: the result showed the centre gear standing still, but did not explain how the wired cylinder and pistons caused that.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter: the final motion was intriguing, even though I would want clearer explanations of how controls produce it.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

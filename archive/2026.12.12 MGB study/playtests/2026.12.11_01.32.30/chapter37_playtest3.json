@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The charging and light wiring looks like the electrical connection the dashboard needs.",
+    "choice": {
+      "combine": "Charging and light wiring",
+      "with": "Complete dashboard"
+    },
+    "expectation": "The wiring should connect to the dashboard instruments.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wiring connects to the dashboard lamps and gauge terminals; the remaining goals include the heater, trim and tools.",
+    "reaction": "The branching wires make the connection clear.",
+    "step": 2,
+    "reason": "The heater and vents need to go into the car, so fitting them to the body is a plausible next step.",
+    "choice": {
+      "combine": "Cabin heater and vents",
+      "with": "MGB on four wheels"
+    },
+    "expectation": "The heater and its vents should be fitted to the car.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater is installed, with ducts toward the windscreen and a vent by the floor; the cabin trim still needs fitting.",
+    "reaction": "The cutaway makes the two outlet directions clear.",
+    "step": 3,
+    "reason": "The carpets and trim belong in the car's cabin, alongside the installed heater.",
+    "choice": {
+      "combine": "Cabin carpets and trim",
+      "with": "MGB with heater"
+    },
+    "expectation": "The carpets and trim should fit into the cabin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater and cabin trim goal is complete; the wired dashboard and tools remain to be fitted or stowed.",
+    "reaction": "The carpet covering the centre tunnel is easy to picture.",
+    "step": 4,
+    "reason": "The dashboard is wired and ready to fit into the car.",
+    "choice": {
+      "combine": "Wired dashboard",
+      "with": "Carpeted cabin"
+    },
+    "expectation": "The dashboard should be installed in the cabin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wired dashboard is installed; the tools still need to be stowed.",
+    "reaction": "The placement of the four gauges is clear.",
+    "step": 5,
+    "reason": "The crank handle appears to operate the side-lifting jack, so they likely belong together before stowing.",
+    "choice": {
+      "combine": "Jack crank handle",
+      "with": "Side-lifting jack"
+    },
+    "expectation": "The handle should fit onto the jack so it can be operated.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crank is fitted to the jack; the jack and wheel hammer still need stowing.",
+    "reaction": "The handle-to-jack fit was straightforward.",
+    "step": 6,
+    "reason": "The canvas bag looks like the place to stow the wheel hammer.",
+    "choice": {
+      "combine": "Copper wheel hammer",
+      "with": "Canvas tool bag"
+    },
+    "expectation": "The hammer should go into the tool bag.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hammer is in the tool bag; the jack still needs stowing.",
+    "reaction": "The bag makes a clear place for the hammer.",
+    "step": 7,
+    "reason": "The jack is the remaining tool assembly and may fit into the bag with the hammer.",
+    "choice": {
+      "combine": "Jack with crank",
+      "with": "Bag with wheel hammer"
+    },
+    "expectation": "The jack and hammer should be gathered for stowing in the car.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The jack and bagged hammer are gathered as wheel tools, ready to stow.",
+    "reaction": "The jack sits alongside the bag rather than inside it.",
+    "step": 8,
+    "reason": "The remaining goal is to stow the tools and finish the car, so they should go into the MGB.",
+    "choice": {
+      "combine": "MGB wheel tools",
+      "with": "MGB with dashboard"
+    },
+    "expectation": "The wheel tools should be stowed in the boot, completing the car.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wheel tools are stowed in the boot, and the MGB and all chapter goals are complete.",
+    "reaction": "Seeing the separate assemblies come together into a roadster was satisfying.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the heater was worthwhile: the cutaway made it easy to trace its outlets toward the windscreen and floor.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Putting the hammer in the bag was straightforward but offered little new understanding.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I expected the jack to go inside the bag; instead, it lay alongside the bagged hammer.",
+        "steps": [
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The opening hinted at a matching tool for the two-eared wheel nut, but stowing the hammer did not show how it works on the nut. I relied on its label and the hint.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would continue if another chapter offered more mechanisms to trace. The heater placement was clear, though several tool-stowing steps were predictable.",
+        "steps": [
+          2,
+          6,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

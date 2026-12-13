@@ -1,0 +1,129 @@
+[
+  {
+    "step": 1,
+    "reason": "The shaft looks long enough to join the two pump positions in the cover.",
+    "choice": {
+      "combine": "Pump spindle",
+      "with": "Timing cover"
+    },
+    "expectation": "A pin should reach each round recess.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Feed pump disc",
+          "with": "Timing cover"
+        },
+        "reason": "A disc could fit a round recess first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft spans both openings, so I can fit the discs at its ends.",
+    "reaction": "Satisfying to see the gap bridged.",
+    "step": 2,
+    "reason": "The feed disc has a slot that looks suited to a spindle pin.",
+    "choice": {
+      "combine": "Feed pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "The pin should engage the plunger at one end.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Return pump disc",
+          "with": "Timing cover"
+        },
+        "reason": "The wider slot might fit the other end just as well."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The feed pump is on the left. I still cannot tell how the pin moves the plunger.",
+    "reaction": "The empty right seat makes the next fit obvious.",
+    "step": 3,
+    "reason": "The wider return disc matches the remaining seat and sounds like the larger pump in the intro.",
+    "choice": {
+      "combine": "Return pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "This should complete the pair, with the right pump clearing oil from the flywheels.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both pumps share a drive. The wider plunger might move more oil per stroke.",
+    "reaction": "I was curious why the return side needs extra capacity.",
+    "step": 4,
+    "reason": "I would put the filter near the pumps before mounting the cover, though I see no obvious socket.",
+    "choice": {
+      "combine": "Oil filter",
+      "with": "Timing cover"
+    },
+    "expectation": "The filter should connect to an oil passage in the cover.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Timing cover",
+          "with": "Engine"
+        },
+        "reason": "The engine might drive the spindle through its teeth."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The filter sits below the feed pump. I cannot tell which one oil passes through first.",
+    "reaction": "Glad the guess fit, though I had no clue about that location.",
+    "step": 5,
+    "reason": "The cover and engine are the only pieces left.",
+    "choice": {
+      "combine": "Timing cover",
+      "with": "Engine"
+    },
+    "expectation": "The engine should drive both pumps and start oil circulating.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can trace a pipe up to the head, but still cannot follow oil around a full loop.",
+    "reaction": "The outside pipe was a surprise. I wanted to see the pumps moving.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the return disc made the shared spindle useful to me. I could picture two pumps turning together and guess why one might move more oil.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The final fit hid the gears just when I wanted to see what drives the spindle and how its pins move the plungers. I also had to guess that pump chest meant the housing on the cover.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I had been thinking about oil around the flywheels. Seeing a pipe climb to the cylinder head made me wonder which moving parts up there need oil.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Filtering oil made sense, but I guessed where to fit the cartridge. I still cannot tell whether oil is filtered before or after the feed pump.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the crank motion to the back wheel. Seeing two pumps share one shaft made me curious what else the engine drives along the way.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

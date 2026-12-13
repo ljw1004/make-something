@@ -1,0 +1,117 @@
+[
+  {
+    "step": 1,
+    "reason": "The slide has a hole for the thin rod and the goal names both.",
+    "choice": {
+      "combine": "Tapered needle",
+      "with": "Throttle slide"
+    },
+    "expectation": "The point should stick out below the slide.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new goal suggests the point fits the narrow tube.",
+    "reaction": "Satisfying to see the point hanging just as expected.",
+    "step": 2,
+    "reason": "I want the jet held in place before lowering the needle into it.",
+    "choice": {
+      "combine": "Needle jet",
+      "with": "Carburettor body"
+    },
+    "expectation": "The tube should sit under the slide opening.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Throttle slide",
+          "with": "Needle jet"
+        },
+        "reason": "That would line up the two brass pieces directly."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bore is the vertical hole directly above the jet, so the slide goes there.",
+    "reaction": "The alignment makes the next move easy to picture.",
+    "step": 3,
+    "reason": "Lowering the slide should guide its point into the tube.",
+    "choice": {
+      "combine": "Throttle slide",
+      "with": "Carburettor body"
+    },
+    "expectation": "The needle should partly block the jet, leaving more space as the slide rises.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The empty hinge puts the float on the body before the cup goes on.",
+    "reaction": "I still want to see what moves through the gap around the needle.",
+    "step": 4,
+    "reason": "The float and valve share a hinge matching the exposed fitting.",
+    "choice": {
+      "combine": "Float and valve",
+      "with": "Carburettor without float"
+    },
+    "expectation": "The float should swing up under the body and push its small needle into an opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The short needle faces the fuel inlet, so I think rising petrol lifts the floats and shuts off the supply.",
+    "reaction": "It clicked that the two needles have different jobs.",
+    "step": 5,
+    "reason": "The only remaining pair puts the cup around the hanging floats.",
+    "choice": {
+      "combine": "Float chamber",
+      "with": "Carburettor without float chamber"
+    },
+    "expectation": "The cup should hold petrol beneath the jet and let the floats rise with the level.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cutaway confirmed the slide opens the air passage and lifts the long needle at the same time. I still cannot explain what draws petrol up through the jet.",
+    "reaction": "I liked seeing the parts move together but missed seeing the floats in the cup.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the long needle rise as the air passage opened made the taper useful to me. A thinner section in the jet should leave more room for petrol.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The last picture skipped the chamber I had just fitted. I could only guess whether rising petrol makes the short needle close the inlet.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The second needle points up into the fuel inlet while the long one points down into the jet. That helped me separate filling the cup from feeding the engine.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "No fitting felt arbitrary. The empty hinge showed why the float went on the body before the cup.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the mixture into the cylinder. I now picture the jet as a narrow tube but still wonder how petrol gets from the cup into the passing air and how twisting the throttle lifts the slide.",
+        "steps": [
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

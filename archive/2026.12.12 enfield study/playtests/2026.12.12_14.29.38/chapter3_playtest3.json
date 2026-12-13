@@ -1,0 +1,100 @@
+[
+  {
+    "step": 1,
+    "reason": "Start where air comes in. The broad head matches the larger valve in the intro.",
+    "choice": 1,
+    "expectation": "The inlet valve fills the larger seat, leaving the smaller one open.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The smaller valve could go first too. I chose airflow order."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I know the inlet is on the left.",
+    "reaction": "The empty right opening makes the next fit easy to picture.",
+    "step": 2,
+    "reason": "Fill the remaining opening with the exhaust valve, the only combination.",
+    "choice": 1,
+    "expectation": "Both stems will stick up and the seating goal will be complete.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two stems look like guides for the coils.",
+    "reaction": "Predictable fit. Now I wonder which way the springs push.",
+    "step": 3,
+    "reason": "Slide the springs over the stems as the new goal suggests. Only one combination.",
+    "choice": 1,
+    "expectation": "I think the springs will pull the valves back into their seats after opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The caps give the levers somewhere to press. Spring return is still a guess.",
+    "reaction": "I wanted to see a coil compress.",
+    "step": 4,
+    "reason": "Fit the only offered pair to see how the pivoting levers move the valves.",
+    "choice": 1,
+    "expectation": "One end of each rocker will press down on a valve and compress the spring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The arms touch the stem tips. I still do not know what moves the other ends.",
+    "reaction": "Curious whether the gap is for the little valve.",
+    "step": 5,
+    "reason": "Follow the only option to fit the threaded release. I am unsure when the engine needs it.",
+    "choice": 1,
+    "expectation": "It might screw into the gap and let compressed air escape when the lever moves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The release fits between the arms. I still cannot explain when to use it or where the air goes.",
+    "reaction": "Satisfying to fill the gap, though I wanted to see the lever work.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the rocker arms rest on the stem tips gave me a way to picture a lever pushing a valve down against its spring. The motion is still my inference.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the exhaust valve repeated the inlet fit. The result just counted two stems and lost the size difference that helped me tell the valves apart.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The gap between the arms turned out to be a clue to where a third little valve belonged. I had been picturing a head with just two valves.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The release had a clear place but no clear purpose beyond its name. I followed the goal. After the first choice every step had only one combination.",
+        "steps": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what pushes the other ends of the rockers and how the crank makes the inlet and exhaust open at different times. I still cannot explain that connection or confirm how the springs close the valves.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

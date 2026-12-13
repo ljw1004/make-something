@@ -1,0 +1,116 @@
+[
+  {
+    "step": 1,
+    "reason": "The outward tabs look like a match for the slots in the drum rim.",
+    "choice": {
+      "combine": "Friction disc",
+      "with": "Clutch drum"
+    },
+    "expectation": "The tabs should catch so the drum turns the disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The disc fits the outside. I need the inner assembly before bringing the plates together.",
+    "reaction": "Satisfying to see the brown pieces settle into the slots.",
+    "step": 2,
+    "reason": "The steel plate has inward teeth that should fit the ridges on the centre.",
+    "choice": {
+      "combine": "Steel clutch plate",
+      "with": "Clutch centre"
+    },
+    "expectation": "The plate should turn with the hub.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Each surface now grips a different part. I want to see where they touch.",
+    "reaction": "I liked the symmetry of the two fits.",
+    "step": 3,
+    "reason": "The centre should nest in the drum to bring the steel against the friction pads.",
+    "choice": {
+      "combine": "Clutch centre",
+      "with": "Clutch drum"
+    },
+    "expectation": "The surfaces should face each other but still be able to slip without pressure.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now understand the pack as the two surfaces stacked in contact.",
+    "reaction": "Curious how the rider can take the pressure off.",
+    "step": 4,
+    "reason": "The goal puts the pressure plate directly on the stack.",
+    "choice": {
+      "combine": "Pressure plate",
+      "with": "Clutch pack"
+    },
+    "expectation": "It should cover the stack with the six spring seats exposed.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Spring cap",
+          "with": "Pressure plate"
+        },
+        "reason": "The six springs match the seats, but the goal suggests fitting the plate first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Unclamped tells me the plate alone does not supply the force.",
+    "reaction": "The new name made the missing function clear.",
+    "step": 5,
+    "reason": "The only remaining pair matches six springs to six seats.",
+    "choice": {
+      "combine": "Spring cap",
+      "with": "Unclamped clutch"
+    },
+    "expectation": "The springs should squeeze the surfaces together so friction makes the drum and centre turn together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs supply the squeeze. I can infer how friction carries the turn but still have to imagine the release.",
+    "reaction": "I wanted to see the two parts turning separately at a stop.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Nesting the centre in the drum made the two earlier fits pay off. The steel grips the hub and the pads move with the drum, so friction between their flat faces could pass the rotation along.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The final picture repeated the squeeze I expected. I wanted to see what keeps spinning when the rider stops in gear, which was the opening puzzle.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The name Unclamped clutch made me notice that the pressure plate itself just rests there. The springs supply the force.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The matches made sense. I followed the goal for the order because I could also imagine putting the springs on the pressure plate first.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to trace which side connects to the crank and which leads to the wheel. I understand what the clutch pack is now, but I still cannot explain how the rider lifts the pressure plate against those springs.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

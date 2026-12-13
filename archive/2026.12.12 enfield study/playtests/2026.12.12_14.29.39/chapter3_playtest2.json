@@ -1,0 +1,107 @@
+[
+  {
+    "step": 1,
+    "reason": "The casting has the seats and the broad inlet matches the larger one.",
+    "choice": {
+      "combine": "Inlet valve",
+      "with": "Cylinder head casting"
+    },
+    "expectation": "The inlet will sit in the larger opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet is on the left and the new name gives the next part.",
+    "reaction": "The empty right opening makes the pair easy to picture.",
+    "step": 2,
+    "reason": "The exhaust is the missing valve.",
+    "choice": {
+      "combine": "Exhaust valve",
+      "with": "Head without exhaust valve"
+    },
+    "expectation": "The smaller valve will fill the right seat and finish the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two projecting stems give the coils somewhere to go.",
+    "reaction": "Satisfying to finish the pair.",
+    "step": 3,
+    "reason": "The goal calls for springs and the coils look like they can slide over the stems.",
+    "choice": {
+      "combine": "Valve spring",
+      "with": "Head without springs"
+    },
+    "expectation": "A spring around each stem should pull each valve back into its seat after opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coils fit as expected, though I have yet to see them move.",
+    "reaction": "Curious whether the levers press those bright caps.",
+    "step": 4,
+    "reason": "The goal places the rocker arms above the valves where a lever could push down.",
+    "choice": {
+      "combine": "Rocker arm",
+      "with": "Head without rocker arms"
+    },
+    "expectation": "Each lever will pivot over a stem to open a valve against its spring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The arms touch the stem tips. I still do not know what moves the other ends.",
+    "reaction": "The gap made me wonder if the little valve fits there.",
+    "step": 5,
+    "reason": "These are the only pieces left and the goal names the release.",
+    "choice": {
+      "combine": "Compression release",
+      "with": "Cylinder head"
+    },
+    "expectation": "The threaded body will screw into the head, possibly between the arms, to let pressure escape.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The release filled the gap. I still cannot explain when the rider would use it.",
+    "reaction": "It was satisfying to have guessed the exact spot.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the rocker arms gave me a contact point for the levers. I could picture one end pushing a stem down and the spring bringing it back, though I never saw that motion.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The exhaust step was the most repetitive. The head name gave away the missing part and the picture just added a second stem.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised the space between the arms was exactly where the little brass valve went.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The fittings made sense. I followed the goal for the compression release and can guess it vents pressure, but I cannot explain why the engine needs that extra valve.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what pushes the other ends of the rocker arms and how the crank makes the valves open at the right times.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

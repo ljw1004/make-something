@@ -26,7 +26,7 @@ For an etymology, give the source language, the source word and its meaning. Omi
 
 ## Carousel cover
 
-The dictionary rests open to a spread of equally weighted entries. Use black type on white pages, a muted blue binding and a Midnight background (`#2F395A`). Center the visible book vertically between the top of the iPhone screen and the carousel title bar. The iPad portrait crop can bring the lower edge of the book up against the controls.
+The dictionary rests open to a spread of equally weighted entries. Use black type on white pages, a muted blue binding and a Midnight background (`#2F395A`). Preserve the book’s size and position on iPhone when matching the [standard carousel frame](../../docs/ux.md#catalogue-and-story-identity). On a 390 × 844 screen the book spans almost the full width, from about 146 to 334 points below the top edge. Keep the lower binding clear of the dots on portrait iPads.
 
 ## Chapter backgrounds
 

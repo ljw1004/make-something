@@ -1,0 +1,134 @@
+[
+  {
+    "step": 1,
+    "reason": "The round seat in the back wall matches the bearing rings and the first goal.",
+    "choice": {
+      "combine": "Main bearing",
+      "with": "Crankcase"
+    },
+    "expectation": "The bearing should sit in the back wall ready to support something turning.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Base gasket",
+          "with": "Iron barrel"
+        },
+        "reason": "The matching hole also gives a clear fit."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new name tells me the rollers are for the crank.",
+    "reaction": "I like being able to picture what goes in the opening now.",
+    "step": 2,
+    "reason": "The gasket matches the barrel base and that face might be hard to reach after fitting the barrel.",
+    "choice": {
+      "combine": "Base gasket",
+      "with": "Iron barrel"
+    },
+    "expectation": "The thin sheet should fit around the bottom opening without blocking the piston.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Piston and crank",
+          "with": "Crankcase ready for the crank"
+        },
+        "reason": "The case explicitly says it is ready."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The goal confirms the gasket is on despite the unchanged barrel name.",
+    "reaction": "I can guess flange means the bottom rim, but the seam tells me little about what the gasket does.",
+    "step": 3,
+    "reason": "The remaining goal says to put the hollow barrel over the piston.",
+    "choice": {
+      "combine": "Iron barrel",
+      "with": "Piston and crank"
+    },
+    "expectation": "The piston should slide inside the cylinder with the crank still sticking out below.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Piston and crank",
+          "with": "Crankcase ready for the crank"
+        },
+        "reason": "I might need to support the crank first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The barrel has to wait. Only the case and crank assembly remain as a possible pair.",
+    "reaction": "Surprised the only goal points to a part I cannot use yet.",
+    "step": 4,
+    "reason": "The case is ready for the crank and this is the only pair left to try.",
+    "choice": {
+      "combine": "Piston and crank",
+      "with": "Crankcase ready for the crank"
+    },
+    "expectation": "The bearing should support the crank with the piston above the flat top.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now trace the support from the bearing through a shaft to the flywheel and see where the barrel goes.",
+    "reaction": "The shaft was the missing piece for me. That was satisfying.",
+    "step": 5,
+    "reason": "The exposed piston lines up with the hollow barrel and these are the last two pieces.",
+    "choice": {
+      "combine": "Iron barrel",
+      "with": "Crankcase and piston"
+    },
+    "expectation": "The barrel should surround the piston with the gasket between the barrel and case.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cutaway confirmed how the cylinder guides the moving piston. All goals are complete.",
+    "reaction": "Seeing the piston still moving inside the finished assembly was satisfying.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the crank finally showed me what goes through the ring of rollers. The shaft connects the flywheel to the bearing, leaving the piston standing clear for the barrel.",
+        "steps": [
+          1,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The narrow seam was hard to interpret. I assume flange means a projecting rim, but I still cannot explain what the gasket seals or why it is needed there.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "Once the gasket was on, the only goal named the barrel and piston, yet the barrel could do nothing. The earlier case name turned out to be the useful clue.",
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The parts make sense together. I still cannot explain physically why the crank must go into the case before the barrel can slide over the piston. I learned that order by elimination.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can picture the piston sliding and the flywheel turning now. I want to see what gives the piston a push only once every two turns.",
+        "steps": [
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "step": 1,
+    "reason": "The folded fins can fit between the parallel tubes while leaving spaces for air, matching the radiator goal.",
+    "choice": {
+      "combine": "Radiator tubes",
+      "with": "Folded radiator fins"
+    },
+    "expectation": "The tubes and fins will form the radiator's core, with gaps for air.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fins bridge the tubes while leaving air gaps; the radiator still needs its tanks.",
+    "reaction": "The visible gaps make the arrangement easy to picture.",
+    "step": 2,
+    "reason": "The tanks have hose connections and should close the ends of the tube-and-fin panel.",
+    "choice": {
+      "combine": "Radiator tubes and fins",
+      "with": "Top and bottom radiator tanks"
+    },
+    "expectation": "The tanks will fit onto the core to make a radiator.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tanks completed the radiator, and the next goal is to return cooled liquid to the engine.",
+    "reaction": "The hose necks make the next connections easier to picture.",
+    "step": 3,
+    "reason": "The impeller's bladed wheel appears designed to fit inside the pump housing's round pocket.",
+    "choice": {
+      "combine": "Water pump impeller",
+      "with": "Water pump housing"
+    },
+    "expectation": "The impeller will fit inside the housing to make a water pump.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The impeller fits inside the housing to make a water pump.",
+    "reaction": "The cutaway makes the pump's arrangement clear, though not yet how it moves liquid.",
+    "step": 4,
+    "reason": "The fan's pulley and the pump's shaft look like they could be joined to turn together.",
+    "choice": {
+      "combine": "Cooling fan and pulley",
+      "with": "Water pump"
+    },
+    "expectation": "The fan and pulley will attach to the pump shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump wheel share a shaft and turn together, completing that goal.",
+    "reaction": "Seeing the two wheels on opposite ends makes their shared motion clear.",
+    "step": 5,
+    "reason": "The pump assembly needs to connect to the engine before it can circulate liquid.",
+    "choice": {
+      "combine": "Fan on the water pump",
+      "with": "Engine with circulating oil"
+    },
+    "expectation": "The pump and fan will attach to the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump are mounted on the engine, with the pulley aligned with a wheel below.",
+    "reaction": "The aligned wheels suggest where the belt goes.",
+    "step": 6,
+    "reason": "The belt can loop around the aligned pulley and wheel to drive the fan and pump.",
+    "choice": {
+      "combine": "Fan belt",
+      "with": "Fan and pump on engine"
+    },
+    "expectation": "The belt will connect the two wheels so the engine can turn the fan and pump.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The belt links the lower wheel to the fan pulley, so the lower wheel's rotation turns the fan.",
+    "reaction": "The result makes the belt drive easy to follow.",
+    "step": 7,
+    "reason": "The hoses should connect the radiator to the engine, though I'm unsure which part must be fitted first.",
+    "choice": {
+      "combine": "Thermostat and radiator hoses",
+      "with": "Belt-driven fan and pump"
+    },
+    "expectation": "The thermostat and hoses will attach to the engine, ready to connect the radiator.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hoses and thermostat attach to the radiator first; the hoses now reach toward the engine.",
+    "reaction": "The compatibility feedback resolved my uncertainty about the order.",
+    "step": 8,
+    "reason": "The radiator hoses can now connect the radiator to the engine and pump.",
+    "choice": {
+      "combine": "Radiator with hoses",
+      "with": "Belt-driven fan and pump"
+    },
+    "expectation": "The hoses will connect the radiator to the engine so cooled liquid can return.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed connection shows liquid moving through the radiator and back to the engine; heat spreads from the tubes into the fins and is carried away by air.",
+    "reaction": "Following the drop made the cooling arrangement clearer.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the radiator to the engine was most worthwhile: the cutaway and explanation linked liquid flow, fins and airflow into a cooling process I can now describe.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Making the pump showed the wheel turning in its housing, but did not explain how that motion moves liquid.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The fan and the pump's internal wheel turn together at opposite ends of one shaft; the belt then turns the fan via its pulley.",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "I had to guess the fitting order for the thermostat and hoses. The feedback attached them to the radiator first, but did not explain why that order was necessary. The thermostat's purpose also remained unclear.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see more connections explained through motion, as with the shared fan and pump shaft and the radiator's cooling path.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,4 @@
+# Applied to the original piston-joint scene. The window follows the pin axis,
+# so its body and the small end of the rod can both be seen inside the skirt.
+piston = piston | cut(box(53,56,26,at=(27.8,2,22.6)) | bevel(all,1.8,segs=3))
+  | smooth(43) | mat("turned_z_aluminium",color=(0.70,0.72,0.73),metallic=0.82,roughness=0.32)

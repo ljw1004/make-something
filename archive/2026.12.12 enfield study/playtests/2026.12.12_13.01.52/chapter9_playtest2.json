@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The case has two rows of seats for shafts.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The mainshaft should occupy one row.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Sliding gear",
+          "with": "Mainshaft"
+        },
+        "reason": "The ridges might guide the gear before installation."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gear goes on first. Its groove looks like a place for the fork.",
+    "reaction": "The automatic fit settled my uncertainty about order.",
+    "step": 2,
+    "reason": "With the gear on, I can try seating the shaft again.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "One row should remain open for the shorter shaft.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Selector fork",
+          "with": "Mainshaft"
+        },
+        "reason": "The fingers could fit the groove now."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork fits before seating too. I will start with the other shaft.",
+    "reaction": "The fingers fitting made sense. Getting corrected twice on order felt repetitive.",
+    "step": 3,
+    "reason": "The shorter shaft already carries its row of gears.",
+    "choice": {
+      "combine": "Layshaft cluster",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The shorter shaft should sit in one row of seats.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Mainshaft",
+          "with": "Gearbox casing"
+        },
+        "reason": "It might finally be ready."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The upper bearings are for the mainshaft.",
+    "reaction": "Relieved to have a clear fit.",
+    "step": 4,
+    "reason": "The gearbox names the missing part.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox without mainshaft"
+    },
+    "expectation": "The upper gear teeth should mesh with the lower ones.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Different gear sizes suggest different turning speeds. Now I need a way to select them.",
+    "reaction": "Curious how the fork picks a pair.",
+    "step": 5,
+    "reason": "The pedal seems the likely control for changing gears.",
+    "choice": {
+      "combine": "Gear pedal",
+      "with": "Gearbox"
+    },
+    "expectation": "The pedal should move the fork and slide the gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the pedal sits. Its link to the fork is still a guess.",
+    "reaction": "Disappointed to see no movement.",
+    "step": 6,
+    "reason": "The only remaining part has the heel pad from the intro.",
+    "choice": {
+      "combine": "Neutral finder",
+      "with": "Gearbox"
+    },
+    "expectation": "The heel lever should put the gearbox in neutral and finish the build.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the heel pedal behind the change lever, but I still cannot explain how it skips to neutral.",
+    "reaction": "I wanted to see what stopped turning.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the two rows mesh at different diameters gave me a reason for the unequal gear sizes. I could picture one shaft turning faster than the other.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both pedal results showed where a lever sticks out. Neither showed what pressing it moves.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The gold fingers fit the groove on the sliding gear. That gave me a guess about how the fork could push it sideways.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "I could see why the parts fit but could not tell why the fork had to go on before the shaft went into the case.",
+        "steps": [
+          2,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to trace the turning motion to the wheel. I took pinions to mean gears, but I still cannot explain what the layshaft contributes or how the pedal and fork select four speeds.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

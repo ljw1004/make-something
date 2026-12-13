@@ -1,0 +1,154 @@
+[
+  {
+    "step": 1,
+    "reason": "The small gears have centre holes, and the carrier has pegs arranged to hold them.",
+    "choice": {
+      "combine": "Planet gears",
+      "with": "Planet carrier"
+    },
+    "expectation": "The planet gears should mount on the carrier's pegs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The planet gears are mounted on the carrier, leaving a central space for the sun gear.",
+    "reaction": "The empty centre makes the next fitting clear.",
+    "step": 2,
+    "reason": "The sun gear looks sized to fit between the planet gears.",
+    "choice": {
+      "combine": "Sun gear",
+      "with": "Carrier with planets"
+    },
+    "expectation": "The sun gear should fit in the middle and mesh with the planet gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sun gear meshes with the surrounding planet gears, leaving the outer ring to fit around them.",
+    "reaction": "The nested arrangement is taking shape.",
+    "step": 3,
+    "reason": "The ring's inward-facing teeth suggest it surrounds and meshes with the planet gears.",
+    "choice": {
+      "combine": "Outer ring gear",
+      "with": "Planets around sun"
+    },
+    "expectation": "The ring gear should enclose the planet gears and complete the nested gear set.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The ring gear meshes with the planets, completing the nested gear set and revealing the goal of fitting the overdrive behind the gearbox.",
+    "reaction": "The inward-facing teeth make the arrangement easy to picture.",
+    "step": 4,
+    "reason": "The fixed brake ring has a sloping face that appears to provide a gripping surface for the sliding cone.",
+    "choice": {
+      "combine": "Fixed brake ring",
+      "with": "Sliding cone"
+    },
+    "expectation": "The cone's lining should meet the brake ring's sloping face.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake ring must be installed in the housing first; its sloping face now lines the opening.",
+    "reaction": "I had expected the cone and ring to fit together directly.",
+    "step": 5,
+    "reason": "The cone's lining should meet the brake ring now that the ring is installed in the housing.",
+    "choice": {
+      "combine": "Sliding cone",
+      "with": "Housing with brake ring"
+    },
+    "expectation": "The sliding cone should fit inside the housing against the brake ring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone fits on the central gear first, rather than directly into the housing.",
+    "reaction": "That assembly order surprised me again.",
+    "step": 6,
+    "reason": "The gears and cone appear ready to fit into the housing with its brake ring.",
+    "choice": {
+      "combine": "Gears with sliding cone",
+      "with": "Housing with brake ring"
+    },
+    "expectation": "The gear set should fit inside the housing, placing the cone near the brake ring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gear set is now in the housing, with the cone facing the fixed brake ring.",
+    "reaction": "The two sloping surfaces are finally positioned to meet.",
+    "step": 7,
+    "reason": "The overdrive controls appear to operate the assembled mechanism before it is fitted to the gearbox.",
+    "choice": {
+      "combine": "Overdrive controls",
+      "with": "Gears in housing"
+    },
+    "expectation": "The controls should attach to the housing and provide a way to move the cone.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Gears in housing",
+          "with": "Four-speed gearbox"
+        },
+        "reason": "The assembly might fit behind the gearbox before the controls are attached."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The controls complete the overdrive, and the picture shows the small gears travelling around a stationary centre gear.",
+    "reaction": "I can see the motion, though I don't yet understand how it slows the engine at the same road speed.",
+    "step": 8,
+    "reason": "The remaining goal is to fit the working overdrive behind the gearbox.",
+    "choice": {
+      "combine": "Working overdrive",
+      "with": "Four-speed gearbox"
+    },
+    "expectation": "The overdrive should attach behind the gearbox and show how it changes the cruising speed relationship.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Holding the central gear still lets the outer ring and output advance faster than the input, explaining how the same road speed can take fewer engine turns.",
+    "reaction": "The moving marks finally made the cruising-speed relationship clearer.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the overdrive to the gearbox was most worthwhile: the marks and explanation connected the nested gears to fewer engine turns at the same road speed.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The two attempts to fit the cone and brake ring were repetitive because I expected their matching sloping faces to go together directly, but each first needed a different assembly.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that holding the central gear still lets the small gears travel around it and push the outer ring ahead.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The required assembly order felt somewhat arbitrary from the visible shapes: the brake ring had to enter the housing, while the cone had to go on the central gear first. The compatibility feedback supplied the order.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would choose to continue: the final motion explained a relationship I couldn't predict from the parts alone, and I would be curious to see another mechanism explained that way.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

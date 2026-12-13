@@ -1,0 +1,127 @@
+[
+  {
+    "step": 1,
+    "reason": "I'll start with the needle and piston to work toward measuring the petrol.",
+    "choice": 1,
+    "expectation": "I expect the tapered needle to attach to the piston, though I don't yet know how it controls fuel.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The float and valve also address a goal, but I want to see the needle mechanism first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The needle hangs below the piston; how it measures petrol is still unclear. The next goal is to feed both carburettors.",
+    "reaction": "I’m curious how the needle regulates fuel.",
+    "step": 2,
+    "reason": "The float and valve are the only offered combination and address the remaining float goal.",
+    "choice": 1,
+    "expectation": "I expect the valve to attach to the float lid so the float can affect its opening, though I’m unsure how.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rising float pushes the pin into its opening, suggesting it closes the fuel inlet as the level rises.",
+    "reaction": "The hinge-and-pin motion makes the float's role clearer.",
+    "step": 3,
+    "reason": "The only offered combination places the float valve on the carburettor body.",
+    "choice": 1,
+    "expectation": "I expect the lid and float to fit over the open bowl and regulate fuel entering it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float sits on the petrol surface inside the bowl, connecting its level to the valve movement.",
+    "reaction": "That placement makes the float mechanism easier to picture.",
+    "step": 4,
+    "reason": "The fuel jet is the only offered combination and may provide the path for petrol into the air passage.",
+    "choice": 1,
+    "expectation": "I expect the jet to fit into the carburettor, possibly where the tapered needle can regulate fuel flow.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The jet connects the float bowl to an opening in the air passage, suggesting a route for petrol to meet the air.",
+    "reaction": "The pipe makes the fuel path clearer, though I still don't know how the needle meters it.",
+    "step": 5,
+    "reason": "The only offered combination puts the needle and piston together with the jet.",
+    "choice": 1,
+    "expectation": "I expect the needle to enter the jet opening and move with the piston, changing the space available for petrol.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rising piston lifts the tapered needle, widening the gap at the jet and apparently allowing more petrol through.",
+    "reaction": "The widening gap makes the needle's measuring role clearer.",
+    "step": 6,
+    "reason": "The dome and oil damper are the only offered combination, so I'll fit them to the piston assembly.",
+    "choice": 1,
+    "expectation": "I expect the dome to cover the piston and the damper to affect its movement, though I don't yet know how.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The carburettor is complete, but the result doesn't explain how the damper affects the piston.",
+    "reaction": "I'm still curious about the damper's role.",
+    "step": 7,
+    "reason": "The only offered combination should fit the second carburettor to the inlet pipes.",
+    "choice": 1,
+    "expectation": "I expect the carburettor to fill the empty opening beside the matching one.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The second carburettor is fitted, and a crossbar links the two throttle discs.",
+    "reaction": "The shared crossbar makes their coordinated movement easy to picture.",
+    "step": 8,
+    "reason": "The only offered combination should connect the fuel supply to both carburettors.",
+    "choice": 1,
+    "expectation": "I expect petrol from the tank and pump to feed the two carburettors; I’m unsure how the supply branches.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fuel pipe branches to both float bowls, and the final explanation connects more airflow with the needle leaving a wider gap for fuel. The chapter is complete.",
+    "reaction": "The branching supply is clear, though I still don't know what makes the piston rise with airflow.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the piston and tapered needle above the jet made the metering relationship understandable: as the needle rises, the gap widens and more fuel can pass.",
+        "steps": [
+          5,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the dome and oil damper was least informative: the result named a complete carburettor but didn't explain the damper's effect.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The float's simple hinge pushes a pin into an opening as the fuel level rises, suggesting how it shuts off the supply.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The damper fitting had a plausible place on the assembly, but its purpose remained unexplained; I followed the only offered combination rather than understanding its function.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I'd be curious to see more mechanisms explained through their moving parts, although the unexplained damper and what raises the piston leave questions.",
+        "steps": [
+          5,
+          6,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

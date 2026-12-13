@@ -1,0 +1,139 @@
+[
+  {
+    "step": 1,
+    "reason": "The tube looks like it fits inside the thicker hoop, and that is an explicit goal.",
+    "choice": {
+      "combine": "Inner tube",
+      "with": "Ribbed front tyre"
+    },
+    "expectation": "The tube should sit inside the tyre with the valve accessible.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can set the tyre aside until the rim has spokes.",
+    "reaction": "Seeing the valve at the lip confirmed the fit.",
+    "step": 2,
+    "reason": "The bent head could catch in a small hub hole, leaving the nut for the rim.",
+    "choice": {
+      "combine": "Front spoke",
+      "with": "Front hub and drum"
+    },
+    "expectation": "Spokes should stick out from the hub ready for the rim.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front spoke",
+          "with": "Front rim"
+        },
+        "reason": "The rim also has holes, so I might be able to start at that end."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Neither end of the spoke can go in yet. I will try positioning the two circles first.",
+    "reaction": "That surprised me because both sets of holes looked ready.",
+    "step": 3,
+    "reason": "The goal names the hub and rim directly. Maybe the game lets me line them up loose.",
+    "choice": {
+      "combine": "Front hub and drum",
+      "with": "Front rim"
+    },
+    "expectation": "The hub will sit inside the rim waiting for spokes.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front brake",
+          "with": "Front hub and drum"
+        },
+        "reason": "The open drum could take the brake shoes first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The goal really did mean just placing the hub. Now I can connect both ends at once.",
+    "reaction": "The gap between the rows of holes made the next move clear.",
+    "step": 4,
+    "reason": "The wires can bridge that gap and hold the hub in the middle.",
+    "choice": {
+      "combine": "Front spoke",
+      "with": "Front hub inside rim"
+    },
+    "expectation": "The spokes will secure the hub to the rim, with nuts on the outer ends.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wheel is connected, though I still cannot tell which end has the nut.",
+    "reaction": "I wanted a closer look at where the wire ends.",
+    "step": 5,
+    "reason": "The wheel name and goal both point to fitting the tyre now.",
+    "choice": {
+      "combine": "Front tyre",
+      "with": "Front wheel without tyre"
+    },
+    "expectation": "The tyre should wrap around the rim with the valve poking through.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The picture draws attention back to the drum. It leaves the valve out.",
+    "reaction": "The open centre made the last fit easy to picture.",
+    "step": 6,
+    "reason": "Only these two pieces remain, and the curved shoes should press out against the inside of the drum.",
+    "choice": {
+      "combine": "Front brake",
+      "with": "Front wheel with open drum"
+    },
+    "expectation": "The shoes will sit inside the hub with the linked arms outside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plate closes the drum with the linked arms visible. I can trace the braking force from the drum through the hub and spokes to the rim.",
+    "reaction": "A neat fit, though I wanted to see the brake work inside the finished wheel.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Bridging the gap between the two rows of holes made the opening claim click. If the brake slows the hub, the spokes are the only visible link that can slow the rim with it.",
+        "steps": [
+          3,
+          4,
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The tyre went on exactly as the goal said. I was following the little valve from the tube and lost sight of it here. Where does it come through the rim?",
+        "steps": [
+          1,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I took hub in the middle to mean fastened there. Just laying the two circles together completed that goal.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "I could see why both circles had to be there to finish a spoke, but not why I could not hook one end into the hub first. I learned that nipple means the brass nut, but I still cannot place it confidently or explain what a flange looks like beyond the holes.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. Now that I can picture how the front wheel slows down, I want to see where the chain pulls on the back wheel and whether its spokes carry that force too.",
+        "steps": [
+          4,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

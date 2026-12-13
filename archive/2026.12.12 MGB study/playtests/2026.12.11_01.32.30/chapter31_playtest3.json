@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The valve and hoses visibly fit together and should form the heater’s water supply.",
+    "choice": {
+      "combine": "Heater water valve",
+      "with": "Heater water hoses"
+    },
+    "expectation": "The valve will connect to the hoses, ready to supply the little radiator.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The valve is now attached to a hose, ready to connect to the heater radiator.",
+    "reaction": "The hose connection is clear from the picture.",
+    "step": 2,
+    "reason": "The radiator has tube ends for the heater hoses, matching the water-supply goal.",
+    "choice": {
+      "combine": "Heater hoses with valve",
+      "with": "Little heater radiator"
+    },
+    "expectation": "The hoses will connect the valve to the little radiator.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater radiator now has a supply from the engine and a return pipe; the remaining goal is to direct warm air.",
+    "reaction": "The picture makes the water route easier to follow.",
+    "step": 3,
+    "reason": "The fan wheel’s central hub should fit the motor’s bare shaft, directly addressing the fan goal.",
+    "choice": {
+      "combine": "Heater fan motor",
+      "with": "Barrel fan wheel"
+    },
+    "expectation": "The motor and fan wheel will join so the motor can turn the fan.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan is now mounted on the motor, completing that goal.",
+    "reaction": "The shaft-and-hub fit was straightforward.",
+    "step": 4,
+    "reason": "The casing has a round fan opening, so it looks like the natural place to mount the motor-driven fan.",
+    "choice": {
+      "combine": "Motor-driven fan",
+      "with": "Heater casing"
+    },
+    "expectation": "The fan and motor will fit into the heater casing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan now fills the heater box’s round opening, leaving the radiator to be fitted.",
+    "reaction": "The opening made that fit easy to predict.",
+    "step": 5,
+    "reason": "The box has a rectangular chamber beside the fan, which looks suited to the finned heater radiator.",
+    "choice": {
+      "combine": "Plumbed heater radiator",
+      "with": "Fan in heater box"
+    },
+    "expectation": "The radiator will fit beside the fan so air can pass through the heater.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The radiator and fan now sit together in the heater case, with the hoses extending out.",
+    "reaction": "The side-by-side arrangement matches the expected fit.",
+    "step": 6,
+    "reason": "The control cable and the flap’s lever suggest a way to move the flap and direct air.",
+    "choice": {
+      "combine": "Heater control cable",
+      "with": "Air flap"
+    },
+    "expectation": "The cable will attach to the flap lever so the flap can be controlled.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable hooks onto the flap lever, providing a way to move it.",
+    "reaction": "The connection is clear, though its exact air-routing position is still unknown.",
+    "step": 7,
+    "reason": "The controlled flap likely belongs in the heater box to direct the air from the fan and radiator.",
+    "choice": {
+      "combine": "Cable-controlled flap",
+      "with": "Fan beside radiator"
+    },
+    "expectation": "The flap will fit into the heater box where it can redirect airflow.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The flap now sits across the heater outlet, where it can direct airflow.",
+    "reaction": "Its position makes its purpose clearer.",
+    "step": 8,
+    "reason": "The remaining windscreen and foot outlets should connect to the heater's controlled outlet.",
+    "choice": {
+      "combine": "Windscreen and foot outlets",
+      "with": "Heater with air flap"
+    },
+    "expectation": "The outlets will connect to the heater so warm air can be directed to the feet or windscreen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed heater routes warmth from engine-heated water to either the foot outlet or windscreen vents; all goals are complete.",
+    "reaction": "The final routing makes the flap’s purpose clear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the controlled flap and outlets was most worthwhile: I can now explain how one heater directs warm air to the feet or the glass.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Mounting the fan in its obvious round opening was straightforward progress, but offered little new understanding on its own.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The water-supply picture clarified that the little radiator takes hot water from the engine and sends it back, rather than generating heat itself.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, though I inferred the flap belonged in the box before its exact position was shown.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would choose to continue: the linked water and air paths made familiar controls easier to understand, and I would be curious to see another mechanism explained this way.",
+        "steps": [
+          2,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

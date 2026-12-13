@@ -1,0 +1,150 @@
+[
+  {
+    "step": 1,
+    "reason": "The spark pulse pickup and engine-speed dial directly match the goal of making a dial for engine speed.",
+    "choice": {
+      "combine": "Spark pulse pickup",
+      "with": "Engine-speed dial"
+    },
+    "expectation": "The pickup will connect to the dial so it can respond to engine spark pulses.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pickup made the engine-speed dial into a rev counter, completing that goal and revealing a goal to assemble four instruments.",
+    "reaction": "The connection is clear, though the pickup’s workings are not yet explained.",
+    "step": 2,
+    "reason": "The road-speed dial should fit into one of the dashboard’s circular openings, matching the remaining goal.",
+    "choice": {
+      "combine": "Cable-driven speed dial",
+      "with": "Bare dashboard"
+    },
+    "expectation": "The speed dial will be fitted into the dashboard.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The road-speed dial now fills a large dashboard opening, completing that goal.",
+    "reaction": "The fit is straightforward.",
+    "step": 3,
+    "reason": "The petrol float has a groove and the float arm has a loop, suggesting they attach to form the fuel-level mechanism.",
+    "choice": {
+      "combine": "Petrol float",
+      "with": "Fuel float arm"
+    },
+    "expectation": "The float will attach to the free end of the pivoting arm.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float is attached to the hinged arm, ready to link its movement to the fuel sender.",
+    "reaction": "The loop-and-groove fit was clear.",
+    "step": 4,
+    "reason": "The sender track’s moving finger suggests it can respond to the float arm’s movement.",
+    "choice": {
+      "combine": "Float on hinged arm",
+      "with": "Fuel sender track"
+    },
+    "expectation": "The float arm will move the sender’s finger along the track as the fuel level changes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float arm is now linked to a finger on the sender winding, forming a tank level sensor.",
+    "reaction": "The physical linkage is clear, though its electrical effect remains unexplained.",
+    "step": 5,
+    "reason": "The tank level sensor and fuel dial appear to be the two halves of the fuel-level instrument.",
+    "choice": {
+      "combine": "Tank level sensor",
+      "with": "Fuel dial"
+    },
+    "expectation": "The sensor will connect to the dial so its pointer can indicate the fuel level.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The connected float raises the fuel dial needle away from E, showing how the level is indicated, though the electrical mechanism remains unexplained.",
+    "reaction": "The visible link between float movement and the reading is satisfying.",
+    "step": 6,
+    "reason": "The rev counter is one of the four instruments to bring together, and the dashboard has a large opening for it.",
+    "choice": {
+      "combine": "Rev counter",
+      "with": "Dashboard with speedometer"
+    },
+    "expectation": "The rev counter will fit beside the speedometer in the dashboard.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The RPM dial is now beside the MPH dial, leaving the smaller openings for the remaining instruments.",
+    "reaction": "The two large dials fit together as expected.",
+    "step": 7,
+    "reason": "The oil and water gauge is a small instrument that should fit one of the remaining dashboard openings.",
+    "choice": {
+      "combine": "Oil and water gauge",
+      "with": "Dashboard with two big dials"
+    },
+    "expectation": "The oil and water gauge will be installed in the dashboard.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil and water gauge is installed, leaving one small dashboard opening for the fuel dial.",
+    "reaction": "The remaining fit is clear.",
+    "step": 8,
+    "reason": "The float and fuel dial is the remaining instrument and should fill the empty opening.",
+    "choice": {
+      "combine": "Float and fuel dial",
+      "with": "Dashboard with engine gauge"
+    },
+    "expectation": "The fuel dial will fit into the last opening, bringing the instruments together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fuel gauge completed the dashboard. The final explanation distinguishes engine speed, which can rise while stationary, from road speed, which stays at zero.",
+    "reaction": "That contrast makes the two large dials easier to understand.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the tank sensor to the fuel dial showed the float rising and the needle moving away from empty, making the purpose of the linkage tangible.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the remaining gauges was straightforward but repetitive once the dashboard openings made their destinations clear.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "The final comparison clarified that the engine-speed needle can rise while the car is stationary, even though the road-speed needle stays at zero.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, but I relied on the spark pickup and sender labels: the game did not explain how the pickup detects sparks or how the sender's winding changes the fuel reading.",
+        "steps": [
+          1,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would choose to continue: connecting familiar readings to moving parts was interesting, although I would hope for more explanation of the electrical links.",
+        "steps": [
+          4,
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

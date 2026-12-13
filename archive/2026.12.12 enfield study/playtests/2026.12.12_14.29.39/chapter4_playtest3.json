@@ -1,0 +1,110 @@
+[
+  {
+    "step": 1,
+    "reason": "The crank is already inside the engine and the crank gear is the small gear.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Engine"
+    },
+    "expectation": "The gear will sit on the crank with its two dots visible.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dots point to where the next wheel goes.",
+    "reaction": "The engine name gives away which wheel to try.",
+    "step": 2,
+    "reason": "Only the exhaust wheel has a pair of dots to match the crank gear.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The double dots will meet and the single dot will point to the inlet wheel position.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now expect the exhaust wheel to drive the inlet wheel directly.",
+    "reaction": "Satisfying to see both sets of marks land where I predicted.",
+    "step": 3,
+    "reason": "The remaining wheel has the matching single dot.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The single dots will meet and both cam wheels will be in mesh.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Twice the teeth explains half speed. One cam turn takes the two crank turns between piston pushes.",
+    "reaction": "That connected the opening line to the earlier piston chapter for me.",
+    "step": 4,
+    "reason": "The flat feet look like they could ride over the bumps on the wheels in the engine.",
+    "choice": {
+      "combine": "Pushrods",
+      "with": "Engine"
+    },
+    "expectation": "Each bump will lift a rod as it turns past.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rods carry the upward movement to where the head will sit.",
+    "reaction": "I can picture the bump lifting the foot now and wonder what pushes it back down.",
+    "step": 5,
+    "reason": "The head is the only part left and its pivoting rocker arms could turn an upward push into a downward one.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine"
+    },
+    "expectation": "The rods will tip the rocker arms to press the valves open in turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two different upward trips show why the valves need a pattern that repeats every second crank turn.",
+    "reaction": "I liked seeing the same piston motion do two different jobs. I still want to see the downward trips.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the head let me follow a bump lifting a rod, tipping a rocker and opening a valve. The two upward trips made the timing matter.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The engine names told me exactly which cam came next. That took some of the fun out of reading the dots myself.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "Two equally large wheels can run at half crank speed even though one drives the other. The first gear change accounts for the whole slowdown.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No pairing felt arbitrary. I could match the dots but could not say where the piston should be when they line up. I suspect the valve springs push the rods back through the rockers, but the return motion was never shown.",
+        "steps": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can explain the upward trips but still could not describe all four strokes in order. I want to see when the inlet opens and what gives the piston its push.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

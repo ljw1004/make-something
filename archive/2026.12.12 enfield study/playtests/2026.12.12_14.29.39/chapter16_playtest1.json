@@ -1,0 +1,111 @@
+[
+  {
+    "step": 1,
+    "reason": "The broad coil looks wide enough to surround the cylinder, like the spring and sliding parts in the front fork.",
+    "choice": {
+      "combine": "Rear coil spring",
+      "with": "Rear damper"
+    },
+    "expectation": "The spring should fit around the damper to make the suspension unit.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Swinging arm",
+          "with": "Main frame"
+        },
+        "reason": "The other goal names this pair directly."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil fits as expected. I want the moving arm in place so the unit has something to push against.",
+    "reaction": "The snug fit was satisfying, though I still do not know what happens inside the damper.",
+    "step": 2,
+    "reason": "The pivot tube looks like the hinge that lets the arm swing on the frame.",
+    "choice": {
+      "combine": "Swinging arm",
+      "with": "Main frame"
+    },
+    "expectation": "The pivot should attach to the frame with the slotted ends free to move.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rear suspension unit",
+          "with": "Main frame"
+        },
+        "reason": "The new goal suggests I might attach one end first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The low pivot leaves room above the arm for the spring.",
+    "reaction": "I can picture the arm swinging now.",
+    "step": 3,
+    "reason": "The two eyes on the damper could join the moving arm to the fixed frame.",
+    "choice": {
+      "combine": "Rear suspension unit",
+      "with": "Frame"
+    },
+    "expectation": "The spring should shorten when the arm swings up towards the frame.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the springs attach, though the picture leaves the movement to my imagination.",
+    "reaction": "I was expecting one unit and got a pair. I guess there is one for each rail.",
+    "step": 4,
+    "reason": "The frame names the missing stand and these are the last two parts.",
+    "choice": {
+      "combine": "Centre stand",
+      "with": "Frame without stand"
+    },
+    "expectation": "The two feet should hold the frame upright.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The stand sits beneath the pivot and that completes the frame.",
+    "reaction": "A straightforward finish.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the sloping springs after placing the low pivot let me picture how a bump could lift the arm and squeeze the springs.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The stand was an easy finish, but the frame name gave away the only move and I learned little beyond where the feet sit.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "I made one suspension unit and saw a pair on the frame. The two rails give me a plausible reason for two.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The fits made sense. I can see where the damper goes, but I still cannot explain how its piston slows the bouncing or what the spring alone would do differently.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see how the rear wheel fits those slotted ends and how the chain stays on as the arm swings.",
+        "steps": [
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

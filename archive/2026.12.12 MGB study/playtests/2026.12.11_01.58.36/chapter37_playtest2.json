@@ -1,0 +1,158 @@
+[
+  {
+    "step": 1,
+    "reason": "The wiring bundle and dashboard are available, and connecting them directly addresses the first goal.",
+    "choice": {
+      "combine": "Charging and light wiring",
+      "with": "Complete dashboard"
+    },
+    "expectation": "The dashboard instruments will connect to the wiring bundle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dashboard is wired, and the remaining goal is to take the driver's seat in the finished car.",
+    "reaction": "The wiring connections are clear from the picture.",
+    "step": 2,
+    "reason": "The heater belongs in the car, directly advancing the cabin-fitting goal.",
+    "choice": {
+      "combine": "Cabin heater and vents",
+      "with": "MGB on four wheels"
+    },
+    "expectation": "The heater and its vents will be fitted to the car.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater is installed, with ducts toward the windscreen and a floor vent; the cabin trim still needs fitting.",
+    "reaction": "The cutaway makes the two air destinations easy to picture.",
+    "step": 3,
+    "reason": "The carpets and trim belong in the cabin and should advance the remaining fitting goal.",
+    "choice": {
+      "combine": "Cabin carpets and trim",
+      "with": "MGB with heater"
+    },
+    "expectation": "The carpet and trim will be fitted inside the car.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater and cabin trim goal is complete; the wired dashboard still needs fitting.",
+    "reaction": "The carpet covering the tunnel makes the cabin feel more complete.",
+    "step": 4,
+    "reason": "The wired dashboard belongs in the car and should advance the final goal.",
+    "choice": {
+      "combine": "Wired dashboard",
+      "with": "Carpeted cabin"
+    },
+    "expectation": "The dashboard will be installed in the cabin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dashboard is installed, and the open boot has room beside the spare wheel for the tools.",
+    "reaction": "The spare wheel makes the tool bundle's destination clear.",
+    "step": 5,
+    "reason": "The crank handle appears to operate the side-lifting jack, so pairing them should prepare the tool bundle.",
+    "choice": {
+      "combine": "Jack crank handle",
+      "with": "Side-lifting jack"
+    },
+    "expectation": "The handle will fit the jack.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crank fits the jack, leaving it ready to pack with the other tools.",
+    "reaction": "The connection is straightforward.",
+    "step": 6,
+    "reason": "The jack belongs in the canvas tool bag for storage in the boot.",
+    "choice": {
+      "combine": "Jack with crank",
+      "with": "Canvas tool bag"
+    },
+    "expectation": "The jack and crank will be packed into the bag.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The jack cannot currently be combined with anything, so it may be packed later rather than placed in the bag directly.",
+    "reaction": "That was unexpected; the bag seemed like a natural destination.",
+    "step": 7,
+    "reason": "The wheel hammer is the other loose tool, so I’ll try packing it in the bag instead.",
+    "choice": {
+      "combine": "Copper wheel hammer",
+      "with": "Canvas tool bag"
+    },
+    "expectation": "The hammer will go into the tool bag.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hammer fits in the bag, and its soft face is used on the wheel nut’s ears; the jack remains separate.",
+    "reaction": "The explanation makes the hammer’s purpose clear.",
+    "step": 8,
+    "reason": "The tool bag belongs beside the spare wheel in the open boot.",
+    "choice": {
+      "combine": "Bag with wheel hammer",
+      "with": "MGB with instruments"
+    },
+    "expectation": "The bag will be stowed in the boot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bag and jack form a tool set rather than packing the jack inside the bag; the set should now go in the boot.",
+    "reaction": "The compatibility feedback resolved my mistaken packing assumption.",
+    "step": 9,
+    "reason": "The assembled wheel tools belong beside the spare wheel in the boot.",
+    "choice": {
+      "combine": "MGB wheel tools",
+      "with": "MGB with instruments"
+    },
+    "expectation": "The wheel tools will be stowed in the boot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wheel tools are stowed and the final goal is complete. The closing cutaway connects the piston’s straight movement to the crank and the rear wheels.",
+    "reaction": "The return to the piston is a satisfying way to see the finished car.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Packing the hammer was most worthwhile: the explanation made its soft face and the wheel nut’s two ears understandable together.",
+        "steps": [
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying to put the jack directly in the bag was frustrating: the bag looked like a natural place for it, but the attempt gave no explanation.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The jack had to sit alongside the bag rather than inside it. Compatibility feedback revealed that after my attempt to stow the bag.",
+        "steps": [
+          6,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The required order for assembling the tools felt somewhat arbitrary: I could not combine the jack with the empty bag, but could combine it after adding the hammer.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see more everyday mechanisms explained through their moving parts, especially when the game makes a tool’s purpose as clear as it did the hammer’s.",
+        "steps": [
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

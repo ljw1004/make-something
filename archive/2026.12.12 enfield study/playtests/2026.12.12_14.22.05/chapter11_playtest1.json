@@ -1,0 +1,95 @@
+[
+  {
+    "step": 1,
+    "reason": "The small toothed wheel looks like a match for the tighter curve.",
+    "choice": 2,
+    "expectation": "The chain will wrap around the engine sprocket and leave a larger loop free.",
+    "alternatives": [
+      {
+        "choice": 3,
+        "reason": "The clutch drum had teeth too, but the small wheel is easier to place."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wider end is clearly for the clutch now.",
+    "reaction": "Satisfying to match the curve.",
+    "step": 2,
+    "reason": "The result names the missing clutch and its drum has teeth for the chain.",
+    "choice": 2,
+    "expectation": "The drum fills the wide end and turns with the chain.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture sliding the whole loop onto two shafts together.",
+    "reaction": "It clicked that the clutch itself supplies the second sprocket.",
+    "step": 3,
+    "reason": "Only move. The inner half should sit behind the chain.",
+    "choice": 1,
+    "expectation": "Both shafts will stick through the case.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crank at the narrow end tells me where the small sprocket goes.",
+    "reaction": "The case shape makes sense now.",
+    "step": 4,
+    "reason": "Only move. Slide both holes over the exposed shafts to connect the engine and clutch.",
+    "choice": 1,
+    "expectation": "Turning the crank should turn the larger clutch drum more slowly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I see how the engine can keep turning while the gearbox side of the clutch stops.",
+    "reaction": "The still centre inside a moving drum was the surprise.",
+    "step": 5,
+    "reason": "Only move. The goal gives the location and the crank could spin the magnet.",
+    "choice": 1,
+    "expectation": "I expect the rotor to turn with the crank and generate electricity in the coils.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the alternator in front of the chain. I still only infer its electrical job.",
+    "reaction": "I wanted to see what it powers.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the drum turn while the centre stayed still made stopping in gear with the engine running imaginable. I still cannot explain how pulling the lever takes pressure off the plates.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The alternator ending showed where the magnet sits but left me guessing whether it supplies the ignition or something else.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I was looking for a second item called a sprocket. Fitting the clutch made me realize its toothed drum does that job.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "No fit felt arbitrary. Even the forced case step made sense once both shafts poked through it.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. Now I want to see how the clutch centre drives the back wheel through the different gears.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

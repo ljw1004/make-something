@@ -1,0 +1,118 @@
+[
+  {
+    "step": 1,
+    "reason": "The broad coil looks wide enough to surround the damper cylinder.",
+    "choice": {
+      "combine": "Rear coil spring",
+      "with": "Rear damper"
+    },
+    "expectation": "They should form the rear suspension unit.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Swinging arm",
+          "with": "Main frame"
+        },
+        "reason": "The other goal names this pair."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring fits around the damper. I will mount the arm before trying the unit.",
+    "reaction": "Satisfying fit, though I still wonder what happens inside the damper.",
+    "step": 2,
+    "reason": "The goal names the pair and the pivot tube should let the arm swing.",
+    "choice": {
+      "combine": "Swinging arm",
+      "with": "Main frame"
+    },
+    "expectation": "The arm should pivot on the frame with its slotted ends free.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Centre stand",
+          "with": "Main frame"
+        },
+        "reason": "That could support the frame first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now the arm and frame could each take one eye of the suspension unit.",
+    "reaction": "The low pivot helps me picture the arc.",
+    "step": 3,
+    "reason": "The unit should resist movement between the arm and frame.",
+    "choice": {
+      "combine": "Rear suspension unit",
+      "with": "Frame"
+    },
+    "expectation": "The spring should compress when the arm swings up.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Centre stand",
+          "with": "Frame"
+        },
+        "reason": "This directly matches the remaining goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can see where the units slope down to the arm, though their movement is still a guess.",
+    "reaction": "I expected one unit and got a pair.",
+    "step": 4,
+    "reason": "Only the stand and the frame without it remain.",
+    "choice": {
+      "combine": "Centre stand",
+      "with": "Frame without stand"
+    },
+    "expectation": "The two feet should hold the frame upright.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The stand sits beneath the pivot. All goals are complete.",
+    "reaction": "A straightforward finish.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the suspension gave me a chance to predict how the rising arm could squeeze the spring. The slope made that easier to picture.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The stand was the only pair left. I still could not point out the foot tang from the result.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "I built one spring around one damper and saw two units on the frame.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No pairing felt arbitrary. I can explain where the damper fits but not how its moving rod stops bouncing or how its eyes attach.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see how the wheel fits those slotted ends and whether the chain can follow it as the arm swings.",
+        "steps": [
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

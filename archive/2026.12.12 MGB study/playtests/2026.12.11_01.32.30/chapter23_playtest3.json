@@ -1,0 +1,147 @@
+[
+  {
+    "step": 1,
+    "reason": "The short curved strips appear to stack beneath the long spring leaf, matching the first goal.",
+    "choice": {
+      "combine": "Short spring leaves",
+      "with": "Long spring leaf"
+    },
+    "expectation": "The leaves will form a bowed stack with an eye at each end.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The leaves form a bowed stack, completing the first goal and revealing the goal of fitting springs and wheels to the rear axle.",
+    "reaction": "The stepped stack matches what I expected.",
+    "step": 2,
+    "reason": "The damper link has joints at both ends, suggesting it connects to the damper's projecting arm, as the remaining goal asks.",
+    "choice": {
+      "combine": "Rear damper link",
+      "with": "Rear lever damper"
+    },
+    "expectation": "The link will attach to the damper arm.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The link attaches to the damper arm, completing the damper goal.",
+    "reaction": "That connection was straightforward.",
+    "step": 3,
+    "reason": "The shackle's holes and bushes suggest a pivoting connection at a spring eye, allowing the end to move as the spring flattens.",
+    "choice": {
+      "combine": "Spring shackle",
+      "with": "Stacked leaf spring"
+    },
+    "expectation": "The shackle will attach to an end of the spring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shackle attaches to one spring eye, providing a possible moving connection for that end.",
+    "reaction": "The attachment fits the picture I expected.",
+    "step": 4,
+    "reason": "The U-shaped bolts and spring saddle suggest the axle clamp can secure the spring to the rear axle.",
+    "choice": {
+      "combine": "Axle clamp",
+      "with": "Spring with shackle"
+    },
+    "expectation": "The clamp will attach to the spring, ready to secure it to the axle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The clamp is now positioned midway along the spring, ready to attach it to the axle.",
+    "reaction": "The saddle and U-bolts fit the expected connection.",
+    "step": 5,
+    "reason": "The clamped spring should fit onto the rear axle in the drive assembly.",
+    "choice": {
+      "combine": "Spring with clamp",
+      "with": "Drive with rear brakes"
+    },
+    "expectation": "The spring will be secured to the rear axle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The axle is now secured across two leaf springs by U-bolts.",
+    "reaction": "The clamp's role is clearer now.",
+    "step": 6,
+    "reason": "The damper link should connect the damper to the sprung rear axle assembly.",
+    "choice": {
+      "combine": "Damper with link",
+      "with": "Axle on leaf springs"
+    },
+    "expectation": "The damper and its link will attach to the rear suspension.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The damper links now connect the spring clamps to the damper arms on both sides.",
+    "reaction": "The picture makes the link's position clearer.",
+    "step": 7,
+    "reason": "The remaining goal calls for wheels on the rear axle, and the tyre is already fitted to a wire wheel.",
+    "choice": {
+      "combine": "Tyre on wire wheel",
+      "with": "Rear axle with dampers"
+    },
+    "expectation": "The rear wheels will fit onto the axle hubs, ready to be secured.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rear wheels are on their hubs, with the threaded ends still exposed.",
+    "reaction": "This matches the front-wheel fitting seen earlier.",
+    "step": 8,
+    "reason": "The threaded wheel spinner should secure the wheels, as it did on the front hubs.",
+    "choice": {
+      "combine": "Wheel spinner",
+      "with": "Rear wheels on hubs"
+    },
+    "expectation": "The spinners will secure the rear wheels and complete the remaining goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed suspension shows why the shackle pivots: as the spring flattens, its ends move apart and the rear link swings back to accommodate them. All goals are complete.",
+    "reaction": "That motion made the earlier shackle fitting more satisfying and understandable.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Attaching the shackle was most worthwhile because the final movement explains its purpose: it gives the flattening spring room to lengthen.",
+        "steps": [
+          3,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the wheels and spinner felt more routine, since the same arrangement had already appeared on the front wheels.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "The final picture clarified that the small plates swing backwards as the spring flattens; I had inferred a pivot, but had not yet seen how it moved.",
+        "steps": [
+          3,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The damper link's placement was clear after fitting it, but its role in controlling the axle's movement was not explained here; I initially relied on its name and shape.",
+        "steps": [
+          2,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would continue to see more mechanisms explained through their movement, especially when a familiar-looking part gains a clear purpose at the end.",
+        "steps": [
+          3,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "step": 1,
+    "reason": "The strips match the curves of the shoes.",
+    "choice": {
+      "combine": "Brake linings",
+      "with": "Brake shoes"
+    },
+    "expectation": "The strips should cover the broad outer edges that press against the drum.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Brake cams",
+          "with": "Front brake plate"
+        },
+        "reason": "The other goal names this pair directly."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The word friction confirms how the strips help slow the wheel. I need the cams in place for the shoes.",
+    "reaction": "Satisfying to get the contact surface where I pictured it.",
+    "step": 2,
+    "reason": "The goal puts the cams in the plate, and that should give the shafts somewhere to turn.",
+    "choice": {
+      "combine": "Brake cams",
+      "with": "Front brake plate"
+    },
+    "expectation": "The flat ends should face the shoes with the arms outside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cams are now part of the plate, so I can put the shoes against their flat ends.",
+    "reaction": "I am curious how a flat end pushes a shoe out.",
+    "step": 3,
+    "reason": "The plate now holds both the pivots and the cams the shoes need.",
+    "choice": {
+      "combine": "Brake shoes",
+      "with": "Front brake plate"
+    },
+    "expectation": "Each shoe should pivot at one end as a turning cam pushes the other end out.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Brake link rod",
+          "with": "Front brake plate"
+        },
+        "reason": "The two joints look ready to connect the outside arms, but the goal points to the shoes first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs suggest how the shoes return when the rider lets go. The separate arms still need to move together.",
+    "reaction": "The springs were a surprise since I never fitted them.",
+    "step": 4,
+    "reason": "Only one pair remains and the rod has a joint for each arm.",
+    "choice": {
+      "combine": "Brake link rod",
+      "with": "Front brake without link rod"
+    },
+    "expectation": "Pulling the longer arm should move the other through the rod and spread both shoes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now trace one pull through the rod to both cams and see how the springs undo the movement.",
+    "reaction": "Seeing the shoes spread and return was the payoff for linking the arms.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the rod answered how one cable can work two shoes. The longer arm pulls the rod up and both cams turn together.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the cams told me almost exactly what I expected about which way they face. I still cannot explain what shape makes the flat end of a brake cam push a shoe out as it turns, or where each shoe pivots.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "Springs appeared with the shoes. I had only thought about applying the brake until I saw what pulls it back off.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "No pairing felt arbitrary. The matching curves and the two joints gave me clues even where the goals already named the parts.",
+        "steps": [
+          1,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see the brake inside the wheel and find out which parts stay still while the drum turns against those friction strips.",
+        "steps": [
+          1,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

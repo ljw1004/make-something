@@ -1,0 +1,168 @@
+[
+  {
+    "step": 1,
+    "reason": "The hub has windows that look sized for the short cushion springs, a plausible first step toward the gripping disc.",
+    "choice": {
+      "combine": "Clutch cushion springs",
+      "with": "Clutch disc hub"
+    },
+    "expectation": "The springs will fit into the hub's windows.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs fit into the hub's windows, leaving the hub ready to join the friction disc.",
+    "reaction": "The fit is satisfying and matches the picture.",
+    "step": 2,
+    "reason": "The friction disc has slots around its centre, suggesting it fits around the assembled hub to make the gripping disc.",
+    "choice": {
+      "combine": "Clutch hub with springs",
+      "with": "Clutch friction disc"
+    },
+    "expectation": "The hub will fit into the centre of the friction disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hub and friction disc make the gripping disc, and the picture shows the springs allowing a little twisting between its parts.",
+    "reaction": "The slight twisting is an interesting detail, though its purpose is not yet explained.",
+    "step": 3,
+    "reason": "The goal calls for a spring to press the clutch faces together, so the diaphragm spring and pressure plate are a sensible pair to try.",
+    "choice": {
+      "combine": "Clutch diaphragm spring",
+      "with": "Clutch pressure plate"
+    },
+    "expectation": "The spring will fit against the pressure plate.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring sits behind the pressure plate with its fingers accessible through the centre; the cover looks like the next enclosing piece.",
+    "reaction": "The picture makes their arrangement clear.",
+    "step": 4,
+    "reason": "The domed cover has a centre opening for the spring fingers and appears to hold the spring and plate together.",
+    "choice": {
+      "combine": "Clutch cover",
+      "with": "Spring behind pressure plate"
+    },
+    "expectation": "The cover will enclose the spring and pressure plate while leaving the fingers accessible.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cover holds the spring and pressure plate together while leaving the spring fingers exposed.",
+    "reaction": "The centre opening makes the assembly's arrangement clear.",
+    "step": 5,
+    "reason": "The pressure assembly and completed friction disc seem to be the parts that grip together.",
+    "choice": {
+      "combine": "Clutch pressure assembly",
+      "with": "Complete clutch disc"
+    },
+    "expectation": "The pressure assembly will fit over the clutch disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pressure assembly cannot currently be combined with anything, so the disc may need to be fitted elsewhere first.",
+    "reaction": "I was surprised that the assembly has no available combination yet.",
+    "step": 6,
+    "reason": "The goal says the disc grips the flywheel, which is already on the engine, so fitting it there is the best next guess.",
+    "choice": {
+      "combine": "Complete clutch disc",
+      "with": "Engine turning on the starter"
+    },
+    "expectation": "The clutch disc will fit against the flywheel.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Complete clutch disc"
+        },
+        "reason": "Checking its partners would be useful if the flywheel connection is not available."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The disc fits against the flywheel, providing a likely mounting place for the pressure assembly.",
+    "reaction": "That explains why the disc needed to be fitted first.",
+    "step": 7,
+    "reason": "The pressure assembly should now fit over the disc and press it against the flywheel.",
+    "choice": {
+      "combine": "Clutch pressure assembly",
+      "with": "Clutch disc against flywheel"
+    },
+    "expectation": "The assembly will enclose the disc and press it against the flywheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pressure assembly clamps the disc between two faces, so all three turn together. The release mechanism still needs fitting.",
+    "reaction": "The side section makes the gripping action clear.",
+    "step": 8,
+    "reason": "The release bearing and fork appear suited to reaching the exposed spring fingers and making the clutch let go.",
+    "choice": {
+      "combine": "Release fork and bearing",
+      "with": "Clamped clutch disc"
+    },
+    "expectation": "The bearing and fork will fit against the clutch spring fingers.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork first connects to the pedal and cylinders; the picture shows fluid transferring the pedal's movement to the fork.",
+    "reaction": "I had expected to fit the fork to the clutch first, so the required order surprised me.",
+    "step": 9,
+    "reason": "The pedal-operated fork is now ready to act on the clamped clutch.",
+    "choice": {
+      "combine": "Pedal-operated release fork",
+      "with": "Clamped clutch disc"
+    },
+    "expectation": "The fork and bearing will engage the clutch spring so pressing the pedal releases the disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The final cutaway explains how pushing the spring's centre releases its outer edge, allowing the engine to turn while the gearbox stands still. All goals are complete.",
+    "reaction": "The reversal of motion at the spring was illuminating.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The final release showed how the pedal can separate the turning engine from the stationary gearbox. Together with the fluid-driven fork, I can now explain the chain of movement.",
+        "steps": [
+          8,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying to join the pressure assembly directly to the disc was frustrating: the result gave no clue that the disc first needed to go against the flywheel.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The spring-filled hub lets the disc and hub twist slightly relative to one another, but the purpose of that movement was not explained.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The required assembly order felt somewhat arbitrary until the disc was shown against the flywheel. I also relied on the release fork's label when guessing its role.",
+        "steps": [
+          5,
+          6,
+          8
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the cutaways made the clutch and fluid-operated release understandable, although I would hope for explanations of details such as the hub springs.",
+        "steps": [
+          2,
+          8,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

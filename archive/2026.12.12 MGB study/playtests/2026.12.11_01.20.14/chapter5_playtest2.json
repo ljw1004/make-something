@@ -1,0 +1,186 @@
+[
+  {
+    "step": 1,
+    "reason": "The radiator description suggests the tubes carry coolant while the fins meet the air passing through.",
+    "choice": {
+      "combine": "Coolant tubes",
+      "with": "Corrugated fins"
+    },
+    "expectation": "The tubes and fins will form part of the heat exchanger.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tubes and fins formed a radiator core; it still needs tanks to complete the visible heat-exchanger parts.",
+    "reaction": "That matched the two-path description.",
+    "step": 2,
+    "reason": "The header tanks should connect to the finned core to complete the radiator.",
+    "choice": {
+      "combine": "Header tanks",
+      "with": "Finned radiator core"
+    },
+    "expectation": "The tanks will attach to the core to form the heat exchanger.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tanks completed the heat exchanger, revealing the goal of closing the cooling circuit.",
+    "reaction": "The result matched my expectation.",
+    "step": 3,
+    "reason": "The impeller appears to be the moving part that fits inside the water pump casting.",
+    "choice": {
+      "combine": "Pump impeller",
+      "with": "Water pump casting"
+    },
+    "expectation": "The impeller and casting will form a water pump.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The impeller and casting formed the water pump; the belt drive still needs assembling.",
+    "reaction": "That fit together as expected.",
+    "step": 4,
+    "reason": "The fan and pulley are likely to attach to the water pump as part of the belt drive.",
+    "choice": {
+      "combine": "Fan and pulley",
+      "with": "Water pump"
+    },
+    "expectation": "The fan and pulley will attach to the water pump.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pulley attached to the pump, completing the belt-drive goal even though the fan belt remains.",
+    "reaction": "I expected the attachment, but the goal completion came sooner than I expected.",
+    "step": 5,
+    "reason": "The fan belt should fit around the pulley to drive the fan and pump.",
+    "choice": {
+      "combine": "Fan belt",
+      "with": "Fan and water pump"
+    },
+    "expectation": "The belt will attach to the fan and pump assembly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan belt has no available operation yet, so another assembly probably needs to be fitted first.",
+    "reaction": "I was surprised the belt could not be used yet.",
+    "step": 6,
+    "reason": "The fan and water pump seem likely to mount on the engine before the cooling circuit can be closed.",
+    "choice": {
+      "combine": "Fan and water pump",
+      "with": "Lubricated engine"
+    },
+    "expectation": "The pump and fan assembly will attach to the engine.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Fan and water pump"
+        },
+        "reason": "I could check its available partners instead of guessing."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump are now mounted on the engine, which may make the belt usable.",
+    "reaction": "That attachment worked as expected.",
+    "step": 7,
+    "reason": "With the pump mounted, the belt may now connect its pulley to the engine.",
+    "choice": {
+      "combine": "Fan belt",
+      "with": "Engine with coolant pump"
+    },
+    "expectation": "The belt will be fitted to the engine and pump drive.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Cross-finned radiator",
+          "with": "Engine with coolant pump"
+        },
+        "reason": "The radiator also needs to join the cooling circuit."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Mounting the pump on the engine made the fan belt usable, producing a belt-driven cooling pump.",
+    "reaction": "The earlier failed attempt makes more sense now, though the game has not explained the fitting requirement.",
+    "step": 8,
+    "reason": "The radiator needs to join the engine assembly to close the cooling circuit.",
+    "choice": {
+      "combine": "Cross-finned radiator",
+      "with": "Belt-driven cooling pump"
+    },
+    "expectation": "The radiator will attach to the engine assembly, leaving the thermostat and hoses to connect the circuit.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Thermostat and formed hoses",
+          "with": "Belt-driven cooling pump"
+        },
+        "reason": "The hoses might need to be fitted before the radiator."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The radiator needed the thermostat and hoses first, forming a thermostatic radiator circuit.",
+    "reaction": "The automatic combination clarified the required order, though not why it matters.",
+    "step": 9,
+    "reason": "The prepared radiator circuit should now connect to the engine and its belt-driven pump.",
+    "choice": {
+      "combine": "Thermostatic radiator circuit",
+      "with": "Belt-driven cooling pump"
+    },
+    "expectation": "The radiator circuit will join the engine and complete the cooling circuit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The radiator circuit joined the engine and completed the chapter. The explanation connects coolant flowing through tubes, heat passing through fins to air, and the belt driving both pump and fan.",
+    "reaction": "The final explanation made the assembled parts feel connected rather than just named.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Completing the cooling circuit was most worthwhile: I can now explain the coolant and air paths, and why the pump and fan both matter.",
+        "steps": [
+          1,
+          2,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying the belt before mounting the pump was frustrating: the game said it had no available combination but did not explain the prerequisite.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The belt-drive goal completed when the fan and pulley joined the pump, before the belt itself was fitted.",
+        "steps": [
+          4,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The radiator had to receive the thermostat and hoses before joining the engine; compatibility feedback revealed the order, but not why it mattered. I also relied on the impeller label rather than knowing the term.",
+        "steps": [
+          3,
+          8
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the final cooling explanation made the assembly understandable, although I would hope future chapters explain fitting order and unfamiliar terms more clearly.",
+        "steps": [
+          5,
+          8,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

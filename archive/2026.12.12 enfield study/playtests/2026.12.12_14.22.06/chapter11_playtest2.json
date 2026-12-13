@@ -1,0 +1,114 @@
+[
+  {
+    "step": 1,
+    "reason": "The small toothed wheel looks like a fit for the tight curve.",
+    "choice": {
+      "combine": "Engine sprocket",
+      "with": "Primary chain"
+    },
+    "expectation": "The links should wrap around the small wheel, leaving the wider end open.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new name identifies the clutch as the missing wheel.",
+    "reaction": "Satisfying to get the curve right.",
+    "step": 2,
+    "reason": "The earlier clutch drum had a toothed rim that could catch the links.",
+    "choice": {
+      "combine": "Clutch",
+      "with": "Primary chain without clutch"
+    },
+    "expectation": "The wide loop should grip the drum and complete the sprocket goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the whole loop sliding onto two shafts together.",
+    "reaction": "I liked discovering that the clutch doubles as the big sprocket.",
+    "step": 3,
+    "reason": "The inner half of the case sounds like it goes behind the chain, so it should go on first.",
+    "choice": {
+      "combine": "Inner chaincase",
+      "with": "Engine and gearbox"
+    },
+    "expectation": "The case should leave both shafts sticking through.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Primary drive",
+          "with": "Engine and gearbox"
+        },
+        "reason": "The holes already line up, but the drive might block the inner case."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The narrow end puts the small sprocket on the crank.",
+    "reaction": "Seeing the shafts come through confirmed my mental picture.",
+    "step": 4,
+    "reason": "Both exposed shafts now match the holes in the drive.",
+    "choice": {
+      "combine": "Primary drive",
+      "with": "Power unit"
+    },
+    "expectation": "The crank should pull the chain and turn the clutch on the gearbox shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The larger wheel needs more links per turn. I can also see how the engine can keep turning while the clutch centre stops.",
+    "reaction": "The still centre surprised me more than the speed difference.",
+    "step": 5,
+    "reason": "Only the alternator remains and the goal names the crank.",
+    "choice": {
+      "combine": "Alternator",
+      "with": "Power unit without alternator"
+    },
+    "expectation": "The crank should spin the magnet inside the coils, probably to generate electricity.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The magnet sits on the crank in front of the chain. Its electrical job is still an inference.",
+    "reaction": "I wanted to see what the coils supply.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the drum turn while the centre stood still finally gave me a picture of how the rider can stop with the engine running.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The alternator was the only fit left. I learned where it sits but still could not explain what it powers or why it is called an alternator.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I expected a second loose sprocket. The clutch itself filled the wide loop, and then I saw that only its outside had to turn.",
+        "steps": [
+          1,
+          2,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "No fit felt arbitrary. I had a real order choice when the holes lined up, and the projecting shafts made sense of fitting the inner case first.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the turning clutch centre through the gearbox to the wheel. I still cannot explain how pulling the lever takes pressure off those spring-loaded plates.",
+        "steps": [
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,153 @@
+[
+  {
+    "step": 1,
+    "reason": "The compression rings and piston are a plausible match for sealing the piston.",
+    "choice": {
+      "combine": "Piston",
+      "with": "Compression rings"
+    },
+    "expectation": "The rings will fit onto the piston and help seal it in the cylinder.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The compression rings are fitted, but the piston-sealing goal has not yet been reported complete.",
+    "reaction": "The fit was as expected; I am curious whether the other ring finishes the seal.",
+    "step": 2,
+    "reason": "The remaining oil-control ring also appears intended to fit the piston.",
+    "choice": {
+      "combine": "Compression-sealed piston",
+      "with": "Oil-control ring"
+    },
+    "expectation": "The oil-control ring will fit onto the piston, potentially completing the sealing goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both rings are fitted, completing the seal and revealing the goal of connecting the piston to the crank.",
+    "reaction": "The second ring finished the goal as expected.",
+    "step": 3,
+    "reason": "The connecting rod seems likely to link the piston to the rotating crank, though I do not yet know how the joint fits.",
+    "choice": {
+      "combine": "Ringed piston",
+      "with": "Connecting rod"
+    },
+    "expectation": "The rod will attach to the piston, perhaps using the gudgeon pin.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Ringed piston"
+        },
+        "reason": "I could check which part attaches first, but the rod seems plausible enough to try."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod is aligned in the piston, but the result does not say it is secured yet.",
+    "reaction": "The alignment worked; the joint still needs an apparent fastening step.",
+    "step": 4,
+    "reason": "The gudgeon pin is the remaining pin-shaped part and may secure the aligned rod to the piston.",
+    "choice": {
+      "combine": "Rod aligned in piston",
+      "with": "Gudgeon pin"
+    },
+    "expectation": "The pin will secure the rod to the piston while allowing the joint to move.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gudgeon pin joined the aligned rod and piston, leaving the crank connection and seating goals.",
+    "reaction": "The joint came together as expected, although its motion has not been shown.",
+    "step": 5,
+    "reason": "The crankshaft appears to belong in the block for the seating goal.",
+    "choice": {
+      "combine": "Five-main-bearing block",
+      "with": "Crankshaft"
+    },
+    "expectation": "The crankshaft will fit into the block, perhaps still needing the matched caps and shells.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The block needed the matched main caps and shells before the crankshaft; the failed attempt automatically fitted them.",
+    "reaction": "The required order was not obvious to me, but the compatibility feedback clarified the next step.",
+    "step": 6,
+    "reason": "The lined block now seems ready to receive the crankshaft for the seating goal.",
+    "choice": {
+      "combine": "Lined cylinder block",
+      "with": "Crankshaft"
+    },
+    "expectation": "The crankshaft will fit into the lined block, seating it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crankshaft is now in its bearings, completing the seating goal; the piston and rod still need connecting to it.",
+    "reaction": "The lined block accepted the crankshaft as expected.",
+    "step": 7,
+    "reason": "The piston and rod appear to be the remaining assembly to connect to the seated crank.",
+    "choice": {
+      "combine": "Piston and rod",
+      "with": "Crank in its bearings"
+    },
+    "expectation": "The rod will connect to the crank, perhaps requiring the matched big-end cap afterward.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The piston and rod assembly is now on the crankpin, but the connection goal has not yet been reported complete.",
+    "reaction": "The parts joined as expected; the remaining cap may secure the joint.",
+    "step": 8,
+    "reason": "The matched big-end cap is the remaining part and seems intended to secure the rod on the crankpin.",
+    "choice": {
+      "combine": "Rod on crankpin",
+      "with": "Matched big-end cap"
+    },
+    "expectation": "The cap will secure the rod to the crankpin and complete the connection.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cap completed the connection, and the explanation clarified how the swinging rod and offset crankpin turn rotation into piston travel.",
+    "reaction": "It was satisfying to see the assembled parts' motion explained, though I had relied on the cap's label to place it.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the rod to the crank and closing it with the cap was most worthwhile: the final explanation makes it possible to predict that half a crankpin turn takes the piston across its stroke.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the two piston rings felt comparatively routine; the results confirmed the seal but did not explain the different rings' roles.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the block needed the matched caps and shells before it would accept the crankshaft; compatibility feedback supplied the order rather than explaining why.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The big-end cap's placement was a guess based on its label and being the remaining part; its purpose became clearer only after fitting it.",
+        "steps": [
+          8
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the final motion explanation made me curious how further parts build on this assembly, although I would hope for more explanation of unfamiliar terms and fitting order.",
+        "steps": [
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

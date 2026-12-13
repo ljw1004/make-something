@@ -231,14 +231,15 @@ test('carousel selections preserve the address and history and persist by manusc
   const active = page.locator('.carousel-slide:visible');
   expect(await active.locator('.carousel-dots button').evaluateAll(dots =>
     dots.map(dot => dot.getAttribute('aria-label')))).toEqual([
-    'Cookbook', 'Creation', 'Settlement', 'Mission to Mars', 'Dictionary Game', 'Theology', 'Anatomy', 'History of ideas',
+    'Cookbook', 'Creation', 'Settlement', 'Build a 2CV', 'Mission to Mars', 'Dictionary Game', 'Theology',
+    'Anatomy', 'History of ideas', 'Build a Bullet', 'Build an MGB',
   ]);
   const mark = await page.evaluate(() => {
     history.replaceState({testMarker:true}, '');
     return history.length;
   });
   await page.getByRole('button', {name:'Previous story'}).click();
-  await expect(active.getByRole('heading')).toHaveText('History of ideas');
+  await expect(active.getByRole('heading')).toHaveText('Build an MGB');
   await expect(page).toHaveURL(address);
   await page.getByRole('button', {name:'Theology', exact:true}).click();
   await expect(active.getByRole('heading')).toHaveText('Theology');

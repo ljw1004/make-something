@@ -1,0 +1,99 @@
+[
+  {
+    "step": 1,
+    "reason": "Only option. The shaft looks long enough to link the two pump positions.",
+    "choice": 1,
+    "expectation": "A pin in each recess for the discs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft spans both openings. I can fit either disc.",
+    "reaction": "The fit made sense.",
+    "step": 2,
+    "reason": "I want to see if the wider slot identifies the pump that clears the oil.",
+    "choice": 2,
+    "expectation": "The return disc fits one end and leaves the other open.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Feed first would follow the oil flow, but the larger pump caught my attention."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The broad plunger is on the return side. Feed goes left.",
+    "reaction": "I still wonder how a spinning shaft moves a plunger.",
+    "step": 3,
+    "reason": "Only move, and it fills the empty seat.",
+    "choice": 1,
+    "expectation": "A smaller plunger on the left completes the pair.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both pumps share a drive. The wider return plunger might move more oil per stroke.",
+    "reaction": "Satisfying to compare them side by side.",
+    "step": 4,
+    "reason": "Only move. The filter should catch dirt in circulating oil.",
+    "choice": 1,
+    "expectation": "The filter connects to the cover channel, though I cannot tell on which side.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The filter sits below the feed pump. I still cannot tell which way oil passes through it.",
+    "reaction": "The location alone told me little.",
+    "step": 5,
+    "reason": "Only move. Mounting the cover should let the engine drive the spindle.",
+    "choice": 1,
+    "expectation": "The teeth engage a gear and oil flows into the engine and back.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can see a route up to the head, but the drive and return path remain hidden.",
+    "reaction": "The outside pipe surprised me. I wanted to follow the oil back.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the second disc let me compare both plungers on one shaft. I could picture the wider one clearing more oil per stroke.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Placing the filter told me where it sits but left me guessing whether oil passes through it before or after the feed pump.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "I expected oil to travel inside the engine. A pipe runs up the outside to the head.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The filter belonged in the circuit, but only the menu told me it fit the cover. I also cannot explain how the spindle pins move the plungers or whether pump chest means the whole cover.",
+        "steps": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the crank to the back wheel. Here only the order of the discs was up to me, and I missed seeing the parts move together.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

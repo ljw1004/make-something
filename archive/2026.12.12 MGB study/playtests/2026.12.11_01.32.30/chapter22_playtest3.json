@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The release rod appears sized to run inside the hollow handbrake lever, helping build the catch mechanism.",
+    "choice": {
+      "combine": "Release button and rod",
+      "with": "Handbrake lever"
+    },
+    "expectation": "The rod will fit inside the lever with the button at its end.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod fits inside the lever and reaches toward its pivot, where the catch can likely be attached.",
+    "reaction": "The fit was as expected.",
+    "step": 2,
+    "reason": "The pivoting catch seems suited to the lever's pivot and release rod.",
+    "choice": {
+      "combine": "Handbrake catch",
+      "with": "Lever with button"
+    },
+    "expectation": "The catch will attach near the pivot and connect to the release rod.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The release rod now meets the pointed catch at the lever pivot.",
+    "reaction": "The connection fits the expected mechanism.",
+    "step": 3,
+    "reason": "The pointed catch appears designed to engage the curved ratchet teeth and hold the lever.",
+    "choice": {
+      "combine": "Ratchet teeth",
+      "with": "Lever with catch"
+    },
+    "expectation": "The catch will engage the teeth as the lever moves, holding it until released.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The catch sits in a ratchet notch, completing the lever latch; the remaining task is to connect it to the rear axle.",
+    "reaction": "The notched catch makes the holding mechanism clear.",
+    "step": 4,
+    "reason": "The short cross-axle cable and balance levers appear suited to linking the two sides.",
+    "choice": {
+      "combine": "Cross-axle cable",
+      "with": "Cable balance levers"
+    },
+    "expectation": "The cable will attach to the balance levers to help pull both sides.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The short cable is attached to the pivoted balance levers; the long cable remains to connect the hand lever.",
+    "reaction": "The sideways cable makes the intended layout more apparent, though its exact routing is still unclear.",
+    "step": 5,
+    "reason": "The long cable should connect the handbrake lever to the balance mechanism.",
+    "choice": {
+      "combine": "Long handbrake cable",
+      "with": "Balance lever and cable"
+    },
+    "expectation": "The long cable will attach to the balance levers, providing a pull from the handbrake.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The long cable joins the balance mechanism, completing the route to both sides.",
+    "reaction": "The picture clarifies the cable layout, though how it pulls the shoes remains to be seen.",
+    "step": 6,
+    "reason": "The completed cable needs to connect to the rear brakes to operate their shoes.",
+    "choice": {
+      "combine": "Two-way brake cable",
+      "with": "Rear drum brakes"
+    },
+    "expectation": "The cables will connect to the rear brake mechanisms so the handbrake can pull them on.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable had to connect to the latching handbrake first; that connection happened automatically.",
+    "reaction": "The compatibility feedback resolved my mistaken guess.",
+    "step": 7,
+    "reason": "The assembled handbrake and cables should now connect to the rear drum brakes.",
+    "choice": {
+      "combine": "Handbrake and cables",
+      "with": "Rear drum brakes"
+    },
+    "expectation": "The cable mechanism will connect to the rear brakes so the lever can apply them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cables reach both backplate levers, and raising the hand lever opens the shoes. The assembly still needs fitting to the rear axle.",
+    "reaction": "The cutaway makes the cable's effect on the shoes clear.",
+    "step": 8,
+    "reason": "The remaining goal is to fit the parking brake to the rear axle, so the assembled drums should join the axle.",
+    "choice": {
+      "combine": "Handbrake on drums",
+      "with": "Engine to rear axle"
+    },
+    "expectation": "The rear drums and handbrake will fit onto the axle, completing the parking brake.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed assembly shows how the cable pulls across the axle, while the catch holds the lever until the button releases it. All chapter goals are complete.",
+    "reaction": "The final explanation ties the latch to its purpose on a hill, though the term “pawl” was not previously explained.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the cables to the drums was most worthwhile: the cutaway showed the shoes opening as the hand lever rises, making the cable’s purpose clear.",
+        "steps": [
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Attaching the short cable to the balance levers was less informative on its own; its exact routing was still unclear until the long cable was added.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I expected the two-way cable to connect directly to the drums, but it had to join the latching lever first. The compatibility feedback performed that connection automatically.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "That required ordering was not obvious to me: the cable and drums seemed physically related, but the game required the lever connection first.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would be curious to continue: seeing the cable open the shoes and the catch hold the lever helped me predict how the parking brake stays on. I would hope unfamiliar labels are explained as clearly as the movements.",
+        "steps": [
+          3,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

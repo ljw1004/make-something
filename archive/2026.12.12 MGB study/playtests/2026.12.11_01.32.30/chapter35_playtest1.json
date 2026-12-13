@@ -1,0 +1,161 @@
+[
+  {
+    "step": 1,
+    "reason": "The front brake assembly includes hoses and discs, so it appears ready to fit to the front wheels.",
+    "choice": {
+      "combine": "Front hydraulic brakes",
+      "with": "Front suspension on wheels"
+    },
+    "expectation": "The front brakes and their lines will connect to the wheels.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front brakes cannot currently be combined with anything, so I’ll work on the engine mounts first.",
+    "reaction": "I’m surprised the brake assembly is not ready to fit yet.",
+    "step": 2,
+    "reason": "The rubber pads and metal brackets look like matching parts of the engine mounts.",
+    "choice": {
+      "combine": "Engine mount pads",
+      "with": "Engine support brackets"
+    },
+    "expectation": "The pads will fit onto the brackets to form engine mounts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pads and brackets form rubber engine mounts, which can now be fitted to the engine.",
+    "reaction": "The pad-and-bracket fit was straightforward.",
+    "step": 3,
+    "reason": "The completed mounts should attach to the engine and rear drive assembly.",
+    "choice": {
+      "combine": "Rubber engine mounts",
+      "with": "Engine and rear drive"
+    },
+    "expectation": "The rubber mounts will attach to the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The mounts are fitted and the engine-mount goal is complete. I can now work on the rear brake connections.",
+    "reaction": "The brackets’ position on opposite sides of the engine is clear.",
+    "step": 4,
+    "reason": "The three-way joint has threaded openings that appear suited to the rear brake pipes.",
+    "choice": {
+      "combine": "Rear brake pipes",
+      "with": "Three-way brake joint"
+    },
+    "expectation": "The rigid rear brake pipes will connect to the three-way joint.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two rear pipes now branch from the joint, leaving one opening for another connection.",
+    "reaction": "The remaining opening makes the next connection clear.",
+    "step": 5,
+    "reason": "The flexible rear brake hose appears to fit the joint’s remaining opening.",
+    "choice": {
+      "combine": "Rear brake hose",
+      "with": "Branched rear brake line"
+    },
+    "expectation": "The hose will connect to the joint, completing the flexible link to the rear brake pipes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The flexible hose now joins the two rigid rear brake pipes at their central joint.",
+    "reaction": "The layout makes the flexible connection easy to picture.",
+    "step": 6,
+    "reason": "The rear brake pipes should connect to the rear brakes on the engine and drive assembly.",
+    "choice": {
+      "combine": "Rear pipes with hose",
+      "with": "Engine on its mounts"
+    },
+    "expectation": "The pipes will fit across the rear axle, with the hose providing a flexible connection.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rear pipes connected to the front hydraulic brakes instead, forming joined brake lines with a flexible hose for the rear axle.",
+    "reaction": "I was surprised the brake assemblies had to be joined before fitting them to the car.",
+    "step": 7,
+    "reason": "The mounted engine and rear drive appear ready to join the finished body.",
+    "choice": {
+      "combine": "Engine on its mounts",
+      "with": "Finished MGB body"
+    },
+    "expectation": "The engine and rear drive will fit into the body on their mounts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The engine and rear drive are now in the body, with the rear wheels fitted and front arches still empty.",
+    "reaction": "The empty front arches make the next assembly step clear.",
+    "step": 8,
+    "reason": "The front suspension already carries wheels and should fit under the empty front arches.",
+    "choice": {
+      "combine": "Front suspension on wheels",
+      "with": "Body on rear wheels"
+    },
+    "expectation": "The front suspension and wheels will attach to the body.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake lines had to join the front suspension first; the front wheels now have brakes, and the remaining goal is to set the body on all four wheels.",
+    "reaction": "The automatic connection clarified the required order.",
+    "step": 9,
+    "reason": "The braked front wheels should now fit the body with its rear wheels.",
+    "choice": {
+      "combine": "Front wheels with brakes",
+      "with": "Body on rear wheels"
+    },
+    "expectation": "The front assembly will fit under the body, putting the car on all four wheels.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front assembly completed the car on four wheels. The final explanation also clarified why the rear brake hose must bend as the axle rises.",
+    "reaction": "Seeing the assemblies come together was satisfying, and the hose’s purpose is clearer.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Joining the brake lines and seeing the finished car clarified why rigid rear pipes need a flexible hose: the axle moves on its springs, so the hose must bend with it.",
+        "steps": [
+          5,
+          6,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The initial attempt to fit the front brakes was frustrating: the result said they could not combine with anything, without explaining what was missing.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "I expected the rear pipes to fit directly to the axle, but they joined the front brake assembly first. I also expected the front suspension to fit the body before the brakes were attached.",
+        "steps": [
+          6,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The required assembly order felt somewhat arbitrary: the empty front arches suggested fitting the suspension, but the brake lines had to be attached to it first. The feedback revealed the order, not why it was necessary.",
+        "steps": [
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see more mechanisms explained through their movement, although I would hope for clearer feedback about assembly order.",
+        "steps": [
+          5,
+          6,
+          8,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

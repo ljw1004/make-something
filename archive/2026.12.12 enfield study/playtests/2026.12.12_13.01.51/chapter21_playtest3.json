@@ -1,0 +1,120 @@
+[
+  {
+    "step": 1,
+    "reason": "Only choice. The long cover matches the chain housing.",
+    "choice": 1,
+    "expectation": "The chain and rocker arms will be enclosed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The first chain is covered. Now I need the second.",
+    "reaction": "The two sizes of covers made sense.",
+    "step": 2,
+    "reason": "Only move. Mounting the gearbox should fix its distance from the rear wheel.",
+    "choice": 1,
+    "expectation": "The engine fills the frame with the gearbox toward the rear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gearbox is behind the engine as expected.",
+    "reaction": "Satisfying to fill that big gap. I assume single means one cylinder.",
+    "step": 3,
+    "reason": "Only move and it directly matches the chain goal.",
+    "choice": 1,
+    "expectation": "The chain will loop around teeth on the gearbox and rear hub.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now trace the second chain to the rear hub.",
+    "reaction": "I liked seeing where the first chain leaves off and the second picks up.",
+    "step": 4,
+    "reason": "Battery is the only option. I see no link to the exhaust goal.",
+    "choice": 1,
+    "expectation": "It will mount on the frame to supply ignition power later.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the battery sits but nothing about its wiring.",
+    "reaction": "Just another placement.",
+    "step": 5,
+    "reason": "I want to see where the battery wires go.",
+    "choice": 1,
+    "expectation": "The coil connects to the battery and the plug fits into the head.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The air inlet might lead to the exhaust outlet, but I want to follow the electrical connection first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I saw the plug lead but still cannot trace the battery connection.",
+    "reaction": "The empty space behind the cylinder sounds like where the battery just went.",
+    "step": 6,
+    "reason": "Only choice. The carburettor should feed the inlet valve.",
+    "choice": 1,
+    "expectation": "It fits behind the cylinder with an air passage into the head.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet seems to be at the back and exhaust at the front.",
+    "reaction": "The missing pipe finally points straight to the goal.",
+    "step": 7,
+    "reason": "Only move. Give exhaust gases a way out from the front of the head.",
+    "choice": 1,
+    "expectation": "The pipe bends down and back to the silencer.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the pipe route now.",
+    "reaction": "A satisfying sweep along the bike, though I still cannot explain what the silencer does inside.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Covering the short chain and then fitting the rear one made the two stretches of the drive easy to picture. I still cannot trace motion through the gearbox itself.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The battery goes behind the engine, then the space behind the cylinder is called empty. I struggled to picture how the battery and carburettor fit there together.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I expected the exhaust to start at the back because it ends there. The empty front of the head gave it away.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The exhaust goal forced me through the battery first. I saw no reason for that order, and the plug lead never answered my question about battery wiring.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see the engine actually turn that rear wheel and find out how the spark gets timed. Only once here did I get to pick which connection to follow.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

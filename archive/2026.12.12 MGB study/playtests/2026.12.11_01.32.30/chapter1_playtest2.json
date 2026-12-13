@@ -1,0 +1,155 @@
+[
+  {
+    "step": 1,
+    "reason": "The thin hoops look sized to fit the grooves around the piston's top, matching the first goal.",
+    "choice": {
+      "combine": "Piston",
+      "with": "Piston sealing rings"
+    },
+    "expectation": "The sealing rings will fit into the grooves around the piston.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sealing rings fill the upper grooves, leaving a wider groove that appears to fit the oil ring.",
+    "reaction": "The remaining empty groove makes the next fitting clear.",
+    "step": 2,
+    "reason": "The slotted oil ring is wider than the sealing rings and looks suited to the remaining wider groove.",
+    "choice": {
+      "combine": "Piston with sealing rings",
+      "with": "Slotted oil ring"
+    },
+    "expectation": "The oil ring will fit into the remaining groove around the piston.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The piston now has all its rings; the upper rings retain hot gas, while the slotted ring wipes excess oil from the cylinder wall.",
+    "reaction": "The different jobs of the two ring types are a useful detail.",
+    "step": 3,
+    "reason": "The block's curved saddles and the bearing caps' matching arches suggest they fit together to cradle the crankshaft.",
+    "choice": {
+      "combine": "Engine block",
+      "with": "Bearing caps and linings"
+    },
+    "expectation": "The bearings will fit into the block to support the crankshaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The block now has lined seats and matching caps ready to support the crankshaft.",
+    "reaction": "The matching half-linings make the cradle easier to picture.",
+    "step": 4,
+    "reason": "The crankshaft should sit in the newly lined bearings, directly advancing the bearing goal.",
+    "choice": {
+      "combine": "Block with lined bearings",
+      "with": "Crankshaft"
+    },
+    "expectation": "The crankshaft will be cradled in the lined bearings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crankshaft is now held along its center line, with its offset pins exposed between the bearings.",
+    "reaction": "The distinction between the centered bearings and offset pins is clear in the picture.",
+    "step": 5,
+    "reason": "The pivot pin looks suited to the hole through the piston's side and may help attach the connecting rod.",
+    "choice": {
+      "combine": "Piston with all its rings",
+      "with": "Piston pivot pin"
+    },
+    "expectation": "The pin will fit through the piston, ready to connect it to the rod.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod must sit inside the piston before the pin can pass through their aligned holes; the game fitted the rod automatically.",
+    "reaction": "The aligned holes make the pin's purpose clearer.",
+    "step": 6,
+    "reason": "The pivot pin should now pass through the piston and the rod's small eye.",
+    "choice": {
+      "combine": "Rod inside piston",
+      "with": "Piston pivot pin"
+    },
+    "expectation": "The pin will secure the rod to the piston while allowing it to pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pin joins the piston and rod while leaving the rod free to swing.",
+    "reaction": "The swinging joint makes its role easier to picture.",
+    "step": 7,
+    "reason": "The rod's open half-circle appears suited to an offset pin on the crankshaft.",
+    "choice": {
+      "combine": "Pinned piston and rod",
+      "with": "Crankshaft in its bearings"
+    },
+    "expectation": "The rod will fit around an offset crankshaft pin, linking the piston to the shaft.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Pinned piston and rod",
+          "with": "Connecting rod cap"
+        },
+        "reason": "The cap might need to be fitted to the rod first, but its open end seems needed to reach the crankshaft pin."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod now cups one side of an offset crank pin, leaving the other side exposed for the cap.",
+    "reaction": "The picture makes the cap's role clear.",
+    "step": 8,
+    "reason": "The connecting rod cap's lined half-circle should close around the exposed side of the pin.",
+    "choice": {
+      "combine": "Open rod end on crank",
+      "with": "Connecting rod cap"
+    },
+    "expectation": "The cap will secure the rod around the crank pin, completing the connection between piston and crankshaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cap completes the connection. I can now picture the piston moving straight while the swinging rod follows the crank's offset pin around.",
+    "reaction": "The final cutaway makes the motion satisfying and easier to understand.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the rod around the crank pin was most worthwhile: the cutaway and explanation show how straight piston movement connects to rotation.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the bearings was clear from the matching shapes, but less revealing than seeing the moving connection; I still know little about why the linings are needed.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "I expected to insert the pivot pin first, but the rod had to sit inside the piston so their holes aligned. The automatic fitting made that order clear.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The pin-first attempt initially felt plausible rather than purposeless; the aligned holes explained why the rod came first. Nothing else felt particularly arbitrary.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. The chapter made the linkage understandable without specialist knowledge, and I would be curious to see how the resulting shaft motion reaches a wheel.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

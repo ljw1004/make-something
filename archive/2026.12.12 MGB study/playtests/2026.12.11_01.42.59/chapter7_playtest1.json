@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The tapered needle appears to fit the carburettor piston, matching the goal of fitting the measuring needle.",
+    "choice": {
+      "combine": "Tapered fuel needle",
+      "with": "Carburettor piston"
+    },
+    "expectation": "The needle will attach to the piston so it can move with it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The needle is attached beneath the piston; how it measures petrol is not yet clear.",
+    "reaction": "The downward-pointing needle makes me curious about how it meets the jet.",
+    "step": 2,
+    "reason": "The float and its valve appear to belong together for setting the petrol level.",
+    "choice": {
+      "combine": "Hinged float and lid",
+      "with": "Float valve needle and seat"
+    },
+    "expectation": "The float will operate the valve as the petrol level changes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float closes the valve by pushing its pin into the opening as it rises.",
+    "reaction": "The pictured hinge makes the level-control mechanism clear.",
+    "step": 3,
+    "reason": "The float-operated valve's lid appears to fit the open bowl beside the carburettor body.",
+    "choice": {
+      "combine": "Float-operated fuel valve",
+      "with": "Carburettor body and throttle"
+    },
+    "expectation": "The lid and float will fit over the bowl to regulate its petrol level.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float valve now sits in the bowl, with the float touching the petrol surface.",
+    "reaction": "That makes its response to the fuel level easier to picture.",
+    "step": 4,
+    "reason": "The fuel jet's pinhole looks like the place where the tapered needle would regulate fuel flow.",
+    "choice": {
+      "combine": "Fuel jet",
+      "with": "Carburettor with float bowl"
+    },
+    "expectation": "The jet will fit into the carburettor body, ready to receive the needle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The jet connects the float bowl to an opening in the air passage, ready for the needle.",
+    "reaction": "The fine pipe makes the fuel path clearer.",
+    "step": 5,
+    "reason": "The downward-pointing needle appears positioned to enter the jet opening.",
+    "choice": {
+      "combine": "Piston with tapered needle",
+      "with": "Fuel jet in air passage"
+    },
+    "expectation": "The piston will fit into the air passage with its needle extending into the jet.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "As the piston rises, its tapered needle lifts and widens the gap in the jet, explaining how more petrol can pass.",
+    "reaction": "The widening gap makes the needle's measuring role clearer.",
+    "step": 6,
+    "reason": "The dome and damper appear to fit over the carburettor piston, though their precise role is not yet clear.",
+    "choice": {
+      "combine": "Dome and oil damper",
+      "with": "Piston above fuel jet"
+    },
+    "expectation": "The dome will cover the piston and the damper will attach to it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dome and damper complete the carburettor; the explanation connects airflow and lower pressure to piston lift, with oil slowing its initial rise.",
+    "reaction": "The damper's role was less obvious than the needle's, but the explanation gives it a purpose.",
+    "step": 7,
+    "reason": "The inlet pipes have an empty opening beside a matching carburettor, so the completed one should fit there.",
+    "choice": {
+      "combine": "Complete SU carburettor",
+      "with": "Inlet pipes with one carburettor"
+    },
+    "expectation": "The completed carburettor will attach to the empty branch of the inlet pipes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The second carburettor is fitted, and a crossbar links the two throttles.",
+    "reaction": "The shared crossbar makes their coordinated movement easy to picture.",
+    "step": 8,
+    "reason": "The remaining goal is to feed both carburettors from the tank, so the petrol supply and twin carburettors should connect.",
+    "choice": {
+      "combine": "Petrol tank and working pump",
+      "with": "Twin carburettors"
+    },
+    "expectation": "The pump and pipes will supply petrol to both carburettors.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump now feeds both float bowls, completing the goal. The final explanation reinforces how the rising tapered needle leaves more room for fuel as airflow increases.",
+    "reaction": "The branching fuel supply is easy to picture, and the needle explanation ties the assembly together.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the piston and needle above the jet made the central relationship clear: as the needle rises, its thinner section leaves a wider gap for fuel.",
+        "steps": [
+          5,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the float bowl lid was straightforward but less revealing than seeing the float operate its valve; it mainly confirmed where the assembly belonged.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The oil damper slows the piston's initial rise, giving the engine a richer gulp of fuel. I would not have predicted that from the part's appearance alone.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The dome and oil damper initially felt like a label-based guess: I could see where they might fit, but not what the damper did until the result explained it.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another mechanism explained through its moving parts, especially after the needle and float made fuel control easier to picture.",
+        "steps": [
+          2,
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

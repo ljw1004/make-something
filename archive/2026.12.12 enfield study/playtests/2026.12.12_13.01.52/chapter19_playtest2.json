@@ -1,0 +1,125 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal names both pieces.",
+    "choice": {
+      "combine": "Winged tank badge",
+      "with": "Petrol tank"
+    },
+    "expectation": "The badge should sit between the gold lines.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The badge has to wait.",
+    "reaction": "Confusing that the only goal is blocked.",
+    "step": 2,
+    "reason": "The tank is the common part and I cannot tell which fitting goes first.",
+    "choice": {
+      "inspect": "Petrol tank"
+    },
+    "expectation": "I expect the tap or cap to fit.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Petrol tap",
+          "with": "Petrol tank"
+        },
+        "reason": "The valve looks like it screws into the tank."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Either fitting works now.",
+    "reaction": "Still unclear why the badge must wait.",
+    "step": 3,
+    "reason": "I want to see where petrol leaves the tank.",
+    "choice": {
+      "combine": "Petrol tap",
+      "with": "Petrol tank"
+    },
+    "expectation": "The tap should sit low so petrol can drain by gravity.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Filler cap",
+          "with": "Petrol tank"
+        },
+        "reason": "It also fits."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tap is low and the open neck points to the cap.",
+    "reaction": "Satisfying to predict the outlet position.",
+    "step": 4,
+    "reason": "The sealing lip should fit the open neck.",
+    "choice": {
+      "combine": "Filler cap",
+      "with": "Tank with open filler"
+    },
+    "expectation": "The cap closes the top and leaves the badge to fit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bare panel now signals where the badge goes.",
+    "reaction": "Odd to get the same tank name back.",
+    "step": 5,
+    "reason": "Only this pair remains and the panel is bare.",
+    "choice": {
+      "combine": "Winged tank badge",
+      "with": "Petrol tank"
+    },
+    "expectation": "The badge should now fill the panel and finish the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The badge finished the tank.",
+    "reaction": "The red and gold fit the stripes as imagined.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "I predicted a low outlet because petrol can flow downhill. Seeing the tap at the low rear corner made sense.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The only goal led straight to a dead end. I had to inspect the tank to find a way in.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The same pair worked under identical names once both openings were closed.",
+        "steps": [
+          1,
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "I see no physical reason the side badge needs the cap and tap fitted first.",
+        "steps": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. The tank terms were clear, but I still want to see how the tap pipe feeds the carburettor and how the float valve controls that flow.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

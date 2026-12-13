@@ -1,0 +1,148 @@
+[
+  {
+    "step": 1,
+    "reason": "The spark pickup and RPM dial appear to be the parts needed to measure engine speed.",
+    "choice": {
+      "combine": "Spark pulse pickup",
+      "with": "Engine-speed dial"
+    },
+    "expectation": "The pickup will connect to the dial so it can respond to engine sparks.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pickup made the engine-speed dial into a rev counter, completing that goal; the remaining goal is to bring the instruments together.",
+    "reaction": "The wire loop is visible, though how it senses sparks is not yet explained.",
+    "step": 2,
+    "reason": "The remaining goal explicitly calls for fitting the road-speed dial in the dashboard.",
+    "choice": {
+      "combine": "Cable-driven speed dial",
+      "with": "Bare dashboard"
+    },
+    "expectation": "The speed dial will fit into one of the dashboard openings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The road-speed dial is now fitted, leaving the instruments to be brought together.",
+    "reaction": "The hanging cable makes its connection visible.",
+    "step": 3,
+    "reason": "The rev counter is another dashboard instrument, so fitting it is a direct step toward bringing the instruments together.",
+    "choice": {
+      "combine": "Rev counter",
+      "with": "Dashboard with speedometer"
+    },
+    "expectation": "The rev counter will fit into another dashboard opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The RPM and MPH dials are installed side by side; the smaller openings remain empty.",
+    "reaction": "The two large readings are now easy to distinguish by their labels.",
+    "step": 4,
+    "reason": "The oil and water gauge is another instrument that should fit a smaller dashboard opening.",
+    "choice": {
+      "combine": "Oil and water gauge",
+      "with": "Dashboard with two big dials"
+    },
+    "expectation": "The combined oil and water gauge will fit into the dashboard.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil and water gauge is fitted, leaving one small opening for the fuel instrument.",
+    "reaction": "The two pointers share one small face, as expected.",
+    "step": 5,
+    "reason": "The float's groove and the arm's loop suggest they fit together to sense fuel level.",
+    "choice": {
+      "combine": "Petrol float",
+      "with": "Fuel float arm"
+    },
+    "expectation": "The float will attach to the arm and move it as the fuel level changes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float is attached to the hinged arm, ready to connect to the sender.",
+    "reaction": "The loop gripping the float makes the attachment clear.",
+    "step": 6,
+    "reason": "The hinged arm should move the sender's contact across its track as the float rises and falls.",
+    "choice": {
+      "combine": "Float on hinged arm",
+      "with": "Fuel sender track"
+    },
+    "expectation": "The arm and sender track will form a fuel-level sensor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float arm and sender track now form a tank level sensor, with the contact beside the pivot.",
+    "reaction": "The arrangement suggests how the float moves the contact, though the electrical effect is not yet explained.",
+    "step": 7,
+    "reason": "The tank level sensor should connect to the fuel dial so it can display the reading.",
+    "choice": {
+      "combine": "Tank level sensor",
+      "with": "Fuel dial"
+    },
+    "expectation": "The sensor and dial will form a fuel-level gauge.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float sensor now moves the fuel dial needle, so the remaining instrument appears ready to fit.",
+    "reaction": "Seeing the needle rise with the float makes their relationship clear, though the electrical mechanism remains unexplained.",
+    "step": 8,
+    "reason": "The fuel dial should fill the dashboard's remaining small opening.",
+    "choice": {
+      "combine": "Float and fuel dial",
+      "with": "Dashboard with engine gauge"
+    },
+    "expectation": "The fuel gauge will fit into the dashboard alongside the other instruments.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fuel gauge completes the dashboard. The final explanation distinguishes engine speed, which can rise while stationary, from road speed, which stays at zero.",
+    "reaction": "That contrast makes the two large dials much easier to understand.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the float sensor to the fuel dial was most worthwhile: I can now predict that a rising float moves the needle away from empty.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the three existing instruments into the dashboard was straightforward but somewhat repetitive; their labels did most of the work.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The float moves a contact on a winding before the connected dial responds. The result shows the relationship, although it does not explain the electrical mechanism.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The spark pickup’s wire loop became a rev counter largely by its label; how the loop senses sparks was not explained.",
+        "steps": [
+          1
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would choose to continue: the float and dial relationship was satisfying to piece together, and I would be curious to see more mechanisms explained, especially where the electrical details remain unclear.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

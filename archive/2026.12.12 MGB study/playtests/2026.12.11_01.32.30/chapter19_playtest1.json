@@ -1,0 +1,149 @@
+[
+  {
+    "step": 1,
+    "reason": "The inner tube is meant to sit inside the tyre, directly matching one of the goals.",
+    "choice": {
+      "combine": "Inner tube",
+      "with": "Road tyre"
+    },
+    "expectation": "The tube will fit inside the tyre, with its valve stem accessible.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tube is inside the tyre, completing that goal; I can now lace the wheel.",
+    "reaction": "The valve stem poking into the opening makes its placement clear.",
+    "step": 2,
+    "reason": "The long spokes have bent heads and threaded ends, suggesting they fit between the wheel centre and rim; I'll start at the centre.",
+    "choice": {
+      "combine": "Long wheel spokes",
+      "with": "Wire wheel centre"
+    },
+    "expectation": "The long spokes will attach to the wheel centre, leaving their outer ends free for the rim.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The long spokes attach to the centre with their tips free; the remaining spokes may complete the lacing.",
+    "reaction": "Their angled placement makes the start of the crossed pattern visible.",
+    "step": 3,
+    "reason": "The short spokes likely also attach to the centre before the rim is fitted.",
+    "choice": {
+      "combine": "Short wheel spokes",
+      "with": "Centre with long spokes"
+    },
+    "expectation": "The short spokes will join the centre alongside the long ones.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both sets of spokes are attached to the centre and cross; their outer ends still need the rim.",
+    "reaction": "The repeated X shapes make the crossing pattern clear.",
+    "step": 4,
+    "reason": "The rim's holes should receive the free spoke ends and complete the lacing.",
+    "choice": {
+      "combine": "Wheel rim",
+      "with": "Crossed spokes"
+    },
+    "expectation": "The spoke ends will attach to the rim, connecting it to the centre.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rim completes the laced wheel, and the next goal is to secure the wheels on the front hubs.",
+    "reaction": "The description makes clear that the spokes slope from both sides of the centre.",
+    "step": 5,
+    "reason": "The rubber rim band likely covers the spoke fittings inside the rim before the tube and tyre are fitted.",
+    "choice": {
+      "combine": "Rim band",
+      "with": "Laced wire wheel"
+    },
+    "expectation": "The band will sit around the inside of the rim, covering the spoke ends.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rim band covers the spoke fittings, so the wheel is ready for the tyre and tube.",
+    "reaction": "The description confirms why the band belongs inside the rim.",
+    "step": 6,
+    "reason": "The tyre and tube can now fit onto the protected rim.",
+    "choice": {
+      "combine": "Tyre with tube",
+      "with": "Wheel with rim band"
+    },
+    "expectation": "The tyre will seat around the rim with the tube inside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tyre and tube are fitted to the laced wheel, ready to mount on the front hubs.",
+    "reaction": "The visible valve stem makes the completed fit easy to picture.",
+    "step": 7,
+    "reason": "The wheel centre should fit onto a front hub before the spinner secures it.",
+    "choice": {
+      "combine": "Tyre on wire wheel",
+      "with": "Steering on suspension"
+    },
+    "expectation": "The wheel will mount on the front hub, ready to be secured.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wheels are on the hubs, with threaded ends exposed for the spinner.",
+    "reaction": "The exposed threads make the final fastening easy to picture.",
+    "step": 8,
+    "reason": "The threaded wheel spinner should secure the wheels on the hubs.",
+    "choice": {
+      "combine": "Wheel spinner",
+      "with": "Front wheels on hubs"
+    },
+    "expectation": "The spinner will thread onto the hub ends and secure the wheels.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spinners secured the front wheels, completing the chapter. The final explanation also connected the angled spokes to turning the rim.",
+    "reaction": "It was satisfying to see the crossed pattern given a mechanical purpose, though the description leaves me unsure exactly how the spokes share the pull.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Lacing the two sets of spokes and fitting the rim was most worthwhile: the repeated X shapes made the arrangement clear, and the final explanation gave it a purpose.",
+        "steps": [
+          2,
+          3,
+          4,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Mounting and fastening the wheels was fairly predictable after the threaded hub ends appeared, though it completed the assembly clearly.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "I hadn't understood why the spokes crossed; the final explanation says their angled pull turns the rim with the hub.",
+        "steps": [
+          3,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The rim band's purpose was initially an inference from its shape and position; the result confirmed that it covers the spoke fittings. Nothing else felt notably arbitrary.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another everyday car mechanism explained through its parts and movement, especially where the assembly reveals why a shape matters.",
+        "steps": [
+          3,
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

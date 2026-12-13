@@ -1,0 +1,136 @@
+[
+  {
+    "step": 1,
+    "reason": "The sleeve and hub look like the starting pieces for the third-and-fourth speed matcher; their matching ridges suggest the sleeve can slide on the hub.",
+    "choice": 1,
+    "expectation": "I expect a sliding hub assembly, but I don't yet know how it matches speeds.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The forks and rods address the other goal, but I want to build the speed matcher first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sleeve slides along the hub while turning with it; I still need to see how the rings match speeds.",
+    "reaction": "The sliding motion makes sense from the matching ridges, but the speed-matching mechanism is still unclear.",
+    "step": 2,
+    "reason": "Adding the labelled rings should advance the third-and-fourth speed-matcher goal.",
+    "choice": 1,
+    "expectation": "I expect the rings to fit beside the sleeve and hub, though I don't yet know how they equalise speeds.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The forks and rods address the other goal, but I'd like to finish this assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rings sit at either end of the sliding hub, but how they match speeds remains unclear.",
+    "reaction": "I can picture the sleeve moving toward either ring, though the mechanism is still puzzling.",
+    "step": 3,
+    "reason": "The forks and linked rods directly address the remaining goal of making the forks move one at a time.",
+    "choice": 1,
+    "expectation": "I expect the forks to attach to the rods, possibly showing how the pins prevent simultaneous movement.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "This may help put the other gears within reach, but I want to address the fork goal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Each rod carries a fork, and one can move while the others stay still; the picture doesn't show exactly how the pins enforce that.",
+    "reaction": "The separate fork movement is clear, though the locking mechanism remains unexplained.",
+    "step": 4,
+    "reason": "This is the only offered combination, and it appears to prepare first and second gears for selection.",
+    "choice": 1,
+    "expectation": "I expect an assembly combining the sliding first gear with the second-gear speed matcher, though I'm unsure how they interact.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The first and second selector is assembled, though the picture doesn't yet explain how its parts interact.",
+    "reaction": "The arrangement is visible, but its operation is still unclear.",
+    "step": 5,
+    "reason": "This is the only offered combination; fitting the selector into the gearbox should advance the gear-selection goal.",
+    "choice": 1,
+    "expectation": "I expect the selector to fit onto a gearbox shaft, though I'm unsure exactly where.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The first-and-second selector is in the gearbox, with its wide wheel sliding beside second gear; its precise operation remains unclear.",
+    "reaction": "Its position is clearer, though I still can't explain how it selects the gears.",
+    "step": 6,
+    "reason": "This is the only offered combination, and it should put the third-and-fourth speed matcher into the gearbox.",
+    "choice": 1,
+    "expectation": "I expect the synchroniser to fit onto the upper shaft near the other gears, but I'm unsure of its exact position.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The third-and-fourth speed matcher sits between third gear and the input gear, with a brass rim at each end.",
+    "reaction": "Its position is clearer, but I still don't know how the rings match speeds.",
+    "step": 7,
+    "reason": "This is the only offered combination; fitting the forks should connect the selectors to the rods.",
+    "choice": 1,
+    "expectation": "I expect the forks to engage the grooves in the selectors so the rods can move them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork tips fit into the sleeve grooves, so a sliding rod can move a sleeve along the shaft.",
+    "reaction": "That connection is clear, though I still don't know how the rings match speeds.",
+    "step": 8,
+    "reason": "This is the only offered combination; the lever should let the driver operate the selectors.",
+    "choice": 1,
+    "expectation": "I expect the lever to connect to the selector rods so it can move a fork and sleeve; I'm unsure how the connection works.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The final result explains that the ring rubs to bring the two sides to the same speed before the teeth engage; in fourth, the sleeve joins the shafts directly.",
+    "reaction": "That resolved my main question about the speed matcher, though the lever-to-rod connection remains unclear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the gear lever was most worthwhile: the final explanation made the speed-matching ring's purpose clear and showed how fourth gear joins the shafts.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The first-and-second selector passage was least clear: I could see where its parts sat, but not how they selected gears.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The ring matches speeds by rubbing before the teeth engage; its earlier placement alone hadn't explained that.",
+        "steps": [
+          2,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Combining the second-gear speed matcher with sliding first gear felt reliant on labels and the only offered option; their interaction wasn't explained by the result.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes, I'd try another chapter to see another mechanism explained, although several intermediate fittings here were hard to understand until the final explanation.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

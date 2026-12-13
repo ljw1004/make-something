@@ -1,0 +1,54 @@
+# Fitted dimensions. The shared belt lies in a plane normal to the crank.
+units("mm")
+
+def dark_steel(part) = part | smooth(34)
+  | mat("dark pulley steel",color=(0.25,0.30,0.29),metallic=0.71,roughness=0.45)
+def hub_steel(part) = part | smooth(34)
+  | mat("machined fan hub",color=(0.51,0.52,0.49),metallic=0.76,roughness=0.41)
+
+def pulley(r,bore) = revolve([(bore,-9),(r-1.6,-9),(r,-7.4),(r,-5.2),
+  (r-5.1,-2.2),(r-5.1,2.2),(r,5.2),(r,7.4),(r-1.6,9),(bore,9),
+  (bore,-9)],segs=96)
+
+fan_pulley = dark_steel(pulley(41.1125,5.7)) | rot(0,90,0) | move(285,20,-48)
+crank_pulley = dark_steel(pulley(54,14.05)) | rot(0,90,0) | move(285,0,-251)
+
+# The two straight runs touch both pitch circles tangentially.
+def in_second_arc(i) = (1+(i-29.5)/abs(i-29.5))/2
+def belt_theta(i,a,b,s) = (1-s)*(b+(a+2*pi-b)*i/29)+s*(a+(b-a)*(i-30)/29)
+def belt_polar(s,theta,r0,r1,x1,y1) = (s*x1+(r0+(r1-r0)*s)*cos(theta),s*y1+(r0+(r1-r0)*s)*sin(theta))
+def belt_point(i,a,b,r0,r1,x1,y1,s) = belt_polar(s,belt_theta(i,a,b,s),r0,r1,x1,y1)
+def belt_outline(a,b,r0,r1,x1,y1) = [belt_point(i,a,b,r0,r1,x1,y1,in_second_arc(i)) for i in range(60)]
+def belt(r0,r1,x1,y1,a,b) = extrude2d(belt_outline(a,b,r0,r1,x1,y1),-2.7,2.7,holes=[belt_outline(a,b,r0-3.7,r1-3.7,x1,y1)])
+  | mat("rubber drive belt",color=(0.093,0.102,0.091),metallic=0.03,roughness=0.78)
+drive_belt = belt(53.4,40.5125,-203,20,1.536,4.551)
+  | rot(0,90,0) | move(285,0,-251)
+hanging_belt = belt(27,40.5125,-227,0,1.511,4.772)
+  | rot(0,90,0) | move(285,20,-275)
+
+_fan_blade = sheet([
+  [(18,-9,-1),(18,11,4)],
+  [(35,-13,-2.5),(38,17,8)],
+  [(70,-20,-5),(74,18,10)],
+  [(104,-15,-6),(108,21,10)],
+  [(116,-2,-4),(115,12,6)]
+],t=3.3)
+_fan = cyl(29,4,segs=96,z0=-2)
+  | add(_fan_blade)
+  | add(_fan_blade | rot(0,0,120))
+  | add(_fan_blade | rot(0,0,240))
+  | cut(cyl(10.8,9,segs=64,z0=-4))
+fan = _fan | rot(0,90,0) | move(319,20,-48)
+  | smooth(32)
+  | mat("fan ochre enamel",color=(0.67,0.47,0.13),metallic=0.45,roughness=0.53)
+
+fan_hub = hub_steel(revolve([(0,-9),(8,-9),(8,-4),(12,-3),(12,6),
+  (22,6),(22,12),(19.5,14),(0,14)],segs=80)
+  | add(cyl(3.2,4,segs=6,z0=12,at=(14,0,0)))
+  | add(cyl(3.2,4,segs=6,z0=12,at=(-14,0,0)))
+  | add(cyl(3.2,4,segs=6,z0=12,at=(0,14,0)))
+  | add(cyl(3.2,4,segs=6,z0=12,at=(0,-14,0))))
+  | rot(0,90,0) | move(313,20,-48)
+
+fan_spacer = hub_steel(pipe(11.1,5.55,26,segs=64,z0=0)
+  | rot(0,90,0) | move(289,20,-48))

@@ -1,0 +1,50 @@
+# Local cable coordinates are relative to the rear axle centre.
+def grip_stock(p) = rubber(p)
+def wire(p) = metal(p | smooth(28))
+def handgrip() = cyl(21,123,segs=64,axis=x,at=(211,0,36))
+  | cut(cyl(14,130,segs=52,axis=x,at=(211,0,36)))
+hand_lever = metal((extrude2d([(-40,-37),(-31,16),(-12,31),(148,46),
+  (163,50),(164,21),(85,16),(21,12),(19,-38),(-5,-48)],-13,13)
+  | rot(90,0,0)) | cut(cyl(12,40,segs=56,axis=y))
+  | cut(box(129,21,18,at=(82,10,27))))
+lever_grip = grip_stock(handgrip() | cut(box(145,30,40,at=(212,17,49))))
+lever_pin = metal(cyl(12,40,segs=48,axis=y) | add(cyl(16,5,segs=48,axis=y,at=(0,-21,0))))
+rod = metal(tube([(267,0,36),(159,0,36),(116,0,30),(42,0,18),(-18,0,-12)],r=3.8))
+release_button = metal(cyl(13,15,segs=58,axis=x,at=(278,0,36)) | bevel(all,2,segs=2))
+pawl = brass((extrude2d([(-15,1),(5,2),(11,-9),(8,-22),
+  (-1,-32),(-9,-21),(-15,-10)],-4,4) | rot(90,0,0))
+ | cut(cyl(3.7,11,segs=34,axis=y)))
+ratchet = iron(extrude2d([(-31.747, -48.54),(-25.843, -43.387),(-23.998, -44.434),(-25.395, -52.145),(-20.186, -46.29),(-18.224, -47.097),
+  (-18.641, -54.923),(-14.208, -48.46),(-12.161, -49.014),(-11.591, -56.83),(-8.006, -49.861),(-5.905, -50.154),
+  (-4.358, -57.836),(-1.676, -50.472),(0.444, -50.498),(2.945, -57.925),(4.679, -50.283),(6.787, -50.042),
+  (10.201, -57.096),(10.961, -49.296),(13.021, -48.792),(17.295, -55.361),(17.069, -47.528),(19.05, -46.769),
+  (24.115, -52.749),(22.907, -45.006),(24.776, -44.004),(30.553, -49.3),(28.381, -41.771),(30.11, -40.542),
+  (36.506, -45.07),(33.405, -37.873),(34.966, -36.437),(41.88, -40.125),(17, 7),(-31, 7),
+  (-36, -32)],-9,9) | rot(90,0,0)
+  | cut(cyl(12.2,26,segs=48,axis=y)))
+ratchet_foot = iron(box(126,44,9,at=(11,0,-60)) | bevel(all,3,segs=2)
+  | cut(cyl(4.8,16,segs=36,at=(-42,0,-60)))
+  | cut(cyl(4.8,16,segs=36,at=(62,0,-60))))
+
+balance_foot = iron(box(45,41,11,at=(0,0,-7)) | bevel(all,3,segs=2)
+  | add(cyl(9,24,segs=48)))
+# The axle bracket carries the balance pivot below the pinion flange.
+# This piece travels with the axle, not with the moving lever.
+balance_mount = iron(balance_foot
+  | add(tube([(0,0,-7),(-25,0,-7),(-66,0,51),(-70,0,77)],r=10)))
+balance_arm = brass(extrude2d([(-17,-53),(-3,-57),(9,-51),(19,31),
+  (14,48),(-5,54),(-15,45),(-18,16)],-5,5)
+  | cut(cyl(6.5,17,segs=48)) | cut(cyl(5,17,segs=42,at=(0,47,0)))
+  | cut(cyl(5,17,segs=42,at=(-6,-48,0))))
+balance_fork = metal(extrude2d([(-11,-47),(11,-47),(13,-9),(9,12),
+  (-9,12),(-14,-8)],-10,-5)
+  | cut(cyl(6.4,20,segs=50)) | cut(cyl(5,20,segs=40,at=(0,-39,0))))
+
+main_casing = rubber(tube([(871,-161,94),(790,-161,82),(652,-101,55),(536,-79,41),
+  (336,-79,23),(223,-112,-23),(137,-169,-75),(55,-183,-92)],r=6.1))
+casing_end = metal(cyl(10,24,segs=50,axis=x) | cut(cyl(4.1,30,segs=44,axis=x)))
+lever_end = brass(cyl(8,18,segs=54,axis=y) | cut(cyl(3.5,21,segs=48,axis=y)))
+cable_clevis = brass(box(26,13,12) | bevel(all,2,segs=2)
+ | cut(cyl(4.3,19,segs=40)))
+
+cable_at_lever = metal(tube([(871,-161,94),(879,-161,100)],r=3.1))

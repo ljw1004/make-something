@@ -1,0 +1,150 @@
+[
+  {
+    "step": 1,
+    "reason": "The oil gauge tube and needle link look like the first connection needed for the oil reading.",
+    "choice": 1,
+    "expectation": "I expect the link to attach the oil tube to the needle; how pressure moves it is not yet clear.",
+    "alternatives": [
+      {
+        "choice": 4,
+        "reason": "This also directly addresses a goal, but I chose to start with the oil needle."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil tube’s free tip is linked to the pointer, though how pressure moves it remains unclear.",
+    "reaction": "The hinged connection makes the layout easier to picture.",
+    "step": 2,
+    "reason": "The temperature bulb and fine tube directly address the other goal.",
+    "choice": 3,
+    "expectation": "I expect the tube to connect to the bulb and carry its temperature reading, though I don't yet know how.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bulb now has its fine tube, completing that goal, but the sensing mechanism remains unclear.",
+    "reaction": "The coiled connection is easy to picture.",
+    "step": 3,
+    "reason": "The temperature tube needs its own needle link, like the oil tube.",
+    "choice": 1,
+    "expectation": "I expect the curved temperature tube to connect to a pointer; I don't yet know how temperature moves it.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The oil hose and pipe also seem useful, but I want to finish the temperature needle connection first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The temperature tube now connects to a needle, like the oil tube, but its operation is still unclear.",
+    "reaction": "The matching hinged links make the two layouts easier to compare.",
+    "step": 4,
+    "reason": "Connecting the bulb to the temperature tube should complete the path to its needle.",
+    "choice": 2,
+    "expectation": "I expect the fine tube to join the curved tube, though I don't yet know how the bulb makes the needle move.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The oil hose and pipe also need joining, but I want to follow the temperature connection first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bulb is now connected to the temperature needle through the fine line and curved tube, but how it moves the needle is still unclear.",
+    "reaction": "The complete connection is easier to picture.",
+    "step": 5,
+    "reason": "Joining the oil hose and pipe is the only offered combination and should help connect the oil line.",
+    "choice": 1,
+    "expectation": "I expect a continuous oil line made from the hose and pipe; how it connects to the gauge remains to be seen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hose and metal pipe now form a continuous oil line.",
+    "reaction": "The coupling makes the connection clear.",
+    "step": 6,
+    "reason": "This is the only offered combination and should connect the oil line to its needle.",
+    "choice": 1,
+    "expectation": "I expect the oil line to attach to the curved gauge tube; how oil pressure moves the needle remains unclear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil line is connected to its needle, and the next goal is to put both readings behind one glass.",
+    "reaction": "The connection is clear, though how pressure moves the needle remains unclear.",
+    "step": 7,
+    "reason": "Putting the oil-fed needle in the case is the only offered combination and advances the new goal.",
+    "choice": 1,
+    "expectation": "I expect the oil needle and its curved tube to fit inside the case, leaving room for the temperature reading.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil needle and curved tube are in the case, with the pipe emerging from the back.",
+    "reaction": "The layout is easy to picture.",
+    "step": 8,
+    "reason": "The only offered combination adds the temperature reading to the same case.",
+    "choice": 1,
+    "expectation": "I expect the bulb-linked needle and its curved tube to fit beside the oil mechanism, with the fine tube leading out.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both curved tubes are now in the case, with their separate connections leading out.",
+    "reaction": "The shared case makes the two readings easier to picture, though their sensing mechanisms remain unclear.",
+    "step": 9,
+    "reason": "The only offered combination adds the dial face and glass to the two needles.",
+    "choice": 1,
+    "expectation": "I expect a finished two-needle dial with separate oil and temperature scales behind the lens.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The finished gauge explains that pressure straightens the oil tube and that pressure from the warm bulb moves the other tube, each moving its own pointer. I still don't know how warming the bulb produces pressure.",
+    "reaction": "The final explanation made the two similar mechanisms click, though it left one question open.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Finishing the dial was most worthwhile: the final explanation connected the curved tubes and links to the two readings. I can now predict that oil pressure will straighten its tube and move its pointer.",
+        "steps": [
+          1,
+          6,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Joining the oil hose to the pipe felt like routine assembly; it showed the coupling but added little about how the gauge works.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I hadn't understood how either needle moved until the finished gauge explained that pressure acts on the curved tubes. The temperature bulb's pressure source remains unexplained.",
+        "steps": [
+          4,
+          9
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, but several later choices were the only offered combinations, so I followed the menu rather than figuring out compatibility.",
+        "steps": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "continue": {
+        "text": "Yes. The final explanation made an initially obscure mechanism understandable, and I would be curious to see another everyday car part explained that way.",
+        "steps": [
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

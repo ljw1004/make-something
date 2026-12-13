@@ -1,0 +1,186 @@
+[
+  {
+    "step": 1,
+    "reason": "The rocker arm has a hole across its middle, and the shaft looks like a plausible pivot for it.",
+    "choice": {
+      "combine": "Rocker arm",
+      "with": "Rocker shaft on stands"
+    },
+    "expectation": "The arm will fit onto the shaft and be able to tip like a seesaw.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft supports the arms as pivots, completing the rocker goal. The remaining goal is to give the valves springs.",
+    "reaction": "The tilting arms confirm the seesaw idea clearly.",
+    "step": 2,
+    "reason": "The wide spring's empty centre suggests the narrow spring can fit inside it, though I'm guessing about the assembly order.",
+    "choice": {
+      "combine": "Narrow valve spring",
+      "with": "Wide valve spring"
+    },
+    "expectation": "The two springs will nest together for a valve.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Narrow valve spring",
+          "with": "Inlet valve"
+        },
+        "reason": "A spring might instead fit directly onto a valve first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs nest together, with a cap and tapered halves apparently included for fitting them.",
+    "reaction": "The nested coils match the picture I expected; the small extra pieces are not yet explained.",
+    "step": 3,
+    "reason": "The paired springs appear intended to fit around a valve stem, so I will try the inlet valve first.",
+    "choice": {
+      "combine": "Paired valve springs",
+      "with": "Inlet valve"
+    },
+    "expectation": "The spring pair will fit onto the inlet valve to help close it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The paired springs have no available operation yet, so the valves may need to be fitted first.",
+    "reaction": "The failed attempt leaves the fitting order unclear.",
+    "step": 4,
+    "reason": "The cylinder head has openings for the valves, so fitting the inlet valve there is a plausible next step.",
+    "choice": {
+      "combine": "Inlet valve",
+      "with": "Bare cylinder head"
+    },
+    "expectation": "The inlet valve will fit into an opening in the cylinder head.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet valves fit into the head first, leaving their stems exposed; the springs may become usable after the other valves are installed.",
+    "reaction": "The picture makes the placement clearer, though the spring fitting order remains uncertain.",
+    "step": 5,
+    "reason": "The exhaust valves should fit the remaining openings in the head.",
+    "choice": {
+      "combine": "Exhaust valve",
+      "with": "Inlet valves in place"
+    },
+    "expectation": "The exhaust valves will occupy the remaining openings, with their stems projecting above the head.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both kinds of valve are now in the head, with their stems exposed for the springs.",
+    "reaction": "The paired broad and small discs make their arrangement clearer.",
+    "step": 6,
+    "reason": "With all the valves in place, the paired springs may now fit over their exposed stems.",
+    "choice": {
+      "combine": "Paired valve springs",
+      "with": "All eight valves in place"
+    },
+    "expectation": "The springs will be fitted to the valve stems to help close the valves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs fit after both valve types are installed, and their expansion lifts the valves shut. The new goal is to open one with a rising rod.",
+    "reaction": "The cutaway clearly explains how the springs close the valves.",
+    "step": 7,
+    "reason": "The rocker can tip like a seesaw, so a rising pushrod may lift one end and press a valve down with the other.",
+    "choice": {
+      "combine": "Pushrod",
+      "with": "Rockers on their shaft"
+    },
+    "expectation": "The pushrod will connect to the rocker so its upward motion can tip the arm.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rockers on their shaft",
+          "with": "Springs on all the valves"
+        },
+        "reason": "The rocker assembly may need to be mounted over the valves first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pushrod first fits into the cam follower, forming an upright assembly; its connection to the rocker remains to be made.",
+    "reaction": "The automatic pairing clarified an assembly step I had not anticipated, though the follower's role is still unclear.",
+    "step": 8,
+    "reason": "The rockers likely need to sit over the valves before the rising rod can operate one.",
+    "choice": {
+      "combine": "Rockers on their shaft",
+      "with": "Springs on all the valves"
+    },
+    "expectation": "The rocker assembly will mount above the valves, positioning its toes to press them down.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Pushrod in its follower",
+          "with": "Rockers on their shaft"
+        },
+        "reason": "The rod assembly might attach to the rockers before they are mounted."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rockers are now positioned above the valve stems, ready for the rod assembly to operate them.",
+    "reaction": "The picture confirms how the rocker toes line up with the valves.",
+    "step": 9,
+    "reason": "The remaining rod assembly should connect to the mounted rockers to open a valve.",
+    "choice": {
+      "combine": "Pushrod in its follower",
+      "with": "Rockers above the valves"
+    },
+    "expectation": "The rising pushrod will tip a rocker and press a valve down.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed assembly shows that a rising pushrod tips the rocker, pushing the valve down; the spring then closes it.",
+    "reaction": "The seesaw motion makes the reversal of direction satisfying and easy to picture.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the pushrod to the mounted rockers made the whole mechanism understandable: lifting one side presses the valve down, and the spring closes it again.",
+        "steps": [
+          6,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying to attach the paired springs directly to the inlet valve was confusing: the failure did not explain that both valve types needed to be fitted first.",
+        "steps": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The pushrod first had to fit into a cam follower. The picture showed the fit, but I still don't know what the follower does.",
+        "steps": [
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The requirement to install both kinds of valve before fitting the springs felt like an unexplained assembly-order rule.",
+        "steps": [
+          3,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see what moves the follower and how it fits into the larger engine, especially after the clear seesaw explanation.",
+        "steps": [
+          7,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

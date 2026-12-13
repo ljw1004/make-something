@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "I'll start building the sill, the beam the introduction identifies as supporting the open body.",
+    "choice": 1,
+    "expectation": "The partition should attach to the inner wall, forming part of the beam; I don't yet know how it closes.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The tunnel appears to bridge the floor gap, but I want to tackle the sill first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The partition and inner wall now form part of the sill, with a space between them still visible.",
+    "reaction": "The end view makes the unfinished shape clearer.",
+    "step": 2,
+    "reason": "Continue building the sill by adding its lower rail.",
+    "choice": 1,
+    "expectation": "The rail will join the partition and wall, perhaps forming a base for the beam; it may still need the outer panel to close it.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The tunnel could bridge the floor gap, but I want to finish the sill first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower rail forms the bottom edge, but the sill remains open on one side.",
+    "reaction": "The open side makes the next fitting clear.",
+    "step": 3,
+    "reason": "Add the outer panel to close the sill beam.",
+    "choice": 1,
+    "expectation": "The panel should cover the open side and complete the beam, though I'm not yet sure how its internal partition contributes to stiffness.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer panel closes the hollow sill, with the partition dividing its interior; the next goal is to join the front and rear to the floor.",
+    "reaction": "The cutaway clarifies the beam's shape, though not exactly how the partition stiffens it.",
+    "step": 4,
+    "reason": "The tunnel appears to fit the gap between the floor panels, addressing the remaining floor goal.",
+    "choice": 1,
+    "expectation": "The tunnel will bridge the central gap and join the floor panels; I don't yet know how the front and rear sections attach.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cockpit wall and front rails could prepare the front section, but I want to complete the floor first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tunnel bridges the floor gap, and its tall fold makes the floor harder to bend.",
+    "reaction": "The comparison with a flat sheet makes the tunnel's structural role clear.",
+    "step": 5,
+    "reason": "Join the closed sill beam to the floor to build the body structure.",
+    "choice": 1,
+    "expectation": "The sill should attach along the floor's edge; I expect it to help stiffen the body, though its exact attachment isn't shown yet.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The front section also needs assembly, but I want to connect the floor and sill first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The floor now has a closed sill beam along each outer edge, parallel to the tunnel.",
+    "reaction": "Seeing both beams in place makes the floor structure easier to picture.",
+    "step": 6,
+    "reason": "Attach the rear body section to the floor to advance the goal of joining the front and rear.",
+    "choice": 2,
+    "expectation": "The rear section should connect at the back of the floor, though I don't know exactly where the joints will be.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "I could assemble the front section first, but the rear can join the floor now."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sill beams now meet the rear body beneath the wheel tubs, leaving their front ends exposed.",
+    "reaction": "The exposed ends make the remaining front connection easy to picture.",
+    "step": 7,
+    "reason": "Assemble the front section; it is the only offered combination and should prepare it to join the floor.",
+    "choice": 1,
+    "expectation": "The cockpit wall will attach to the front rails and arches, forming a front section that can later meet the floor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front wall, rails and arches now form an engine bay ready to meet the floor and rear body.",
+    "reaction": "The description makes the space for the engine easy to picture.",
+    "step": 8,
+    "reason": "Join the front section to the floor and rear; this is the only offered combination and addresses the remaining goal.",
+    "choice": 1,
+    "expectation": "The front wall and rails should connect to the floor and sill beams, completing the main body structure.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed shell shows the hollow sill joining front and rear across the door opening, explaining its role in supporting the middle.",
+    "reaction": "Tracing the beam through the cutaway made the final connection satisfying.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Adding the tunnel was most useful: the comparison with a flat sheet explains why a tall fold makes the floor harder to bend.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Adding the lower sill rail was mainly an intermediate fitting; its picture showed where it went but little about its separate purpose.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The tunnel is not just a cover over a gap: its raised shape also stiffens the floor.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The partition's exact contribution to stiffness remained unexplained, so I followed the offered fitting and its label rather than predicting its structural role.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. The floor-fold explanation and the final sill cutaway made me curious how other body shapes support the car, although some individual fittings were less informative.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

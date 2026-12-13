@@ -1,0 +1,144 @@
+[
+  {
+    "step": 1,
+    "reason": "I’ll start closing the sill beam, as the introduction identifies it as important to supporting the open body.",
+    "choice": 1,
+    "expectation": "The partition should fit against the inner sill wall; I’m unsure how the pieces form a stiff beam yet.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The tunnel also addresses a listed goal, but I want to follow the sill first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The partition and inner wall leave a space between them; I’ll continue assembling the sill to see how it closes.",
+    "reaction": "The end view helps me picture the gap, though its structural role is not clear yet.",
+    "step": 2,
+    "reason": "The lower rail looks like the next piece of the sill beam.",
+    "choice": 1,
+    "expectation": "I expect the rail to join the wall and partition, perhaps forming part of an enclosed section.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The floor and tunnel address the other goal, but I want to finish the sill first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rail forms the lower edge, but the beam is still open at the side, so the outer panel looks like the next piece.",
+    "reaction": "The open side makes the remaining assembly easy to picture.",
+    "step": 3,
+    "reason": "Fit the outer panel to close the sill beam, as the goal asks.",
+    "choice": 1,
+    "expectation": "I expect the panel to cover the open side and complete an enclosed beam; I’m not yet sure how much the game will explain its strength.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The tunnel and floor address the other goal, but I want to finish the sill first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer panel closes the hollow sill, with the partition dividing its interior. I’ll move on to the floor.",
+    "reaction": "The cutaway makes the enclosed shape clear, though its strength is still unexplained.",
+    "step": 4,
+    "reason": "This is the only offered combination and addresses the remaining floor goal.",
+    "choice": 1,
+    "expectation": "I expect the tunnel to bridge the gap between the floor panels.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tunnel bridges the floor gap as expected; the sill can now join the floor.",
+    "reaction": "The raised bridge is easy to picture.",
+    "step": 5,
+    "reason": "This is the only offered combination and should bring the sill and floor together.",
+    "choice": 1,
+    "expectation": "I expect the closed sill beam to attach along the edge of the floor; I’m unsure whether both sides will be fitted at once.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both sill beams are now fitted along the floor edges, ready for the front and rear sections.",
+    "reaction": "The parallel beams and tunnel make the floor structure easier to picture, though their contribution to stiffness remains unexplained.",
+    "step": 6,
+    "reason": "The front cockpit wall is the only offered combination and should advance the goal of joining the body sections.",
+    "choice": 1,
+    "expectation": "I expect the wall to attach across the front of the floor, though I’m unsure how it connects to the sill beams.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front wall now spans the floor at the wide end of the tunnel; the front rails and arches can be added next.",
+    "reaction": "Its position is clear, though the connection to the sills is not shown.",
+    "step": 7,
+    "reason": "This is the only offered combination and advances the goal of joining the front to the floor.",
+    "choice": 1,
+    "expectation": "I expect the rails and arches to attach ahead of the cockpit wall, though I’m unsure exactly where they connect.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front rails and arches extend ahead of the cockpit wall, leaving the rear section to join.",
+    "reaction": "The open engine bay is easy to picture, though the rail connections are still unclear.",
+    "step": 8,
+    "reason": "This is the only offered combination and should complete the front-to-rear body assembly.",
+    "choice": 1,
+    "expectation": "I expect the rear section to attach behind the floor, though I’m unsure how its joints are reinforced.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rear section joins the sill beams, completing the shell. The final explanation identifies the hidden partition and outer skin as parts of a deep, stiff beam, though it does not explain exactly why the shape resists sagging.",
+    "reaction": "The cutaway and final explanation brought the sill assembly together, but I wanted a clearer explanation of its strength.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the sill was most worthwhile: the cutaway showed the partition inside the hollow section, and the ending connected that assembly to supporting the open body.",
+        "steps": [
+          1,
+          2,
+          3,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Adding the front wall and rails felt less informative: their positions were clear, but their connections to the sills remained unclear.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "One sill assembly became beams on both sides of the floor; the final result also showed the rear joining their far ends.",
+        "steps": [
+          5,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "No action seemed purposeless, but several later steps were the only offered combination, so I followed the menu rather than independently working out the connections.",
+        "steps": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "continue": {
+        "text": "I would probably continue to see how the body and mechanical assemblies come together, although I would want more explanation of why the structures work.",
+        "steps": [
+          3,
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,175 @@
+[
+  {
+    "step": 1,
+    "reason": "The tubes and fins are the two visible parts of the heat exchanger, so joining them is a reasonable first step.",
+    "choice": {
+      "combine": "Coolant tubes",
+      "with": "Corrugated fins"
+    },
+    "expectation": "The fins will fit around or between the tubes to form the radiator core.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Pump impeller",
+          "with": "Water pump casting"
+        },
+        "reason": "These also appear to be matching parts, but I will start with the heat exchanger."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tubes and fins formed a radiator core; the header tanks look like the next parts needed for the heat exchanger.",
+    "reaction": "That matched my expectation.",
+    "step": 2,
+    "reason": "The chapter describes a path from tank to tank, so the header tanks likely attach to the core.",
+    "choice": {
+      "combine": "Header tanks",
+      "with": "Finned radiator core"
+    },
+    "expectation": "The tanks will fit onto the core to complete the radiator.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tanks completed the heat exchanger, and the new goal is to close the cooling circuit.",
+    "reaction": "The result matched the tank-to-tank description.",
+    "step": 3,
+    "reason": "The impeller and pump casting look like matching parts needed to move coolant through the circuit.",
+    "choice": {
+      "combine": "Pump impeller",
+      "with": "Water pump casting"
+    },
+    "expectation": "The impeller will fit inside the casting to make a water pump.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The impeller and casting made a water pump, as expected.",
+    "reaction": "The matching parts were straightforward to identify.",
+    "step": 4,
+    "reason": "The fan and pulley seem likely to attach to the water pump as part of the belt drive.",
+    "choice": {
+      "combine": "Fan and pulley",
+      "with": "Water pump"
+    },
+    "expectation": "The fan and pulley will attach to the pump.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pulley attached to the water pump, completing the belt-drive goal even though the fan belt remains separate.",
+    "reaction": "I was surprised the goal completed before the belt was fitted.",
+    "step": 5,
+    "reason": "The fan belt likely connects the fan and pump assembly to the engine so it can be driven.",
+    "choice": {
+      "combine": "Fan and water pump",
+      "with": "Lubricated engine"
+    },
+    "expectation": "The fan and pump will attach to the engine, ready for the belt.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Fan belt",
+          "with": "Fan and water pump"
+        },
+        "reason": "The belt might fit the assembly before it attaches to the engine."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump assembly attached to the engine; the belt and radiator still need to be fitted.",
+    "reaction": "That matched my expectation.",
+    "step": 6,
+    "reason": "The fan belt should connect the engine to the fan and pump pulley.",
+    "choice": {
+      "combine": "Fan belt",
+      "with": "Engine with coolant pump"
+    },
+    "expectation": "The belt will fit onto the engine and pulley assembly.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Cross-finned radiator",
+          "with": "Engine with coolant pump"
+        },
+        "reason": "The radiator also needs to join the cooling circuit."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The belt fitted to the engine assembly, producing a belt-driven cooling pump.",
+    "reaction": "That matched my expectation.",
+    "step": 7,
+    "reason": "The thermostat and hoses should help close the cooling circuit, but I am unsure whether they attach to the radiator or engine first.",
+    "choice": {
+      "inspect": "Thermostat and formed hoses"
+    },
+    "expectation": "The compatibility list should show where the thermostat and hoses can be fitted next.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Cross-finned radiator",
+          "with": "Belt-driven cooling pump"
+        },
+        "reason": "The radiator and pump also need to be connected, but their fitting order is unclear."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inspection showed the hoses fit the radiator and automatically joined them, leaving the radiator circuit ready to connect to the pump assembly.",
+    "reaction": "The automatic combination resolved the fitting order I was unsure about.",
+    "step": 8,
+    "reason": "The radiator circuit and belt-driven pump are the remaining parts of the cooling system and should connect.",
+    "choice": {
+      "combine": "Thermostatic radiator circuit",
+      "with": "Belt-driven cooling pump"
+    },
+    "expectation": "The radiator circuit will connect to the engine and pump, closing the cooling circuit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The radiator circuit joined the pump assembly, completing the cooling circuit. The explanation clarified how the tubes, fins, pump and fan work together.",
+    "reaction": "The final explanation made the assembled parts more meaningful.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the cooling circuit was most worthwhile: the explanation connected hot coolant in tubes, heat transfer through fins, and the belt-driven movement of water and air.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Attaching the fan and pulley was straightforward, but completing the belt-drive goal before fitting the belt was confusing.",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the belt-drive goal completed before the belt was installed.",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The order for fitting the thermostat and hoses was not clear to me; I relied on inspection rather than understanding why they joined the radiator first. The thermostat's own role remained unexplained.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would choose to continue: the final explanation helped me predict how the cooling parts work together, and I would be curious to see other systems explained similarly.",
+        "steps": [
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "step": 1,
+    "reason": "The two dots on each gear look like matching marks for lining up the teeth.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Exhaust cam wheel"
+    },
+    "expectation": "The gears will mesh with the double dots together.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Crank gear",
+          "with": "Engine"
+        },
+        "reason": "The gear might need mounting on the crank first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crank gear had to go on the engine first. The dots now point at a place to mount the next wheel.",
+    "reaction": "I was surprised the game fitted the gear for me after the miss.",
+    "step": 2,
+    "reason": "The exhaust wheel has the matching pair of dots and the engine names it as missing.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine without exhaust cam"
+    },
+    "expectation": "The double dots should meet and leave the single dot free for the inlet wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The exhaust wheel connects the crank gear to the next wheel. I can use the single marks now.",
+    "reaction": "Satisfying to see both halves of the dot prediction confirmed.",
+    "step": 3,
+    "reason": "The inlet wheel has the single dot facing its counterpart on the exhaust wheel.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine without inlet cam"
+    },
+    "expectation": "The single dots should meet and both wheels should be in mesh.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Twice the teeth explains the half speed. I now picture one turn of the bumps per piston push.",
+    "reaction": "It clicked that the two turns from the opening history matter here.",
+    "step": 4,
+    "reason": "The flat feet look like they could ride over the rounded bumps on the wheels in the engine.",
+    "choice": {
+      "combine": "Pushrods",
+      "with": "Engine"
+    },
+    "expectation": "Each bump will lift a rod as it turns past.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bump converts rotation into an upward push. I expect the rocker arms above to pass that push to the valves.",
+    "reaction": "I liked finally seeing what the flat feet were for.",
+    "step": 5,
+    "reason": "Only the head and engine remain, and the head holds the levers that could press the valve stems.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine ready for its head"
+    },
+    "expectation": "The rods should tip the rocker arms to open the valves at different times.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can distinguish the two rises by the exhaust valve now. I still have to infer how the rods tip the rocker arms and when the inlet opens.",
+    "reaction": "The different rises made half speed feel useful. I missed seeing the levers move.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the inlet wheel gave me a reason for the opening speed claim. It takes two turns of the small gear to feed that many teeth past, so the cams can treat successive piston rises differently.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Attaching the head was the only move left. The cutaway skipped from a rising rod to an opening valve just where I wanted to see which end of the rocker goes down.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I expected the marks to match, but I had not realized the same piston movement could happen with different valves open or shut on successive turns.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The mounting order felt arbitrary at first because the loose gears already had matching dots. Seeing the shaft helped. I still cannot explain what would happen to valve timing if the dots were one tooth apart.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what gives the piston its push. I can follow the gears and bumps now, but I could not yet talk someone through all four strokes or say when the inlet opens.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

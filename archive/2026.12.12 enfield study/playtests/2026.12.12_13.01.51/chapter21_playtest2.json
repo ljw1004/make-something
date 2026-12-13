@@ -1,0 +1,119 @@
+[
+  {
+    "step": 1,
+    "reason": "Only option, and the long cover looks shaped for the chaincase.",
+    "choice": 1,
+    "expectation": "The first chain and rocker arms will be covered.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the clutch under the long cover now.",
+    "reaction": "The two cover shapes made sense.",
+    "step": 2,
+    "reason": "Only move. Mounting the gearbox should fix its distance from the wheel.",
+    "choice": 1,
+    "expectation": "The engine fills the frame with the gearbox near the rear wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gearbox sits behind the engine, ready for the chain.",
+    "reaction": "I recognised the fins but had to guess that single means one cylinder.",
+    "step": 3,
+    "reason": "Only move, and the rear hub has teeth for this chain.",
+    "choice": 1,
+    "expectation": "A loop connects the gearbox to the rear sprocket.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can trace the second chain from a small gear to the back wheel.",
+    "reaction": "Satisfying to finally reach the wheel.",
+    "step": 4,
+    "reason": "Only option. I assume the battery will supply ignition, but the goal says exhaust.",
+    "choice": 1,
+    "expectation": "Battery mounted with wires ready to connect.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the battery sits but have no wiring clues.",
+    "reaction": "A bit flat.",
+    "step": 5,
+    "reason": "I want to see whether the battery connects to the coil.",
+    "choice": 1,
+    "expectation": "The plug goes into the head and the coil gets battery power.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The inlet might help locate the exhaust, but I want to follow the electrical connection first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lead reaches the plug but I still cannot trace battery power to the coil.",
+    "reaction": "The empty space gave a clearer clue than the wire.",
+    "step": 6,
+    "reason": "Only move. The carburettor should feed air and petrol into the cylinder head.",
+    "choice": 1,
+    "expectation": "It fills the gap behind the cylinder at the inlet.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I picture intake at the back and exhaust at the front.",
+    "reaction": "Nice to see those opposite positions together.",
+    "step": 7,
+    "reason": "Only move and the head has an obvious opening for the pipe.",
+    "choice": 1,
+    "expectation": "The pipe curves down from the front and runs back to the silencer.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can trace the pipe from the head to beside the rear wheel.",
+    "reaction": "The sweep back made the bike easy to picture.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the rear chain let me trace power from the gearbox to the wheel and distinguish that chain from the covered one at the clutch.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The battery result gave only its location. Even after ignition I could not explain how the battery feeds the coil or what a loom is.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I had not pictured the exhaust starting at the front and doubling all the way back past the intake. I am still guessing that finned single means a one-cylinder engine.",
+        "steps": [
+          2,
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The exhaust goal appeared but the only move was the battery. I never saw why it had to go on first.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes, I want to see the engine start and turn that rear chain. I would like more chances to choose what to connect next. Only the ignition versus carburettor gave me that choice.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

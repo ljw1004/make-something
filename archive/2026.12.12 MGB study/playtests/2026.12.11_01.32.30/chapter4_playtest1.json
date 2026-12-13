@@ -1,0 +1,168 @@
+[
+  {
+    "step": 1,
+    "reason": "The lobed inner wheel and scalloped outer ring look as though they fit together to form the oil-carrying pockets.",
+    "choice": {
+      "combine": "Inner oil pump wheel",
+      "with": "Outer oil pump ring"
+    },
+    "expectation": "The wheel should fit inside the ring, leaving spaces between their shaped edges.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The nested wheels form crescent-shaped gaps that open and narrow, suggesting how oil can be carried.",
+    "reaction": "The changing gaps make the pump idea clearer.",
+    "step": 2,
+    "reason": "The nested wheels appear to fit the round recess in the pump housing.",
+    "choice": {
+      "combine": "Nested pump wheels",
+      "with": "Oil pump housing"
+    },
+    "expectation": "The wheels should sit in the housing over its curved openings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump housing connects the changing pockets to an inlet and outlet, explaining how they carry oil.",
+    "reaction": "The pocket's journey makes the pump's operation clearer.",
+    "step": 3,
+    "reason": "The valve spring and plunger look like matching parts for the excess-pressure outlet.",
+    "choice": {
+      "combine": "Oil valve spring",
+      "with": "Oil valve plunger"
+    },
+    "expectation": "The spring should fit against the plunger to make a pressure-controlled valve.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring and plunger form a pressure relief valve, completing the excess-pressure goal, though its outlet is not yet visible.",
+    "reaction": "The compressed spring makes the plunger's movement easy to picture.",
+    "step": 4,
+    "reason": "The screened pickup looks suited to drawing oil from the pan into the pump.",
+    "choice": {
+      "combine": "Oil pickup and screen",
+      "with": "Rotary oil pump"
+    },
+    "expectation": "The pickup pipe should attach to the pump so it can draw oil through the screen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pickup attaches to the pump, with its screened end hanging below it.",
+    "reaction": "Its position makes drawing oil from below easier to picture.",
+    "step": 5,
+    "reason": "The pump and pickup need to connect to the engine to bring oil to its bearings.",
+    "choice": {
+      "combine": "Oil pump with pickup",
+      "with": "Four-stroke engine"
+    },
+    "expectation": "The pump should attach to the engine with the pickup extending toward the oil pan.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump with pickup cannot currently be combined, so another part may need preparation first.",
+    "reaction": "I am unsure what must be fitted before the pump.",
+    "step": 6,
+    "reason": "The relief valve may need to be installed on the engine before the oil system can be assembled.",
+    "choice": {
+      "combine": "Oil pressure relief valve",
+      "with": "Four-stroke engine"
+    },
+    "expectation": "I am guessing the valve will fit into the engine's oil system.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Four-stroke engine"
+        },
+        "reason": "Checking the engine's available partners could reveal the required next fitting."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The relief valve fits into the engine block, where its plunger can uncover a side passage. The pump may now have a place to connect.",
+    "reaction": "The cutaway makes the valve's outlet clearer.",
+    "step": 7,
+    "reason": "The engine has changed since the pump failed to fit, so the pump may now attach.",
+    "choice": {
+      "combine": "Oil pump with pickup",
+      "with": "Oil valve in engine block"
+    },
+    "expectation": "The pump should attach to the block with its pickup extending toward the pan.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Installing the relief valve allowed the pump and pickup to attach beneath the engine.",
+    "reaction": "The screen's position below the crank makes its relationship to the pan clearer.",
+    "step": 8,
+    "reason": "The oil pan should enclose the pickup and hold oil beneath the engine.",
+    "choice": {
+      "combine": "Oil pan",
+      "with": "Oil pickup under engine"
+    },
+    "expectation": "The pan should fit underneath the engine around the screened pickup.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pan now holds oil around the pickup screen, below the crankshaft.",
+    "reaction": "The cutaway clarifies where the pump draws oil from.",
+    "step": 9,
+    "reason": "The filter and cooler are the remaining oil-system parts and appear ready to attach to the engine.",
+    "choice": {
+      "combine": "Oil filter and cooler",
+      "with": "Oil pan on engine"
+    },
+    "expectation": "The filter and cooler should connect to the engine's oil circuit, helping complete the route to the bearings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed circuit shows oil moving from the pan through the pickup and pump to the crankshaft bearings; the filter catches grit before it reaches them.",
+    "reaction": "Seeing the whole route come together was satisfying, though the cooler's role was not explained.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Building the nested pump wheels and putting them in the housing made it possible to explain how expanding and shrinking pockets carry oil from inlet to outlet.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed attempt to attach the pump was frustrating: it did not explain what had to happen first.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The off-centre wheels create pockets that grow and shrink as they travel, rather than simply pushing oil with a solid surface.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "Having to install the relief valve before attaching the pump felt like an unexplained assembly-order requirement; I guessed the next step.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another mechanism explained through similarly visible movements, though I would hope for clearer feedback about required assembly order.",
+        "steps": [
+          2,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,190 @@
+[
+  {
+    "step": 1,
+    "reason": "The slats and rim appear to form the grille that will hold the badge.",
+    "choice": {
+      "combine": "Grille slats",
+      "with": "Chrome grille rim"
+    },
+    "expectation": "The slats will fit inside the grille rim.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The slats are framed, leaving the middle ready for the badge.",
+    "reaction": "The result matches the expected assembly.",
+    "step": 2,
+    "reason": "The badge and bar should attach to the framed grille to complete the first goal.",
+    "choice": {
+      "combine": "MG badge and bar",
+      "with": "Framed grille"
+    },
+    "expectation": "The MG badge will sit across the middle of the grille.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The badge completes the grille, and the body-finishing goal is now visible.",
+    "reaction": "The badge went where expected.",
+    "step": 3,
+    "reason": "The bonnet pin and catch belong under the hinged bonnet, matching the remaining initial goal.",
+    "choice": {
+      "combine": "Bonnet pin and catch",
+      "with": "Hinged bonnet"
+    },
+    "expectation": "The pin and catch will be fitted to the bonnet.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bonnet now has its pin and safety catch, completing that goal.",
+    "reaction": "The fittings went where expected.",
+    "step": 4,
+    "reason": "The grille should fit the opening between the front wings described in the introduction.",
+    "choice": {
+      "combine": "MG grille",
+      "with": "Front wings and crosspiece"
+    },
+    "expectation": "The grille will fill the front opening while leaving gaps for air.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The grille has no available operation yet, so the front body may need assembly first.",
+    "reaction": "I was surprised the obvious grille opening was not ready.",
+    "step": 5,
+    "reason": "The front wings appear to belong on the body before the grille can be fitted.",
+    "choice": {
+      "combine": "Front wings and crosspiece",
+      "with": "Seats with belts"
+    },
+    "expectation": "The wings and front crosspiece will attach to the body.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Front wings and crosspiece"
+        },
+        "reason": "I could check its available partners instead of guessing."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wings needed the bonnet first; the resulting nose panels show how the safety hook keeps the bonnet from opening fully after release.",
+    "reaction": "The two-stage catch is clearer now, though my attempted pairing was wrong.",
+    "step": 6,
+    "reason": "The assembled nose panels should now fit the body with seats.",
+    "choice": {
+      "combine": "Nose panels",
+      "with": "Seats with belts"
+    },
+    "expectation": "The nose panels will attach to the front of the body.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The grille fits once the bonnet and wings form the nose; the body is not its next partner yet.",
+    "reaction": "The assembly order was surprising, but the grille is now in the opening.",
+    "step": 7,
+    "reason": "The completed nose appears ready to attach to the body with seats.",
+    "choice": {
+      "combine": "Nose with MG grille",
+      "with": "Seats with belts"
+    },
+    "expectation": "The nose will attach to the front of the body.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed nose still has no available operation, so another body piece likely needs fitting first.",
+    "reaction": "The required assembly order remains unclear.",
+    "step": 8,
+    "reason": "The boot lid is an obvious remaining body part; inspecting it should reveal where it fits without another blind pairing.",
+    "choice": {
+      "inspect": "Hinged boot lid"
+    },
+    "expectation": "The inspection will identify an available partner for the boot lid.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Hinged boot lid",
+          "with": "Seats with belts"
+        },
+        "reason": "The lid plausibly fits the body, but its current assembly order is uncertain."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The boot lid fitted the body automatically, leaving it ready for further assembly.",
+    "reaction": "The inspection resolved the unclear order.",
+    "step": 9,
+    "reason": "With the boot lid fitted, the completed nose may now attach to the body.",
+    "choice": {
+      "combine": "Nose with MG grille",
+      "with": "Body with boot lid"
+    },
+    "expectation": "The nose will attach to the front of the body.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The nose attaches once the boot lid is in place, leaving the bumpers and plates to finish the body.",
+    "reaction": "The assembly order is clearer now.",
+    "step": 10,
+    "reason": "The remaining bumpers and number plates match the body-finishing goal.",
+    "choice": {
+      "combine": "Bumpers and number plates",
+      "with": "Body with front panels"
+    },
+    "expectation": "The bumpers and plates will attach to the front and rear of the body.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bumpers and plates finished the body and completed the chapter. The slat gaps also leave a visible path for air.",
+    "reaction": "The finished grille ties the badge and radiator opening together nicely.",
+    "step": 11,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the bonnet to the wings showed why the safety catch matters: after the pin releases, the hook still holds until it is unhooked.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying to attach the nose to the body repeatedly was frustrating because the required order was not clear from the pieces.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The grille could not be fitted until the bonnet and wings were combined, and the boot lid had to be fitted before the nose could join the body.",
+        "steps": [
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      "arbitrary": {
+        "text": "The need to fit the rear boot lid before attaching the front nose felt arbitrary; the results showed the order but did not explain why it mattered.",
+        "steps": [
+          7,
+          8,
+          9
+        ]
+      },
+      "continue": {
+        "text": "I would be curious to continue for more mechanisms like the two-stage bonnet catch, though the unexplained assembly order made this chapter less satisfying.",
+        "steps": [
+          5,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

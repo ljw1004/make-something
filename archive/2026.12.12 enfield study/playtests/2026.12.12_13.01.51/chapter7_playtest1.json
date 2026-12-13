@@ -1,0 +1,102 @@
+[
+  {
+    "step": 1,
+    "choice": 1,
+    "reason": "The hollow winding should fit over the core. I want to see how the coil raises voltage.",
+    "expectation": "The red winding will go over the fine one.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cap looks like an easy fit but the coil interests me more."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fine wire is in place for the outer sleeve.",
+    "reaction": "As expected.",
+    "step": 2,
+    "choice": 1,
+    "reason": "Finish the coil while I can picture the layers.",
+    "expectation": "Red turns outside, possibly an explanation of why there are fewer.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know the winding order but still need a spark.",
+    "reaction": "I wanted more than the placement here.",
+    "step": 3,
+    "choice": 2,
+    "reason": "The cam looks like it could flick a switch to time the spark.",
+    "expectation": "The contacts will interrupt current through the coil.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Would finish the lead goal, but I want to see what triggers the coil."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The breaker is a switch on the low-voltage side.",
+    "reaction": "Helpful to know which side it controls.",
+    "step": 4,
+    "choice": 1,
+    "reason": "Only combination left. Fit the cap to the plug.",
+    "expectation": "A plug with a cable ready for the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Just the coil end remains.",
+    "reaction": "The snug cap was easy to picture.",
+    "step": 5,
+    "choice": 1,
+    "reason": "Only move. Connect the plug to receive the high voltage.",
+    "expectation": "A spark at the hook when the switch opens.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The flash confirmed that opening the switch triggers the spark.",
+    "reaction": "Satisfying to see the two gaps act together.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the contacts part just as the plug flashes gave the switch a clear job.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The second sleeve went exactly where expected. I still cannot explain what primary and secondary do or how the different turn counts produce thousands of volts.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The switch handles low voltage even though the spark needs thousands of volts.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "No fitting felt arbitrary. I could guess the cam works the switch but cannot explain what drives it in time with the piston.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see where the piston is when that flash happens.",
+        "steps": [
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

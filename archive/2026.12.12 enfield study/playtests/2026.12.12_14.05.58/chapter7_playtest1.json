@@ -1,0 +1,109 @@
+[
+  {
+    "step": 1,
+    "reason": "The hollow inner sleeve should fit around the iron core.",
+    "choice": {
+      "combine": "Fine inner winding",
+      "with": "Iron core"
+    },
+    "expectation": "The core will be wrapped in fine copper with room for the outer winding.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inner layer is in place, so I can add the second sleeve.",
+    "reaction": "The copper lines made the fit easy to picture.",
+    "step": 2,
+    "reason": "Outer suggests this sleeve surrounds the fine turns.",
+    "choice": {
+      "combine": "Thick outer winding",
+      "with": "Coil core"
+    },
+    "expectation": "This should finish the ignition coil. The two different turn counts remind me of a transformer.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new goal tells me where the breaker goes.",
+    "reaction": "I still want to know which winding gets the current first.",
+    "step": 3,
+    "reason": "The goal names the pair. I suspect the cam opens the contacts to interrupt the current.",
+    "choice": {
+      "combine": "Contact breaker",
+      "with": "Ignition coil"
+    },
+    "expectation": "The breaker should act like a switch on one winding.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The red wire suggests the red outer turns, though I cannot tell if they connect directly. I still need the plug ready.",
+    "reaction": "I was hoping to see the hinge move.",
+    "step": 4,
+    "reason": "The rubber cap looks like it fits over the top of the spark plug, as the lead goal suggests.",
+    "choice": {
+      "combine": "Plug lead",
+      "with": "Spark plug"
+    },
+    "expectation": "The cable will attach to the plug with its other end free for the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Only the coil and plug assembly remain.",
+    "reaction": "The snug cap was satisfying to picture.",
+    "step": 5,
+    "reason": "The lead should carry the high voltage from the coil to the plug. It is also the only pair left.",
+    "choice": {
+      "combine": "Spark plug and lead",
+      "with": "Ignition coil"
+    },
+    "expectation": "I expect a spark at the hooked end when the contacts open.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The demonstration confirmed that the spark coincides with the contacts opening.",
+    "reaction": "Seeing the switch open and a spark appear elsewhere was the payoff I wanted.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The final demonstration let me test my guess about when the spark would jump. I can now explain what the contact breaker does in terms of timing.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Wiring the breaker gave me the least information. The goal supplied the pair and the red wire showed the connection, but I could only guess whether it went to the thick red turns.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I expected the opening to trigger the spark by the end. What still puzzles me is how breaking a current produces thousands of volts. The two windings reminded me of a transformer, but I cannot trace which winding feeds the plug or explain what drives the little cam.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "No pairing felt arbitrary. Inner and outer gave me the order even before I understood why the wires differed in thickness.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see how the breaker cam connects to the crank so the plug sparks on the right piston rise.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "step": 1,
+    "reason": "Mounting the rocker arm on the shaft seems a direct way to make the seesaw tip.",
+    "choice": 3,
+    "expectation": "I expect the shaft to pass through the arm's middle hole, allowing it to pivot.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Fitting a valve also seems useful, but I want to see how the rocker pivots first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The arms pivot on the shaft as expected, completing the rocker goal; I can now work on the valves.",
+    "reaction": "The tilting toes make the seesaw motion easy to picture.",
+    "step": 2,
+    "reason": "Putting the inlet valve in the head seems a useful first step toward fitting its springs.",
+    "choice": 2,
+    "expectation": "I expect the valve to fit into one of the head's openings, though I don't yet know how the springs attach.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The two springs might fit together, but I want to place a valve first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet valves fill the larger openings, with their stems accessible above; I can now place the exhaust valves.",
+    "reaction": "The picture makes the valve placement clear, though the spring attachment is still unexplained.",
+    "step": 3,
+    "reason": "Adding the exhaust valves should put both kinds of valve in the head before fitting their springs.",
+    "choice": 2,
+    "expectation": "I expect the smaller exhaust valve discs to fill the remaining openings, with their stems projecting above.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Combining the springs may prepare them for fitting, but placing both valves first seems straightforward."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both valve rows are in place and close their passages; the springs still need fitting.",
+    "reaction": "The cutaway clarifies what the valve heads close.",
+    "step": 4,
+    "reason": "Combining the two springs may prepare them for the remaining spring goal.",
+    "choice": 1,
+    "expectation": "I expect the narrow spring to fit inside the wide one, although I don't yet know how they attach to the valves.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The follower and pushrod also seem related to valve motion, but the spring goal is still open."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The narrow spring fits inside the wide one as expected, ready to be fitted to the valves.",
+    "reaction": "The nested coils are easy to picture, though their attachment is still unclear.",
+    "step": 5,
+    "reason": "Fitting the paired springs to the valve rows directly addresses the remaining spring goal.",
+    "choice": 1,
+    "expectation": "I expect the springs to fit around the valve stems and help close the valves, though I don't know how they are secured.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The follower and pushrod may help operate the valves, but I want to finish fitting the springs first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The paired springs surround the stems and draw the valves shut; the new goal is to open one with a rising rod.",
+    "reaction": "The valve lifting and returning makes the springs' closing role clear, although their fastening remains unexplained.",
+    "step": 6,
+    "reason": "The pushrod and follower seem likely to form the rising part needed to operate a valve.",
+    "choice": 2,
+    "expectation": "I expect the pushrod to sit in the follower's hollow top so that a rising follower can lift it, though I don't yet know what lifts the follower.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Mounting the rockers on the valves also seems relevant, but I want to prepare the rod first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pushrod sits in the follower as expected; what lifts the follower remains unclear.",
+    "reaction": "The cup-and-rod arrangement is easy to picture.",
+    "step": 7,
+    "reason": "This is the only offered combination and should position the rockers over the valves.",
+    "choice": 1,
+    "expectation": "I expect the rocker toes to sit above the valve stems, so a tipping arm can push a valve down; I am unsure how the pushrod connects.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rocker toes are positioned above the valve stems; the pushrod still needs to be connected.",
+    "reaction": "The placement makes it easier to picture a rocker pushing a valve down.",
+    "step": 8,
+    "reason": "This is the only offered combination and should connect the rising rod to the rockers.",
+    "choice": 1,
+    "expectation": "I expect the rod to lift one end of a rocker, tipping its toe down onto a valve stem; what lifts the follower is still unclear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed mechanism confirms that a rising rod tips the rocker to open the valve, and the spring closes it when released. What lifts the follower remains unclear.",
+    "reaction": "The seesaw explanation makes the opposing motions satisfying and easy to picture.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the pushrod to the rockers was most worthwhile: it brought the pieces together and explained how lifting one side opens a valve on the other.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Nesting the springs was straightforward but less illuminating on its own; their purpose only became clear when fitted to the valves.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The paired springs draw the valve shut after it opens, making their closing role clear.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The follower and pushrod pairing was plausible from their shapes, but I still had to rely on the offered combination without knowing what lifts the follower.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see what lifts the follower and how the valve motion connects to the rest of the engine.",
+        "steps": [
+          6,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

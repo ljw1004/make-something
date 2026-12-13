@@ -1,0 +1,107 @@
+# Fitted piston joint for the car study. Dimensions are illustrative.
+# The piston travels on world Z. The wrist pin slides on world Y through (0, 0, 23).
+units("mm")
+
+_pin_z = 23
+_crank_z = _pin_z-165.1
+
+# Turned piston blank with three compression grooves, a wider oil-ring groove,
+# and a shallow bowl with a radiused shoulder below the crown land.
+_blank = revolve([(0,0),(38.8,0),(39.65,0.8),(39.96,4.2),
+  (40.1,16),(40.06,28),(39.96,36.6),
+  (39.85,37.3),(36.85,37.45),(36.7,37.72),(36.7,41.25),
+  (36.85,41.5),(39.78,41.65),(39.73,45.6),
+  (39.65,45.82),(37.05,45.93),(36.88,46.14),(36.88,48.38),
+  (37.05,48.56),(39.62,48.7),(39.6,50.4),
+  (39.55,50.62),(37.05,50.73),(36.88,50.94),(36.88,53.18),
+  (37.05,53.36),(39.58,53.5),(39.58,55.4),
+  (39.49,55.61),(37.02,55.75),(36.87,55.95),(36.87,58.02),
+  (37.02,58.24),(39.51,58.34),(39.48,62.65),(38.13,64),
+  (30.6,64),(29.85,63.8),(29.2,63.16),(28.1,61.61),
+  (26.8,60.55),(25.1,59.96),(23,59.8),(0,59.8)],segs=128)
+
+# Open skirt and drafted undercrown. Leave stock for the two integral pin bosses.
+_cavity = revolve([(0,-4),(36.1,-4),(36.1,1),(35.8,5),(35.6,25),
+  (34.85,34),(33,42),(31.8,47),(30.6,50.5),(28.2,53.5),
+  (25.7,54.5),(0,54.5)],segs=128)
+
+def along_pin(part) = part | rot(90,0,0) | move(0,0,_pin_z)
+# Limit the bosses to the skirt and the stock below the oil groove root.
+_boss_stock = revolve([(0,1),(39.5,1),(39.5,35.5),(36.3,37.2),
+  (36.3,48),(0,48)],segs=96)
+_near_boss = along_pin(revolve([(0,12.3),(15.55,12.3),(17.15,13.7),
+  (17.8,17),(18.5,28),(19.65,36.6),(0,36.6)],segs=80))
+  | intersect(_boss_stock)
+_far_boss = _near_boss | mirror(y)
+
+# Relieve both skirt edges under the bosses, then spotface the bore mouths.
+_scallop = cyl(34,112,segs=120,axis=y,at=(0,0,-25.5))
+_pin_bore = along_pin(cyl(10.45,96,segs=96))
+_near_counterbore = along_pin(revolve([(0,36.9),(12.2,36.9),(13.25,37.95),
+  (13.25,48),(0,48)],segs=96))
+_far_counterbore = _near_counterbore | mirror(y)
+
+piston = _blank
+  | cut(_cavity)
+  | add(_near_boss)
+  | add(_far_boss)
+  | cut(_scallop)
+  | cut(_pin_bore)
+  | cut(_near_counterbore)
+  | cut(_far_counterbore)
+  | smooth(43)
+  | mat("turned_z_aluminium",color=(0.70,0.72,0.73),metallic=0.82,roughness=0.32)
+
+# The forged beam has narrow waists on both faces, flanges on its long edges,
+# and thicker shoulders where its flanges run out into the bearing eyes.
+def web_offset(y,web) = y+web*(y-y*abs(y))
+def beam_section(w,d,web) = [(-1*w,d*web_offset(-0.62,web)),(-0.96*w,d*web_offset(-0.86,web)),(-0.85*w,-1*d),
+  (-0.66*w,-1*d),(-0.53*w,d*web_offset(-0.89,web)),(-0.45*w,d*web_offset(-0.63,web)),
+  (-0.29*w,d*web_offset(-0.44,web)),(0.29*w,d*web_offset(-0.44,web)),(0.45*w,d*web_offset(-0.63,web)),
+  (0.53*w,d*web_offset(-0.89,web)),(0.66*w,-1*d),(0.85*w,-1*d),
+  (0.96*w,d*web_offset(-0.86,web)),(1*w,d*web_offset(-0.62,web)),(1*w,d*web_offset(0.62,web)),
+  (0.96*w,d*web_offset(0.86,web)),(0.85*w,1*d),(0.66*w,1*d),
+  (0.53*w,d*web_offset(0.89,web)),(0.45*w,d*web_offset(0.63,web)),(0.29*w,d*web_offset(0.44,web)),
+  (-0.29*w,d*web_offset(0.44,web)),(-0.45*w,d*web_offset(0.63,web)),(-0.53*w,d*web_offset(0.89,web)),
+  (-0.66*w,1*d),(-0.85*w,1*d),(-0.96*w,d*web_offset(0.86,web)),
+  (-1*w,d*web_offset(0.62,web))]
+_beam = loft([(-122,beam_section(20.2,10.65,1)),(-111,beam_section(16.6,10,0.72)),
+  (-98,beam_section(13,8.6,0.3)),(-66,beam_section(10.6,7.65,0)),
+  (-24,beam_section(8.25,7,0)),(-3,beam_section(8,7.2,0.24)),
+  (7,beam_section(9.5,8.5,0.72)),(15,beam_section(12.2,9.7,1))])
+_small_eye = along_pin(revolve([(0,-10.7),(14,-10.7),(15.55,-9.1),
+  (15.8,-7.1),(15.8,7.1),(15.55,9.1),(14,10.7),(0,10.7)],segs=96))
+
+# Oblique parting face, with two forging lugs carrying the cap bolt holes.
+_big_eye_blank = revolve([(0,-12.6),(30.7,-12.6),(32.5,-11.15),
+  (33.4,-8.9),(33.7,0),(33.4,8.9),(32.5,11.15),(30.7,12.6),(0,12.6)],segs=112)
+  | rot(90,0,0)
+_bolt_lug = revolve([(0,-3),(6.7,-3),(7.7,-1.5),(7.7,4.5),
+  (7.1,8.5),(5.4,11.2),(0,12.2)],segs=64)
+_big_eye_half = _big_eye_blank
+  | add(_bolt_lug,at=(-32,0,0))
+  | add(_bolt_lug,at=(32,0,0))
+  | cut(box(100,50,90,at=(0,0,-45)))
+  | cut(cyl(4.25,26,segs=56,at=(-32,0,0)))
+  | cut(cyl(4.25,26,segs=56,at=(32,0,0)))
+  | rot(0,-15,0)
+  | move(0,0,_crank_z)
+_big_bore = revolve([(0,-20),(24.9,-20),(24.9,-12.6),(24.15,-11.8),
+  (24.15,11.8),(24.9,12.6),(24.9,20),(0,20)],segs=112)
+  | rot(90,0,0)
+  | move(0,0,_crank_z)
+
+rod = _beam
+  | add(_small_eye)
+  | add(_big_eye_half)
+  | cut(_pin_bore)
+  | cut(_big_bore)
+  | smooth(40)
+  | mat("forged_steel",color=(0.29,0.30,0.31),metallic=0.72,roughness=0.46)
+
+# Turned hollow wrist pin, with slight lead-in bevels on both ends of the tube.
+pin = along_pin(revolve([(6.55,-37.7),(9.96,-37.7),(10.3,-37.36),
+  (10.3,37.36),(9.96,37.7),(6.55,37.7),(6.35,37.5),
+  (6.35,-37.5),(6.55,-37.7)],segs=96))
+  | smooth(35)
+  | mat("turned_y_steel",color=(0.49,0.53,0.56),metallic=0.91,roughness=0.19)

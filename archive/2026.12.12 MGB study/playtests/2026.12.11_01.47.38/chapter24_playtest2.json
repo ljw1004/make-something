@@ -1,0 +1,162 @@
+[
+  {
+    "step": 1,
+    "reason": "The tunnel looks shaped to span the gap between the floor panels, directly addressing the goal.",
+    "choice": {
+      "combine": "Transmission tunnel",
+      "with": "Floor panels and crossbeam"
+    },
+    "expectation": "The tunnel will bridge the middle of the floor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tunnel bridges the floor gap, and its raised fold also makes the floor harder to bend.",
+    "reaction": "The fold’s strengthening role is a useful detail.",
+    "step": 2,
+    "reason": "The partition and inner wall are both long sill pieces, but their assembly order is not obvious, so checking compatibility should help.",
+    "choice": {
+      "inspect": "Sill partition"
+    },
+    "expectation": "The report should show which available piece can join the partition.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The partition joins the inner sill wall, leaving space between them for the rest of the beam.",
+    "reaction": "The end view helps me picture the assembly.",
+    "step": 3,
+    "reason": "The lower rail is a long channel that looks suited to joining the sill pieces along their lower edges.",
+    "choice": {
+      "combine": "Lower sill rail",
+      "with": "Sill with partition"
+    },
+    "expectation": "The rail will join the sill assembly along its lower edge.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower rail joins the sill assembly, leaving its side open.",
+    "reaction": "The open side makes the remaining panel’s role clearer.",
+    "step": 4,
+    "reason": "The outer sill panel looks suited to closing the open side of the beam.",
+    "choice": {
+      "combine": "Outer sill panel",
+      "with": "Open sill beam"
+    },
+    "expectation": "The outer panel will close the sill beam.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer panel closes the hollow sill beam, revealing a partition in its cross-section. The remaining goal is to join the front and rear to the floor.",
+    "reaction": "The cutaway makes the closed beam easier to picture.",
+    "step": 5,
+    "reason": "The sill is the beam under the door, so joining it to the floor seems like a sensible next step toward connecting the body sections.",
+    "choice": {
+      "combine": "Closed sill beam",
+      "with": "Floor with tunnel"
+    },
+    "expectation": "The sill beam will attach along the edge of the floor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The floor now has a closed sill beam along each outer edge, alongside the central tunnel.",
+    "reaction": "The layout makes the body’s lengthwise structure clearer.",
+    "step": 6,
+    "reason": "The front cockpit wall appears suited to joining the front of the floor before the projecting front rails are fitted.",
+    "choice": {
+      "combine": "Front cockpit wall",
+      "with": "Floor with sill beams"
+    },
+    "expectation": "The cockpit wall will attach across the front of the floor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cockpit wall needed the front rails and arches first; they are now assembled into an engine bay.",
+    "reaction": "I had guessed the order wrong, but the resulting layout is clear.",
+    "step": 7,
+    "reason": "The assembled front wall and engine bay should now fit at the front of the floor.",
+    "choice": {
+      "combine": "Engine bay with front wall",
+      "with": "Floor with sill beams"
+    },
+    "expectation": "The front assembly will join the floor at the cockpit wall.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The engine bay cannot yet combine with anything, so the floor likely needs another piece first.",
+    "reaction": "The required order is still unclear.",
+    "step": 8,
+    "reason": "The rear body section remains separate and may need to join the floor before the front assembly can fit.",
+    "choice": {
+      "combine": "Rear body section",
+      "with": "Floor with sill beams"
+    },
+    "expectation": "The rear body section will attach to the back of the floor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rear body joins the floor and sill beams, leaving their front ends exposed for the front assembly.",
+    "reaction": "The exposed ends make the next connection clearer.",
+    "step": 9,
+    "reason": "The engine bay could not attach before the rear body was added; its rails and wall may now join the exposed front of the floor.",
+    "choice": {
+      "combine": "Engine bay with front wall",
+      "with": "Floor with rear body"
+    },
+    "expectation": "The front assembly will join the floor and rear body.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front assembly completes the body shell. The cutaway connects the closed sill beam to its purpose: carrying the middle across the door opening.",
+    "reaction": "Tracing the beam from front to rear makes the structure easier to picture.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the sill and seeing it in the completed shell made the relationship clear: thin sheets form a hollow beam that carries the middle across the door opening. The raised tunnel also makes the floor harder to bend.",
+        "steps": [
+          1,
+          4,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying to attach the completed engine bay to the floor was frustrating: it could not combine yet, and the required order was unclear.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the raised tunnel strengthens the floor as well as bridging its gap. I can now predict why a tall fold helps a flat sheet resist bending.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "The rear body had to join the floor before the engine bay could be attached, but the results did not explain why that order was necessary.",
+        "steps": [
+          7,
+          8,
+          9
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see more physical relationships explained through assembly, though I would hope for clearer guidance when an assembly order matters.",
+        "steps": [
+          1,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

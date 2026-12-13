@@ -1,0 +1,136 @@
+[
+  {
+    "step": 1,
+    "reason": "The pedal needs a piston to push fluid through the pipes, so I’ll start at that end.",
+    "choice": 1,
+    "expectation": "The piston should fit into the cylinder, ready to connect to the pedal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The seal also helps build the brake clamp, but I chose to follow the path from the pedal first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The piston is now inside the cylinder, ready for the pedal connection.",
+    "reaction": "The cutaway makes its placement clear.",
+    "step": 2,
+    "reason": "Connect the pedal and rod to the piston to complete the pedal end.",
+    "choice": 1,
+    "expectation": "The pedal rod should push the piston when pressed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pedal rod lines up with the piston, completing the pedal connection; the front brakes still need building.",
+    "reaction": "The alignment is clear, though the picture doesn't show the pedal moving yet.",
+    "step": 3,
+    "reason": "Start building the brake clamp by fitting its seal.",
+    "choice": 1,
+    "expectation": "The rubber seal should fit into an opening in the clamp body, ready for a piston.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The friction pad is also needed, but I'll build the piston housing first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The seals sit inside the two empty cylinder openings, ready for the pistons.",
+    "reaction": "The cutaway makes their position clear.",
+    "step": 4,
+    "reason": "Fit the pistons into the sealed openings to build the brake clamp.",
+    "choice": 1,
+    "expectation": "Pistons should sit facing each other across the gap, ready to squeeze the brake pads.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The facing pistons are fitted, completing the clamp goal; the pads still need building.",
+    "reaction": "Seeing the piston slide through the seal clarifies their arrangement.",
+    "step": 5,
+    "reason": "The pad is the only offered combination, and its friction lining should help grip the disc.",
+    "choice": 1,
+    "expectation": "The lining should attach to the backing plate to make a brake pad.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The friction lining is attached to its backing plate, ready to fit into the clamp.",
+    "reaction": "The layered picture makes the pad's construction clear.",
+    "step": 6,
+    "reason": "This is the only offered combination; fitting the pad should let the pistons press it against the disc.",
+    "choice": 1,
+    "expectation": "The pad should fit inside the caliper between a piston and the disc space.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Two pads now face each other between the pistons, leaving a slot for the disc.",
+    "reaction": "The arrangement makes the intended squeeze clear.",
+    "step": 7,
+    "reason": "The disc is the only offered combination and should fit between the pads.",
+    "choice": 1,
+    "expectation": "The disc should sit in the slot so the pads can squeeze its faces.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The disc sits between the two pads, ready to be squeezed.",
+    "reaction": "The pad placement makes the squeeze easy to picture.",
+    "step": 8,
+    "reason": "Connect the pedal cylinder to the brake assembly; it is the only offered combination.",
+    "choice": 1,
+    "expectation": "The pipes should connect the pedal cylinder to the caliper, allowing the pedal to operate the pistons.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed connection shows how the pedal-operated cylinder and hoses lead to pistons that squeeze the pads against the disc, slowing the wheel.",
+    "reaction": "The final cutaway brings the separate pieces together clearly.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the pads around the disc and connecting the pedal was most worthwhile: I can now explain how pressure makes the pads squeeze a spinning disc.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Making the pad was straightforward but less interesting on its own than seeing where it fitted.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I expected a pad to fit by a piston, but the result showed two facing pads with a slot between them, making the squeeze easier to picture.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The seal's position was clear, but its purpose wasn't explained; I relied on its label and the offered combination.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter: tracing the pedal's effect through to the disc was satisfying, although several steps were the only offered combination.",
+        "steps": [
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

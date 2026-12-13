@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The spacer and bearings appear intended to fit together, matching the goal of separating the two bearings.",
+    "choice": {
+      "combine": "Tapered wheel bearings",
+      "with": "Hub spacer and shims"
+    },
+    "expectation": "The sleeve will sit between the two wheel bearings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sleeve separates the bearings, completing that goal; the bearings can now be fitted to the hub.",
+    "reaction": "The pictured spacing makes their relationship clear.",
+    "step": 2,
+    "reason": "The spaced bearings should fit inside the front wheel hub's central opening.",
+    "choice": {
+      "combine": "Spaced wheel bearings",
+      "with": "Front wheel hub"
+    },
+    "expectation": "The bearings and spacer will sit inside the hub.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hub now contains a bearing at each end of the spacer. I can turn to the steering pivot.",
+    "reaction": "The cutaway makes the bearing arrangement easy to picture.",
+    "step": 3,
+    "reason": "The kingpin appears central to the upright pivot, but the order of its washers, block and swivel is unclear.",
+    "choice": {
+      "inspect": "Kingpin"
+    },
+    "expectation": "The compatibility list should show which pivot part can be fitted to the kingpin next.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inspection automatically fitted the kingpin through the swivel, establishing the upright pivot's main parts.",
+    "reaction": "The pin through both openings makes the arrangement clearer.",
+    "step": 4,
+    "reason": "The upper pivot block has an upright opening that appears suited to the kingpin, though the fitting order is uncertain.",
+    "choice": {
+      "combine": "Upper pivot block",
+      "with": "Stub axle on kingpin"
+    },
+    "expectation": "The upper block will fit onto the kingpin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The block needs the thick washer fitted first; the failed attempt automatically did that.",
+    "reaction": "The required order was not obvious from the parts alone.",
+    "step": 5,
+    "reason": "The thin shim may complete the block's washer arrangement before it fits onto the kingpin.",
+    "choice": {
+      "combine": "Steering pivot shim",
+      "with": "Block with washer"
+    },
+    "expectation": "The shim will join the block and thick washer.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shim now sits beside the thick washer under the block, preparing the assembly for the kingpin.",
+    "reaction": "The picture clarifies where the thin ring goes, though not its purpose.",
+    "step": 6,
+    "reason": "With the washer and shim fitted, the pivot block appears ready to join the kingpin.",
+    "choice": {
+      "combine": "Shimmed pivot block",
+      "with": "Stub axle on kingpin"
+    },
+    "expectation": "The block will fit onto the upright kingpin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shimmed block caps the kingpin, completing the steering pivot. The remaining goal is to mount the hubs on the suspension.",
+    "reaction": "The picture shows where the washer and shim sit, though their roles remain unclear.",
+    "step": 7,
+    "reason": "The hub's bearings and central opening suggest it fits over the swivel's sideways stub axle.",
+    "choice": {
+      "combine": "Hub with bearings",
+      "with": "Steering swivel"
+    },
+    "expectation": "The hub will mount on the stub axle and be able to spin on its bearings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hub now surrounds the sideways shaft, leaving the upright pivot visible. It is ready to mount on the suspension.",
+    "reaction": "The two different axes are easier to picture now.",
+    "step": 8,
+    "reason": "The remaining goal calls for mounting the swivelling hub on the front suspension.",
+    "choice": {
+      "combine": "Swivelling hub",
+      "with": "Front suspension"
+    },
+    "expectation": "The hub assembly will attach to the suspension while retaining its steering pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed assembly shows the two independent movements: the hub spins around the sideways shaft, while the upright swivels around the vertical pin.",
+    "reaction": "Seeing both movements described together makes the distinction satisfying and clear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Mounting the hub on the suspension brought the two axes together: I can now explain how the wheel can spin and steer independently.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the washer and shim was less illuminating: their positions became clear, but their purposes remained unexplained.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Inspecting the kingpin automatically joined it to the swivel; the resulting picture clarified that the pin passes through both upright openings.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The block had to receive the thick washer before joining the kingpin, but that order was not obvious from the descriptions. Compatibility feedback supplied the answer.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how steering controls move the upright, especially after learning how the two pivots differ.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

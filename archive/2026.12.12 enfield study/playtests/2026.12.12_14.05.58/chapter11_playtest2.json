@@ -1,0 +1,114 @@
+[
+  {
+    "step": 1,
+    "reason": "The small toothed wheel looks like it fits the tight bend in the chain.",
+    "choice": {
+      "combine": "Engine sprocket",
+      "with": "Primary chain"
+    },
+    "expectation": "The links should catch on the teeth and leave the wide end free.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new name tells me the clutch supplies the second sprocket.",
+    "reaction": "Satisfying to see the tight curve match.",
+    "step": 2,
+    "reason": "The clutch drum had a toothed rim in the earlier chapter and the chain needs a clutch.",
+    "choice": {
+      "combine": "Clutch",
+      "with": "Primary chain without clutch"
+    },
+    "expectation": "The wide loop should go around the drum teeth.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture both wheels sliding onto shafts together. I want the inner case behind them first.",
+    "reaction": "The alignment makes the next assembly easy to imagine.",
+    "step": 3,
+    "reason": "The inner half would be hard to slip behind the wheels once they are on.",
+    "choice": {
+      "combine": "Inner chaincase",
+      "with": "Engine and gearbox"
+    },
+    "expectation": "Both shafts should stick out through the case.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Primary drive",
+          "with": "Engine and gearbox"
+        },
+        "reason": "The holes already line up, but the wheels might block the case."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The narrow end puts the small wheel on the crank and the clutch on the gearbox side.",
+    "reaction": "It helped to have the crank named explicitly.",
+    "step": 4,
+    "reason": "The two exposed shafts match the two holes in the drive.",
+    "choice": {
+      "combine": "Primary drive",
+      "with": "Power unit"
+    },
+    "expectation": "Turning the crank should now pull the chain and turn the clutch drum.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The larger drum needs more links per turn. I cannot explain why its centre stays still when the springs pressed the plates together.",
+    "reaction": "The still centre caught me off guard.",
+    "step": 5,
+    "reason": "Only pair left and the goal names the crank as the mounting point.",
+    "choice": {
+      "combine": "Alternator",
+      "with": "Power unit without alternator"
+    },
+    "expectation": "The crank should spin the magnet inside the copper windings, presumably generating electricity.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the alternator sits. I still only suspect what spins inside it and what it powers.",
+    "reaction": "I wanted to see the magnet move after the chain demonstration.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the drive made the speed difference click. The same length of chain passes both wheels, so the larger drum takes longer to go round.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The still clutch centre puzzled me. The earlier springs squeezed the plates together, so I expected friction to carry the centre round too. Did something release the pressure?",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "I initially saw just one part called a sprocket. The name of the half-filled chain helped me recognise the toothed clutch drum as the other one.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The alternator was the only fit left. The goal told me where to put it, but the copper ring alone left me guessing how it generates electricity or where that goes.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what makes the clutch centre start turning and how that motion gets through the gearbox to the back wheel.",
+        "steps": [
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bullet 350 · Ten backgrounds</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;background:#f7f6f3;color:#302f2b;font:14px/1.4 system-ui,sans-serif}
+  main {width:min(1180px,94vw);margin:0 auto 3rem}
+  header,nav,footer, .controls {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  header {justify-content:space-between;margin:28px 0 20px}
+  h1 {font-size:20px;letter-spacing:-.035em;font-weight:580;margin:0}
+  button,a {font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+  button {background:transparent;border:none;padding:0}
+  nav {gap:3px}
+  nav button, .controls button {border-radius:5px;padding:7px 11px}
+  nav button:hover,.controls button:hover {background:#dfddd8}
+  nav button[aria-pressed=true] {color:white;background:#343632}
+  section {display:grid;grid-template-columns:repeat(5,1fr);gap:20px 1.4vw}
+  .surface {position:relative;display:block;width:100%;aspect-ratio:390/844;background-size:cover;background-position:center;overflow:hidden}
+  .surface img {position:absolute;translate:-50% -50%;user-select:none}
+  .tile {text-align:left;font-size:13px;line-height:1.2}
+  .tile:hover .surface {outline:2px solid currentColor;outline-offset:2px}
+  .label {display:block;margin-top:9px;font-weight:500}
+  small {font-size:12px;font-variant-numeric:tabular-nums;color:#756f64;margin-right:8px}
+  footer {margin-top:26px;border-top:1px solid #d7d3c9;padding:14px 0;gap:18px;color:#646056;font-size:13px}
+  footer a:last-child {margin-left:auto}
+  dialog {padding:0;border:none;background:#f7f6f3;color:inherit;max-height:100dvh;max-width:100vw}
+  dialog::backdrop {background:#191b19d9}
+  dialog .surface {width:min(100vw, 390px, calc((100dvh - 100px)*390/844));margin:auto}
+  .controls {justify-content:space-between;gap:0;flex-wrap:nowrap}
+  .controls span {font-size:14px;font-weight:500}
+  .controls button {font-size:20px;padding:6px 12px}
+  dialog nav {justify-content:center;padding:6px 0;font-size:13px}
+  @media(max-width:900px) {section{grid-template-columns:repeat(3,1fr);gap:18px 12px}}
+  @media(max-width:580px) {
+    section{grid-template-columns:repeat(2,1fr)}
+    header {margin:16px 0;gap:14px}
+    nav button{padding:8px}
+    footer {gap:12px}
+    footer a:last-child{margin-left:0}
+  }
+</style>
+<main>
+  <header><h1>Bullet 350 · Ten backgrounds</h1><nav aria-label="Show on each background"></nav></header>
+  <section></section>
+  <footer>
+    <span>Compare with</span>
+    <button id="current">Original bench</button>
+    <button id="reference">2CV bench</button>
+    <a href="prompts.md">Image prompts</a>
+  </footer>
+</main>
+<dialog aria-label="Full-size comparison">
+  <div class="controls">
+    <button aria-label="Previous" id="prev">←</button>
+    <span id="title"></span>
+    <button aria-label="Next" id="next">→</button>
+    <button aria-label="Close" id="close">×</button>
+  </div>
+  <div class="surface"></div>
+  <nav aria-label="Show on this background"></nav>
+</dialog>
+<script type="module">
+  const backgrounds = [
+    ['Madras checks', 'madras.webp'],
+    ['Red oxide', 'oxide.webp'],
+    ['Indigo selvedge', 'loom.webp'],
+    ['Afternoon light', '../../../../contrib/mechanic-enfield/assets/jali.webp'],
+    ['Stores ledger', 'ledger.webp'],
+    ['Machine green', 'enamel.webp'],
+    ['Hammered steel', 'smith.webp'],
+    ['Railway parcel', 'parcel.webp'],
+    ['The road out', 'road.webp'],
+    ['Drawing office', 'drawing.webp'],
+    ['Original bench', 'neutral.png'],
+    ['2CV bench', '../../../../archive/2026.12.12%202cv%20study/manivelle/art/bench.jpg'],
+  ]
+  // Centres in a 390 × 844 view. Use the game's actual item sizes.
+  const groups = {
+    'Parts': [['piston',90,179],['rings',228,184],['bush',88,362],['rod',258,378],
+      ['fly',130,611],['pin',307,579],['wrist',308,697]],
+    'Wheel': [['rim',116,228],['spoke',248,188],['hub',307,309],['frontbrake-13',80,424],
+      ['tyre',247,508],['tube',115,708]],
+    'Bullet': [['bullet',195,422]],
+    'Bare': [],
+  }
+  const grid = document.querySelector('section')
+  const dialog = document.querySelector('dialog')
+  let selected = 0, group = 'Parts'
+  function paint(board,i) {
+    board.style.backgroundImage = 'url(' + backgrounds[i][1] + ')'
+    board.replaceChildren(...groups[group].map(([name,x,y]) => {
+      const img = new Image()
+      img.alt = ''
+      img.onload = () => img.style.width = (img.naturalWidth / 4 / 390 * 100) + '%'
+      img.style.left = x/390*100 + '%'
+      img.style.top = y/844*100 + '%'
+      img.src = '../../../../contrib/mechanic-enfield/assets/items/' + name + '.webp'
+      return img
+    }))
+  }
+  function show(i) {
+    selected = (i + backgrounds.length) % backgrounds.length
+    document.querySelector('#title').textContent = backgrounds[selected][0]
+    paint(dialog.querySelector('.surface'),selected)
+    if (!dialog.open) dialog.showModal()
+  }
+  function choose(name) {
+    group = name
+    document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===name))
+    grid.querySelectorAll('.surface').forEach(paint)
+    if (dialog.open) show(selected)
+  }
+  for (const nav of document.querySelectorAll('nav')) {
+    for (const name of Object.keys(groups)) {
+      const b = document.createElement('button')
+      b.textContent = name
+      b.onclick = () => choose(name)
+      nav.append(b)
+    }
+  }
+  backgrounds.slice(0,10).forEach(([label],i)=>{
+    const b = document.createElement('button')
+    b.className = 'tile'
+    b.innerHTML = '<span class="surface"></span><span class="label"><small>' + String(i+1).padStart(2,'0') + '</small>' + label + '</span>'
+    b.onclick = () => show(i)
+    grid.append(b)
+  })
+  document.querySelector('#current').onclick = () => show(10)
+  document.querySelector('#reference').onclick = () => show(11)
+  document.querySelector('#close').onclick = () => dialog.close()
+  document.querySelector('#prev').onclick = () => show(selected-1)
+  document.querySelector('#next').onclick = () => show(selected+1)
+  dialog.onkeydown = e => {
+    if (e.key === 'ArrowLeft') show(selected-1)
+    if (e.key === 'ArrowRight') show(selected+1)
+  }
+  dialog.onclick = e => { if (e.target === dialog) dialog.close() }
+  function openView() {
+    const start = location.hash.slice(1)
+    const i = backgrounds.findIndex(([,file]) => file.split('/').pop() === start + '.webp')
+    if (dialog.open) dialog.close()
+    choose(Object.hasOwn(groups,start) ? start : 'Parts')
+    if (i >= 0) show(i)
+  }
+  window.addEventListener('hashchange', openView)
+  openView()
+</script>
+</html>

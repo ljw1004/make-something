@@ -1,0 +1,156 @@
+[
+  {
+    "step": 1,
+    "reason": "The crank in the engine needs teeth to drive the cam wheels.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Engine"
+    },
+    "expectation": "The little gear should turn with the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can fit a cam wheel against those teeth now.",
+    "reaction": "I hoped to see matching dots on the crank gear.",
+    "step": 2,
+    "reason": "Both wheels look plausible. I am trying the single dot first.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The inlet wheel should mesh with the crank gear.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Exhaust cam wheel",
+          "with": "Engine"
+        },
+        "reason": "Its teeth look equally suitable."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet wheel has to wait. Maybe the exhaust wheel drives it.",
+    "reaction": "The rejection gave me no mechanical clue why.",
+    "step": 3,
+    "reason": "The exhaust wheel is the other toothed part for the goal.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "It should engage the small crank gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I take pinion to mean the little crank gear. A bigger wheel would turn slower.",
+    "reaction": "Curious where the second wheel touches.",
+    "step": 4,
+    "reason": "The engine now names the missing wheel.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine without inlet cam"
+    },
+    "expectation": "The inlet wheel will mesh with the exhaust wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Opposite directions make sense if one cam drives the other. One cam turn matches the interval between piston pushes.",
+    "reaction": "Satisfying to connect the two chapters.",
+    "step": 5,
+    "reason": "The head carries the valves that need timing and belongs above the barrel.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine"
+    },
+    "expectation": "The rocker arms will sit above the cams ready for the rods.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Pushrod and follower",
+          "with": "Engine"
+        },
+        "reason": "The sliding foot might go on a cam first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I need the rods before the head.",
+    "reaction": "Another order I could only guess.",
+    "step": 6,
+    "reason": "Only remaining pair besides the blocked head. The foot could ride the raised part of a wheel.",
+    "choice": {
+      "combine": "Pushrod and follower",
+      "with": "Engine"
+    },
+    "expectation": "The turning cams will lift rods alongside the barrel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rods reach the head position. I still have to imagine the feet moving.",
+    "reaction": "The layout is clearer.",
+    "step": 7,
+    "reason": "The only pair left puts the rocker levers within reach of the rods.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine ready for its head"
+    },
+    "expectation": "Each rising rod should tip a rocker to press a valve down and finish the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two upward trips have different jobs. I suspect one pushes gas out and the other squeezes it.",
+    "reaction": "Seeing the rockers tip paid off. I wanted the two downward trips too.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the second cam gave me a reason for half speed. One cam turn covers both crank turns between pushes, so the valves can behave differently on successive rises.",
+        "steps": [
+          4,
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying the head early repeated the same dead end as the inlet wheel. I learned the order by elimination.",
+        "steps": [
+          2,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The cams turn opposite ways. I had initially pictured both touching the crank gear.",
+        "steps": [
+          1,
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "I could explain exhaust first once I saw the gears mesh. I still cannot explain why the rods must precede the head or what the pale dots align with.",
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow what goes in and out over all four strokes. I think the pinion is the small gear and the follower is the sliding foot, but I still have to guess how the lobe lifts it.",
+        "steps": [
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

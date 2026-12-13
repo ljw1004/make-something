@@ -1,0 +1,190 @@
+[
+  {
+    "step": 1,
+    "reason": "The two one-way valves appear to fit the chamber's passages, so installing the inlet valve should start the petrol path.",
+    "choice": {
+      "combine": "One-way inlet valve",
+      "with": "Fuel pump chamber"
+    },
+    "expectation": "The inlet valve will fit into a passage and allow petrol to enter the chamber in one direction.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Diaphragm rod and spring",
+          "with": "Flexible pump diaphragm"
+        },
+        "reason": "Their matching central parts also suggest a direct way to build the spring-backed pump wall."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet valve covers one passage and lifts into the chamber, leaving the outlet path to fit.",
+    "reaction": "The pictured movement makes its one-way role clear.",
+    "step": 2,
+    "reason": "The outlet valve should fit the chamber's remaining passage and complete the one-way path.",
+    "choice": {
+      "combine": "One-way outlet valve",
+      "with": "Pump chamber with inlet valve"
+    },
+    "expectation": "The outlet valve will let petrol leave the chamber while preventing it from flowing back in.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two discs lift in opposite directions, completing the one-way path; the pump still needs its flexible wall.",
+    "reaction": "The opposite movements make the flow easier to picture.",
+    "step": 3,
+    "reason": "The rod and spring appear designed to attach to the diaphragm's metal centre, making the spring-backed wall.",
+    "choice": {
+      "combine": "Diaphragm rod and spring",
+      "with": "Flexible pump diaphragm"
+    },
+    "expectation": "The spring and rod will attach to the flexible disc so it can move and spring back.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod and diaphragm move together against the spring, completing the flexible wall.",
+    "reaction": "The movement is easy to picture.",
+    "step": 4,
+    "reason": "The flexible disc appears sized to close the pump chamber and move petrol through its valves.",
+    "choice": {
+      "combine": "Spring-backed diaphragm",
+      "with": "Pump chamber with both valves"
+    },
+    "expectation": "The diaphragm will fit over the chamber and change its volume as it moves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The diaphragm first needed the switched electromagnet; its plate moves against the coil and returns under spring pressure.",
+    "reaction": "I was surprised the chamber could not be fitted first; the switching motion is clearer now.",
+    "step": 5,
+    "reason": "The electric diaphragm drive should now fit the valved chamber to make the pump.",
+    "choice": {
+      "combine": "Electric diaphragm drive",
+      "with": "Pump chamber with both valves"
+    },
+    "expectation": "The moving diaphragm will form a wall of the chamber and drive petrol through its one-way valves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The diaphragm drive and valved chamber form a pump: the chamber grows and shrinks while the valves lift in turn.",
+    "reaction": "The picture connects the diaphragm's motion to the one-way valves clearly.",
+    "step": 6,
+    "reason": "The pickup tube's bent end appears intended to reach into the rear tank, preparing the petrol supply.",
+    "choice": {
+      "combine": "Tank pickup tube",
+      "with": "Rear petrol tank"
+    },
+    "expectation": "The tube will fit into the tank with its open end near the bottom.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pickup tube now reaches just above the tank floor, ready to draw petrol.",
+    "reaction": "Its position in the cutaway makes its purpose clear.",
+    "step": 7,
+    "reason": "The pump needs a supply from the tank, so connecting it to the pickup is a plausible next step.",
+    "choice": {
+      "combine": "SU electric fuel pump",
+      "with": "Pickup inside petrol tank"
+    },
+    "expectation": "The pump will connect to the tank pickup so it can draw petrol.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Long petrol pipes",
+          "with": "Pickup inside petrol tank"
+        },
+        "reason": "The pipes might need to connect to the tank before the pump."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump cannot currently be combined with anything, so the tank or pipes may need preparation first.",
+    "reaction": "I didn't expect the pump to have no available connection yet.",
+    "step": 8,
+    "reason": "The long pipes may connect to the tank pickup before the pump can be incorporated.",
+    "choice": {
+      "combine": "Long petrol pipes",
+      "with": "Pickup inside petrol tank"
+    },
+    "expectation": "The pipes will connect to the tank pickup, providing a route for petrol toward the pump or engine.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Pickup inside petrol tank"
+        },
+        "reason": "Checking the tank's available partners could clarify the required connection."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The long pipes connect to the tank pickup, creating a route away from the tank.",
+    "reaction": "That clarifies why the tank needed the pipes first, though the pump connection is still uncertain.",
+    "step": 9,
+    "reason": "The prepared tank and pipes may now provide the connection the pump lacked.",
+    "choice": {
+      "combine": "Tank with petrol pipes",
+      "with": "SU electric fuel pump"
+    },
+    "expectation": "The pump will connect to the petrol route from the tank.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Tank with petrol pipes"
+        },
+        "reason": "Checking its partners would clarify where the prepared tank can connect."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump connects once the tank has pipes. Fuel held back by full bowls pauses the diaphragm; ticking resumes as the engine uses fuel.",
+    "reaction": "The pause finally explains the opening question, though the bowls themselves were not shown or explained in detail.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Combining the diaphragm drive with the valved chamber made the pumping action understandable: the chamber grows and shrinks while the valves lift in turn.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying to connect the pump directly to the tank was frustrating because the result gave no indication that the pipes had to be fitted first.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "I expected the diaphragm to fit the chamber first, but it had to be combined with the switched electromagnet instead. Its pictured switching and spring movement helped explain the drive.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The requirement to attach the long pipes to the tank before connecting the pump felt like an unexplained assembly order.",
+        "steps": [
+          7,
+          8,
+          9
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to follow the fuel farther and learn what the bowls are, since the final explanation relies on them without showing them in detail.",
+        "steps": [
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

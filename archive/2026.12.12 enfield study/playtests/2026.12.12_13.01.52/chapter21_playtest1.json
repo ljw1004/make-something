@@ -1,0 +1,149 @@
+[
+  {
+    "step": 1,
+    "reason": "The long cover matches the exposed primary chain case.",
+    "choice": {
+      "combine": "Primary and rocker covers",
+      "with": "Open power unit"
+    },
+    "expectation": "The chain and rocker arms should be enclosed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I need the gearbox near the rear wheel.",
+    "reaction": "I liked seeing which cover hides the clutch.",
+    "step": 2,
+    "reason": "Mounting the engine fixes the distance the chain must span.",
+    "choice": {
+      "combine": "Power unit",
+      "with": "Chassis ready for the engine"
+    },
+    "expectation": "The engine and gearbox should fill the empty frame.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gearbox sits behind the engine, toward the rear wheel.",
+    "reaction": "I assume single means one cylinder.",
+    "step": 3,
+    "reason": "The chassis names the missing chain and both ends of the drive are in place.",
+    "choice": {
+      "combine": "Rear chain",
+      "with": "Chassis without rear chain"
+    },
+    "expectation": "The chain should link the gearbox to the teeth on the rear drum.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now trace the second chain from the small gearbox wheel to the rear sprocket.",
+    "reaction": "Satisfying to connect the teeth on the rear drum to a purpose.",
+    "step": 4,
+    "reason": "The goal gives the pair directly.",
+    "choice": {
+      "combine": "Exhaust and silencer",
+      "with": "Chassis"
+    },
+    "expectation": "The pipe should lead from the cylinder head toward the back.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The exhaust must wait. I need to find what the chassis accepts.",
+    "reaction": "Confusing since the goal names that exact pair.",
+    "step": 5,
+    "reason": "Several systems remain and I see no clue to their order.",
+    "choice": {
+      "inspect": "Chassis"
+    },
+    "expectation": "I expect the carburettor or ignition to fit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The battery went in automatically. I still see no connection to the exhaust.",
+    "reaction": "Surprised the battery was the only fit.",
+    "step": 6,
+    "reason": "The ignition needs electricity and the battery is now mounted.",
+    "choice": {
+      "combine": "Ignition system",
+      "with": "Chassis"
+    },
+    "expectation": "The coil and plug should connect to the bike.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The chassis name points to the carburettor next.",
+    "reaction": "The lead is visible but I still cannot trace the battery wiring.",
+    "step": 7,
+    "reason": "I am following the missing part hint.",
+    "choice": {
+      "combine": "Carburettor",
+      "with": "Chassis without carburettor"
+    },
+    "expectation": "It should fill the space behind the cylinder and feed the inlet.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The exhaust connection is at the front of the head.",
+    "reaction": "Glad to finally see the opening named.",
+    "step": 8,
+    "reason": "Only the exhaust remains and the chassis now asks for it.",
+    "choice": {
+      "combine": "Exhaust and silencer",
+      "with": "Chassis without exhaust"
+    },
+    "expectation": "The pipe should curve down from the front and run back to the silencer.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the intake behind the cylinder and the exhaust leaving the front.",
+    "reaction": "The long sweep back to the wheel made a satisfying finish.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Mounting the engine first let me predict where the second chain would run. I can now distinguish it from the short chain under the clutch cover.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The exhaust goal sent me straight into a rejection with no clue what to fit first.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Inspection installed the battery. I expected a part that connects directly to the cylinder head. I still cannot trace the wiring from battery to coil or explain what a loom is.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "I see why ignition needs power, but why must the battery, ignition and carburettor all go on before the exhaust?",
+        "steps": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see the engine turn the rear wheel and find out how the gearbox changes its speed.",
+        "steps": [
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

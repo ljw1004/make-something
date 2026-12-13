@@ -1,0 +1,98 @@
+[
+  {
+    "step": 1,
+    "reason": "The hollow inner sleeve looks sized to slide over the iron first.",
+    "choice": 1,
+    "expectation": "The core will still need the outer winding.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cap looks easy to fit but I want to see where the high voltage comes from."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inner layer is in place as expected.",
+    "reaction": "A neat fit, though I still wonder why the wires differ.",
+    "step": 2,
+    "reason": "Finish the coil by sliding the second sleeve over the first.",
+    "choice": 1,
+    "expectation": "An ignition coil with both windings around the iron.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new goal suggests a switch controls the coil.",
+    "reaction": "The picture just repeats the fit.",
+    "step": 3,
+    "reason": "I want to see which winding the contact breaker switches.",
+    "choice": 2,
+    "expectation": "The cam will open the contacts and cut current in one winding.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Red suggests the thick red winding, but I still have not seen the switch move.",
+    "reaction": "Slight letdown to get only a wire.",
+    "step": 4,
+    "reason": "Only action available. The cap should fit over the plug.",
+    "choice": 1,
+    "expectation": "A plug with a cable ready to connect to the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plug is ready to connect.",
+    "reaction": "Easy to picture the rubber gripping the plug.",
+    "step": 5,
+    "reason": "The sole option connects the plug to the voltage source.",
+    "choice": 1,
+    "expectation": "A spark across the gap when the contacts open.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The demonstration confirmed that the spark coincides with the contacts opening.",
+    "reaction": "Satisfying timing, but why does cutting current produce such a high voltage?",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the contacts open and the spark jump together gave the contact breaker a job I could describe.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Wrapping the thick winding repeated the first fit. I learned where both layers sit but still cannot explain why one has so many more turns.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I guessed the timing correctly, yet it still feels counterintuitive that opening a switch makes a spark appear elsewhere.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The wiring goal told me what to connect. Red hinted at the thick winding, but I could not tell for sure which winding the breaker controls or how the other produces thousands of volts.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what drives the little cam so the spark comes at the right piston position. That question held my interest more than choosing the assembly order.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

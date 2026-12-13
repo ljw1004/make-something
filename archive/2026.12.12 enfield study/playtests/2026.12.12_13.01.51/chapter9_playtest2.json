@@ -1,0 +1,113 @@
+[
+  {
+    "step": 1,
+    "reason": "Put the sliding gear on the ridges so it can slide along the shaft.",
+    "choice": 1,
+    "expectation": "The gear can move lengthwise but turns with the shaft.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The shorter shaft could fill one row, but I want to see what slides first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The groove looks like a place for the fork fingers.",
+    "reaction": "Curious whether the fork can shift a spinning gear.",
+    "step": 2,
+    "reason": "Fit the fork into that groove to push the gear sideways.",
+    "choice": 1,
+    "expectation": "The fingers straddle the shaft in the groove.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I need both rows in the case.",
+    "reaction": "Satisfying fit, though I still have not seen it move.",
+    "step": 3,
+    "reason": "Seat the assembled shaft while I have its layout in mind.",
+    "choice": 2,
+    "expectation": "One row occupied and the fork sticking out.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Either row seems equally good to start with."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shorter shaft goes underneath.",
+    "reaction": "Routine placement.",
+    "step": 4,
+    "reason": "Only move, fill the lower bearings to mesh the gears.",
+    "choice": 1,
+    "expectation": "Teeth on the two rows meet and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Different gear sizes suggest different turning speeds. I need to see how one pair gets picked.",
+    "reaction": "I wonder how they can all mesh at once.",
+    "step": 5,
+    "reason": "Only move. Connect the pedal to control the fork.",
+    "choice": 1,
+    "expectation": "Pressing the pedal moves the fork and sliding gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the pedal sits but still cannot trace it to the fork.",
+    "reaction": "Disappointed to see only the outside.",
+    "step": 6,
+    "reason": "Only move. Add the heel lever from the opening.",
+    "choice": 1,
+    "expectation": "The heel tap puts the slider in a position where it transmits no drive.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture where my heel goes. I still cannot explain how it skips straight to neutral.",
+    "reaction": "The opening hook went unanswered.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The groove gave me a concrete reason for the fork shape. I could imagine the fingers pushing the gear sideways as it spins.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both pedal results just described where the levers sit. I wanted to see what moved inside with a tap.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Seeing teeth meet at different diameters made me wonder how several pairs could mesh while only one sets the speed.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Either shaft seemed fine to install first. I could place the layshaft but still cannot explain what a pinion is or how the fork selects four speeds.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see which shaft drives the back wheel and what keeps turning in neutral.",
+        "steps": [
+          4,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

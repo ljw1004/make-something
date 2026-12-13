@@ -1,0 +1,124 @@
+[
+  {
+    "step": 1,
+    "reason": "The crank is in the engine and needs teeth to drive the cam wheels.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Engine"
+    },
+    "expectation": "The little gear should turn with the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I have teeth to mesh with a cam wheel.",
+    "reaction": "The position makes sense. I still cannot picture what keyed means.",
+    "step": 2,
+    "reason": "Both wheels have teeth. I am guessing which goes first.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The exhaust wheel should mesh with the small gear.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Inlet cam wheel",
+          "with": "Engine"
+        },
+        "reason": "I see no matching dots on the crank gear to distinguish them."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I take pinion to mean the small crank gear. A larger wheel would turn more slowly.",
+    "reaction": "Curious whether the inlet wheel touches the crank or the exhaust wheel.",
+    "step": 3,
+    "reason": "The engine names the missing wheel.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine without inlet cam"
+    },
+    "expectation": "Both cams should now be in mesh, perhaps on opposite sides of the little gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bump must be the lobe and the sliding foot seems to be the follower. I can place the rod now.",
+    "reaction": "Satisfying to see how a spinning wheel can tip a lever up at the head.",
+    "step": 4,
+    "reason": "The flat foot rests on a cam, so I will fit it while the barrel side is bare.",
+    "choice": {
+      "combine": "Pushrod and follower",
+      "with": "Engine"
+    },
+    "expectation": "The rods should reach up beside the barrel from the cams.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Cylinder head",
+          "with": "Engine"
+        },
+        "reason": "The rockers might need to be in place to locate the rod tops."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "There is a rod for each rocker and the head goes on last.",
+    "reaction": "The two rods are just where I expected.",
+    "step": 5,
+    "reason": "Only the head remains and it holds the rockers.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine ready for its head"
+    },
+    "expectation": "The rods should meet the rockers so the crank can control when the valves open.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Half speed makes sense now. Each bump comes round once in two crank turns, so the two upward trips can have different valve positions.",
+    "reaction": "That last picture made the opening fact useful. I still want to know what happens on the two downward trips.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The bump lifting the foot gave me a way to trace movement all the way to a valve. I could predict where the rods would go.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "I paused at pinion. I guessed it was the little crank gear from its position. I still cannot explain the keyed centre or tell exactly which gears touch the inlet wheel.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The same piston can rise twice with different valves open or shut. That gave the half-speed gearing a purpose.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "I guessed exhaust first. The dots looked like clues but I never learned what to line up or how to set the bumps at the right angles.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow what goes in and out on each stroke and see where the push on the piston comes from.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

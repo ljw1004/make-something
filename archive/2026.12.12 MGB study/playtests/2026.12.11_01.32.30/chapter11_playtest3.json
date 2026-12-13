@@ -1,0 +1,147 @@
+[
+  {
+    "step": 1,
+    "reason": "The hollow row of joined gears appears to fit over the fixed shaft, with the needle bearings between them.",
+    "choice": {
+      "combine": "Gearshaft needle bearings",
+      "with": "Joined lower gears"
+    },
+    "expectation": "The rollers should fit inside the joined gears so they can turn around the shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rollers line the hollow gear cluster, so the fixed shaft looks like the next fit.",
+    "reaction": "The picture makes the rollers' placement clear.",
+    "step": 2,
+    "reason": "The shaft should pass through the roller-lined hollow gears.",
+    "choice": {
+      "combine": "Fixed lower shaft",
+      "with": "Lower gears with rollers"
+    },
+    "expectation": "The joined gears will be mounted on the shaft and able to turn together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The joined gears turn together around the stationary shaft; the next goal is to bring the gear rows together.",
+    "reaction": "The stationary mark makes the difference between shaft and gear motion clear.",
+    "step": 3,
+    "reason": "Second gear appears to belong on the output shaft, matching the goal of letting it spin freely.",
+    "choice": {
+      "combine": "Second gear",
+      "with": "Gearbox output shaft"
+    },
+    "expectation": "Second gear will sit on the output shaft while remaining free to turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Second gear turns freely around a smooth section of the output shaft; third gear may fit similarly.",
+    "reaction": "The picture makes the loose fit clear.",
+    "step": 4,
+    "reason": "The goal calls for both second and third gears to spin freely, so I will add third gear to the output shaft.",
+    "choice": {
+      "combine": "Third gear",
+      "with": "Output shaft with second gear"
+    },
+    "expectation": "Third gear will also sit on the output shaft and turn freely.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both gears now visibly turn around the stationary output shaft, completing the free-spinning goal.",
+    "reaction": "The moving stripes make the loose fit easy to understand.",
+    "step": 5,
+    "reason": "The remaining goal is to bring the two rows of teeth together, so I’ll try combining the lower gears with the output shaft.",
+    "choice": {
+      "combine": "Lower gears on fixed shaft",
+      "with": "Output shaft with two loose gears"
+    },
+    "expectation": "The lower gear teeth will meet the teeth on the loose gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower gears must go into the case before the rows can be brought together; the failed attempt installed them automatically.",
+    "reaction": "I had overlooked the case as a support for the fixed shaft.",
+    "step": 6,
+    "reason": "The output shaft with its loose gears should fit into the case above the lower gear row.",
+    "choice": {
+      "combine": "Output shaft with two loose gears",
+      "with": "Lower gears in the case"
+    },
+    "expectation": "The two rows of teeth will mesh inside the case.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The input shaft joins the output shaft before they enter the case; the attempted combination did that automatically.",
+    "reaction": "I had not expected the input shaft to be needed first.",
+    "step": 7,
+    "reason": "The aligned shafts and their gears now appear ready to fit into the case above the lower row.",
+    "choice": {
+      "combine": "Input and output shafts in line",
+      "with": "Lower gears in the case"
+    },
+    "expectation": "The shafts will fit into the case and their gears will meet the lower gear row.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The upper and lower gear rows now mesh and turn in opposite directions; the remaining reverse gear may still need fitting.",
+    "reaction": "The picture makes the opposite rotation easy to follow.",
+    "step": 8,
+    "reason": "The reverse gear and pin are the remaining parts, so I’ll try fitting them into the assembled gearbox.",
+    "choice": {
+      "combine": "Reverse gear and pin",
+      "with": "Two rows of meshing gears"
+    },
+    "expectation": "The reverse gear and its pin will fit into the gearbox alongside the other gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The reverse gear fits on its own pin beside the two rows, completing the gearbox goals. The upper gears can spin loose until one is chosen, though how selection locks one was not shown.",
+    "reaction": "I was curious about how the extra wheel produces reverse, but its placement alone did not explain that.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the two gear rows together made their opposite directions of rotation clear, building on the distinction between loose gears and their stationary shaft.",
+        "steps": [
+          3,
+          4,
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The two attempts to join the rows were mildly repetitive: each revealed a prerequisite instead, although automatic fitting kept progress moving.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I expected the rows to fit together directly, but the lower gears needed the case and the upper assembly needed the input shaft first.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Adding the reverse gear had a plausible location, but its role in reversing motion was not explained, so I relied on its label and the fact it was the remaining part.",
+        "steps": [
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how choosing a gear connects a freely spinning wheel to the output shaft, since this chapter leaves that relationship open.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

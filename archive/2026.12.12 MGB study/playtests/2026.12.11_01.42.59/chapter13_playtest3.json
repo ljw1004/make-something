@@ -1,0 +1,144 @@
+[
+  {
+    "step": 1,
+    "reason": "The carrier’s circular pegs look suited to holding the small planet gears through their centre holes.",
+    "choice": {
+      "combine": "Planet gears",
+      "with": "Planet carrier"
+    },
+    "expectation": "The small gears should mount on the carrier’s pegs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The planet gears are mounted, leaving a space in the middle for the sun gear.",
+    "reaction": "The pegs and holes fitted as expected.",
+    "step": 2,
+    "reason": "The sun gear looks sized to sit in the empty centre among the planet gears.",
+    "choice": {
+      "combine": "Sun gear",
+      "with": "Carrier with planets"
+    },
+    "expectation": "The sun gear should sit in the centre and engage the planet gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sun gear fills the centre and meshes with the planet gears, leaving the outer ring to enclose them.",
+    "reaction": "The teeth meet as expected.",
+    "step": 3,
+    "reason": "The outer ring’s inward-facing teeth should surround the planet gears.",
+    "choice": {
+      "combine": "Outer ring gear",
+      "with": "Planets around sun"
+    },
+    "expectation": "The planet gears should nest inside the ring and engage its teeth.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The planet gears now mesh with the surrounding ring, completing the gear set.",
+    "reaction": "The inward-facing teeth fit as expected.",
+    "step": 4,
+    "reason": "The brake ring’s sloping face looks like a gripping surface for the sliding cone.",
+    "choice": {
+      "combine": "Fixed brake ring",
+      "with": "Sliding cone"
+    },
+    "expectation": "The cone should meet the brake ring along its sloping face.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake ring must line the housing first; that completed the gripping-surface goal.",
+    "reaction": "I expected the cone to attach directly, so the housing requirement surprised me.",
+    "step": 5,
+    "reason": "The cone’s lined sloping face should now fit against the brake ring in the housing.",
+    "choice": {
+      "combine": "Sliding cone",
+      "with": "Housing with brake ring"
+    },
+    "expectation": "The cone should fit inside the housing against the brake ring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone fits onto the central gear rather than directly into the housing; the assembled gears can now be fitted into the case.",
+    "reaction": "I was surprised by the fitting order again.",
+    "step": 6,
+    "reason": "The gear set and cone appear ready to fit inside the housing with its brake ring.",
+    "choice": {
+      "combine": "Gears with sliding cone",
+      "with": "Housing with brake ring"
+    },
+    "expectation": "The gears and cone should fit inside the housing, bringing the cone near the brake ring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gears and cone are in the housing, with the cone facing the fixed ring.",
+    "reaction": "The faces line up as expected.",
+    "step": 7,
+    "reason": "The oil pistons and switch valve seem intended to operate the sliding cone in the housing.",
+    "choice": {
+      "combine": "Oil pistons and switch valve",
+      "with": "Gears in housing"
+    },
+    "expectation": "The pistons and valve should fit to the housing and operate the cone.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil-operated pistons pull the cone against the fixed ring, stopping the centre gear while the outer gears turn. The working overdrive is ready to fit behind the gearbox.",
+    "reaction": "The cone acting like a brake makes its purpose clearer, though I cannot yet explain the speed change.",
+    "step": 8,
+    "reason": "The remaining goal is to fit the overdrive behind the gearbox, and both assemblies are ready.",
+    "choice": {
+      "combine": "Working overdrive",
+      "with": "Four-speed gearbox"
+    },
+    "expectation": "The overdrive should attach behind the gearbox and show how it changes cruising speed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "With the centre gear held still, the planet gears move around it and push the outer ring ahead, so the output turns faster and the same road speed takes fewer engine turns.",
+    "reaction": "The final explanation made the purpose of holding the centre gear still much clearer.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the overdrive to the gearbox connected the assembled gears to the cruising goal: holding the centre still lets the output pull ahead of the input.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The two failed direct fittings were a little repetitive: the matching sloping faces suggested a connection, but not the required assembly order.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the cone acts like a brake on the centre gear, rather than simply joining two moving parts.",
+        "steps": [
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The required fitting order felt unclear: the brake ring had to go into the housing, and the cone onto the gear set, before their matching faces could meet. Compatibility feedback revealed both steps.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how the gearbox connects to the wheels, especially since the final explanation made the overdrive's effect understandable.",
+        "steps": [
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

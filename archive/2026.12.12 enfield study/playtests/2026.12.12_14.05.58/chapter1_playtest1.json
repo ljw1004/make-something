@@ -1,0 +1,120 @@
+[
+  {
+    "step": 1,
+    "reason": "The split hoop looks like it can open to fit a groove.",
+    "choice": {
+      "combine": "Piston ring",
+      "with": "Piston"
+    },
+    "expectation": "The ring should sit in a groove.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "All three grooves are filled so I can move to the rod.",
+    "reaction": "One ring filling three grooves caught me off guard.",
+    "step": 2,
+    "reason": "The new goal suggests putting the small eye inside the piston before inserting the pin.",
+    "choice": {
+      "combine": "Connecting rod",
+      "with": "Piston ready"
+    },
+    "expectation": "The small eye should line up with the pin hole.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bush is a sleeve for the wide eye. I will try the rod again.",
+    "reaction": "I missed the matching dark rings. I still cannot tell why the wide end had to come first.",
+    "step": 3,
+    "reason": "The rod now has its sleeve and the piston is ready.",
+    "choice": {
+      "combine": "Connecting rod",
+      "with": "Piston ready"
+    },
+    "expectation": "The small eye should now line up with the hole.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The aligned holes give the pivot pin a path.",
+    "reaction": "Satisfying to picture the pin going straight through all three openings.",
+    "step": 4,
+    "reason": "The pivot pin spans both sides and should let the rod swing.",
+    "choice": {
+      "combine": "Piston pivot pin",
+      "with": "Unpinned piston"
+    },
+    "expectation": "The pin will hold the rod in the piston while allowing it to pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The free eye still needs a connection to the wheel.",
+    "reaction": "The flush fit was easy to picture.",
+    "step": 5,
+    "reason": "The goal names this pair and the offset hole would let the rod push the wheel round.",
+    "choice": {
+      "combine": "Crankpin",
+      "with": "Flywheel"
+    },
+    "expectation": "The pin should stick out off centre for the large eye.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now identify the crank as the wheel with its offset pin.",
+    "reaction": "It helped to get the name after seeing the parts.",
+    "step": 6,
+    "reason": "Only two assemblies remain and the sleeved eye looks made for the projecting pin.",
+    "choice": {
+      "combine": "Piston and rod",
+      "with": "Crank"
+    },
+    "expectation": "The eye should ride on the pin as the piston moves up and down and the wheel turns.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can trace the circular motion at the wide end and straight motion at the piston.",
+    "reaction": "Seeing both motions described together made the offset pin click.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Making the crank and joining the rod gave me a way to picture how a straight push can turn a wheel. I could follow the pin in a circle and imagine the rod changing angle at the piston.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The ring fit was obvious, but one hoop became three bands and I still could not explain what they do.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "I thought the rod was ready. The automatic fit showed me that a bush is a sleeve inside the wide eye. I still do not know what floats or how the oil hole works.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "I could see where the sleeve belonged once fitted, but could not see why it had to go in before aligning the other end with the piston. I repeated the same command and it worked.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can picture one turn now, but the opening said the piston gets just one push every two turns. I want to know what keeps the crank turning between pushes and how the power reaches the back wheel.",
+        "steps": [
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

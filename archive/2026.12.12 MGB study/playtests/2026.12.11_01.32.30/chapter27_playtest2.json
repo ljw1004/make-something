@@ -1,0 +1,150 @@
+[
+  {
+    "step": 1,
+    "reason": "The gear has an off-centre hole that appears to fit the pin, a likely first step toward turning rotation into a push and pull.",
+    "choice": {
+      "combine": "Off-centre wiper pin",
+      "with": "Large wiper gear"
+    },
+    "expectation": "The pin will sit away from the gear’s centre and travel in a circle as it turns.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pin is mounted off-centre on the gear, ready to connect to the rod.",
+    "reaction": "The fit matches what I expected.",
+    "step": 2,
+    "reason": "The rod’s round eye looks suited to the projecting pin, which could turn the gear’s rotation into sliding motion.",
+    "choice": {
+      "combine": "Wiper rod and slider",
+      "with": "Wiper gear with pin"
+    },
+    "expectation": "The rod will connect to the pin and move back and forth as the gear turns.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod now connects the off-centre pin to a straight slider, suggesting how rotation becomes back-and-forth movement.",
+    "reaction": "The connection fits the expected mechanism.",
+    "step": 3,
+    "reason": "The motor's screw-shaped gear looks likely to drive the large gear and complete the push-pull mechanism.",
+    "choice": {
+      "combine": "Wiper motor",
+      "with": "Gear and sliding rod"
+    },
+    "expectation": "The motor will turn the gear, moving the slider back and forth.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The motor turns the wheel and its off-centre pin, making the slider move back and forth as expected.",
+    "reaction": "Seeing the full motion described makes the linkage clearer.",
+    "step": 4,
+    "reason": "The toothed cable looks likely to run through the curved tubes toward both wiper gears.",
+    "choice": {
+      "combine": "Toothed wiper cable",
+      "with": "Curved wiper tubes"
+    },
+    "expectation": "The cable will sit inside the tubes, ready to transmit the push and pull.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable runs through the tubes, with exposed sections at two gaps that may meet the wiper gears.",
+    "reaction": "The two gaps make the likely connections clearer.",
+    "step": 5,
+    "reason": "The exposed cable looks positioned to engage the two wiper gears.",
+    "choice": {
+      "combine": "Two wiper gears",
+      "with": "Cable in curved tubes"
+    },
+    "expectation": "The gears will engage the cable at the gaps so its movement can turn both shafts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable meshes with both gears, linking their upward-pointing shafts.",
+    "reaction": "The two exposed gaps now make sense.",
+    "step": 6,
+    "reason": "The blades should attach to the linked shafts to complete the wiper linkage.",
+    "choice": {
+      "combine": "Wiper arms and blades",
+      "with": "Linked wiper shafts"
+    },
+    "expectation": "Each wiper arm will fit onto one of the linked shafts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both blades are now attached to the geared shafts; the remaining task is to drive them and fit them to the windscreen.",
+    "reaction": "The two blade connections are clear.",
+    "step": 7,
+    "reason": "The push-pull motor should drive the cable linking the wiper shafts.",
+    "choice": {
+      "combine": "Push-pull wiper motor",
+      "with": "Linked wiper blades"
+    },
+    "expectation": "The motor will move the cable back and forth, turning both wiper shafts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The motor now drives both blade shafts back and forth through the linkage; the assembly is ready to fit to the body.",
+    "reaction": "The described motion makes the complete linkage easier to follow.",
+    "step": 8,
+    "reason": "The wiper assembly needs to be mounted on the body to sweep the windscreen.",
+    "choice": {
+      "combine": "Motor and both wipers",
+      "with": "Body with closed roof"
+    },
+    "expectation": "The two blades will fit against the windscreen and sweep together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fitted blades sweep overlapping arcs, confirming that the continuously turning motor drives both back and forth together. All goals are complete.",
+    "reaction": "The final description ties the separate connections together clearly.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the motor to both wipers was most worthwhile: I can now explain how an off-centre pin makes a slider push and pull, and how the cable turns both geared shafts.",
+        "steps": [
+          3,
+          5,
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Attaching the blades was straightforward progress but added less to my understanding than building the linkage.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The two gaps in the tubes turned out to expose the spiral cable exactly where the wiper gears mesh with it.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, though I initially inferred the cable and tube pairing from their shapes rather than knowing how the cable would engage the gears. The final explanation calls it a flexible rack without defining that term separately.",
+        "steps": [
+          4,
+          5,
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would choose to continue because tracing familiar movements through the described parts made the wipers easier to understand and predict.",
+        "steps": [
+          3,
+          5,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

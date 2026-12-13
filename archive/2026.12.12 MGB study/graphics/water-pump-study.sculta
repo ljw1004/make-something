@@ -1,0 +1,81 @@
+# Exploded water pump for the car study. Illustrative dimensions in mm.
+# Model the fit about the Z axis, then lift the impeller clear of the casting
+# and slide it alongside. Reverse the final move to seat it in the pocket.
+units("mm")
+
+# Drafted mounting flange. The rounded lobes carry four through-bolts.
+def polar(a,r) = (r*cos(a),r*sin(a))
+def flange_r(a,base,reach) = base+reach*(1/(1+18*(1-cos(a-0.42)))+1/(1+18*(1-cos(a-2.06)))+1/(1+18*(1-cos(a-3.61)))+1/(1+18*(1-cos(a-5.55))))
+def flange_ring(base,reach) = [polar(i*pi/56,flange_r(i*pi/56,base,reach)) for i in range(112)]
+def bolt_hole(a) = cyl(4.6,35,z0=1,segs=64,at=(45*cos(a),45*sin(a),0))
+
+_flange_root = flange_ring(32,5)
+_flange_draft = flange_ring(36.4,10)
+_flange_side = flange_ring(38.8,13.5)
+_flange_rim = flange_ring(39,13.6)
+_flange_face = flange_ring(38.1,13.3)
+_flange = loft([(6,_flange_root),(13,_flange_draft),(18,_flange_side),
+  (22.8,_flange_rim),(24,_flange_face)])
+_bearing_body = revolve([(0,-32),(11.4,-32),(12.9,-31),(13.4,-28),
+  (13.8,-16),(15,-11),(18,-6),(22.1,-2),(26.7,1),(30.5,4),(33,8),
+  (34.3,11),(0,11)],segs=96)
+
+# Hose spigot, bead and widened root, with a continuous bore into the pocket.
+def spigot(shape) = shape | rot(77,0,8) | move(0,-22,2)
+_spigot = spigot(revolve([(0,-13),(8,-13),(12.7,-10),(14,-7),(15.5,-3),
+  (16.2,0),(16.8,5),(16,9),(14.1,14),
+  (12.8,19),(12,23),(11.6,27),(11.6,36.4),(12.3,37.4),(12.9,38.7),
+  (12.8,40.2),(11.9,41.5),(0,41.5)],segs=96))
+_passage = spigot(revolve([(0,-8),(10.3,-8),(10.3,12),(9,22),
+  (8.6,36.5),(8.6,40.5),(9.1,41.8),(9.1,44),(0,44)],segs=96))
+
+# A rounded pocket floor and a raised seal seat surround the shaft bore.
+_pocket = revolve([(0,10),(8.4,10),(9.3,9.6),(10,7.3),(11.2,5.3),
+  (13.8,4.7),(24.7,4.7),(28.3,5.2),(30.8,6.7),(32.2,8.9),
+  (32.7,12),(32.7,22.9),(33.8,24.2),(33.8,28),(0,28)],segs=96)
+_shaft_bore = revolve([(0,-35),(7.2,-35),(7.2,-32.3),(6.35,-31.4),
+  (6.35,7.8),(7,10.3),(7,13),(0,13)],segs=72)
+
+pump_housing = _bearing_body
+  | add(_flange)
+  | add(_spigot)
+  | cut(_pocket)
+  | cut(_passage)
+  | cut(_shaft_bore)
+  | cut(bolt_hole(0.42))
+  | cut(bolt_hole(2.06))
+  | cut(bolt_hole(3.61))
+  | cut(bolt_hole(5.55))
+  | smooth(35)
+  | mat("aged cast iron",color=(0.405,0.43,0.455),metallic=0.68,roughness=0.62)
+
+# Backplate, hub and straight shaft share an axis. Turned steps identify the
+# shaft and leave the vanes unobstructed on the wet side of the impeller.
+_wheel = revolve([(0,-46),(4.5,-46),(5.5,-45),(5.5,-37),
+  (5.95,-36.5),(5.95,10.4),(8.3,10.4),(9.1,10.7),(11.2,11.1),
+  (13.5,11.3),(28.2,11.3),(29.5,11.8),(30.3,12.8),
+  (30.3,14),(29.5,14.8),(13.2,14.8),(11.8,15.6),(11,17),
+  (11,20.8),(10.1,22),(0,22)],segs=96)
+
+# Backward-curved vanes with a broad root and tapered tip. The upper outline
+# is narrower and inset, producing the draft of a cast vane.
+def vane_point(t,width,inset) = polar(0.68-1.08*t+0.09*t*t+width*(0.19-0.14*t),9.5+19.6*t+inset*(1-2*t))
+# Traverse from root to tip on one edge and from tip to root on the other.
+def vane_outline(inset,width) = [vane_point((64.5-abs(i-64.5))/64,width*abs(i-64.5)/(64.5-i),inset) for i in range(130)]
+
+_vane_base = vane_outline(0,1)
+_vane_draft = vane_outline(0.2,0.76)
+_vane_top = vane_outline(0.55,0.6)
+_vane = loft([(13.9,_vane_base),(15.2,_vane_base),
+  (22.8,_vane_draft),(23.5,_vane_top)])
+
+impeller = _wheel
+  | add(_vane | rot(0,0,12))
+  | add(_vane | rot(0,0,72))
+  | add(_vane | rot(0,0,132))
+  | add(_vane | rot(0,0,192))
+  | add(_vane | rot(0,0,252))
+  | add(_vane | rot(0,0,312))
+  | move(82,49,38)
+  | smooth(35)
+  | mat("muted bare steel",color=(0.47,0.47,0.44),metallic=0.78,roughness=0.42)

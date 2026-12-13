@@ -1,0 +1,181 @@
+[
+  {
+    "step": 1,
+    "reason": "The folded fins can fit between the parallel tubes, leaving spaces for air around them.",
+    "choice": {
+      "combine": "Radiator tubes",
+      "with": "Folded radiator fins"
+    },
+    "expectation": "The fins and tubes will form the main heat-exchanging part of the radiator.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fins bridge the tubes while leaving air gaps; the panel still needs its tanks.",
+    "reaction": "The visible gaps make the radiator's room for air clear.",
+    "step": 2,
+    "reason": "The tanks have hose necks and should connect to the open ends of the radiator tubes.",
+    "choice": {
+      "combine": "Radiator tubes and fins",
+      "with": "Top and bottom radiator tanks"
+    },
+    "expectation": "The tanks will attach to the tube panel to make a radiator.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tanks complete the radiator, and the next goal is to return cooled liquid to the engine.",
+    "reaction": "The tank hose necks make the later connections easier to picture.",
+    "step": 3,
+    "reason": "The impeller's bladed wheel should fit inside the housing's round pocket to form a water pump.",
+    "choice": {
+      "combine": "Water pump impeller",
+      "with": "Water pump housing"
+    },
+    "expectation": "The impeller and housing will form a water pump.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The impeller and housing make a pump that moves liquid from the wheel's centre toward its outer rim.",
+    "reaction": "The cutaway makes the liquid's path through the pump clear.",
+    "step": 4,
+    "reason": "The fan and pulley appear to share a hub, which should connect to the pump's shaft.",
+    "choice": {
+      "combine": "Fan, pulley and belt",
+      "with": "Water pump"
+    },
+    "expectation": "The fan and pulley will attach to the pump so one shaft can turn the fan and impeller.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump wheel share a shaft, but the belt is still loose.",
+    "reaction": "The shared shaft makes their linked motion clear.",
+    "step": 5,
+    "reason": "The pump assembly needs to join the engine, and its loose belt suggests a connection to an engine-driven wheel.",
+    "choice": {
+      "combine": "Fan on the water pump",
+      "with": "Engine with circulating oil"
+    },
+    "expectation": "The pump will attach to the engine and its belt will connect to a drive.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump assembly cannot currently combine with anything, so another part likely needs fitting first.",
+    "reaction": "I was surprised the pump could not yet attach to the engine.",
+    "step": 6,
+    "reason": "The heat valve and outlet cover belong at the top of the engine, according to the chapter introduction.",
+    "choice": {
+      "combine": "Heat valve and outlet cover",
+      "with": "Engine with circulating oil"
+    },
+    "expectation": "The valve and cover will attach to the engine to provide a controlled outlet for warm water.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Engine with circulating oil"
+        },
+        "reason": "Checking the engine's available partners could clarify the required order."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heat valve is a thermostat: it opens a path toward the radiator when the water gets hot. The engine is now ready for another connection.",
+    "reaction": "The explanation makes the valve's purpose clearer.",
+    "step": 7,
+    "reason": "The pump assembly could not attach before the thermostat was fitted, so I will try it with the updated engine.",
+    "choice": {
+      "combine": "Fan on the water pump",
+      "with": "Engine with heat valve"
+    },
+    "expectation": "The pump and fan will attach to the engine, with the belt connecting to its drive.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Engine with heat valve"
+        },
+        "reason": "I could check its available partners if the fitting order remains unclear."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The thermostat fitting made the pump assembly available, and the belt now links the crank pulley to the pump pulley and fan.",
+    "reaction": "The connection explains what drives the fan and pump; the required fitting order was less obvious.",
+    "step": 8,
+    "reason": "The bent hoses should connect the radiator's necks to the engine's cooling system.",
+    "choice": {
+      "combine": "Bent radiator hoses",
+      "with": "Radiator"
+    },
+    "expectation": "The hoses will attach to the radiator, preparing it for connection to the engine.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Bent radiator hoses"
+        },
+        "reason": "I could check their available partners if the connection order is different."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hoses are attached to the radiator, with both open ends facing the engine.",
+    "reaction": "Their positions make the intended connection clear.",
+    "step": 9,
+    "reason": "The radiator hoses are ready to connect to the engine and pump assembly.",
+    "choice": {
+      "combine": "Radiator with hoses",
+      "with": "Belt-driven fan and pump"
+    },
+    "expectation": "The hoses will connect the radiator to the engine, completing the cooling circuit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed circuit shows hot water entering the radiator, transferring heat through the fins to the air, and returning cooler to the engine.",
+    "reaction": "Following the tracer beads made the cooling path satisfying to picture.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the radiator to the engine brought the separate pieces together and explained where the heat goes: from water through tubes and fins to moving air.",
+        "steps": [
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed attempt to attach the pump was confusing: the game did not explain why the heat valve had to be fitted first.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The thermostat stays shut while the engine warms up, then opens a route to the radiator when the water gets hot. I had relied on the heat valve's label before that explanation.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "Having to fit the thermostat before attaching the pump felt like an unexplained ordering requirement, even though both parts have clear roles once installed.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another system explained through its moving parts; the pump's flow and the completed cooling circuit were especially clear.",
+        "steps": [
+          3,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

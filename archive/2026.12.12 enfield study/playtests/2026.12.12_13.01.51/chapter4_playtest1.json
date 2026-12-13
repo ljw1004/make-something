@@ -1,0 +1,90 @@
+[
+  {
+    "step": 1,
+    "reason": "Only choice. The crank needs teeth to drive the cam wheels.",
+    "choice": 1,
+    "expectation": "A small gear turns with the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the next wheel beside the crank centre.",
+    "reaction": "Straightforward fit.",
+    "step": 2,
+    "reason": "Only move. I want to see how the teeth give half speed.",
+    "choice": 1,
+    "expectation": "A larger exhaust wheel meshes with the small gear. Unsure what the dots mean.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I assume pinion means the little crank gear. A larger wheel would turn slower.",
+    "reaction": "The size clue helped, though I cannot tell if it has twice the teeth.",
+    "step": 3,
+    "reason": "Only move and the missing wheel is named.",
+    "choice": 1,
+    "expectation": "The inlet wheel meshes on the other side of the crank gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet wheel takes its turn from the exhaust wheel. One cam turn matches the interval between piston pushes.",
+    "reaction": "Opposite directions made me rethink the layout.",
+    "step": 4,
+    "reason": "Only move. The sliding foot looks like it could ride over the raised cam lobe.",
+    "choice": 1,
+    "expectation": "The rod rises as the bump passes under its foot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Two rods reach the height of the two rocker arms. I still have to guess how the follower moves.",
+    "reaction": "I wanted to see the foot meeting the cam.",
+    "step": 5,
+    "reason": "Only move. Fit the head to connect the rods to the valve levers.",
+    "choice": 1,
+    "expectation": "Each rising rod tips a rocker to press a valve open once per cam turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I see why timing spans two crank turns. The two upward trips have different valve states.",
+    "reaction": "Satisfying to picture the same piston motion doing two jobs. I still wanted the downward trips explained.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the head tied the rods and rockers to the two different upward trips. That gave the half-speed gearing a purpose.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The rods just appeared beside the barrel. I still assume the follower is the foot that rides the cam bump and lifts the rod.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "I expected both cams to run directly off the crank gear. Opposite rotation made me picture one driving the other.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Every move was the only option. I could follow the assembly but cannot explain why exhaust goes first or how the dots set timing. I guessed pinion meant the small gear.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what enters on the downward trips and how only one gets a push.",
+        "steps": [
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

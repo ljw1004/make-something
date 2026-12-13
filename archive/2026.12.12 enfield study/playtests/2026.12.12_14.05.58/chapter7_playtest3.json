@@ -1,0 +1,114 @@
+[
+  {
+    "step": 1,
+    "reason": "The hollow inner winding looks like it fits directly over the iron.",
+    "choice": {
+      "combine": "Fine inner winding",
+      "with": "Iron core"
+    },
+    "expectation": "The core should have one coil around it with room for the outer sleeve.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fine wire is in place so I can add the outer layer.",
+    "reaction": "Satisfying to picture the copper wrapped neatly around the iron.",
+    "step": 2,
+    "reason": "The second sleeve should fit over the first.",
+    "choice": {
+      "combine": "Thick outer winding",
+      "with": "Coil core"
+    },
+    "expectation": "This should finish the ignition coil. I wonder which wire gets the high voltage.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know how the layers fit but still have the voltage question.",
+    "reaction": "Curious whether the cam acts as a switch.",
+    "step": 3,
+    "reason": "The new goal pairs the breaker with the coil and the hinged contacts look like they could cut current.",
+    "choice": {
+      "combine": "Contact breaker",
+      "with": "Ignition coil"
+    },
+    "expectation": "I expect the cam to open the contacts in the circuit for one winding.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Plug lead",
+          "with": "Spark plug"
+        },
+        "reason": "The cap looks like a direct fit for the other goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The red wire suggests the breaker connects to the red outer winding, though I have yet to see it move.",
+    "reaction": "The colour helped. I wanted to see the contacts open.",
+    "step": 4,
+    "reason": "The rubber cap on the lead should fit over the plug to give the coil a path to it.",
+    "choice": {
+      "combine": "Plug lead",
+      "with": "Spark plug"
+    },
+    "expectation": "A capped plug ready to connect to the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Only the connection to the coil remains.",
+    "reaction": "The elbow gripping the plug made the fit easy to picture.",
+    "step": 5,
+    "reason": "These are the only two pieces left and the cable should carry the high voltage to the plug.",
+    "choice": {
+      "combine": "Spark plug and lead",
+      "with": "Ignition coil"
+    },
+    "expectation": "I expect a spark across the gap when the breaker switches.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I know the spark coincides with the contacts opening. I still cannot explain how the two windings produce thousands of volts.",
+    "reaction": "It was striking to see a gap open in one place and a spark cross another.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The final demonstration made the name contact breaker click for me. I could see exactly when the spark happened.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Wiring the breaker gave me the least information. The goal told me the pair and the red wire only hinted at which winding it reached.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I expected switching to matter, but it was curious that the spark came just as the contacts separated. I usually picture closing a switch to make something work.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The fits made sense. The choice of many fine turns inside and spaced thick turns outside still felt unexplained. I cannot tell which winding supplies the plug or why the turn counts matter here.",
+        "steps": [
+          1,
+          2,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what turns the little breaker cam so the plug sparks at the right point in the piston cycle.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

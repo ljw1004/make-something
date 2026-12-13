@@ -1,0 +1,123 @@
+[
+  {
+    "step": 1,
+    "reason": "The shaft looks like it fits the channel between the two round recesses.",
+    "choice": {
+      "combine": "Pump spindle",
+      "with": "Timing cover"
+    },
+    "expectation": "The pins should sit at opposite ends ready for the discs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spindle is now part of the cover, so I can fit the discs there.",
+    "reaction": "The shaft bridging the circles was easy to picture.",
+    "step": 2,
+    "reason": "The round disc matches an open circle. I see no clue about which goes first.",
+    "choice": {
+      "combine": "Feed pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "One pin should engage the small pump.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Return pump disc",
+          "with": "Timing cover"
+        },
+        "reason": "The wider pump looks equally ready to fit."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The right seat is for the return pump.",
+    "reaction": "Satisfying fit, though I still cannot see how the pin moves the plunger.",
+    "step": 3,
+    "reason": "The cover names the missing part.",
+    "choice": {
+      "combine": "Return pump disc",
+      "with": "Timing cover without return pump"
+    },
+    "expectation": "The wide plunger should fill the right seat and complete the pump pair.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wider right plunger identifies the return pump as the one that clears the flywheels.",
+    "reaction": "I liked being able to connect the size clue to a job.",
+    "step": 4,
+    "reason": "I am guessing the filter sits near the pumps since they move the oil.",
+    "choice": {
+      "combine": "Oil filter",
+      "with": "Timing cover"
+    },
+    "expectation": "The felt cylinder should fit into the cover somewhere along the oil path.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Oil filter",
+          "with": "Engine"
+        },
+        "reason": "Neither picture shows a filter socket, so the engine could house it."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The filter goes below the discs. The cover looks ready to attach.",
+    "reaction": "Glad the guess worked. I still wonder which pump sends oil through the felt.",
+    "step": 5,
+    "reason": "These are the only two pieces left and the engine needs the pumps.",
+    "choice": {
+      "combine": "Timing cover",
+      "with": "Engine"
+    },
+    "expectation": "The engine should drive the spindle and circulate oil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can trace a pipe up to the rocker arms, but I still cannot tell what turns the spindle.",
+    "reaction": "I recognized the rocker arms and wanted to see the oil move.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing both plungers side by side let me use the opening clue to work out that the return pump clears oil from around the flywheels.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The final picture showed where the cover goes. I missed seeing how a spinning pin makes a plunger slide and how that pushes oil along.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I had been thinking about oil around the flywheels. The pipe showed me it also has to reach the levers above the valves.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "I guessed the filter belonged with the pumps. I saw no place for it until it appeared below the discs, and I still cannot tell which pump moves oil through it.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. Fitting the two pumps was satisfying and I want to see how the turning crank gets the back wheel moving.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

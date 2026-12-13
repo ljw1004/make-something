@@ -1,0 +1,163 @@
+[
+  {
+    "step": 1,
+    "reason": "The bent wire head looks like it could hook through a small hole on the hub.",
+    "choice": {
+      "combine": "Front spoke",
+      "with": "Front hub and drum"
+    },
+    "expectation": "The spokes will stick out from the hub ready for the rim.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front spoke",
+          "with": "Front rim"
+        },
+        "reason": "The rim has holes too, but I would tighten the nuts last."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Neither end can go in yet. I will try filling the open drum first.",
+    "reaction": "Surprised given the matching holes.",
+    "step": 2,
+    "reason": "The shoes need a drum to push against.",
+    "choice": {
+      "combine": "Front brake",
+      "with": "Front hub and drum"
+    },
+    "expectation": "The shoes will sit inside the drum and the hub will accept spokes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I will check what the hub itself accepts.",
+    "reaction": "Puzzled that both obvious attachments are blocked.",
+    "step": 3,
+    "reason": "I need a clue to the assembly order.",
+    "choice": {
+      "inspect": "Front hub and drum"
+    },
+    "expectation": "Perhaps the rim has to line up with the hub first.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Inner tube",
+          "with": "Ribbed front tyre"
+        },
+        "reason": "This would settle the separate tyre goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The game counts positioning the loose parts as a combination.",
+    "reaction": "The gap makes the next move clear.",
+    "step": 4,
+    "reason": "Spokes can now bridge the two rows of holes.",
+    "choice": {
+      "combine": "Front spoke",
+      "with": "Front hub inside rim"
+    },
+    "expectation": "The wires will hold the hub centred and connect it to the rim for braking.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new goal confirms where the brake goes.",
+    "reaction": "Satisfying to close that gap.",
+    "step": 5,
+    "reason": "The hub is now part of the wheel and the brake goal is active.",
+    "choice": {
+      "combine": "Front brake",
+      "with": "Front wheel without tyre"
+    },
+    "expectation": "The brake plate will close the drum with the shoes inside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I will finish the tyre before trying the brake again.",
+    "reaction": "Frustrating to get the same rejection even with that goal visible.",
+    "step": 6,
+    "reason": "The tube fits inside the tyre as the goal says.",
+    "choice": {
+      "combine": "Inner tube",
+      "with": "Ribbed front tyre"
+    },
+    "expectation": "A tyre with its tube ready to go on the rim.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tyre is ready to mount.",
+    "reaction": "Straightforward.",
+    "step": 7,
+    "reason": "The wheel explicitly lacks a tyre and the brake is blocked.",
+    "choice": {
+      "combine": "Front tyre",
+      "with": "Front wheel without tyre"
+    },
+    "expectation": "The tyre will sit around the rim and unlock the brake.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The open drum is called out again. Only the brake remains.",
+    "reaction": "Relieved to see the cue, though the drum was open at the start.",
+    "step": 8,
+    "reason": "This is the only pair left.",
+    "choice": {
+      "combine": "Front brake",
+      "with": "Front wheel with open drum"
+    },
+    "expectation": "The brake will finally fit inside the hub.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the linked arms on the plate that closes the hub. I still cannot explain what holds the plate still while the drum turns.",
+    "reaction": "Glad it fit, but I wanted to see the shoes press against the drum.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the gap between the rows of holes and bridging it with wires made the path of braking force from hub to rim easy to picture.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Twice the brake could do nothing. The second rejection was especially confusing because the new goal explicitly asked for it.",
+        "steps": [
+          2,
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I expected to hook spokes into the hub first. Just laying the hub inside the rim counted as a move.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "I cannot explain why fitting a tyre around the outside changes whether the brake fits in the centre.",
+        "steps": [
+          5,
+          7,
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what the brake plate attaches to so the wheel can turn against the shoes.",
+        "steps": [
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

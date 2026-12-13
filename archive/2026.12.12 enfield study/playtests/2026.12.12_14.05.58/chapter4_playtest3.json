@@ -1,0 +1,117 @@
+[
+  {
+    "step": 1,
+    "reason": "The crank is already inside the engine and should drive the wheels.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Engine"
+    },
+    "expectation": "The small gear should mount on the crank with its dots visible.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Crank gear",
+          "with": "Exhaust cam wheel"
+        },
+        "reason": "Both have two dots that could line up."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dots point to a specific shaft and the engine name confirms which wheel goes there.",
+    "reaction": "Satisfying to see the pair of dots become a guide.",
+    "step": 2,
+    "reason": "Only the exhaust wheel has the matching double mark.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine without exhaust cam"
+    },
+    "expectation": "The two pairs should meet and the single dot should point toward the inlet position.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The exhaust wheel looks like the link between the crank and inlet gears.",
+    "reaction": "The spare dot ended up just where I expected.",
+    "step": 3,
+    "reason": "The remaining wheel has the matching single dot.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine without inlet cam"
+    },
+    "expectation": "The single dots should meet and both cam wheels should turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Twice the teeth explains half speed. One turn of the bumps now matches the two crank turns per piston push.",
+    "reaction": "That made the opening numbers click.",
+    "step": 4,
+    "reason": "The flat feet look like surfaces the rotating bumps could lift.",
+    "choice": {
+      "combine": "Pushrods",
+      "with": "Engine"
+    },
+    "expectation": "Each bump should raise its rod once per cam turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the rods moving upward and now expect the rocker arms to reverse that motion.",
+    "reaction": "Seeing what the feet do was satisfying.",
+    "step": 5,
+    "reason": "The head is the only remaining part and carries the levers above the valves.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine ready for its head"
+    },
+    "expectation": "A rising rod should tip a rocker arm and press a valve down.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can distinguish the two upward strokes by what the exhaust valve does. I still have to infer how the rocker moves.",
+    "reaction": "The different rises were memorable, though I wanted to follow the rod all the way to the valve.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the inlet wheel explained half speed through tooth counts. I could then see why a bump lifts its rod only once in two crank turns.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The last fitting was automatic in spirit. The cutaway skipped the contact between rod and rocker just when I wanted to check my lever prediction.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The exhaust wheel had two jobs in the puzzle. Its double dots matched the crank and its single dot guided the inlet wheel. I could predict the next fit before the goal changed.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No fit felt arbitrary. I could match the marks, though I could not explain how their positions set the exact moment each valve opens.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the power onward. I can picture the two rises now, but I still could not describe all four strokes in order or say when the inlet opens on the way down.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

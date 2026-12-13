@@ -1,0 +1,140 @@
+[
+  {
+    "step": 1,
+    "reason": "The casing has two rows of seats for the two shafts. I will start with the mainshaft.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The mainshaft will occupy one row.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Layshaft",
+          "with": "Gearbox casing"
+        },
+        "reason": "Either row looks open."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sliding gear goes on while the shaft is loose. I will retry the casing.",
+    "reaction": "I missed that prerequisite. The unchanged name made the picture useful.",
+    "step": 2,
+    "reason": "The shaft now carries a gear like the other shaft does.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The loaded shaft should fit into its seats.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Selector fork",
+          "with": "Mainshaft"
+        },
+        "reason": "The fingers might fit that groove, though I expect the pivot needs support."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork fits before installation too. I suspect it pushes the gear along the shaft.",
+    "reaction": "Pleased I spotted the fit, a bit frustrated to miss the order twice.",
+    "step": 3,
+    "reason": "The remaining levers look like external controls so I think the shaft is ready.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The shaft and fork should go inside together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower row is for the layshaft.",
+    "reaction": "Relieved to see the shaft seated.",
+    "step": 4,
+    "reason": "The gearbox name explicitly identifies the missing part.",
+    "choice": {
+      "combine": "Layshaft",
+      "with": "Gearbox without layshaft"
+    },
+    "expectation": "The gears on the lower shaft should line up with those above.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The size differences remind me of the cam gears where tooth counts changed turning speed.",
+    "reaction": "Curious how the fork picks which pair drives.",
+    "step": 5,
+    "reason": "The new goal names the exact pair.",
+    "choice": {
+      "combine": "Gear pedal",
+      "with": "Gearbox"
+    },
+    "expectation": "The pedal should move the selector fork.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the pedal sits but its connection to the fork is still a guess.",
+    "reaction": "Disappointed to see only the outside.",
+    "step": 6,
+    "reason": "Only the heel lever and gearbox remain and the goal calls for that lever.",
+    "choice": {
+      "combine": "Neutral finder",
+      "with": "Gearbox"
+    },
+    "expectation": "The heel pad will let the rider go straight from fourth to neutral as promised.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rear position explains how my heel could reach the short pedal. I still cannot trace what it moves inside.",
+    "reaction": "I wanted to see the jump from fourth to neutral.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing a large gear opposite each small one let me reuse the earlier cam wheel lesson. I could picture how different pairs might give different speeds.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both pedal pictures just showed where the levers stick out. I wanted to see one press move the gold fork and find out what stops driving in neutral.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I tried the same pair three times. The game fitted the sliding gear and then the fork for me before the shaft went in. I had expected the fork pivot to need the case first.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The fork fingers made sense in the groove. Why the fork had to go on before the shaft entered the case felt arbitrary. The name Mainshaft stayed the same through both changes.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the power to the wheel. I can identify the layshaft as the lower shaft but cannot explain its role, what the hollow sleeve does or how sliding one gear selects four speeds.",
+        "steps": [
+          1,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

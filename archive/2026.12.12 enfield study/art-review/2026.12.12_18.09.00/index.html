@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bullet 350 · Which gaps belong?</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;background:#f6f4ee;color:#242623;font:16px/1.5 system-ui,sans-serif}
+  main {width:min(1580px,94%);margin:2rem auto 5rem}
+  h1,h2,p {margin:0 0 .7rem}
+  h1 {font-size:clamp(1.6rem,3.2vw,2.75rem);font-weight:600;letter-spacing:-.035em}
+  h2 {font-size:1.08rem;margin-top:1.3rem}
+  p {max-width:76ch}
+  a {color:#155e55;text-underline-offset:3px}
+  section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.4rem}
+  small {display:block;font-size:.84rem;margin-top:.55rem;color:#454939}
+  .view {display:block;position:relative;overflow:hidden;background:#e7e4d9;aspect-ratio:1.2;cursor:zoom-in}
+  .view img {position:absolute;display:block}
+  .game img {width:187%;left:-43%;top:-45%}
+  .game.old img {width:189%;left:-39%;top:-25%}
+  .old,.motion {display:none}
+  #earlier:checked ~ section .current, #motion:checked ~ section .current {display:none}
+  #earlier:checked ~ section .old, #motion:checked ~ section .motion {display:block}
+  .right img {width:194%;left:-48%;top:-45%}
+  #whole:checked ~ section .view {aspect-ratio:4/3}
+  #whole:checked ~ section .view img {width:100%;inset:0;margin:auto}
+  input {width:1.2em;height:1.2em;vertical-align:middle;accent-color:#155e55}
+  label {cursor:pointer;font-weight:600;margin-right:1em}
+  input, label {display:inline-block}
+  .left {width:100%;display:block}
+  .tray {display:flex;gap:1em;flex-wrap:wrap;align-items:center;background:#e7e4d9;padding:1em}
+  .tray img {max-width:100%;height:auto}
+  @media(max-width:850px){section {grid-template-columns:1fr}}
+</style>
+<main>
+  <h1>Which gaps belong on a Bullet 350?</h1>
+  <p>Start under the cylinder. Follow the exhaust back to the rider’s footrest, then look up through the space under the carburettor. Select any picture to open the original.</p>
+  <input type="checkbox" id="whole"><label for="whole">Whole bikes</label>
+  <input type="radio" name="view" id="current" checked><label for="current">Rebuilt</label>
+  <input type="radio" name="view" id="earlier"><label for="earlier">Earlier</label>
+  <input type="radio" name="view" id="motion"><label for="motion">Running</label>
+  <section>
+    <div>
+      <h2>Kathgodam, India · right side</h2>
+      <a class="view right" href="kathgodam.jpg"><img src="kathgodam.jpg" alt="Black Bullet 350 with the exhaust bending close beneath the timing case and the gear pedal in front of the rider’s footrest"></a>
+      <small>© Yann Forget / <a href="https://commons.wikimedia.org/wiki/File:Enfield_Bullet_350,_Kathgodam,_India.jpg">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA 4.0</a> · 2011 · 3000 × 2250</small>
+    </div>
+    <div>
+      <h2>The study · chapters 22 and 23</h2>
+      <a class="view game current" href="../../../../contrib/mechanic-enfield/assets/items/bullet.webp"><img src="../../../../contrib/mechanic-enfield/assets/items/bullet.webp" alt="The right side with the timing cover, separate gearbox, gear pedal and curved exhaust"></a>
+      <a class="view game old" href="earlier.png"><img src="earlier.png" alt="Earlier combined view with a long gap above the exhaust"></a>
+      <a class="view game motion" href="../../../../contrib/mechanic-enfield/assets/items/running-animated.webp"><img loading="lazy" src="../../../../contrib/mechanic-enfield/assets/items/running-animated.webp" alt="The bike running on its stand. The engine section opens to show the piston and two chains."></a>
+      <small><a href="../../preview.html#bench22">Build a Bullet</a> · The same exterior returns in chapter 23.</small>
+    </div>
+  </section>
+  <section>
+    <div>
+      <h2>Paris · left side</h2>
+      <a href="paris.jpg"><img class="left" src="paris.jpg" alt="Left side of a Bullet 350 with a smooth long chaincase and a brake pedal below it"></a>
+      <small>deansfa / <a href="https://commons.wikimedia.org/wiki/File:Royal_Enfield_Bullet.JPG">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a> · 2002 · 1280 × 960</small>
+    </div>
+    <div>
+      <h2>What the photographs show</h2>
+      <p>Both bikes have some daylight behind the cylinder. The fins are exposed to the air. The frame also leaves room behind the front mudguard.</p>
+      <p>On the right the rounded timing cover, gearbox and controls fill much of the lower space. The pipe turns tightly under them. On the left the broad primary chaincase covers the drive to the clutch. In <b>Earlier</b> that broad case sits on the exhaust side. In <b>Rebuilt</b> it stays on the far side. In <b>Running</b> the engine opens and the two left-hand chains show through from behind.</p>
+      <p>These are two different 350s photographed from different angles. The dates describe the photographs. Neither identifies a factory-standard 2000 bike. The pannier, crash bar and split seat are poor guides to the trim of this particular model.</p>
+      <h2>Chapter 22 · loose fittings</h2>
+      <p>The rider’s footrests share a bar. The passenger pegs are already on the frame. The toolbox stays open until it goes on the bike.</p>
+      <div class="tray">
+        <img src="../../../../contrib/mechanic-enfield/assets/items/tank-22.webp" width="96" alt="Petrol tank">
+        <img src="../../../../contrib/mechanic-enfield/assets/items/saddle-22.webp" width="118" alt="Saddle">
+        <img src="../../../../contrib/mechanic-enfield/assets/items/rests.webp" width="87" alt="Rider’s footrests">
+        <img src="../../../../contrib/mechanic-enfield/assets/items/tools-22.webp" width="109" alt="Open toolbox with the ring spanner in its pocket">
+      </div>
+    </div>
+  </section>
+</main>
+</html>

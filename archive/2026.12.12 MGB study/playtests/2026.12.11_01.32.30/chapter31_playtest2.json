@@ -1,0 +1,166 @@
+[
+  {
+    "step": 1,
+    "reason": "The fan wheel has a central hub, and the motor has a bare shaft, so they appear to fit together.",
+    "choice": {
+      "combine": "Heater fan motor",
+      "with": "Barrel fan wheel"
+    },
+    "expectation": "The fan wheel will mount on the motor shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan wheel fits on the motor shaft, completing that goal. I can now work on the heater's water supply.",
+    "reaction": "The shaft-and-hub fit was straightforward.",
+    "step": 2,
+    "reason": "The valve has a hose neck, so connecting it to the heater hoses is a plausible start on the water supply.",
+    "choice": {
+      "combine": "Heater water valve",
+      "with": "Heater water hoses"
+    },
+    "expectation": "The hoses will connect to the water valve.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The valve is now attached to a hose, ready to connect to the little radiator.",
+    "reaction": "The connection was as expected.",
+    "step": 3,
+    "reason": "The radiator has two projecting tube ends that appear suited to the heater hoses.",
+    "choice": {
+      "combine": "Heater hoses with valve",
+      "with": "Little heater radiator"
+    },
+    "expectation": "The hoses will connect to the radiator to provide its water supply.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hoses connect the little radiator to the engine, completing its water-supply goal. The next goal is to provide air outlets.",
+    "reaction": "The return pipe makes the water route clearer.",
+    "step": 4,
+    "reason": "The casing has a rectangular chamber that looks suited to holding the little radiator.",
+    "choice": {
+      "combine": "Plumbed heater radiator",
+      "with": "Heater casing"
+    },
+    "expectation": "The radiator will fit inside the heater casing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plumbed radiator has no available combination yet, so fitting it into the casing must wait.",
+    "reaction": "That was unexpected; the chamber seemed like a plausible fit.",
+    "step": 5,
+    "reason": "The casing has a round fan opening, so the motor-driven fan looks like a natural next fit.",
+    "choice": {
+      "combine": "Motor-driven fan",
+      "with": "Heater casing"
+    },
+    "expectation": "The fan will fit into the casing's round opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan is now in the heater box, so the box may be ready to receive the radiator.",
+    "reaction": "The fan fit as expected.",
+    "step": 6,
+    "reason": "The fan is installed, and the box still has a chamber that appears suited to the radiator. This is a guess after the earlier attempt failed.",
+    "choice": {
+      "combine": "Fan in heater box",
+      "with": "Plumbed heater radiator"
+    },
+    "expectation": "The radiator will fit into the box beside the fan.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The radiator fits beside the fan once the fan is installed in the box.",
+    "reaction": "The required order was not obvious from the shapes alone.",
+    "step": 7,
+    "reason": "The control cable and flap both have mechanisms that look suited to moving the air-directing door.",
+    "choice": {
+      "combine": "Heater control cable",
+      "with": "Air flap"
+    },
+    "expectation": "The cable will attach to the flap lever so it can move the flap.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable now operates the flap, which can potentially direct air in the heater box.",
+    "reaction": "The connection to the flap lever was as expected.",
+    "step": 8,
+    "reason": "The controlled flap appears suited to directing air from the fan and radiator toward the outlets.",
+    "choice": {
+      "combine": "Cable-controlled flap",
+      "with": "Fan beside radiator"
+    },
+    "expectation": "The flap will fit into the heater box to control the airflow.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable-controlled flap now sits across the heater outlet, ready to direct airflow.",
+    "reaction": "Its placement at the outlet makes its purpose clearer.",
+    "step": 9,
+    "reason": "The remaining windscreen and foot outlets should connect to the heater to complete the airflow paths.",
+    "choice": {
+      "combine": "Windscreen and foot outlets",
+      "with": "Heater with air flap"
+    },
+    "expectation": "The outlets will attach to the heater, allowing air to reach the feet and windscreen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outlets complete the heater: the flap directs warm air either toward the feet or up the windscreen. All goals are complete.",
+    "reaction": "The final picture made the two air paths easy to distinguish.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the flap and outlets was most worthwhile: I can now explain how one heater sends warm air to either the feet or the glass.",
+        "steps": [
+          7,
+          8,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying to put the radiator straight into the casing was frustrating because their shapes suggested a fit, but the game required the fan to be installed first.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The radiator could not be fitted until the fan was in the box; that ordering was not apparent from the descriptions.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The fan-first installation order felt arbitrary: the result showed the parts side by side but did not explain why the radiator had to wait.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would choose to continue: tracing the flap and outlets made the heater's everyday function understandable, although I would hope for clearer explanations of assembly-order restrictions.",
+        "steps": [
+          4,
+          6,
+          8,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

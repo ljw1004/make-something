@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "The shaft looks like it fits the channel between the recesses.",
+    "choice": {
+      "combine": "Pump spindle",
+      "with": "Timing cover"
+    },
+    "expectation": "The pins should end up in the two recesses.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spindle is part of the cover now, so I will add the discs there.",
+    "reaction": "Seeing the shaft bridge both circles made the layout easy to picture.",
+    "step": 2,
+    "reason": "The small round disc looks like a fit for one circle.",
+    "choice": {
+      "combine": "Feed pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "One spindle pin should engage the feed pump.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Return pump disc",
+          "with": "Timing cover"
+        },
+        "reason": "Either pump looks ready to fit."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The narrow plunger is on the left, leaving the right seat for the wide one.",
+    "reaction": "I still cannot picture how the pin moves the plunger.",
+    "step": 3,
+    "reason": "The cover names the missing pump.",
+    "choice": {
+      "combine": "Return pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "The wide plunger should fill the right seat and complete the pump goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wider return plunger suggests this is the pump that clears the flywheels.",
+    "reaction": "I wondered why clearing oil needs a bigger pump.",
+    "step": 4,
+    "reason": "Neither the cover nor the engine shows a place for the felt cylinder.",
+    "choice": {
+      "inspect": "Oil filter"
+    },
+    "expectation": "I expect to find out which part holds the filter, probably the cover near the pumps.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Oil filter",
+          "with": "Timing cover"
+        },
+        "reason": "The pumps are there, but I see no obvious socket."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Inspection fitted the filter below the pumps. The cover is ready to attach.",
+    "reaction": "The position is clear now, though I cannot tell which way oil flows through it.",
+    "step": 5,
+    "reason": "These are the only two parts left.",
+    "choice": {
+      "combine": "Timing cover",
+      "with": "Engine"
+    },
+    "expectation": "The engine should drive the spindle teeth and start oil circulating.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pipe showed me one destination for oil, the rocker arms. I could not see what drives the spindle.",
+    "reaction": "I liked recognizing the arms from the cylinder head, but expected to see oil moving.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the return disc let me match the wider plunger to the opening clue about clearing oil from around the flywheels. Now I can tell the two pumps apart by sight.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The second disc was a straightforward fit named by the cover. The picture repeated the width difference when I wanted to see how a turning pin makes a plunger slide and push oil.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I expected the pumps down by the gears to serve the crank. The pipe going all the way up to the rocker arms gave me a new destination to think about.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "I needed compatibility feedback to place the filter. Neither picture showed a space below the pumps until it was fitted. I still cannot trace oil through the felt or explain why the return pump needs to be larger.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. Seeing the pipe reach a part I already knew made me curious to follow another connection, especially how the turning crank eventually drives the wheel.",
+        "steps": [
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,147 @@
+[
+  {
+    "step": 1,
+    "reason": "The thick-wire winding has a hollow centre that looks suited to the iron core, starting the spark-supplying coil.",
+    "choice": {
+      "combine": "Thick-wire winding",
+      "with": "Ignition coil core"
+    },
+    "expectation": "The winding should fit around the core.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The thick-wire winding fits around the core; the fine-wire winding is the likely next part of the coil.",
+    "reaction": "The fit matched the picture I expected.",
+    "step": 2,
+    "reason": "The remaining fine-wire winding looks like the other layer needed to build the ignition coil.",
+    "choice": {
+      "combine": "Fine-wire winding",
+      "with": "Core with first winding"
+    },
+    "expectation": "The fine-wire winding will join the core and first winding to form the ignition coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two windings around the iron core completed the coil; the remaining goals concern switching and distributing its sparks.",
+    "reaction": "The layered construction is clear, although I don't yet know how it produces a spark.",
+    "step": 3,
+    "reason": "The springs have hooks and the timing weights pivot, so they look like matching parts of the timing mechanism.",
+    "choice": {
+      "combine": "Distributor weight springs",
+      "with": "Swing-out timing weights"
+    },
+    "expectation": "The springs should attach to the weights and resist their swinging outward.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs link the weights to posts and stretch as the weights swing apart, confirming their fit.",
+    "reaction": "The motion is clear, though their role in timing is not yet explained.",
+    "step": 4,
+    "reason": "The four-bump cam looks suited to opening the ignition points four times per turn.",
+    "choice": {
+      "combine": "Four-bump timing cam",
+      "with": "Ignition points and condenser"
+    },
+    "expectation": "The cam will operate the contacts as its four bumps pass them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cam first fits onto the spring-loaded weights; their outward movement shifts the cam's mark ahead of the shaft's mark.",
+    "reaction": "The automatic fit was helpful, though why the timing shifts is still unclear.",
+    "step": 5,
+    "reason": "The cam is now mounted, and its four bumps still look suited to operating the ignition points.",
+    "choice": {
+      "combine": "Cam on timing weights",
+      "with": "Ignition points and condenser"
+    },
+    "expectation": "The mounted cam will open the contacts four times per turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The mounted cam opens the contact pads four times per turn, completing the switching goal.",
+    "reaction": "The picture makes the four openings easy to predict.",
+    "step": 6,
+    "reason": "The rotor looks like it belongs inside the distributor to direct sparks toward the cap contacts.",
+    "choice": {
+      "combine": "Spark distributor rotor",
+      "with": "Distributor with timed points"
+    },
+    "expectation": "The rotor will fit onto the distributor's turning mechanism.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor turns on the same spindle as the four-bump cam, positioning it to distribute sparks as the switch operates.",
+    "reaction": "The shared spindle makes the relationship between the moving parts clearer.",
+    "step": 7,
+    "reason": "The cap has four contacts and leads, so it looks suited to fitting over the turning rotor.",
+    "choice": {
+      "combine": "Distributor cap and leads",
+      "with": "Rotor above the points"
+    },
+    "expectation": "The cap will cover the rotor, allowing its metal tip to approach each of the four contacts in turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor sweeps past four contacts, each connected to a separate plug lead. The ignition coil still needs to supply the distributor.",
+    "reaction": "The cutaway makes the one-at-a-time distribution clearer.",
+    "step": 8,
+    "reason": "The coil supplies the spark and the distributor directs it to the plug leads, so they should connect.",
+    "choice": {
+      "combine": "Ignition coil",
+      "with": "Distributor with plug leads"
+    },
+    "expectation": "The coil will connect to the distributor so sparks can be sent to the four leads in turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil connects to the distributor, whose turning arm directs sparks to four plug leads in turn; all goals are complete.",
+    "reaction": "The final picture makes sharing one coil among four plugs clear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the cap and connecting the coil made it possible to explain how one turning arm sends sparks to four separate leads in turn.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Building the coil showed its layers but did not explain how they produce a spark.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The timing cam had to go on the spring-loaded weights before it could operate the points; their movement shifted its mark relative to the shaft.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The weights' effect on the cam was visible, but why the timing should shift remained unexplained. I initially matched the parts largely by their labels.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how these mechanisms connect to the rest of the car, especially if later explanations clarify how the spark is made.",
+        "steps": [
+          2,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

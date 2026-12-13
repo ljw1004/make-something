@@ -1,0 +1,142 @@
+[
+  {
+    "step": 1,
+    "reason": "Fit the slats into the rim to begin the grille and make a place for the badge.",
+    "choice": 1,
+    "expectation": "I expect a framed grille, with gaps between the slats for air; the badge may still need fitting.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "This also advances a goal, but I want to build the grille first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The slats are framed, leaving the middle exposed for the badge.",
+    "reaction": "That matched my expectation; the exposed centre makes the next fitting clear.",
+    "step": 2,
+    "reason": "Add the badge to finish the grille goal.",
+    "choice": 1,
+    "expectation": "The badge and its bar will attach to the middle of the framed grille.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The badge completes the grille, and finishing the body is now a goal.",
+    "reaction": "The badge landed where I expected; the new goal points toward the remaining bodywork.",
+    "step": 3,
+    "reason": "Fit the bonnet catch to advance the remaining original goal.",
+    "choice": 1,
+    "expectation": "The pin and catch will attach beneath the hinged bonnet, though I don't yet know how they meet the body.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The boot lid also advances the bodywork, but the bonnet has a specific outstanding goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The catch is fitted under the bonnet; the front crosspiece may provide its matching latch opening.",
+    "reaction": "The projecting pin and hook make the fitting visible, though their operation is still unclear.",
+    "step": 4,
+    "reason": "Attach the bonnet to the front wings and crosspiece to advance the bodywork.",
+    "choice": 1,
+    "expectation": "The hinged bonnet will join the front section, with its catch near the crosspiece opening; I am unsure how it locks.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The boot lid also needs fitting, but I want to continue assembling the front."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The release frees the pin, while the hook keeps the bonnet partly closed until unhooked by hand.",
+    "reaction": "The two-stage catch is clearer now; the cutaway explains why the bonnet only pops up a little.",
+    "step": 5,
+    "reason": "Fit the completed grille to the nose to continue assembling the front bodywork.",
+    "choice": 1,
+    "expectation": "The grille will fill the opening between the front wings, with air still able to pass between its slats.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The boot lid also needs fitting, but I want to finish the front assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The grille now fills the front opening, with the badge beneath the bonnet.",
+    "reaction": "That placement matched my expectation.",
+    "step": 6,
+    "reason": "Fit the boot lid; it is the only offered combination and should advance the bodywork.",
+    "choice": 1,
+    "expectation": "The hinged boot lid will attach to the rear of the body, though the item label doesn't show exactly where.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The boot lid now fits into the rear deck, leaving the nose to join the body.",
+    "reaction": "Its flush placement matched my expectation.",
+    "step": 7,
+    "reason": "Join the nose to the body; this is the only offered combination and advances the remaining bodywork goal.",
+    "choice": 1,
+    "expectation": "The front wings and grille will attach to the body; the bumpers and plates will likely still need fitting.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front panels are now attached to the body, leaving the bumpers and plates to fit.",
+    "reaction": "The assembly matched my expectation.",
+    "step": 8,
+    "reason": "Fit the bumpers and plates to advance the remaining goal; this is the only offered combination.",
+    "choice": 1,
+    "expectation": "The bumpers and number plates will attach at the front and rear, likely completing the bodywork goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bumpers and plates finish the bodywork and complete the chapter. The grille still leaves spaces for air.",
+    "reaction": "The finished front matched my expectation, though the ending was more visual than mechanical.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the bonnet to the front section was most worthwhile: the cutaway explained how the release frees the pin while a separate hook holds the bonnet until unhooked.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Joining the boot lid and then the nose was predictable assembly, with only one combination offered at each point.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The bonnet's two-stage catch changed my understanding: releasing it does not immediately let the bonnet open all the way.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The boot lid's pairing with an item labelled 'Seats with belts' relied on knowing that item represented the body; the label alone did not make the fitting location clear.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "I would continue if another chapter offered a mechanical explanation like the bonnet catch. The final body assembly was clear but mostly predictable.",
+        "steps": [
+          4,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

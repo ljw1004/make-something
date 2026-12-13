@@ -1,0 +1,130 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal names both parts.",
+    "choice": {
+      "combine": "Sliding gear",
+      "with": "Mainshaft"
+    },
+    "expectation": "The gear should slide along the ridges.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The groove is where the fork goes.",
+    "reaction": "Curious how the fork moves the gear.",
+    "step": 2,
+    "reason": "The fork fingers look spaced to straddle the gear in that groove.",
+    "choice": {
+      "combine": "Selector fork",
+      "with": "Mainshaft"
+    },
+    "expectation": "Tipping the fork should slide the gear along the shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork fits but I have yet to see it move. Both shafts go into the case next.",
+    "reaction": "The gold makes the fork easy to pick out.",
+    "step": 3,
+    "reason": "I have the mainshaft ready and the case has two rows of supports.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "One row should remain open for the layshaft.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Layshaft",
+          "with": "Gearbox casing"
+        },
+        "reason": "The goal gives no order for the two shafts."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The second shaft goes below the mainshaft.",
+    "reaction": "As expected.",
+    "step": 4,
+    "reason": "The empty bearings and the new name both point to the layshaft.",
+    "choice": {
+      "combine": "Layshaft",
+      "with": "Gearbox without layshaft"
+    },
+    "expectation": "The teeth on the two rows should mesh.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Different sized pairs could change speed like the crank and cam gears. I still wonder how one pair gets chosen.",
+    "reaction": "Satisfying to picture the big and small gears filling the same space together.",
+    "step": 5,
+    "reason": "The goal calls for the gear pedal and its lever could move the fork.",
+    "choice": {
+      "combine": "Gear pedal",
+      "with": "Gearbox"
+    },
+    "expectation": "Pressing the pedal should shift the fork and sliding gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the pedal sticks out but its link to the fork is still a guess.",
+    "reaction": "Disappointed to miss the shift.",
+    "step": 6,
+    "reason": "Only the neutral finder and gearbox remain. The heel pad matches the opening line.",
+    "choice": {
+      "combine": "Neutral finder",
+      "with": "Gearbox"
+    },
+    "expectation": "A heel tap should take it out of fourth so the engine can turn without driving the wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rear pedal explains where my heel goes. How it finds neutral from fourth remains unclear.",
+    "reaction": "I wanted to see the gears move before the chapter ended.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing each large gear opposite a small one let me use the earlier cam example to imagine how the two shafts could turn at different speeds.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both pedal results just showed where the levers stick out. I was waiting to see what happened inside when I pressed one.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I had not pictured a separate short pedal behind the gear lever. That made the opening heel tap easy to imagine.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "No fitting felt arbitrary. The goals gave away most pairings. I can identify the layshaft as the lower shaft but cannot trace power through it, explain how the selector fork chooses one of four speeds or say what disconnects in neutral.",
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see which shaft connects to the clutch and how the turning motion gets out to the back wheel.",
+        "steps": [
+          4,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

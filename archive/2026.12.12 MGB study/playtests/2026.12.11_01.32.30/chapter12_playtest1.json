@@ -1,0 +1,208 @@
+[
+  {
+    "step": 1,
+    "reason": "The sleeve's inside teeth appear to fit the hub's outer ridges, making a starting point for the speed matcher.",
+    "choice": {
+      "combine": "Gear-changing sleeve",
+      "with": "Synchroniser hub"
+    },
+    "expectation": "The sleeve will fit around the hub and slide along its ridges.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sleeve slides on the hub while turning with it, so the speed-matching rings are the next likely pieces.",
+    "reaction": "The sliding motion matches what I expected.",
+    "step": 2,
+    "reason": "The rings are named for third and fourth, matching the speed-matcher goal and the assembled sleeve and hub.",
+    "choice": {
+      "combine": "Third and fourth speed-matching rings",
+      "with": "Sleeve sliding on hub"
+    },
+    "expectation": "The rings will fit onto the sleeve and hub assembly to make the third-and-fourth speed matcher.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rings completed the third-and-fourth speed matcher, with the sleeve moving toward either ring.",
+    "reaction": "The two-ended arrangement makes sense for selecting between two gears.",
+    "step": 3,
+    "reason": "The selector rods have pins between them, suggesting they control how the forks move one at a time.",
+    "choice": {
+      "combine": "Gear selector forks",
+      "with": "Linked selector rods"
+    },
+    "expectation": "The forks will fit onto the linked rods, allowing the rods to control their movement.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The forks move with their rods, and the picture shows one moving while the others stay still.",
+    "reaction": "That makes the one-at-a-time goal easier to picture, though the pins' exact action remains unclear.",
+    "step": 4,
+    "reason": "The completed third-and-fourth synchroniser belongs in the gearbox to make those gears selectable.",
+    "choice": {
+      "combine": "Third and fourth synchroniser",
+      "with": "Gearbox with reverse gear"
+    },
+    "expectation": "The synchroniser will fit onto the gearbox shaft near the relevant gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The synchroniser cannot currently be combined, so another gearbox fitting appears to be needed first.",
+    "reaction": "That prerequisite was not clear from the visible parts.",
+    "step": 5,
+    "reason": "Inspecting the gearbox should reveal which available part can be fitted next.",
+    "choice": {
+      "inspect": "Gearbox with reverse gear"
+    },
+    "expectation": "The gearbox will list its currently compatible parts, possibly fitting one automatically.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Second-gear speed matcher",
+          "with": "Gearbox with reverse gear"
+        },
+        "reason": "It might need to be installed first, but the failed attempt makes checking useful."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gearbox also has no available partner yet, so I need to assemble other parts first.",
+    "reaction": "The required intermediate assembly is not obvious from the labels.",
+    "step": 6,
+    "reason": "The forks may connect the selector mechanism to another part before it can go into the gearbox.",
+    "choice": {
+      "inspect": "Forks on selector rods"
+    },
+    "expectation": "The inspection should show what can connect to the forks, possibly combining it automatically.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Second-gear speed matcher"
+        },
+        "reason": "It may also reveal the missing assembly step."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The forks also have no available partner yet, so they do not reveal the missing assembly step.",
+    "reaction": "The sequence remains unclear from the visible labels.",
+    "step": 7,
+    "reason": "The second-gear speed matcher may reveal which part must be fitted first.",
+    "choice": {
+      "inspect": "Second-gear speed matcher"
+    },
+    "expectation": "It will list any available partners, with an automatic combination if there is only one operation.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The second-gear matcher fits with sliding first gear, creating a first-and-second selector that may unlock the gearbox assembly.",
+    "reaction": "That pairing was not obvious to me from the descriptions.",
+    "step": 8,
+    "reason": "The new selector likely needs to join the gearbox so first and second can be selected.",
+    "choice": {
+      "combine": "First and second selector",
+      "with": "Gearbox with reverse gear"
+    },
+    "expectation": "The selector will fit into the gearbox near the relevant gears.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "First and second selector"
+        },
+        "reason": "I could check its available partners if the fitting is still blocked."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The first-and-second selector is now in the gearbox, which may allow the third-and-fourth synchroniser to be fitted.",
+    "reaction": "The previously unclear sequence is starting to make sense.",
+    "step": 9,
+    "reason": "With the first-and-second selector installed, I can retry fitting the third-and-fourth synchroniser.",
+    "choice": {
+      "combine": "Third and fourth synchroniser",
+      "with": "First and second in place"
+    },
+    "expectation": "The synchroniser will fit onto the upper shaft near third and fourth gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The third-and-fourth synchroniser now fits between third gear and the input gear, after the first-and-second selector was installed.",
+    "reaction": "The installation order is clearer now, although why it was required remains unexplained.",
+    "step": 10,
+    "reason": "The forks' curved prongs appear suited to the grooves in the selector sleeves, so they can connect the rods to the gearbox.",
+    "choice": {
+      "combine": "Forks on selector rods",
+      "with": "Speed matchers in the gearbox"
+    },
+    "expectation": "The forks will fit around the selector grooves so the rods can move them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The forks engage the sleeve grooves and carry the sleeves along the shaft as the rods slide.",
+    "reaction": "The picture makes the connection between the rods and sleeves clear.",
+    "step": 11,
+    "reason": "The gear lever is the remaining control needed to put the gears within reach of the driver.",
+    "choice": {
+      "combine": "Gear lever",
+      "with": "Gearbox with selector forks"
+    },
+    "expectation": "The lever will connect to the selector rods so it can move the forks and choose a gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed gearbox shows the ring matching speeds before the teeth engage, and fourth gear joining the two shafts directly.",
+    "reaction": "The final explanation makes the purpose of the speed matcher clearer.",
+    "step": 12,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the forks showed how a sliding rod moves a fork and sleeve; the final result then explained why matching speeds before engaging teeth matters.",
+        "steps": [
+          10,
+          11
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed fitting and inspections that found no partners were repetitive, without explaining what prerequisite was missing.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I expected to fit the third-and-fourth synchroniser directly, but first had to assemble and install the first-and-second selector. The reason for that order remained unclear.",
+        "steps": [
+          4,
+          7,
+          8,
+          9
+        ]
+      },
+      "arbitrary": {
+        "text": "Joining the second-gear speed matcher to sliding first gear was hard to predict from their descriptions; I relied on inspection rather than understanding why they belonged together.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another mechanism explained through its movement, though I would hope for clearer clues about required assembly order.",
+        "steps": [
+          7,
+          10,
+          11
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

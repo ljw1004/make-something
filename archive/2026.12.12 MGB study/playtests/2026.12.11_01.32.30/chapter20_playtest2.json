@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The pedal-end piston appears sized for the master cylinder's opening, beginning the connection to the pedal.",
+    "choice": {
+      "combine": "Pedal-end piston",
+      "with": "Master cylinder and pipes"
+    },
+    "expectation": "The piston will fit into the master cylinder.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The piston is now inside the master cylinder, ready to connect to the pedal rod.",
+    "reaction": "The cutaway made the fit clear.",
+    "step": 2,
+    "reason": "The pedal rod should connect to the piston to complete the first goal.",
+    "choice": {
+      "combine": "Brake pedal and rod",
+      "with": "Brake master cylinder"
+    },
+    "expectation": "The pedal and rod will connect to the master cylinder piston.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pedal rod now lines up with the cylinder piston, completing the pedal connection.",
+    "reaction": "The alignment makes the connection easy to picture.",
+    "step": 3,
+    "reason": "The rubber seal looks suited to fitting around the caliper piston before it goes into the clamp.",
+    "choice": {
+      "combine": "Caliper seal",
+      "with": "Caliper piston"
+    },
+    "expectation": "The seal will fit around the piston.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The seals fit inside the caliper body, not around the loose piston; the openings are ready for the pistons.",
+    "reaction": "The automatic correction clarified where the seals sit.",
+    "step": 4,
+    "reason": "The caliper pistons should fit into the sealed openings facing each other.",
+    "choice": {
+      "combine": "Caliper piston",
+      "with": "Caliper with empty bores"
+    },
+    "expectation": "The pistons will fit into the caliper's sealed openings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pistons now face each other across the caliper gap, completing the clamp-piston goal.",
+    "reaction": "The cutaway clarified how each piston slides through its seal.",
+    "step": 5,
+    "reason": "The friction lining and backing plate appear to be the two parts of a brake pad.",
+    "choice": {
+      "combine": "Pad friction lining",
+      "with": "Pad backing plate"
+    },
+    "expectation": "The lining will attach to the backing plate to make a brake pad.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lining and backing plate form a brake pad, ready to fit into the clamp.",
+    "reaction": "The picture makes the pad's two layers clear.",
+    "step": 6,
+    "reason": "The pad should sit beside a caliper piston so it can press against the disc.",
+    "choice": {
+      "combine": "Brake pad",
+      "with": "Caliper with pistons"
+    },
+    "expectation": "The brake pad will fit into the caliper gap.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The caliper now has two pads facing across a slot, ready to receive the disc.",
+    "reaction": "The picture makes the opposing pads easy to visualize.",
+    "step": 7,
+    "reason": "The brake disc should fit between the two pad linings.",
+    "choice": {
+      "combine": "Front brake disc",
+      "with": "Caliper with pads"
+    },
+    "expectation": "The disc will sit in the slot between the pads.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The disc now sits between the two pads, forming the wheel-end brake assembly.",
+    "reaction": "The picture makes the squeeze on both disc faces clear.",
+    "step": 8,
+    "reason": "The remaining goal is to connect the pedal to the front brakes, and the cylinder has pipes for that connection.",
+    "choice": {
+      "combine": "Pedal with cylinder",
+      "with": "Disc and caliper"
+    },
+    "expectation": "The cylinder pipes will connect the pedal to the caliper.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed connection shows how pressure at the caliper pistons makes the pads squeeze the disc and slow the wheel.",
+    "reaction": "The final cutaway tied the pedal and wheel-end assemblies together clearly.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the pedal assembly to the disc and caliper was most worthwhile: I can now explain how pressure moves the pistons and the pads rub against the disc to slow the wheel.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Making the pad from its lining and backing plate was straightforward but less revealing than seeing the completed squeeze.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I expected the seal to fit around the loose piston, but it sits in a groove inside the caliper body instead; the piston then slides through it.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The seal placement initially felt like a guess from the parts' shapes, though the correction and cutaway made its location clear. I still don't know why the seal has a square edge.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would choose another chapter to see another everyday car control explained through its moving parts; the brake assembly made the connection from pedal to wheel understandable.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

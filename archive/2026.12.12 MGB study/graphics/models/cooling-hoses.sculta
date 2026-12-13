@@ -1,0 +1,42 @@
+# Both hoses locate on real bores at their fitted positions. The upper hose
+# leaves the thermostat elbow, the lower one returns to the pump spigot.
+units("mm")
+
+def rubber(part) = part | smooth(42)
+  | mat("coolant hose rubber",color=(0.105,0.13,0.12),metallic=0.03,roughness=0.74)
+
+def upper_path(x0,x1) = bezier([(x0,24,120),(259,24,120),(313,14,146),
+  (339,-48,131),(375,-108,120),(403,-108,120),(x1,-108,120)],segs=48)
+def lower_path(p0,x1) = bezier([p0,(238,-75,-38),(236,-155,-44),
+  (320,-163,-184),(340,-153,-305),(388,-108,-279),(x1,-108,-279)],segs=56)
+
+_upper_hose = tube(upper_path(225,432),r=20.5)
+  | cut(tube(upper_path(220,438),r=17.5))
+_lower_hose = tube(lower_path((247,-40,-42.7),432),r=17.1)
+  | cut(tube(lower_path((249,-34,-43.5),438),r=13.6))
+
+upper_hose = rubber(_upper_hose)
+lower_hose = rubber(_lower_hose)
+upper_hose_section = rubber(_upper_hose
+  | cut(box(55,33,46,at=(405,-117,130))))
+lower_hose_section = rubber(_lower_hose
+  | cut(box(41,34,32,at=(414,-114,-271))))
+
+# Longitudinal inspection windows share the hose centreline. The opposite
+# rubber wall stays intact, including where the hose bends across the engine.
+upper_flow_window = rubber(_upper_hose | cut(tube(upper_path(225,432),r=18.5)
+  | move(6,-15,9)))
+lower_flow_window = rubber(_lower_hose | cut(tube(lower_path((247,-40,-42.7),432),r=15.8)
+  | move(5,-12,8)))
+upper_coolant = tube(upper_path(225,432),r=13.9)
+  | smooth(38) | mat("hot coolant",color=(0.72,0.18,0.10))
+lower_coolant = tube(lower_path((247,-40,-42.7),432),r=10.9)
+  | smooth(38) | mat("cooled coolant",color=(0.12,0.48,0.72))
+
+def clamp(ro,ri) = pipe(ro,ri,6.2,segs=64,z0=-3.1)
+  | add(box(9,11,5.5,at=(0,ro,0)))
+  | smooth(32)
+  | mat("coolant hose clamp",color=(0.55,0.57,0.53),metallic=0.73,roughness=0.41)
+
+top_clamp = clamp(21.3,20.2) | rot(0,90,0)
+bottom_clamp = clamp(17.8,16.8) | rot(0,90,0)

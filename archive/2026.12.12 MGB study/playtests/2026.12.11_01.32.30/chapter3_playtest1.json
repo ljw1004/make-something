@@ -1,0 +1,158 @@
+[
+  {
+    "step": 1,
+    "reason": "The large toothed wheel is labeled for the camshaft, so fitting them is a direct step toward keeping it in time with the crank.",
+    "choice": {
+      "combine": "Large cam sprocket",
+      "with": "Camshaft"
+    },
+    "expectation": "The large sprocket will attach to the camshaft so the timing chain can turn it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The large sprocket fits the camshaft, leaving the crank sprocket as another likely timing connection.",
+    "reaction": "The result matched my expectation.",
+    "step": 2,
+    "reason": "The small sprocket is labeled for the crank, which is already in the moving piston assembly.",
+    "choice": {
+      "combine": "Small crank sprocket",
+      "with": "Moving pistons and crank"
+    },
+    "expectation": "The small sprocket will attach to the crank so the chain can link it to the camshaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The small crank sprocket has no available operation yet, so another assembly step may be needed first.",
+    "reaction": "I’m unsure why the sprocket cannot be fitted yet.",
+    "step": 3,
+    "reason": "Checking the camshaft assembly should reveal what can be connected next without another blind guess.",
+    "choice": {
+      "inspect": "Camshaft with sprocket"
+    },
+    "expectation": "The inspection will show its available partners, possibly the crank assembly or timing chain.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The camshaft had to be installed in the block before the timing parts could be connected.",
+    "reaction": "The automatic installation clarified the order, though I could not have predicted it from the earlier result.",
+    "step": 4,
+    "reason": "The crank sprocket may now be available to fit to the assembly with the camshaft installed.",
+    "choice": {
+      "combine": "Small crank sprocket",
+      "with": "Camshaft in the block"
+    },
+    "expectation": "The small sprocket will attach to the crank at the front of the block.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Installing the camshaft first made it possible to fit the crank sprocket; the two marked wheels are now aligned.",
+    "reaction": "The matching marks make the timing connection easier to picture.",
+    "step": 5,
+    "reason": "The timing chain is a closed loop suited to linking the two toothed wheels.",
+    "choice": {
+      "combine": "Timing chain",
+      "with": "Large and small sprockets"
+    },
+    "expectation": "The chain will connect the sprockets so the crank can turn the camshaft in step.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The chain links both wheels, and the smaller wheel turns twice for each turn of the larger one.",
+    "reaction": "The marked-wheel motion makes the two-to-one relationship clear.",
+    "step": 6,
+    "reason": "The tensioner's curved shoe suggests it holds the timing chain against slack.",
+    "choice": {
+      "combine": "Chain tensioner",
+      "with": "Timing chain on both wheels"
+    },
+    "expectation": "The tensioner will press against the chain to keep it properly engaged with the wheels.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tensioner takes up the chain's bow, completing the timing goal and revealing the four-stroke goal.",
+    "reaction": "The picture confirms how the curved shoe helps the chain.",
+    "step": 7,
+    "reason": "The spark plugs appear to fit into the cylinder head, which still needs preparation.",
+    "choice": {
+      "combine": "Spark plugs",
+      "with": "Pushrod-operated valves"
+    },
+    "expectation": "The plugs will fit into the cylinder head as part of preparing it to meet the block.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plugs fit into the head, with their tips inside the chambers; the head gasket remains to be fitted.",
+    "reaction": "The picture makes the plugs’ position clear, though not yet their role in the four strokes.",
+    "step": 8,
+    "reason": "The gasket’s four large holes suggest it fits between the head and the block, so I’ll try fitting it to the head.",
+    "choice": {
+      "combine": "Head gasket",
+      "with": "Spark plugs in the head"
+    },
+    "expectation": "The gasket will fit against the head in preparation for joining it to the block.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gasket fits the head and seals gas around the four cylinder openings, completing the head preparation.",
+    "reaction": "Its sealing role is clearer now.",
+    "step": 9,
+    "reason": "The prepared head and timed block are ready to join for the four-stroke goal.",
+    "choice": {
+      "combine": "Cylinder head and gasket",
+      "with": "Tensioned timing chain"
+    },
+    "expectation": "The head will join the block, bringing the valves and plugs together with the pistons and timed shafts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Joining the head and block completed the four-stroke engine. I can now relate the four piston trips to filling, squeezing, the burning-gas push and clearing exhaust, with two crank turns per cam turn.",
+    "reaction": "The cutaway brought the separate timing and head assemblies together clearly.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Joining the head to the block was most worthwhile: the resulting cutaway connected the piston’s four trips to the complete cycle.",
+        "steps": [
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed crank sprocket attempt was the least informative on its own; it said nothing could be combined with it without explaining the prerequisite.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The smaller timing wheel makes two turns for each turn of the larger one, a relationship later tied to the four strokes.",
+        "steps": [
+          5,
+          9
+        ]
+      },
+      "arbitrary": {
+        "text": "Having to install the camshaft before fitting the crank sprocket felt like an unexplained ordering constraint. I initially relied on the sprocket’s label to choose where it belonged.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how these motions connect to turning the roadster’s wheels; the chain ratio and four-stroke sequence gave me a useful foundation.",
+        "steps": [
+          5,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

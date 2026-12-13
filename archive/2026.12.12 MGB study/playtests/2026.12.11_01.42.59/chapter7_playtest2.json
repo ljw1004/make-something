@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The tapered needle and carburettor piston appear to be the parts needed for the first goal.",
+    "choice": {
+      "combine": "Tapered fuel needle",
+      "with": "Carburettor piston"
+    },
+    "expectation": "The needle will attach to the piston so it can move with it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The needle now projects from the piston, completing that goal and revealing a goal to feed both carburettors.",
+    "reaction": "The attachment is clear, though how the needle measures fuel remains to be seen.",
+    "step": 2,
+    "reason": "The float and valve needle appear to be the parts for controlling the petrol level.",
+    "choice": {
+      "combine": "Hinged float and lid",
+      "with": "Float valve needle and seat"
+    },
+    "expectation": "The float will operate the valve as the petrol level changes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rising float pushes the pin into its opening, showing how the fuel level can close the valve.",
+    "reaction": "The hinge-and-pin motion is easy to picture.",
+    "step": 3,
+    "reason": "The float-operated valve belongs over the open bowl on the carburettor body.",
+    "choice": {
+      "combine": "Float-operated fuel valve",
+      "with": "Carburettor body and throttle"
+    },
+    "expectation": "The lid and float will fit onto the bowl to regulate its fuel level.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float and lid are now fitted to the bowl, with the float resting on the petrol surface.",
+    "reaction": "The cutaway makes the float's relationship to the fuel clear.",
+    "step": 4,
+    "reason": "The fuel jet's pinhole looks like the opening the tapered needle should enter, so fitting it to the carburettor is a plausible next step.",
+    "choice": {
+      "combine": "Fuel jet",
+      "with": "Carburettor with float bowl"
+    },
+    "expectation": "The jet will fit into the carburettor, ready for the needle to move in its opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The jet now opens into the air passage and connects to the float bowl through a fine pipe.",
+    "reaction": "The fuel's path to the air passage is clearer now.",
+    "step": 5,
+    "reason": "The needle projecting from the piston appears intended to enter the jet opening.",
+    "choice": {
+      "combine": "Piston with tapered needle",
+      "with": "Fuel jet in air passage"
+    },
+    "expectation": "The piston will fit into the carburettor with its needle extending into the jet.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The piston lifts the tapered needle, widening the gap at the jet; I can now see how its movement could admit more petrol.",
+    "reaction": "The widening gap makes the needle's role clearer.",
+    "step": 6,
+    "reason": "The dome and damper appear to cover and control the carburettor piston.",
+    "choice": {
+      "combine": "Dome and oil damper",
+      "with": "Piston above fuel jet"
+    },
+    "expectation": "The dome will fit over the piston, with the damper engaging its guide tube.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The carburettor is complete; the result explains that lower pressure lifts the piston and oil slows its initial rise.",
+    "reaction": "The damper's role is clearer, although the richer gulp is stated rather than fully explained.",
+    "step": 7,
+    "reason": "The inlet pipes have an empty opening beside the existing carburettor, suggesting the completed one fits there.",
+    "choice": {
+      "combine": "Complete SU carburettor",
+      "with": "Inlet pipes with one carburettor"
+    },
+    "expectation": "The second carburettor will attach to the empty branch of the inlet pipes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both carburettors are now fitted, and a crossbar operates their throttles together.",
+    "reaction": "The shared throttle linkage is a useful detail.",
+    "step": 8,
+    "reason": "The remaining goal is to feed both carburettors from the tank, so the working pump and twin carburettors should connect.",
+    "choice": {
+      "combine": "Petrol tank and working pump",
+      "with": "Twin carburettors"
+    },
+    "expectation": "The pump's petrol pipe will supply both carburettors.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump now feeds both float bowls, completing the chapter. The final explanation also connects the rising tapered needle to a wider fuel gap as airflow increases.",
+    "reaction": "The branching fuel supply and needle explanation bring the separate pieces together clearly.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the piston and needle above the jet was most worthwhile: I can now predict that lifting the tapered needle exposes a wider gap for fuel.",
+        "steps": [
+          5,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the dome and damper was less clear: the game says oil slows the piston and gives a richer gulp, but does not fully explain why slowing it produces that mixture.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The float closes the fuel valve by swinging up and pushing a pin into its opening; that simple motion makes the level control understandable.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt entirely purposeless, though I initially relied on the dome and damper's labels to guess where they belonged rather than understanding their function.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another mechanism explained through similarly concrete moving parts, especially if it also fills in gaps like the damper's effect on the mixture.",
+        "steps": [
+          5,
+          6,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

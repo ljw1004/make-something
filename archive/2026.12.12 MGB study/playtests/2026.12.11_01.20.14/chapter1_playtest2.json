@@ -1,0 +1,176 @@
+[
+  {
+    "step": 1,
+    "reason": "The compression rings look like a direct fit for sealing the piston.",
+    "choice": {
+      "combine": "Piston",
+      "with": "Compression rings"
+    },
+    "expectation": "The rings will fit around the piston as part of its seal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The compression rings became part of the piston, but the sealing goal may still require the oil-control ring.",
+    "reaction": "The fitting was straightforward; the result does not explain how the rings seal.",
+    "step": 2,
+    "reason": "The remaining ring appears to be another fitting for the piston.",
+    "choice": {
+      "combine": "Compression-sealed piston",
+      "with": "Oil-control ring"
+    },
+    "expectation": "The oil-control ring will fit onto the piston and may complete its sealing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil-control ring completed the piston-sealing goal, and the next goal is to connect the piston to the crank.",
+    "reaction": "The sequence is clear, though the different rings' functions remain unexplained.",
+    "step": 3,
+    "reason": "The connecting rod's name suggests it links the piston to the crank, though I don't yet know how it attaches.",
+    "choice": {
+      "combine": "Ringed piston",
+      "with": "Connecting rod"
+    },
+    "expectation": "The rod will attach to the piston, perhaps requiring the pin as well.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Ringed piston",
+          "with": "Gudgeon pin"
+        },
+        "reason": "The pin might need to be fitted to the piston before the rod."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod is aligned in the piston, but it has not yet been secured or connected to the crank.",
+    "reaction": "The alignment makes the next fitting look plausible, though the joint is not yet explained.",
+    "step": 4,
+    "reason": "The pin is the remaining obvious part for securing the aligned rod to the piston.",
+    "choice": {
+      "combine": "Rod aligned in piston",
+      "with": "Gudgeon pin"
+    },
+    "expectation": "The pin will secure the rod to the piston while allowing a joint between them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pin secured the aligned rod to the piston, leaving the piston-and-rod assembly ready to connect to the crank.",
+    "reaction": "The attachment sequence is clear, though the joint's motion has not been shown.",
+    "step": 5,
+    "reason": "The rod appears to be the link between the piston and the crankshaft, so I'll try joining them.",
+    "choice": {
+      "combine": "Piston and rod",
+      "with": "Crankshaft"
+    },
+    "expectation": "The rod will attach to the crankshaft, possibly needing the matched big-end cap to secure it.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Five-main-bearing block",
+          "with": "Crankshaft"
+        },
+        "reason": "The crankshaft may need to be seated in the block first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The piston-and-rod assembly has no available operation yet, so the crankshaft may need seating first.",
+    "reaction": "The failed connection was unexpected, but it suggests an order of assembly.",
+    "step": 6,
+    "reason": "The remaining seating goal and the block's name suggest fitting the crankshaft into the block first.",
+    "choice": {
+      "combine": "Five-main-bearing block",
+      "with": "Crankshaft"
+    },
+    "expectation": "The crankshaft will fit into the block, possibly requiring the matched main caps and shells to secure it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The block needed the matched caps and shells before the crankshaft; it is now a lined cylinder block.",
+    "reaction": "The automatic fitting clarified the required order, although the parts' individual roles remain unclear.",
+    "step": 7,
+    "reason": "The lined block looks ready to receive the crankshaft now that the caps and shells are fitted.",
+    "choice": {
+      "combine": "Lined cylinder block",
+      "with": "Crankshaft"
+    },
+    "expectation": "The crankshaft will fit into the lined block and may complete the seating goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crankshaft is now seated in its bearings, so I can try connecting the piston and rod again.",
+    "reaction": "The required seating order is clearer now, although the bearings' role has not been explained.",
+    "step": 8,
+    "reason": "The seated crank and piston-and-rod assembly are the obvious parts to join for the remaining goal.",
+    "choice": {
+      "combine": "Crank in its bearings",
+      "with": "Piston and rod"
+    },
+    "expectation": "The rod will connect to the crank, perhaps requiring the matched big-end cap to secure it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The piston and rod are now on the crankpin, leaving the matched big-end cap as the likely securing part.",
+    "reaction": "The connection is progressing as expected, though its motion is still not shown.",
+    "step": 9,
+    "reason": "The remaining cap appears to secure the rod to the crankpin.",
+    "choice": {
+      "combine": "Rod on crankpin",
+      "with": "Matched big-end cap"
+    },
+    "expectation": "The cap will secure the rod to the crank and complete the connection.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cap completed the connection, and the explanation shows how the swinging rod and offset crankpin link a half-turn of the crank to the piston's stroke.",
+    "reaction": "The motion finally makes sense in a way the earlier fitting steps did not.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Securing the rod to the crank was most worthwhile: the final explanation connected the assembled parts to the piston's back-and-forth motion.",
+        "steps": [
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the two piston rings was straightforward, but their different roles and how they seal were left unexplained.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I initially expected to connect the piston and rod directly to the loose crankshaft; the game required the crank to be seated first.",
+        "steps": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The required order for fitting the matched caps and shells before the crank was not obvious to me, and their individual roles remained unclear. I relied on the compatibility feedback.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "I would choose to continue, hoping for more explanations like the final one that connect the physical assembly to how a car works.",
+        "steps": [
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

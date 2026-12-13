@@ -1,0 +1,108 @@
+[
+  {
+    "step": 1,
+    "reason": "The broad mushroom matches the larger valve for breathing in.",
+    "choice": {
+      "combine": "Inlet valve",
+      "with": "Cylinder head casting"
+    },
+    "expectation": "The inlet valve should fill one round seat.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet is on the left, leaving the right opening for exhaust.",
+    "reaction": "The empty side makes the next fit clear.",
+    "step": 2,
+    "reason": "The head names the missing valve.",
+    "choice": {
+      "combine": "Exhaust valve",
+      "with": "Head without exhaust valve"
+    },
+    "expectation": "The smaller valve should complete the pair.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The projecting stems give the coils somewhere to go.",
+    "reaction": "I am curious which way the spring pushes.",
+    "step": 3,
+    "reason": "The new goal asks for springs on both stems.",
+    "choice": {
+      "combine": "Valve spring",
+      "with": "Head without springs"
+    },
+    "expectation": "A coil should surround each stem and help the valve spring back.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the coils now but still have to infer what they do.",
+    "reaction": "The caps look like possible contact points for the levers.",
+    "step": 4,
+    "reason": "A pivoting arm over a valve could press the stem down against the spring.",
+    "choice": {
+      "combine": "Rocker arm",
+      "with": "Head without rocker arms"
+    },
+    "expectation": "One end of each arm should sit over a valve stem.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The arms touch the stem tips. I suspect the gap is for the little valve.",
+    "reaction": "Satisfying to see where the levers make contact.",
+    "step": 5,
+    "reason": "Only the release and head remain, and the threaded body suggests it screws in.",
+    "choice": {
+      "combine": "Compression release",
+      "with": "Cylinder head"
+    },
+    "expectation": "The release should fit between the arms and let pressure escape when operated.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gap did take the release. I still only have a guess about its function.",
+    "reaction": "Filling that last gap was satisfying.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the rocker arms rest on the stem tips let me picture a lever pressing a valve down and a spring bringing it back. I would like to see that motion.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the exhaust valve was routine. The goal, empty opening and head name all gave me the same answer.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I thought the head was finished once the arms were on. The gap between them turned out to have a use.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The compression release had an obvious home but an unclear purpose. I can guess it vents pressure, but I cannot explain when or why I would use it.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to find out what pushes the other ends of the rocker arms and how that motion is timed to the piston. I also still wonder why the inlet is larger.",
+        "steps": [
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

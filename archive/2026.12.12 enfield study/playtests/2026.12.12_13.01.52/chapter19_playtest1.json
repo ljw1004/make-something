@@ -1,0 +1,103 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal names the exact pair.",
+    "choice": {
+      "combine": "Winged tank badge",
+      "with": "Petrol tank"
+    },
+    "expectation": "The badge should sit between the gold lines on the side.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The badge has to wait. I will try a working part first.",
+    "reaction": "Confusing that the only goal is unavailable.",
+    "step": 2,
+    "reason": "The valve and pipe look like an outlet for petrol.",
+    "choice": {
+      "combine": "Petrol tap",
+      "with": "Petrol tank"
+    },
+    "expectation": "The tap should screw into the bottom of the tank.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Filler cap",
+          "with": "Petrol tank"
+        },
+        "reason": "The sealing lip suggests it closes the top."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The open filler points straight to the cap.",
+    "reaction": "The low outlet makes sense for gravity flow.",
+    "step": 3,
+    "reason": "The cap matches the open neck.",
+    "choice": {
+      "combine": "Filler cap",
+      "with": "Tank with open filler"
+    },
+    "expectation": "The cap will seal the opening and leave the badge to fit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bare panel signals that the original pair should work now.",
+    "reaction": "A little odd to be back at the identical tank name.",
+    "step": 4,
+    "reason": "Only these two remain and the panel matches the goal.",
+    "choice": {
+      "combine": "Winged tank badge",
+      "with": "Petrol tank"
+    },
+    "expectation": "The badge will fill the bare panel and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The badge went where I first expected and finished the chapter.",
+    "reaction": "Satisfying to picture the gold lines framing the wings.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the tap low at the rear made me think gravity could feed petrol out even when little remains.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The first rejection gave no clue why the only stated goal had to wait.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "The same two names worked on the second try. The bare panel was the clearest sign that something had changed.",
+        "steps": [
+          1,
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "I cannot see why either opening needs closing before a badge can go on the side.",
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. The tank terms made sense, but I still want to see how the pipe under the tap connects to the carburettor and what controls the flow there.",
+        "steps": [
+          2
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "step": 1,
+    "reason": "The inner shell looks like it goes behind both wheels, so I would fit it first.",
+    "choice": {
+      "combine": "Inner chaincase",
+      "with": "Engine and gearbox"
+    },
+    "expectation": "The shell should span the engine and gearbox with room for both wheels.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Engine sprocket",
+          "with": "Engine and gearbox"
+        },
+        "reason": "This directly matches one wheel to the goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two shafts give me places to mount the wheels.",
+    "reaction": "Satisfying to see why the shell goes on first.",
+    "step": 2,
+    "reason": "The engine sprocket should slide onto the engine shaft.",
+    "choice": {
+      "combine": "Engine sprocket",
+      "with": "Power unit"
+    },
+    "expectation": "The small toothed wheel should sit at the small end.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The missing clutch label suggests the toothed drum doubles as the other sprocket.",
+    "reaction": "I had wondered why only one item was called a sprocket.",
+    "step": 3,
+    "reason": "The unit names the missing part and the drum has teeth for the chain.",
+    "choice": {
+      "combine": "Clutch",
+      "with": "Power unit without clutch"
+    },
+    "expectation": "The clutch should fill the wide end and complete both sprockets.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "That confirms the clutch supplies the second wheel.",
+    "reaction": "Nice payoff for remembering the drum teeth.",
+    "step": 4,
+    "reason": "The loop matches the two wheel sizes and the unit says it is ready.",
+    "choice": {
+      "combine": "Duplex primary chain",
+      "with": "Power unit ready for the chain"
+    },
+    "expectation": "The chain should let the small wheel pull the larger clutch wheel around.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The chain moves the same distance at both wheels, so the smaller one makes more turns.",
+    "reaction": "I liked seeing the speed difference. I still do not know what duplex means.",
+    "step": 5,
+    "reason": "Only the alternator and power unit remain. The magnet and coils suggest generating electricity from rotation.",
+    "choice": {
+      "combine": "Alternator",
+      "with": "Power unit"
+    },
+    "expectation": "The rotor should attach to a spinning shaft and finish the unit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the alternator at the crank end now. I still cannot tell which part spins with the crank or what it powers.",
+    "reaction": "The unchanged name made me rely on the goal message to know I was done.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the clutch drum turn more slowly made the unequal wheel sizes meaningful. The same length of chain takes the smaller wheel through more turns.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Power unit was already the name after fitting the shell and again before and after the alternator. It was hard to tell what the goal still required.",
+        "steps": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Only one part was called a sprocket. The missing clutch hint helped me recognize the toothed drum as the other one.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "I fitted the alternator by elimination. I can guess it generates electricity, but I cannot explain why the chain drive needs it. Duplex is still unexplained too.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see how the slower turning drum passes motion through the clutch plates to the gearbox and on to the back wheel.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

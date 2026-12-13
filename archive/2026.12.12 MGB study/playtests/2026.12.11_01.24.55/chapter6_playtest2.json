@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The inlet valve should start building the one-way path into the pump chamber.",
+    "choice": 1,
+    "expectation": "I expect the valve to fit a chamber passage and allow petrol in while restricting its return.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "That also addresses a goal, but I want to assemble the fuel path first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inlet disc lifts into the chamber and settles over the passage, so I can now add the outlet valve to complete the one-way path.",
+    "reaction": "The disc's movement makes its direction clear.",
+    "step": 2,
+    "reason": "The outlet valve should complete the pump chamber's one-way path.",
+    "choice": 1,
+    "expectation": "I expect it to fit the other passage and let petrol leave while preventing it from flowing back.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The flexible wall is also a goal, but I want to finish the valve path first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The opposing valve movements explain how petrol can enter and then leave the chamber on successive strokes. The next goal is to pump it from the tank.",
+    "reaction": "The cutaway makes the one-way path clear.",
+    "step": 3,
+    "reason": "Assembling the flexible wall and spring should give the pump a way to change the chamber's volume.",
+    "choice": 1,
+    "expectation": "I expect the rod and spring to attach to the diaphragm so it can flex and spring back.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The pickup also supports the new tank goal, but I want to build the pump first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod and disc move together against the spring, completing the flexible wall. I can now connect its drive.",
+    "reaction": "The shared movement makes the assembly easier to picture.",
+    "step": 4,
+    "reason": "The electromagnet looks like the part that moves the diaphragm, so I want to finish the pump mechanism.",
+    "choice": 1,
+    "expectation": "I expect the electromagnet to pull the rod and the spring to return it, though I don't yet know how the switch controls the ticking.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The tank pickup is needed for the fuel path, but I want to assemble the pump first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil pulls the iron centre back, then the contacts separate and the diaphragm springs forward. I still don't know how petrol pressure stops the ticking.",
+    "reaction": "The switch movement helps explain the back-and-forth motion, though the stopping mechanism remains unclear.",
+    "step": 5,
+    "reason": "Joining the drive to the valved chamber should make a working pump.",
+    "choice": 1,
+    "expectation": "I expect the diaphragm to form a flexible chamber wall and move petrol through the valves on alternating strokes.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The tank pickup is also needed, but I want to finish the pump first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The diaphragm changes the chamber's size and the valves lift in turn, showing how the drive and one-way path work together. The pressure-based pause is still unexplained.",
+    "reaction": "The combined motion is clear, though I am curious how the pump stops.",
+    "step": 6,
+    "reason": "This is the only offered combination and should prepare the tank to supply the pump.",
+    "choice": 1,
+    "expectation": "I expect the pickup tube to fit inside the tank with its opening near the bottom.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pickup opening sits just above the tank floor, ready to draw petrol from the tank.",
+    "reaction": "Its position is easy to picture.",
+    "step": 7,
+    "reason": "This is the only offered combination and should extend the fuel path from the tank.",
+    "choice": 1,
+    "expectation": "I expect the long pipes to connect to the pickup and carry petrol towards the pump or engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The long pipe now extends from the tank, ready to connect to the pump.",
+    "reaction": "The fuel path is taking shape, but the reason the ticking stops is still unclear.",
+    "step": 8,
+    "reason": "This is the only offered combination and should connect the pump to the tank's fuel path.",
+    "choice": 1,
+    "expectation": "I expect the pump to connect to the pipes and draw petrol from the tank; I am unsure whether this will also explain the pause.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The final result explains the pause: full bowls shut their inlet valves, fuel holds the diaphragm back, and ticking resumes as fuel is used. I can predict the cycle, although the bowls themselves were not shown or explained.",
+    "reaction": "It was satisfying to get an answer to the opening question, but the unfamiliar bowls appeared abruptly.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Joining the drive to the chamber made the mechanism click: the flexible wall changes the chamber's size while the two valves lift in turn, moving petrol one way.",
+        "steps": [
+          2,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Extending the pipe from the tank was straightforward but less illuminating than the pump mechanism; it was also the only offered combination.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that fuel holding the diaphragm back pauses the pump, and that it starts ticking again as fuel is used. The result refers to full bowls without explaining what they are.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, though I initially relied on the electromagnet's label and guessed it would move the diaphragm; the result showed the iron centre and contacts moving.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see where the petrol goes next and learn what the bowls do, especially since the pump's moving parts were made understandable.",
+        "steps": [
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

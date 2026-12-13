@@ -1,0 +1,88 @@
+[
+  {
+    "step": 1,
+    "reason": "The intro matches the hollow under the tank to the frame tube.",
+    "choice": {
+      "combine": "Petrol tank",
+      "with": "Motorcycle chassis"
+    },
+    "expectation": "The tank should sit over the top tube above the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tank fits as expected and I can place the two remaining parts by the bare spaces.",
+    "reaction": "I liked that the tank alone made it recognisable as a Bullet.",
+    "step": 2,
+    "reason": "The toolbox goes below the saddle so I will fit it while the rails are clear.",
+    "choice": {
+      "combine": "Toolbox",
+      "with": "Bullet"
+    },
+    "expectation": "The box should fill the side triangle and its door should close.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Saddle",
+          "with": "Bullet"
+        },
+        "reason": "The rails explicitly name the saddle and might be accessible in either order."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The name confirms only the saddle remains. I still cannot tell exactly where the box went.",
+    "reaction": "It was odd to see the tank described again after fitting the box.",
+    "step": 3,
+    "reason": "The saddle is the only piece left and the rails were bare.",
+    "choice": {
+      "combine": "Saddle",
+      "with": "Bullet without a saddle"
+    },
+    "expectation": "The saddle should sit behind the tank and finish the bike.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now contrast the clutch centre turning with the drum against the earlier demonstration where pulling the lever left the centre still.",
+    "reaction": "Seeing the back wheel turn was a satisfying payoff for a simple last move.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The running cutaway gave me a way to remember the two chains. The short one drives the clutch and the long one turns the back wheel.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "After I fitted the toolbox the picture repeated the tank position. I wanted to see where the box sat and whether the door closed.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I expected a picture of the saddle and got to see what changes inside the clutch when power reaches the wheel.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Each part had a clear destination, though I guessed the order of the box and saddle. I still cannot identify which frame tubes form the side triangle.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would like to see a gear change in motion. I still cannot explain how the selector fork changes which gears carry the drive from the clutch centre to the rear chain, or what the layshaft does in that path.",
+        "steps": [
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

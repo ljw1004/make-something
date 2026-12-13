@@ -1,0 +1,51 @@
+# The rack, pinion emergence and upper column share one set of fitted coordinates.
+units("mm")
+def steel(p) = p | smooth(33) | mat("bright steering steel",color=(.58,.61,.62),metallic=.8,roughness=.35)
+def rack_iron(p) = p | smooth(33) | mat("cast steering gear",color=(.32,.35,.36),metallic=.64,roughness=.52)
+def rack_rubber(p) = p | smooth(33) | mat("black steering rubber",color=(.095,.09,.082),metallic=.06,roughness=.68)
+def round(a,r) = (r*cos(a),r*sin(a))
+
+wheel_rim = revolve([(179,-6),(181,-10),(188,-13),(194,-11),(197,-6),
+  (197,6),(194,11),(188,13),(181,10),(179,6),(179,-6)],segs=112)
+  | smooth(36) | mat("warm black steering wheel",color=(.112,.088,.069),metallic=.05,roughness=.49)
+wheel_boss = rack_iron(revolve([(0,-19),(27,-19),(34,-11),(36,-6),(34,2),
+  (29,5),(24,16),(0,16)],segs=72))
+horn_push = revolve([(0,13),(22,13),(25,15),(25,20),(22,22),(0,22)],segs=64)
+  | mat("Bakelite horn push",color=(.13,.13,.12),metallic=.1,roughness=.48)
+horn_badge = extrude2d([round(pi/8+pi*i/4,11) for i in range(8)],21.8,22.7)
+  | mat("red octagonal horn badge",color=(.60,.087,.07),metallic=.42,roughness=.37)
+wheel_wire = steel(tube([(25,-2,4),(58,-5,.7),(110,-12,-3),(179,-22,-3)],r=2.8))
+wire_ferrule = steel(box(10,35,6,at=(175,0,-3)) | cut(cyl(3.2,14,segs=32,at=(175,0,-3))))
+
+# Rack teeth face the pinion below the rack. The helical pitch line is
+# perpendicular to the rising column in side view.
+pinion = steel(gear(12,m=3.4,h=20,bore=5) | move(0,0,-10)
+ | add(revolve([(0,-15),(7,-15),(7,-7),(8,10),(8,52),(6,54),(0,54)],segs=56)))
+rack_bar = steel(cyl(11,886,segs=64,axis=y)
+ | add(box(11,144,15,at=(-7,-359,0)) | rot(0,-60,0))
+ | add(cyl(15,14,segs=50,axis=y,at=(0,443,0)))
+ | add(cyl(15,14,segs=50,axis=y,at=(0,-443,0))))
+rack_tooth = steel(extrude2d([(-15,-1.5),(-15,1.5),(-9,4),(-7,4),(-7,-4),(-9,-4)],-7,7)
+ | rot(0,-60,0))
+_tube = pipe(23,16,810,segs=72,axis=y)
+_gear_hump = cyl(28,68,segs=64) | rot(0,-60,0) | move(-16,-375,-27.713)
+_gear_bore = cyl(11,85,segs=64) | rot(0,-60,0) | move(-16,-375,-27.713)
+_cut_hump = box(89,68,61,at=(-5,-375,0))
+rack_case = rack_iron(_tube | add(_gear_hump)
+ | add(box(68,37,11,at=(-16,184,-22))) | add(box(68,37,11,at=(-16,-184,-22)))
+ | cut(cyl(16,826,segs=72,axis=y)) | cut(_gear_bore) | cut(_cut_hump))
+rack_gaiter = rack_rubber(revolve([(19,-42),(24,-42),(24,-37),(28,-31),
+ (21,-25),(28,-20),(20,-14),(26,-8),(18,-3),(24,3),(16,8),(19,12),
+ (14,19),(9,19),(9,14),(16,6),(17,-23),(19,-42)],segs=72) | rot(-90,0,0))
+track_rod = steel(revolve([(0,0),(9,0),(9,14),(6,20),(6,63),(8,69),
+ (10,75),(0,75)],segs=64) | rot(-90,0,0))
+track_joint = rack_iron(revolve([(0,-14),(6,-14),(6,-7),(12,-6),(15,-2),(16,8),(12,13),
+ (6,14),(0,14)],segs=64) | add(cyl(7,26,segs=46,axis=y,at=(0,-11,7))))
+track_metal_band = steel(pipe(29,27.9,5,segs=50,axis=y))
+column_tube = rack_iron(pipe(16,11.8,575,segs=64,z0=629))
+column_shaft = steel(revolve([(0,0),(9,0),(10,7),(10,1207),(9,1222),(8,1222),
+ (8,1230),(0,1230)],segs=64))
+_yoke = extrude2d([(-16,-5),(16,-5),(16,12),(10,26),(5,26),(5,9),
+ (-5,9),(-5,26),(-10,26),(-16,12)],-7,7) | rot(90,0,0)
+column_yoke = steel(_yoke | cut(cyl(5.5,40,segs=42,axis=x,at=(0,0,21))))
+column_cross = rack_iron(cyl(5.15,30,segs=42,axis=x) | add(cyl(5.1,30,segs=44,axis=y)))

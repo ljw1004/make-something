@@ -1,0 +1,88 @@
+[
+  {
+    "step": 1,
+    "reason": "The threads on the valve match the outlet under the tank.",
+    "choice": {
+      "combine": "Petrol tap",
+      "with": "Petrol tank"
+    },
+    "expectation": "The tap should screw underneath so the lever can control petrol leaving the tank.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Filler cap",
+          "with": "Petrol tank"
+        },
+        "reason": "The open filler also has an obvious match."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tap fits at a low corner, where petrol could drain by gravity. The name points to the cap next.",
+    "reaction": "Satisfying to see the matching threads pay off.",
+    "step": 2,
+    "reason": "The sealing lip should sit against the open filler neck.",
+    "choice": {
+      "combine": "Filler cap",
+      "with": "Tank with open filler"
+    },
+    "expectation": "The cap should close the top, leaving the badge to fit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both openings are closed. The bare panel tells me where the badge goes.",
+    "reaction": "I liked the detail that the gold lines frame the space.",
+    "step": 3,
+    "reason": "The badge is the only remaining part and the tank names it.",
+    "choice": {
+      "combine": "Winged tank badge",
+      "with": "Tank without badge"
+    },
+    "expectation": "The wings should sit between the gold lines and finish the tank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The badge finished the tank and completed the goal.",
+    "reaction": "The red centre was easy to picture against the black paint.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Matching the threads let me predict where the tap went. Seeing it low down made me think about gravity helping the petrol flow out.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The cap was the least interesting choice. The name and picture both told me the filler was open, and closing it went exactly as expected.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised the tank still needed its badge to count as ready for the frame once both openings were closed.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The badge made visual sense between the stripes. I could not see why it had to go on before mounting the tank.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I understood the tank terms, but I still cannot trace the connection from the short pipe under the tap to the float chamber in the carburettor. I want to see what joins them and whether gravity alone moves the petrol.",
+        "steps": [
+          1
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "step": 1,
+    "reason": "The piston appears to fit the cylinder opening, starting the connection from the pedal to the brake pipes.",
+    "choice": 1,
+    "expectation": "I expect the piston and spring to fit inside the master cylinder, leaving the pedal connection to add.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The seal and caliper piston also address a goal, but I chose to start at the pedal end."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The piston is inside the cylinder beneath the reservoir; the pedal can now be connected.",
+    "reaction": "The cutaway makes its placement clear.",
+    "step": 2,
+    "reason": "The pedal and rod should complete the connection to the piston and satisfy the first goal.",
+    "choice": 1,
+    "expectation": "I expect the rod to connect the pedal to the piston so pressing the pedal moves it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pedal rod now lines up with the piston, and the next goal is to connect it to the front brakes.",
+    "reaction": "The alignment is clear, though it doesn't yet show how the force reaches the wheels.",
+    "step": 3,
+    "reason": "Adding the seal to the caliper piston starts the other current assembly goal.",
+    "choice": 1,
+    "expectation": "I expect the rubber seal to fit around the piston before it goes into the brake clamp.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Making a brake pad also seems useful, but the piston is part of the stated goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The seal surrounds the piston, which can now be fitted into the caliper body.",
+    "reaction": "Its placement is clear, though the seal's role hasn't been explained.",
+    "step": 4,
+    "reason": "Fitting the piston into the clamp advances the goal of placing facing pistons.",
+    "choice": 1,
+    "expectation": "I expect the sealed piston to fit into an opening in the caliper body, though I'm unsure how both sides will be filled.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "A pad will also be needed, but I want to finish the piston assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The caliper now has two pistons facing across its gap, completing that goal.",
+    "reaction": "The cutaway resolves my uncertainty about both sides.",
+    "step": 5,
+    "reason": "Making a brake pad is the only offered combination and should help build the brake squeeze.",
+    "choice": 1,
+    "expectation": "I expect the friction lining to attach to the backing plate, making a brake pad.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The friction lining is attached to the backing plate, ready to fit into the caliper.",
+    "reaction": "The pad's layered construction is clear.",
+    "step": 6,
+    "reason": "This is the only offered combination and should put the friction surfaces beside the pistons.",
+    "choice": 1,
+    "expectation": "I expect the pad to fit into the caliper gap, with its lining facing the brake disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Two pads now sit against the pistons, with a slot for the disc between their linings.",
+    "reaction": "The arrangement makes the intended squeeze easy to picture.",
+    "step": 7,
+    "reason": "The only offered combination should place the disc between the pads.",
+    "choice": 1,
+    "expectation": "I expect the caliper to straddle the disc so the pads can press against its two faces.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The disc now sits between the two pads, ready to be connected to the pedal.",
+    "reaction": "The opposing pads make the squeeze clear.",
+    "step": 8,
+    "reason": "This is the only offered combination and connects the pedal to the brake assembly.",
+    "choice": 1,
+    "expectation": "I expect the pipe to connect the pedal cylinder to the caliper, allowing the pedal to make the pads squeeze the disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pipes connect the pedal cylinder to both front clamps, and pressure pushes the pads against the discs to slow the wheels.",
+    "reaction": "The final explanation ties the separate pieces together, though it leaves the fluid's role implicit.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the disc between the opposing pads and then connecting the pedal made the braking relationship easy to picture: pressure squeezes the disc and friction slows the wheel.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Making the pad was straightforward but less revealing on its own; its purpose became clearer once it was fitted opposite another pad.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "One sealed-piston combination produced two facing pistons; the cutaway clarified the arrangement.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The seal's placement was clear, but its purpose wasn't explained, so I relied on its label and the offered combination.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would continue to see more everyday controls explained through visible motion, although the sequence of single available combinations became predictable.",
+        "steps": [
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,36 @@
+# Thermostat seat fits the front outlet in the head at (175, 24, 88).
+units("mm")
+
+def brass(part) = part | smooth(34)
+  | mat("thermostat brass",color=(0.62,0.42,0.17),metallic=0.72,roughness=0.42)
+def aluminium(part) = part | smooth(33)
+  | mat("outlet aluminium",color=(0.54,0.57,0.55),metallic=0.61,roughness=0.52)
+
+seat = brass(revolve([(13.3,-4),(16.2,-4),(17,-2),(17.4,2),(19.4,2),
+  (19.4,4),(14.2,4),(13.3,2),(13.3,-4)],segs=96))
+disc = brass(revolve([(0,2),(11.2,2),(13.1,2.8),(13.45,4),
+  (12.6,5),(4.4,5),(4,7),(0,8)],segs=96))
+nut = brass(revolve([(0,-27),(4.5,-27),(5.5,-24),(5.5,-19),(3,-18),
+  (3,4),(0,4)],segs=64))
+spring = tube([(8.6*cos(i*pi/14),8.6*sin(i*pi/14),-22+23*i/152) for i in range(153)],r=0.9)
+  | smooth(35)
+  | mat("thermostat spring steel",color=(0.35,0.38,0.39),metallic=0.72,roughness=0.43)
+
+_flange_outline = [(-26,-22),(23,-22),(29,-15),(29,15),(22,22),
+  (-23,22),(-29,15),(-29,-15)]
+_flange = extrude2d(_flange_outline,0,8)
+  | cut(cyl(3.6,14,z0=-3,segs=32,at=(-23,-13,0)))
+  | cut(cyl(3.6,14,z0=-3,segs=32,at=(-22,14,0)))
+  | cut(cyl(3.6,14,z0=-3,segs=32,at=(23,13,0)))
+  | cut(cyl(3.6,14,z0=-3,segs=32,at=(24,-13,0)))
+
+_elbow = tube([(0,0,1),(0,0,8),(0.8,0,14.2),(3.2,0,20),(7,0,25),
+  (12,0,28.7),(18,0,31.2),(24,0,32),(37,0,32),(55,0,32)],r=16.3)
+  | add(_flange)
+  | cut(tube([(0,0,-3),(0,0,8),(0.8,0,14.2),(3.2,0,20),(7,0,25),
+    (12,0,28.7),(18,0,31.2),(24,0,32),(37,0,32),(59,0,32)],r=12.8))
+
+outlet_bead = aluminium(torus(15.8,1.35,segs=72) | rot(0,90,0) | move(52,0,32))
+outlet_cover = aluminium(_elbow)
+outlet_cover_section = aluminium(_elbow | cut(box(55,31,65,at=(9,-16.6,30))))
+outlet_socket = aluminium(_flange | cut(cyl(16,14,z0=-3,segs=72)))

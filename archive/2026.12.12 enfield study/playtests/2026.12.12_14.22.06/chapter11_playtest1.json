@@ -1,0 +1,123 @@
+[
+  {
+    "step": 1,
+    "reason": "The small toothed wheel looks like a fit for the tighter curve.",
+    "choice": {
+      "combine": "Engine sprocket",
+      "with": "Primary chain"
+    },
+    "expectation": "The links should sit between the teeth at the small end.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Inner chaincase",
+          "with": "Engine and gearbox"
+        },
+        "reason": "The case also has an explicit destination."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new name identifies the clutch as the missing end.",
+    "reaction": "Satisfying to predict the fit from the curve.",
+    "step": 2,
+    "reason": "I remember the clutch drum had a toothed rim. That could be the second sprocket.",
+    "choice": {
+      "combine": "Clutch",
+      "with": "Primary chain without clutch"
+    },
+    "expectation": "The wider loop should wrap around the drum teeth.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture the primary drive as a chain linking the two shafts via toothed wheels.",
+    "reaction": "It clicked why there was only one loose sprocket.",
+    "step": 3,
+    "reason": "The inner half of the case probably sits behind the wheels, so I want it on first.",
+    "choice": {
+      "combine": "Inner chaincase",
+      "with": "Engine and gearbox"
+    },
+    "expectation": "The shafts should stick through the case ready for the drive.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Primary drive",
+          "with": "Engine and gearbox"
+        },
+        "reason": "The holes already line up, but the wheels might block the case."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The narrow end puts the small wheel on the crank.",
+    "reaction": "It was satisfying that the case shape matched the loop too.",
+    "step": 4,
+    "reason": "The two exposed shafts match the holes in the drive.",
+    "choice": {
+      "combine": "Primary drive",
+      "with": "Power unit"
+    },
+    "expectation": "The crank should pull the chain around and turn the clutch on the gearbox side.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The larger drum needs more chain to go round once. I now see how the engine can keep turning while the clutch centre stops.",
+    "reaction": "I expected the whole clutch to turn. The stationary centre was the interesting part.",
+    "step": 5,
+    "reason": "Only one pair remains and the goal specifies the crank.",
+    "choice": {
+      "combine": "Alternator",
+      "with": "Power unit without alternator"
+    },
+    "expectation": "The crank should spin the magnet inside the copper coils to generate electricity.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The chain behind the magnet explains why the alternator went on last. Its electrical role remains an inference.",
+    "reaction": "I wanted to see what the coils power.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the drum turn while the centre stayed still made sense of stopping in gear with the engine running. I still cannot explain how pulling the lever takes pressure off the plates.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The last pair was automatic for me. The picture confirmed the position but left me guessing whether the alternator supplies the ignition or something else.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I expected two separate sprockets. The clutch itself filled the wide loop, and then only its outside turned with the chain when the lever was pulled.",
+        "steps": [
+          1,
+          2,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "No fit felt arbitrary. Even the order made sense once I saw the shafts sticking through the case and the chain behind the alternator.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the motion from the clutch centre through the gearbox to the wheel. I still could not say which gearbox shaft carries it out.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

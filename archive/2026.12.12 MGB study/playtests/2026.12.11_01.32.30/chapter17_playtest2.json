@@ -1,0 +1,159 @@
+[
+  {
+    "step": 1,
+    "reason": "The spacer and shims appear intended to separate the two wheel bearings, matching the second goal.",
+    "choice": {
+      "combine": "Tapered wheel bearings",
+      "with": "Hub spacer and shims"
+    },
+    "expectation": "The spacer will sit between the two bearings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sleeve and shim now separate the bearings, completing that goal.",
+    "reaction": "The result matched the visible shapes as expected.",
+    "step": 2,
+    "reason": "The kingpin and the upright openings in the swivel suggest a steering pivot.",
+    "choice": {
+      "combine": "Kingpin",
+      "with": "Swivel and stub axle"
+    },
+    "expectation": "The kingpin will fit through the swivel's upright openings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The kingpin runs through the swivel, leaving the short axle pointing sideways; the steering pivot is not yet complete.",
+    "reaction": "The fit matched the openings as expected.",
+    "step": 3,
+    "reason": "The washer, shim and pivot block could all be involved, but their fitting order is unclear.",
+    "choice": {
+      "inspect": "Stub axle on kingpin"
+    },
+    "expectation": "The compatibility list should show which remaining part can be fitted next.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The stub axle assembly has no available partner yet, so another part must be prepared first.",
+    "reaction": "I was surprised that none of the remaining parts fit it yet.",
+    "step": 4,
+    "reason": "The spaced bearings and hollow wheel hub look like a direct fit, and the bearings are already prepared.",
+    "choice": {
+      "combine": "Spaced wheel bearings",
+      "with": "Front wheel hub"
+    },
+    "expectation": "The spaced bearings will fit inside the hub.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spaced bearings fit inside the hub, with one at each end of the sleeve.",
+    "reaction": "That fit was as expected.",
+    "step": 5,
+    "reason": "The remaining pivot parts have a less obvious fitting order, so checking the upper pivot block should help.",
+    "choice": {
+      "inspect": "Upper pivot block"
+    },
+    "expectation": "The compatibility list should identify what can be fitted to the block next.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The inspection automatically fitted the thrust washer beneath the pivot block, aligning their openings.",
+    "reaction": "That clarified the first fitting, though the rest of the order is still uncertain.",
+    "step": 6,
+    "reason": "The thin steering pivot shim is the remaining ring-shaped part and may fit the prepared block.",
+    "choice": {
+      "combine": "Steering pivot shim",
+      "with": "Block with washer"
+    },
+    "expectation": "The shim will fit against the block and washer as part of the pivot assembly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shim fits beside the washer, preparing the pivot block.",
+    "reaction": "The ring-shaped parts fitted as guessed.",
+    "step": 7,
+    "reason": "The prepared block's upright opening appears suited to the kingpin in the stub axle assembly.",
+    "choice": {
+      "combine": "Shimmed pivot block",
+      "with": "Stub axle on kingpin"
+    },
+    "expectation": "The block will fit onto the kingpin to complete the upright pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shimmed block caps the kingpin, completing the steering pivot and revealing the suspension-mounting goal.",
+    "reaction": "The fit matched my expectation.",
+    "step": 8,
+    "reason": "The hub's bearings should let it turn around the short axle projecting from the swivel.",
+    "choice": {
+      "combine": "Hub with bearings",
+      "with": "Steering swivel"
+    },
+    "expectation": "The hub will fit onto the stub axle and spin on its bearings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hub now surrounds the sideways shaft, leaving the upright pivot visible for mounting.",
+    "reaction": "The parts fit as expected.",
+    "step": 9,
+    "reason": "The remaining goal calls for mounting the swivelling hubs on the front suspension.",
+    "choice": {
+      "combine": "Swivelling hub",
+      "with": "Front suspension"
+    },
+    "expectation": "The hub and steering pivot will attach to the suspension arms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The mounted hub shows the two separate motions: it spins on the sideways axle, while the upright swivels around the vertical pin for steering. All goals are complete.",
+    "reaction": "Seeing the two motions distinguished was satisfying and made the assembly clearer.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Mounting the hub on the suspension brought the chapter’s question together: I can now explain which pivot lets the wheel spin and which lets it steer.",
+        "steps": [
+          8,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Inspecting the stub axle produced no available partners, so it did not identify the next fitting; the required preparation order remained unclear.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised the stub axle had no available partner until the pivot block was prepared separately.",
+        "steps": [
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The washer and shim order was not obvious from their shapes alone. I relied on inspection and then guessed that the shim belonged beside the washer; their specific purposes remained unexplained.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see more mechanisms explained through distinct movements, though I would hope for clearer explanations of small fittings such as the shim.",
+        "steps": [
+          6,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

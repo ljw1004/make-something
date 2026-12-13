@@ -1,0 +1,144 @@
+[
+  {
+    "step": 1,
+    "reason": "The joined gears are hollow, and the slender rollers look suited to fitting between them and their shaft.",
+    "choice": {
+      "combine": "Gearshaft needle bearings",
+      "with": "Joined lower gears"
+    },
+    "expectation": "The rollers will fit inside the joined gears so they can turn around the fixed shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rollers now line the hollow gear cluster, ready for the fixed shaft.",
+    "reaction": "The fit makes sense from the shapes.",
+    "step": 2,
+    "reason": "The fixed shaft should pass through the rollers inside the joined gears.",
+    "choice": {
+      "combine": "Fixed lower shaft",
+      "with": "Lower gears with rollers"
+    },
+    "expectation": "The gear cluster will be mounted on the shaft and able to turn around it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower gears turn together around the stationary shaft; the next goal is to bring the gear rows together.",
+    "reaction": "The stationary mark makes the motion clear.",
+    "step": 3,
+    "reason": "Second gear appears intended to spin on the output shaft, matching the remaining goal.",
+    "choice": {
+      "combine": "Second gear",
+      "with": "Gearbox output shaft"
+    },
+    "expectation": "Second gear will fit on the output shaft while remaining free to spin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Second gear turns freely on a smooth section of the output shaft; third gear still needs fitting.",
+    "reaction": "The picture clearly distinguishes the wheel's motion from the shaft.",
+    "step": 4,
+    "reason": "The goal pairs second and third gears as freely spinning wheels, so third likely fits on the same output shaft.",
+    "choice": {
+      "combine": "Third gear",
+      "with": "Output shaft with second gear"
+    },
+    "expectation": "Third gear will join second on the output shaft and turn freely around it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both gears spin independently of the output shaft, completing that goal. The rows still need to be brought together.",
+    "reaction": "The moving stripes make their loose fit clear.",
+    "step": 5,
+    "reason": "The gearbox case looks like the housing for the assembled lower gear row.",
+    "choice": {
+      "combine": "Lower gears on fixed shaft",
+      "with": "Gearbox case"
+    },
+    "expectation": "The lower gear row will mount inside the case, ready to meet the other gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower gear row is mounted in the case, ready to meet the other row.",
+    "reaction": "The shaft ends reaching the walls make its placement clear.",
+    "step": 6,
+    "reason": "The output shaft carries the other row of gears, so fitting it into the case should bring the teeth together.",
+    "choice": {
+      "combine": "Output shaft with two loose gears",
+      "with": "Lower gears in the case"
+    },
+    "expectation": "The output gears will sit above the lower row with their teeth meshing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The output shaft needed the input shaft first; their ends now line up, with the input gear beside third gear.",
+    "reaction": "I hadn't predicted that intermediate connection.",
+    "step": 7,
+    "reason": "The aligned shafts and their gears should now fit into the case above the lower gear row.",
+    "choice": {
+      "combine": "Input and output shafts in line",
+      "with": "Lower gears in the case"
+    },
+    "expectation": "The shafts will fit into the case with their gears meeting the lower row.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The upper and lower gear rows now mesh and turn in opposite directions; the goal has not yet been reported complete.",
+    "reaction": "The picture makes the opposing motion clear.",
+    "step": 8,
+    "reason": "The reverse gear and pin are the remaining parts, and the gearbox case is the likely place for them.",
+    "choice": {
+      "combine": "Reverse gear and pin",
+      "with": "Two rows of meshing gears"
+    },
+    "expectation": "The reverse gear and pin will fit into the gearbox alongside the meshing rows.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The reverse gear fits on its own pin beside the two gear rows, completing the final goal. The upper gears can spin loose until a gear is chosen, though I still don't know how reverse is engaged.",
+    "reaction": "The placement was plausible, but the result left me curious about how the extra wheel reverses motion.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Meshing the two rows made their opposite directions clear, while the earlier moving stripes showed how gears can spin around a stationary shaft. I can now explain those relationships.",
+        "steps": [
+          4,
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the reverse gear was less informative than I expected: its position is shown, but not how it reverses the output.",
+        "steps": [
+          8
+        ]
+      },
+      "surprise": {
+        "text": "The lower gear cluster turns as one around a fixed shaft, rather than turning the shaft with it. The stationary mark made that distinction clear.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "I guessed the output shaft could go straight into the case; the game required the input shaft first. Their alignment is shown afterward, but the necessity of that order wasn't clear to me beforehand.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I'd be curious to see how choosing a gear connects a freely spinning wheel to the output shaft, since this chapter established the loose gears but didn't show that selection.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

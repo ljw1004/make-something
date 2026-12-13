@@ -1,0 +1,92 @@
+[
+  {
+    "step": 1,
+    "reason": "I want to see how the coil makes high voltage. The hollow winding should fit over the core.",
+    "choice": 1,
+    "expectation": "A partly built coil with room for the red winding.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fine wire goes inside. I will add the outer layer.",
+    "reaction": "Easy to picture.",
+    "step": 2,
+    "reason": "The second sleeve should finish the coil.",
+    "choice": 1,
+    "expectation": "Red turns over the fine copper, perhaps an explanation of the different turn counts.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know the layer order but still wonder what causes the voltage jump.",
+    "reaction": "Disappointed the picture just confirmed the fit.",
+    "step": 3,
+    "reason": "The hinged contacts look like a switch that could time the spark.",
+    "choice": 2,
+    "expectation": "The cam opens the switch and the coil gives a pulse.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The breaker switches the low-voltage side. I still need the plug.",
+    "reaction": "Curious how that small voltage leads to thousands of volts.",
+    "step": 4,
+    "reason": "Only move. The rubber cap looks made to grip the plug.",
+    "choice": 1,
+    "expectation": "A plug with a cable ready for the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lead can now connect the plug to the coil.",
+    "reaction": "Satisfying snug fit.",
+    "step": 5,
+    "reason": "Only move. This gives the high voltage a path to the plug.",
+    "choice": 1,
+    "expectation": "A spark jumps the gap when the contacts open.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Opening the contacts is the moment the spark jumps.",
+    "reaction": "Satisfying to see the two gaps act together.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the switch open just as the plug flashed made the timing memorable.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The finished coil picture repeated the layer order. I still cannot explain what primary and secondary mean electrically or how the turns produce thousands of volts.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The switch handles low voltage even though it triggers a high-voltage spark.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "I followed the menu for which winding went inside. I could not tell why the fine one went first.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what turns the breaker cam so the spark comes at the right point in the piston stroke.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The pan has a spring seat and should attach to the lower arm to support the coil.",
+    "choice": {
+      "combine": "Spring pan",
+      "with": "Lower suspension arm"
+    },
+    "expectation": "The pan will fit onto the lower arm, ready for the spring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pan now fills the lower arm, providing a seat for the coil spring.",
+    "reaction": "The fit matches the shapes described.",
+    "step": 2,
+    "reason": "The spring's broad end should sit in the pan's round seat, completing the visible spring goal.",
+    "choice": {
+      "combine": "Front coil spring",
+      "with": "Spring pan on arm"
+    },
+    "expectation": "The coil spring will sit in the pan on the lower arm.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring is seated on the lower arm, and the next goal is to link both sides.",
+    "reaction": "The spring fits where the pan's shape suggested it would.",
+    "step": 3,
+    "reason": "The damper case has two piston openings, so the pistons and links are a plausible fit for building the damper.",
+    "choice": {
+      "combine": "Damper pistons and links",
+      "with": "Damper case"
+    },
+    "expectation": "The two pistons will fit into the case, leaving their links available for the moving arm.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pistons first connect to the rocker and arms, rather than going directly into the case.",
+    "reaction": "The compatibility feedback clarified the assembly order.",
+    "step": 4,
+    "reason": "The linked pistons should now fit into the two openings in the damper case.",
+    "choice": {
+      "combine": "Damper arm and pistons",
+      "with": "Damper case"
+    },
+    "expectation": "The pistons will sit inside the case with the arms projecting outside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The linked pistons fit inside the case, completing the lever damper.",
+    "reaction": "The cutaway makes the connection between the arms and pistons clearer.",
+    "step": 5,
+    "reason": "The crossbeam has raised spring seats, so the spring and lower arm plausibly attach there.",
+    "choice": {
+      "combine": "Spring on lower arm",
+      "with": "Front crossbeam"
+    },
+    "expectation": "The spring will sit between the lower arm and a seat on the crossbeam.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both lower arms and springs are now fitted to the beam, with each coil between its arm and upper seat.",
+    "reaction": "The picture makes the spring placement clear.",
+    "step": 6,
+    "reason": "The damper belongs with the sprung front beam; I expect its arms to connect to the moving suspension.",
+    "choice": {
+      "combine": "Front lever damper",
+      "with": "Front beam with springs"
+    },
+    "expectation": "The damper will attach to the beam and link its moving arms to the suspension.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "A damper now sits above each spring, with its arms extending over the lower arm.",
+    "reaction": "The picture shows where the dampers fit, though not yet how they slow movement.",
+    "step": 7,
+    "reason": "The short end links appear intended to connect the anti-roll bar to the suspension on each side.",
+    "choice": {
+      "combine": "Bar end links",
+      "with": "Anti-roll bar"
+    },
+    "expectation": "The links will attach to the ends of the bar, ready to connect it to the front suspension.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The links now hang from the bar's ends, ready to connect it to the front suspension.",
+    "reaction": "The arrangement matches the expected fit.",
+    "step": 8,
+    "reason": "The linked bar should attach across the front beam to connect the two sides.",
+    "choice": {
+      "combine": "Bar with end links",
+      "with": "Front beam with dampers"
+    },
+    "expectation": "The bar will span the beam, with its end links connected to the suspension on each side.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed suspension shows that the bar turns when both arms rise together but twists when only one rises, resisting lean.",
+    "reaction": "The contrast between the two movements made the bar’s purpose clear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Attaching the bar was most worthwhile: the described motion explains why linking the two sides resists lean, rather than merely showing where the bar fits.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the dampers showed their position but did not explain how they slow suspension movement.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I had expected the pistons to go straight into the damper case; the compatibility feedback showed that they first join the rocker and arms.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The damper assembly order was not obvious from the initial shapes, so I relied on compatibility feedback after my first guess.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would choose to continue: the final comparison of the bar’s movements made a mechanical relationship understandable, though I would hope for a similarly clear explanation of the damper.",
+        "steps": [
+          6,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

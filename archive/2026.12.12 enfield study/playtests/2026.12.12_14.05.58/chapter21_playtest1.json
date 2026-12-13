@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The primary chain is still visible on the open unit, and the goal names the covers.",
+    "choice": {
+      "combine": "Primary and rocker covers",
+      "with": "Open power unit"
+    },
+    "expectation": "The long cover should hide the chain and the caps should cover the rocker arms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cover encloses the clutch too. The unit is ready to mount.",
+    "reaction": "Satisfying to place the two sizes of cover.",
+    "step": 2,
+    "reason": "The frame has an empty centre for the engine.",
+    "choice": {
+      "combine": "Power unit",
+      "with": "Chassis ready for the engine"
+    },
+    "expectation": "The engine and gearbox should sit between the wheels.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gearbox and rear wheel are now on the same frame so I can link them.",
+    "reaction": "The bare sprocket made the next fit easy to picture.",
+    "step": 3,
+    "reason": "The chain links should catch on the teeth of the rear sprocket.",
+    "choice": {
+      "combine": "Rear chain",
+      "with": "Chassis without rear chain"
+    },
+    "expectation": "The chain should form a closed loop from the gearbox to the rear wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now distinguish the short chain under the cover from the one starting at the small gearbox sprocket.",
+    "reaction": "Seeing where the second loop starts was satisfying.",
+    "step": 4,
+    "reason": "The carburettor lets petrol and air into the engine, so it fits the fuel goal.",
+    "choice": {
+      "combine": "Carburettor",
+      "with": "Chassis"
+    },
+    "expectation": "It should sit at the engine inlet.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Exhaust and silencer",
+          "with": "Chassis"
+        },
+        "reason": "The outlet pipe also looks ready to fit."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The empty carrier points me to the battery next.",
+    "reaction": "Confused that the carrier is already there when the battery comes with one.",
+    "step": 5,
+    "reason": "I am following the empty carrier clue. The battery could supply the ignition.",
+    "choice": {
+      "combine": "Battery and carrier",
+      "with": "Chassis"
+    },
+    "expectation": "The battery should sit in the frame ready for wiring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plug hole points to ignition but I still cannot tell where the battery wires go.",
+    "reaction": "Odd to read about the carburettor again after fitting the battery.",
+    "step": 6,
+    "reason": "The ignition system includes the spark plug for that hole.",
+    "choice": {
+      "combine": "Ignition system",
+      "with": "Chassis without ignition"
+    },
+    "expectation": "The plug should go into the cylinder head with the lead running to the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The exhaust goes at the front, opposite the carburettor.",
+    "reaction": "I liked getting a sense of which way gases travel.",
+    "step": 7,
+    "reason": "The curved pipe is the only part left and the front opening needs it.",
+    "choice": {
+      "combine": "Exhaust and silencer",
+      "with": "Chassis without exhaust"
+    },
+    "expectation": "The pipe should curve back from the front opening to the silencer and finish the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The final view puts the inlet and exhaust on opposite sides of the cylinder.",
+    "reaction": "Satisfying to see both ends of the gas path together.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the rear chain loop answered where the back wheel gets its pull. I could picture two separate chains, one under the cover to the clutch and one from the gearbox to the wheel.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "After I fitted the battery the picture repeated where the carburettor was and moved on to the plug hole. I still cannot trace a wire from the battery to the ignition coil.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I had not pictured the exhaust starting at the front with the carburettor tucked behind the cylinder. Seeing both together helped me remember which side takes air in.",
+        "steps": [
+          4,
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The battery fit was easy to guess, but why did the chassis already have an empty carrier when I was adding Battery and carrier? I could not tell what the carrier itself was.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see the wheel turn under power. I can follow the chains now but still cannot explain how the clutch centre gets the small gearbox sprocket turning in a chosen gear.",
+        "steps": [
+          1,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,133 @@
+[
+  {
+    "step": 1,
+    "reason": "The carrier's pegs look suited to holding the small gears, which should start the gear assembly.",
+    "choice": 1,
+    "expectation": "I expect the planet gears to fit on the pegs and turn there; how they reduce engine speed is still unclear.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The brake ring also matches a goal, but I want to build the gear set first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The planet gears fit on the carrier pegs, leaving a central space for the sun gear.",
+    "reaction": "The remaining space makes the next fit clear.",
+    "step": 2,
+    "reason": "The sun gear looks suited to the space between the planet gears.",
+    "choice": 1,
+    "expectation": "I expect the sun gear to fit in the middle and mesh with the surrounding gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The central gear meshes with the surrounding planet gears; the outer ring is the next piece for nesting them.",
+    "reaction": "The fit is clear, though I still don't know how the assembly changes speed.",
+    "step": 3,
+    "reason": "The ring's inward-facing teeth should surround the planet gears and complete the nesting goal.",
+    "choice": 1,
+    "expectation": "I expect the ring to fit around the planets and mesh with their outer teeth.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer ring meshes with the planet gears, completing the nested gear set. The next goal is to fit the overdrive behind the gearbox.",
+    "reaction": "The gear arrangement is clear, but its speed-changing action is still unexplained.",
+    "step": 4,
+    "reason": "The fixed brake ring appears to provide the gripping surface needed for the cone.",
+    "choice": 1,
+    "expectation": "I expect the brake ring to fit inside the housing, leaving its sloping surface available for the cone.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cone also fits the gear set, but I want to prepare its gripping surface first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake ring now lines the housing and provides the cone's gripping surface.",
+    "reaction": "The matching sloping surfaces make sense, though their effect on the gears remains unclear.",
+    "step": 5,
+    "reason": "This is the only offered combination, and it should connect the sliding cone to the gear set.",
+    "choice": 1,
+    "expectation": "I expect the cone to fit onto the gear assembly; I don't yet know how it changes the speed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone sits over the gear set with its lining facing outward, ready to meet the brake ring.",
+    "reaction": "The alignment makes the next fit clear, though the speed change is still unexplained.",
+    "step": 6,
+    "reason": "This is the only offered combination, and it should bring the cone and brake ring together.",
+    "choice": 1,
+    "expectation": "I expect the gear assembly to fit inside the housing, with the cone's lining facing the sloping brake ring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone and fixed ring now face each other inside the housing, ready to make contact.",
+    "reaction": "The fit makes sense, but how it changes the speed remains unclear.",
+    "step": 7,
+    "reason": "This is the only offered combination; the controls should provide a way to operate the assembly.",
+    "choice": 1,
+    "expectation": "I expect the controls to attach and move the cone, though I don't yet know exactly how.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The controls complete the overdrive, and the picture shows the small gears traveling around a stationary centre gear. How that changes the speed is still unclear.",
+    "reaction": "I’m curious how holding the centre gear still produces a quieter cruise.",
+    "step": 8,
+    "reason": "This is the only offered combination and should fit the overdrive behind the gearbox.",
+    "choice": 1,
+    "expectation": "I expect the overdrive to attach to the gearbox and show how it lets the engine turn more slowly at the same road speed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed assembly shows that holding the centre gear still lets the small gears push the outer ring ahead, giving the same road speed with fewer engine turns. I can describe that relationship, though I still cannot predict the exact speed change.",
+    "reaction": "The final explanation answered my main question, although I would have liked a clearer account of how the cone holds the centre gear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the overdrive to the gearbox was most worthwhile: the final explanation connected the nested gears to the slower engine speed promised at the start.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the cone and housing was somewhat repetitive: their faces lined up, but the results did not yet explain how gripping changes the gear motion.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The centre gear stands still while the small gears travel around it; the final explanation says they push the outer ring ahead.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Adding the controls felt least explained. I relied on their label and the offered combination; the result showed a stationary centre gear but not clearly how the controls or cone made that happen.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter: assembling the gears and seeing their eventual purpose was satisfying, though I would hope for clearer explanations of how the controls act.",
+        "steps": [
+          1,
+          2,
+          3,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

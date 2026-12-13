@@ -1,0 +1,148 @@
+[
+  {
+    "step": 1,
+    "reason": "Connect the dashboard wiring to advance one of the stated goals.",
+    "choice": 1,
+    "expectation": "I expect the wiring bundle to connect to the dashboard instruments, though the exact connections are unclear.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Fitting the heater also advances a goal, but I chose the dashboard first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wiring reaches the dashboard lamps and gauge terminals, completing that goal; tools still need stowing.",
+    "reaction": "The branching connections are clear, though their individual functions are not shown.",
+    "step": 2,
+    "reason": "Fit the heater to advance the remaining cabin goal.",
+    "choice": 1,
+    "expectation": "The heater and its vents will be installed in the car; I am unsure how the ducts will be routed.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Assembling the jack also seems useful for stowing the tools, but the heater is an active goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater is installed, with ducts rising toward the windscreen and a vent near the floor; the cabin trim remains to be fitted.",
+    "reaction": "The cutaway makes the two air routes easy to picture.",
+    "step": 3,
+    "reason": "Fit the carpets and trim to advance the cabin goal.",
+    "choice": 1,
+    "expectation": "The carpets and panels will fit into the cabin, likely completing the heater and trim goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The jack also needs assembling for the tools, but I want to finish the cabin first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The carpet and trim complete the cabin goal; the dashboard and tools still need fitting.",
+    "reaction": "The fitted carpet around the seat rails is a clear finishing detail.",
+    "step": 4,
+    "reason": "Install the wired dashboard in the cabin before stowing the tools.",
+    "choice": 1,
+    "expectation": "The dashboard will be fitted into the car, with its wiring behind it.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The jack also needs assembling, but I want to finish the dashboard first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dashboard is fitted; the remaining visible work concerns the tools.",
+    "reaction": "Seeing the gauges in position makes the cabin feel more complete.",
+    "step": 5,
+    "reason": "Assemble the jack and its crank for the tool bundle.",
+    "choice": 1,
+    "expectation": "The handle will fit the jack so it can be operated; I am unsure exactly how it engages.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The hammer also belongs with the tools, but I chose to assemble the jack first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crank fits into the jack, preparing it for the tool bundle; its lifting action remains unclear.",
+    "reaction": "The fit is straightforward, though the picture does not show the jack operating.",
+    "step": 6,
+    "reason": "Put the hammer in the tool bag; it is the only offered combination.",
+    "choice": 1,
+    "expectation": "The hammer will be placed in the bag, leaving room for the jack or other tools.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hammer is in the bag, and the assembled jack can now join it.",
+    "reaction": "The tool packing is straightforward; the hammer’s connection to the wheel nut has not yet been shown.",
+    "step": 7,
+    "reason": "Combine the bag and jack to prepare the tools for stowing; this is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect the jack and crank to join the hammer in the tool bundle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The jack and crank are alongside the bag rather than inside it; the wheel tools are ready to stow.",
+    "reaction": "The arrangement is clear, though the hammer’s use on the wheel nut has not yet been shown.",
+    "step": 8,
+    "reason": "Stow the assembled tools in the car; this is the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect the tools to go in the boot and the MGB to be finished.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tools are stowed and the MGB is complete. The final passage connects the assembled parts to the controls a driver uses.",
+    "reaction": "Seeing the finished car roll forward is a satisfying close, though the hammer’s use on the wheel nut remains unexplained.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the heater was most worthwhile: the cutaway made the ducts toward the windscreen and the floor vent easy to picture.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Packing the tools felt repetitive, especially with only one combination offered at each step.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "The jack and crank ended up alongside the bag rather than inside it, contrary to what I expected.",
+        "steps": [
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The chapter asks me to match the tool to the two-eared wheel nut, but packing the copper hammer never shows how it works on the nut. I relied on the label and prompt.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Probably not immediately. Completing the car was a satisfying endpoint, but the final tool-packing sequence offered little choice or explanation.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

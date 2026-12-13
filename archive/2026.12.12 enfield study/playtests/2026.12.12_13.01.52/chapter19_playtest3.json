@@ -1,0 +1,102 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal names this pair directly.",
+    "choice": {
+      "combine": "Winged tank badge",
+      "with": "Petrol tank"
+    },
+    "expectation": "The badge should sit between the gold lines on the side.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The badge must wait for another fitting.",
+    "reaction": "Confusing that the only stated goal is unavailable.",
+    "step": 2,
+    "reason": "The threaded tap could let petrol flow out from the bottom.",
+    "choice": {
+      "combine": "Petrol tap",
+      "with": "Petrol tank"
+    },
+    "expectation": "The valve should screw into the underside.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Filler cap",
+          "with": "Petrol tank"
+        },
+        "reason": "The sealing lip should fit the top opening too."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The open filler points to the cap next.",
+    "reaction": "The low corner makes sense for draining petrol.",
+    "step": 3,
+    "reason": "The cap has a lip to seal the open neck.",
+    "choice": {
+      "combine": "Filler cap",
+      "with": "Tank with open filler"
+    },
+    "expectation": "The cap will close the filler and leave the badge to fit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bare panel confirms where to retry the badge.",
+    "reaction": "Odd to see the same tank name as at the start.",
+    "step": 4,
+    "reason": "Only the badge and tank remain.",
+    "choice": {
+      "combine": "Winged tank badge",
+      "with": "Petrol tank"
+    },
+    "expectation": "The badge will fill the bare panel and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The original pair worked once both openings were closed.",
+    "reaction": "Satisfying to see the gold lines frame the badge.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Placing the tap low down let me picture gravity helping petrol drain. I still cannot trace the pipe to the carburettor.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The first rejection gave no clue which fitting to try first.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "The exact same pair failed and then worked under identical names.",
+        "steps": [
+          1,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "I cannot explain why sealing the openings has to precede decorating the side. The terms themselves were clear.",
+        "steps": [
+          1,
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see where the tap feeds petrol into the engine now that the tank is complete.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

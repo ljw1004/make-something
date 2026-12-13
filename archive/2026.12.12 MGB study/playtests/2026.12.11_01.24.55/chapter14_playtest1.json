@@ -1,0 +1,144 @@
+[
+  {
+    "step": 1,
+    "reason": "The cross pin looks like it can support the small gears, starting the goal of meshing them.",
+    "choice": 1,
+    "expectation": "I expect the small gears to sit on the pin, though I’m unsure how they connect to the side gears yet.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "This directly addresses the other goal, but I want to assemble the small gears first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two small gears sit on the same pin, ready to meet the side gears.",
+    "reaction": "The inward-facing cones make me curious about how all four fit together.",
+    "step": 2,
+    "reason": "Adding the side gears directly pursues the goal of meshing the four gears.",
+    "choice": 1,
+    "expectation": "I expect the side gears to mesh with the two small gears, though their exact arrangement is still unclear.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "This would advance the other goal, but I want to finish the small gear assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The broad side gears mesh with the small pair at right angles; the next goal is to connect shafts on both sides.",
+    "reaction": "The right-angle arrangement clarifies how the four gears fit together, though not yet how they handle a turn.",
+    "step": 3,
+    "reason": "Fastening the crown wheel to the cage directly addresses the remaining initial goal.",
+    "choice": 1,
+    "expectation": "I expect the large toothed ring to attach to the cage’s circular lip.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The pinion also needs a place in the axle housing, but the cage goal comes first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crown wheel is fastened to the cage, completing that goal; the four gears can now be fitted inside.",
+    "reaction": "The ring sitting beyond the cage wall makes its placement clear.",
+    "step": 4,
+    "reason": "Putting the four gears into the cage brings the two assemblies together toward connecting the shafts.",
+    "choice": 1,
+    "expectation": "I expect the bevel gears to sit inside the cage, with the side gears accessible for the wheel shafts.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The pinion also needs fitting, but I want to assemble the cage first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The four bevel gears are now inside the crown-wheel cage, forming the rear differential.",
+    "reaction": "I can picture the assembly, though how it allows different wheel speeds remains unclear.",
+    "step": 5,
+    "reason": "The bearings appear to support the cage, preparing it for installation.",
+    "choice": 1,
+    "expectation": "I expect the bearing rings and thin shims to fit around the differential; I’m unsure exactly what the shims do.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The pinion also needs fitting to the housing, but I want to prepare the differential first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Bearings now surround both sides of the cage, with shims beside them; their precise purpose remains unclear.",
+    "reaction": "The placement is clear, but I still don't know what the shims do.",
+    "step": 6,
+    "reason": "This is the only offered combination, and it should prepare the axle housing.",
+    "choice": 1,
+    "expectation": "I expect the pinion to fit into the central housing, ready to meet the crown wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pinion sits in the housing between the axle tubes, ready to meet the differential.",
+    "reaction": "Its position makes the next connection easier to picture.",
+    "step": 7,
+    "reason": "This is the only offered combination and should install the differential in the housing.",
+    "choice": 1,
+    "expectation": "I expect the pinion’s teeth to mesh with the crown wheel, though I’m not yet sure how the gears allow different wheel speeds.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pinion meets the crown wheel at a right angle inside the axle; the wheel shafts remain to be connected.",
+    "reaction": "The right-angle connection is clear, though the different wheel speeds are still unexplained.",
+    "step": 8,
+    "reason": "This is the only offered combination and should connect a shaft to each side.",
+    "choice": 1,
+    "expectation": "I expect the shafts to fit into the side gears, connecting the hubs to the differential. I’m unsure how the gears will move on a bend.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shafts connect the hubs to the central gears. The small gears turning on their pin explain how the outside wheel can gain turns while the inside wheel loses them, with both still driven.",
+    "reaction": "That finally answers the chapter’s opening question, although I would need another look at the motion to predict the details confidently.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the wheel shafts was most worthwhile: the final explanation tied the gear assembly to the different distances the wheels travel on a bend.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the bearings and shims was less informative: their positions were shown, but the shims’ purpose remained unexplained.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The small gears turn on their pin to let one wheel gain turns as the other loses them; the earlier right-angle arrangement alone had not made that clear.",
+        "steps": [
+          2,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The shims felt somewhat unexplained rather than purposeless: I could see where they went, but had to rely on their label without knowing what they did.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. The final explanation made the assembly meaningful, and I would be curious to see another everyday driving question explained, though I would want similarly clear motion descriptions.",
+        "steps": [
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

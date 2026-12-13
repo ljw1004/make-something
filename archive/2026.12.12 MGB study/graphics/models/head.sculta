@@ -1,0 +1,114 @@
+# Early B-series cylinder head. The front is +X, the deck is Z=0,
+# and the eight vertical valve stems lie in one row along Y=0.
+units("mm")
+
+# A slice of the block retained for the loose head demonstration. The open
+# front of each bore exposes the follower throughout its 6.6 mm travel.
+tappet_guide = pipe(14,10.85,43,segs=64,z0=-118)
+  | add(box(19,4,87,at=(0,13,-43.5)))
+  | cut(box(32,28,55,at=(0,-15,-96)))
+  | smooth(36) | mat("block section",color=(0.34,0.37,0.36),metallic=0.54,roughness=0.54)
+
+def outline(l,w) = [(-l+12,-w),(l-23,-w),(l-7,-w+6),(l,-w+18),
+  (l,w-16),(l-8,w-5),(l-21,w),(-l+14,w),(-l,w-11),(-l,-w+12)]
+_blank = loft([(0,outline(222,79)),(2,outline(224,81)),
+  (12,outline(222,80)),(54,outline(221,76)),(61,outline(219,72)),
+  (66,outline(217,69))])
+
+# A softly asymmetric chamber roof rises to two valve seats. The flattened
+# side of the kidney leaves the squish area on the pushrod side.
+def chamber_ring(a,b) = [(a*cos(i*pi/36)*(1+0.055*sin(i*pi/18)),
+  b*sin(i*pi/36)+3*cos(i*pi/18)+2) for i in range(72)]
+_chamber = loft([(-4,chamber_ring(42,31)),(0,chamber_ring(42,31)),
+  (7,chamber_ring(40,29)),(15,chamber_ring(33,23)),
+  (20,chamber_ring(19,13)),(21,chamber_ring(12,10))])
+_throat_i = cyl(16.6,44,z0=3,segs=72)
+_throat_e = cyl(14,44,z0=3,segs=64)
+_stem = cyl(4.12,77,z0=5,segs=48)
+_rod_hole = cyl(10.1,75,z0=-4,segs=56)
+_stud_hole = cyl(5.8,80,z0=-5,segs=40)
+_coolant_hole = cyl(7.1,33,z0=-3,segs=40)
+_thermostat_bore = revolve([(0,37),(13,37),(13,72),(17,77),
+  (17,87),(18,89),(18,93),(0,93)],segs=72)
+_thermostat_face = loft([(61,[(32,0),(16,21),(-14,21),(-30,4),
+  (-18,-20),(17,-22)]),(83,[(30,0),(15,22),(-15,22),(-30,3),
+  (-16,-21),(16,-21)]),(88,[(28,0),(14,20),(-14,20),(-28,3),
+  (-15,-19),(15,-19)])])
+def plug_hole() = cyl(6.9,78,z0=-5,segs=48) | rot(-69,0,0) | move(0,21,14)
+def plug_seat() = cyl(11.8,25,z0=39,segs=48) | rot(-69,0,0) | move(0,21,14)
+
+# The five manifold mouths face -Y: three exhausts and two shared inlets.
+def face_port(rx, rz) = loft([(-4,[(rx*cos(i*pi/24),rz*sin(i*pi/24)) for i in range(48)]),
+  (24,[(0.87*rx*cos(i*pi/24),0.92*rz*sin(i*pi/24)) for i in range(48)]),
+  (81,[(0.68*rx*cos(i*pi/24),0.85*rz*sin(i*pi/24)) for i in range(48)])])
+  | rot(-90,0,0) | move(0,-82,33)
+_inlet_port = face_port(18,13.2)
+_single_exhaust = face_port(13.9,12.9)
+_shared_exhaust = face_port(17.8,12.9)
+def branch(end_x) = tube([(0,-54,34),(0,-38,33),(0.4*end_x,-22,32),
+  (0.83*end_x,-10,29),(end_x,0,26)],r=11)
+_port_gusset = box(394,8,46,at=(0,-75,32))
+_front_boss = _thermostat_face | move(175,24,0)
+
+# Keep the dedicated section casting for the final diagnostic views.
+_casting = _blank | add(_port_gusset) | add(_front_boss)
+  | cut(_chamber,at=(-144,0,0)) | cut(_chamber,at=(-48,0,0))
+  | cut(_chamber,at=(48,0,0)) | cut(_chamber,at=(144,0,0))
+  | cut(_throat_e,at=(-165,0,0)) | cut(_throat_i,at=(-123,0,0))
+  | cut(_throat_i,at=(-69,0,0)) | cut(_throat_e,at=(-27,0,0))
+  | cut(_throat_e,at=(27,0,0)) | cut(_throat_i,at=(69,0,0))
+  | cut(_throat_i,at=(123,0,0)) | cut(_throat_e,at=(165,0,0))
+  | cut(_stem,at=(-165,0,0)) | cut(_stem,at=(-123,0,0))
+  | cut(_stem,at=(-69,0,0)) | cut(_stem,at=(-27,0,0))
+  | cut(_stem,at=(27,0,0)) | cut(_stem,at=(69,0,0))
+  | cut(_stem,at=(123,0,0)) | cut(_stem,at=(165,0,0))
+  | cut(_rod_hole,at=(-165,-62,0)) | cut(_rod_hole,at=(-123,-62,0))
+  | cut(_rod_hole,at=(-69,-62,0)) | cut(_rod_hole,at=(-27,-62,0))
+  | cut(_rod_hole,at=(27,-62,0)) | cut(_rod_hole,at=(69,-62,0))
+  | cut(_rod_hole,at=(123,-62,0)) | cut(_rod_hole,at=(165,-62,0))
+  | cut(_single_exhaust,at=(-165,0,0)) | cut(_single_exhaust,at=(165,0,0))
+  | cut(_inlet_port,at=(-96,0,0)) | cut(_inlet_port,at=(96,0,0))
+  | cut(_shared_exhaust)
+  | cut(branch(-27),at=(-96,0,0)) | cut(branch(27),at=(-96,0,0))
+  | cut(branch(-27),at=(96,0,0)) | cut(branch(27),at=(96,0,0))
+  | cut(branch(-27)) | cut(branch(27))
+  | cut(plug_hole(),at=(-144,0,0)) | cut(plug_hole(),at=(-48,0,0))
+  | cut(plug_hole(),at=(48,0,0)) | cut(plug_hole(),at=(144,0,0))
+  | cut(plug_seat(),at=(-144,0,0)) | cut(plug_seat(),at=(-48,0,0))
+  | cut(plug_seat(),at=(48,0,0)) | cut(plug_seat(),at=(144,0,0))
+  | cut(_stud_hole,at=(-192,44,0)) | cut(_stud_hole,at=(-96,54,0))
+  | cut(_stud_hole,at=(0,56,0)) | cut(_stud_hole,at=(96,54,0))
+  | cut(_stud_hole,at=(192,48,0)) | cut(_stud_hole,at=(-205,-38,0))
+  | cut(_stud_hole,at=(-96,-42,0)) | cut(_stud_hole,at=(0,-43,0))
+  | cut(_stud_hole,at=(96,-42,0)) | cut(_stud_hole,at=(204,-37,0))
+  | cut(_stud_hole,at=(214,12,0)) | cut(_coolant_hole,at=(-185,19,0))
+  | cut(_coolant_hole,at=(-94,31,0)) | cut(_coolant_hole,at=(0,32,0))
+  | cut(_coolant_hole,at=(94,31,0)) | cut(_coolant_hole,at=(195,-12,0))
+  | cut(_thermostat_bore,at=(175,24,0))
+  | cut(cyl(3.5,22,segs=36,at=(155,25,86)))
+  | cut(cyl(3.5,22,segs=36,at=(195,25,86)))
+  | cut(cyl(3.5,22,segs=36,at=(175,42,86)))
+
+casting = _casting | smooth(38)
+  | mat("oxide red cast iron",color=(0.31,0.067,0.066),metallic=0.37,roughness=0.59)
+section_casting = _casting | cut(box(455,167,53,at=(0,-82.8,20.4))) | smooth(38)
+  | mat("oxide red cast iron",color=(0.31,0.067,0.066),metallic=0.37,roughness=0.59)
+
+# The plugs enter from +Y. Four oblique inspection slots expose their axes
+# from the same -Y view as the cutaway cylinders and the timing drive.
+# Their sides follow the sight lines across the roof. The webs between
+# cylinders and the threaded seats below the plugs remain in section.
+_plug_window = extrude2d([(-22,97),(17,97),(64,-3),(24,-3)],12,73)
+  | array(4,step=(96,0,0)) | move(-144,0,0)
+plug_section_casting = _casting | cut(box(455,167,53,at=(0,-82.8,20.4)))
+  | cut(_plug_window) | smooth(38)
+  | mat("oxide red cast iron",color=(0.31,0.067,0.066),metallic=0.37,roughness=0.59)
+
+def seat(inner,outer) = revolve([(inner,13.8),(outer-0.3,11.3),(outer,12.1),
+  (outer,15.3),(inner,15.3),(inner,13.8)],segs=72) | smooth(38)
+  | mat("turned_z valve seat",color=(0.59,0.57,0.52),metallic=0.84,roughness=0.32)
+inlet_seat = seat(16.6,19.95)
+exhaust_seat = seat(14,17.15)
+guide = revolve([(4.1,55),(6.9,55),(6.9,64.2),(6.3,65),
+  (6.3,71),(5.6,72.2),(4.1,72.2),(4.1,55)],segs=48) | smooth(36)
+  | mat("bronze guide",color=(0.45,0.32,0.15),metallic=0.79,roughness=0.38)

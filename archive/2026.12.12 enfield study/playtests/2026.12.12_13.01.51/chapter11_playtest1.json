@@ -1,0 +1,100 @@
+[
+  {
+    "step": 1,
+    "reason": "Only option. Fit the shell behind the chain.",
+    "choice": 1,
+    "expectation": "The round ends should line up with the engine and gearbox.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I see two shafts to fit parts onto.",
+    "reaction": "Power unit sounds complete for an open shell.",
+    "step": 2,
+    "reason": "The engine sprocket explicitly matches the goal.",
+    "choice": 1,
+    "expectation": "The small toothed wheel fits the engine shaft.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The clutch drum had teeth too, but I am less sure it counts as a sprocket."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "That leaves the wide end for the clutch.",
+    "reaction": "The size match is satisfying.",
+    "step": 3,
+    "reason": "Only move. Test whether the clutch supplies the second sprocket.",
+    "choice": 1,
+    "expectation": "The drum teeth will take the large end of the chain and complete the sprocket goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The clutch really does supply the second toothed wheel.",
+    "reaction": "Nice confirmation, though Power unit was already the first result.",
+    "step": 4,
+    "reason": "Only move. Link the two wheels.",
+    "choice": 1,
+    "expectation": "The small wheel should pull the chain and turn the larger clutch drum more slowly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The speed difference makes sense. I still need the alternator to finish.",
+    "reaction": "Glad to see motion, puzzled that Power unit did not clear the goal.",
+    "step": 5,
+    "reason": "Only move. Guessing the magnet and coils use rotation to generate electricity.",
+    "choice": 1,
+    "expectation": "The rotor might spin on the engine shaft. I am unsure how it connects to the chain.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the alternator at the crank end but still cannot explain what it powers.",
+    "reaction": "The ending felt abrupt after the moving chain.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the chain confirmed my prediction that the larger drum turns more slowly. I could picture the same length of chain passing both wheels.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Power unit named the open assembly, the chained assembly and the finished goal. I could not tell what counted as finished.",
+        "steps": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The clutch supplied the second sprocket. I had wondered where the other wheel was.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The alternator was the only move and I still cannot explain why the drive needs it. I also cannot explain duplex or how the drum turns the gearbox shaft.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow that slower rotation through the gearbox to the back wheel.",
+        "steps": [
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

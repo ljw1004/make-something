@@ -1,10 +1,11 @@
 import type { Story, Recipe, Ref, Goal, Condition } from '../story/types.ts';
 import type { State, Token, Action } from './types.ts';
-import { activeHotspots, goalChains, chapterGoalsSatisfied, chapterNeeds, continuationPossible, indexStory, recipeCandidates } from './analysis.ts';
+import { activeHotspots, goalChains, chapterArrival, chapterComplete, chapterNeeds, continuationPossible, indexStory, recipeCandidates } from './analysis.ts';
 import { nextEncounter } from './encounters.ts';
 import { itemPresentation } from './presentation.ts';
 import {fixedCentre, hotspotDefinition, isFixed, presentHotspots, recipeIngredients} from './fixed-items.ts';
 export type { State, Token, Action } from './types.ts';
+export { chapterComplete };
 
 export function label(story: Story, state: State, id: string): string {
   return itemPresentation(story, state.chapter, id, state).name;
@@ -13,10 +14,6 @@ export function matches(token: Token | undefined, ref: Ref): boolean { return !!
 function conditionMet(state: State, c: Condition): boolean { return matches(state.tokens[c.item.id], c.item) && (!c.hotspot || state.tokens[c.item.id].hotspot === c.hotspot); }
 function latch(story: Story, state: State) {
   for (const chapter of story.chapters) for (const goal of chapter.goals) if (!state.achieved.includes(goal.id) && goal.conditions.length && (goal.operator === 'and' ? goal.conditions.every(c => conditionMet(state,c)) : goal.conditions.some(c => conditionMet(state,c)))) state.achieved.push(goal.id);
-}
-export function chapterComplete(story: Story, state: State, chapter = state.chapter): boolean {
-  const c = story.chapters[chapter]; if (!c) return true;
-  return chapterGoalsSatisfied(c, g => state.achieved.includes(g.id));
 }
 export function visibleGoals(story: Story, state: State): Goal[] {
   const goals = story.chapters[state.chapter]?.goals ?? [], visible: Goal[] = [];
@@ -30,7 +27,7 @@ export function chapterText(story: Story, state: State, chapter = state.chapter,
   const bridges: string[] = [];
   for (let i = previous + 1; i < chapter; i++) {
     const skipped = story.chapters[i];
-    if (skipped.skipped && skipped.goals.length && !state.visited.includes(i) && chapterComplete(story, state, i)) bridges.push(skipped.skipped);
+    if (skipped.skipped && !state.visited.includes(i) && chapterArrival(story, state, i) === 'skip') bridges.push(skipped.skipped);
   }
   const {intro, afterCombination} = story.chapters[chapter];
   const reading = combined ? afterCombination ?? intro : intro;
@@ -40,7 +37,8 @@ function createToken(id: string, chapter: number, index: number): Token { return
 function enter(story: Story, state: State, start: number) {
   for (let i = start; i < story.chapters.length; i++) {
     state.chapter = i; const c = story.chapters[i];
-    if (c.goals.length && chapterComplete(story, state, i)) continue;
+    const arrival = chapterArrival(story, state, i);
+    if (arrival === 'skip') continue;
     const needed = chapterNeeds(story, state, i), inherited = !c.image && i > 0;
     if (inherited) for (const token of availableTokens(state)) if (token.chapter===i-1&&token.hotspot&&activeHotspots(story,i).includes(token.hotspot)) needed.add(token.id);
     const old = Object.values(state.tokens).filter(t => t.status === 'available' && needed.has(t.id));
@@ -61,7 +59,7 @@ function enter(story: Story, state: State, start: number) {
     const text = chapterText(story, state);
     if (text) state.pending.push({ key: `chapter:${i}`, kind: 'chapter', markdown: text });
     latch(story,state);
-    if (i === story.chapters.length - 1 && !c.goals.length) state.completed = true;
+    if (arrival === 'ending') state.completed = true;
     return;
   }
   state.completed = true;

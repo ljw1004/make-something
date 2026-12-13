@@ -1,0 +1,184 @@
+[
+  {
+    "step": 1,
+    "reason": "The small bevel gears have holes that suggest they can mount on the cross pin, starting the four-gear assembly.",
+    "choice": {
+      "combine": "Cross pin",
+      "with": "Small bevel gears"
+    },
+    "expectation": "The two small gears will fit onto the pin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cross pin holds the two small gears apart, ready to meet the other gears.",
+    "reaction": "The arrangement makes the next connection fairly clear.",
+    "step": 2,
+    "reason": "The side gears are the other two cone-shaped gears needed for the four-gear mesh.",
+    "choice": {
+      "combine": "Side gears",
+      "with": "Gears on cross pin"
+    },
+    "expectation": "The side gears will mesh with the two small gears on the pin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The four gears mesh at right angles, and the next goal is to connect the side shafts.",
+    "reaction": "The picture makes their arrangement clearer.",
+    "step": 3,
+    "reason": "The crown wheel's ring and the cage's circular lip suggest they fasten together, matching the remaining goal.",
+    "choice": {
+      "combine": "Crown wheel",
+      "with": "Gear cage"
+    },
+    "expectation": "The large toothed ring will fasten to the cage.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crown wheel is fastened to the cage, completing that goal.",
+    "reaction": "The matching circular surfaces fit as expected.",
+    "step": 4,
+    "reason": "The four meshed gears appear to belong inside the open cage, which should bring the assemblies together.",
+    "choice": {
+      "combine": "Four bevel gears",
+      "with": "Crown wheel on cage"
+    },
+    "expectation": "The four gears will fit inside the cage.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The four gears now sit inside the cage, forming the rear differential; the side shafts still need connecting.",
+    "reaction": "The cutaway clarifies where the small gears and cross pin sit.",
+    "step": 5,
+    "reason": "The wheel shafts have ridged inner tips that appear to match the ridged holes in the side gears.",
+    "choice": {
+      "combine": "Wheel shafts and hubs",
+      "with": "Rear differential"
+    },
+    "expectation": "A wheel shaft will connect to each side gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wheel shafts cannot be combined yet, so the differential likely needs further assembly first.",
+    "reaction": "I was surprised the apparently matching shafts were not ready to fit.",
+    "step": 6,
+    "reason": "The cage bearings appear intended to support the differential cage before it goes into the axle housing.",
+    "choice": {
+      "combine": "Cage bearings and shims",
+      "with": "Rear differential"
+    },
+    "expectation": "The bearings and shims will fit around the differential cage.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rear differential",
+          "with": "Rear axle housing"
+        },
+        "reason": "The differential also appears to belong in the housing, but its bearings may need fitting first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The differential now has bearings on both sides, so it looks ready to be mounted.",
+    "reaction": "The bearing placement makes sense around the cage.",
+    "step": 7,
+    "reason": "The axle housing has a central opening that appears to accommodate the bearing-supported differential.",
+    "choice": {
+      "combine": "Differential with bearings",
+      "with": "Rear axle housing"
+    },
+    "expectation": "The differential will fit into the central housing, with its sides aligned with the axle tubes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bearing-supported differential cannot be fitted yet, so the housing may need another part first.",
+    "reaction": "The second blocked fitting is a little puzzling.",
+    "step": 8,
+    "reason": "The drive pinion appears to belong in the rear axle housing and may need to be installed before the differential.",
+    "choice": {
+      "combine": "Axle drive pinion",
+      "with": "Rear axle housing"
+    },
+    "expectation": "The pinion will fit into the housing, ready to meet the crown wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pinion is now in the housing, leaving its toothed head positioned to meet the crown wheel.",
+    "reaction": "Installing it first explains the earlier blocked fitting.",
+    "step": 9,
+    "reason": "The differential should now fit into the housing with its crown wheel meeting the installed pinion.",
+    "choice": {
+      "combine": "Differential with bearings",
+      "with": "Pinion in axle housing"
+    },
+    "expectation": "The differential will mount in the housing and mesh with the pinion.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The differential is now mounted, with the pinion meshing with the crown wheel at right angles. The wheel shafts still need connecting.",
+    "reaction": "The picture makes the pinion's connection to the crown wheel clear.",
+    "step": 10,
+    "reason": "The wheel shafts have ridged tips matching the side gears, and the differential is now installed in the axle housing.",
+    "choice": {
+      "combine": "Wheel shafts and hubs",
+      "with": "Rear axle gears"
+    },
+    "expectation": "The shafts will pass through the axle tubes and connect to the side gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shafts now connect the central gears to both wheel hubs, completing the axle and explaining how the wheels can turn at different speeds while both receive power.",
+    "reaction": "The final explanation made the cornering purpose of the small gears clear, though I would still need more detail to predict their exact motion.",
+    "step": 11,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the wheel shafts completed the picture: the small gears allow the outside wheel to gain turns as the inside wheel loses them, while both receive power.",
+        "steps": [
+          10
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The blocked shaft and differential fittings were puzzling because the apparent physical matches did not reveal the required installation order.",
+        "steps": [
+          5,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The shafts could not be fitted when their ridged tips first appeared to match the side gears; the pinion and differential had to be installed in the housing first.",
+        "steps": [
+          5,
+          8,
+          9,
+          10
+        ]
+      },
+      "arbitrary": {
+        "text": "The required order was not apparent from the shapes alone. I guessed that the pinion needed to go into the housing first after the bearing-supported differential was rejected; the purpose of the thin shims also remained unexplained.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how the driven axle connects to the rest of the car, although clearer hints about assembly order would make the process less frustrating.",
+        "steps": [
+          7,
+          8,
+          10
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

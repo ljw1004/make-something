@@ -1,0 +1,127 @@
+[
+  {
+    "step": 1,
+    "reason": "The hoop matches the grooves around the piston.",
+    "choice": {
+      "combine": "Piston ring",
+      "with": "Piston"
+    },
+    "expectation": "The ring should sit in one groove.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "One action filled all three grooves. I still do not know what the rings do.",
+    "reaction": "Seeing all three bands was unexpected.",
+    "step": 2,
+    "reason": "The goal names the pair and the sleeve looks like it fits inside an eye.",
+    "choice": {
+      "combine": "Floating bush",
+      "with": "Connecting rod"
+    },
+    "expectation": "The sleeve will fit the larger eye, which has a matching dark ring.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Crankpin",
+          "with": "Flywheel"
+        },
+        "reason": "The other goal gives this pair too."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wide end holds the bush, leaving the small eye for the piston.",
+    "reaction": "The matching dark rings paid off, though floating is still unclear.",
+    "step": 3,
+    "reason": "The rod needs to be inside before the pivot pin can pass through its eye.",
+    "choice": {
+      "combine": "Connecting rod",
+      "with": "Piston"
+    },
+    "expectation": "The small eye will line up with the piston hole.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The holes are aligned and the goal now leaves the fastening to me.",
+    "reaction": "I liked seeing why the rod went in first.",
+    "step": 4,
+    "reason": "The pivot pin spans both holes and the eye between them.",
+    "choice": {
+      "combine": "Piston pivot pin",
+      "with": "Unpinned piston and rod"
+    },
+    "expectation": "It will hold the rod while letting it swing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The free eye looks like the connection to the crankpin.",
+    "reaction": "The flush fit was satisfying.",
+    "step": 5,
+    "reason": "The remaining specific goal puts the crankpin in the off-centre hole.",
+    "choice": {
+      "combine": "Crankpin",
+      "with": "Flywheel"
+    },
+    "expectation": "The pin should stick out so the free eye can fit over it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture the crank as the wheel with its offset pin.",
+    "reaction": "It clicked that the pin will travel in a circle.",
+    "step": 6,
+    "reason": "The only two pieces left have a projecting pin and a free eye to match.",
+    "choice": {
+      "combine": "Piston and rod",
+      "with": "Crank"
+    },
+    "expectation": "The large eye will go over the pin so a piston push can turn the wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the rod changing angle as one end circles and the other moves straight up and down.",
+    "reaction": "It was satisfying to see both paths described together.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the pivot pin after lining up the holes made sense of the final motion. The rod needs room to swing as its wide end circles.",
+        "steps": [
+          3,
+          4,
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The rings were the least informative. I saw three bands fill the grooves but still cannot explain their job.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "I had pictured the crank as a separate part. Adding the pin off centre turned the flywheel into the crank and made the circular path easy to imagine.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "No pairing felt arbitrary. I relied on the goal for the floating bush. I know where the sleeve sits but cannot explain what floats or how the oil hole helps.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can follow the motion now, but I want to find out why the piston gets only one push every two turns and what keeps the crank moving between pushes.",
+        "steps": [
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

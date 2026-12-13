@@ -1,0 +1,139 @@
+[
+  {
+    "step": 1,
+    "reason": "I'll start building the gripping disc by fitting the springs into the hub's windows.",
+    "choice": 1,
+    "expectation": "I expect the springs to sit in the hub, ready for the friction disc; I'm unsure exactly what they do.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spring and pressure plate also address a goal, but I want to build the disc first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs fit into the hub's windows, so I can now add the friction disc; their purpose remains unclear.",
+    "reaction": "The fit is straightforward, though I still wonder what the springs do.",
+    "step": 2,
+    "reason": "Adding the friction disc should complete the gripping disc goal.",
+    "choice": 1,
+    "expectation": "I expect the sprung hub to fit into the centre of the friction disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The disc is complete, and its outer part can twist slightly against the hub springs; I still don't know why that movement is useful.",
+    "reaction": "Seeing the springs allow a little twist makes their placement more meaningful.",
+    "step": 3,
+    "reason": "I'll build the spring and pressure plate assembly to address the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect the diaphragm spring to fit against the pressure plate so it can press the clutch faces together.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "I could fit the completed disc to the engine first, but I want to prepare the pressure assembly."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring rests behind the pressure plate, with its fingers pointing inward; the assembly still needs a cover.",
+    "reaction": "The arrangement is clear, though I can't yet see how the fingers release the grip.",
+    "step": 4,
+    "reason": "I'll add the cover to complete the pressure assembly.",
+    "choice": 1,
+    "expectation": "I expect the cover to hold the spring and pressure plate together, leaving the fingers accessible.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cover holds the pressure assembly together while leaving the spring fingers accessible.",
+    "reaction": "That matches what I expected; I'm curious how pressing the fingers releases the disc.",
+    "step": 5,
+    "reason": "I'll fit the completed clutch disc to the engine before adding the release mechanism.",
+    "choice": 1,
+    "expectation": "I expect the disc to sit against the flywheel, ready for the pressure assembly.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The pedal and release parts also need assembly, but I want to fit the disc first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lined disc now rests against the flywheel, ready for the pressure assembly.",
+    "reaction": "The flat contact between the lining and flywheel makes the gripping arrangement easier to picture.",
+    "step": 6,
+    "reason": "I'll fit the pressure assembly over the disc to complete the gripping mechanism.",
+    "choice": 1,
+    "expectation": "I expect the pressure plate to press the disc against the flywheel, with the spring fingers still accessible for release.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The pedal mechanism also needs assembly, but I want to finish the clutch grip first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The disc is clamped between two faces, so all three turn together; the pedal release remains to be built.",
+    "reaction": "The side view makes the gripping action easier to picture.",
+    "step": 7,
+    "reason": "This is the only offered combination, and it should connect the pedal to the release mechanism.",
+    "choice": 1,
+    "expectation": "I expect pressing the pedal to move the release fork and bearing, though I am not yet sure exactly how the cylinders do that.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Pressing the pedal moves the far rod and tips the fork; how the cylinders transmit that movement remains unexplained.",
+    "reaction": "The motion is clear, though I still want to see how the fork releases the grip.",
+    "step": 8,
+    "reason": "The only offered combination joins the release mechanism to the clamped clutch.",
+    "choice": 1,
+    "expectation": "I expect the bearing to press the spring fingers and release the disc from the flywheel, though I don't yet know exactly how.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed clutch shows that pressing the spring fingers releases the plate, allowing the flywheel to turn while the gearbox stands still.",
+    "reaction": "The gap opening beside the disc makes the release easier to picture, though the cylinders' transmission of pedal movement remains unexplained.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Joining the pedal release to the clutch made the central relationship clear: pressing the middle fingers lets the plate release the disc.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the cover was straightforward but did little on its own to explain how the fingers release the grip.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The disc and hub twist slightly against the cushion springs; I hadn't expected that movement, although its purpose remains unclear.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, but I had to rely on the pedal-and-cylinders label: the result showed movement at the far end without explaining how it travels through the pipe.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I'd be curious to see how the clutch connects to the gearbox, though I'd want more explanation of mechanisms such as the pedal cylinders.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

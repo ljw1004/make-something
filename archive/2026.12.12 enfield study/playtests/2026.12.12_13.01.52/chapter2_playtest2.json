@@ -1,0 +1,101 @@
+[
+  {
+    "step": 1,
+    "reason": "The circular bearing looks like a fit for the smaller seat in the case.",
+    "choice": {
+      "combine": "Main bearing",
+      "with": "Crankcase"
+    },
+    "expectation": "The rollers should support something that turns inside the case.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The case name tells me the crank goes in next.",
+    "reaction": "The ring around the opening makes the fit easy to picture.",
+    "step": 2,
+    "reason": "I want the crank supported before sliding the barrel over the piston.",
+    "choice": {
+      "combine": "Piston and crank",
+      "with": "Crankcase"
+    },
+    "expectation": "The crank will turn on the rollers with the piston sticking out above the shelf.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shelf looks like the place for the gasket now.",
+    "reaction": "Satisfying to see what the two different circles in the case were for.",
+    "step": 3,
+    "reason": "The thin strip needs to sit under the barrel so I will lay it on the flat shelf first.",
+    "choice": {
+      "combine": "Base gasket",
+      "with": "Crankcase and piston"
+    },
+    "expectation": "The gasket will surround the piston on the shelf.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Base gasket",
+          "with": "Iron barrel"
+        },
+        "reason": "It might also fit directly on the bottom of the barrel."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gasket went on the barrel first. The seam is the only visible change to the barrel.",
+    "reaction": "Surprised the shelf was ruled out. I still do not know why that matters.",
+    "step": 4,
+    "reason": "Only two pieces remain and the straight passage should guide the piston.",
+    "choice": {
+      "combine": "Iron barrel",
+      "with": "Crankcase and piston"
+    },
+    "expectation": "The barrel should slide over the piston and rest on the shelf with the gasket between them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now picture the barrel as the fixed cylinder guiding the moving piston.",
+    "reaction": "The still fins made the motion easy to imagine.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the crank made sense of the case shape. The wheel fills the chamber while the piston sticks out where the barrel can reach it.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The gasket became a seam. I could guess that flange means the flat rim, but I still cannot explain what the gasket keeps from leaking.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The still fins helped me connect the iron barrel to the cylinder mentioned in the introduction. Only the piston slides inside it.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "I expected the same sandwich if I laid the gasket on the shelf first. I saw no reason only the barrel could take it.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can picture what guides the piston now and want to find out what pushes it only once every two crank turns.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

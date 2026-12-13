@@ -1,0 +1,101 @@
+[
+  {
+    "step": 1,
+    "reason": "The circular seat looks made for the bearing rings.",
+    "choice": {
+      "combine": "Main bearing",
+      "with": "Crankcase"
+    },
+    "expectation": "The bearing will sit in the middle so the crank can turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The case now explicitly calls for the crank.",
+    "reaction": "Easy fit. I still wonder what touches the rollers.",
+    "step": 2,
+    "reason": "Seat the crank before covering the piston.",
+    "choice": {
+      "combine": "Piston and crank",
+      "with": "Crankcase ready for the crank"
+    },
+    "expectation": "The crank will turn in the bearing with the piston sticking up.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shelf below the piston looks like the base for the gasket.",
+    "reaction": "Satisfying to see both case shapes accounted for.",
+    "step": 3,
+    "reason": "The thin strip should lie flat under the barrel before it goes on.",
+    "choice": {
+      "combine": "Base gasket",
+      "with": "Crankcase and piston"
+    },
+    "expectation": "The gasket will surround the piston on the shelf.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Base gasket",
+          "with": "Iron barrel"
+        },
+        "reason": "It might attach to the underside first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The game attached the gasket to the barrel for me. The seam is the clue that it changed.",
+    "reaction": "Surprised the shelf was rejected. I cannot tell why the order matters.",
+    "step": 4,
+    "reason": "The only pair left matches the goal and the piston should slide inside the straight passage.",
+    "choice": {
+      "combine": "Iron barrel",
+      "with": "Crankcase and piston"
+    },
+    "expectation": "The barrel will sit on the shelf with the piston inside and fins outside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now picture the barrel as the stationary cylinder guiding the piston.",
+    "reaction": "The still fins made the motion easy to picture.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seating the crank made the shape of the case click. The wheel fills the round space and the piston clears the shelf for the cylinder.",
+        "steps": [
+          2,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The barrel kept the same name after the automatic fit. I had to rely on the seam and goal update to tell what changed.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I expected to lay the gasket on the shelf. The game fitted it to the barrel instead.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "I cannot explain why only that side works, what a flange is beyond a bottom edge, or what the gasket seals. I also never saw which part of the crank rests inside the bearing.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. Now that I can picture the piston sliding inside the cylinder, I want to know what gives it a push only every second turn.",
+        "steps": [
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

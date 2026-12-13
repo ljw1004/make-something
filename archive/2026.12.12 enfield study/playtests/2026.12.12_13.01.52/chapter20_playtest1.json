@@ -1,0 +1,102 @@
+[
+  {
+    "step": 1,
+    "reason": "The foam needs a firm base under it before the cover goes on.",
+    "choice": {
+      "combine": "Saddle foam",
+      "with": "Saddle pan"
+    },
+    "expectation": "A padded saddle ready to cover.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The exposed foam confirms the cover goes on next.",
+    "reaction": "The curved layers fit as expected.",
+    "step": 2,
+    "reason": "The stitched skin should wrap over the foam.",
+    "choice": {
+      "combine": "Saddle cover",
+      "with": "Uncovered saddle"
+    },
+    "expectation": "A finished saddle with the foam hidden.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The saddle is done. Only packing the tools remains.",
+    "reaction": "The seam underneath made it easy to picture the cover wrapping around the edge.",
+    "step": 3,
+    "reason": "The intro mentions a canvas roll and its narrow pockets look right for the flat handle.",
+    "choice": {
+      "combine": "Ring spanner",
+      "with": "Empty tool roll"
+    },
+    "expectation": "A packed roll ready for the box.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Ring spanner",
+          "with": "Empty toolbox"
+        },
+        "reason": "That matches the goal literally but skips the wrap."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spanner goes in the pocket first, so the whole roll should go in the box.",
+    "reaction": "I liked being able to picture grabbing the exposed ring.",
+    "step": 4,
+    "reason": "This is the only obvious pair left for the box goal.",
+    "choice": {
+      "combine": "Tool roll",
+      "with": "Empty toolbox"
+    },
+    "expectation": "The toolbox will hold the roll and finish the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The canvas under the lid confirms the roll fits. Both goals are done.",
+    "reaction": "I expected to see the box below the saddle too.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Packing the spanner gave me a small choice between the pocket and the box. The ring sticking out made the fit clear.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Putting the roll in the box was obvious. I still cannot tell how the box attaches below the saddle.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "No big surprise. The seam underneath helped me guess that the pale welt was the edging, though I could not explain exactly what a welt is.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The order made sense for both builds. I still do not know which part of the bike the ring spanner fits.",
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see where these finished pieces sit on the frame and how the engine finally turns the rear wheel.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,99 @@
+[
+  {
+    "step": 1,
+    "reason": "Only option. The shell looks like it spans the engine and gearbox.",
+    "choice": 1,
+    "expectation": "A backing for the two sprockets.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now expect one wheel on each shaft.",
+    "reaction": "The two shafts make the layout clear.",
+    "step": 2,
+    "reason": "Start at the engine end with the named sprocket.",
+    "choice": 1,
+    "expectation": "A small toothed wheel on the crank.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The clutch might supply the second sprocket but I am less sure."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wide end is left for the clutch.",
+    "reaction": "The wheel fits the shell shape as expected.",
+    "step": 3,
+    "reason": "Only move. The toothed clutch drum could be the large sprocket.",
+    "choice": 1,
+    "expectation": "The clutch fills the wide end and completes the sprocket goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The clutch supplies the second toothed wheel.",
+    "reaction": "Satisfying to account for the missing sprocket.",
+    "step": 4,
+    "reason": "Only move. Loop the chain over both wheels to carry motion.",
+    "choice": 1,
+    "expectation": "The small wheel pulls the chain and turns the larger clutch wheel more slowly.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The speed difference confirms how the chain drives the drum.",
+    "reaction": "Good payoff for noticing the sizes.",
+    "step": 5,
+    "reason": "Only move. I am guessing the magnet needs a spinning shaft.",
+    "choice": 1,
+    "expectation": "The engine spins the rotor to generate electricity, though I am unsure where it fits.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the alternator at the crank end. Its electrical role is still a guess.",
+    "reaction": "The repeated Power unit label made the finish feel abrupt.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "With the same length of chain passing both wheels, the bigger one should turn more slowly. Seeing that prediction confirmed made the sizes matter.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The chain already gave me a Power unit. Adding the alternator gave me the same name and no sense of what now works.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Only one part was called a sprocket. The clutch drum turned out to be the other one.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The alternator was the only move and I still cannot explain why it was needed for this goal or what it powers. I also cannot explain what duplex means.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can follow rotation to the clutch drum now and want to see how it gets through the clutch to the gearbox and back wheel.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

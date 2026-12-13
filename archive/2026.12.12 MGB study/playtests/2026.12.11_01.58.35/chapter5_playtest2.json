@@ -1,0 +1,145 @@
+[
+  {
+    "step": 1,
+    "reason": "The folded fins and tubes seem like a useful start toward a radiator with space for air.",
+    "choice": 1,
+    "expectation": "I expect the fins to fit between the tubes, leaving passages for air; I'm unsure exactly how they attach.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Building the water pump also supports a goal, but I want to start with the radiator."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fins bridge the tubes while leaving air gaps, so I can now add the tanks to the radiator.",
+    "reaction": "The visible gaps make the arrangement easy to picture.",
+    "step": 2,
+    "reason": "The tanks look like they should connect to the tube ends and complete the radiator.",
+    "choice": 1,
+    "expectation": "I expect a radiator with tanks at both ends of the tubes, though I don't yet know how water flows through it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tanks complete the radiator, and their hose necks suggest how to connect it to the engine.",
+    "reaction": "The hose necks make the next connection clear.",
+    "step": 3,
+    "reason": "I'll attach the hoses to the radiator as a step toward returning cooled liquid to the engine.",
+    "choice": 3,
+    "expectation": "I expect the hoses to connect to the two tank outlets, though they may not reach the engine yet.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The pump also needs building, but the radiator is ready for its hoses."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both hoses now face the engine, but the radiator is not connected yet.",
+    "reaction": "Their positions make the intended connection easy to picture.",
+    "step": 4,
+    "reason": "I'll build the pump needed to circulate water and work toward the fan-and-pump goal.",
+    "choice": 1,
+    "expectation": "I expect the bladed wheel to fit inside the housing, making a water pump; I'm unsure how it will be driven.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The heat valve also needs fitting, but I want to assemble the pump first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cutaway shows water entering the spinning wheel near its centre and leaving at its rim; the pump can now receive the fan and belt.",
+    "reaction": "The blue streak makes the pump's flow easier to picture.",
+    "step": 5,
+    "reason": "I'll add the fan, pulley and belt to work toward turning the fan and pump together.",
+    "choice": 1,
+    "expectation": "I expect the fan and pump to share a shaft or drive, though I'm not sure how the belt connects to the engine yet.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The heat valve also needs fitting, but the pump is ready for the fan assembly."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump wheel share a shaft, while the belt still needs a drive connection.",
+    "reaction": "The shared shaft makes their linked motion clear.",
+    "step": 6,
+    "reason": "I'll fit the pump and fan to the engine to work toward connecting the cooling system.",
+    "choice": 2,
+    "expectation": "I expect the pump to mount on the engine and the belt to connect to a drive, though the result may leave further connections unfinished.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The heat valve also needs fitting, but I want to place the assembled pump first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The belt now connects the crank and fan pulleys, and the open socket appears ready for the heat valve and cover.",
+    "reaction": "The belt connection makes the drive easier to picture.",
+    "step": 7,
+    "reason": "I'll fit the heat valve and outlet cover; it's the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect the valve and cover to close the open socket and provide an outlet for warm water, though I don't know how the valve opens.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heat valve is called a thermostat; hot water opens it, while the belt can drive the fan and pump even when it is shut.",
+    "reaction": "The distinction between the moving pump and the closed valve clarifies their separate roles.",
+    "step": 8,
+    "reason": "I'll connect the radiator hoses to the engine; it's the only offered combination.",
+    "choice": 1,
+    "expectation": "I expect the hoses to complete a path between the engine and radiator, allowing cooled liquid to return to the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed circuit shows hot water entering the top tank, cooling down the tubes, and returning to the engine; heat passes through the fins to air from the fan.",
+    "reaction": "Following the color change makes the cooling path satisfying and easy to picture.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the radiator made the whole system understandable: I can now trace the water and explain where its heat goes.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Adding the tanks was straightforward progress, but it did not yet explain how water flows through the radiator.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The fan and pump can turn while the thermostat is shut; hot water opens the valve separately.",
+        "steps": [
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, though I relied on the heat valve's label and the only offered combination rather than knowing how it opened.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. The clear flow and motion explanations make me curious about how another part of the car works.",
+        "steps": [
+          4,
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

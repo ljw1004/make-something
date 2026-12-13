@@ -1,0 +1,112 @@
+[
+  {
+    "step": 1,
+    "reason": "Fit the sliding gear while the mainshaft is still accessible.",
+    "choice": 1,
+    "expectation": "The gear should slide along the ridges but turn with the shaft.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "It directly advances the goal, but I want to see how the loose gear fits first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The groove looks like a place for the fork fingers.",
+    "reaction": "Curious whether the fork can move the gear while it spins.",
+    "step": 2,
+    "reason": "Fit the fingers into the groove to give the gear a handle.",
+    "choice": 1,
+    "expectation": "Pivoting the fork will slide the gear along the shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fit is confirmed. I still want to see it move.",
+    "reaction": "Satisfying to see the two shapes match.",
+    "step": 3,
+    "reason": "Seat the assembly I just finished in one row of bearings.",
+    "choice": 2,
+    "expectation": "The mainshaft will sit beside an empty row for the layshaft.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Either shaft looks ready. I see no mechanical reason to prefer one order."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower row is for the layshaft.",
+    "reaction": "As expected.",
+    "step": 4,
+    "reason": "The only move fills the empty bearings and completes the shaft goal.",
+    "choice": 1,
+    "expectation": "The lower gears will mesh with gears above them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The different sizes suggest different turning speeds, but I cannot tell which pair carries power.",
+    "reaction": "Interesting to picture how the large and small gears fit the same shaft spacing.",
+    "step": 5,
+    "reason": "The pedal is the only move and should let the rider move the fork.",
+    "choice": 1,
+    "expectation": "Pressing the pedal will shift the sliding gear via the fork.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the pedal sits but its connection to the fork is still a guess.",
+    "reaction": "Disappointed to see only the outside.",
+    "step": 6,
+    "reason": "Fit the only remaining control to try the heel shortcut from the intro.",
+    "choice": 1,
+    "expectation": "A heel press should take fourth straight to neutral. I hope to see what stops transmitting power.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the heel pedal behind the gear pedal, but I still cannot explain how it finds neutral.",
+    "reaction": "The chapter ended just when I wanted to see the heel tap.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The groove gave me a reason to pick the fork. I could picture its fingers pushing the gear sideways even as the groove turns past them.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both pedal results just showed where the levers stick out. I wanted to watch the fork during the promised shift from fourth to neutral.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "Seeing each large gear opposite a small one made me realize how different speed ratios could fit between the same two shafts.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The order of fitting the shafts seemed interchangeable. I can point to the layshaft but cannot explain its role in the power path or how the sliding gear selects one pair.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see which shaft connects to the clutch and which drives the back wheel. That might help me follow what gets disconnected in neutral.",
+        "steps": [
+          4,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

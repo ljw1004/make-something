@@ -1,0 +1,143 @@
+[
+  {
+    "step": 1,
+    "reason": "The carrier's circular pegs appear to fit the holes in the small planet gears.",
+    "choice": {
+      "combine": "Planet gears",
+      "with": "Planet carrier"
+    },
+    "expectation": "The small gears should mount on the carrier's pegs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The planet gears are mounted, leaving a central space that looks suited to the sun gear.",
+    "reaction": "The peg-and-hole fit was satisfying and clear.",
+    "step": 2,
+    "reason": "The sun gear is small enough to fit among the mounted planet gears.",
+    "choice": {
+      "combine": "Sun gear",
+      "with": "Carrier with planets"
+    },
+    "expectation": "The sun gear should sit in the centre and mesh with the planet gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sun gear meshes with the surrounding planet gears, leaving the outer ring as the apparent next fit.",
+    "reaction": "The central gear fit is clear from the picture.",
+    "step": 3,
+    "reason": "The outer ring's inward-facing teeth should meet the planet gears around the outside.",
+    "choice": {
+      "combine": "Outer ring gear",
+      "with": "Planets around sun"
+    },
+    "expectation": "The planet gears should fit inside the ring and mesh with its teeth.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The ring meshes with the planet gears, completing the nested gear set; fitting the overdrive is now a goal.",
+    "reaction": "The inward-facing teeth made the fit easy to predict.",
+    "step": 4,
+    "reason": "The fixed brake ring appears to fit inside the overdrive housing and provide the cone's gripping surface.",
+    "choice": {
+      "combine": "Fixed brake ring",
+      "with": "Overdrive housing"
+    },
+    "expectation": "The brake ring should seat in the housing with its sloping face available to the cone.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake ring lines the housing opening and provides the cone's gripping surface.",
+    "reaction": "The matching sloping surfaces make that fit clear.",
+    "step": 5,
+    "reason": "The sliding cone's lined face appears suited to the brake ring's sloping surface.",
+    "choice": {
+      "combine": "Sliding cone",
+      "with": "Housing with brake ring"
+    },
+    "expectation": "The cone should fit against the brake ring inside the housing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone attaches to the central gear hub first, rather than directly to the brake ring; the game made that fit automatically.",
+    "reaction": "I was surprised by the required order, though the cone's eventual grip still makes sense.",
+    "step": 6,
+    "reason": "The assembled gears and cone appear ready to fit into the housing, where the cone can meet the brake ring.",
+    "choice": {
+      "combine": "Gears with sliding cone",
+      "with": "Housing with brake ring"
+    },
+    "expectation": "The gear set should fit inside the housing with the cone near the brake ring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gear set is inside the housing, with the cone facing the fixed brake ring.",
+    "reaction": "The opposing surfaces make their eventual grip easier to picture.",
+    "step": 7,
+    "reason": "The overdrive controls appear intended to operate the cone inside the assembled housing.",
+    "choice": {
+      "combine": "Overdrive controls",
+      "with": "Gears in housing"
+    },
+    "expectation": "The controls should attach to the housing and move the cone toward the brake ring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The controls complete a working overdrive; the picture shows the small gears travelling around a stationary centre gear, though it does not show how the controls move the cone.",
+    "reaction": "I am curious how holding the centre gear still makes cruising quieter.",
+    "step": 8,
+    "reason": "The remaining goal is to fit the overdrive behind the gearbox, and both assemblies are ready.",
+    "choice": {
+      "combine": "Working overdrive",
+      "with": "Four-speed gearbox"
+    },
+    "expectation": "The overdrive should attach behind the gearbox and show how it lets the engine turn more slowly at cruising speed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Holding the central sun gear still lets the planet gears push the outer ring ahead, explaining how the output can turn faster and the engine make fewer turns at the same road speed. All goals are complete.",
+    "reaction": "The final comparison of the input and output marks helped answer my question about slower engine turns.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the overdrive to the gearbox was most worthwhile: the moving marks and explanation connected the nested gears to slower engine turns at the same road speed.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Adding the controls was less illuminating: the result showed the central gear held still but did not show how the controls moved the cone.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I expected the sliding cone to fit directly into the housing, but it first attached to the central gear hub. The compatibility feedback made that connection automatically.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The required order for fitting the cone felt somewhat arbitrary from the available pictures: its lined slope suggested the brake ring, but the hub connection was not apparent to me beforehand.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another mechanism explained through its moving parts, although I would want a clearer account of how controls operate them.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

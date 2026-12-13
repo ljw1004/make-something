@@ -1,0 +1,138 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal puts the bearings on the frame. The balls should let the steering turn smoothly.",
+    "choice": {
+      "combine": "Steering bearings",
+      "with": "Frame"
+    },
+    "expectation": "The rings will sit where the fork turns in the frame.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rear mudguard",
+          "with": "Frame"
+        },
+        "reason": "This is the other part named in the goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now picture one ring at each end of the steering head.",
+    "reaction": "The two rings make sense as a pair of supports.",
+    "step": 2,
+    "reason": "The frame names the missing guard.",
+    "choice": {
+      "combine": "Rear mudguard",
+      "with": "Frame"
+    },
+    "expectation": "The guard will arch over the space for the rear wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new goal confirms what goes through the rings.",
+    "reaction": "The guard went where I expected.",
+    "step": 3,
+    "reason": "The upright stem between the fork legs looks like the part that can pass through both rings.",
+    "choice": {
+      "combine": "Front fork",
+      "with": "Frame"
+    },
+    "expectation": "The fork will pivot on its stem at the front of the frame.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The exposed stem gives me a place to attach the controls.",
+    "reaction": "Satisfying to recognize the stem from the earlier fork assembly.",
+    "step": 4,
+    "reason": "The fork is now part of the chassis and the handlebar should turn it from above.",
+    "choice": {
+      "combine": "Handlebar and casquette",
+      "with": "Chassis"
+    },
+    "expectation": "The handlebar and headlamp housing will sit on the bare stem and turn with the fork.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both wheel spaces are open. I can finish the front end first.",
+    "reaction": "I wanted to see the fork turn with the bars here.",
+    "step": 5,
+    "reason": "The fork legs have clamps for the front axle.",
+    "choice": {
+      "combine": "Front wheel",
+      "with": "Chassis"
+    },
+    "expectation": "The wheel will fit between the fork legs under the front guard.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rear wheel",
+          "with": "Chassis"
+        },
+        "reason": "The rear space looks equally ready."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Only the rear wheel remains.",
+    "reaction": "The ribbed tyre is a familiar detail.",
+    "step": 6,
+    "reason": "This is the only pair left and the chassis names the missing wheel.",
+    "choice": {
+      "combine": "Rear wheel",
+      "with": "Chassis"
+    },
+    "expectation": "The rear wheel will sit on the swinging arm and the bike should roll and steer.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture the rolling chassis as the bike with wheels and steering but an empty space for the engine.",
+    "reaction": "Seeing both tyres reach the same line was satisfying, though I still wanted to see it steer.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the fork made the two rings click for me. I could trace the stem through both supports and see where the handlebar would go.",
+        "steps": [
+          1,
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The front wheel result just put the tyre under the guard. I was curious how the wheel attaches between the fork legs.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I had pictured the two rings together. Finding one at the top and one at the bottom helped me picture the steering head as the part of the frame the stem passes through.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The parts all had clear destinations. I still cannot explain why the rear mudguard had to come before the front fork, or how the casquette and handlebar grip the stem to turn it.",
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. The empty middle made me want to fit the engine and see how the gearbox ends up lined up with the teeth on the rear wheel.",
+        "steps": [
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,205 @@
+[
+  {
+    "step": 1,
+    "reason": "The large cam sprocket appears designed to fit the camshaft, a first step toward keeping it in time with the crank.",
+    "choice": {
+      "combine": "Large cam sprocket",
+      "with": "Camshaft"
+    },
+    "expectation": "The toothed wheel will attach to the camshaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The large sprocket fits the camshaft, leaving the crank side to prepare for the timing connection.",
+    "reaction": "The result matched the labeled parts as expected.",
+    "step": 2,
+    "reason": "The small crank sprocket appears to fit the crank, just as the larger one fitted the camshaft.",
+    "choice": {
+      "combine": "Small crank sprocket",
+      "with": "Moving pistons and crank"
+    },
+    "expectation": "The small toothed wheel will attach to the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The small crank sprocket has no available combination yet, so I’ll prepare the cylinder head while looking for what enables the timing assembly.",
+    "reaction": "I expected the sprocket to fit directly, so the result was surprising.",
+    "step": 3,
+    "reason": "The gasket’s four large holes suggest it fits between the cylinder head and the block.",
+    "choice": {
+      "combine": "Head gasket",
+      "with": "Pushrod-operated valves"
+    },
+    "expectation": "The gasket will fit onto the cylinder head in preparation for joining it to the block.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Camshaft with sprocket",
+          "with": "Moving pistons and crank"
+        },
+        "reason": "The camshaft may first need to be installed alongside the crank."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gasket also has no available combination yet, so the head may need another preparation first.",
+    "reaction": "I’m unsure what order the parts require after two plausible fittings were unavailable.",
+    "step": 4,
+    "reason": "The camshaft may need to join the engine before the crank sprocket can be fitted.",
+    "choice": {
+      "combine": "Camshaft with sprocket",
+      "with": "Moving pistons and crank"
+    },
+    "expectation": "The camshaft will fit alongside the crank in the engine block.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Pushrod-operated valves"
+        },
+        "reason": "Checking the head’s available partners could reveal its preparation order."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The camshaft is now in the block, which may enable fitting the crank sprocket.",
+    "reaction": "That clarified the assembly order after the earlier failed attempts.",
+    "step": 5,
+    "reason": "With the camshaft installed, the small sprocket may now fit the crank.",
+    "choice": {
+      "combine": "Small crank sprocket",
+      "with": "Camshaft in the block"
+    },
+    "expectation": "The small sprocket will attach to the crank at the front of the block.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both sprockets are now aligned on the block, ready for a connection between them.",
+    "reaction": "The matching dots make the alignment visible.",
+    "step": 6,
+    "reason": "The timing chain is a loop that can connect the two toothed wheels.",
+    "choice": {
+      "combine": "Timing chain",
+      "with": "Large and small sprockets"
+    },
+    "expectation": "The chain will loop around both sprockets so the crank can turn the camshaft in step.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The chain links the wheels, and the picture shows the smaller wheel turning twice per turn of the larger one.",
+    "reaction": "The visible two-to-one motion makes the timing relationship clearer.",
+    "step": 7,
+    "reason": "The tensioner’s curved shoe looks suited to keeping the timing chain taut.",
+    "choice": {
+      "combine": "Chain tensioner",
+      "with": "Timing chain on both wheels"
+    },
+    "expectation": "The tensioner will press against the chain and complete the timing connection.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tensioner takes up slack in the chain, completing the timing goal and revealing the four-stroke goal.",
+    "reaction": "The shoe pressing against the chain makes its purpose clear.",
+    "step": 8,
+    "reason": "The spark plugs may need to be fitted to the cylinder head before it can meet the block; the gasket was unavailable earlier.",
+    "choice": {
+      "combine": "Spark plugs",
+      "with": "Pushrod-operated valves"
+    },
+    "expectation": "The spark plugs will fit into the cylinder head.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Pushrod-operated valves"
+        },
+        "reason": "Checking its partners could clarify the head preparation order."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plugs are installed in the head, so the gasket may now be available for preparing the joint.",
+    "reaction": "The picture shows where the plug tips sit, though it does not yet explain their role.",
+    "step": 9,
+    "reason": "The gasket was unavailable before the plugs were fitted; the prepared head may now accept it.",
+    "choice": {
+      "combine": "Head gasket",
+      "with": "Spark plugs in the head"
+    },
+    "expectation": "The gasket will fit against the prepared head before it joins the block.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Spark plugs in the head"
+        },
+        "reason": "Checking its partners could reveal the required next step."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gasket is fitted to the head; its large holes leave room for the pistons, while the sheet seals gas at the joint.",
+    "reaction": "The picture and explanation make the gasket’s purpose clearer.",
+    "step": 10,
+    "reason": "The prepared head is ready to meet the block, which now has the timed shafts installed.",
+    "choice": {
+      "combine": "Cylinder head and gasket",
+      "with": "Tensioned timing chain"
+    },
+    "expectation": "The head will fit onto the block, bringing the valves over the cylinders.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Joining the head to the block completed the four-stroke engine. I can now relate the four piston trips to filling, squeezing, the burning gas pushing the piston, and clearing exhaust, with two crank turns per cam turn.",
+    "reaction": "The cutaway brought the separate timing and valve pieces together clearly.",
+    "step": 11,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the timing chain was worthwhile: the picture showed the smaller crank wheel turning twice for each turn of the larger cam wheel, a relationship reinforced by the completed engine.",
+        "steps": [
+          6,
+          10
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed gasket attempt was confusing: its shape suggested the joint, but nothing visible explained why the plugs had to be fitted first.",
+        "steps": [
+          3,
+          8,
+          9
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the crank sprocket could not be fitted until the camshaft had been installed in the block.",
+        "steps": [
+          2,
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The plug-before-gasket order felt arbitrary from the information given; I relied on a guess about the required sequence rather than an explained physical reason.",
+        "steps": [
+          3,
+          8,
+          9
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would choose to continue: the chain motion and final cutaway made the assembly’s purpose understandable, although I would welcome clearer reasons for required fitting order.",
+        "steps": [
+          6,
+          10
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

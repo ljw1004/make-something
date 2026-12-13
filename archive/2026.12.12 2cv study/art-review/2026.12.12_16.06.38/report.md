@@ -1,0 +1,9 @@
+# Dashboard assembly and low-speed drive
+
+[Brief](../../../../stories/2cv/design-brief.md) · [Sources and simplifications](../../technical-accuracy.md) · [Production checks](../../graphics/README.md) · [Previous review](../2026.12.12_15.38.57/report.md)
+
+I reviewed the changes with prior knowledge of both solutions, following the [icon guide](../../../../docs/icon-guide.md#9-verify-the-playable-result-and-retain-the-work). The date records the first dashboard comparison sheet. The player asked to build the panel with the dashboard and to accelerate to about 10 mph.
+
+- Follow the ammeter or key switch into [the bare panel](../../../../stories/2cv/assets/items/36-h.webp), then fit [the completed panel](../../../../stories/2cv/assets/items/36-0.webp) to the shelf. Both routes worked in detailed text play. At quarter size the sockets were dark but distinguishable. The three parts and both partial fits keep the same inspection scale until installation. The two returns to Chapter 37 match the completed assemblies. Projected openings at 390 × 844, 768 × 1024, 820 × 1180 and 1032 × 1376 kept all nine items accessible. The 768 × 1024 projection showed up to 8% overlap after a first fit.
+- Follow the marked gear as the [needle](../../../../stories/2cv/assets/items/28-8.webp) rises and the [wipers](../../../../stories/2cv/assets/items/29-7.webp) sweep. The new 120-frame loops replace the full-scale runs. I inspected rest, acceleration and cruising frames at phone scale. The indicated peak is 16 km/h. The common mechanism matched across every model pose and the loop seam. The pause at zero is intentional.
+- All 42 joins in Chapters 28, 29, 35 and 36 passed the geometry, scale, file and proximity checks. These were informed inspections and layout projections. No independent recognition or hardware test was run.

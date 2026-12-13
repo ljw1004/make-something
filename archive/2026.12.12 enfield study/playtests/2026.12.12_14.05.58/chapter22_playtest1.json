@@ -1,0 +1,88 @@
+[
+  {
+    "step": 1,
+    "reason": "The opening describes how the tank fits over the frame tube.",
+    "choice": {
+      "combine": "Petrol tank",
+      "with": "Motorcycle chassis"
+    },
+    "expectation": "The tank should sit over the engine with its tap near the carburettor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tank sits across the tube. I can place the saddle on the rails, but I did not see how petrol gets to the carburettor.",
+    "reaction": "It felt good to see the bike get its name with the tank on.",
+    "step": 2,
+    "reason": "The bare rails are explicitly for the saddle.",
+    "choice": {
+      "combine": "Saddle",
+      "with": "Bullet"
+    },
+    "expectation": "The saddle will sit behind the tank above the empty side triangle.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Toolbox",
+          "with": "Bullet"
+        },
+        "reason": "The box could fill that triangle below the saddle."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The remaining space is directly below the saddle, where the tools belong.",
+    "reaction": "The saddle meeting the tank was a satisfying fit.",
+    "step": 3,
+    "reason": "The toolbox is the only piece left and the bike names it as missing.",
+    "choice": {
+      "combine": "Toolbox",
+      "with": "Bullet without toolbox"
+    },
+    "expectation": "The box will close under the saddle and complete the bike.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cutaway brought me back to the original goal of following power to the rear wheel.",
+    "reaction": "I expected the toolbox door to close. Seeing the whole bike running was a bigger payoff.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The tank fit was the one I could picture best. The hollow underneath explains how the tank can sit down over the frame tube.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Once the bike was called Bullet without toolbox, the open space and the one remaining piece told me the same thing. The last choice took no thought.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "Fitting a box of tools led straight to a running cutaway. I liked getting to see through the covers again, though I still cannot explain how the clutch centre goes from standing still to driving the gearbox.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "Each part had a clear home. I could place the tank without knowing how its tap feeds petrol to the carburettor, and that connection is still unclear to me.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes, for a chapter where I could try the clutch lever and watch which parts start and stop turning. The final glimpse of the engine driving the wheel made me want to trace that change.",
+        "steps": [
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "step": 1,
+    "reason": "The opening tells me exactly where the tank fits on the frame.",
+    "choice": {
+      "combine": "Petrol tank",
+      "with": "Motorcycle chassis"
+    },
+    "expectation": "The hollow under the tank should settle over the top tube.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bare rails tell me where the saddle goes. I suspect the side triangle takes the toolbox.",
+    "reaction": "I liked being able to picture the tank sitting astride the tube.",
+    "step": 2,
+    "reason": "The rails are named for the saddle.",
+    "choice": {
+      "combine": "Saddle",
+      "with": "Bullet"
+    },
+    "expectation": "The saddle should sit behind the tank with space below for the tools.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Toolbox",
+          "with": "Bullet"
+        },
+        "reason": "The tools belong below the saddle so they might go on first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "That confirms the box can go on after the saddle.",
+    "reaction": "The saddle meeting the tank made the outline easy to imagine.",
+    "step": 3,
+    "reason": "The toolbox is the only loose part and the bike names it.",
+    "choice": {
+      "combine": "Toolbox",
+      "with": "Bullet without toolbox"
+    },
+    "expectation": "The box should fill the space below the saddle and its door should close to finish the bike.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cutaway brought me back to the original goal of following power to the wheel. I still cannot explain how the clutch centre starts turning with the drum or what the layshaft does.",
+    "reaction": "I expected a door closing and got the whole bike running. That was a satisfying finish.",
+    "step": 4,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the tank gave me the clearest new understanding. I could picture how the frame tube disappears inside the hollow under the tank.",
+        "steps": [
+          1
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Choosing the toolbox took the least thought. The bike name and the empty space both gave away the only move.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The covers faded away just when I expected a view of the finished exterior. I wanted to follow the motion through both chains, but the description jumped from engine to wheel.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "All three parts had sensible homes. I could only guess that the side triangle meant the space below the saddle. The final picture never said where the box ended up.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would like to try pulling the clutch lever in that running cutaway and see which parts keep turning when the wheel stops.",
+        "steps": [
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

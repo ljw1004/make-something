@@ -1,0 +1,109 @@
+[
+  {
+    "step": 1,
+    "choice": 1,
+    "reason": "The ridges might guide the sliding gear along the shaft.",
+    "expectation": "The gear should slide but turn with the shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The groove suggests where the fork goes.",
+    "reaction": "Curious whether the fork can move a spinning gear.",
+    "step": 2,
+    "reason": "Fit the fingers around the groove to push the gear sideways.",
+    "choice": 1,
+    "expectation": "The fork will sit in the groove.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fit is clear. Now I need both shafts in the case.",
+    "reaction": "Satisfying fit, though I still want to see it move.",
+    "step": 3,
+    "reason": "Seat the row of unequal gears first so I can see what the sliding gear meets.",
+    "choice": 1,
+    "expectation": "The shorter shaft fills one row of seats.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Either shaft seems fine first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the shafts stacked vertically.",
+    "reaction": "The empty bearings make the next fit obvious.",
+    "step": 4,
+    "reason": "Only move. Fill the upper bearings to mesh the gears.",
+    "choice": 1,
+    "expectation": "The upper teeth meet the lower ones and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Different diameters suggest different speeds, but I cannot tell which pair drives.",
+    "reaction": "I wanted to see one pair selected.",
+    "step": 5,
+    "reason": "Only move. Give the rider control of the fork.",
+    "choice": 1,
+    "expectation": "Pressing the pedal will shift the fork.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the pedal sits but its link to the fork is still a guess.",
+    "reaction": "Disappointing to see only the outside.",
+    "step": 6,
+    "reason": "Only move. Add the heel control from the intro.",
+    "choice": 1,
+    "expectation": "A heel tap will take it out of fourth and show what disengages.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can locate the heel pedal but still cannot explain how it finds neutral.",
+    "reaction": "The opening promise of a jump from fourth made me expect motion here.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The fork fingers fitted the groove just as I pictured. I could imagine pushing the gear sideways while it spins.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both pedal results just told me where the levers sit. I wanted to follow a heel tap inside the case.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The lower row made sense of the layshaft cluster for me. I took pinions to mean those gears but cannot say what makes one a pinion.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Either shaft seemed fine to install first. The different diameters hint at speed changes but I cannot explain how the pedal and fork select one of four ratios.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I still want to follow the turning shaft to the back wheel and see what stops turning in neutral.",
+        "steps": [
+          4,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

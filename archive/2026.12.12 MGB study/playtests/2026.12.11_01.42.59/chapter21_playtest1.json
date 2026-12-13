@@ -1,0 +1,177 @@
+[
+  {
+    "step": 1,
+    "reason": "The plungers' angled ends appear suited to the wedge, suggesting they form the two-ended adjuster.",
+    "choice": {
+      "combine": "Adjuster wedge",
+      "with": "Adjuster plungers"
+    },
+    "expectation": "The wedge will fit between the plungers and move them apart.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Adjuster plungers",
+          "with": "Adjuster block"
+        },
+        "reason": "The plungers could instead need to fit into the block first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wedge fits into the block first; its sloping tip is now inside the cavity, ready for the plungers.",
+    "reaction": "The compatibility feedback clarified the assembly order.",
+    "step": 2,
+    "reason": "The plungers have angled inner ends that should meet the wedge inside the block.",
+    "choice": {
+      "combine": "Adjuster plungers",
+      "with": "Wedge in block"
+    },
+    "expectation": "The plungers will fit at opposite ends of the block, with the wedge between them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plungers fit on either side of the wedge, completing the adjuster; the drum is now a goal.",
+    "reaction": "The arrangement makes the two-ended shape clear.",
+    "step": 3,
+    "reason": "The curved shoes need to hang on the backplate, matching the remaining assembly goal.",
+    "choice": {
+      "combine": "Brake shoes",
+      "with": "Rear brake backplate"
+    },
+    "expectation": "The shoes will fit onto the plate in a near-circle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shoes must be linked by their return springs before mounting on the backplate.",
+    "reaction": "The feedback clarified the assembly order again.",
+    "step": 4,
+    "reason": "The spring-linked shoes are ready to hang on the backplate, matching the goal.",
+    "choice": {
+      "combine": "Spring-linked shoes",
+      "with": "Rear brake backplate"
+    },
+    "expectation": "The linked shoes will fit onto the plate in a near-circle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring-linked shoes now sit around the backplate, completing that goal.",
+    "reaction": "The near-circle makes their intended fit inside the drum easier to picture.",
+    "step": 5,
+    "reason": "The rubber cups appear to fit the rear pistons before they go into the cylinder body.",
+    "choice": {
+      "combine": "Rear pistons and cups",
+      "with": "Rear cylinder body"
+    },
+    "expectation": "The pistons and cups will fit into the cylinder's through-bore.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cylinder now has a piston at each end, with the rubber cups inside.",
+    "reaction": "The opposing pistons suggest how the shoes might be pushed outward.",
+    "step": 6,
+    "reason": "The two-ended adjuster appears intended to sit between the shoes on the backplate.",
+    "choice": {
+      "combine": "Two-ended adjuster",
+      "with": "Shoes on backplate"
+    },
+    "expectation": "The adjuster will fit between the shoe ends.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rear wheel cylinder",
+          "with": "Shoes on backplate"
+        },
+        "reason": "The cylinder also needs to connect to the shoes."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The adjuster has no available combination yet, so I will try fitting the wheel cylinder first.",
+    "reaction": "The required order was not obvious.",
+    "step": 7,
+    "reason": "The cylinder's opposing pistons appear suited to pushing the shoes apart.",
+    "choice": {
+      "combine": "Rear wheel cylinder",
+      "with": "Shoes on backplate"
+    },
+    "expectation": "The cylinder will fit between the shoe ends on the backplate.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cylinder fits between one pair of shoe ends, and its pistons move the lined arcs apart. The adjuster may now fit at the other gap.",
+    "reaction": "Seeing the pistons open the shoes makes their purpose clearer.",
+    "step": 8,
+    "reason": "The adjuster could now fit between the remaining shoe ends.",
+    "choice": {
+      "combine": "Two-ended adjuster",
+      "with": "Shoes with cylinder"
+    },
+    "expectation": "The adjuster will bridge the other gap between the shoes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The adjuster fits at the gap opposite the cylinder, with each shoe tip resting in a slot.",
+    "reaction": "The two gaps now have distinct roles, though the adjustment action has not yet been shown.",
+    "step": 9,
+    "reason": "The remaining goal is to cover the assembled brake with its drum.",
+    "choice": {
+      "combine": "Rear brake drum",
+      "with": "Shoes with adjuster"
+    },
+    "expectation": "The drum will cover the shoes, placing its inner track around their linings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed drum brake shows the shoes pressing outward against the drum to slow the wheel, then the springs pulling them clear when the pedal rises.",
+    "reaction": "That completed the picture of how the brake works; the contrast with squeezing a front disc is clear.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the wheel cylinder and then covering the shoes with the drum made the mechanism understandable: the pistons spread the shoes, which rub against the inside of the drum, and the springs pull them back.",
+        "steps": [
+          7,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying the adjuster before the cylinder was least worthwhile: the attempt failed without explaining why that assembly order was necessary.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The cylinder had a piston at each end, and their outward movement opened the shoes. That made its role much clearer than its name alone.",
+        "steps": [
+          5,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The requirement to fit the cylinder before the adjuster felt arbitrary; their positions at opposite gaps became clear afterward, but the required order was not explained. The adjuster's exact action also remained unclear.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "continue": {
+        "text": "I would choose to continue: seeing the parts assembled and their motion explained helped me predict how the brake slows a wheel, even though some assembly ordering was opaque.",
+        "steps": [
+          7,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,115 @@
+[
+  {
+    "step": 1,
+    "reason": "The small toothed wheel looks like a fit for the tight bend in the chain.",
+    "choice": {
+      "combine": "Engine sprocket",
+      "with": "Primary chain"
+    },
+    "expectation": "The chain should wrap around the small wheel with the wider end free.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new name points to the clutch as the second sprocket. I remember teeth on its drum.",
+    "reaction": "Satisfying to have the curve confirm the fit.",
+    "step": 2,
+    "reason": "The toothed clutch drum should fill the wide end.",
+    "choice": {
+      "combine": "Clutch",
+      "with": "Primary chain without clutch"
+    },
+    "expectation": "The chain will link the small wheel to the clutch drum and complete the sprocket goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the drive sliding onto two shafts as one piece. The inner case seems to belong behind it.",
+    "reaction": "It was a nice surprise that the clutch already supplied the other sprocket.",
+    "step": 3,
+    "reason": "The inner half should go on while the shafts are clear.",
+    "choice": {
+      "combine": "Inner chaincase",
+      "with": "Engine and gearbox"
+    },
+    "expectation": "Both shafts will stick through the case ready for the drive.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Primary drive",
+          "with": "Engine and gearbox"
+        },
+        "reason": "The holes already line up, but the drive might block the inner case."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The narrow end puts the small sprocket on the crank.",
+    "reaction": "I liked seeing the two shapes match up again.",
+    "step": 4,
+    "reason": "The projecting shafts match the two holes in the drive.",
+    "choice": {
+      "combine": "Primary drive",
+      "with": "Power unit"
+    },
+    "expectation": "The crank will turn the chain and drive the clutch on the gearbox side.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The larger drum turns more slowly, but I cannot tell why the centre stays still when the springs were pressing the plates together.",
+    "reaction": "The stationary centre caught me off guard.",
+    "step": 5,
+    "reason": "Only the alternator and power unit remain and the goal specifies the crank.",
+    "choice": {
+      "combine": "Alternator",
+      "with": "Power unit without alternator"
+    },
+    "expectation": "The crank should spin the magnet inside the copper coils to generate electricity.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I see where the alternator fits. Electricity generation is still my guess from the magnet and coils.",
+    "reaction": "I wanted to see what turned inside the ring.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the drive made the different curves pay off. The same length of moving chain has to go farther around the big drum for one turn, so I could explain why it turns more slowly.",
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The alternator was the only part left and the picture just confirmed its location. I still could not say what it powers.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The clutch drum turned while its centre stood still. I thought the springs pressing the plates together would make them turn together. What separated them here?",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The fits made sense. The second sprocket was hard to identify at first because the clutch picture showed springs. The chain name gave it away and reminded me of the toothed drum.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see when the clutch centre starts turning and how that gets the gearbox moving.",
+        "steps": [
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

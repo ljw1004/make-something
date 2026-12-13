@@ -18,6 +18,18 @@ Keep one archive home per story study or project, using its earliest archive dat
 
 Supplied inspiration photographs, artwork and selected style references are valuable project material under the [retention policy](../docs/engineering.md#verification-records). Keep their originals in an indexed `inspiration/` or reference collection even when they were not used in the final artwork. When consolidating, inventory retained files before moving them, preserve distinct work and original image bytes, and verify against the original files or Git objects. Update navigation and supported export paths; keep historical prompts, source hashes and frozen reports identifiable as records of their original versions. Record provenance and any recovery limits in the project index or [working notes](../notes.md).
 
+### Royal Enfield Bullet
+
+The [Enfield study](<2026.12.12 enfield study/README.md>) preserves the workshop models, parts survey, reviews, playtests and [reference collection](<2026.12.12 enfield study/references/README.md>). The [playable story](../contrib/mechanic-enfield/enfield.md), [design brief](../contrib/mechanic-enfield/design-brief.md) and [three moments of play](../contrib/mechanic-enfield/design-examples.png) live together in the web collection.
+
+### Build a 2CV
+
+The [2CV workshop archive](<2026.12.12 2cv study/README.md>) follows the car from its factory parts catalogue through the La Manivelle prototype, the full set of illustrations and the assembly reviews. The [playable story](../stories/2cv/2cv.md) and [design brief](../stories/2cv/design-brief.md) live together in the curated collection for web and iOS.
+
+### Build an MGB
+
+The [MGB study](<2026.12.12 MGB study/README.md>) preserves the parts survey, assembly tree, playtests, technical reviews and graphics sources. The [story](../contrib/mechanic-mgb/mgb.md) and [design brief](../contrib/mechanic-mgb/design-brief.md) live in the web collection.
+
 ### Opening tutorials
 
 The [7 December implementation plan and review outcome](<2026.12.07 opening tutorial refinements/README.md>) cover the opening drag, goals cues and carousel Start.

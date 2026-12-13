@@ -1,0 +1,129 @@
+[
+  {
+    "step": 1,
+    "reason": "The sleeve and hub look like a starting point for the third-and-fourth speed matcher.",
+    "choice": 1,
+    "expectation": "I expect the sleeve to fit around the hub and slide along its ridges; how the rings match speeds is not yet clear.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The forks and rods address the other goal, but I want to build the speed matcher first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sleeve slides on the hub while turning with it; the speed-matching rings remain to be fitted.",
+    "reaction": "The sliding motion makes the connection clearer, though speed matching is still unexplained.",
+    "step": 2,
+    "reason": "The rings are named for the current third-and-fourth speed-matcher goal.",
+    "choice": 1,
+    "expectation": "I expect the rings to fit beside the sliding sleeve, though I don't yet know how they match speeds.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rings sit at either end of the hub, with the sleeve able to move toward either one; how they match speeds remains unclear.",
+    "reaction": "The arrangement is clearer, but I’m curious how the rings slow or speed the parts.",
+    "step": 3,
+    "reason": "The forks and linked rods directly address the remaining goal of making the forks move one at a time.",
+    "choice": 1,
+    "expectation": "I expect the forks to attach to the rods, though I’m unsure how the linkage prevents simultaneous movement.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "One rod carries its fork while the others stay still, though the mechanism preventing their movement is not shown.",
+    "reaction": "The independent movement is clear, but the linkage remains unexplained.",
+    "step": 4,
+    "reason": "This is the only offered combination and appears to prepare first and second gears for selection.",
+    "choice": 1,
+    "expectation": "I expect the first gear and second-gear hub to form an assembly, though I’m unsure how they work together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The big wheel slides along the hub, with a brass ring on one side; its role in selecting gears is still unclear.",
+    "reaction": "The two different faces are noticeable, but their purposes remain unclear.",
+    "step": 5,
+    "reason": "This is the only offered combination and should put the sliding gear into the gearbox.",
+    "choice": 1,
+    "expectation": "I expect the sliding gear to fit onto a gearbox shaft, though I don't know how it engages first or second.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Sliding one way meshes the big teeth for first; the other way, the brass ring rubs second gear to match speeds before locking. That also suggests how the other speed-matching rings may work.",
+    "reaction": "The two directions finally make the wheel’s two jobs clear.",
+    "step": 6,
+    "reason": "This is the only offered combination and should add the third-and-fourth speed matcher to the gearbox.",
+    "choice": 1,
+    "expectation": "I expect the synchroniser to fit beside third gear and allow selection of third or fourth, though I’m unsure exactly how fourth engages.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The third-and-fourth sleeve sits between third and the input gear, with a brass rim at each end; exactly how fourth engages is still unclear.",
+    "reaction": "Its position makes the two-way arrangement easier to picture.",
+    "step": 7,
+    "reason": "This is the only offered combination and should connect the selector forks to the gearbox mechanisms.",
+    "choice": 1,
+    "expectation": "I expect the forks to fit into the grooves and move the sliding parts when their rods move.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork tips fit around the sleeve grooves, so a sliding rod carries a sleeve along the shaft.",
+    "reaction": "The connection between rod movement and gear selection is clearer.",
+    "step": 8,
+    "reason": "This is the only offered combination and should connect the lever to the selector mechanism.",
+    "choice": 1,
+    "expectation": "I expect moving the lever to move a selector rod and its fork, allowing a gear to be chosen.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Fourth directly joins the two shafts after the ring matches their speeds; all chapter goals are complete.",
+    "reaction": "The direct connection finally makes fourth gear clearer.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Putting first and second in place showed how one sliding wheel does two jobs: it meshes teeth for first and uses a rubbing ring to match speeds before locking second.",
+        "steps": [
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Building the third-and-fourth speed matcher initially showed where the rings sat but not how they matched speeds; I had to rely on their label until the later explanation.",
+        "steps": [
+          1,
+          2,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Fourth joins the input and output shafts directly, rather than simply selecting another loose gear.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The first-and-second assembly initially felt unclear: the bare face and brass ring had no obvious purposes until it was installed. The offered combination guided me rather than an understanding of its function.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. The eventual explanations of speed matching and the forks made me curious to see how the gearbox connects to the rest of the car, although several early fittings relied on labels.",
+        "steps": [
+          2,
+          5,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

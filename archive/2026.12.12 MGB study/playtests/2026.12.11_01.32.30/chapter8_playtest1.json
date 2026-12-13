@@ -1,0 +1,148 @@
+[
+  {
+    "step": 1,
+    "reason": "The thick-wire winding is hollow, and the iron core appears sized to fit inside it, making this a plausible first step toward the coil.",
+    "choice": {
+      "combine": "Thick-wire winding",
+      "with": "Ignition coil core"
+    },
+    "expectation": "The winding should fit around the core.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The thick winding fits around the core; the fine winding is a plausible next layer.",
+    "reaction": "The fit was as expected.",
+    "step": 2,
+    "reason": "The coil goal and the remaining fine-wire winding suggest adding it to the wound core.",
+    "choice": {
+      "combine": "Fine-wire winding",
+      "with": "Core with first winding"
+    },
+    "expectation": "The fine winding should complete the ignition coil around the core.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two windings around the iron core completed the ignition coil; the next goal is to distribute its sparks.",
+    "reaction": "The layered coil matched my expectation, though its electrical operation remains unexplained.",
+    "step": 3,
+    "reason": "The hooked springs and pivoting weights look like they fit together; their timing role is not yet clear to me.",
+    "choice": {
+      "combine": "Distributor weight springs",
+      "with": "Swing-out timing weights"
+    },
+    "expectation": "The springs should attach to the weights and resist their outward swing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs connect the weights to posts and stretch as the weights swing out; their timing purpose is still unclear.",
+    "reaction": "The movement matched my expectation.",
+    "step": 4,
+    "reason": "The four-bump cam looks suited to opening the contact pads four times per turn, matching the goal.",
+    "choice": {
+      "combine": "Four-bump timing cam",
+      "with": "Ignition points and condenser"
+    },
+    "expectation": "The cam should operate the points as its bumps pass them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cam must first fit onto the timing weights; their outward movement shifts its position relative to the shaft.",
+    "reaction": "I was surprised the weights had to come before the switch, and their timing purpose is still unclear.",
+    "step": 5,
+    "reason": "The mounted four-bump cam should now be able to operate the ignition points, matching the switch goal.",
+    "choice": {
+      "combine": "Cam on timing weights",
+      "with": "Ignition points and condenser"
+    },
+    "expectation": "The cam bumps should open the points four times per turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The mounted cam opens the contact pads four times per turn, completing the switch goal.",
+    "reaction": "The picture makes the four openings clear, though the weights' timing purpose remains unclear.",
+    "step": 6,
+    "reason": "The rotor's central metal strip looks suited to turning inside the distributor and directing sparks toward the cap contacts.",
+    "choice": {
+      "combine": "Spark distributor rotor",
+      "with": "Distributor with timed points"
+    },
+    "expectation": "The rotor should fit onto the distributor's turning shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor turns on the same spindle as the four-bump cam, above the points.",
+    "reaction": "That matches the expected fit.",
+    "step": 7,
+    "reason": "The cap's four inner contacts appear positioned for the turning rotor to reach each in turn.",
+    "choice": {
+      "combine": "Distributor cap and leads",
+      "with": "Rotor above the points"
+    },
+    "expectation": "The cap should fit over the rotor, aligning its contacts with the rotor's path.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor sweeps past four contacts, each connected to a separate plug lead.",
+    "reaction": "The cutaway makes the distribution path clearer.",
+    "step": 8,
+    "reason": "The ignition coil supplies the spark, and the distributor appears ready to direct it to the four leads.",
+    "choice": {
+      "combine": "Ignition coil",
+      "with": "Distributor with plug leads"
+    },
+    "expectation": "The coil should connect to the distributor so its sparks can be sent to the plugs in turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil connects to the cap, and the turning rotor directs sparks to the four plug leads in turn. All chapter goals are complete.",
+    "reaction": "The final connection made sharing one coil among four plugs clear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the cap and connecting the coil clarified how one turning arm sends sparks to separate plug leads.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Building the coil showed its layers but did not explain how they make a spark.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I expected the four-bump cam to fit the points directly, but it first had to fit the spring-loaded weights. Their outward movement shifts the cam relative to the shaft.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The required order of fitting the cam to the weights was not obvious to me, and the purpose of changing its timing remained unexplained.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see more mechanisms explained through their movement, though I would want clearer explanations of how electrical parts and timing adjustments work.",
+        "steps": [
+          4,
+          5,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

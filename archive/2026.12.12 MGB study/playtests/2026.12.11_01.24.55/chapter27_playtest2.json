@@ -1,0 +1,142 @@
+[
+  {
+    "step": 1,
+    "reason": "The pin fits the off-centre hole in the gear, a promising start for converting rotation into a push and pull.",
+    "choice": 1,
+    "expectation": "I expect the pin to rotate around the gear's centre and provide a moving attachment for the rod.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cable and tubes also seem useful for linking the blades, but I want to build the motor mechanism first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The peg is mounted away from the gear's centre, ready to connect to the rod.",
+    "reaction": "The off-centre placement makes the intended motion easier to picture.",
+    "step": 2,
+    "reason": "Connect the rod to the peg to continue building the push-and-pull mechanism.",
+    "choice": 1,
+    "expectation": "I expect the turning peg to move the rod and slider back and forth, though the exact connection is not yet clear.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cable and tubes could link the wipers, but I want to finish the drive mechanism first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod connects the circling peg to a straight slider, suggesting how rotation becomes back-and-forth motion.",
+    "reaction": "The connection makes the motion clearer.",
+    "step": 3,
+    "reason": "Add the motor to drive the gear and slider.",
+    "choice": 1,
+    "expectation": "I expect the motor to turn the gear and move the slider back and forth.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cable and tubes still need assembling, but I want to finish the motor drive first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The motor's screw turns the wheel, and the circling pin moves the slider back and forth. The remaining goal is to sweep the windscreen.",
+    "reaction": "The picture confirms the motion I expected.",
+    "step": 4,
+    "reason": "This is the only offered combination; it starts the link to the blades.",
+    "choice": 1,
+    "expectation": "I expect the toothed cable to run through the curved tubes, ready to connect to the wiper gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable runs through the tubes with coils exposed where the gears can meet it.",
+    "reaction": "The gaps make the proposed gear connection easier to picture.",
+    "step": 5,
+    "reason": "This is the only offered combination and should link the cable to both wiper shafts.",
+    "choice": 1,
+    "expectation": "I expect the exposed cable coils to engage both gears so that moving the cable turns them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both gears mesh with the cable, linking the upward-pointing shafts.",
+    "reaction": "The exposed cable and gear connection makes sense now.",
+    "step": 6,
+    "reason": "This is the only offered combination and should attach the blades to the linked shafts.",
+    "choice": 1,
+    "expectation": "I expect the arms and blades to fit onto the shafts and move together when the cable moves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both blades are now attached to the geared shafts, ready for the motor connection.",
+    "reaction": "The layout is clear, though the blades have not moved yet.",
+    "step": 7,
+    "reason": "This is the only offered combination and should connect the motor to both blades.",
+    "choice": 1,
+    "expectation": "I expect the motor to move the cable back and forth, turning the gears and sweeping both blades together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The motor moves the rod in and out, and both blades swing together as expected.",
+    "reaction": "It is satisfying to see the separate links work together.",
+    "step": 8,
+    "reason": "The only offered combination mounts the working wipers on the body.",
+    "choice": 1,
+    "expectation": "I expect both blades to sit on the windscreen and sweep together when the motor runs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wipers are mounted and sweep overlapping arcs; the final explanation confirms that the motor keeps turning in one direction while the flexible rack makes both blades reverse.",
+    "reaction": "Seeing the separate mechanisms clear the windscreen is a satisfying finish.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the motor to both wipers brought the mechanism together: I can now explain how a circling off-centre pin produces back-and-forth movement that turns both geared shafts.",
+        "steps": [
+          2,
+          3,
+          5,
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Attaching the blades was straightforward and less revealing than building the drive; the result showed their placement but not yet their motion.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The motor turns continuously in one direction even though both blades reverse together. The off-centre pin and sliding rod make that change of motion understandable.",
+        "steps": [
+          2,
+          3,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, although I followed the only offered combination for much of the chapter. The final term “flexible rack” was not introduced earlier; I inferred it meant the toothed cable.",
+        "steps": [
+          4,
+          5,
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another everyday car mechanism explained through similarly clear changes of motion, though the mostly single-option sequence left little to decide.",
+        "steps": [
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

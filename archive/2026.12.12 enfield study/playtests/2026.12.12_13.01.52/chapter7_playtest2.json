@@ -1,0 +1,139 @@
+[
+  {
+    "step": 1,
+    "reason": "The rubber cap looks made to fit over the plug.",
+    "choice": {
+      "combine": "Plug lead",
+      "with": "Spark plug"
+    },
+    "expectation": "The cable will attach to the plug.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plug is ready. I need the coil now.",
+    "reaction": "The snug cap was easy to picture.",
+    "step": 2,
+    "reason": "The hollow sleeve could slide over the iron stack. I am guessing which winding goes inside.",
+    "choice": {
+      "combine": "Fine secondary winding",
+      "with": "Iron core"
+    },
+    "expectation": "The fine wire will surround the core.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Heavy primary winding",
+          "with": "Iron core"
+        },
+        "reason": "Primary sounds like it might go first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Secondary can go on first.",
+    "reaction": "Curious what primary means now.",
+    "step": 3,
+    "reason": "The second sleeve should fit over the fine wire.",
+    "choice": {
+      "combine": "Heavy primary winding",
+      "with": "Coil core"
+    },
+    "expectation": "The red turns will complete the ignition coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know how the windings nest but still need to make a spark.",
+    "reaction": "Satisfying fit. I wanted to know why the wires differ.",
+    "step": 4,
+    "reason": "The lead needs a source of high voltage and the coil seems likely.",
+    "choice": {
+      "combine": "Spark plug and lead",
+      "with": "Ignition coil"
+    },
+    "expectation": "The lead will connect to the coil, leaving the breaker to trigger it.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Contact breaker",
+          "with": "Ignition coil"
+        },
+        "reason": "The contacts look like a switch for the coil."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plug has to wait. Only the breaker and coil remain as a pair.",
+    "reaction": "The rejection gave no physical reason for the order.",
+    "step": 5,
+    "reason": "This is the only pair left and the hinged contacts could switch the current.",
+    "choice": {
+      "combine": "Contact breaker",
+      "with": "Ignition coil"
+    },
+    "expectation": "The breaker will control current through the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The breaker is a switch on the low-voltage side.",
+    "reaction": "The low voltage makes me curious how the plug gets thousands of volts.",
+    "step": 6,
+    "reason": "Only these two remain and the switch is now wired.",
+    "choice": {
+      "combine": "Ignition coil",
+      "with": "Spark plug and lead"
+    },
+    "expectation": "A spark will jump the plug gap when the switch moves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spark comes when the switch opens.",
+    "reaction": "It surprised me that breaking contact makes the flash.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the contacts separate just as the plug flashed showed me exactly when the breaker matters.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Nesting the sleeves showed where the wires go. I still cannot explain what primary and secondary mean or how the different turn counts help produce thousands of volts.",
+        "steps": [
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I would have expected a spark when the switch closed. It came as the contacts pulled apart.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "I saw no reason the lead could only be connected after the low-voltage switch was wired.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what moves the breaker cam so the spark comes at the right point in the piston cycle.",
+        "steps": [
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

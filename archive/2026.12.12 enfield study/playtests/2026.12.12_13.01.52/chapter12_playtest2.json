@@ -1,0 +1,139 @@
+[
+  {
+    "step": 1,
+    "reason": "The lining follows the curve of the shoe.",
+    "choice": {
+      "combine": "Friction lining",
+      "with": "Brake shoe"
+    },
+    "expectation": "The lining should cover the outer edge that rubs against the drum.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now have both shoes and need to link the arms.",
+    "reaction": "The strips are where I expected.",
+    "step": 2,
+    "reason": "The two pivots could let the two shoes swing out.",
+    "choice": {
+      "combine": "Brake shoes",
+      "with": "Front brake plate"
+    },
+    "expectation": "One shoe should fit on each pivot.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Brake cam",
+          "with": "Front brake plate"
+        },
+        "reason": "The cam has an arm, so it might mount first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shoes have to wait. I will try mounting the cam first.",
+    "reaction": "Surprised that the visible pivots were not enough.",
+    "step": 3,
+    "reason": "The cam carries the outside arm needed for the link.",
+    "choice": {
+      "combine": "Brake cam",
+      "with": "Front brake plate"
+    },
+    "expectation": "The shaft should pass through the plate with the arm outside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "There are now two arms for the rod to join.",
+    "reaction": "Seeing the pair made the two joints make sense.",
+    "step": 4,
+    "reason": "Each end of the rod can attach to one arm.",
+    "choice": {
+      "combine": "Brake link rod",
+      "with": "Front brake plate"
+    },
+    "expectation": "Moving one arm should now move the other.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Brake shoes",
+          "with": "Front brake plate"
+        },
+        "reason": "The cams might now be ready to push the shoes."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I have to retry the shoes before linking the arms.",
+    "reaction": "Frustrating because both attachment points seemed ready.",
+    "step": 5,
+    "reason": "The plate now has cams and the rod cannot go on yet.",
+    "choice": {
+      "combine": "Brake shoes",
+      "with": "Front brake plate"
+    },
+    "expectation": "The shoes should now sit against the cams.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can see where the cams touch the shoes. Only the link remains.",
+    "reaction": "Relieved to have an explicit next step.",
+    "step": 6,
+    "reason": "The brake names the missing part.",
+    "choice": {
+      "combine": "Brake link rod",
+      "with": "Front brake without link rod"
+    },
+    "expectation": "The arms should move together and push both shoes outward.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod joins the arm ends. I still have to imagine the brake moving.",
+    "reaction": "I wanted to see the shoes spread.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the shoes rest against the cams gave me a way to picture how motion outside reaches the shoes inside.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both rejections gave me no clue about what was missing. The second was especially confusing because I could see both arms.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "One cam item gave me two shafts with matching arms. Suddenly both ends of the rod had somewhere to go.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "I still cannot explain why the shoes must go on before the rod, or exactly how turning a flattened shaft pushes a shoe out. That last part is what I am missing about a cam.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see how the drum fits around those curved strips and which parts turn with the wheel.",
+        "steps": [
+          1,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

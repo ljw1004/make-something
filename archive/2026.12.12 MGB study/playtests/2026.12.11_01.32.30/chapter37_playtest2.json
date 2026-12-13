@@ -1,0 +1,160 @@
+[
+  {
+    "step": 1,
+    "reason": "The dashboard wiring goal suggests connecting the wiring bundle to the completed dashboard.",
+    "choice": {
+      "combine": "Charging and light wiring",
+      "with": "Complete dashboard"
+    },
+    "expectation": "The wiring will connect to the dashboard instruments.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wiring now reaches the dashboard gauges and lamps, and the remaining goal includes stowing the tools.",
+    "reaction": "The visible wire branches make the connection clear.",
+    "step": 2,
+    "reason": "The heater and vents belong in the car, matching the remaining cabin goal.",
+    "choice": {
+      "combine": "Cabin heater and vents",
+      "with": "MGB on four wheels"
+    },
+    "expectation": "The heater and vents will be fitted to the car.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater is installed, with ducts to the windscreen and an outlet near the floor; the cabin trim still needs fitting.",
+    "reaction": "The cutaway makes the two outlet destinations easy to picture.",
+    "step": 3,
+    "reason": "The carpets and trim belong in the cabin, matching the remaining goal.",
+    "choice": {
+      "combine": "Cabin carpets and trim",
+      "with": "MGB with heater"
+    },
+    "expectation": "The carpets and trim will be fitted inside the car.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater and cabin trim goal is complete; the wired dashboard and tools still need fitting or stowing.",
+    "reaction": "The carpet fitting is straightforward.",
+    "step": 4,
+    "reason": "The wired dashboard belongs in the cabin, so fitting it advances the remaining goal.",
+    "choice": {
+      "combine": "Wired dashboard",
+      "with": "Carpeted cabin"
+    },
+    "expectation": "The dashboard will be installed in the car.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wired dashboard is installed; the tools remain to be stowed.",
+    "reaction": "The dashboard placement is straightforward.",
+    "step": 5,
+    "reason": "The crank handle appears designed to operate the side-lifting jack, so I’ll join them before stowing the tools.",
+    "choice": {
+      "combine": "Jack crank handle",
+      "with": "Side-lifting jack"
+    },
+    "expectation": "The handle will fit the jack to make it operable.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crank fits the jack, leaving the jack and hammer to be stowed.",
+    "reaction": "The fitting was as expected.",
+    "step": 6,
+    "reason": "The open canvas bag is a natural place to stow the assembled jack.",
+    "choice": {
+      "combine": "Jack with crank",
+      "with": "Canvas tool bag"
+    },
+    "expectation": "The jack will be packed in the tool bag.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The assembled jack cannot currently combine with anything, so I need another way to stow the tools.",
+    "reaction": "I’m surprised the jack did not fit the bag.",
+    "step": 7,
+    "reason": "Inspecting the tool bag should reveal what it can accept; my guess about the jack was wrong.",
+    "choice": {
+      "inspect": "Canvas tool bag"
+    },
+    "expectation": "The bag will list a compatible tool or fitting.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bag accepted the hammer automatically; the jack could not be combined with the empty bag.",
+    "reaction": "I’m curious how the jack will be stowed separately.",
+    "step": 8,
+    "reason": "The introduction says the tool bundle belongs in the boot, so I’ll try placing the bag in the car.",
+    "choice": {
+      "combine": "Bag with wheel hammer",
+      "with": "MGB with dashboard"
+    },
+    "expectation": "The bag will be stowed in the car’s boot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bag and jack combine into a wheel-tool set, so the assembled set can now be tried in the car.",
+    "reaction": "I was surprised the jack joined the bag only after the hammer was packed.",
+    "step": 9,
+    "reason": "The introduction says the tools belong in the boot, and the wheel-tool set is now assembled.",
+    "choice": {
+      "combine": "MGB wheel tools",
+      "with": "MGB with dashboard"
+    },
+    "expectation": "The wheel tools will be stowed in the boot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wheel tools are stowed in the boot, completing the MGB and all chapter goals.",
+    "reaction": "It is satisfying to see the assembled car roll forward, though the tool-packing sequence was less intuitive.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the heater was worthwhile: the cutaway showed ducts rising toward the windscreen and an outlet near the floor, making their different destinations easy to picture.",
+        "steps": [
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed attempt to put the jack in the bag was frustrating because the bag looked like a plausible place to stow it.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The jack would join the tool bundle only after the hammer was packed; the compatibility feedback revealed that sequence.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The required order for packing the hammer and jack felt arbitrary: the result showed them alongside one another, but did not explain why the hammer had to go in first.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "continue": {
+        "text": "I would be curious to continue if another chapter explained more mechanisms as clearly as the heater outlets, although the unexplained packing order made the final assembly less engaging.",
+        "steps": [
+          2,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

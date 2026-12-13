@@ -1,0 +1,124 @@
+[
+  {
+    "step": 1,
+    "reason": "The small toothed wheel matches the tight bend in the chain.",
+    "choice": {
+      "combine": "Engine sprocket",
+      "with": "Primary chain"
+    },
+    "expectation": "The links should fit between the teeth at the small end, leaving the wide end open.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Inner chaincase",
+          "with": "Engine and gearbox"
+        },
+        "reason": "The other goal names this pair directly."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new name points to the clutch as the second sprocket. I remember its drum had teeth.",
+    "reaction": "It was satisfying to predict which bend would fit.",
+    "step": 2,
+    "reason": "The clutch drum has teeth and the chain says it needs the clutch.",
+    "choice": {
+      "combine": "Clutch",
+      "with": "Primary chain without clutch"
+    },
+    "expectation": "The wide loop should wrap around the drum and complete the sprocket goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I can picture the chain spanning the gap between two shafts. The inner case probably goes behind it.",
+    "reaction": "I had expected a separate second wheel when I first read both sprockets.",
+    "step": 3,
+    "reason": "The inner half would be hard to slip behind the wheels once they are on the shafts.",
+    "choice": {
+      "combine": "Inner chaincase",
+      "with": "Engine and gearbox"
+    },
+    "expectation": "The two shafts should stick through the case ready for the drive.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Primary drive",
+          "with": "Engine and gearbox"
+        },
+        "reason": "The holes already line up, but I want to leave room for the case."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crank at the narrow end tells me which shaft takes the small wheel.",
+    "reaction": "The matching shapes made the orientation easy to picture.",
+    "step": 4,
+    "reason": "The two holes in the drive match the exposed shafts.",
+    "choice": {
+      "combine": "Primary drive",
+      "with": "Power unit"
+    },
+    "expectation": "The crank should turn the small wheel and pull the chain around the larger clutch wheel on the gearbox.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The chain drives the drum. I cannot tell what lets the centre stay still when springs pressed the plates together.",
+    "reaction": "The slower big wheel made sense, but the still centre caught me off guard.",
+    "step": 5,
+    "reason": "Only this pair remains and the goal puts the alternator on the crank.",
+    "choice": {
+      "combine": "Alternator",
+      "with": "Power unit without alternator"
+    },
+    "expectation": "The crank should spin the magnet inside the copper coils, probably to generate electricity.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the alternator sits. Generating electricity is still my guess.",
+    "reaction": "I wanted to see what turned inside the copper ring.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the drive made the speed difference click. The same length of chain goes past each wheel, so it takes longer to go round the bigger one.",
+        "steps": [
+          1,
+          2,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The last pair was given away and the picture only settled where the alternator sits. I still cannot explain what it powers.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The clutch drum turned while its centre stood still. I expected the springs pressing the plates together to make them turn together. Was something holding the plates apart?",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "No pairing felt arbitrary. Only one item was called a sprocket, but the chain name prompted me to recall the teeth on the clutch drum. The alternator goal felt separate from following power to the wheel.",
+        "steps": [
+          1,
+          2,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what makes the clutch centre start turning and how that motion gets through the gearbox to the back wheel.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

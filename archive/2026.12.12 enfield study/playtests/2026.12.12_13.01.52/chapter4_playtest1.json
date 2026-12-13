@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "The crank is inside the engine and needs teeth to drive the cam wheels.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Engine"
+    },
+    "expectation": "A small gear will turn with the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crank now has teeth for another wheel to engage.",
+    "reaction": "The centre placement made sense.",
+    "step": 2,
+    "reason": "Both wheels have teeth. I am guessing which goes first.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The exhaust wheel will mesh with the crank gear.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Inlet cam wheel",
+          "with": "Engine"
+        },
+        "reason": "It looks equally plausible."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I think pinion means the small crank gear. A larger wheel would turn more slowly.",
+    "reaction": "It was satisfying to see a reason for the speed difference.",
+    "step": 3,
+    "reason": "The engine names the missing cam.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The inlet wheel will engage the gears and finish the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cams turn once per piston push. I need to connect them to the valves.",
+    "reaction": "The two turns from the opening finally seem relevant.",
+    "step": 4,
+    "reason": "The sliding foot looks like it could ride on the raised part of a cam.",
+    "choice": {
+      "combine": "Pushrod and follower",
+      "with": "Engine"
+    },
+    "expectation": "The turning cam will lift the rod beside the barrel.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Cylinder head",
+          "with": "Engine"
+        },
+        "reason": "The rocker arms could go on first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "There is a rod for each valve, though I have yet to see the feet move.",
+    "reaction": "I liked how the rods span the gap.",
+    "step": 5,
+    "reason": "Only the head remains and the engine explicitly calls for it.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine"
+    },
+    "expectation": "The rods will tip the rocker arms to open the valves at different times.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two upward trips now look different to me. I suspect one pushes gas out and the other compresses it.",
+    "reaction": "The same piston movement doing two jobs was the best detail.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the head showed why the slower wheels matter. The piston can rise twice with different valve positions.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The rods just appeared beside the barrel. I still only guess that the follower is the foot and the lobe lifts it.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The cam wheels turn opposite ways even though both take two crank turns to go round once.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "I guessed exhaust first. I cannot explain the dots or how to line them up for the right timing. I took pinion to mean the little gear from its position.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to know what gives the piston its push and what the valves do on the two downward trips.",
+        "steps": [
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

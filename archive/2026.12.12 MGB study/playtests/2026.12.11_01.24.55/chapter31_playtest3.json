@@ -1,0 +1,148 @@
+[
+  {
+    "step": 1,
+    "reason": "The valve and hoses seem like a practical start toward supplying the little radiator with water.",
+    "choice": 1,
+    "expectation": "I expect the valve to connect to the hoses, though I’m not yet sure how it controls the water flow.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The motor and fan clearly fit the other goal, but I chose to follow the water path first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The valve is now on one hose; I can connect the hoses to the little radiator next.",
+    "reaction": "The connection is straightforward, though the valve's operation is still unclear.",
+    "step": 2,
+    "reason": "Connecting the hoses to the radiator follows the water-supply goal.",
+    "choice": 1,
+    "expectation": "I expect the hoses to attach to the radiator's tube ends, providing a water path.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The fan also needs building, but I want to finish the water connection first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hoses now connect to the heater radiator, completing its water-supply goal; the outlets still need attention.",
+    "reaction": "The hose connections were predictable, though the valve's operation remains unclear.",
+    "step": 3,
+    "reason": "Putting the fan wheel on its motor addresses the other initial goal.",
+    "choice": 1,
+    "expectation": "I expect the fan wheel to attach to the motor shaft so the motor can turn it.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cable and flap may help direct air, but I chose to build the fan first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan is mounted on the motor, completing that goal; it can now go into the casing.",
+    "reaction": "The shaft connection was straightforward.",
+    "step": 4,
+    "reason": "The casing has a fan opening, so fitting the motor-driven fan continues the heater assembly.",
+    "choice": 1,
+    "expectation": "I expect the fan to fit into the casing's round opening.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cable and flap may control airflow, but I chose to install the fan first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan now fills the heater box opening, ready to be paired with the radiator.",
+    "reaction": "Its placement is clear and predictable.",
+    "step": 5,
+    "reason": "Putting the radiator in the box should bring the heat source and fan together.",
+    "choice": 1,
+    "expectation": "I expect the radiator to fit beside the fan so air can pass through its fins.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cable and flap may direct the air, but I want to assemble the heater first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and radiator are together in the case; the airflow controls remain to be assembled.",
+    "reaction": "Their placement is clear, though the picture does not yet show air moving through the fins.",
+    "step": 6,
+    "reason": "The cable and flap are the only available combination and may control where the air goes.",
+    "choice": 1,
+    "expectation": "I expect the cable to attach to the flap's lever so it can open or close the flap.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable hooks onto the flap’s lever, making it plausible that it can move the flap.",
+    "reaction": "The connection is clear, although its effect on airflow is not yet shown.",
+    "step": 7,
+    "reason": "This is the only offered combination and should add the flap to the heater.",
+    "choice": 1,
+    "expectation": "I expect the flap to fit into the heater box, where the cable can move it to direct air.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The flap now sits across the heater outlet, positioned to affect airflow.",
+    "reaction": "Its placement is clear, though the separate air paths are not shown yet.",
+    "step": 8,
+    "reason": "The only offered combination adds the outlets needed for the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect the ducts and chute to connect to the heater, providing routes toward the windscreen and feet.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outlets and final explanation show that the flap directs warm air either toward the feet or up the windscreen. All chapter goals are complete.",
+    "reaction": "Seeing the two destinations connected made the flap’s purpose clearer.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Adding the outlets completed the explanation: I can now predict that moving the flap changes where the warm air goes.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the fan to its motor and then placing it in the box was straightforward but predictable.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The final explanation clarified that the same hot water supplies warmth for both the cabin and clearing the windscreen.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, but I relied on the valve label: the assembly did not show how its lever controls the water.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue: tracing the heater from its water supply to the two air outlets made an everyday control easier to understand, even if some assembly steps were predictable.",
+        "steps": [
+          2,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

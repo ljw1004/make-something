@@ -1,0 +1,162 @@
+[
+  {
+    "step": 1,
+    "reason": "The spacer and shims appear intended to position the two wheel bearings apart, matching the second goal.",
+    "choice": {
+      "combine": "Tapered wheel bearings",
+      "with": "Hub spacer and shims"
+    },
+    "expectation": "The bearings and spacer will form a spaced bearing assembly.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Kingpin",
+          "with": "Swivel and stub axle"
+        },
+        "reason": "The upright pin also looks likely to fit the swivel, advancing the steering pivot."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sleeve separates the two bearings, completing that goal; I can now work on the steering pivot.",
+    "reaction": "The result matched the visible shapes.",
+    "step": 2,
+    "reason": "The kingpin looks like it fits through the upright openings in the swivel, so I expect this to advance the pivot.",
+    "choice": {
+      "combine": "Kingpin",
+      "with": "Swivel and stub axle"
+    },
+    "expectation": "The kingpin will fit into the swivel to begin the upright steering pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The kingpin passes through the upright, leaving the stub axle projecting sideways; the pivot still needs its remaining parts.",
+    "reaction": "The fit matched the shapes shown.",
+    "step": 3,
+    "reason": "The upper pivot block has an upright opening that appears suited to the kingpin, though I am unsure of the assembly order.",
+    "choice": {
+      "combine": "Upper pivot block",
+      "with": "Stub axle on kingpin"
+    },
+    "expectation": "The block will fit onto the kingpin and advance the steering pivot.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Stub axle on kingpin"
+        },
+        "reason": "I could check which pivot part fits next if the order is important."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The block needs the thick washer first; their openings now line up, so I can try fitting them to the kingpin.",
+    "reaction": "The automatic fit clarified an assembly order I had guessed incorrectly.",
+    "step": 4,
+    "reason": "The washer and block now form an aligned assembly that looks suited to the upright kingpin.",
+    "choice": {
+      "combine": "Block with washer",
+      "with": "Stub axle on kingpin"
+    },
+    "expectation": "The block and washer will fit onto the kingpin, advancing the steering pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pivot block also needed the thin shim before it could fit onto the kingpin.",
+    "reaction": "The second automatic fitting clarified another hidden ordering requirement.",
+    "step": 5,
+    "reason": "With both rings now on the block, I will try fitting the assembly to the kingpin again.",
+    "choice": {
+      "combine": "Shimmed pivot block",
+      "with": "Stub axle on kingpin"
+    },
+    "expectation": "The prepared block will fit onto the kingpin to complete the steering pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The prepared block caps the kingpin, completing the steering pivot and revealing the goal of mounting the hubs on the suspension.",
+    "reaction": "The repeated fit finally worked once both rings were in place.",
+    "step": 6,
+    "reason": "The spaced bearings appear intended to fit inside the hollow front wheel hub.",
+    "choice": {
+      "combine": "Spaced wheel bearings",
+      "with": "Front wheel hub"
+    },
+    "expectation": "The bearings will fit into the hub, preparing it to turn on the axle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bearings now sit at either end of the hub's central sleeve, ready to fit onto the axle.",
+    "reaction": "The cutaway makes their spacing clear.",
+    "step": 7,
+    "reason": "The bearing-lined hub appears designed to fit over the steering swivel's projecting stub axle.",
+    "choice": {
+      "combine": "Hub with bearings",
+      "with": "Steering swivel"
+    },
+    "expectation": "The hub will mount on the stub axle while remaining able to spin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hub now surrounds the sideways axle, while the upright steering pivot remains exposed for mounting.",
+    "reaction": "The picture makes the two different axes of movement clearer.",
+    "step": 8,
+    "reason": "The remaining goal is to mount the swivelling hubs on the front suspension.",
+    "choice": {
+      "combine": "Swivelling hub",
+      "with": "Front suspension"
+    },
+    "expectation": "The swivelling hub will attach to the suspension while retaining its steering and wheel rotation.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hub is mounted on the suspension, and the final description distinguishes steering around the upright pin from spinning around the sideways axle. All goals are complete.",
+    "reaction": "Seeing both movements described together made the arrangement clearer.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Mounting the hub on the suspension brought the two axes together: I can now predict that the hub spins on the sideways axle while the whole upright swivels for steering.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Twice I tried to fit the pivot block before its rings were in place. The automatic fittings kept progress moving, but the required order was not clear from the initial descriptions.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The hub can spin around one axis while the upright carrying it turns around another; the final description made that distinction particularly clear.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The washer and shim had to be fitted to the block before it could join the kingpin. Their openings suggest a fit, but the game did not explain why that order was necessary or what the shim does.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how the steering controls connect to these pivots, because the final result made their movement understandable.",
+        "steps": [
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

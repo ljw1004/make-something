@@ -1,0 +1,144 @@
+[
+  {
+    "step": 1,
+    "reason": "The tubes and folded fins look like the core of the radiator, matching the goal of leaving room for air.",
+    "choice": 1,
+    "expectation": "I expect the fins to fit between the tubes, leaving air spaces around them; I'm unsure how the tanks attach.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Building the water pump also serves a goal, but I want to start with the radiator."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fins bridge the tubes while leaving gaps for air, as expected. The tanks are the next available radiator parts.",
+    "reaction": "The visible air gaps make the assembly easy to picture.",
+    "step": 2,
+    "reason": "Adding the tanks should complete the radiator around the tube-and-fin panel.",
+    "choice": 1,
+    "expectation": "I expect the tanks to connect to the open ends of the tubes, with hose connections outside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tanks complete the radiator, and the new goal is to bring cooled liquid back to the engine.",
+    "reaction": "The hose necks make the next connection easy to picture.",
+    "step": 3,
+    "reason": "The bent hoses should connect to the radiator's hose necks and help link it to the engine.",
+    "choice": 3,
+    "expectation": "I expect the hoses to attach to the radiator, leaving their other ends available for connections to the engine or pump.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The pump also seems necessary for circulation, but the radiator's hose connections are ready now."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both hoses now face the engine, ready for later connections.",
+    "reaction": "Their placement makes the intended route clearer.",
+    "step": 4,
+    "reason": "The impeller and housing should form the water pump needed for circulation.",
+    "choice": 1,
+    "expectation": "I expect the bladed wheel to fit inside the housing, with its shaft available to drive it.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The heat valve also needs fitting, but I want to assemble the pump first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cutaway shows liquid entering the pump wheel near its centre and leaving at the rim; the fan and belt can now be fitted.",
+    "reaction": "The streak makes the pump's flow direction clear, though not yet how the belt drives it.",
+    "step": 5,
+    "reason": "Fitting the fan, pulley and belt to the pump advances the goal of turning the fan and pump together.",
+    "choice": 1,
+    "expectation": "I expect the fan and pulley to attach to the pump shaft, with the belt available to drive them.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The heat valve also needs fitting, but I want to finish the pump assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump wheel share a shaft, but the belt is still loose and its drive is not yet shown.",
+    "reaction": "The shared shaft makes their joint motion clear.",
+    "step": 6,
+    "reason": "Fit the pump and fan to the engine to advance the cooling connections.",
+    "choice": 2,
+    "expectation": "I expect the pump to mount on the engine and the belt to connect to a drive, though I'm not sure how.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The heat valve also needs fitting, but I want to connect the pump assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The belt now connects the crank and fan pulleys, showing how the shared fan and pump shaft can be driven. An open socket remains in the head.",
+    "reaction": "The belt connection makes the drive easier to picture.",
+    "step": 7,
+    "reason": "The heat valve is the only offered combination, and the open socket looks like a likely fitting place.",
+    "choice": 1,
+    "expectation": "I expect the valve and cover to fit into the socket, providing an outlet for warmed water.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The valve is identified as a thermostat: hot water opens its route to the radiator, while the fan and pump can still turn when it is shut.",
+    "reaction": "The distinction between the belt drive and the heat-operated valve clarifies their separate roles.",
+    "step": 8,
+    "reason": "The only offered combination connects the radiator and its hoses to the engine assembly.",
+    "choice": 1,
+    "expectation": "I expect the hoses to connect the radiator to the engine and pump, completing a cooling route, though the exact flow path is uncertain.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed route shows hot liquid entering the top tank, cooling in the tubes and returning to the engine; heat passes through the fins to the air.",
+    "reaction": "The tracer and heat explanation brought the separate parts together clearly.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the radiator made the cooling route and the fins' role understandable together.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Attaching the hoses was straightforward but added little beyond their placement facing the engine.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The fan and pump can turn while the thermostat is shut; the valve opens the radiator route when the water is hot.",
+        "steps": [
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, though I relied on the heat-valve label and the only offered option when fitting it; its thermostat role became clear afterward.",
+        "steps": [
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would continue to see another mechanism explained through its moving parts; the pump flow and completed cooling route were particularly clear.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

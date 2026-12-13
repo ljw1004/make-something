@@ -1,0 +1,81 @@
+[
+  {
+    "step": 1,
+    "reason": "I want to see how a kick turns the gearbox. The toothed wheel looks like the link.",
+    "choice": 1,
+    "expectation": "The ratchet fits the gearbox and leaves a place for the lever.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The ratchet sits on the lower of the two shafts.",
+    "reaction": "Curious what the pawl does.",
+    "step": 2,
+    "reason": "Add the lever so a foot can turn the ratchet.",
+    "choice": 1,
+    "expectation": "A kick turns the lower shaft, hopefully without turning it backwards on the return.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The starter is mounted. Now I need to join the two units.",
+    "reaction": "Disappointed to see only where the lever sticks out.",
+    "step": 3,
+    "reason": "Only move. The two groups of holes suggest a shared mount.",
+    "choice": 1,
+    "expectation": "One group bolts to the engine and the other stays open for the gearbox.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I take the lug to be the sticking-out attachment point behind the engine.",
+    "reaction": "Satisfying to predict where the gearbox goes.",
+    "step": 4,
+    "reason": "Only move. Mount the gearbox behind the crankcase.",
+    "choice": 1,
+    "expectation": "The units sit together, though I cannot see what connects their rotating parts yet.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plates support the separate gearbox. I still cannot trace a kick to the crank.",
+    "reaction": "The fit made sense, but I wanted to see it move.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The two groups of holes let me predict how the plates would hold both units. Seeing the gearbox sit behind the crankcase paid that off.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The lever result gave only its position. I still cannot explain what a pawl is or how the ratchet behaves when the lever comes back up.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I had pictured kicking the engine directly. Finding the ratchet on the lower gearbox shaft gave me a concrete starting point.",
+        "steps": [
+          1
+        ]
+      },
+      "arbitrary": {
+        "text": "The pairings made sense from the menu. Why the lower shaft specifically is still a guess.",
+        "steps": [
+          1
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what carries rotation from that shaft to the crank now that the cases are mounted together.",
+        "steps": [
+          1,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The partition and inner wall look like a starting point for closing the beam under the door.",
+    "choice": 1,
+    "expectation": "I expect the partition to fit along the inner sill wall, leaving other pieces to close the beam.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The tunnel looks suited to bridging the floor gap, but I chose to start with the sill."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The partition and inner wall now leave a space that still needs enclosing, so I'll continue building the sill.",
+    "reaction": "The end view makes the unfinished space clear.",
+    "step": 2,
+    "reason": "The lower rail looks like it can join the sill pieces along their length.",
+    "choice": 1,
+    "expectation": "I expect the rail to fit beneath the partition and wall, with the outer panel still needed to close the beam.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The tunnel could bridge the floor gap, but I want to continue the sill first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rail forms the lower edge, but the sill remains open at the side.",
+    "reaction": "The open side makes the next fitting clear.",
+    "step": 3,
+    "reason": "The outer panel should close the open sill beam and complete the goal.",
+    "choice": 1,
+    "expectation": "I expect the panel to cover the open side and enclose the beam.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer panel closes the hollow sill, and the next goal is to join the front and rear to the floor.",
+    "reaction": "The cutaway makes the partition inside the closed beam clear.",
+    "step": 4,
+    "reason": "The tunnel looks shaped to bridge the gap between the floor panels, matching the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect the tunnel to cover the central gap and join the floor panels.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The front wall and rails also need assembling, but I want to finish the floor first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tunnel bridges the floor gap and its tall fold makes the floor harder to bend. I can now attach the closed sill to the floor.",
+    "reaction": "The fold explanation makes the tunnel's structural purpose clear.",
+    "step": 5,
+    "reason": "Joining the sill to the floor seems useful preparation for connecting the front and rear sections.",
+    "choice": 1,
+    "expectation": "I expect the sill beam to attach along the side of the floor.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The front wall and rails also need joining, but I want to assemble the floor first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The floor now has closed beams along both edges, ready to connect to the body sections.",
+    "reaction": "The parallel beams make their placement easy to picture.",
+    "step": 6,
+    "reason": "The rear body section can join directly to the assembled floor, advancing the current goal.",
+    "choice": 2,
+    "expectation": "I expect the rear section to attach to the back of the floor, leaving the front to be assembled and joined.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The front wall and rails also need joining, but I chose to extend the floor assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rear body now meets both sill beams, leaving their front ends open.",
+    "reaction": "The exposed ends make the remaining connection easy to picture.",
+    "step": 7,
+    "reason": "This is the only offered combination, and it should prepare the front section for joining to the floor.",
+    "choice": 1,
+    "expectation": "I expect the cockpit wall to join the front rails and arches, forming a front body section.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front wall, rails and arches now form an engine bay ready to join the floor and rear body.",
+    "reaction": "The space between the arches makes the engine bay easy to picture.",
+    "step": 8,
+    "reason": "This is the only offered combination and should join the front and rear through the floor.",
+    "choice": 1,
+    "expectation": "I expect the front wall and rails to attach to the floor and sill beams, completing the body structure.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed shell shows the closed sill spanning the door opening and joining the front and rear, clarifying how it supports the open middle.",
+    "reaction": "The cutaway ties the earlier sill assembly to the chapter’s central question satisfyingly.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the sill and seeing it span the door opening was most worthwhile: I can now explain the box-shaped beam’s role in carrying the middle of the body.",
+        "steps": [
+          3,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Joining the front wall to the rails felt more like assembly than an explanation; the result showed the engine bay but added little about how the body resists sagging.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The tunnel’s tall fold makes the floor harder to bend; I had expected it to bridge the gap, not necessarily to stiffen the floor.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, though I relied on the offered compatible option and the sill-part labels when fitting the lower rail rather than understanding exactly why its stepped shape mattered.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. The sill and tunnel explanations made familiar shapes do understandable structural jobs, and I would be curious to see another mechanism explained that way.",
+        "steps": [
+          3,
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

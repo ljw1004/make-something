@@ -1,0 +1,19 @@
+# Continuity through the gearbox and steering
+
+The player spotted a drive pinion meeting a flat face and two sockets changing shape on the next bench. The earlier comparison accepted a different steering model because its fingerprint was unchanged. The [brief](../../../../stories/2cv/design-brief.md#reviewing-a-correction) now requires a fresh comparison of both ends of a connection whenever a second model is used. See the [factory references and drawing limits](../../technical-accuracy.md#bench-checks).
+
+## What to look for
+
+- Follow the red ring from the [loose shaft](../../../../stories/2cv/assets/items/11-e.webp) through the [gearbox](../../../../stories/2cv/assets/items/11-8.webp) and [selector](../../../../stories/2cv/assets/items/12-8.webp) to the [side supports](../../../../stories/2cv/assets/items/13-6.webp). The crown wheel meets the eight teeth in the [transaxle](../../../../stories/2cv/assets/items/13-7.webp). The tooth clearance check now uses the single shaft mesh that arrived on the gearbox bench.
+- Compare the [moving rack](../../../../stories/2cv/assets/items/16-7.webp) to the [same rack](../../../../stories/2cv/assets/items/17-h.webp). Both arms bring a [ball](../../../../stories/2cv/assets/items/17-g.webp) to an empty socket. The [working front axle](../../../../stories/2cv/assets/items/17-8.webp) keeps both balls centred through the steering cycle. The axles and dampers return at [platform scale](../../../../stories/2cv/assets/items/21-7.webp).
+- The timing cover and shims survive the turn to the oil pump. The petrol pump and carburettor keep their original sections. The wheel valve comes with the tube. The gearbox input reaches the clutch, the pedal box keeps its branch pipes and the handbrake keeps the catch, relay and spreaders. The starter shaft now runs through the armature. The headlamp adjuster stays put. Both wipers keep their span and the flexible cable reaches down from the shelf.
+
+## Verification and limits
+
+The [production checks](../../graphics/README.md#check-the-delivered-files) covered 669 bench views, 448 joins, 37 returns, 1,704 moving bench frames and 96 road frames. All joins passed, including 97 involving copies, installation or motion. The [clearance test](../../graphics/clearance.py) sampled 992 crown and pinion positions and 512 for each of four differential bevel pairs. The [registration test](../../graphics/registration.py) checks actual socket centres and rod lengths across both steering loops. On the dashboard it checks 174 rigid meshes separately from the two flexible runs.
+
+Reviewers familiar with the question inspected the artwork in groups. We compared the returns at playing size and used the CLI in fast and detailed modes on the gearbox and in detailed mode on the steering. These were informed checks. The [inventory check](../../check-inventory.mjs) covered 1,816 transitions. Story lint reported zero errors and zero warnings.
+
+The projected openings and sampled joins at 390 × 844, 768 × 1024, 820 × 1180 and 1032 × 1376 left a 44-point pickup square and cleared the estimated goals band. Some parts overlap, especially after fitting the instruments on the smaller tablet. The dashboard shelf starts high enough for the cable to hang below it. The fan hub is small with a padded grip. The transparent windscreen registers as separate patches in the opacity check. The white edges and reflections belong to a single pane.
+
+Eight returns retain a change of section, span or cable route. The early cylinder and head views close over moving internals. The petrol tank stays at the rear. The drum and spring pot close, the drive shafts change angle and the two cable runs unfold. These checks establish continuity for the illustrated connections. They do not simulate every press fit, internal gear path or moving clearance on the road. The speedometer takeoff omits the worm on the gearbox shaft.

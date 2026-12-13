@@ -26,6 +26,8 @@ The wider two-ink drafts for chapters 1–5 appear on the [iPad portrait boards]
 
 The carousel cover palette sheets show the open dictionary in eight colourways on [iPhone](artwork/dictionary-cover-palettes-iphone.png) and [iPad portrait](artwork/dictionary-cover-palettes-ipad.png).
 
+The [carousel framing comparison](artwork/dictionary-carousel-framing.png) shows the cover before and after matching the other stories’ frame on iPhone, iPad portrait and desktop.
+
 The [board contact sheet](artwork/chapter-boards.pdf) pairs the notched iPhone and iPad portrait opening boards for all 40 vocabulary chapters. The [six revised headers](artwork/six-revised-headers.png) show *Predict*, *Manuscript*, *Microscope*, *Malfunction*, *Panorama* and *Autobiography* at the top of both devices. The [Autobiography device preview](artwork/autobiography-device-preview.png) shows its complete opening board on both devices. The [earlier eight-chapter review](artwork/eight-chapter-review/iphone-review.png) includes the previous *Manuscript* and *Malfunction* studies. Each [chapter background](../../stories/dictionary/assets/) carries its generation prompt in the PNG metadata. The [first six illustrations](artwork/chapters-01-06/) and [earlier print masters](artwork/print-masters/) document the previous edition.
 
 ## Chapter 41 — Open anywhere

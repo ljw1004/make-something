@@ -1,0 +1,123 @@
+[
+  {
+    "step": 1,
+    "reason": "The hollow winding looks like it could slide over the iron core.",
+    "choice": {
+      "combine": "Fine secondary winding",
+      "with": "Iron core"
+    },
+    "expectation": "The core should sit inside the fine turns.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Heavy primary winding",
+          "with": "Iron core"
+        },
+        "reason": "Both are sleeves and I cannot tell which goes inside."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fine turns go inside, leaving the red sleeve to fit over them.",
+    "reaction": "Satisfying to see the first sleeve fit.",
+    "step": 2,
+    "reason": "The two windings around iron remind me of a transformer for raising voltage.",
+    "choice": {
+      "combine": "Heavy primary winding",
+      "with": "Coil core"
+    },
+    "expectation": "This should finish the ignition coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil is complete. I still need a path to the plug.",
+    "reaction": "I wanted to hear what the different numbers of turns do.",
+    "step": 3,
+    "reason": "The lead has a cap that looks made to cover the plug.",
+    "choice": {
+      "combine": "Plug lead",
+      "with": "Spark plug"
+    },
+    "expectation": "The cap should grip the plug and leave the cable free for the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Only the spark goal remains.",
+    "reaction": "The elbow gripping the plug was easy to picture.",
+    "step": 4,
+    "reason": "The hinged contacts look like a switch that could change the current in the coil.",
+    "choice": {
+      "combine": "Contact breaker",
+      "with": "Ignition coil"
+    },
+    "expectation": "The cam should switch the coil on and off.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Spark plug and lead",
+          "with": "Ignition coil"
+        },
+        "reason": "I could connect the cable first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The switch is on the low-voltage side, so I expect the plug on the high-voltage side.",
+    "reaction": "It helped to have the contact breaker described as a switch.",
+    "step": 5,
+    "reason": "The two remaining pieces should connect through the plug lead.",
+    "choice": {
+      "combine": "Spark plug and lead",
+      "with": "Ignition coil"
+    },
+    "expectation": "A spark should jump at the hook when the switch changes state.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now know the spark comes when the contacts open.",
+    "reaction": "A flash at one gap just as another opens was striking.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the low-voltage switch and then the exact moment of the spark made the contact breaker meaningful.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The outer winding picture just confirmed the fit. I still cannot explain how breaking the current produces thousands of volts in the fine winding.",
+        "steps": [
+          2,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I expected switching to matter but had no idea whether opening or closing made the spark. It was opening.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "Both sleeves looked hollow. I guessed which went on first and still do not know why the secondary goes inside.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what turns that little cam so the spark comes at the right point in the piston movement.",
+        "steps": [
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

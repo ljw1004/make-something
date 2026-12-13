@@ -1,0 +1,140 @@
+[
+  {
+    "step": 1,
+    "reason": "The compression rings sound like a practical first step toward sealing the piston.",
+    "choice": 1,
+    "expectation": "I expect the rings to fit onto the piston and help seal it, though I don't know whether that completes the goal.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The caps and shells might prepare the block for the crankshaft, but their names don't make their roles clear to me yet."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The compression rings produced a compression-sealed piston; I’ll add the remaining ring next.",
+    "reaction": "The result confirms the label, though it doesn’t explain how the rings seal.",
+    "step": 2,
+    "reason": "The oil-control ring appears to be the remaining piston fitting.",
+    "choice": 1,
+    "expectation": "I expect it to fit onto the piston, perhaps completing the sealing goal; I’m unsure how it controls oil.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Preparing the block also serves a goal, but I’d rather finish the piston first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The ringed piston completes the sealing goal and reveals the goal of connecting it to the crank.",
+    "reaction": "The progress is clear, though the oil-control ring’s function remains unexplained.",
+    "step": 3,
+    "reason": "The connecting rod sounds like the link needed between the piston and crank.",
+    "choice": 2,
+    "expectation": "I expect the rod to attach to the piston, though another part may be needed to secure it.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Preparing the block also advances a goal, but I want to follow the new piston connection first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod is aligned with the piston but not yet secured, so I’ll try the pin next.",
+    "reaction": "The alignment makes sense, though the pin’s unfamiliar name doesn’t explain its role.",
+    "step": 4,
+    "reason": "A pin could secure the aligned rod while allowing it to pivot.",
+    "choice": 2,
+    "expectation": "I expect the pin to join the rod to the piston, probably as a pivot; I’m not certain.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "Preparing the block also advances a goal, but I want to finish this connection first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pin joined the piston and rod; preparing the block is now the only offered combination.",
+    "reaction": "The connection is clear, but the result doesn't confirm whether the joint pivots.",
+    "step": 5,
+    "reason": "I'll follow the only offered combination to prepare the block for the crankshaft.",
+    "choice": 1,
+    "expectation": "I expect the caps and shells to fit into the block and help support the crankshaft, though their exact roles are unclear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The caps and shells produced a lined cylinder block, ready for the crankshaft according to the available option.",
+    "reaction": "The result is clear as progress, but it doesn't explain what the lining does.",
+    "step": 6,
+    "reason": "This is the only offered combination, and it appears to advance the goal of seating the crankshaft.",
+    "choice": 1,
+    "expectation": "I expect the crankshaft to fit into the lined block, perhaps completing the seating goal; I'm unsure how it is held in place.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crankshaft is seated in its bearings, leaving the piston-to-crank connection as the next goal.",
+    "reaction": "The placement is clear, though the bearings' role remains unexplained.",
+    "step": 7,
+    "reason": "This is the only offered combination and appears to connect the piston and rod to the crank.",
+    "choice": 1,
+    "expectation": "I expect the rod to join the crank, though another part may be needed to secure it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod is now on the crankpin, but the connection may still need securing.",
+    "reaction": "The placement is clear, though I’m relying on the part names to understand it.",
+    "step": 8,
+    "reason": "The cap is the only offered combination and seems likely to secure the rod to the crankpin.",
+    "choice": 1,
+    "expectation": "I expect the cap to complete the connection while allowing the crank to turn, though I’m unsure how it fits.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The final explanation confirms that the pin lets the rod swing and that the offset crankpin translates its motion into piston travel. All goals are complete.",
+    "reaction": "It was satisfying to finally see how the joint connects straight travel to rotation.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Closing the rod around the crankpin was most worthwhile: the final explanation made the relationship between the turning crank and the piston's stroke understandable.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Preparing the lined block felt least informative: the caps and shells produced a lining, but their individual roles were not explained.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The final explanation confirmed that the gudgeon pin allows the rod to swing, and that half a turn of the offset crankpin moves the piston through its stroke.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The caps and shells combination had a goal-related purpose, but I relied on the labels and offered option rather than understanding how those parts worked.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue to see whether later assemblies explain their motion as clearly as the final piston-and-crank passage, though I would hope for more explanation along the way.",
+        "steps": [
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

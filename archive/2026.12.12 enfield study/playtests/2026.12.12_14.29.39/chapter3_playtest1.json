@@ -1,0 +1,107 @@
+[
+  {
+    "step": 1,
+    "reason": "The casting has the seats and the broad inlet matches the larger valve in the intro.",
+    "choice": {
+      "combine": "Inlet valve",
+      "with": "Cylinder head casting"
+    },
+    "expectation": "The inlet should fill the larger seat.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The empty right opening is for the exhaust.",
+    "reaction": "The new name gives away the next move.",
+    "step": 2,
+    "reason": "Only the smaller valve remains to be seated.",
+    "choice": {
+      "combine": "Exhaust valve",
+      "with": "Head without exhaust valve"
+    },
+    "expectation": "Both stems should stick up from the head.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The stems give the coils somewhere to go.",
+    "reaction": "I am curious which way the springs push.",
+    "step": 3,
+    "reason": "The new goal directly names the springs.",
+    "choice": {
+      "combine": "Valve spring",
+      "with": "Head without springs"
+    },
+    "expectation": "A coil around each stem should pull the valve back onto its seat after it opens.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The caps look like places for the levers to press.",
+    "reaction": "The coils fit as expected. I still want to see them move.",
+    "step": 4,
+    "reason": "The goal puts the pivoting arms above the stems.",
+    "choice": {
+      "combine": "Rocker arm",
+      "with": "Head without rocker arms"
+    },
+    "expectation": "One end of each lever should press a valve down against its spring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The arms touch the stem tips. I still cannot tell what moves the other ends.",
+    "reaction": "I wonder if the gap is where the little valve goes.",
+    "step": 5,
+    "reason": "This is the only pair left and the release has threads to screw into the head.",
+    "choice": {
+      "combine": "Compression release",
+      "with": "Cylinder head"
+    },
+    "expectation": "The small valve should screw into the gap and let pressure escape when its lever moves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gap did take the release. I still only have a guess about what it vents and when to use it.",
+    "reaction": "It was satisfying to predict the exact spot from the previous picture.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Following the gap between the arms to the brass release let me figure out where the last piece belonged before seeing it there.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the exhaust was routine. The original goal, empty opening and new head name all gave me the same clue.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I thought the two seats accounted for all the valves. The little release ended up with its own place between the arms.",
+        "steps": [
+          2,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The fits made sense. The purpose of the compression release was least clear. I guessed it lets pressure out, but why would I want to do that?",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can picture a rocker arm pressing a stem and a spring returning it, but I have only seen them at rest. I want to find out what tips the arms at the right times as the crank turns.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

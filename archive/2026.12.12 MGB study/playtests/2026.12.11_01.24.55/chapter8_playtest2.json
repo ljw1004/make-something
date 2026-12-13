@@ -1,0 +1,132 @@
+[
+  {
+    "step": 1,
+    "reason": "Start building the ignition coil for the spark supply; the winding appears to fit around the core.",
+    "choice": 1,
+    "expectation": "The thick-wire winding will surround the core, though I don't yet know how it produces a spark.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The springs and weights also look like they fit together, but their timing role is less clear to me."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The thick winding fits around the iron core; the fine winding looks like the next coil component.",
+    "reaction": "The fit makes sense, though the spark mechanism is still unclear.",
+    "step": 2,
+    "reason": "Add the fine-wire winding to continue building the ignition coil.",
+    "choice": 1,
+    "expectation": "The fine winding will join the core and thick winding, but I don't yet know how they produce a spark.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The springs and weights are another available assembly, but I want to finish the coil first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil has two windings around one iron centre, but how it supplies a spark remains unclear. The next goal is to direct sparks to the plugs.",
+    "reaction": "The layered construction is clear, though I’m curious how it works.",
+    "step": 3,
+    "reason": "Combine the springs and weights; it is the only offered combination and may help with timing.",
+    "choice": 1,
+    "expectation": "The springs will attach to the pivoting weights, though I don’t yet know how they affect timing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs stretch as the weights swing apart, but their effect on timing is still unclear.",
+    "reaction": "The motion is easy to picture; its purpose remains a question.",
+    "step": 4,
+    "reason": "Attach the timing cam to the spring-loaded weights; it is the only offered combination.",
+    "choice": 1,
+    "expectation": "The cam will join the weights, possibly linking their movement to the four-bump switch timing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The swinging weights shift the cam ahead relative to the shaft, suggesting they alter switch timing.",
+    "reaction": "The shifting marks make the connection visible, although why the timing changes is still unclear.",
+    "step": 5,
+    "reason": "Add the points and condenser to the cam; it is the only offered combination and may make the four-times-per-turn switch.",
+    "choice": 1,
+    "expectation": "The cam's four bumps will open the contacts as it turns; I’m unsure what the condenser does.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Each cam bump opens the contacts once, making four openings per turn; the condenser's role remains unclear.",
+    "reaction": "The bump-and-switch motion is easy to picture.",
+    "step": 6,
+    "reason": "Add the rotor to the distributor; it is the only offered combination and may help direct sparks to the plugs.",
+    "choice": 1,
+    "expectation": "The rotor will fit onto the distributor and turn with it, though I don't yet know how it connects to the plugs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor turns on the same spindle as the four-bump cam, linking its position to the switch timing.",
+    "reaction": "The shared spindle makes their timing relationship easier to picture.",
+    "step": 7,
+    "reason": "Fit the cap and leads to the rotor assembly; it is the only offered combination and may connect the rotor to the plugs.",
+    "choice": 1,
+    "expectation": "The cap will cover the rotor, with its four contacts and leads providing paths toward the plugs; how the spark crosses to them is still unclear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor sweeps past one contact per lead, showing how the distributor selects each plug in turn.",
+    "reaction": "The four separate contacts make the routing easier to picture, though the spark crossing the gap is still unclear.",
+    "step": 8,
+    "reason": "Connect the ignition coil to the distributor to supply the plug leads; it is the only offered combination.",
+    "choice": 1,
+    "expectation": "The coil will supply the distributor, which sends sparks to the four leads in turn; I am still unsure how the coil generates them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil connects to the cap, and the turning arm directs sparks to the four leads in turn. How the coil makes a spark is still unexplained.",
+    "reaction": "The shared coil and rotating selector make the overall routing easy to picture.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the cap made the rotor’s role clear: its tip sweeps past one contact for each plug lead.",
+        "steps": [
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Building the coil showed its layers but did not explain how they produce a spark.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The weights shift the cam relative to the shaft as they swing outward, suggesting a change in timing, although why that change is needed remains unclear.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "The condenser was added with the points, but its purpose was not explained; I relied on the offered combination.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I’d be curious to see more moving parts explained through their relationships, although I’d want clearer explanations of electrical components.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

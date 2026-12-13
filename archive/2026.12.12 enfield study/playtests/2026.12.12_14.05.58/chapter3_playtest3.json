@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "reason": "Both valves need springs. I will start with the larger one that lets air in.",
+    "choice": {
+      "combine": "Valve spring",
+      "with": "Inlet valve"
+    },
+    "expectation": "The coil should fit around the thin stem.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring has no partner yet. I will seat the valves first.",
+    "reaction": "The only goal led me straight to a dead end.",
+    "step": 2,
+    "reason": "The casting has round seats for the valve heads.",
+    "choice": {
+      "combine": "Inlet valve",
+      "with": "Cylinder head casting"
+    },
+    "expectation": "The broad head should cover one passage.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new name tells me exactly what goes on the right.",
+    "reaction": "It helped to see the stem sticking up where a spring could go.",
+    "step": 3,
+    "reason": "The second opening needs the smaller valve.",
+    "choice": {
+      "combine": "Exhaust valve",
+      "with": "Head without exhaust valve"
+    },
+    "expectation": "Two stems should now be exposed for the springs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both stems are ready and the head now names the missing springs.",
+    "reaction": "Satisfying to get back to the original goal.",
+    "step": 4,
+    "reason": "The projecting stems can take the coils.",
+    "choice": {
+      "combine": "Valve spring",
+      "with": "Head without springs"
+    },
+    "expectation": "Springs should fit over both stems and push the valves back into place after opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The caps give the levers a surface to press on.",
+    "reaction": "Curious to see what moves the other end of each lever.",
+    "step": 5,
+    "reason": "The new goal puts the pivoting arms over the valves.",
+    "choice": {
+      "combine": "Rocker arm",
+      "with": "Head without rocker arms"
+    },
+    "expectation": "One end of each arm should press down on a valve against its spring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The arms touch the stem tips. The gap might be for the last piece.",
+    "reaction": "I can picture the levers at rest but still wonder what drives them.",
+    "step": 6,
+    "reason": "These are the only pieces left and the goal names the release.",
+    "choice": {
+      "combine": "Compression release",
+      "with": "Cylinder head"
+    },
+    "expectation": "The little valve should screw into the head, possibly between the arms, to let pressure escape.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gap was for the brass release. I still do not know when to use it.",
+    "reaction": "I liked guessing its position correctly.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Putting the rocker arms on made the name click. I could picture a lever pressing the stem tip down against the spring.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The first rejection gave me no clue why the coil could not go over the loose stem. Seeing the stem sticking out of the casting helped more.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The gap between the arms turned out to be a useful clue to where the last little valve belonged.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The placement made sense, but I fitted the compression release because it was left. I can guess it vents pressure but cannot explain why the engine needs that or where the gas goes.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what rocks the arms and how the crank makes the larger inlet and smaller exhaust valves open at different times. I still cannot explain why they differ in size.",
+        "steps": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

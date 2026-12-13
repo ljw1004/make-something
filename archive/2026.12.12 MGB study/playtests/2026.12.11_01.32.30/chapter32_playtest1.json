@@ -1,0 +1,148 @@
+[
+  {
+    "step": 1,
+    "reason": "The wire-wrapped rotor appears to fit inside the dynamo's open casing, directly advancing the generator goal.",
+    "choice": {
+      "combine": "Dynamo rotor",
+      "with": "Dynamo outer casing"
+    },
+    "expectation": "The rotor will sit inside the casing, with its shaft accessible.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor is inside the casing, with its segmented copper ring still exposed; the end plate looks like the next fitting.",
+    "reaction": "The exposed ring makes the next connection easier to picture.",
+    "step": 2,
+    "reason": "The spring-loaded brushes on the end plate appear positioned to contact the exposed copper ring.",
+    "choice": {
+      "combine": "Carbon brushes and end plate",
+      "with": "Rotor in dynamo casing"
+    },
+    "expectation": "The end plate will close the casing and position the brushes against the rotor's copper ring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brushes press against the copper ring, completing the generator goal. I can now work on the headlight.",
+    "reaction": "Seeing where the brushes touch clarifies the fitting, though I don't yet know how it generates electricity.",
+    "step": 3,
+    "reason": "The round headlight appears to fit the adjustable bowl, matching the remaining goal.",
+    "choice": {
+      "combine": "Dipping headlight",
+      "with": "Adjustable lamp bowl"
+    },
+    "expectation": "The headlight will sit in the bowl's adjustable cradle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The headlight is seated in its adjustable bowl, leaving the lights and charging wires to connect.",
+    "reaction": "The visible spring and screw make the adjustment fitting easier to picture.",
+    "step": 4,
+    "reason": "The wiring bundle should connect the headlight to the electrical system.",
+    "choice": {
+      "combine": "Main wiring bundle",
+      "with": "Adjustable headlight"
+    },
+    "expectation": "The headlight will connect to a branch of the wiring bundle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wiring bundle first connected to the rear lamp rather than the headlight; I can try adding the headlight to the resulting assembly.",
+    "reaction": "The required order was not obvious from the pictures.",
+    "step": 5,
+    "reason": "The wired rear lamp still contains the main wiring bundle, so its branches may now accept the headlight.",
+    "choice": {
+      "combine": "Wired rear lamp",
+      "with": "Adjustable headlight"
+    },
+    "expectation": "A branch of the wiring bundle will connect to the headlight.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The headlight connected to the same bundle as the rear lamp; the charging components still need connecting.",
+    "reaction": "The branching wires now make the two lamp connections clear.",
+    "step": 6,
+    "reason": "The charge control box appears to belong with the dynamo's charging circuit, though I am guessing the fitting order.",
+    "choice": {
+      "combine": "Charge control box",
+      "with": "Dynamo with brushes"
+    },
+    "expectation": "The control box will connect to the dynamo to regulate its charging output.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The control box connects directly to the dynamo; the lamp wiring and warning lamp remain to be connected.",
+    "reaction": "The short leads make the connection visible, though the box's function is still unclear.",
+    "step": 7,
+    "reason": "The dynamo and control box should connect to the bundle supplying the front and rear lights, though the required order is uncertain.",
+    "choice": {
+      "combine": "Dynamo and control box",
+      "with": "Front and rear light wiring"
+    },
+    "expectation": "The charging components will connect to the lighting wires.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The warning lamp had to join the dynamo and control box before the lighting bundle; the lamp's purpose is still unclear.",
+    "reaction": "The required order surprised me again.",
+    "step": 8,
+    "reason": "The dynamo assembly and front and rear light wiring are the remaining electrical assemblies to connect.",
+    "choice": {
+      "combine": "Dynamo with warning lamp",
+      "with": "Front and rear light wiring"
+    },
+    "expectation": "The charging circuit will connect to the lighting bundle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed circuit explains why the warning lamp fades: when the dynamo catches up, the voltages on its two sides become nearly equal. All chapter goals are complete.",
+    "reaction": "The lamp finally has a clear purpose, though I still cannot explain how the dynamo generates electricity.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the final circuit was most worthwhile: it made the warning lamp's behavior predictable as the dynamo speeds up.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The two unsuccessful attempts to connect assemblies were repetitive because the required ordering was not apparent from their pictures.",
+        "steps": [
+          4,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the warning lamp had to join the dynamo assembly before the lighting bundle; its eventual explanation was more informative than its label.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Connecting the rear lamp before the headlight felt like an arbitrary ordering requirement; the branching wires alone did not explain it.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "I would continue out of curiosity about how other mechanisms work, but I would hope for a clearer explanation of how the dynamo generates electricity and why some connections require a particular order.",
+        "steps": [
+          2,
+          4,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

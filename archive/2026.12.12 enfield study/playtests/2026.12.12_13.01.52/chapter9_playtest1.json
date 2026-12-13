@@ -1,0 +1,120 @@
+[
+  {
+    "step": 1,
+    "reason": "The casing has parallel seats for two shafts. I will start with the main one.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The mainshaft should sit in one row.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sliding gear goes on while the shaft is loose.",
+    "reaction": "I missed that order. The groove now looks useful.",
+    "step": 2,
+    "reason": "The fork fingers look like they could grip the groove and move the gear.",
+    "choice": {
+      "combine": "Selector fork",
+      "with": "Mainshaft"
+    },
+    "expectation": "The fork should straddle the gear in its groove.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork fits. I will try seating the shaft again.",
+    "reaction": "Satisfying to predict the fit from the shapes.",
+    "step": 3,
+    "reason": "The gear and fork are on now and the casing should hold the shafts parallel.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "One row of seats should still be empty.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The second shaft belongs below the first.",
+    "reaction": "That matches the arrangement I pictured.",
+    "step": 4,
+    "reason": "The gearbox names the missing part.",
+    "choice": {
+      "combine": "Layshaft cluster",
+      "with": "Gearbox without layshaft"
+    },
+    "expectation": "The teeth on the two rows should mesh and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Different diameters suggest different turning speeds. I need a way to select one.",
+    "reaction": "I wonder how only one pair drives at a time.",
+    "step": 5,
+    "reason": "The gear pedal sounds like the control for changing between speeds.",
+    "choice": {
+      "combine": "Gear pedal",
+      "with": "Gearbox"
+    },
+    "expectation": "Pressing the pedal should move the fork and slide the gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the pedal sits but still cannot trace it to the fork.",
+    "reaction": "I wanted to see something move inside.",
+    "step": 6,
+    "reason": "The only remaining part has the heel pad mentioned in the opening.",
+    "choice": {
+      "combine": "Neutral finder",
+      "with": "Gearbox"
+    },
+    "expectation": "The heel lever should let the rider go straight to neutral and finish the gearbox.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the heel pedal behind the change lever. I still cannot explain how it finds neutral from fourth.",
+    "reaction": "The ending left the opening claim unexplained.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "I guessed the gold fingers would fit the groove. Seeing them there gave me a picture of how the fork could slide the gear.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both pedal descriptions stopped at where they stick out. I wanted to follow a pedal press inside the case.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I expected to fit the shaft first. The automatic correction showed me the gear goes on while the shaft is loose.",
+        "steps": [
+          1,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The parts had clear places. What felt arbitrary was earning four speeds by adding the neutral finder. I still cannot tell which pinions carry the drive at each speed or what makes the lower shaft a layshaft.",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. The different gear diameters made me curious about how a chosen speed reaches the back wheel.",
+        "steps": [
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Bullet · First assembly</title>
+<style>
+  body { margin: 0; background: #211a17; display: grid; place-items: center; min-height: 100svh; }
+  button {
+    display: block;
+    position: relative;
+    width: min(100vw, 46.2svh);
+    aspect-ratio: 390 / 844;
+    border: 0;
+    padding: 0;
+    background: url(../../../../contrib/mechanic-enfield/assets/jali.webp) center / cover;
+    cursor: pointer;
+  }
+  img { position: absolute; translate: -50% -50%; }
+  button[aria-pressed="false"] span, button[aria-pressed="true"] > img { display: none; }
+</style>
+<button aria-label="Show loose parts" aria-pressed="false"
+        onclick="this.ariaPressed = this.ariaPressed === 'true' ? 'false' : 'true'">
+  <img src="../../../../contrib/mechanic-enfield/assets/items/crank-animated.webp" alt="Turning crank and piston" style="left:50%;top:50%;width:84%">
+  <span>
+    <img src="../../../../contrib/mechanic-enfield/assets/items/piston.webp" alt="Piston" style="left:23%;top:23%">
+    <img src="../../../../contrib/mechanic-enfield/assets/items/rings.webp" alt="Split ring" style="left:57%;top:23%">
+    <img src="../../../../contrib/mechanic-enfield/assets/items/bush.webp" alt="Floating bush" style="left:22%;top:44%">
+    <img src="../../../../contrib/mechanic-enfield/assets/items/rod.webp" alt="Connecting rod" style="left:66%;top:47%">
+    <img src="../../../../contrib/mechanic-enfield/assets/items/fly.webp" alt="Flywheel" style="left:33%;top:75%">
+    <img src="../../../../contrib/mechanic-enfield/assets/items/pin.webp" alt="Crankpin" style="left:78%;top:72%">
+    <img src="../../../../contrib/mechanic-enfield/assets/items/wrist.webp" alt="Rod pivot pin" style="left:79%;top:85%">
+  </span>
+</button>
+<script>
+  for (const item of document.querySelectorAll('span img')) {
+    item.decode().then(() => item.style.width = item.naturalWidth / (4 * 390) * 100 + '%')
+  }
+</script>
+</html>

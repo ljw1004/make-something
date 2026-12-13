@@ -1,0 +1,144 @@
+[
+  {
+    "step": 1,
+    "reason": "Start with the engine-speed dial to address the first goal and see how it gets its reading.",
+    "choice": 1,
+    "expectation": "The pickup will connect to the dial, presumably letting spark pulses indicate engine speed; I don't yet know how the circuit converts them.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Fitting the road-speed dial also meets a goal, but I want to understand the engine-speed reading first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pickup makes an engine-speed dial, though the picture doesn't explain how the pulses move its needle. I can now fit the road-speed dial.",
+    "reaction": "The connection is clear, but I'm curious how the reading works.",
+    "step": 2,
+    "reason": "Fit the road-speed dial to the dashboard to complete the other initial goal.",
+    "choice": 1,
+    "expectation": "The speed dial will sit in a dashboard opening, with its cable behind the panel.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The float and arm look like the start of the fuel gauge, but the dashboard goal is already explicit."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The road-speed dial is installed with its cable behind the panel; I can add the engine-speed dial next.",
+    "reaction": "The fitting was straightforward and matched my expectation.",
+    "step": 3,
+    "reason": "Put the rev counter beside the speedometer to bring the instruments together.",
+    "choice": 1,
+    "expectation": "The engine-speed dial will fill another large dashboard opening, though its connection to the engine may still need explaining.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The float and arm should start the fuel-level mechanism, but I prefer to install the completed dial first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The RPM dial is beside the MPH dial, leaving smaller openings for the other instruments.",
+    "reaction": "That placement was straightforward.",
+    "step": 4,
+    "reason": "Fit the completed oil and water gauge into the dashboard.",
+    "choice": 1,
+    "expectation": "The combined gauge will fill a smaller opening, with its oil line and sensor tube behind the panel.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The float and arm start the fuel gauge, but the oil and water gauge is ready to fit."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil and water gauge is installed, leaving one small opening for another instrument.",
+    "reaction": "The placement was predictable.",
+    "step": 5,
+    "reason": "The float and arm are the only offered combination and appear to start the fuel-level mechanism.",
+    "choice": 1,
+    "expectation": "The float will attach to the arm and move it as the fuel level changes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float is attached to a pivoting arm, ready to connect to the sender track.",
+    "reaction": "The physical attachment is clear, though I don't yet know how it produces a gauge reading.",
+    "step": 6,
+    "reason": "Connect the float arm to the sender track; it's the only offered combination and should advance the fuel gauge.",
+    "choice": 1,
+    "expectation": "The arm will move the contact along the wound track as the float rises or falls, though how that moves the dial is still unclear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float arm and contact now form a tank-level sensor, though the picture doesn't show how its movement changes the reading.",
+    "reaction": "The connection is visible, but the electrical link remains unclear.",
+    "step": 7,
+    "reason": "Connect the sensor to the fuel dial; it's the only offered combination and should complete the fuel-level instrument.",
+    "choice": 1,
+    "expectation": "The dial will be linked to the sensor and indicate fuel level, though I don't yet know how the winding affects its needle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rising float makes the connected needle move away from E, although the electrical mechanism remains unexplained.",
+    "reaction": "The cause and effect is clear, but I’m still curious how the signal moves the needle.",
+    "step": 8,
+    "reason": "Fit the fuel dial into the remaining dashboard opening; it is the only offered combination.",
+    "choice": 1,
+    "expectation": "The fuel dial will fill the remaining opening, bringing the four instruments together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dashboard is complete. The final explanation distinguishes engine speed from road speed: the rev counter can rise while the car is stationary, but the speed needle stays at zero.",
+    "reaction": "That contrast made the two large dials easier to understand.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Completing the dashboard was most worthwhile because the final comparison makes it clear why engine speed and road speed can differ.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Installing the already-complete dials was straightforward but repetitive; it added little explanation beyond their placement.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "surprise": {
+        "text": "The fuel dial moved away from E when the float rose, making the level-to-reading relationship visible, although the electrical mechanism remained unclear.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "Nothing felt purposeless, but I relied on the label 'sender track' and the compatible option to connect it to the float; the electrical role of the winding was not explained.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. The final comparison and the float mechanism made me curious about how other familiar controls work, though I would want clearer explanations of the electrical parts.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

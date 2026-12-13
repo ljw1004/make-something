@@ -1,0 +1,147 @@
+[
+  {
+    "step": 1,
+    "reason": "The stout coils appear sized to fit the windows around the clutch disc hub, a plausible first step toward building the gripping disc.",
+    "choice": {
+      "combine": "Clutch cushion springs",
+      "with": "Clutch disc hub"
+    },
+    "expectation": "The springs will fit into the hub's windows.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The springs fit into the hub windows, leaving the sprung hub ready to join the friction disc.",
+    "reaction": "The fit matches the picture I expected.",
+    "step": 2,
+    "reason": "The sprung hub and friction disc appear to be the remaining parts of the gripping disc.",
+    "choice": {
+      "combine": "Clutch hub with springs",
+      "with": "Clutch friction disc"
+    },
+    "expectation": "The hub will fit into the centre of the friction disc.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The friction disc surrounds the sprung hub, and the parts can twist slightly against the coils. The gripping-disc goal is complete.",
+    "reaction": "The slight twist makes the springs' placement more meaningful, though their purpose isn't yet explained.",
+    "step": 3,
+    "reason": "The diaphragm spring and pressure plate seem like the natural parts to join for pressing the clutch faces together.",
+    "choice": {
+      "combine": "Clutch diaphragm spring",
+      "with": "Clutch pressure plate"
+    },
+    "expectation": "The spring will fit against the pressure plate.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring's broad rim rests behind the pressure plate, with its fingers accessible through the centre.",
+    "reaction": "The arrangement suggests how the spring might press the plate, though I don't yet know how it releases.",
+    "step": 4,
+    "reason": "The cover appears suited to enclosing the spring and pressure plate and completing the pressing assembly.",
+    "choice": {
+      "combine": "Clutch cover",
+      "with": "Spring behind pressure plate"
+    },
+    "expectation": "The cover will hold the spring and pressure plate together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cover holds the spring and pressure plate together, completing the pressing assembly while leaving the spring fingers accessible.",
+    "reaction": "The accessible fingers suggest where the release mechanism may act.",
+    "step": 5,
+    "reason": "The release bearing looks suited to pressing the spring fingers through the assembly's centre opening.",
+    "choice": {
+      "combine": "Release fork and bearing",
+      "with": "Clutch pressure assembly"
+    },
+    "expectation": "The bearing will fit against the exposed spring fingers so the fork can operate them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork could not yet join the pressure assembly; it instead connects to the pedal and cylinders, which use fluid to tip it.",
+    "reaction": "I was surprised by the required order, but the cutaway makes the pedal-to-fork connection clear.",
+    "step": 6,
+    "reason": "The clutch disc is meant to grip the flywheel, so fitting it to the engine is a plausible next step.",
+    "choice": {
+      "combine": "Complete clutch disc",
+      "with": "Engine turning on the starter"
+    },
+    "expectation": "The disc will fit against the flywheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The clutch disc now lies against the flywheel, ready for the pressure assembly to hold it there.",
+    "reaction": "The flat contact makes the gripping surfaces easy to picture.",
+    "step": 7,
+    "reason": "The pressure assembly should fit over the disc and press it against the flywheel.",
+    "choice": {
+      "combine": "Clutch pressure assembly",
+      "with": "Clutch disc against flywheel"
+    },
+    "expectation": "The assembly will hold the disc against the flywheel, leaving its spring fingers accessible to the release bearing.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pressure assembly clamps the lined disc between two faces, so they turn together. The pedal-operated fork still needs to release it.",
+    "reaction": "The side section makes the gripping arrangement clear.",
+    "step": 8,
+    "reason": "The pedal-operated release fork should now act on the installed clutch's spring fingers.",
+    "choice": {
+      "combine": "Pedal-operated release fork",
+      "with": "Clamped clutch disc"
+    },
+    "expectation": "Pressing the pedal will move the fork and release the disc from its grip.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork pushes the spring's centre, letting its outer edge release the plate. I can now explain how pressing the pedal allows the engine to turn while the gearbox stands still.",
+    "reaction": "The opening gap makes the release mechanism satisfying and clear.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the pedal-operated fork completed the chain from foot movement to releasing the clutch. The spring's opposite movements at its centre and edge explain how the disc lets go.",
+        "steps": [
+          5,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Joining the cover to the spring and plate was straightforward assembly; it added less understanding than seeing the clutch clamp and release.",
+        "steps": [
+          4,
+          7,
+          8
+        ]
+      },
+      "surprise": {
+        "text": "I expected the release fork to attach directly to the pressure assembly, but it first combined with the pedal and cylinders. The cutaway showed how fluid transmits pedal movement to the fork.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The required order for attaching the release fork initially felt unexplained: the exposed spring fingers made a direct connection seem plausible. The automatic combination clarified the pedal connection, though not why the first pairing had to wait.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. The cutaways made the clutch's grip and release understandable, and I would be curious to see how it connects to the gearbox. The cushion springs' precise purpose remains unclear despite the shown twisting.",
+        "steps": [
+          2,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

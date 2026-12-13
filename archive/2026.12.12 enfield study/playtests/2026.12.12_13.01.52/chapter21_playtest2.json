@@ -1,0 +1,164 @@
+[
+  {
+    "step": 1,
+    "reason": "The open unit still shows the primary chain and the goal names the covers.",
+    "choice": {
+      "combine": "Primary and rocker covers",
+      "with": "Open power unit"
+    },
+    "expectation": "The long cover should hide the chain and the caps should cover the rocker arms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I need the gearbox and rear wheel on the same frame now.",
+    "reaction": "The two cap positions matched my picture of the head.",
+    "step": 2,
+    "reason": "The power unit includes the gearbox and the chassis has the wheel.",
+    "choice": {
+      "combine": "Power unit",
+      "with": "Chassis ready for the engine"
+    },
+    "expectation": "The engine should fill the gap and put the gearbox near the rear wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The chassis name confirms the chain goes on next.",
+    "reaction": "I recognise the fins but can only guess that single means one cylinder.",
+    "step": 3,
+    "reason": "The chain should span the gearbox and the teeth on the rear hub.",
+    "choice": {
+      "combine": "Rear chain",
+      "with": "Chassis without rear chain"
+    },
+    "expectation": "Turning the gearbox output should now turn the back wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can trace the second chain from the small gearbox wheel to the rear sprocket.",
+    "reaction": "Satisfying to finally reach the back wheel. I still cannot trace the drive through the gearbox.",
+    "step": 4,
+    "reason": "The goal names the exhaust and the engine is mounted now.",
+    "choice": {
+      "combine": "Exhaust and silencer",
+      "with": "Chassis"
+    },
+    "expectation": "The pipe should run from the cylinder head back along the frame.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Something else must go on before the exhaust.",
+    "reaction": "Confusing to get an explicit goal I cannot act on.",
+    "step": 5,
+    "reason": "The remaining parts could all mount on the bike. I need to see which fits now.",
+    "choice": {
+      "inspect": "Chassis"
+    },
+    "expectation": "I expect the carburettor or electrical parts to be available.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Carburettor",
+          "with": "Chassis"
+        },
+        "reason": "The inlet side of the engine seems accessible too."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The battery went on automatically. That suggests trying ignition.",
+    "reaction": "I cannot see why the battery had to precede the exhaust.",
+    "step": 6,
+    "reason": "The battery could supply the low voltage side of the coil.",
+    "choice": {
+      "combine": "Ignition system",
+      "with": "Chassis"
+    },
+    "expectation": "The plug should fit in the head and the coil should get power.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Chassis"
+        },
+        "reason": "The order has been hard to predict."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lead reaches the plug but the battery connection is still a guess.",
+    "reaction": "The new chassis name clears up the order.",
+    "step": 7,
+    "reason": "The name calls for the carburettor and the empty space suggests where.",
+    "choice": {
+      "combine": "Carburettor",
+      "with": "Chassis without carburettor"
+    },
+    "expectation": "The carburettor should sit behind the cylinder to feed the inlet.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now know the exhaust starts at the front of the head.",
+    "reaction": "The bowl behind and pipe in front help me picture the two sides.",
+    "step": 8,
+    "reason": "Only the exhaust remains and the chassis now names it.",
+    "choice": {
+      "combine": "Exhaust and silencer",
+      "with": "Chassis without exhaust"
+    },
+    "expectation": "The pipe should curve down from the front and run back to the silencer.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pipe route is clear and all goals are complete.",
+    "reaction": "Satisfying to picture the full length of the bike.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Mounting the engine and joining the small gearbox wheel to the rear sprocket let me trace the second chain. I still cannot explain how the clutch turns that small wheel through the gears.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The exhaust goal led straight to a dead end. Inspection installed a battery without explaining the obstacle.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I had expected the exhaust to start nearer the rear. The bowl behind the cylinder and pipe sweeping back from the front made the layout click.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "I could guess a battery feeds ignition, though I only saw the plug lead. I saw no reason either part or the carburettor had to precede the exhaust.",
+        "steps": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes. With the rear chain on I want to see the wheel respond when the rider uses the clutch. I am still guessing that finned single means a one-cylinder engine.",
+        "steps": [
+          2,
+          3
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

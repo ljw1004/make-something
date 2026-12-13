@@ -1,0 +1,108 @@
+[
+  {
+    "step": 1,
+    "reason": "The hollow inner sleeve should fit directly around the iron.",
+    "choice": {
+      "combine": "Fine inner winding",
+      "with": "Iron core"
+    },
+    "expectation": "The core should be wrapped in fine copper turns.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fine wire sits around the middle, leaving room outside for the second layer.",
+    "reaction": "Satisfying fit. I wonder why the wire thickness differs.",
+    "step": 2,
+    "reason": "The second sleeve is labelled outer so it goes over the fine wire.",
+    "choice": {
+      "combine": "Thick outer winding",
+      "with": "Coil core"
+    },
+    "expectation": "This should finish the ignition coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The coil is complete. I now need to wire in the breaker.",
+    "reaction": "The layers look as expected but I still cannot tell which winding supplies the high voltage.",
+    "step": 3,
+    "reason": "The new goal names this pair. The hinged arm looks like a switch.",
+    "choice": {
+      "combine": "Contact breaker",
+      "with": "Ignition coil"
+    },
+    "expectation": "The cam should open the contacts to interrupt current in the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The red wire confirms the connection. I still need a path to the plug.",
+    "reaction": "I was hoping to see the switch move.",
+    "step": 4,
+    "reason": "The rubber cap looks made to slip over the plug.",
+    "choice": {
+      "combine": "Plug lead",
+      "with": "Spark plug"
+    },
+    "expectation": "The plug should have a cable ready to connect to the coil.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cap grips the top of the plug so the other end should go to the coil.",
+    "reaction": "The black elbow on the white plug was easy to picture.",
+    "step": 5,
+    "reason": "These are the last two pieces and the cable should carry the high voltage to the plug.",
+    "choice": {
+      "combine": "Spark plug and lead",
+      "with": "Ignition coil"
+    },
+    "expectation": "A spark should jump the gap when the contacts open.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The demonstration confirmed the spark comes as the switch opens.",
+    "reaction": "Satisfying to see the timing I guessed, though I still wonder how cutting current makes a spark.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the contacts open and the spark jump together gave me a reason for the hinged arm I had wired in.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The red wire just showed me the connection the goal already named. I wanted to see how the bump on the cam moves the arm.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I guessed the timing correctly, but it still feels odd that opening a circuit makes electricity jump a gap elsewhere.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The parts all had clear places. I can explain a contact breaker as a switch now, but I cannot explain why the coil needs thick and fine windings, which connects to the plug, or how it produces thousands of volts.",
+        "steps": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what turns the little cam so the spark comes on the right rise of the piston.",
+        "steps": [
+          3,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

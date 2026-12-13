@@ -1,0 +1,995 @@
+# Whole-car hierarchy
+
+**865 entries · 110 component groups · 13 areas**
+
+Sizes are estimated spans in cm for staging, including runs along the car. The reason on a small group applies to the working fit. Untagged members of that group remain undecided separately. Routine fasteners and attached detail drop out in [the first cut](parts2.md). [Selection](culling-review.md) · [Sources and dimensions](technical-accuracy.md)
+
+- **Type A saloon** [important:finish] [important:identity] [important:mechanical] [important:physics] [important:structural] ≈380 cm *The platform carries the front drive and the coupled side springs below a detachable four-seat shell.*
+  - **Flat twin** [important:mechanical] [important:physics] [important:structural] ≈75 cm *The rods share a built-up shaft. The case traps the shafts while two separate barrels guide the pistons.*
+    - **Split case** [important:structural] ≈39 cm or more *Opposing castings locate both shaft axes and form the oil reservoir.*
+      - left case half ≈39 cm [important:structural]
+      - right half ≈39 cm
+      - locating sleeve ≈2 cm
+      - through bolt [unimportant:fastener]
+      - case nut [unimportant:fastener]
+      - case washer [unimportant:fastener]
+      - drain plug [unimportant:detail]
+      - plug gasket [unimportant:detail]
+    - **Crank assembly** [important:mechanical] ≈16 cm or more *The two closed big ends belong on the throws before the crank is pressed together.*
+      - front web ≈11 cm [important:mechanical]
+      - crankpin ≈5 cm
+      - centre web ≈13 cm
+      - rear web ≈11 cm
+      - connecting rod ≈16 cm
+      - small end bush ≈2.5 cm
+      - oil slinger ≈8 cm
+    - **Main journals** [important:structural] ≈8 cm or more *The bearing metal supports rotation while pegs keep the oil holes registered.*
+      - front bush ≈6 cm [important:structural]
+      - rear bush ≈6 cm
+      - locating peg ≈1 cm
+      - rear oil deflector ≈8 cm
+      - retaining screw [unimportant:detail]
+    - **Piston** [important:physics] ≈6.2 cm or more *The split rings push out against the bore while a cross pin takes the load into the rod.*
+      - piston ≈6.2 cm [important:physics]
+      - sealing ring ≈6.2 cm
+      - scraper ring ≈6.2 cm
+      - piston pin ≈5.3 cm
+      - pin clip ≈2.3 cm
+    - **Barrel** [important:physics] ≈22 cm or more *A removable cylinder carries its own heat shedding surface. The long studs hold its ends in compression.*
+      - finned barrel ≈13 cm [important:physics]
+      - head shim ≈8 cm
+      - upper stud ≈22 cm
+      - lower stud ≈18 cm
+      - stud nut [unimportant:fastener]
+      - flat washer [unimportant:fastener]
+    - **Head casting** [important:physics] ≈20 cm or more *The ports turn the gas stream toward two different seats.*
+      - left head ≈20 cm [important:physics]
+      - right head ≈20 cm
+      - inlet seat ≈3 cm
+      - exhaust seat ≈3 cm
+      - inlet guide ≈5 cm
+      - exhaust guide ≈5 cm
+      - core plug [unimportant:detail]
+    - **Valve return** [important:mechanical] ≈10 cm or more *The spring bears on a collar locked to the stem so it pulls the valve back onto its seat.*
+      - inlet valve ≈10 cm [important:mechanical]
+      - exhaust valve ≈10 cm
+      - spring ≈5 cm
+      - seat washer ≈3 cm
+      - retainer ≈3 cm
+      - split collet ≈1 cm
+    - **Rocker gear** [important:mechanical] ≈7 cm or more *An offset pivot changes an outward push into inward valve lift.*
+      - rocker ≈7 cm [important:mechanical]
+      - rocker pin ≈6 cm
+      - support ≈4 cm
+      - adjuster ≈2 cm
+      - lateral spring ≈2 cm
+      - locknut [unimportant:fastener]
+      - thrust washer [unimportant:detail]
+    - **Cam drive** [important:mechanical] ≈27 cm or more *The small crank gear drives the larger timing wheel below it. A lobe raises each follower in sequence.*
+      - crank gear ≈6 cm [important:mechanical]
+      - camshaft ≈27 cm
+      - cam wheel ≈12 cm
+      - cam bush ≈5 cm
+      - follower ≈4 cm
+      - pushrod ≈22 cm
+      - key [unimportant:detail]
+      - thrust plate [unimportant:detail]
+      - screw [unimportant:fastener]
+    - **Oil return** [important:structural] ≈17 cm or more *The envelopes enclose the moving rods and carry oil back to the case.*
+      - rod envelope ≈17 cm [important:structural]
+      - rubber seal ≈3 cm
+      - spring cup ≈3 cm
+      - cup spring ≈3 cm
+      - rocker cover ≈17 cm
+      - cover gasket ≈16 cm
+      - cover nut [unimportant:fastener]
+      - washer [unimportant:fastener]
+  - **Oil and air** [important:mechanical] [important:physics] ≈77 cm *Air takes heat directly from the barrels and indirectly from the circulating oil.*
+    - **Pressure pump** [important:physics] ≈15 cm or more *Off-centre internal gearing changes the spaces that carry oil across the housing.*
+      - strainer ≈10 cm [important:physics]
+      - inlet pipe ≈15 cm
+      - pump body ≈9 cm
+      - pinion 13 teeth ≈4 cm
+      - internal wheel 16 teeth ≈5 cm
+      - pump cover ≈9 cm
+      - cover screw [unimportant:fastener]
+      - cover seal [unimportant:detail]
+    - **Bypass** [important:physics] ≈2 cm or more *A spring holds a ball against its seat until the oil can push it back.*
+      - ball ≈0.85 cm [important:physics]
+      - spring ≈2 cm
+      - spring washer ≈1 cm
+      - threaded plug ≈2 cm
+    - **Cooling loop** [important:physics] ≈18 cm or more *Thin passages expose hot oil to air before it returns to the engine.*
+      - oil cooler ≈18 cm [important:physics]
+      - inlet union ≈3 cm
+      - outlet union ≈3 cm
+      - cooler tube ≈15 cm
+      - fin ≈9 cm
+      - cooler bolt [unimportant:fastener]
+      - union seal [unimportant:detail]
+    - **Head feeds** [important:mechanical] ≈36 cm or more *Hollow screws admit oil to the upper gear while clamping the pipe ends.*
+      - left feed ≈36 cm [important:mechanical]
+      - right feed ≈36 cm
+      - eye union ≈2 cm
+      - hollow screw ≈3 cm
+      - copper washer [unimportant:detail]
+      - pipe clip [unimportant:fastener]
+    - **Breather** [important:physics] ≈33.5 cm or more *The filler neck also provides a route out for gases that slip past the pistons.*
+      - filler body ≈20 cm [important:physics]
+      - oil cap ≈5 cm
+      - vent pipe ≈15 cm
+      - dipstick ≈33.5 cm
+      - guide tube ≈6 cm
+      - base joint [unimportant:detail]
+      - nut [unimportant:fastener]
+    - **Forced draught** [important:physics] ≈60 cm or more *A fan on the crank feeds both sides of a divided sheet metal jacket.*
+      - eight blade fan ≈27 cm [important:physics]
+      - fan hub ≈6 cm
+      - air collector ≈60 cm
+      - left duct ≈29 cm
+      - right duct ≈29 cm
+      - inlet mesh ≈29 cm
+      - hub bolt [unimportant:fastener]
+      - bracket screw [unimportant:fastener]
+      - spring washer [unimportant:fastener]
+      - duct tab [unimportant:detail]
+  - **Fuel and gases** [important:mechanical] [important:physics] [important:structural] ≈340 cm *The tank is behind the occupants. The pump draws fuel forward to a single carburettor above the engine.*
+    - **Tank** [important:structural] ≈99.5 cm or more *The filler joins the tank through a flexible sleeve. A stick samples the depth through that opening.*
+      - fuel tank ≈40 cm [important:structural]
+      - filler pipe ≈44 cm
+      - sleeve ≈10 cm
+      - cap ≈7 cm
+      - graduated saloon dipstick ≈99.5 cm
+      - body grommet ≈9 cm
+      - hose clip [unimportant:fastener]
+      - mounting bolt [unimportant:fastener]
+      - washer [unimportant:fastener]
+    - **Supply line** [important:physics] ≈240 cm or more *The dip tube draws through a filter so particles cannot reach the pump valves.*
+      - pickup tube ≈22 cm [important:physics]
+      - filter block ≈6 cm
+      - gauze ≈5 cm
+      - supply pipe ≈240 cm
+      - rear hose ≈25 cm
+      - front hose ≈20 cm
+      - flange joint [unimportant:detail]
+      - pickup screw [unimportant:fastener]
+      - fibre washer [unimportant:fastener]
+      - pipe clip [unimportant:fastener]
+    - **Guiot pump** [important:physics] ≈30 cm or more *A cam pushes the operating rod. Two check valves rectify the pulsing movement of the diaphragm.*
+      - pump body ≈9 cm [important:physics]
+      - diaphragm ≈6 cm
+      - return spring ≈4 cm
+      - lever ≈5 cm
+      - inlet valve ≈2 cm
+      - outlet valve ≈2 cm
+      - top ≈7 cm
+      - operating rod ≈14.4 cm
+      - spacer ≈6 cm
+      - delivery hose ≈30 cm
+      - foot gasket [unimportant:detail]
+      - nut [unimportant:fastener]
+      - cover screw [unimportant:fastener]
+    - **Solex float chamber** [important:physics] ≈7 cm or more *The float closes the petrol inlet when the level rises.*
+      - bowl ≈7 cm [important:physics]
+      - lid ≈7 cm
+      - float ≈4 cm
+      - needle ≈2 cm
+      - inlet seat ≈2 cm
+      - banjo ≈3 cm
+      - strainer [unimportant:detail]
+      - lid joint [unimportant:detail]
+      - union bolt [unimportant:fastener]
+    - **Metering** [important:physics] ≈12 cm or more *Air speeds up at the waist. The lower pressure draws fuel from the bowl through a calibrated hole.*
+      - carburettor body ≈12 cm [important:physics]
+      - choke tube ≈4 cm
+      - main jet ≈2 cm
+      - jet carrier ≈4 cm
+      - discharge nozzle ≈3 cm
+      - air correction jet ≈2 cm
+      - idle jet ≈2 cm
+      - mixture screw ≈3 cm
+      - screw spring [unimportant:detail]
+    - **Throttle** [important:mechanical] ≈38 cm or more *The pedal turns the round plate on its spindle to admit more mixture.*
+      - butterfly ≈2.2 cm [important:mechanical]
+      - spindle ≈6 cm
+      - throttle lever ≈5 cm
+      - stop screw ≈2 cm
+      - link rod ≈38 cm
+      - ball socket ≈3 cm
+      - return spring ≈9 cm
+      - accelerator pedal ≈21 cm
+      - pedal pivot ≈7 cm
+      - plate screw [unimportant:fastener]
+      - split pin [unimportant:fastener]
+    - **Cold start** [important:mechanical] ≈87 cm or more *A separate cable controls enrichment during starting.*
+      - starter disc ≈4 cm [important:mechanical]
+      - starter housing ≈6 cm
+      - starter lever ≈5 cm
+      - control wire ≈87 cm
+      - sheath ≈78 cm
+      - dash pull ≈5 cm
+      - clamp [unimportant:fastener]
+    - **Intake** [important:physics] ≈28 cm or more *An element screens dirt and the warm air connection draws from the manifold region.*
+      - air cleaner shell ≈21 cm [important:physics]
+      - filter element ≈17 cm
+      - lid ≈19 cm
+      - elbow ≈12 cm
+      - warm air pipe ≈28 cm
+      - seal [unimportant:detail]
+      - lid nut [unimportant:fastener]
+      - clip [unimportant:fastener]
+    - **Manifold** [important:physics] ≈60 cm or more *The shared casting keeps the inlet and exhaust paths separate while heat crosses the partition.*
+      - inlet branches ≈58 cm [important:physics]
+      - exhaust branches ≈60 cm
+      - insulator ≈7 cm
+      - carburettor shield ≈14 cm
+      - inlet gasket [unimportant:detail]
+      - exhaust gasket [unimportant:detail]
+      - base gasket [unimportant:detail]
+      - stud [unimportant:fastener]
+      - nut [unimportant:fastener]
+    - **Silencer** [important:physics] ≈130 cm or more *A larger chamber interrupts the pressure pulses on their way to the outlet.*
+      - downpipe ≈54 cm [important:physics]
+      - expansion chamber ≈32 cm
+      - silencer shell ≈62 cm
+      - baffle ≈11 cm
+      - outlet pipe ≈130 cm
+      - coupling ≈7 cm
+      - suspension strap ≈14 cm
+      - joint [unimportant:detail]
+      - clamp [unimportant:fastener]
+      - bolt [unimportant:fastener]
+  - **Spark and electrical supply** [important:mechanical] [important:physics] ≈150 cm *The battery can turn the engine before the crank begins driving its own electrical supply.*
+    - **Breaker** [important:mechanical] ≈20 cm or more *The cam lifts the rubbing block so the primary circuit opens sharply.*
+      - box ≈10 cm [important:mechanical]
+      - points cam ≈3 cm
+      - fixed point ≈3 cm
+      - moving arm ≈5 cm
+      - blade spring ≈5 cm
+      - insulator ≈2 cm
+      - condenser ≈5 cm
+      - lead ≈20 cm
+      - lid ≈10 cm
+      - terminal nut [unimportant:fastener]
+      - adjuster screw [unimportant:fastener]
+    - **Advance** [important:mechanical] ≈7 cm or more *Weights move outward with speed and shift when the contacts open.*
+      - weight ≈4 cm [important:mechanical]
+      - pivot ≈2 cm
+      - return spring ≈3 cm
+      - carrier ≈7 cm
+      - stop [unimportant:detail]
+      - clip [unimportant:fastener]
+    - **Six volt coil** [important:physics] ≈17 cm or more *A changing magnetic field couples two windings. The two ends of the secondary lead to different plugs.*
+      - iron core ≈12 cm [important:physics]
+      - primary ≈11 cm
+      - secondary ≈12 cm
+      - triangular metal case ≈17 cm
+      - end cap ≈6 cm
+      - HT socket ≈3 cm
+      - low tension post ≈2 cm
+      - bracket ≈8 cm
+      - strap bolt [unimportant:fastener]
+      - terminal nut [unimportant:fastener]
+    - **Plug circuit** [important:physics] ≈56 cm or more *Two gaps share a single high voltage circuit through the metal of the engine.*
+      - left lead ≈46 cm [important:physics]
+      - right lead ≈56 cm
+      - cap ≈5 cm
+      - ceramic ≈6 cm
+      - centre electrode ≈5 cm
+      - side electrode ≈1 cm
+      - threaded shell ≈3 cm
+      - seal [unimportant:detail]
+    - **Dynamo** [important:physics] ≈16 cm or more *A segmented collector and fixed brushes take current from the winding turning on the crank.*
+      - field frame ≈16 cm [important:physics]
+      - field coil ≈6 cm
+      - pole shoe ≈5 cm
+      - armature ≈12 cm
+      - copper winding ≈10 cm
+      - commutator ≈6 cm
+      - brush ≈3 cm
+      - brush holder ≈5 cm
+      - pressure spring ≈3 cm
+      - end plate ≈14 cm
+      - field screw [unimportant:fastener]
+      - terminal nut [unimportant:fastener]
+    - **Regulation** [important:physics] ≈53 cm or more *Contacts limit field current and isolate the battery when generation falls away.*
+      - cutout ≈5 cm [important:physics]
+      - regulator coil ≈4 cm
+      - armature ≈4 cm
+      - base ≈12 cm
+      - cover ≈12 cm
+      - field lead ≈53 cm
+      - terminal screw [unimportant:fastener]
+      - insulator [unimportant:detail]
+    - **Accumulator** [important:physics] ≈31 cm or more *Three cells in series supply six volts at the end posts.*
+      - case ≈25 cm [important:physics]
+      - positive plate ≈14 cm
+      - negative plate ≈14 cm
+      - separator ≈14 cm
+      - electrolyte ≈20 cm
+      - cell link ≈5 cm
+      - vent cap ≈3 cm
+      - post ≈3 cm
+      - tray ≈31 cm
+      - retaining bar ≈25 cm
+      - tie [unimportant:fastener]
+      - nut [unimportant:fastener]
+    - **Ducellier starter** [important:mechanical] ≈26 cm or more *Torque at a small pinion acts on the much larger ring on the flywheel.*
+      - field case ≈18 cm [important:mechanical]
+      - pole ≈6 cm
+      - field winding ≈8 cm
+      - armature ≈26 cm
+      - commutator ≈6 cm
+      - shaft bush ≈3 cm
+      - brush ≈3 cm
+      - brush spring ≈3 cm
+      - brush plate ≈10 cm
+      - nose ≈12 cm
+      - drive pinion ≈5 cm
+      - engagement lever ≈9 cm
+      - end band [unimportant:detail]
+      - through screw [unimportant:fastener]
+    - **Starter switch** [important:physics] ≈93 cm or more *Pulling a small cable closes heavy contacts beside the motor.*
+      - pull cable ≈68 cm [important:physics]
+      - knob ≈4 cm
+      - sheath ≈63 cm
+      - contact bridge ≈5 cm
+      - fixed terminal ≈4 cm
+      - spring ≈3 cm
+      - switch cover ≈7 cm
+      - positive cable ≈93 cm
+      - earth braid ≈48 cm
+      - lug bolt [unimportant:fastener]
+  - **Clutch and gearbox** [important:mechanical] [important:physics] [important:structural] ≈100 cm *Friction disconnects the engine while the driver chooses a new ratio.*
+    - **Flywheel** [important:physics] ≈27 cm or more *The rim stores energy between power strokes and carries the starter teeth.*
+      - flywheel ≈26 cm [important:physics]
+      - ring gear ≈27 cm
+      - pilot bush ≈2 cm
+      - flywheel bolt [unimportant:fastener]
+      - lock plate [unimportant:detail]
+    - **Driven plate** [important:physics] ≈16 cm or more *Linings take the squeeze while a splined hub passes torque to the gearbox.*
+      - plate ≈16 cm [important:physics]
+      - lining ≈16 cm
+      - splined hub ≈6 cm
+      - lining rivet [unimportant:fastener]
+      - hub rivet [unimportant:fastener]
+    - **Pressure unit** [important:mechanical] ≈19 cm or more *Springs trapped under the cover press the plate. Fingers lift it when the central ring moves in.*
+      - cover ≈19 cm [important:mechanical]
+      - pressure plate ≈18 cm
+      - coil spring ≈5 cm
+      - release finger ≈7 cm
+      - finger pin ≈3 cm
+      - finger spring ≈3 cm
+      - contact ring ≈8 cm
+      - spring seat [unimportant:detail]
+      - adjusting nut [unimportant:fastener]
+      - cover bolt [unimportant:fastener]
+    - **Release** [important:mechanical] ≈64 cm or more *A fork pushes a graphite ring against the moving fingers.*
+      - fork ≈16 cm [important:mechanical]
+      - graphite ring ≈8 cm
+      - carrier ≈9 cm
+      - fork pivot ≈9 cm
+      - return spring ≈8 cm
+      - clutch cable ≈64 cm
+      - clevis ≈5 cm
+      - clevis pin [unimportant:detail]
+      - split pin [unimportant:fastener]
+    - **Box** [important:structural] ≈38 cm or more *Bearing bores locate parallel axes. The removable lid carries the shift mechanism.*
+      - gear case ≈38 cm [important:structural]
+      - clutch bell ≈32 cm
+      - top cover ≈22 cm
+      - rear cover ≈16 cm
+      - dowel ≈3 cm
+      - joint [unimportant:detail]
+      - oil seal [unimportant:detail]
+      - filler plug [unimportant:detail]
+      - drain plug [unimportant:detail]
+      - cover stud [unimportant:fastener]
+      - nut [unimportant:fastener]
+    - **Primary drive** [important:mechanical] ≈27 cm or more *The clutch shaft introduces drive and the constantly meshed pair spins the intermediate train.*
+      - clutch shaft ≈27 cm [important:mechanical]
+      - input gear ≈8 cm
+      - intermediate train ≈26 cm
+      - front bearing ≈7 cm
+      - rear bearing ≈7 cm
+      - shim [unimportant:detail]
+      - bearing nut [unimportant:fastener]
+    - **Ratio selection** [important:mechanical] ≈9 cm or more *A sliding coupling can lock a normally free wheel to the shaft. A cone first brings the speeds closer.*
+      - second free gear ≈9 cm [important:mechanical]
+      - third gear ≈8 cm
+      - sliding gear ≈9 cm
+      - synchro cone ≈6 cm
+      - synchronising ring ≈6 cm
+      - splined hub ≈7 cm
+      - sleeve ≈8 cm
+      - retainer [unimportant:detail]
+      - thrust washer [unimportant:detail]
+    - **Reduction** [important:mechanical] ≈11 cm or more *The last reduction runs into the pinion shaft. A separate engagement gives the long top ratio.*
+      - reduction pinion ≈7 cm [important:mechanical]
+      - driven wheel ≈11 cm
+      - pinion shaft bearing ≈7 cm
+      - overdrive dog ≈8 cm
+      - spacer [unimportant:detail]
+      - bearing flange [unimportant:detail]
+      - retaining screw [unimportant:fastener]
+    - **Reverse** [important:mechanical] ≈7 cm or more *An extra wheel in the train changes the direction of rotation.*
+      - idler ≈7 cm [important:mechanical]
+      - idler bush ≈3 cm
+      - idler pin ≈6.9 cm
+      - pin screw [unimportant:fastener]
+    - **Selectors** [important:mechanical] ≈20 cm or more *Forks slide with their rails. Detents hold a selection and an interlock prevents two at once.*
+      - first reverse fork ≈9 cm [important:mechanical]
+      - second third fork ≈9 cm
+      - top fork ≈7 cm
+      - selector rail ≈20 cm
+      - detent ball ≈1 cm
+      - detent spring ≈2 cm
+      - interlock ≈3 cm
+      - fork screw [unimportant:fastener]
+      - plug [unimportant:fastener]
+    - **Dash change** [important:mechanical] ≈70 cm or more *Turning the handle chooses a gate and pushing or pulling transmits the stroke to the box.*
+      - handle ≈10 cm [important:mechanical]
+      - long rod ≈70 cm
+      - guide tube ≈32 cm
+      - lever ≈23 cm
+      - pivot ball ≈4 cm
+      - socket ≈5 cm
+      - rubber boot [unimportant:detail]
+      - clip [unimportant:fastener]
+  - **Final drive and shafts** [important:mechanical] [important:structural] ≈130 cm *The box delivers torque sideways through two short articulated drives.*
+    - **Bevel pair** [important:mechanical] ≈24 cm or more *An eight tooth pinion turns a thirty-one tooth crown on the carrier.*
+      - drive pinion ≈24 cm [important:mechanical]
+      - crown ≈19 cm
+      - carrier ≈16 cm
+      - carrier bearing ≈8 cm
+      - setting shim ≈7 cm
+      - crown bolt [unimportant:fastener]
+      - lock tab [unimportant:detail]
+    - **Differential** [important:mechanical] ≈9.4 cm or more *The carrier takes a pin round with it. The small gears can also spin on that pin, letting the outputs differ in speed.*
+      - side gear ≈8 cm [important:mechanical]
+      - planet ≈5 cm
+      - cross pin ≈9.4 cm
+      - thrust face ≈6 cm
+      - pin retainer [unimportant:detail]
+    - **Output** [important:structural] ≈18 cm or more *A bearing supports the drive flange at the side of the case and a seal holds oil back from the brake.*
+      - output yoke ≈18 cm [important:structural]
+      - bearing ≈5 cm
+      - carrier ≈9 cm
+      - oil deflector ≈7 cm
+      - shaft seal ≈5 cm
+      - ring nut [unimportant:fastener]
+      - paper joint [unimportant:detail]
+    - **Cardan joint** [important:mechanical] ≈10 cm or more *Each pair of opposite trunnions pivots in a different fork.*
+      - fork ≈10 cm [important:mechanical]
+      - cross ≈7 cm
+      - bearing cup ≈2.5 cm
+      - grease nipple ≈2 cm
+      - cup clip [unimportant:detail]
+      - dust seal [unimportant:detail]
+    - **Sliding drive** [important:mechanical] ≈37 cm or more *Splines transmit twist while the working length changes with suspension travel.*
+      - splined shaft ≈37 cm [important:mechanical]
+      - sliding yoke ≈16 cm
+      - outer yoke ≈12 cm
+      - stub shaft ≈18 cm
+      - gaiter ≈14 cm
+      - band [unimportant:fastener]
+      - hub nut [unimportant:fastener]
+      - split pin [unimportant:fastener]
+  - **Running gear** [important:mechanical] [important:structural] ≈310 cm *A front arm reaches forward from its pivot and a rear arm reaches back. Only the front wheel has to swivel.*
+    - **Front cross tube** [important:structural] ≈100 cm or more *A hollow beam carries the arm bearings outside and the steering rack within.*
+      - front tube ≈100 cm [important:structural]
+      - pedestal ≈12 cm
+      - pivot bearing ≈10 cm
+      - roller ≈2 cm
+      - inner race ≈7 cm
+      - outer race ≈10 cm
+      - bearing nut ≈7 cm
+      - seal ≈9 cm
+      - fixing bolt [unimportant:fastener]
+      - lock plate [unimportant:fastener]
+    - **Leading arm** [important:structural] ≈56 cm or more *The outboard end carries the steering pivot. The short ear takes spring pull.*
+      - front arm ≈56 cm [important:structural]
+      - arm eye ≈11 cm
+      - spring ear ≈9 cm
+      - pivot boss ≈12 cm
+      - stop pad ≈5 cm
+      - lubricator [unimportant:detail]
+    - **Steering swivel** [important:mechanical] ≈21 cm or more *The stub turns in bushes around an upright pin while a thrust face carries weight.*
+      - swivel ≈21 cm [important:mechanical]
+      - kingpin ≈16 cm
+      - top bush ≈4 cm
+      - lower bush ≈4 cm
+      - thrust washer ≈4 cm
+      - shim ≈4 cm
+      - steering arm ≈19 cm
+      - cap [unimportant:detail]
+      - arm bolt [unimportant:fastener]
+      - greaser [unimportant:detail]
+    - **Front hub** [important:mechanical] ≈15 cm or more *The drive stub passes through a bearing and locks to the wheel flange.*
+      - hub flange ≈15 cm [important:mechanical]
+      - wheel stud ≈4 cm
+      - ball bearing ≈8 cm
+      - retaining ring ≈9 cm
+      - inner seal ≈7 cm
+      - outer seal ≈8 cm
+      - dust shield [unimportant:detail]
+      - nut [unimportant:fastener]
+    - **Rear beam** [important:structural] ≈100 cm or more *This second fixed tube carries the pivots of the trailing arms.*
+      - rear tube ≈100 cm [important:structural]
+      - mounting block ≈13 cm
+      - pivot bearing ≈10 cm
+      - retaining nut ≈8 cm
+      - seal ≈9 cm
+      - through bolt [unimportant:fastener]
+      - washer [unimportant:fastener]
+    - **Trailing arm** [important:mechanical] ≈60 cm or more *A fixed spindle on the arm supports a rotating drum. The brake plate stays still.*
+      - rear arm ≈60 cm [important:mechanical]
+      - spindle ≈15 cm
+      - brake plate ≈21 cm
+      - spring ear ≈9 cm
+      - stop [unimportant:detail]
+      - greaser [unimportant:detail]
+    - **Rear hub** [important:mechanical] ≈21 cm or more *The wheel studs turn with the drum around the stationary spindle.*
+      - ribbed hub drum ≈21 cm [important:mechanical]
+      - wheel stud ≈4 cm
+      - bearing ≈8 cm
+      - felt seal ≈7 cm
+      - spacer ≈5 cm
+      - dust cap ≈7 cm
+      - retaining nut [unimportant:fastener]
+      - split pin [unimportant:fastener]
+    - **Steering input** [important:mechanical] ≈80 cm or more *The column turns a small toothed shaft across the rack.*
+      - steering wheel ≈42 cm [important:mechanical]
+      - column ≈80 cm
+      - column tube ≈27 cm
+      - upper bush ≈4 cm
+      - clamp ≈5 cm
+      - pinion ≈13 cm
+      - pinion bearing ≈4 cm
+      - felt ring [unimportant:detail]
+      - clamp bolt [unimportant:fastener]
+    - **Rack** [important:mechanical] ≈69 cm or more *A spring loaded guide holds the teeth together. The ball ends can swing as the bar slides.*
+      - rack bar ≈69 cm [important:mechanical]
+      - guide ≈6 cm
+      - pressure spring ≈5 cm
+      - ball pin ≈6 cm
+      - inner seat ≈4 cm
+      - outer seat ≈4 cm
+      - end spring ≈5 cm
+      - plug [unimportant:detail]
+      - sliding cover [unimportant:detail]
+      - locknut [unimportant:fastener]
+    - **Track rods** [important:mechanical] ≈52 cm or more *Each rigid rod has articulated ends so vertical wheel movement need not bend it.*
+      - tie rod ≈52 cm [important:mechanical]
+      - threaded sleeve ≈12 cm
+      - rod end ≈9 cm
+      - ball cup ≈3 cm
+      - joint spring ≈4 cm
+      - dust boot [unimportant:detail]
+      - clamp [unimportant:fastener]
+      - split pin [unimportant:fastener]
+  - **Ride and wheels** [important:mechanical] [important:physics] [important:structural] ≈270 cm *The spring units lie along the sides. Damping is divided between the arm pivots and the wheel ends.*
+    - **Spring pot** [important:physics] ≈44.5 cm or more *Two springs bear against opposite ends of one sliding cylinder.*
+      - pot shell ≈44.5 cm [important:physics]
+      - end piece ≈11 cm
+      - front coil ≈18.5 cm
+      - rear coil ≈17 cm
+      - compression cup ≈10 cm
+      - friction lining ≈10 cm
+    - **Pull linkage** [important:mechanical] ≈67.2 cm or more *Each rod pulls a cup toward the outer end of the pot. A rocking knife edge carries the pull at the arm.*
+      - front tie ≈62.1 cm [important:mechanical]
+      - rear tie ≈67.2 cm
+      - threaded eye ≈8.3 cm
+      - knife edge ≈4.1 cm
+      - retaining clip [unimportant:detail]
+    - **Interaction** [important:physics] ≈15 cm or more *The pot can yield on auxiliary springs. As the whole case shifts it changes compression at the other end.*
+      - front corrector ≈10.5 cm [important:physics]
+      - rear corrector ≈11 cm
+      - guide end ≈12 cm
+      - threaded adjuster ≈10 cm
+      - mounting bracket ≈15 cm
+      - locknut [unimportant:fastener]
+    - **Travel limits** [important:structural] ≈8 cm or more *A rubber block softens the last contact with the platform.*
+      - front stop ≈5 cm [important:structural]
+      - rear stop ≈6 cm
+      - stop support ≈8 cm
+      - setting plate [unimportant:detail]
+      - nut [unimportant:fastener]
+    - **Friction damper** [important:physics] ≈17 cm or more *Spring pressure on a lined surface resists relative rotation at the arm pivot.*
+      - backplate ≈16 cm [important:physics]
+      - friction disc ≈15 cm
+      - pressure disc ≈14 cm
+      - spring ≈7 cm
+      - cover ≈17 cm
+      - paper gasket [unimportant:detail]
+      - adjuster [unimportant:fastener]
+      - cover bolt [unimportant:fastener]
+    - **Inertia damper** [important:physics] ≈25 cm or more *A sprung mass in a vertical can moves relative to the hopping wheel end.*
+      - batteur body ≈25 cm [important:physics]
+      - weight ≈15 cm
+      - support spring ≈9 cm
+      - oil ≈14 cm
+      - end cap ≈8 cm
+      - mounting foot ≈11 cm
+      - fixing nut [unimportant:fastener]
+    - **Road wheel** [important:structural] ≈43 cm or more *The dished centre takes the load at three nuts and transfers it to the rim.*
+      - solid centre ≈39 cm [important:structural]
+      - rim ≈43 cm
+      - stud seat ≈3 cm
+      - wheel nut ≈3 cm
+    - **Pneumatic tyre** [important:physics] ≈65 cm or more *The beads locate the casing. A thin airtight tube carries the air inside.*
+      - tyre ≈65 cm [important:physics]
+      - bead wire ≈40 cm
+      - inner tube ≈58 cm
+      - valve stem ≈4 cm
+      - valve core ≈2 cm
+      - cap [unimportant:detail]
+  - **Brakes and pedals** [important:mechanical] [important:physics] ≈300 cm *Foot pressure reaches four drums through liquid. The hand lever reaches the two front drums by cable.*
+    - **Pedal shaft** [important:mechanical] ≈32 cm or more *Two pedals can swing independently on a common support.*
+      - pedal bracket ≈23 cm [important:mechanical]
+      - spindle ≈17 cm
+      - clutch pedal ≈31 cm
+      - brake pedal ≈32 cm
+      - bush ≈3 cm
+      - pad ≈7 cm
+      - return spring ≈10 cm
+      - pin [unimportant:fastener]
+      - washer [unimportant:fastener]
+    - **Master cylinder** [important:physics] ≈17 cm or more *A moving cup closes off the feed port and pressurises the fluid ahead.*
+      - body ≈17 cm [important:physics]
+      - piston ≈8 cm
+      - primary cup ≈3 cm
+      - return spring ≈7 cm
+      - reservoir ≈9 cm
+      - cap ≈5 cm
+      - pushrod ≈14 cm
+      - boot ≈6 cm
+      - circlip [unimportant:detail]
+      - fixing nut [unimportant:fastener]
+    - **Pipes** [important:physics] ≈242 cm or more *A branch takes the same pressure to both sides. The runs to the rear must allow movement.*
+      - front pipe ≈71 cm [important:physics]
+      - union ≈4 cm
+      - long pipe ≈242 cm
+      - rear branch ≈6 cm
+      - flexible run ≈35 cm
+      - wheel pipe ≈51 cm
+      - olive [unimportant:detail]
+      - pipe clip [unimportant:fastener]
+      - union nut [unimportant:fastener]
+    - **Wheel cylinder** [important:physics] ≈9 cm or more *Opposed plungers slide apart under the same fluid pressure.*
+      - bore body ≈9 cm [important:physics]
+      - piston ≈3 cm
+      - seal cup ≈3 cm
+      - spring ≈4 cm
+      - dust boot ≈3 cm
+      - bleed screw ≈3 cm
+      - cap [unimportant:detail]
+      - bolt [unimportant:fastener]
+    - **Shoes** [important:physics] ≈19 cm or more *The lining follows the drum arc. A spring pulls the shoes off when pressure falls.*
+      - shoe web ≈19 cm [important:physics]
+      - friction lining ≈18 cm
+      - return spring ≈13 cm
+      - hold down ≈4 cm
+      - anchor pin ≈4 cm
+      - eccentric ≈3 cm
+      - cam ≈4 cm
+      - lining rivet [unimportant:fastener]
+      - anchor nut [unimportant:fastener]
+    - **Inboard drum** [important:mechanical] ≈23 cm or more *The plate bolts to the gearbox while the drum turns with the output yoke.*
+      - front plate ≈23 cm [important:mechanical]
+      - front drum ≈22 cm
+      - drive peg ≈3 cm
+      - drain deflector ≈8 cm
+      - gasket [unimportant:detail]
+      - plate stud [unimportant:fastener]
+      - nut [unimportant:fastener]
+    - **Parking control** [important:mechanical] ≈33 cm or more *A catch holds the pull while the relay lever draws on the two cables.*
+      - pull handle ≈33 cm [important:mechanical]
+      - pawl ≈4 cm
+      - ratchet ≈16 cm
+      - spring ≈7 cm
+      - relay lever ≈16 cm
+      - pivot clip [unimportant:detail]
+      - mounting bolt [unimportant:fastener]
+    - **Parking cables** [important:mechanical] ≈38 cm or more *The cable pulls a lever on one shoe. The strut spreads the pair without hydraulic pressure.*
+      - left cable ≈38 cm [important:mechanical]
+      - right cable ≈38 cm
+      - sheath ≈31 cm
+      - cable stop ≈4 cm
+      - shoe lever ≈15 cm
+      - cross strut ≈12 cm
+      - pin ≈3 cm
+      - return clip [unimportant:detail]
+      - adjuster nut [unimportant:fastener]
+  - **Lights and controls** [important:finish] [important:mechanical] [important:physics] ≈360 cm *The driver can move the beams together and sweep the glass even with the car stationary.*
+    - **Loom** [important:physics] ≈320 cm or more *Separate branches reach the front lamps and the single lamp over the rear plate.*
+      - main bundle ≈170 cm [important:physics]
+      - front branch ≈110 cm
+      - rear branch ≈320 cm
+      - earth terminal ≈3 cm
+      - junction ≈8 cm
+      - insulating sleeve ≈6 cm
+      - grommet [unimportant:detail]
+      - clip [unimportant:fastener]
+    - **Switchgear** [important:mechanical] ≈16 cm or more *The driver can reach the lighting and horn contacts from the steering wheel.*
+      - column switch ≈15 cm [important:mechanical]
+      - contact plate ≈5 cm
+      - operating stalk ≈16 cm
+      - horn push ≈4 cm
+      - contact spring ≈2 cm
+      - key switch ≈5 cm
+      - key ≈5 cm
+      - clamp [unimportant:detail]
+      - screw [unimportant:fastener]
+    - **Horn** [important:physics] ≈12 cm or more *A vibrating diaphragm drives air when the electromagnet draws the armature in.*
+      - shell ≈12 cm [important:physics]
+      - winding ≈6 cm
+      - armature ≈5 cm
+      - diaphragm ≈11 cm
+      - interrupter ≈4 cm
+      - bracket ≈11 cm
+      - bolt [unimportant:fastener]
+    - **Cibié lamp** [important:physics] ≈19 cm or more *The reflector collects light from a filament and the patterned lens spreads the beam.*
+      - bowl ≈19 cm [important:physics]
+      - silvered reflector ≈17 cm
+      - bulb ≈7 cm
+      - bulb holder ≈5 cm
+      - lens ≈17 cm
+      - rim ≈18 cm
+      - seal [unimportant:detail]
+      - clip [unimportant:detail]
+      - rim screw [unimportant:fastener]
+    - **Beam adjustment** [important:mechanical] ≈108 cm or more *A threaded rod moves a lever on the crossbar so both headlights tilt together.*
+      - lamp bar ≈108 cm [important:mechanical]
+      - lamp foot ≈8 cm
+      - pivot ≈5 cm
+      - bearing ≈4 cm
+      - crank ≈8 cm
+      - threaded rod ≈82 cm
+      - knob ≈5 cm
+      - rubber pad [unimportant:detail]
+      - nut [unimportant:fastener]
+    - **Rear light** [important:finish] ≈16 cm or more *A common housing lights the number and shows red behind.*
+      - half moon shell ≈16 cm [important:finish]
+      - red lens ≈9 cm
+      - clear window ≈11 cm
+      - bulb ≈4 cm
+      - socket ≈4 cm
+      - edge seal [unimportant:detail]
+      - screw [unimportant:fastener]
+    - **Speed drive** [important:mechanical] ≈98 cm or more *The gearbox takeoff spins a flexible core leading to the shared instrument drive.*
+      - worm ≈4 cm [important:mechanical]
+      - driven pinion ≈6 cm
+      - spindle ≈7 cm
+      - housing ≈8 cm
+      - flexible core ≈98 cm
+      - casing ≈94 cm
+      - coupling ≈4 cm
+      - clamp screw [unimportant:fastener]
+    - **Speedometer** [important:physics] ≈10 cm or more *A spinning magnet drags a cup against a spring. A separate gear train accumulates distance.*
+      - housing ≈10 cm [important:physics]
+      - magnet ≈4 cm
+      - cup ≈5 cm
+      - hairspring ≈3 cm
+      - needle ≈4 cm
+      - odometer train ≈6 cm
+      - number drum ≈2 cm
+      - dial ≈9 cm
+      - glass ≈9 cm
+      - bezel ≈10 cm
+      - mount nut [unimportant:fastener]
+    - **Wiper box** [important:mechanical] ≈13 cm or more *A clutch selects mechanical drive while the knob gives a separate manual input.*
+      - drive case ≈13 cm [important:mechanical]
+      - reduction wheel ≈6 cm
+      - coupling ≈4 cm
+      - spring ≈3 cm
+      - control knob ≈4 cm
+      - hand shaft ≈7 cm
+      - crank ≈4 cm
+      - lid screw [unimportant:fastener]
+    - **Sweep** [important:mechanical] ≈40 cm or more *The cross link makes two rockers swing together.*
+      - connecting rod ≈40 cm [important:mechanical]
+      - spindle ≈7 cm
+      - bearing bracket ≈6 cm
+      - short arm ≈5 cm
+      - blade arm ≈22 cm
+      - blade ≈21 cm
+      - rubber strip ≈21 cm
+      - spindle seal [unimportant:detail]
+      - nut [unimportant:fastener]
+    - **Instruments** [important:physics] ≈36 cm or more *An ammeter indicates the direction of battery current from a small panel within reach of both pulls.*
+      - switch panel ≈27 cm [important:physics]
+      - ammeter ≈7 cm
+      - pointer ≈3 cm
+      - scale ≈6 cm
+      - instrument wire ≈36 cm
+      - starter pull guide ≈4 cm
+      - choke guide ≈4 cm
+      - panel screw [unimportant:fastener]
+  - **Platform and shell** [important:identity] [important:mechanical] [important:physics] [important:structural] ≈380 cm *The platform carries the running gear. The shell provides door openings, seating and shelter.*
+    - **Platform** [important:structural] ≈320 cm or more *Two pressed rails enclosed between skins form a shallow beam under the car.*
+      - side rail ≈320 cm [important:structural]
+      - front extension ≈64 cm
+      - rear extension ≈58 cm
+      - crossmember ≈105 cm
+      - top skin ≈205 cm
+      - lower skin ≈189 cm
+      - jack socket ≈9 cm
+      - access plug [unimportant:detail]
+    - **Supports** [important:structural] ≈21 cm or more *Rubber blocks isolate the power unit from the platform.*
+      - front left mount ≈9 cm [important:structural]
+      - front right mount ≈9 cm
+      - gearbox mount ≈15 cm
+      - support plate ≈21 cm
+      - stud [unimportant:fastener]
+      - mounting nut [unimportant:fastener]
+      - washer [unimportant:fastener]
+    - **Cabin** [important:structural] ≈240 cm or more *A sill bridges each doorway. The middle pillar takes hinges from both sides.*
+      - sill ≈185 cm [important:structural]
+      - centre post ≈115 cm
+      - front post ≈124 cm
+      - rear post ≈110 cm
+      - cant rail ≈196 cm
+      - floor ≈175 cm
+      - toe board ≈114 cm
+      - body strip [unimportant:detail]
+      - floor bolt [unimportant:fastener]
+      - washer [unimportant:fastener]
+    - **Tail** [important:structural] ≈115 cm or more *Curved sides enclose both rear wheels below a shallow luggage floor.*
+      - rear quarter ≈105 cm [important:structural]
+      - wheel tub ≈83 cm
+      - rear floor ≈95 cm
+      - tail panel ≈115 cm
+      - lower rail ≈110 cm
+      - plate panel ≈53 cm
+      - joint strip [unimportant:detail]
+      - plate screw [unimportant:fastener]
+    - **Identification** [important:identity] ≈43 cm or more *The type and serial distinguish a saloon from its commercial relative.*
+      - chassis plate ≈9 cm [important:identity]
+      - engine plate ≈6 cm
+      - registration plate ≈43 cm
+      - rivet [unimportant:fastener]
+    - **Bumpers** [important:structural] ≈137 cm or more *Brackets take a knock from the blade back into the frame.*
+      - front blade ≈137 cm [important:structural]
+      - rear blade ≈131 cm
+      - front iron ≈28 cm
+      - rear iron ≈23 cm
+      - end piece [unimportant:detail]
+      - blade bolt [unimportant:fastener]
+      - nut [unimportant:fastener]
+    - **Warm air** [important:physics] ≈48 cm or more *Ducts bring air warmed at the heads through the bulkhead.*
+      - left takeoff ≈24 cm [important:physics]
+      - right takeoff ≈24 cm
+      - fabric duct ≈48 cm
+      - bulkhead duct ≈25 cm
+      - flap ≈10 cm
+      - operating link ≈16 cm
+      - sleeve [unimportant:detail]
+      - clip [unimportant:fastener]
+    - **Fresh air** [important:mechanical] ≈93 cm or more *The hinged flap opens a long slot below the glass. A screen stays across the opening.*
+      - vent flap ≈93 cm [important:mechanical]
+      - hinge ≈91 cm
+      - flyscreen ≈88 cm
+      - control screw ≈14 cm
+      - knob ≈5 cm
+      - link ≈7 cm
+      - rubber seal [unimportant:detail]
+      - fixing screw [unimportant:fastener]
+  - **Doors and nose** [important:finish] [important:mechanical] [important:structural] ≈310 cm *Light removable panels close the open shell. The front door hinges along its rear edge.*
+    - **Door** [important:structural] ≈180 cm or more *The frame carries the glass and a lower skin closes the opening.*
+      - front leaf ≈106 cm [important:structural]
+      - rear leaf ≈101 cm
+      - window frame ≈79 cm
+      - hinge channel ≈77 cm
+      - check strap ≈24 cm
+      - weatherstrip [unimportant:detail]
+      - hinge screw [unimportant:fastener]
+    - **Closure** [important:mechanical] ≈13 cm or more *Turning the handle retracts a spring bolt from a catch on the post.*
+      - outside handle ≈12 cm [important:mechanical]
+      - spindle ≈6 cm
+      - latch case ≈13 cm
+      - sliding bolt ≈7 cm
+      - return spring ≈4 cm
+      - interior lever ≈11 cm
+      - striker ≈7 cm
+      - lock barrel ≈4 cm
+      - gasket [unimportant:detail]
+      - screw [unimportant:fastener]
+    - **Folding glass** [important:mechanical] ≈66 cm or more *A horizontal joint lets the bottom pane flip out to the catch on the upper frame.*
+      - upper pane ≈65 cm [important:mechanical]
+      - lower pane ≈66 cm
+      - joint rail ≈65 cm
+      - top catch ≈5 cm
+      - lower latch ≈6 cm
+      - glazing channel [unimportant:detail]
+      - catch screw [unimportant:fastener]
+    - **Fixed glass** [important:structural] ≈224 cm or more *A rubber lip holds each fixed pane in its opening.*
+      - rear door light ≈59 cm [important:structural]
+      - rear seal ≈135 cm
+      - windscreen ≈99 cm
+      - screen rubber ≈224 cm
+    - **Bonnet** [important:structural] ≈110 cm or more *Long pressed ribs stiffen the thin cover and a hinge carries its rear edge.*
+      - ribbed bonnet ≈110 cm [important:structural]
+      - hinge strip ≈98 cm
+      - folding stay ≈52 cm
+      - catch ≈9 cm
+      - release pull ≈26 cm
+      - rubber buffer [unimportant:detail]
+      - pivot pin [unimportant:fastener]
+    - **Grille** [important:finish] ≈46 cm or more *The mesh admits cooling air through the nose. An oval surrounds the two chevrons.*
+      - screen ≈43 cm [important:finish]
+      - surround ≈46 cm
+      - oval ≈22 cm
+      - double chevron ≈17 cm
+      - retaining strip [unimportant:detail]
+      - trim screw [unimportant:fastener]
+    - **Wings** [important:finish] ≈106 cm or more *The front wing clears the steering wheel travel. The rear one partly covers a wheel that never steers.*
+      - front wing ≈106 cm [important:finish]
+      - rear wing ≈91 cm
+      - side cheek ≈72 cm
+      - louvre strip ≈51 cm
+      - piping [unimportant:detail]
+      - wing bolt [unimportant:fastener]
+      - washer [unimportant:fastener]
+  - **Trim and weather gear** [important:finish] [important:mechanical] [important:physics] [important:structural] ≈300 cm *Fabric suspended from tubes carries people below and sheds rain above.*
+    - **Seat frame** [important:structural] ≈107 cm or more *A bent tube forms a light bench that locates on the floor and can lift clear.*
+      - front frame ≈107 cm [important:structural]
+      - rear frame ≈105 cm
+      - locating foot ≈13 cm
+      - rear catch ≈8 cm
+      - pivot ≈4 cm
+      - rubber stop [unimportant:detail]
+      - nut [unimportant:fastener]
+    - **Elastic seat** [important:physics] ≈102 cm or more *Rubber loops connect the weight bearing strips to the tubes and give under a passenger.*
+      - ring ≈7 cm [important:physics]
+      - hook ≈5 cm
+      - cushion strap 32.4 cm (front), 26.8 cm (rear)
+      - back strap 26.8 cm (front), 23.4 cm (rear)
+      - front cover ≈57 cm
+      - rear cover ≈102 cm
+      - ring guard [unimportant:detail]
+      - edge binding [unimportant:detail]
+    - **Roof** [important:mechanical] ≈274 cm or more *The crosspieces hold the cloth across the opening. The forward portion can roll up.*
+      - long canvas ≈274 cm [important:mechanical]
+      - roof bow ≈112 cm
+      - crossbar ≈111 cm
+      - end fitting ≈6 cm
+      - front seal ≈93 cm
+      - front hook ≈5 cm
+      - side hook ≈5 cm
+      - edge binding [unimportant:detail]
+      - rivet [unimportant:fastener]
+    - **Luggage curtain** [important:finish] ≈58 cm or more *The rear part of the same hood frames a small window and covers the luggage space.*
+      - rear window ≈54 cm [important:finish]
+      - window support ≈58 cm
+      - tensioner ≈56 cm
+      - pull strap ≈28 cm
+      - strap handle ≈7 cm
+      - strap end ≈4 cm
+      - rear hook ≈5 cm
+      - patch [unimportant:detail]
+      - screw [unimportant:fastener]
+    - **Interior** [important:finish] ≈115 cm or more *A flexible lining covers the thin panels and the mats lift out with the seats removed.*
+      - door card ≈72 cm [important:finish]
+      - front mat ≈115 cm
+      - rear mat ≈111 cm
+      - pedal cutout trim ≈15 cm
+      - edging [unimportant:detail]
+      - trim clip [unimportant:fastener]
+    - **Sight lines** [important:mechanical] ≈31 cm or more *The visor pivots out of the light while the adjustable mirror shows the opening behind.*
+      - visor ≈31 cm [important:mechanical]
+      - spindle ≈26 cm
+      - mirror ≈16 cm
+      - mirror arm ≈13 cm
+      - ball joint ≈3 cm
+      - retainer [unimportant:detail]
+      - mount screw [unimportant:fastener]
+    - **Road kit** [important:mechanical] ≈57 cm or more *The same bent brace can turn the jack screw and the three wheel nuts.*
+      - jack body ≈42 cm [important:mechanical]
+      - lifting screw ≈32 cm
+      - jack head ≈8 cm
+      - wheel brace ≈46 cm
+      - starting handle ≈57 cm
+      - plug spanner ≈18 cm
+      - chock ≈16 cm
+      - tool roll ≈26 cm

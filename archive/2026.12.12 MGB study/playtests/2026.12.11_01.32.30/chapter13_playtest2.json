@@ -1,0 +1,151 @@
+[
+  {
+    "step": 1,
+    "reason": "The carrier's circular pegs look suited to the holes in the small planet gears.",
+    "choice": {
+      "combine": "Planet gears",
+      "with": "Planet carrier"
+    },
+    "expectation": "The small gears should mount on the carrier's pegs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The planet gears fit on the carrier, leaving a central space that looks suited to the sun gear.",
+    "reaction": "The fit is satisfying and makes the arrangement easier to picture.",
+    "step": 2,
+    "reason": "The sun gear is small enough to fit in the space among the planet gears.",
+    "choice": {
+      "combine": "Sun gear",
+      "with": "Carrier with planets"
+    },
+    "expectation": "The sun gear should sit in the middle and mesh with the surrounding gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sun gear meshes with the surrounding planet gears; the inward-toothed ring appears to be the next part of the set.",
+    "reaction": "The central gear's fit makes the arrangement clearer.",
+    "step": 3,
+    "reason": "The outer ring's inward-facing teeth should meet the planet gears around the outside.",
+    "choice": {
+      "combine": "Outer ring gear",
+      "with": "Planets around sun"
+    },
+    "expectation": "The ring should surround and mesh with the planet gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer ring meshes with the planet gears, completing the nested gear set. The remaining goal is to give the cone a gripping surface.",
+    "reaction": "The nested teeth make the gear arrangement easier to picture.",
+    "step": 4,
+    "reason": "The sliding cone's lined sloping face appears suited to the fixed brake ring's smooth sloping face.",
+    "choice": {
+      "combine": "Sliding cone",
+      "with": "Fixed brake ring"
+    },
+    "expectation": "The cone should fit against the ring to provide a gripping surface.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone attaches to the central gear first, rather than directly to the brake ring. Its lined faces may meet the ring once the assembly is housed.",
+    "reaction": "I was surprised by the required order, but the automatic combination clarified it.",
+    "step": 5,
+    "reason": "The fixed brake ring's sloping face still looks suited to the cone's lining, now that the cone is attached to the gears.",
+    "choice": {
+      "combine": "Fixed brake ring",
+      "with": "Overdrive housing"
+    },
+    "expectation": "The brake ring should fit inside the housing to provide a fixed gripping surface for the cone.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Fixed brake ring",
+          "with": "Gears with sliding cone"
+        },
+        "reason": "The ring might instead fit directly around the assembled cone."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake ring fits inside the housing, providing the fixed surface for the cone.",
+    "reaction": "The housing placement makes the gripping arrangement clearer.",
+    "step": 6,
+    "reason": "The gear assembly and its sliding cone should fit into the housing against the brake ring.",
+    "choice": {
+      "combine": "Gears with sliding cone",
+      "with": "Housing with brake ring"
+    },
+    "expectation": "The gears should sit inside the housing with the cone able to meet the fixed ring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone and fixed ring now face each other inside the housing, positioned to grip.",
+    "reaction": "Their opposing sloped faces make the arrangement clearer.",
+    "step": 7,
+    "reason": "The controls have pistons and a lever that may operate the sliding cone, so fitting them to the housed gears seems like the next step.",
+    "choice": {
+      "combine": "Overdrive controls",
+      "with": "Gears in housing"
+    },
+    "expectation": "The controls should attach to the overdrive and move its sliding cone.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The controls complete the overdrive, and the picture shows the small gears travelling around a stationary centre gear; it does not yet explain exactly how the controls move the cone.",
+    "reaction": "I am curious how that motion makes the engine turn more slowly.",
+    "step": 8,
+    "reason": "The remaining goal is to fit the overdrive behind the gearbox, and both assemblies are ready.",
+    "choice": {
+      "combine": "Working overdrive",
+      "with": "Four-speed gearbox"
+    },
+    "expectation": "The overdrive should attach behind the gearbox and show how it changes the output speed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "With the central gear held still, the small gears push the outer ring ahead, so the output turns faster than the input and the same road speed takes fewer engine turns. All goals are complete.",
+    "reaction": "The moving marks and explanation made the purpose of the nested gears much clearer.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the overdrive to the gearbox was most worthwhile: the marks and explanation connected the gear arrangement to fewer engine turns at the same road speed.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the controls was less illuminating: the picture showed the central gear held still, but did not explain how the controls move the cone.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I expected the cone to fit directly to the brake ring, but it first attached to the central gear; the ring went into the housing instead.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The required order for the cone initially felt arbitrary, although the resulting assembly made its position clearer.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how the next assembly connects to what I have built, though I would want similarly clear explanations of its motion.",
+        "steps": [
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

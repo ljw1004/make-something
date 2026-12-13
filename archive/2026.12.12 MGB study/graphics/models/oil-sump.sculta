@@ -1,0 +1,38 @@
+# Z=0 is the pan rail. The deep pocket sits under the pickup.
+units("mm")
+
+_outer_lip = [(-232,-108),(-220,-113),(214,-113),(231,-101),(231,101),
+  (214,113),(-220,113),(-232,100)]
+_outer_wall = [(-217,-91),(-205,-96),(201,-96),(215,-84),(215,84),
+  (201,96),(-205,96),(-217,83)]
+_inner_lip = [(-211,-87),(-203,-91),(199,-91),(210,-81),(210,81),
+  (199,91),(-203,91),(-211,78)]
+_floor = [(-204,-71),(-196,-77),(17,-77),(29,-66),(29,65),(17,78),
+  (-196,78),(-204,67)]
+_inner_floor = [(-200,-68),(-194,-73),(15,-73),(25,-63),(25,62),(15,74),
+  (-194,74),(-200,64)]
+_shallow_floor = [(-209,-81),(-200,-86),(189,-86),(204,-73),(204,73),
+  (189,86),(-200,86),(-209,77)]
+_shallow_inside = [(-205,-77),(-197,-82),(186,-82),(201,-71),(201,71),
+  (186,82),(-197,82),(-205,74)]
+
+_pan_skin = loft([(-126,_floor),(-119,_floor),(-54,_shallow_floor),
+  (-9,_outer_wall),(-7,_outer_lip),(0,_outer_lip)])
+  | cut(loft([(-122,_inner_floor),(-116,_inner_floor),
+    (-51,_shallow_inside),(-7,_inner_lip),(3,_inner_lip)]))
+
+def pan_enamel(part) = part
+  | mat("dark pressed sump steel",color=(0.19,0.26,0.25),metallic=0.69,roughness=0.46)
+
+sump = pan_enamel(_pan_skin)
+sump_section = pan_enamel(_pan_skin | cut(box(486,148,123,at=(0,-91,-47))))
+
+drain_plug = revolve([(0,-131),(8,-131),(10,-130),(10,-127),
+  (9,-126),(11,-126),(11,-123),(0,-123)],segs=12)
+  | move(-162,16,0)
+  | mat("drain plug steel",color=(0.51,0.51,0.48),metallic=0.75,roughness=0.41)
+
+_pool_edge = [(-204,-71),(-192,-75),(55,-75),(65,-66),(65,61),(52,73),
+  (-194,73),(-204,65)]
+oil_pool = loft([(-122,_inner_floor),(-106,_pool_edge),(-100,_pool_edge)])
+  | mat("sump oil",color=(0.47,0.23,0.047),metallic=0.34,roughness=0.33)

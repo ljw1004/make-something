@@ -1,0 +1,1828 @@
+# Standard 350 · service candidates
+
+1,649 entries across 53 factory groups. Each line refers to a service row by PDF page and available numbers, including replacements, kit parents, alternative finishes and sizes. This is a research index. See [scope and extraction limits](technical-accuracy.md). The [hierarchy](parts1.md) uses the same local IDs.
+
+## Motor
+
+### [02-10 · Lubricants and engine supplies](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=38) · 15
+
+- 02-10.01 · 20W50 API SL Engine Oil 210 Ltrs. · p38 · 390083
+- 02-10.02 · 20W50 API SL Engine Oil 50 Ltrs. · p38 · 390084
+- 02-10.03 · 20W50 API SL Engine Oil 2.5 Ltrs. · p38 · 390085
+- 02-10.04 · 20W50 API SL Engine Oil 1 Ltr. · p38 · 390086
+- 02-10.05 · Engine with clutch and gearbox 350 Std · p38
+- 02-10.06 · Engine 350.16 (Heavy Crank), Std · p38 · 146092
+- 02-10.07 · Engine (less Alternator, Dist.and Carb) · p40
+- 02-10.08 · Engine (less Alternator, Dist.and Carb) · p40
+- 02-10.09 · Crank case with flywheel assy.(Inches) - 350cc CDI · p40 · 111859C 111859
+- 02-10.10 · Crank case with flywheel assy.(Metric) · p40 · 145350 144713
+- 02-10.11 · Crank case with flywheel assy.(Metric) - (Std 350) · p40 · 146613
+- 02-10.12 · Crank case assy 350cc with Heavy Crank · p42 · 146898
+- 02-10.13 · Crank case without flywheel assy.(Inches) · p42 · 144428
+- 02-10.14 · Crank case without flywheel assy.(Metric) - 350cc · p42 · 145351/B 144948
+- 02-10.15 · Crank case set assy. heavy crank · p44
+
+### [02-15 · Split crankcase](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=46) · 62
+
+- 02-15.01 · Bearing Set · p46 · 597116
+- 02-15.02 · Hexagonal Nylock Nut M8 x 9.5 · p46 · 586004/A 142182
+- 02-15.03 · Hexagonal Nylock Nut M8 x 9.5 · p46 · 586004/A 142182
+- 02-15.04 · Oil seal - Crank case · p46 · 111865/3
+- 02-15.05 · Circlip · p46 · 110037/3
+- 02-15.06 · Ball Bearing · p46 · 110050
+- 02-15.07 · Distance piece, outer · p46 · 146261/A 110052/B
+- 02-15.08 · Distance piece, inner · p46 · 110054/B
+- 02-15.09 · Distance piece, inner · p46 · 110056/B
+- 02-15.10 · Roller Bearing - NU 305 · p46 · 111887
+- 02-15.11 · Crankcase Gasket 350cc · p46 · 144618
+- 02-15.12 · Gasket (0.5mm thick) · p46 · 146858/A
+- 02-15.13 · Bearing NU 205 R · p46 · 142497
+- 02-15.14 · Filter Plug (Inches) · p46 · 140052
+- 02-15.15 · Oil feed return filter assembly 9/16” BSF Thread (Metric) · p46 · 144944/A 500620/C
+- 02-15.16 · Washer · p48 · 144846/A 500122/B
+- 02-15.17 · Drain Plug (Inches) · p48
+- 02-15.18 · Drain Plug (Metric) · p48 · 144943/B
+- 02-15.19 · Cam Spindle, Standard · p48 · 140063
+- 02-15.20 · Cam Spindle, Standard · p48 · 146609/A
+- 02-15.21 · Cam Spindle, 0.003" Oversize · p48 · 140922
+- 02-15.22 · Cam Spindle, 0.1 mm Oversize · p48
+- 02-15.23 · Cam Spindle, 0.006" Oversize · p48 · 140949
+- 02-15.24 · Cam Spindle, 0.2 mm Oversize · p48
+- 02-15.25 · Idler Spindle, Standard · p48 · 140064/B
+- 02-15.26 · Idler Spindle, 0.003" Oversize · p48
+- 02-15.27 · Idler Spindle, 0.006" Oversize · p48
+- 02-15.28 · Collar - Oil Filler · p48 · 140776/C
+- 02-15.29 · Collar - Oil Filler · p48 · 145844/A
+- 02-15.30 · Tappet · p48 · 140061/C
+- 02-15.31 · Tappet Guide, Standard · p48 · 140062/B
+- 02-15.32 · Tappet Guide, 0.003" Oversize · p48
+- 02-15.33 · Stud (Inches) · p50 · 141054
+- 02-15.34 · Flange bolt · p50 · 145874/A
+- 02-15.35 · Stud · p50 · 141056
+- 02-15.36 · Flange bolt · p50 · 593060/C 145878/A
+- 02-15.37 · Flange bolt · p50 · 586001/A 145879/A
+- 02-15.38 · Stud, Dowel (Small) · p50 · 111864/B
+- 02-15.39 · Stud, 1/4"X6-3/4" Crank case joint (Inches) · p50 · 140081
+- 02-15.40 · Stud, Crank case joint (Metric) · p50 · 145117/A
+- 02-15.41 · Stud, 1/4 X 6-3/4" Crank case joint (Inches) · p50
+- 02-15.42 · Stud, Crank case joint (Metric) · p50 · 145118/A
+- 02-15.43 · Stud, 5/16"CEI X 3-11 Crank case joint (Inches) · p50 · 140078
+- 02-15.44 · Stud, Crank case joint (Metric) · p50 · 145116/A
+- 02-15.45 · Stud, Dowel (big) · p50 · 111863/C
+- 02-15.46 · Plain Washer, M8 · p52 · 140080/2
+- 02-15.47 · Washer Plain (Inches) · p52 · 140083
+- 02-15.48 · Washer (Metric) · p52 · 586032/A 141061/1
+- 02-15.49 · Nut · p52 · 141051
+- 02-15.50 · Nut · p52 · 141051
+- 02-15.51 · Flange nut · p52 · 586005/A 145867/A
+- 02-15.52 · Hexagonal Nylock Nut M8 x 9.5 · p52 · 586004/A 142182
+- 02-15.53 · Nut (Inches) · p52 · 140056/3 140056
+- 02-15.54 · Hexagonal Nut M6 x 1 (Metric) · p52 · 586029/A 141060
+- 02-15.55 · Flange nut · p52 · 145866/A
+- 02-15.56 · Hex. Nut, 5/16 CEI · p52 · 140079/5
+- 02-15.57 · Nut (Metric) · p52 · 141051
+- 02-15.58 · Barrel Base Stud, 1/4"CEI x 7/8" · p52 · 110079 110079/3
+- 02-15.59 · Stud, Cylinder base (Metric) · p52 · 145103/A
+- 02-15.60 · Oil union (Inches) · p52 · 140122
+- 02-15.61 · Oil union (Metric) · p52 · 145120/B
+- 02-15.62 · Washer, Fibre · p52 · 140299
+
+### [02-20 · Case fittings](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=54) · 37
+
+- 02-20.01 · Stud, Cylinder head (Inches) · p54
+- 02-20.02 · Stud, Cylinder head M8 x 146 · p54 · 145105/A
+- 02-20.03 · Stud, 5/16" CEI X 5 Cylinder head (Inches) · p54
+- 02-20.04 · Stud, Cylinder head (Inches) · p54 · 140125
+- 02-20.05 · Stud, Cylinder head (Metric) · p54 · 145108/B
+- 02-20.06 · Clamp, Breather pipe · p54 · 144012
+- 02-20.07 · Grommet, Breather pipe · p54 · 143843/C
+- 02-20.08 · Breather pipe · p54 · 140167/C
+- 02-20.09 · Breather pipe (Noises Norms) · p54 · 560156/B 560156/A
+- 02-20.10 · Breather pipe (Bend short) (New Oil circuit) L300 x OD 14 · p54 · 500126/B
+- 02-20.11 · Clip, Breather pipe · p54 · 140573/B
+- 02-20.12 · Clip, Breather pipe · p54 · 146927/A
+- 02-20.13 · Stud, Gear box fixing top · p54 · 110202/3
+- 02-20.14 · Stud, Gear box fixing top · p54 · 110202/3
+- 02-20.15 · Stud, Gear box fixing bottom · p54 · 140291
+- 02-20.16 · Washer, Fiber · p56 · 140027/3
+- 02-20.17 · Bracket, Rear mudguard · p56 · 801027
+- 02-20.18 · Plain Washer, M10 · p56 · 140293
+- 02-20.19 · Plain Washer, M10 · p56 · 586033/A 140293
+- 02-20.20 · Nut · p56 · 140302/3 586057/A
+- 02-20.21 · Stud, Tappet Cover 5/16” (Inch) · p56 · 144391
+- 02-20.22 · Stud, Tappet Cover M8x1.25 · p56 · 145119/B
+- 02-20.23 · Gasket, Tappet cover · p56 · 146845/B
+- 02-20.24 · Tappet cover (door) · p56 · 141666/A
+- 02-20.25 · Washer, Copper · p56 · 144600/A
+- 02-20.26 · Fibre washer · p56 · 140155
+- 02-20.27 · “O” Ring Tappet cover Nut · p56 · 146031/A
+- 02-20.28 · Nut, Tappet cover · p56 · 145233 144392
+- 02-20.29 · Nut, Tappet cover · p56 · 146030/C
+- 02-20.30 · Oil seal, Timing side · p56 · 141545
+- 02-20.31 · Nipple - CR.CASE · p58 · 146275/B
+- 02-20.32 · “O” Ring · p58 · 145843/A
+- 02-20.33 · “O” Ring dip stick · p58 · 146459/A
+- 02-20.34 · Dip stick · p58 · 146422/C
+- 02-20.35 · Copper washer · p58 · 144846/A
+- 02-20.36 · Adaptor (Breather Return) · p58 · 500110/E
+- 02-20.37 · Oil Filler cap with ‘O’ Ring (No Thread) - Dip Stick · p58 · 140124/3
+
+### [02-25 · Built-up crank](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=60) · 31
+
+- 02-25.01 · Crank shaft Assy. (Flywheel Assy.) · p60
+- 02-25.02 · Crank shaft Assy. (Flywheel Assy. 350CC - PRV) · p60 · 144688
+- 02-25.03 · Heavy Crank shaft Assy. (Flywheel Assy.) · p60 · 145946/A
+- 02-25.04 · Timing shaft Assembled. (Flywheel Assy.) · p60
+- 02-25.05 · Connecting Rod Assy. Complete (350cc) · p60 · 140626
+- 02-25.06 · Slotted set screw · p60 · 144850/B 140022
+- 02-25.07 · Lock screw, Crank pin 1/4” CEI · p60 · 140015/B
+- 02-25.08 · Nut, Crank pin 7/8” CEI · p60 · 140024/B
+- 02-25.09 · Thrust washer · p60 · 140023/B
+- 02-25.10 · Crank pin with grub screw · p60 · 144850/B 140791
+- 02-25.11 · Crank pin, Standard · p60 · 144434/4
+- 02-25.12 · Crank pin, Oversize · p60 · 140921
+- 02-25.13 · Connecting rod assy · p62 · 144432/1
+- 02-25.14 · Bush, Big end · p62 · 140613
+- 02-25.15 · Floating bush, Connecting rod · p62 · 140020/A
+- 02-25.16 · Washer, Thrust · p62 · 140799/C
+- 02-25.17 · Key, Alternator · p62 · 140316/4
+- 02-25.18 · Key, Drive shaft · p62 · 140012/5
+- 02-25.19 · Driving shaft, Inches · p62 · 111195
+- 02-25.20 · Driving shaft, Metric · p62 · 111869
+- 02-25.21 · Slotted Hex. Screw, 1/4 screw, Timing shaft nut · p62 · 140014
+- 02-25.22 · Lock ring timing shaft · p62 · 140016/B
+- 02-25.23 · Nut, Timing shaft · p62 · 140013/B
+- 02-25.24 · Plug Oil release · p62 · 144288/1
+- 02-25.25 · Spring, Oil release · p62 · 144143/2
+- 02-25.26 · Ball - Oil release valve · p62 · 144144/1
+- 02-25.27 · Timing shaft · p62 · 140798
+- 02-25.28 · Timing shaft - 500cc · p62 · 144696/3 144669
+- 02-25.29 · Timing shaft · p62 · 144141/7 144141/4
+- 02-25.30 · Key, Timing pinion · p64 · 140118/6
+- 02-25.31 · Key, Timing shaft · p64 · 140011/4
+
+### [02-30 · Piston and rings](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=66) · 15
+
+- 02-30.01 · Piston, Pin, Circlip & Ring Set Assembly · p66 · 888235
+- 02-30.02 · Piston C/W Rings - 350cc · p66 · 110024 110085
+- 02-30.03 · Piston assy with rings - 0.020" O/S · p66 · 111825 110993
+- 02-30.04 · Piston assy with rings - 0.040" O/S · p66 · 111826 110994
+- 02-30.05 · Piston ring set - Standard (Set of 5 Rings type) · p66 · 147236/A
+- 02-30.06 · Piston ring set - Standard (Set of 3 Rings type) · p66 · 112052
+- 02-30.07 · Piston ring set - 0.020" O/S · p66 · 112053
+- 02-30.08 · Piston ring set - 0.040" O/S · p66 · 112054
+- 02-30.09 · Piston - Standard - 350cc · p66
+- 02-30.10 · Piston - Standard - ovality 350cc · p66 · 146366/A
+- 02-30.11 · Gudgeon pin · p68 · 110090/B
+- 02-30.12 · Circlip - Gudgeon pin · p68 · 110091/B
+- 02-30.13 · Circlip - Gudgeon pin · p68
+- 02-30.14 · Piston - 0.020" O/S with gudgeon Pin · p68 · 144127
+- 02-30.15 · Piston - 0.040" O/S, circlip with Pin · p68 · 144128
+
+### [02-35 · Iron cylinder and external feeds](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=70) · 27
+
+- 02-35.01 · Cylinder barrel & Piston kit (Set of 3 rings type) · p70 · 144068
+- 02-35.02 · Cylinder barrel & Piston kit (Set of 5 rings type) · p70 · 146910
+- 02-35.03 · Cyliner barrel 350cc Black- Modified (Metric) · p70 · 805009
+- 02-35.04 · Cylinder barrel (Inches) Black - 350cc · p70
+- 02-35.05 · Cylinder barrel (Metric) Black - 350cc · p70
+- 02-35.06 · Gasket - Barrel base · p70 · 144622
+- 02-35.07 · Gasket - Barrel base (1mm thick) · p70 · 146545/B
+- 02-35.08 · Gasket - Cylinder head · p70
+- 02-35.09 · Gasket - Cylinder head · p70 · 146843/B
+- 02-35.10 · Stud, 5/16 CEI X 2.4" · p72 · 110082 142200
+- 02-35.11 · Stud - Cylinder (Metric) · p72 · 145109/C
+- 02-35.12 · Nut - 1/4"CEI Cylinder base (Inches) · p72 · 140126
+- 02-35.13 · Hexagonal Nut M6 x 1 (Metric) · p72 · 586029/A 141060
+- 02-35.14 · Flange Nut M6 x 1 · p72 · 145866/A
+- 02-35.15 · Washer Plain (Inches) · p72 · 586032/A 140083
+- 02-35.16 · Washer (Metric) · p72 · 586032/A 141061/1
+- 02-35.17 · Nut - Push rod cup 1/4” Dia x 26 TPI (Inches) · p72 · 140095
+- 02-35.18 · Hexagonal Nut M6 x 1 (Metric) Push rod cup · p72 · 586029/A 141060
+- 02-35.19 · Push rod cup screw 1/4” Dia x 26 TPI (Inches) · p72 · 140094
+- 02-35.20 · Push rod cup screw M6 X 1(Metric) · p72
+- 02-35.21 · Push rod assembly - Exhaust · p72 · 144528/A
+- 02-35.22 · Push rod assembly - Inlet · p72 · 144526/A
+- 02-35.23 · Banjo union bolt (Feed) · p72 · 144591
+- 02-35.24 · Washer - Copper - Banjo (RO Pipe) · p72 · 144593
+- 02-35.25 · Banjo washer rocker oil pipe (Inches) · p74 · 140136
+- 02-35.26 · Oil pipe assy. (Inches) · p74 · 111819
+- 02-35.27 · Rocker oil pipe complete · p74 · 144594
+
+### [02-40 · Head and valves](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=76) · 54
+
+- 02-40.01 · Cylinder head assembly (with Valve and Valve Spring) · p76 · 140778
+- 02-40.02 · Cylinder head assembly (Boss provided for PAV) · p76 · 146744/A
+- 02-40.03 · Decompressor assembly with cable · p76 · 141207
+- 02-40.04 · Valve kit 350cc · p76 · 597405 112075
+- 02-40.05 · Rocker Bearing Stud Kit · p76 · 597387
+- 02-40.06 · Rocker Cover Stud Kit · p76 · 597388
+- 02-40.07 · Valve Spring Kit (350cc) · p76 · 112056
+- 02-40.08 · Cylinder head with fixed fittings (without Valve & Valve Spring) · p76 · 111178 144722
+- 02-40.09 · Cylinder head sub assy. New (without Valve & Valve Spring) · p76 · 146745/B
+- 02-40.10 · Valve seat insert (inlet)350cc · p78 · 144773/A
+- 02-40.11 · Valve seat insert - Exhaust · p78 · 144774/A
+- 02-40.12 · Stud - Rocker bearing · p78 · 140008/3
+- 02-40.13 · Stud - Rocker bearing 1/4” Dia x 26 TPI (Inches) · p78 · 144440
+- 02-40.14 · Stud - Short - Rocker box · p78 · 140007
+- 02-40.15 · Stud - Long - Rocker box · p78 · 140566
+- 02-40.16 · Wahser · p78 · 144600/A
+- 02-40.17 · Hex. Nut. 5/16 CEI · p78 · 140079/5
+- 02-40.18 · Valve guide - Std · p78 · 144836/E 140601
+- 02-40.19 · Brass Valve guide - Std · p78
+- 02-40.20 · Valve Guide - 0.003" oversize · p78 · 140925 144476
+- 02-40.21 · Valve Guide - 0.005" oversize · p78
+- 02-40.22 · Exhaust Valve 350cc · p80 · 144449/4
+- 02-40.23 · Valve Exhaust · p80 · 146041/A
+- 02-40.24 · Seal, valve stem · p80 · 146680/A
+- 02-40.25 · Collar - Valve spring bottom · p80 · 140001/C
+- 02-40.26 · Valve spring outer · p80 · 140004/8
+- 02-40.27 · Valve spring inner · p80 · 140003/A
+- 02-40.28 · Collar - Valve spring top · p80 · 146421/A 144443/A
+- 02-40.29 · Valve Collet · p80 · 140005/B
+- 02-40.30 · Valve inlet · p80
+- 02-40.31 · Valve inlet · p80 · 146040/A
+- 02-40.32 · Valve stem cap · p82 · 140006/B
+- 02-40.33 · Nut, Cylinder head (Inches) · p82 · 110081/B
+- 02-40.34 · Nut, Cylinder head (Metric) - Stud nut M8 · p82 · 145106/B 145106/A
+- 02-40.35 · Nut, Cylinder head · p82 · 586005/A 145867/A
+- 02-40.36 · Hex. Nut, 5/16"CEI Cylinder head stud (Inches) · p82 · 140144
+- 02-40.37 · Nut, Cylinder head stud (Metric) M8 · p82 · 145112/A
+- 02-40.38 · Washer · p82 · 144600/A
+- 02-40.39 · Decompressor Valve · p82 · 140099/A
+- 02-40.40 · Washer · p82 · 140097/3
+- 02-40.41 · Washer · p82 · 140098/1
+- 02-40.42 · Decompressor body (without Cable) · p82 · 140867/8
+- 02-40.43 · Spring, Decompressor valve · p82 · 140100/A
+- 02-40.44 · Spring cap · p82 · 140101/B
+- 02-40.45 · Split pin · p82 · 110320/3
+- 02-40.46 · Cable block - Decompressor · p82 · 140103/C
+- 02-40.47 · Washer · p82 · 140936/1
+- 02-40.48 · Washer · p82 · 140168/1
+- 02-40.49 · Plain Washer, M8 · p84 · 140080/2
+- 02-40.50 · Plain Washer, M8 · p84 · 586036/A 140080/2
+- 02-40.51 · Stud rocker bearing, 1/4” Dia x 26 TPI (Inches) · p84 · 144440
+- 02-40.52 · PAV Adaptor (Cylinder Head) - White Passivation · p84 · 572318/A
+- 02-40.53 · Washer PAV Adaptor · p84 · 144844
+- 02-40.54 · Decompression cable · p84 · 143323/A
+
+### [02-45 · Rocker boxes](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=86) · 29
+
+- 02-45.01 · Rocker arm and bearing set · p86 · 597439 141645
+- 02-45.02 · Rocker bearing with arm exhaust · p86
+- 02-45.03 · Rocker bearing with arm Inlet · p86
+- 02-45.04 · Rocker Cover Nut Kit · p86 · 597389
+- 02-45.05 · Rocker bearing set, Exhaust · p86
+- 02-45.06 · Rocker bearing set, Exhaust, Aluminium · p86 · 146683/A
+- 02-45.07 · Rocker bearing set, Exhaust, Metal · p86
+- 02-45.08 · Rocker bearing, Inlet · p86
+- 02-45.09 · Rocker bearing set, Inlet · p86 · 146682/A
+- 02-45.10 · Rocker bearing set, Inlet · p86
+- 02-45.11 · Rocker arm, Exhaust - Bullet AMY · p86
+- 02-45.12 · Rocker arm, Exhaust · p86 · 146504/A
+- 02-45.13 · Rocker arm, Exhaust, 535cc · p86
+- 02-45.14 · Rocker arm, Inlet - Bullet AMY · p86
+- 02-45.15 · Rocker arm, Inlet · p86 · 146503/A
+- 02-45.16 · Rocker arm, Inlet - 535cc · p86
+- 02-45.17 · Nut · p86 · 140056/3
+- 02-45.18 · Plain Washer · p86 · 140090/1
+- 02-45.19 · Gasket, Rocker cover · p88 · 144620
+- 02-45.20 · Gasket, Rocker cover - 350cc · p88 · 146552/A
+- 02-45.21 · Rocker Cover, Silver · p88 · 140568/3
+- 02-45.22 · Rocker cover, Inlet · p88 · 140567/5
+- 02-45.23 · Nut long tubular · p88 · 140133/C
+- 02-45.24 · Nut medium tubular · p88 · 140134/C
+- 02-45.25 · Nut short tubular · p88 · 140569/C
+- 02-45.26 · Punched Washer B6.4 · p88 · 593004/A 145033
+- 02-45.27 · Washer · p88 · 586071/A
+- 02-45.28 · Dowel pin (r/brg) · p88
+- 02-45.29 · Screw, Rocker cover · p88 · 500355
+
+### [02-50 · Timing train](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=90) · 14
+
+- 02-50.01 · Cam Kit · p90 · 141991
+- 02-50.02 · Timing pinion, standard (2 dots) · p90 · 141815
+- 02-50.03 · Timing pinion (1 dot) · p90 · 140115
+- 02-50.04 · Timing pinion, O/S (3 dots) · p90 · 141816
+- 02-50.05 · Worm nut assembly · p90 · 144452/A
+- 02-50.06 · Cam assembly, Exhaust - CI · p90 · 140114/C 141818
+- 02-50.07 · Cam assembly, Inlet - CI · p90 · 140113/C 141817
+- 02-50.08 · Bush, Short - Cam wheel · p90 · 140599/B
+- 02-50.09 · Idler pinion assembly · p90 · 140120/1
+- 02-50.10 · Thrust washer, Idler pinion · p90 · 140121/C
+- 02-50.11 · Bush, Idler pinion · p90 · 140606
+- 02-50.12 · Pinion, Distributor · p90 · 140165/18
+- 02-50.13 · Nut, Pinion · p90 · 140166/C
+- 02-50.14 · Oil Feed Plug Cork Retainer · p90 · 140145
+
+### [02-55 · Timing chest and oil pumps](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=92) · 64
+
+- 02-55.01 · Timing cover assembly (Inches) · p92
+- 02-55.02 · Timing cover assembly (Metric) · p92
+- 02-55.03 · Timing cover assembly modified Oil filter (Metric) · p92 · 146623/B
+- 02-55.04 · Oil pump kit · p92 · 112147
+- 02-55.05 · Timing screw kit (Inches) - CI · p92 · 597356
+- 02-55.06 · Timing screw kit (Metric) - CI · p92 · 597357
+- 02-55.07 · Timing cover (Inches) machined STG-use 1.0 mm thickness gasket · p92
+- 02-55.08 · Timing cover (Inches) - use 0.5 mm thickness gasket · p92 · 142123
+- 02-55.09 · Timing cover (Metric) · p92 · 145047/B
+- 02-55.10 · Timing cover sub assy. modified · p92 · 146919/A
+- 02-55.11 · Gasket, Timing cover (Thickness 0.5 mm) · p94
+- 02-55.12 · Gasket, Timing cover (Thickness 1.0 mm) · p94 · 144617
+- 02-55.13 · Gasket, Timing cover · p94 · 146846/A
+- 02-55.14 · Oil feed plug (Inches) · p94 · 140038
+- 02-55.15 · Oil feed plug (Metric) M.16 · p94 · 145020/C
+- 02-55.16 · Feed plug plated · p94 · 145240
+- 02-55.17 · Washer, Copper - Oil feed plug · p94 · 144844
+- 02-55.18 · Slotted cheese head screw, Long (Inches) - 3/16” X 32 TPI · p94 · 144841
+- 02-55.19 · Slotted raised cheese head screw, Long (Metric) M6 X 43 · p94
+- 02-55.20 · Slotted raised cheese head screw, Long (Metric) M6 X 47 · p94 · 145936/A
+- 02-55.21 · Slotted cheese head screw, long - AVL Timing cover · p94 · 146428
+- 02-55.22 · Slotted raised cheese head screw, long (1/4” CEI x 43) · p94 · 144637
+- 02-55.23 · Fibre Washer Breather box drain · p94 · 143496/A
+- 02-55.24 · Fibre Washer · p94 · 140771
+- 02-55.25 · Sealing washer, Copper · p94 · 144636/A
+- 02-55.26 · Slotted raised cheese head screw -Short 3/16” x 30 · p94 · 144638
+- 02-55.27 · Slotted cheese head Screw, Short (Metric) M6 x 30 · p94
+- 02-55.28 · Screw, Short (Metric) M6 x 34 · p94 · 145937/A
+- 02-55.29 · Timing cover screw, short M6 x 1 x 35 - AVL · p94 · 146429
+- 02-55.30 · Stud - Oil filter (Inches) · p94 · 144613
+- 02-55.31 · Stud - Oil filter (Metric) · p94 · 145025/C
+- 02-55.32 · “O” Ring - Oil filter stud · p96 · 500621/A
+- 02-55.33 · Oil filter element - CI · p96 · 140029/6
+- 02-55.34 · Spring Cap · p96 · 144614
+- 02-55.35 · Felt washer - Oil filter stud · p96 · 144615/B
+- 02-55.36 · Washer - Oil filter · p96 · 500617/A
+- 02-55.37 · Spring - Oil filter · p96
+- 02-55.38 · Spring - Oil filter · p96 · 140032/8
+- 02-55.39 · Spring - Oil filter · p96 · 140100/A
+- 02-55.40 · “O” Ring · p96 · 500619/A
+- 02-55.41 · Gasket, Filter cover · p96 · 146660/A 145501/A
+- 02-55.42 · Cap - Oil filter · p96 · 500618/C
+- 02-55.43 · Cap - Oil filter · p96 · 146662/C
+- 02-55.44 · Copper washer · p96 · 146661/A
+- 02-55.45 · Fiber washer · p96 · 144600/A
+- 02-55.46 · Plain Washer, M10 · p96 · 140293
+- 02-55.47 · Plain Washer, M10 · p96 · 586033/A 140293
+- 02-55.48 · Dome nut - Tappet cover, M8 X 1.25 · p96 · 144392
+- 02-55.49 · Dome nut - Tappet cover, M8 X 1.25 · p96 · 145233
+- 02-55.50 · Disc - Feed pump · p96 · 140041/14
+- 02-55.51 · Plunger - Feed oil pump · p98 · 140043/A
+- 02-55.52 · Oil pump spindle · p98 · 140040/G
+- 02-55.53 · Plunger - Return oil pump · p98 · 140044/A
+- 02-55.54 · Disc - Return pump · p98 · 140042/C
+- 02-55.55 · Oil Pump Disc Spring · p98 · 144134
+- 02-55.56 · Spring - Oil pump · p98 · 140045
+- 02-55.57 · Pad - Oil pump · p98 · 140049/B
+- 02-55.58 · Gasket - Cover oil pump · p98 · 144616
+- 02-55.59 · Gasket, pump cover (Non Asbestos) · p98 · 146847/A
+- 02-55.60 · Cover plate - oil pump · p98 · 140046/C
+- 02-55.61 · Socket head screw M5 · p98 · 145232 144936
+- 02-55.62 · Fiber washer · p100 · 140771
+- 02-55.63 · Fiber washer (Breather box drain) · p100 · 143496/A 140771
+- 02-55.64 · Dowel · p100 · 500133/A
+
+### [03-10 · Ignition timer](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=102) · 28
+
+- 03-10.01 · Distributor assembly · p102 · 144202
+- 03-10.02 · Slotted raised screw CH.HD.Screw · p102 · 140160/3 144913
+- 03-10.03 · Lock Washer Internal Teeth · p102 · 140129
+- 03-10.04 · Gasket distributor flange - New Type · p102 · 146848/A
+- 03-10.05 · Distributor flange Gasket · p102 · 144623
+- 03-10.06 · Bush - Contact breaker (CB) shaft · p102
+- 03-10.07 · Bush - Contact breaker shaft · p102 · 140905
+- 03-10.08 · Grease nipple AM6 X 1 · p102 · 113049/2
+- 03-10.09 · Oil seal - Contact breaker shaft · p102 · 150013
+- 03-10.10 · Distributor body assembly (Modified) · p102 · 143872
+- 03-10.11 · C.B Point set · p102 · 140954
+- 03-10.12 · Condenser · p102 · 141812
+- 03-10.13 · Snap on connector · p102 · 140714
+- 03-10.14 · Breaker Cam assembly · p102
+- 03-10.15 · C.B Plate, Cam & Governor assembly · p102 · 141810
+- 03-10.16 · C.B Cover Plated · p102 · 142476/B 142476/4
+- 03-10.17 · C.B Cover ABS · p102 · 111359/4
+- 03-10.18 · Screw - C.B. Cover · p102 · 142121/A 142121
+- 03-10.19 · Shaft - Contact breaker · p102 · 141988/6
+- 03-10.20 · M6 x 55 Socket Bolt (Allen Screw) - Old Type · p104 · 142598
+- 03-10.21 · Hex. Socket Head Cap Screw M6 x 60 · p104 · 570463/A
+- 03-10.22 · Machined Washer · p104 · 141061/1 145081
+- 03-10.23 · Washer Plain · p104 · 140083
+- 03-10.24 · Hex. Bolt M6 x 55 (C.B. Cam assembly fixing) · p104 · 141462/3
+- 03-10.25 · Hex. Screw · p104 · 146277/A 144911/A
+- 03-10.26 · Hex. Screw (Inches) · p104 · 142120
+- 03-10.27 · Single coil lock washer · p104 · 142119
+- 03-10.28 · Distributor body assembly · p104
+
+
+## Transmission
+
+### [04-10 · Four-speed cluster](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=106) · 40
+
+- 04-10.01 · Gear box assy with 4 plates clutch & 16T Spkt · p106
+- 04-10.02 · Gear box assy 350cc with 4 plates clutch - 500 · p106 · 597194A
+- 04-10.03 · Gear Box 4RH0 (350 STD) · p106 · 144508
+- 04-10.04 · Gear box case assy. · p106 · 111050/11 110261
+- 04-10.05 · Bush - Gear operator pin · p106 · 111085/7
+- 04-10.06 · Gear operator pin · p106 · 111084/14
+- 04-10.07 · Gasket G.B. Case · p106 · 146850/A
+- 04-10.08 · Gasket G.B. Case · p106 · 144627
+- 04-10.09 · Layshaft bush - case end · p106 · 111051/11
+- 04-10.10 · Bush - Splined - Layshaft · p106 · 111074/7
+- 04-10.11 · Main shaft gear pinion 15T · p106 · 111075/9
+- 04-10.12 · Layshaft · p106 · 111073/D
+- 04-10.13 · Layshaft Assy · p106 · 111194/1
+- 04-10.14 · Layshaft II gear pinion 19T · p106 · 111076/2
+- 04-10.15 · Layshaft III gear pinion 22T · p106 · 111077/3
+- 04-10.16 · Layshaft ratchet pinion 25T · p106 · 111078/9
+- 04-10.17 · Distance washer · p106 · 140334/A
+- 04-10.18 · Oil thrower inner · p106 · 111167/B
+- 04-10.19 · Top gear dog · p106 · 111760/3
+- 04-10.20 · Main shaft - 4 Speed · p106 · 111165/18
+- 04-10.21 · Sliding gear 4 Speed 18T/21T · p106 · 111069/9
+- 04-10.22 · Gear operator fork - complete · p108
+- 04-10.23 · Gear operator fork · p108 · 170178/B
+- 04-10.24 · Sleeve, Main shaft · p108 · 140335/C 140335/B
+- 04-10.25 · Main shaft low gear pinion 25T · p108 · 111070/7
+- 04-10.26 · Bearing 6206, Main shaft · p108 · 140753
+- 04-10.27 · Oil seal · p108 · 110262/1
+- 04-10.28 · Distance piece, Drive sprocket · p108 · 140327/D 140237
+- 04-10.29 · Hex. Nut, 5/16 BSF · p108 · 140191/2
+- 04-10.30 · Washer · p108 · 111098/2
+- 04-10.31 · Selector assy (Plunger) · p108 · 111094/C
+- 04-10.32 · Gear operator, Inside · p108 · 111083/17
+- 04-10.33 · ‘O’ Ring · p108 · 145357/A
+- 04-10.34 · Final drive sprocket - 16T · p108 · 110267
+- 04-10.35 · Final drive sprocket - 16T · p108 · 145339/A
+- 04-10.36 · Lock washer · p108 · 111161/1
+- 04-10.37 · Felt washer · p108 · 111086
+- 04-10.38 · Oil Seal · p108 · 145346/A
+- 04-10.39 · Lock nut (Inches) · p108 · 111160
+- 04-10.40 · Lock nut 181” X 16 TPI - Final drive sprocket (Metric) · p108 · 144524/C 144524/A
+
+### [04-15 · Gearbox end cover](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=110) · 55
+
+- 04-15.01 · Adjuster plate assembly · p110 · 111109/B
+- 04-15.02 · Ratchet outer assembly · p110 · 111114/1
+- 04-15.03 · Kick starter shaft sub assembly · p110 · 140337
+- 04-15.04 · Kick starter shaft assembly · p110 · 111152/A
+- 04-15.05 · Kick pawl plunger spring kit · p110 · 888182
+- 04-15.06 · End cover, gear box · p110 · 146481/B 144454
+- 04-15.07 · Spring, Foot control lever · p110 · 140755/6
+- 04-15.08 · Adjuster plate, Foot Control · p110
+- 04-15.09 · Pin, Spring stop · p110
+- 04-15.10 · Spring, Ratchet · p110 · 111113/B
+- 04-15.11 · Pin, Ratchet operating · p110
+- 04-15.12 · Pin, Spring stop · p110
+- 04-15.13 · Plate, Foot control · p110
+- 04-15.14 · Ratchet outer · p110
+- 04-15.15 · Bush · p110
+- 04-15.16 · Ratchet inner · p110 · 110253/A
+- 04-15.17 · Stop plate, Foot control · p110 · 111120/2
+- 04-15.18 · Washer · p110 · 150209/2
+- 04-15.19 · Nut · p110 · 140369/1
+- 04-15.20 · Pin, Adjuster plate · p110 · 111159/B
+- 04-15.21 · Bolt, Bearing cap · p110 · 111102/6
+- 04-15.22 · Foot control lever, Short · p110 · 110263/10
+- 04-15.23 · Spring, kicker shaft · p110 · 146450/B 140324
+- 04-15.24 · Bolt, Bearing cap · p110 · 111103
+- 04-15.25 · 1/4” BSW Bolt (23mm L) · p110 · 144983/A
+- 04-15.26 · Cap, Ball bearing · p112 · 145148/C 111168
+- 04-15.27 · ‘O’ Ring - Bearing cap · p112 · 144981/B
+- 04-15.28 · Nut, LH thread · p112 · 111093/4
+- 04-15.29 · Lock washer · p112 · 111092/C
+- 04-15.30 · Oil thrower, Outer · p112 · 111072/B
+- 04-15.31 · Ball bearing 6303, Main shaft · p112 · 111166
+- 04-15.32 · Copper Washer · p112 · 144601
+- 04-15.33 · Gear Box oil level plug washer · p112 · 144845/A
+- 04-15.34 · Fibre washer Gear Box oil level plug · p112
+- 04-15.35 · Hex Head Screw Plug · p112 · 145235/A
+- 04-15.36 · Plug · p112
+- 04-15.37 · Screw, Short 1/4” BSW x 1-3/16” · p112 · 111054/3 111054/1
+- 04-15.38 · Raised Slotted Cheese Head Screw 1/4” BSW x 1-3/16” · p112 · 145238/1
+- 04-15.39 · Slotted Cheese head screw M5 x 35 · p112 · 145236
+- 04-15.40 · Aluminium washer · p112 · 143078/1
+- 04-15.41 · Screw, Long · p112 · 111053/3
+- 04-15.42 · Hex Head Screw Plug · p112 · 145234/A
+- 04-15.43 · Plug · p112
+- 04-15.44 · Copper washer - Oil filler plug · p112 · 144846/A
+- 04-15.45 · Bush, Foot operating shaft · p112 · 112027/B
+- 04-15.46 · Foot operating lever · p112 · 111171/5
+- 04-15.47 · Plunger, Pawl · p112 · 140332/B
+- 04-15.48 · Spring, Plunger · p112 · 140331/A
+- 04-15.49 · Bush, Lay shaft · p112 · 112029 111100
+- 04-15.50 · Pawl (Sintered) · p112 · 140333/B 141001
+- 04-15.51 · Spindle, Foot starter (Kick starter shaft) · p114 · 111099/21
+- 04-15.52 · ‘O’ Ring · p114 · 140338
+- 04-15.53 · Bolt - stop plate - FS pawl · p114 · 143135 111065
+- 04-15.54 · Stop plate, Pawl · p114 · 142257/B 111064
+- 04-15.55 · Washer Plain (Inches) · p114 · 140083
+
+### [04-20 · Foot change](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=116) · 41
+
+- 04-20.01 · Kick Starter Crank Assembly · p116 · 112024/B
+- 04-20.02 · Gear box cap assembly · p116 · 111122
+- 04-20.03 · Clutch lever · p116 · 140336
+- 04-20.04 · Grease nipple AM6 X 1 · p116 · 113049/2
+- 04-20.05 · Grease nipple BM6 X 1 · p116 · 113072/A
+- 04-20.06 · Bearing cap, clutch lever · p116
+- 04-20.07 · Slotted Cheese Head Screw · p116 · 111102/6
+- 04-20.08 · Adjuster assembly · p116 · 140330/6
+- 04-20.09 · Hex. Thin Nut, 3/8 CEI · p116
+- 04-20.10 · Screw, short · p116 · 111054/3 111054
+- 04-20.11 · Neutral lever · p116 · 110255/6
+- 04-20.12 · Inspection cap · p116 · 145251/D
+- 04-20.13 · Slotted RD. HD. Screw, 3/16 BSF x 3/8” · p116 · 145242/1
+- 04-20.14 · Bush, Eccentric (Inches) · p116 · 111107/3
+- 04-20.15 · Bush, Eccentric (Metric) · p116 · 145245/1
+- 04-20.16 · Hex. Bolt 1/4"BSW X 1" (Inches) · p116 · 111103
+- 04-20.17 · Bolt - 25mm L (Metric) · p116 · 145247/1
+- 04-20.18 · Rubber sleeve, Gear lever (Royal Enfield Logo) · p116
+- 04-20.19 · Rubber sleeve, Gear lever · p116 · 146640/A 145158/B
+- 04-20.20 · Rubber sleeve, Gear lever · p116 · 550507/A
+- 04-20.21 · Slotted Cheese Head Screw · p116 · 142291
+- 04-20.22 · F.C. Pinch Bolt · p116
+- 04-20.23 · Foot change lever assembly · p116 · 143745/2
+- 04-20.24 · Slotted Cheese Head Screw · p116 · 111914
+- 04-20.25 · Nut · p118 · 141051
+- 04-20.26 · Kick Starter Crank · p118
+- 04-20.27 · Ball 1/4" · p118 · 140201
+- 04-20.28 · S. Pedal Spring · p118
+- 04-20.29 · Bolt · p118 · 143199/B
+- 04-20.30 · Pedal, kick starter 500cc · p118
+- 04-20.31 · Rubber sleeve, kick starter pedal (EPDM) · p118 · 146642/A
+- 04-20.32 · Slotted Cheese Head Screw · p118 · 111105/4
+- 04-20.33 · Spring cap · p118 · 145250/B 110257/A
+- 04-20.34 · Spring neutral lever · p118 · 110256/4
+- 04-20.35 · Washer plain neutral lever · p118 · 110258/3
+- 04-20.36 · Washer plain neutral lever · p118 · 145249/A
+- 04-20.37 · Gear indicator · p118 · 145248/A 111104
+- 04-20.38 · Screw · p118 · 142282
+- 04-20.39 · Washer Plain, Operator Shaft Dist · p118 · 111091 111196
+- 04-20.40 · Slotted HD.HD. Screw, long (Inches) · p118
+- 04-20.41 · Slotted Raised Cheese Head Screw (70mm L) (Metric) · p118 · 145237/1
+
+### [04-45 · Inner primary case](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=138) · 37
+
+- 04-45.01 · Chain case inner (Inches) · p138 · 111889
+- 04-45.02 · Chain case inner (Metric) · p138 · 145166/2
+- 04-45.03 · Chain case inner (Diesel type) · p138
+- 04-45.04 · Gasket, crankcase to chaincase · p138 · 144621/A 144621
+- 04-45.05 · Gasket, crankcase to chaincase (3 off holes) · p138 · 146546/A
+- 04-45.06 · Gasket, crankcase to chaincase (6 off holes) · p138 · 146854/B
+- 04-45.07 · Grommet - Alternator (AC/DC Cable) · p140 · 144752/D
+- 04-45.08 · Gasket, Chain case deflector · p140
+- 04-45.09 · Gasket, Chain case deflector · p140 · 146844/A
+- 04-45.10 · Oil seal adaptor · p140 · 111888/A
+- 04-45.11 · Screw - Oil seal adaptor · p140
+- 04-45.12 · Screw - Oil seal adaptor · p140 · 145184/B
+- 04-45.13 · Stud - Stator fixing · p140 · 111334/6
+- 04-45.14 · Stud - Chaincase fixing (Inches) · p140 · 140312
+- 04-45.15 · Stud - Chaincase fixing (Metric) · p140 · 144286/A
+- 04-45.16 · Retainer - Crankcase · p140 · 111866/B
+- 04-45.17 · Washer - Shake proof 5/16” · p140 · 140147
+- 04-45.18 · Spring Washer M8 · p140 · 586038/A 210026
+- 04-45.19 · Hex. Nut 5/16 CEI · p140 · 140079/5
+- 04-45.20 · Nut - Chaincase fixing (Metric) · p140 · 141051
+- 04-45.21 · Dowel pin, chain case · p140 · 140278/A
+- 04-45.22 · Stud - 5/16" BSF X 3-1/8" Chain tensioner (Inches) · p140 · 141245
+- 04-45.23 · Stud - Chain tensioner (Metric) · p140 · 144287/A
+- 04-45.24 · Washer · p142 · 586036/A 140437/1
+- 04-45.25 · Hex. Nut, 5/16 BSF · p142 · 140191/2
+- 04-45.26 · Nut (Metric) · p142 · 141051
+- 04-45.27 · Nut · p142 · 120521
+- 04-45.28 · Screw - Adjusting · p142 · 110201/B 110201/A
+- 04-45.29 · Stud, 3/8 X 2.5" chain case cover fixing (Inches) · p142 · 140277
+- 04-45.30 · Stud, chain case cover fixing (Metric) M10 x 1 · p142
+- 04-45.31 · Stud, metric M10 x 1 x 75 · p142 · 145939/A
+- 04-45.32 · Front Chain · p142 · 113007
+- 04-45.33 · Distance piece - Engine sprocket · p142 · 110056/B
+- 04-45.34 · Engine Sprocket gear 25T · p142 · 110221/12
+- 04-45.35 · Pad, Chain tensioner pad · p142 · 140938/3
+- 04-45.36 · Bush, Chain tensioner pad · p142 · 141246/C
+- 04-45.37 · Clip / Wire Clip - SS (ID-7.8mm) · p144 · 147701/A
+
+### [04-55 · Clutch](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=150) · 47
+
+- 04-55.01 · Clutch steel plate kit (Four piece) · p150 · 597326
+- 04-55.02 · Clutch steel plate kit (Four piece) · p150 · 597051
+- 04-55.03 · Clutch steel plate kit (Three piece) · p150 · 597325 112055
+- 04-55.04 · Clutch friction plate kit (Four piece) · p150 · 597050
+- 04-55.05 · Clutch friction plate kit (Three piece) · p150 · 141992
+- 04-55.06 · Clutch friction disc kit (with Revits) · p150 · 597327 144291
+- 04-55.07 · Clutch ball cage kit · p150 · 597328 144292
+- 04-55.08 · Clutch assembly - 4 Speed - 5 Splines · p150 · 145976/B 142193
+- 04-55.09 · Clutch Rod Repair Kit · p150 · 597114
+- 04-55.10 · Clutch centre and back plate assembly · p150
+- 04-55.11 · Clutch centre and back plate assembly - (E) · p150 · 145780/B
+- 04-55.12 · Clutch centre assy. 350cc (For 3 Plate Clutch) · p150
+- 04-55.13 · Single coil spring coil washer · p150 · 140346/3
+- 04-55.14 · Hex. Nut with Nylon Insert - Main shaft · p150 · 140769
+- 04-55.15 · Sprocket & Drum assembly (4 plate clutch) · p152 · 144495/3
+- 04-55.16 · Sprocket & Drum assembly (3 plate clutch) - 350cc · p152 · 111134/1
+- 04-55.17 · Friction Disc - Old Type · p152 · 144462
+- 04-55.18 · Sprocket · p152 · 144456/C
+- 04-55.19 · Drum, 4 plate clutch sprocket · p152
+- 04-55.20 · Drum, 3 plate clutch · p152
+- 04-55.21 · Clutch sprocket Drum · p152 · 145978/A
+- 04-55.22 · Rivets, clutch sprocket & drum · p152 · 111138/B
+- 04-55.23 · Clutch Ball · p152 · 140107
+- 04-55.24 · Rivets, Ball cage · p152 · 111137/D
+- 04-55.25 · Rivets - Friction disc · p152 · 140752/B 140752/A
+- 04-55.26 · Cage, Clutch ball · p152 · 111155/A
+- 04-55.27 · Retaining Spring · p152 · 111143/A
+- 04-55.28 · Steel plate, Dished · p152 · 144461/1
+- 04-55.29 · Friction plate (Insert type Black) · p152 · 144459/B
+- 04-55.30 · Steel, Plain plate · p152 · 144460/1
+- 04-55.31 · Friction plate (Bonded) · p152 · 144458/3
+- 04-55.32 · Clutch Bonded Plate (3 Plate Clutch) · p152 · 111146
+- 04-55.33 · Clutch front plate · p154 · 144463/A
+- 04-55.34 · Clutch front plate · p154 · 140347
+- 04-55.35 · Clutch Spring · p154 · 145355
+- 04-55.36 · Screw - Clutch cap · p154 · 140321/4
+- 04-55.37 · Lock washer, Internal Teeth · p154 · 140129
+- 04-55.38 · Clutch cap · p154 · 140349/1 111150
+- 04-55.39 · Bearing washer (ORG washer) · p154 · 144465
+- 04-55.40 · Clutch pad (extension shaft tip) · p154 · 144464 144464/C
+- 04-55.41 · Clutch Rod Pad (w/o extn. tip) · p154 · 140343
+- 04-55.42 · Clutch Rod (3 Plate Clutch system) · p154 · 144466
+- 04-55.43 · Clutch rod · p154 · 144497
+- 04-55.44 · Ball, 1/4" · p154 · 140201
+- 04-55.45 · Clutch Spring (Old Type) · p154 · 140322/A
+- 04-55.46 · Clutch Centre & back plate assy., 3 Plate clutch · p154 · 111185/4
+- 04-55.47 · Clutch rod Long · p154 · 110250
+
+### [04-60 · Alternator](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=156) · 13
+
+- 04-60.01 · Alternator set - 12V AC/DC · p156 · 170413/E 560045/A
+- 04-60.02 · Alternator Set - 12 V · p156 · 141626
+- 04-60.03 · Stator - 1 Phase, IPP · p156 · 141721/3
+- 04-60.04 · Stator Assembly - 12V AC/DC · p156 · 143633
+- 04-60.05 · Rotor Assembly · p156 · 143766/B
+- 04-60.06 · Rotor Assy. - ACG Aluminium · p158 · 560620/B
+- 04-60.07 · Rotor Assy. with Keeper · p158 · 141625/3
+- 04-60.08 · Single Coil Spring Lock Washer 20.2 x 32.2 x 2 · p158 · 140318/B
+- 04-60.09 · Nut - Rotor 9/16” x 20 TPI · p158 · 140317/1
+- 04-60.10 · Spacer Ø 12.5 x 7.3 x 7 · p158 · 500916/B
+- 04-60.11 · Lock washer - Stator fixing · p158 · 142604
+- 04-60.12 · Nut - For fixing stator · p158 · 151910
+- 04-60.13 · Distance piece - Alternator 19 x 32 x 19 · p158 · 140311/B
+
+### [04-65 · Outer primary cover](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=160) · 23
+
+- 04-65.01 · Chaincase outer (Inches) · p160 · 143907/B 143907
+- 04-65.02 · Chaincase outer (Metric) · p160 · 144917/4
+- 04-65.03 · Rubber seal - Chain case outer · p160 · 140297/C
+- 04-65.04 · Oil level plug (Inches) - Chaincase · p160 · 144635 140309
+- 04-65.05 · Oil level plug (Metric) - Chaincase · p160 · 144921/B
+- 04-65.06 · Fiber washer (Inches) · p160 · 140299
+- 04-65.07 · Fiber washer (Metric) · p160 · 144915/A
+- 04-65.08 · Plug Inspection (Inches) 1.0” x 20 TPI · p160 · 140313
+- 04-65.09 · Inspection plug (Metric) · p160 · 144922/B
+- 04-65.10 · Plug - Chain case · p162 · 144847
+- 04-65.11 · Plug Inspection (Metric) · p162 · 145681/A
+- 04-65.12 · Plug Inspection (Screw Type) · p162 · 140564
+- 04-65.13 · Fiber washer, Oil filler plug (Inches) 25.4 x 31.8 x 1.2 · p162 · 140314
+- 04-65.14 · Fiber washer, Oil filler plug (Metric) - New Type · p162 · 144920/A
+- 04-65.15 · Fiber washer (Inches) · p162 · 144795
+- 04-65.16 · Fiber washer (Metric) 13 x 28.5 x 1.5 · p162 · 145164/A
+- 04-65.17 · ‘O’ Ring (Dome Nut) · p162 · 145834/A
+- 04-65.18 · Cap Nut, 3/8” CEI · p162 · 140282
+- 04-65.19 · Cap (Dome) nut (Metric) M10 x 1 · p162 · 145165/B
+- 04-65.20 · Dome nut (Metric) M10 x 1 · p162 · 145832/A
+- 04-65.21 · Plain washer (Inches) (Chain case front half stud) · p162 · 170288
+- 04-65.22 · Plain washer (Metric) · p162 · 145171
+- 04-65.23 · ‘O’ Ring (Dome Nut) · p162 · 145834/A
+
+
+## Breathing and fuel
+
+### [05-10 · Slide carburettor](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=164) · 44
+
+- 05-10.01 · Carburetor 350cc · p164 · 144732/A
+- 05-10.02 · Air Adjuster Spring · p164 · 141947
+- 05-10.03 · Air screw · p164 · 141951
+- 05-10.04 · Screw - Throttle adjuster · p164 · 141958
+- 05-10.05 · Spring - Throttle adjuster · p164 · 141952
+- 05-10.06 · “O” Ring, Throttle screw · p164 · 141946
+- 05-10.07 · Valve seat packing · p164 · 141967
+- 05-10.08 · Needle valve assembly · p164 · 141969
+- 05-10.09 · Washer, Main jet · p164 · 141966
+- 05-10.10 · Main jet 90 · p164 · 141948
+- 05-10.11 · Pilot jet · p164 · 141977
+- 05-10.12 · Needle jet - VM 24 · p164 · 141978
+- 05-10.13 · Hinge pin · p164 · 141950
+- 05-10.14 · Float assembly · p166 · 141970
+- 05-10.15 · Float chamber gasket · p166 · 141953
+- 05-10.16 · Float chamber body · p166 · 141968
+- 05-10.17 · Spring washer · p166 · 141963
+- 05-10.18 · Screw - Float chamber · p166 · 141964
+- 05-10.19 · Throttle valve piston - VM 24 - 2.0 · p166 · 141957
+- 05-10.20 · Jet needle - VM 28 4DH7-3 · p166 · 141945
+- 05-10.21 · Spring clip · p166 · 141965
+- 05-10.22 · Spring plate · p166 · 141959
+- 05-10.23 · Spring - Throttle valve · p166 · 141954
+- 05-10.24 · Washer rubber - Mixing chamber cap · p166 · 141974
+- 05-10.25 · Mixing chamber cap · p166 · 141973
+- 05-10.26 · Lock nut - Throttle cable adjuster · p166 · 141975
+- 05-10.27 · Adjuster - Throttle cable · p166 · 141976
+- 05-10.28 · Throttle Cable Cap · p168 · 141956
+- 05-10.29 · Plunger assembly · p168 · 141972
+- 05-10.30 · Spring · p168 · 141960
+- 05-10.31 · Lever assembly - Starter · p168 · 141971
+- 05-10.32 · Washer · p168 · 141949
+- 05-10.33 · Spring plate · p168 · 141955
+- 05-10.34 · Guide holder · p168 · 141962
+- 05-10.35 · Starter Plunger Cap · p168 · 141961
+- 05-10.36 · Gasket, Carburetor flange · p168 · 146849/A
+- 05-10.37 · Gasket, Carburetor flange - 350cc · p168
+- 05-10.38 · Spacer · p168 · 141515/A
+- 05-10.39 · Flange assembly · p168 · 112089 143287
+- 05-10.40 · Spring, Auxiliary air screw · p168 · 112096/A 112096
+- 05-10.41 · Screw, Auxiliary air · p168 · 112095/B
+- 05-10.42 · Tube, Flexible · p168 · 141831
+- 05-10.43 · Pipe / Tube for Carb. Flange · p168 · 144084
+- 05-10.44 · Washer - Metal 5/16” shake proof · p170 · 140147
+
+### [06-10 · Intake chamber](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=182) · 26
+
+- 06-10.01 · Resonator box - Black · p182 · 801267 145449/B
+- 06-10.02 · Resonator box - Black · p182 · 801484 146525
+- 06-10.03 · Beading (Old type) · p182 · 145456/A
+- 06-10.04 · Gasket Rubber Beading - Resonator · p182 · 592596/A
+- 06-10.05 · Bottom cover · p182 · 801127
+- 06-10.06 · Plain Washer · p182 · 586032/A 141061/1
+- 06-10.07 · Hex screw M6 x 27 · p182
+- 06-10.08 · Flanged Hex Bolt M6 x 28 · p182 · 586042/A 145861/A
+- 06-10.09 · Hex. Screw M6 x 16 · p182 · 142274 145961/A
+- 06-10.10 · M6 x 1 x 14 MM Hex. Flange Screw · p182 · 147617/A
+- 06-10.11 · Flanged Hex bolt M6 x 20 · p182
+- 06-10.12 · Lock Washer, Internal Teeth · p182 · 140129
+- 06-10.13 · Hexagonal Bolt M8 x 1.25 x 70 · p182 · 111901/A
+- 06-10.14 · Hex Bolt M8 x 40L · p182 · 143657
+- 06-10.15 · Hex Bolt M8 x 40L · p182 · 586049/A 143657
+- 06-10.16 · Bracket · p182 · 801066
+- 06-10.17 · Washer shake proof 5/16” · p184 · 140147
+- 06-10.18 · Spring Washer M8 · p184 · 586038/A 210026
+- 06-10.19 · Nut · p184 · 141051
+- 06-10.20 · Hose clip · p184 · 500711/A
+- 06-10.21 · Hose clip S.S. · p184 · 146318/A
+- 06-10.22 · Bellows - A/F · p184 · 141829/A
+- 06-10.23 · Pipe / Tube for Carb. Flange · p184 · 144084 370169
+- 06-10.24 · Suction pipe · p184 · 143497/B
+- 06-10.25 · Suction pipe, Connection Tube PVS - Rubber · p184 · 146528/A
+- 06-10.26 · Hose clip · p184 · 142179
+
+### [06-20 · Breather equipment](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=186) · 35
+
+- 06-20.01 · Breather box assy · p186 · 560151/A
+- 06-20.02 · Breather box assy - Metal · p186 · 147529/A
+- 06-20.03 · Breather box · p186
+- 06-20.04 · Breather box Assy. - Homologation (Metal) · p186 · 146274/A
+- 06-20.05 · Breather return tube (14 OD / 10 ID x 155L) · p186 · 145455/B
+- 06-20.06 · Breather return tube · p186 · 147007/B
+- 06-20.07 · Breather pipe, Short · p186 · 143484/B
+- 06-20.08 · Breather pipe - B.box to A/F · p186 · 560156/B 560156/A
+- 06-20.09 · Breather pipe, Long (New oil circuit) L 300 x OD 14 · p186 · 500126/B 500126/A
+- 06-20.10 · Clip, Hose · p188 · 140573/B
+- 06-20.11 · Hex Bolt M6 x 10 · p188 · 141093 586048/A
+- 06-20.12 · Washer · p188 · 143496/A 143496
+- 06-20.13 · Hexagonal Nut M6 x 1 (Metric) · p188 · 586029/A 141060
+- 06-20.14 · Pulse Air Valve - PAV Unit (TCI) · p188 · 510187/B
+- 06-20.15 · PAV - Assy · p188 · 147616/A
+- 06-20.16 · PAV Tube - A/F to PAV Unit L 675 x OD 14 · p188 · 146748/A
+- 06-20.17 · Braided hose PAV Synthetic rubber · p188 · 510189/F
+- 06-20.18 · Hose clip · p188 · 146318/A
+- 06-20.19 · Clip for Crankcase D/S (Stainless Steel Hose Clamp 12) · p188 · 146479
+- 06-20.20 · Hexagonal Nut M6 x 1 (Metric) · p188 · 586029/A 141060
+- 06-20.21 · Hexagonal Nut M6 x 1 x 7 · p188 · 586021/A 141306/2
+- 06-20.22 · Lock Washer, Internal Teeth · p188 · 140129
+- 06-20.23 · Hex. Bolt M6 x 1 x 20 · p188 · 111846
+- 06-20.24 · Flange Bolt, PAV Mounting · p188 · 586042/A 145861/A
+- 06-20.25 · PAV Tube · p188 · 510190/C 510190/B
+- 06-20.26 · Hex. screw M5 x 12 · p188 · 142528
+- 06-20.27 · Lock Washer, Internal Teeth · p190 · 140129
+- 06-20.28 · Nut · p190 · 141862
+- 06-20.29 · PAV Unit Bracket · p190
+- 06-20.30 · PAV Bracket · p190 · 147503/A
+- 06-20.31 · Breather bolt · p190 · 500110/E
+- 06-20.32 · Clip, Breather tube · p190 · 146333/A
+- 06-20.33 · Grommet · p190 · 147502/A
+- 06-20.34 · Bush - PAV · p190 · 147504/A
+- 06-20.35 · Grommet - Homologation · p190 · 146295/A
+
+### [06-30 · Filter housing](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=192) · 22
+
+- 06-30.01 · Air filter assembly, Black · p192
+- 06-30.02 · Air filter body, Black · p192 · 801002
+- 06-30.03 · Stud - Air filter · p192
+- 06-30.04 · Air filter element · p192 · 112161
+- 06-30.05 · Air filter element · p192 · 143548/A 500702
+- 06-30.06 · Air Filter (Spares) · p192 · 110673
+- 06-30.07 · Element retainer, Black · p192
+- 06-30.08 · Double Coil Spring Lock Washer · p192 · 110656
+- 06-30.09 · Washer · p192 · 586032/A 141061/1
+- 06-30.10 · Nut · p194
+- 06-30.11 · Hex. Screw M6 x 16 · p194 · 142274
+- 06-30.12 · Hexagonal Nut M6 x 1 (Metric) · p194 · 586029/A 141060
+- 06-30.13 · Washer · p194 · 586032/A 141061/1
+- 06-30.14 · Lock Washer, Internal Teeth · p194 · 140129
+- 06-30.15 · Washer, Shake proof 5/16” · p194 · 140147
+- 06-30.16 · Spring Washer M8 · p194 · 586038/A 210026
+- 06-30.17 · Nut · p194 · 141051
+- 06-30.18 · Bracket - Air filter - Black · p194 · 801066
+- 06-30.19 · Hexagonal Bolt M8X1.25X70 · p194 · 111901/A
+- 06-30.20 · Bellows, Air filter to carburetor · p194 · 141829/A
+- 06-30.21 · Worm Clip · p194
+- 06-30.22 · Sticker · p194 · 110414
+
+### [07-10 · Exhaust](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=198) · 34
+
+- 07-10.01 · Silencer assy with bracket · p198 · 112162
+- 07-10.02 · Silencer Std (Short), Plated · p198 · 112163
+- 07-10.03 · Silencer assy with bracket · p198 · 145434/A 145787/A
+- 07-10.04 · Slotted Cheese Head Screw · p198 · 142258
+- 07-10.05 · Plain Washer, M8 · p198 · 140080/2
+- 07-10.06 · Plain Washer, M8 · p198 · 586036/A 140080/2
+- 07-10.07 · Washer shake proof 5/16” · p198 · 140147
+- 07-10.08 · Spring Washer M8 · p198 · 586038/A 210026
+- 07-10.09 · Nut · p198 · 141051
+- 07-10.10 · Hexagonal Nylock Nut M8 x 9.5 · p198 · 586004/A 142182
+- 07-10.11 · Flange, Nut · p200 · 586005/A 145867/A
+- 07-10.12 · Exhaust pipe Std - Plated · p200 · 144055
+- 07-10.13 · Exhaust pipe Std - Plated Modified · p200 · 147220/B
+- 07-10.14 · Silencer, Short · p200 · 112163
+- 07-10.15 · Silencer, Long - Plated Noise Norms · p200 · 145435/A 144193
+- 07-10.16 · Silencer, Long · p200 · 145435/A
+- 07-10.17 · Slotted Cheese Head Screw · p200 · 591578/A 141044
+- 07-10.18 · Washer · p200 · 586032/A 141061/1
+- 07-10.19 · Hexagonal Nut M6 x 1 (Metric) · p200 · 586029/A 141060
+- 07-10.20 · Silencer Bracket · p202 · 112165
+- 07-10.21 · Silencer Bracket · p202 · 147501/A
+- 07-10.22 · Silencer Bracket - Dull Plated · p202
+- 07-10.23 · Slotted Cheese Head Screw · p202 · 111715
+- 07-10.24 · Flange Hex Bolt M8 x 10 · p202 · 586014/A 145872/B
+- 07-10.25 · Tail Cup · p202 · 146162/A
+- 07-10.26 · Gasket · p202 · 146046/A
+- 07-10.27 · Gasket · p202 · 146853/A
+- 07-10.28 · Cover Plate · p202
+- 07-10.29 · Hex. Screw · p202 · 500355
+- 07-10.30 · Flanged Screw M6 x 20 · p202 · 586042/A 145861/A
+- 07-10.31 · Hex Flanged bolt M8 x 10 · p202 · 586014/A 145872/B
+- 07-10.32 · Guard - exhaust pipe- plated · p202 · 147195/A
+- 07-10.33 · B 5.5 Punched Washer · p202 · 540078
+- 07-10.34 · Mushroom head screw M5x8 · p202 · 147559/A
+
+### [11-10 · Petrol tank](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=258) · 29
+
+- 11-10.01 · Petrol tank Motif - LH & RH Kit - Wire Logo · p258 · 144339
+- 11-10.02 · Fuel tank, Std. Black (C. Key Type) · p260
+- 11-10.03 · Fuel tank, Black - Bx · p260
+- 11-10.04 · Washer - Petrol tank filler cap · p264
+- 11-10.05 · Slotted RD. HD. Screw, 6BA X 3 Motif · p264 · 140470
+- 11-10.06 · Petrol tank Motif - RH · p264
+- 11-10.07 · Petrol tank Motif - RH · p264 · 145793/A
+- 11-10.08 · Petrol tank Motif - LH · p264
+- 11-10.09 · Petrol tank Motif - LH · p264 · 145794/A
+- 11-10.10 · Fuel tank Motif -Pommel · p264
+- 11-10.11 · Flanged hex nut M10 x 1.25 · p264 · 593011/C 145868/A
+- 11-10.12 · Nut · p264 · 140302/3 586057/A
+- 11-10.13 · Lock Washer · p266 · 140303
+- 11-10.14 · Lock Washer · p266 · 586018/A 140304/1
+- 11-10.15 · Rough washer Fuel tank (M9 x M22) · p266 · 140527
+- 11-10.16 · Plain Washer · p266
+- 11-10.17 · Plain Washer, M6 · p266 · 586035/A 140383/3
+- 11-10.18 · Sleeve · p266 · 110406
+- 11-10.19 · Sleeve (Short) · p266
+- 11-10.20 · Fuel tank sleeve long · p266 · 145870/A
+- 11-10.21 · Sleeve · p266 · 146754/A
+- 11-10.22 · Rubber Sleeve · p266 · 110405
+- 11-10.23 · Tube - Fuel Tank Sleeve Short · p266 · 145869/A
+- 11-10.24 · Petrol Tank Sleeve assembly · p266 · 110422
+- 11-10.25 · Stud -3/8 CEI X 3-1/4" Petrol tank front · p266 · 140471
+- 11-10.26 · Flanged hex bolt M10 x 75 · p266 · 594545/A 145875/A
+- 11-10.27 · Stud - 3/8 CEI X 2-5/8" fuel tank · p268 · 140472
+- 11-10.28 · Flanged hex bolt M10 x 60 - Fuel tank · p268 · 593010/C 145876/A
+- 11-10.29 · Fuel tank cap · p268
+
+### [11-20 · Fuel tap](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=270) · 5
+
+- 11-20.01 · Fuel tap assembly (Cock with Adaptor) · p270 · 147022/A
+- 11-20.02 · Washer - Fiber Breather Box Drain · p270 · 143496/A
+- 11-20.03 · Hex. Screw, M6 x 25 · p270 · 586053/A 143498
+- 11-20.04 · Copper washer · p270 · 144636/A
+- 11-20.05 · Washer, Fiber · p270 · 140466/B
+
+
+## Steering and front wheel
+
+### [08-10 · Handlebar](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=204) · 39
+
+- 08-10.01 · Handle bar assembly - Drum · p204
+- 08-10.02 · Handle bar assembly - Std - PJB · p204 · 147475/A
+- 08-10.03 · Mirror Set · p204 · 597117
+- 08-10.04 · Hand grip set · p204 · 597207
+- 08-10.05 · Lever assembly LH · p204 · 143331
+- 08-10.06 · Lever assembly LH · p204 · 143331
+- 08-10.07 · Lever assy. LH (Longer) - (Damper weight handlebar) · p204
+- 08-10.08 · Lever and holder assy. LH (without clutch switch)-Drum Brake · p204 · 146875/A
+- 08-10.09 · Lever assy LH · p206 · 147363/A
+- 08-10.10 · Lever assembly RH with holder - Drum Brake · p206 · 145422/A
+- 08-10.11 · Lever assembly RH - Longer (Damper weight handlebar) · p206
+- 08-10.12 · Lever assembly RH - Drum (Ref. Electra) · p206 · 146070/A
+- 08-10.13 · Lever assembly RH with Holder · p206 · 147364/A
+- 08-10.14 · Lever assembly RH (Front brake control assy.) · p206 · 143347
+- 08-10.15 · Handle bar, Plated Std · p206 · 147177/A 110119
+- 08-10.16 · LH Switch module · p206 · 144353/B
+- 08-10.17 · Switch assembly LH · p208
+- 08-10.18 · Rotor assembly · p208
+- 08-10.19 · Hand grip with sleeve - RH · p208 · 145193 145523/A
+- 08-10.20 · Dummy grip LH · p208 · 145192
+- 08-10.21 · Dummy grip LH · p208 · 145522/A
+- 08-10.22 · Dummy grip · p208
+- 08-10.23 · Rear view mirror LH · p210 · 143357
+- 08-10.24 · Rear view mirror RH · p210 · 143358
+- 08-10.25 · Bush, Cable stop, Throttle · p210 · 143314
+- 08-10.26 · Front brake light switch (Old Type) · p210 · 143350
+- 08-10.27 · Front brake lever bracket · p210 · 143348
+- 08-10.28 · Front brake lever - Powder Coated, Drum · p210 · 143349
+- 08-10.29 · Clutch lever bracket · p210 · 143332
+- 08-10.30 · Clutch lever - Powder Coated · p210 · 143333
+- 08-10.31 · Clutch lever fixing screw · p212 · 143336
+- 08-10.32 · Lever fixing screw lock nut (nyloc) · p212 · 143337
+- 08-10.33 · Bracket clamp screw washer · p212 · 143339
+- 08-10.34 · Lever bracket clamp screw · p212
+- 08-10.35 · Cable adjuster · p212
+- 08-10.36 · Cable adjusting screw lock nut · p212
+- 08-10.37 · Switch Module RH. New · p212 · 144354/B
+- 08-10.38 · Rotor body assembly · p212 · 210776
+- 08-10.39 · Decompressor lever (Engine stop lever) · p212 · 143343
+
+### [08-20 · Control cables](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=214) · 16
+
+- 08-20.01 · Control Cable Kit with Speedo cable · p214 · 597158
+- 08-20.02 · Cable Kit Bullet 350 · p214 · 597113
+- 08-20.03 · Throttle cable · p214 · 143312/A
+- 08-20.04 · Front brake cable · p214 · 143311
+- 08-20.05 · Front brake cable · p214 · 145298/B
+- 08-20.06 · Front brake cable · p214 · 147107/B
+- 08-20.07 · Clutch cable · p214 · 143310
+- 08-20.08 · Clutch cable · p214 · 145228/9 143310
+- 08-20.09 · Clutch cable · p214 · 145408/D 145408/A
+- 08-20.10 · Clutch cable · p214 · 145782/A
+- 08-20.11 · Decompression cable · p216 · 143323/A
+- 08-20.12 · Cable strap, Small 6" · p216 · 141161/C
+- 08-20.13 · Cable strap, Long 8" · p216 · 141162/C
+- 08-20.14 · Speedo Cable Complete Assy. - Old Type · p216 · 145980/D
+- 08-20.15 · Speedo Cable Complete Assy. - New Type · p216 · 590273/A
+- 08-20.16 · Inner Cable Speedometer - Old Type · p216 · 124267
+
+### [09-10 · Casquette and headset](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=224) · 52
+
+- 09-10.01 · Front Fork & H/L Casing Assy. Black (Threaded MTG Type) · p224 · 141690
+- 09-10.02 · Ball race kit with cover · p224 · 597204 597010
+- 09-10.03 · Front Fork & H/L Casing Assy. Black (Non-Threaded MTG Type) · p224 · 888325
+- 09-10.04 · Head lamp casing assy. with race & cover - Black · p224 · 142770
+- 09-10.05 · Ball race Cover · p224 · 145446/A 144603
+- 09-10.06 · Cover, ball race · p224
+- 09-10.07 · Ball race, Head lamp casing · p224 · 144583/F
+- 09-10.08 · Ball 1/4" · p224 · 140201
+- 09-10.09 · Ball race, Frame · p224 · 144582/E 144582
+- 09-10.10 · Ball race, Frame - head tube · p224
+- 09-10.11 · Ball race fork 01 crown · p224 · 144581/F
+- 09-10.12 · Steering stem · p224 · 801275 801005
+- 09-10.13 · Plain Washer, M8 · p224 · 140080/2
+- 09-10.14 · Plain Washer, M8 · p224 · 586036/A 140080/2
+- 09-10.15 · Hexagonal Nylock Nut M8 x 9.5 · p224 · 586004/A 142182
+- 09-10.16 · Nut M8 · p224 · 586005/A 145867/A
+- 09-10.17 · Number plate, Front · p224 · 845001 801008
+- 09-10.18 · Hex screw 75L · p224 · 591462/A 586072/A
+- 09-10.19 · Flange bolt (M8 x 70) · p224 · 145863/A
+- 09-10.20 · Bolt M8 x 65 · p224 · 111901
+- 09-10.21 · Fork Plug Screw - (Threaded Fork) · p224 · 140553
+- 09-10.22 · “O” Ring · p226 · 150254/B
+- 09-10.23 · Stem Lock nut · p226 · 110116/B
+- 09-10.24 · Washer · p226 · 140189/3 586080/A
+- 09-10.25 · Washer · p226 · 140206/5
+- 09-10.26 · Washer SS (H/B Clip Screw) · p226 · 144945
+- 09-10.27 · Washer Plain · p226
+- 09-10.28 · Handle Bar Clip Screw (Metric) Chrome Plated · p226 · 143823
+- 09-10.29 · M8x48 Hex SS Bolt (304 Grade) · p226 · 146032/A
+- 09-10.30 · Stud · p226 · 143818/1
+- 09-10.31 · Washer · p226 · 146610/A
+- 09-10.32 · Nut · p226 · 143825/1
+- 09-10.33 · Nut - H.B. Clip Screw · p226
+- 09-10.34 · Clip, Handle bar plated · p226 · 140202/B
+- 09-10.35 · Sleeve, Tapped - Thread · p226 · 140195
+- 09-10.36 · Sleeve, Threaded · p226 · 147561/A
+- 09-10.37 · Sleeve, Plain · p226 · 140196/D 140196/C
+- 09-10.38 · Hex. Socket head screw, 3/8"BSFX 1-1/2" · p226 · 140194
+- 09-10.39 · Hex. Socket head cap screw M10 x 1.5 x 35 · p226 · 147560/A
+- 09-10.40 · HLC Adaptor (Plated) · p226 · 500809/C 500809
+- 09-10.41 · HLC Adaptor (Plated) · p226
+- 09-10.42 · Rubber spacer · p226 · 140193/B 140193
+- 09-10.43 · Bush · p226 · 143906/B 143906
+- 09-10.44 · Cover tube, Black · p226 · 866013
+- 09-10.45 · Cover tube, Black · p226 · 801006
+- 09-10.46 · Nut M8 · p228 · 141051
+- 09-10.47 · Domed Cap Nut M8 · p228 · 145233
+- 09-10.48 · Head lamp casing - Black (No Thread) · p228 · 801604
+- 09-10.49 · Head lamp casing - Black (Painted) · p228 · 801600
+- 09-10.50 · Head lamp casing - Black · p228 · 801124
+- 09-10.51 · Head lamp casing - Peacock Blue (E/L w/o Hole) · p228
+- 09-10.52 · Grommet, Rubber Guide · p230 · 140872/B
+
+### [09-20 · Telescopic fork](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=232) · 48
+
+- 09-20.01 · Oil seal kit · p232 · 144294
+- 09-20.02 · Oil seal kit · p232 · 597203
+- 09-20.03 · Fork end set with oil seal (Drum) · p232 · 597346
+- 09-20.04 · Fork spring stud kit · p232 · 597340
+- 09-20.05 · Fork end RH assy · p232 · 141681
+- 09-20.06 · Fork end RH assy · p232 · 147604/A
+- 09-20.07 · Fork end LH assy · p232 · 141682
+- 09-20.08 · Front Fork assy., Std - LH · p232 · 147601/A
+- 09-20.09 · Spring Front fork · p234 · 110142/6
+- 09-20.10 · Spring,Long Drum · p234 · 143899/2
+- 09-20.11 · Spring,Long - Disc · p234 · 144219/1 143891
+- 09-20.12 · “O” Ring · p234 · 140338
+- 09-20.13 · Main tube - 350cc · p234 · 144467
+- 09-20.14 · Nut,Spring guide · p234 · 141414
+- 09-20.15 · Spring Guide · p234 · 110143
+- 09-20.16 · Spring - (Guide Bottom) · p234 · 142868
+- 09-20.17 · Oil Valve plate · p234 · 140184
+- 09-20.18 · Circlip · p234 · 140185/B
+- 09-20.19 · Fork Spring Stud · p234 · 141428
+- 09-20.20 · Spring,Short · p234 · 143898/A
+- 09-20.21 · Spacer · p234 · 142239/C
+- 09-20.22 · Circlip · p234 · 141417/A
+- 09-20.23 · Valve plate · p234 · 140219
+- 09-20.24 · Valve port · p234 · 124346
+- 09-20.25 · Oil Control Collar · p236 · 141421
+- 09-20.26 · Circlip · p236 · 124342/A
+- 09-20.27 · Oil seal (HT) · p236 · 144468/B
+- 09-20.28 · Front Fork Oil seal · p236 · 140652
+- 09-20.29 · Spacer - Fork Oil Seal Tube Plastic · p236 · 140895 144469/A
+- 09-20.30 · Fork end RH - Buffed, Std · p236 · 124338 124339/13
+- 09-20.31 · Stud, 5/16 X 22 BSF, RH Mudguard stay · p236 · 140403
+- 09-20.32 · Stud 5/16 X 1 X 22 BSF, Mudguard stay · p236 · 140404
+- 09-20.33 · Bottom Tube Lug Cap · p236 · 110121
+- 09-20.34 · Stud, 5/16"BSF X 1-3/4' · p236 · 140177
+- 09-20.35 · Washer, Shake proof 5/16” · p236 · 140147
+- 09-20.36 · Spring Washer M8 · p236 · 586038/A 210026
+- 09-20.37 · Hex. Nut, 5/16 BSF, Fork end stud · p236 · 140178
+- 09-20.38 · Cable Adjuster Carrier · p236 · 141192
+- 09-20.39 · Washer - D Plug · p236 · 144601
+- 09-20.40 · Washer, Copper · p236 · 144846/A
+- 09-20.41 · Fibre Washer · p236 · 140128
+- 09-20.42 · Washer Plain · p236
+- 09-20.43 · Fork spring stud nut · p236 · 140186
+- 09-20.44 · Washer · p238 · 586032/A 141061/1
+- 09-20.45 · Hexagonal nut M6 x 1 x 7 (For disc brake bikes) · p238 · 586021/A 141306/2
+- 09-20.46 · Fork end LH, Std (Buffed) · p240 · 124340 124341
+- 09-20.47 · Washer- Front Fork Top Bolt · p240 · 147076/A
+- 09-20.48 · Flanged Bolt Fork Top · p240 · 147088/A
+
+### [10-10 · Front guard](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=242) · 18
+
+- 10-10.01 · Front mudguard stay kit, Black · p242 · 597097
+- 10-10.02 · Front Mudguard Stay Fasteners Kit · p242 · 597164
+- 10-10.03 · Front Mudguard, Black · p242 · 801046
+- 10-10.04 · Stay front, Black · p244 · 801043
+- 10-10.05 · Washer 5/16” shake proof · p244 · 140147
+- 10-10.06 · Spring Washer M8 · p244 · 586038/A 210026
+- 10-10.07 · Hex nut, 5/16” BSF · p244 · 140191/2
+- 10-10.08 · Stay center, Black · p244 · 801044
+- 10-10.09 · Stay Rear, Black · p244 · 801045
+- 10-10.10 · Screw M6 x 15 · p244 · 593005/A 153355/4
+- 10-10.11 · Lock Washer, Internal Teeth · p244 · 140129
+- 10-10.12 · Hex nut (Inches) · p246 · 140056/3
+- 10-10.13 · Cable guide · p246 · 142532/B
+- 10-10.14 · Mudguard Grommet · p246 · 146305/E
+- 10-10.15 · Flange Hex screw M8 x 16 · p246 · 586002/A 145862/A
+- 10-10.16 · Hex Bolt M8 x 40L · p246 · 142258
+- 10-10.17 · Pan head screw M6x15 · p246 · 145883/A
+- 10-10.18 · Hexagonal Nut M6 x 1 x 17 · p246 · 586021/A 141306/2
+
+### [10-20 · Front wheel](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=248) · 35
+
+- 10-20.01 · Front wheel assembly (Drum) · p248 · 143966
+- 10-20.02 · Front wheel assembly (Drum) - 3.25 x 19” · p248 · 147283/D
+- 10-20.03 · Front Wheel Assy with cover plate - Drum · p248 · 147283/A
+- 10-20.04 · Front hub assembly (Twin Lead Brakes) · p248
+- 10-20.05 · Front spindle kit · p248 · 144293
+- 10-20.06 · Front wheel bearing kit · p248 · 144295
+- 10-20.07 · Tyre & Tube Kit 3.25 X 19” · p248 · 888048
+- 10-20.08 · Front Wheel Spokes and Nipple Kit 7" - Drum Type · p248 · 112154 597235
+- 10-20.09 · Nut · p248 · 124334/3 586066/A
+- 10-20.10 · Speedo hub drive assembly - Drum Type · p248 · 144571/B
+- 10-20.11 · Speedo hub drive assembly - Drum Type (New Type) · p248 · 592631/A
+- 10-20.12 · Collar, Speedo drive · p248 · 110334/D
+- 10-20.13 · Retainer · p250 · 110293/2
+- 10-20.14 · Felt washer · p250 · 110292/C
+- 10-20.15 · Retainer · p250 · 110970/B
+- 10-20.16 · Grease seal (For disc brake bikes) · p250 · 141109/1
+- 10-20.17 · Bearing, Rubber seal 6203 RS1-C3 Single Side · p250 · 145552/B 124316
+- 10-20.18 · Bearing, Rubber seal 6203 RS1-C3 (D/S sealed) 17x40x12 · p250 · 150324/A
+- 10-20.19 · Wheel rim WM 2-19, 2mm Thickness · p250 · 141133/A
+- 10-20.20 · Wheel rim WM 1.5mm Thickness · p250 · 147507/A
+- 10-20.21 · Spoke nipples · p250 · 110349
+- 10-20.22 · Nipple · p250 · 110109/B
+- 10-20.23 · Spokes, Outer · p250 · 142176
+- 10-20.24 · Front wheel spokes outer, White · p250 · 143791
+- 10-20.25 · Spokes, Inner · p250 · 142175/3
+- 10-20.26 · Front wheel spokes Inner BK · p250 · 143789
+- 10-20.27 · Hub, Front brake 7" · p250 · 143969/D
+- 10-20.28 · Hub, Front brake 7" · p250 · 804007
+- 10-20.29 · Spindle · p250 · 586061/A 124333/8
+- 10-20.30 · Tube 3.25 x 19” · p252 · 110280
+- 10-20.31 · Tyre Ribbed 3.25 x 19” · p252 · 110278
+- 10-20.32 · Rim tape · p252 · 140355/B 140355
+- 10-20.33 · Spokes, Outer (Old Type) · p252
+- 10-20.34 · Spokes, Inner (Old Type) · p252
+- 10-20.35 · Front hub Dia 6” (Old Type) · p252
+
+### [10-30 · Twin leading shoes](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=254) · 44
+
+- 10-30.01 · Cover plate assembly 7" Dia · p254
+- 10-30.02 · Brake Lining Kit - Rivet Type - 6” Dia · p254 · 111798
+- 10-30.03 · Link rod Assembly (Trunion Nut Kit) · p254 · 142900/B
+- 10-30.04 · Brake shoe Assy. · p254 · 145585/A 143971
+- 10-30.05 · Brake shoe bonded - 7” Dia · p254 · 144275
+- 10-30.06 · Front Shoe Assy. ASB Free · p254 · 145756/A
+- 10-30.07 · Spring - Shoe return front brake · p254 · 140374/B
+- 10-30.08 · Operating cam · p254 · 145754/B 142855/A
+- 10-30.09 · Front Brake Operating cam (For wear indicator) · p254 · 593075/C 147151/A
+- 10-30.10 · Felt washer · p254 · 140378/C
+- 10-30.11 · Distance collar (Spacer) · p254 · 142239/C
+- 10-30.12 · Cover plate · p254 · 147788/A 143970
+- 10-30.13 · Nut, Cover Plate · p254 · 140388
+- 10-30.14 · Link rod · p254
+- 10-30.15 · Trunion (LH Thread) · p254
+- 10-30.16 · Nut - Link rod (LH Thread) · p254
+- 10-30.17 · Operating lever, Short · p254 · 142858/2
+- 10-30.18 · Washer · p254 · 143407
+- 10-30.19 · Hex Nut M10 (SS) · p254 · 146431/A
+- 10-30.20 · Nut Hex. M10 · p254
+- 10-30.21 · Operating lever, long · p256 · 142856/C
+- 10-30.22 · Trunion (RH Thread) · p256
+- 10-30.23 · Nut - Link rod (RH Thread) · p256
+- 10-30.24 · Shoe pin · p256 · 143973/A
+- 10-30.25 · Shoe pin - Single lead · p256 · 145593/A
+- 10-30.26 · Brake shoe - Single lead · p256
+- 10-30.27 · Front brake cable adjuster · p256 · 146175/A
+- 10-30.28 · Washer for Operating Cam · p256 · 147588/B
+- 10-30.29 · ‘O’ Ring for Operating Cam · p256 · 147589/B
+- 10-30.30 · Rivet, brake lining · p256 · 140373
+- 10-30.31 · Brake lining (Rivet type) Dia 6” · p256 · 140372/B
+- 10-30.32 · Brake lining (Rivet type) Dia 6” · p256 · 144531
+- 10-30.33 · Brake shoe assembly (Rivet type) 6” Dia · p256 · 140370
+- 10-30.34 · Brake shoe asssembly 6” Bonded type · p256 · 144570/D
+- 10-30.35 · Spring, shoe return · p256
+- 10-30.36 · Pivot pin, brake shoe · p256
+- 10-30.37 · Distance piece · p256 · 140377
+- 10-30.38 · Operating cam · p256
+- 10-30.39 · Cover plate · p256
+- 10-30.40 · Washer, shoe pin · p256
+- 10-30.41 · Nut, pivot pin · p256
+- 10-30.42 · Operating lever · p256
+- 10-30.43 · Washer · p256 · 140376/2
+- 10-30.44 · Nut 7/16”, brake lever · p256
+
+
+## Rear wheel and chassis
+
+### [11-30 · Dual seat](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=272) · 32
+
+- 11-30.01 · Seat assembly double with pillion holder kit · p272 · 419001
+- 11-30.02 · Seat assembly · p272
+- 11-30.03 · Seat pan assembly · p272
+- 11-30.04 · Seat cushion · p272 · 140587
+- 11-30.05 · Dual Seat cover Comp. - Bullet 350 · p272 · 142516
+- 11-30.06 · Dual Seat Cover, Bu 350 (Plain) · p272 · 110717
+- 11-30.07 · Side handle · p272 · 111686/A
+- 11-30.08 · Stud, Seat Adjuster · p272 · 142138
+- 11-30.09 · Dual Seat Clip · p274
+- 11-30.10 · Hex screw M8 x 20 · p274 · 142761
+- 11-30.11 · Distance tube · p274
+- 11-30.12 · Hex. screw M6 x 16 · p274 · 142274 586052/A
+- 11-30.13 · Washer · p274 · 586032/A 141061/1
+- 11-30.14 · Hexagonal Nylock Nut M8 x 9.5 · p274 · 586004/A 142182
+- 11-30.15 · Pillion Holding Tube (Powder Coated, Black) · p274 · 141654/1
+- 11-30.16 · Plain Washer · p274 · 586036/A 140437/1
+- 11-30.17 · Hex Nut 5/16 CEI · p274 · 140079/5 586059
+- 11-30.18 · Hex Nut · p274 · 141051
+- 11-30.19 · Plain washer, M8 · p274 · 140080/2
+- 11-30.20 · Plain washer, M8 · p274 · 586036/A 140080/2
+- 11-30.21 · Single coil spring washer · p276 · 143407 586019/A
+- 11-30.22 · Slotted cheese head screw M5 x 10 · p276 · 124539/1
+- 11-30.23 · Hex screw M8 x 16 · p276 · 142258
+- 11-30.24 · Plain Washer, M8 · p276 · 140080/2
+- 11-30.25 · Plain Washer, M8 · p276 · 586036/A 140080/2
+- 11-30.26 · Nut · p276 · 586057/A 140302/3
+- 11-30.27 · Seat assembly (Old Type) · p278 · 142130 801132
+- 11-30.28 · Rubber Grommet - Dual Seat Support Rubber · p278 · 111947
+- 11-30.29 · Rubber Grommet - Dual Seat Support Rubber · p278 · 146243/C
+- 11-30.30 · Stud, 5/16"CEI X 1.215" Old Type · p278 · 140436
+- 11-30.31 · Stud, M8 New Type · p278 · 586055/A
+- 11-30.32 · Flanged hex bolt M6 x 1 x 20 · p278 · 586042/A 145861/A
+
+### [11-40 · Swinging arm and dampers](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=280) · 18
+
+- 11-40.01 · Chain stay stud kit · p280 · 597354
+- 11-40.02 · Chain stay complete with bush · p280 · 111721
+- 11-40.03 · Bolt, Washer & Nut Kit, Rear Shocks LH · p280 · 888099
+- 11-40.04 · Bolt, Washer & Nut Kit, Rear Shocks RH · p280 · 888098
+- 11-40.05 · Bush · p280 · 110643/7
+- 11-40.06 · Stud 1/2” CEI x 9/12”, Chain stay bearing · p280 · 111201
+- 11-40.07 · Flange bolt, 1/2X16TPIX235 Chain stay bearing · p280 · 145859/A
+- 11-40.08 · Lock Washer, Internal teeth · p280 · 140306
+- 11-40.09 · Washer, shake proof · p280 · 586008/A 145708/A
+- 11-40.10 · Nut, CEI 1/2” - Chain stay pivot · p280 · 110220 111810
+- 11-40.11 · Nylock nut, chain stay pivot · p280 · 593050/C 142232
+- 11-40.12 · Hex Bolt 3/8” X 50 (RH Side Only) · p280 · 593113/B 111696/A
+- 11-40.13 · Plain Washer · p280 · 586018/A 140304/1
+- 11-40.14 · Single coil spring lock washer · p280 · 143407
+- 11-40.15 · Nyloc nut · p280 · 142181
+- 11-40.16 · Hex. Nut, 3/8” CEI X (Inches) · p280 · 140300
+- 11-40.17 · Shock Absorber - Non Adjustable · p282
+- 11-40.18 · Shock absorber · p282 · 142800/B
+
+### [12-10 · Detachable rear wheel](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=284) · 36
+
+- 12-10.01 · Rear wheel assembly · p284 · 141101E
+- 12-10.02 · Rear wheel assembly - 3.25 x 19”, 1.5THK Std · p284 · 147284/D
+- 12-10.03 · Hub assembly, Rear · p284
+- 12-10.04 · Bearing kit, Rear wheel - Drum · p284 · 144296
+- 12-10.05 · Rear Tyre & Tube Kit 3.25 X 19” · p284 · 888049
+- 12-10.06 · Rear Wheel Spokes and Nipple Kit · p284 · 112153 597236
+- 12-10.07 · Bearing, ‘O’ Ring & Seal Kit - Rear Wheel Drum · p284 · 888080
+- 12-10.08 · Wheel Rim (BMW 1.85 X 19'’ - 2.0 THK) (Old Type) · p284
+- 12-10.09 · Wheel Rim (1.85 X 19'’ -1.5 THK) · p284 · 147507/A 141133/A
+- 12-10.10 · Distance tube (piece) - Rear hub · p284 · 141121/B
+- 12-10.11 · Distance collar - Rear hub · p284 · 141119/C
+- 12-10.12 · Screw, Rear hub cover (Old Type) · p284 · 124539/1
+- 12-10.13 · Slotted cheese head screw, Rear hub cover (New Type) · p284 · 592286/A
+- 12-10.14 · Cover, Rear hub - Silver Gray · p284 · 804005
+- 12-10.15 · Grease Seal, 25 x 40 x 7 · p284 · 141109/1
+- 12-10.16 · Bearing, Rubber seal 6203 RS1-C3, 17 x 40 x 12 · p284 · 145552/B 124316
+- 12-10.17 · Wheel bearing 6203 Sealed (17 X 40 X 12 ) · p284 · 150324/A 145552/B
+- 12-10.18 · Rear hub spacer assembly - Metal collar - Old Type · p286 · 141105/C
+- 12-10.19 · Rear hub spacer assembly - PP collar (new type) · p286 · 146499/A
+- 12-10.20 · “O” Ring Rear hub · p286 · 146256/A
+- 12-10.21 · ‘O’ Ring · p286 · 141110
+- 12-10.22 · Hub Rear 6” Silver · p286 · 804006 141103
+- 12-10.23 · Spokes, Inner · p286 · 141135
+- 12-10.24 · Spokes, Outer · p286 · 141136
+- 12-10.25 · Nipple · p286 · 110349
+- 12-10.26 · Cush rubber · p286 · 144471/A
+- 12-10.27 · Sprocket drum · p286 · 801479 801041
+- 12-10.28 · Distance collar (Distance Piece) · p286 · 141115/C
+- 12-10.29 · Grease seal · p286 · 141113/1
+- 12-10.30 · Bearing 6005 C3 · p286 · 141112
+- 12-10.31 · Bearing, Rubber sealed double side 6005 RS2-CN, 25 x 47 x 12 · p286 · 145553/B 141112
+- 12-10.32 · Adjuster (Drum Side) · p286 · 144386/A
+- 12-10.33 · Adjuster (Drum Side) · p286 · 593142/B
+- 12-10.34 · Adjuster (Drum Side) · p286
+- 12-10.35 · Rear Tyre Studded 3.25 X 19” · p286 · 110279
+- 12-10.36 · Rear Tube 3.25 X 19” · p286 · 110280
+
+### [12-20 · Rear drum plate](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=288) · 38
+
+- 12-20.01 · Cover plate assy LH Drive · p288 · 145910/A
+- 12-20.02 · Cover plate assy with bush sub assy kit · p288 · 888122
+- 12-20.03 · Brake shoe pin and nut kit (Metric) · p288 · 888305
+- 12-20.04 · Cover plate, Rear Brake Black · p288 · 801540 801226
+- 12-20.05 · Rear Cover plate, Black · p288
+- 12-20.06 · Pin anchor · p288 · 110283/B
+- 12-20.07 · Operating cam - Rear · p288
+- 12-20.08 · Operating cam - Rear (with 143039) · p288 · 147151/A
+- 12-20.09 · Lock nut (Inches) · p288 · 110284
+- 12-20.10 · Hex thin Lock Nut 7/16" CEI-Rr Br Shoe Pin · p288
+- 12-20.11 · Lock nut (Metic) · p288 · 580310/A
+- 12-20.12 · Washer · p288 · 586040/A 110366/3
+- 12-20.13 · Hex. Nut, 7/16" CEI - Old type · p288 · 140380
+- 12-20.14 · Hexagonal Nut M12 X 1.5 X 10, new type · p288 · 586028/A
+- 12-20.15 · Cam bush - Black · p288 · 801040 110309
+- 12-20.16 · Spring, Brake lever return · p288
+- 12-20.17 · Spring, Brake lever return · p288 · 801039
+- 12-20.18 · Lever operating cam - Rear brake · p290 · 110287/8
+- 12-20.19 · Single Coil Spring Lock Washer · p290 · 140376/2
+- 12-20.20 · Nut, 7/16” CEI · p290 · 140384
+- 12-20.21 · Distance collar · p290 · 141130/B
+- 12-20.22 · Adjuster (QD wheel side) · p290 · 593143/B 144387/A
+- 12-20.23 · Adjuster (QD wheel side) · p290
+- 12-20.24 · Nut, Spindle short · p290 · 586009/A 141127/4
+- 12-20.25 · Castle nut · p290 · 586010/A 141128/2
+- 12-20.26 · Split pin · p290 · 586012/A 141129/1
+- 12-20.27 · Hex. Screw M6 x 16 GR 8.8 · p290 · 145090 110286
+- 12-20.28 · Screw · p290 · 145089/B 110282/A
+- 12-20.29 · Hex. nut 1/4” CEI · p290 · 140369/1
+- 12-20.30 · Nut · p290 · 145091 140369/1
+- 12-20.31 · Brake Shoe Spring · p290 · 147150/B 124313/A
+- 12-20.32 · Spindle, Rear hub, Long · p290 · 141108/A
+- 12-20.33 · Spindle, Short · p290 · 586011/A 141114/B
+- 12-20.34 · Brake shoe assembly · p290 · 144570/D 144570
+- 12-20.35 · 6” Brake shoe (Bonded, Non asbestos) · p290 · 144274/1
+- 12-20.36 · Rivet, brake lining · p292 · 140373
+- 12-20.37 · Brake lining (Rivet type) Dia 6” · p292 · 140372/B
+- 12-20.38 · Brake shoe assembly (Rivet type) · p292 · 140370
+
+### [12-30 · Left pedal and rests](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=294) · 61
+
+- 12-30.01 · Foot rest assembly - LH (4S) · p294 · 147392/B
+- 12-30.02 · Foot Rest Assembly RH · p294 · 147391/B
+- 12-30.03 · Foot Rest Kit · p294 · 597121
+- 12-30.04 · Rear Brake Rod Kit (LH Type) · p294
+- 12-30.05 · Foot Rest Bar Kit · p294 · 597111
+- 12-30.06 · Brake pedal · p294 · 801031
+- 12-30.07 · Stud brake pedal fulcrum Ø 7/16” x 26 TPI (Inches) · p294 · 110300
+- 12-30.08 · Stud fulcrum brake pedal (Metric) · p294 · 145889/A
+- 12-30.09 · Stud fulcrum brake pedal (Metric) - 85L · p294 · 146098/A
+- 12-30.10 · Washer · p294 · 140305
+- 12-30.11 · Nut, 7/16” CEI · p294
+- 12-30.12 · Grease nipple AM 6 x 1 · p294 · 113049/2 113049
+- 12-30.13 · Grease nipple BM 6 x 1 · p294 · 113072/A
+- 12-30.14 · Hex. Screw M6 x 20, Pedal height adjusting · p294 · 111846
+- 12-30.15 · Slotted Cheese Head Screw, Pedal height adjusting · p294 · 143657
+- 12-30.16 · Screw, Pedal height adjusting · p294 · 586049/A 143657
+- 12-30.17 · Hexagonal Nut M6 x 1 (Metric) · p296 · 586029/A 141060
+- 12-30.18 · Split pin · p296 · 110298/2
+- 12-30.19 · Split pin · p296 · 586045/A 110298/2
+- 12-30.20 · Tag plate · p296 · 110170
+- 12-30.21 · Rear Brake rod · p296
+- 12-30.22 · Brake rod · p296 · 144008/D
+- 12-30.23 · Nut, Rear brake adjuster · p296 · 586077/A 144009/C
+- 12-30.24 · Nut, Rear brake adjuster (Inches) · p296 · 140544
+- 12-30.25 · Washer · p296 · 140206/5 140206
+- 12-30.26 · Nut · p296 · 140302/3 586057/A
+- 12-30.27 · Plain Washer, M10 · p296 · 140293
+- 12-30.28 · Plain Washer, M10 · p296 · 586033/A 140293
+- 12-30.29 · Hex screw M6 x 35 · p296 · 143657
+- 12-30.30 · Hex screw M6 x 35 · p296 · 586049/A 143657
+- 12-30.31 · Foot Rest Rubber (Pillion Footrest grip) · p298
+- 12-30.32 · Pillion Footrest Rubber · p298
+- 12-30.33 · Footrest Rubber EPDM · p298 · 146641/A
+- 12-30.34 · Hex. Nut - M10 (SS) · p298 · 146431/A
+- 12-30.35 · Flange nut · p298 · 145865/A
+- 12-30.36 · Washer · p298 · 143409
+- 12-30.37 · Footrest arm - Front LH · p298 · 801036
+- 12-30.38 · Bar Footrest · p298 · 143303/C
+- 12-30.39 · RR Eng. Spacer Stud · p298 · 110210
+- 12-30.40 · Footrest bar · p298 · 145885/B
+- 12-30.41 · Bar footrest · p298
+- 12-30.42 · Footrest arm - Front RH · p298 · 801035
+- 12-30.43 · Distance tube RH · p298 · 801032
+- 12-30.44 · Distance tube centre · p298 · 801034
+- 12-30.45 · Distance tube LH · p298 · 801033
+- 12-30.46 · Boss, Front Side stand · p298 · 145485/A
+- 12-30.47 · Boss, Side stand · p298 · 145484/A
+- 12-30.48 · Brake Pedal Rubber · p300 · 144886/C
+- 12-30.49 · Pillion Foot Rest Modi - RH - Support · p300 · 145541/A
+- 12-30.50 · Pillion Foot Rest Modi - LH - Support · p300 · 145540/A
+- 12-30.51 · Switch, Brake light · p300 · 144351
+- 12-30.52 · Brake Light Switch with lead · p300 · 153402
+- 12-30.53 · Spring, Brake light switch · p300
+- 12-30.54 · Nut, Stop light switch M4 · p300 · 140540
+- 12-30.55 · Washer · p300 · 140541
+- 12-30.56 · Screw, Stop light switch · p300 · 586068/A 140542
+- 12-30.57 · Screw · p300 · 110158
+- 12-30.58 · Shield - Black · p300 · 110165
+- 12-30.59 · Lock Washer, Internal Teeth · p300
+- 12-30.60 · Hex. Nut, 3/16” CEI · p300 · 140243
+- 12-30.61 · Clip - Switch · p300
+
+### [12-40 · Final chain](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=302) · 29
+
+- 12-40.01 · Chain and sprocket kit (16T) · p302 · 112146
+- 12-40.02 · Chain and sprocket kit (“O” Ring F.D Sprocket) (16T) · p302 · 597237
+- 12-40.03 · Chain and sprocket kit (O’ Ring Type) · p302 · 597338
+- 12-40.04 · Rear Chain Connecting link - without ‘O’ Ring · p302 · 110333
+- 12-40.05 · Rear Chain Connecting link (“O” Ring chain) assembly · p302 · 145854
+- 12-40.06 · Drive chain · p302 · 112011
+- 12-40.07 · Drive chain (“O” Ring chain 94 Links) · p302 · 145556/A
+- 12-40.08 · Chain and sprocket kit (“O” Ring Chain) (16T) · p302 · 597275
+- 12-40.09 · Chain guard (Black) assembly · p302 · 801029P 111713
+- 12-40.10 · Washer 5/16” shake proof · p302 · 140147
+- 12-40.11 · Spring Washer M8 · p302 · 586038/A 210026
+- 12-40.12 · Hex. Screw, M8 x 10 · p302 · 111715
+- 12-40.13 · Slotted Cheese Head Screw · p302 · 586014/A 145872/B
+- 12-40.14 · Support pillion foot rest · p302 · 521279/A
+- 12-40.15 · Support pillion foot rest · p302 · 801062
+- 12-40.16 · Pillion Foot rest assy. · p302 · 147135/A
+- 12-40.17 · Nut · p304
+- 12-40.18 · Nut, Flanged (M10 x 1.5) · p304 · 145865/A
+- 12-40.19 · Washer · p304 · 586019/A 143407
+- 12-40.20 · Pillion Foot rest Grip rubber (EPDM) · p304 · 146543/A 145159/A
+- 12-40.21 · Foot rest rubber (EPDM) · p304 · 146641/A
+- 12-40.22 · Foot Rest - Pillion - Black · p304
+- 12-40.23 · Sprocket drum · p304 · 801479 801041
+- 12-40.24 · Final drive sprocket - 16T (Ref. Kit No. 112146, 597275) · p304 · 110267
+- 12-40.25 · Final drive sprocket - 16T (Ref. Kit No. 597237, 597338) · p304 · 145339/A
+- 12-40.26 · ‘O’ Ring · p304 · 145357/A
+- 12-40.27 · Oil Seal · p304 · 145346/A
+- 12-40.28 · Lock nut (Inches) · p304 · 111160
+- 12-40.29 · Lock nut 181” X 16 TPI - Final drive sprocket (Metric) · p304 · 144524/C 144524/A
+
+### [12-50 · Rear guard and carrier](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=308) · 48
+
+- 12-50.01 · Mudguard carrier Set - Kit · p308 · 597122
+- 12-50.02 · RMG Stud, Hex. nut and washer faced nut kit · p308 · 888319
+- 12-50.03 · Mudguard carrier RH, Black - Std · p308 · 801047
+- 12-50.04 · Mudguard carrier RH, Black - UCE Std · p308 · 866032
+- 12-50.05 · Mudguard Rear, Black - 350cc Std · p308 · 801049
+- 12-50.06 · Mudguard carrier LH, Black - Std · p310 · 801048
+- 12-50.07 · Muduguard carrier LH · p310 · 866031
+- 12-50.08 · Hexagonal Nut M6 x 1 x 7 · p312 · 586021/A 141306/2
+- 12-50.09 · Lock Washer, Internal Teeth · p312 · 140129
+- 12-50.10 · Pan head screw M6 x 14 · p312 · 145882/A
+- 12-50.11 · Plug · p312 · 110163/B
+- 12-50.12 · RMG Carr. Stud Bottom 1/2 “CEI X · p312 · 110694
+- 12-50.13 · Distance piece · p312 · 110695
+- 12-50.14 · Nut · p312 · 110353/4
+- 12-50.15 · Nut · p312 · 140302/3 586057/A
+- 12-50.16 · Plain Washer, M10 · p312 · 140293
+- 12-50.17 · Plain Washer, M10 · p312 · 586033/A 140293
+- 12-50.18 · RMG Carr. Stud Top (Inches) (Yellow) · p312
+- 12-50.19 · RMG Carr. Stud Top (White Passivation) · p312 · 586054/A
+- 12-50.20 · Washer Faced Hex Nut, 3/8” CEI · p312 · 586046/A 140402/C
+- 12-50.21 · Hex. Screw M6 x 16 · p312 · 142274 586052/A
+- 12-50.22 · RR Mudguard Front Extension EC · p312
+- 12-50.23 · RR Mudguard, Front extension · p312 · 801051
+- 12-50.24 · Hexagonal Nut M6 x 1 (Metric) · p312 · 586029/A 141060
+- 12-50.25 · Bridge plate · p312 · 801050
+- 12-50.26 · Grommet, tool box · p314 · 110161
+- 12-50.27 · Grommet · p314 · 170242/A
+- 12-50.28 · Screw · p314 · 142761
+- 12-50.29 · Flanged hex bolt · p314 · 586002/A 145862/A
+- 12-50.30 · Lock Washer, Internal Teeth · p314 · 140129
+- 12-50.31 · Plain Washer · p314 · 586032/A 141061/1
+- 12-50.32 · Beading - Rear number plate · p314
+- 12-50.33 · Beading - Rear number plate - STD · p314 · 110367 110367/B
+- 12-50.34 · Number plate - Rear · p314 · 845002 801149
+- 12-50.35 · Reflector · p314 · 143275/B
+- 12-50.36 · Washer · p314 · 586032/A 141061/1
+- 12-50.37 · Screw · p314 · 586053/A 143498
+- 12-50.38 · Single Coil Spring Lock washer B4 · p314 · 142119
+- 12-50.39 · Screw · p316 · 124539/1
+- 12-50.40 · Plain washer · p316 · 586032/A 141061/1
+- 12-50.41 · Plain washer · p316 · 586032/A 141061/1
+- 12-50.42 · Slotted cheese head bolt M8 x 16 · p316 · 142258
+- 12-50.43 · Hex. Screw M6 x 10 · p316 · 141093 586048/A
+- 12-50.44 · Slotted Cheese Head Screw · p316 · 143657
+- 12-50.45 · Slotted Cheese Head Screw · p316 · 586049/A 143657
+- 12-50.46 · Plain Washer, M6 · p316 · 586035/A 140383/3
+- 12-50.47 · Hexagonal Nut M6 x 1 (Metric) · p316 · 141060
+- 12-50.48 · Flanged Hex. Bolt M6 x 20 · p316 · 145861/A
+
+### [13-10 · Stands](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=318) · 15
+
+- 13-10.01 · Side stand kit, · p318
+- 13-10.02 · Main stand with spindle kit (Std) · p318
+- 13-10.03 · Center stand, Black · p318 · 801215
+- 13-10.04 · Center stand, Black - Powder Coated (New Type) · p318 · 867002
+- 13-10.05 · Split pin · p318 · 586017/A 141230/3
+- 13-10.06 · Center stand Spindle · p318 · 141233/B
+- 13-10.07 · Spacer · p318 · 586016/A 141234
+- 13-10.08 · Spring black (main stand) · p318 · 801024
+- 13-10.09 · Side stand assembly Modified · p318 · 144096/B
+- 13-10.10 · Side stand assembly (Plated) · p318 · 145680/E 145680/B
+- 13-10.11 · Side stand assembly - Powder Coated · p318 · 145413/D 145413/B
+- 13-10.12 · Side Stand Assy. - Bullet X · p318 · 146151/E
+- 13-10.13 · Rubber stop · p318 · 145186/C 144770
+- 13-10.14 · Spacer Side stand · p318 · 145885/B
+- 13-10.15 · Spring LH - New Type · p320 · 144766/A 801435
+
+### [14-10 · Left tool compartment](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=322) · 13
+
+- 14-10.01 · Tool box assy LH with sticker, Black · p322 · 801315
+- 14-10.02 · Hex. Screw M6 x 16 · p322 · 142274 586052/A
+- 14-10.03 · Plain Washer, M6 · p324 · 586035/A 140383/3
+- 14-10.04 · Washer · p324 · 586032/A 141061/1
+- 14-10.05 · Lock Washer, Internal Teeth · p324 · 140129
+- 14-10.06 · Hexagonal Nut M6 x 1 (Metric) · p324 · 586029/A 141060
+- 14-10.07 · Spacer, Tool box · p324
+- 14-10.08 · Grommet · p324 · 143843/C 110160
+- 14-10.09 · Grommet · p324 · 144595
+- 14-10.10 · Grommet, Tool box · p324 · 110161
+- 14-10.11 · Grommet, Tool box · p324 · 170242/A
+- 14-10.12 · Sticker, LH · p324 · 110385
+- 14-10.13 · Sticker, Tool box, Std Black · p324 · 801302
+
+### [14-20 · Right side box](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=328) · 15
+
+- 14-20.01 · Filter box complete with sticker, Black, RH - Std · p328 · 801316
+- 14-20.02 · Hex. Screw M6 x 16 · p328 · 142274 586052/A
+- 14-20.03 · Plain Washer, M6 · p328 · 586035/A 140383/3
+- 14-20.04 · Washer · p328 · 586032/A 141061/1
+- 14-20.05 · Lock Washer, Internal Teeth · p330 · 140129
+- 14-20.06 · Hexagonal Nut M6 x 1 (Metric) · p330 · 586029/A 141060
+- 14-20.07 · Grommet · p330 · 143843/C
+- 14-20.08 · Spacer · p330 · 143540/B
+- 14-20.09 · Air filter element · p330 · 143548/A
+- 14-20.10 · Retainer top · p330 · 801161
+- 14-20.11 · Washer plain · p330 · 586032/A 141061/1
+- 14-20.12 · Hex bolt M6 x 55 · p330 · 141462/3
+- 14-20.13 · Sticker · p330 · 801302
+- 14-20.14 · Sticker, RH · p330 · 110384
+- 14-20.15 · Air Pollution Sticker · p332
+
+### [14-30 · Side trim](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=334) · 2
+
+- 14-30.01 · Hex. Screw M6 x 16 · p334 · 142274 586052/A
+- 14-30.02 · Plain washer · p334 · 586032/A 141061/1
+
+### [14-40 · Battery mount](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=336) · 21
+
+- 14-40.01 · Battery carrier 12V · p336 · 141438
+- 14-40.02 · Battery carrier · p336 · 145459/A 143124/B
+- 14-40.03 · Back Plate Assy. · p336 · 146399/A
+- 14-40.04 · Trunnion, Threaded · p336
+- 14-40.05 · Bolt, Battery carrier M8X16 · p336 · 142258
+- 14-40.06 · Bolt, Battery carrier M8X16 · p336 · 142258
+- 14-40.07 · Plain washer, M8 · p336 · 586036/A 140080/2
+- 14-40.08 · Hexagonal Nylock Nut M8 x 9.5 · p336 · 586004/A 142182
+- 14-40.09 · Battery carrier complete with cover complete · p336 · 170392 145402/A
+- 14-40.10 · Battery carrier complete with cover · p336 · 146407/A
+- 14-40.11 · Trunnion, Plain - Battery carrier · p336
+- 14-40.12 · Screw, Battery carrier cover · p338 · 143254
+- 14-40.13 · Hinge pin · p338
+- 14-40.14 · Battery cover, Lockable, Plated · p338 · 170358
+- 14-40.15 · Strap, Battery hold · p338 · 143132/C
+- 14-40.16 · Strap, Battery hold · p338 · 146406/A
+- 14-40.17 · Cap, Rubber - Battery carrier · p338 · 146402/A 143131
+- 14-40.18 · Terminal insulator cap - Lightning · p338 · 143133/B
+- 14-40.19 · Clip lock · p338 · 143079/B
+- 14-40.20 · Battery lock · p338
+- 14-40.21 · Battery lock with key · p338 · 597132
+
+### [15-10 · Main frame](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=340) · 51
+
+- 15-10.01 · Frame Assy., Black · p340 · 801543
+- 15-10.02 · Frame (Steering lock on RH side) · p340 · 801018
+- 15-10.03 · Frame (Pad lock type) · p340
+- 15-10.04 · Frame · p340 · 147390/B
+- 15-10.05 · Dual Seat Support · p340 · 111947
+- 15-10.06 · Grommet · p340 · 143843/C
+- 15-10.07 · Frame Stud 1/2" BSF X 10-7/16" · p340 · 140762
+- 15-10.08 · Hex. bolt 1/2" x 16TPI X 255 · p340 · 145858/A
+- 15-10.09 · Lock Washer · p340 · 140306
+- 15-10.10 · Lock Washer · p340 · 140306
+- 15-10.11 · Plain Washer · p340 · 586008/A 145708/A
+- 15-10.12 · Hex nut · p340 · 120332
+- 15-10.13 · Nylock nut · p340 · 593050/C 142232
+- 15-10.14 · Engine plate RH - Black · p342 · 801216 801021
+- 15-10.15 · Hex nut, 1/2” CEI · p342 · 110220
+- 15-10.16 · Hex. nut, 1/2” BSF · p342 · 120332
+- 15-10.17 · Spacer, Centre stand · p342 · 801019 110200/B
+- 15-10.18 · Engine plate LH - Black · p342 · 801217 801022
+- 15-10.19 · Spacer Stud · p342 · 145885/B 110210
+- 15-10.20 · Engine plate stud, rear · p342 · 145417/B
+- 15-10.21 · Stud, rear · p342 · 145855/A
+- 15-10.22 · Plain Washer, M10 · p342 · 140293
+- 15-10.23 · Plain Washer, M10 · p342 · 586033/A 140293
+- 15-10.24 · Flanged hex serrated nut · p342 · 145871/A
+- 15-10.25 · Hex nut · p342 · 140302/3 586057/A
+- 15-10.26 · Flanged hex bolt 1/2" x 16 TPI x 130 · p342 · 145857/A
+- 15-10.27 · Stud, Engine plate · p342 · 110215
+- 15-10.28 · Stud, (1X2X5X26) Front engine plate · p342 · 110214
+- 15-10.29 · Hex bolt. · p342 · 593049/C 145856/B
+- 15-10.30 · Stud, Front engine plate · p342 · 145856/B 142240
+- 15-10.31 · Flanged Hex bolt · p342 · 586001/A 145879/A
+- 15-10.32 · Gear box plated stud (Top) · p344 · 141057
+- 15-10.33 · Flanged hex bolt( M8x1.25x120) · p344 · 593049/C 145856/B
+- 15-10.34 · Flanged hex bolt( M8x1.25x120) · p344 · 593060/C 145878/A
+- 15-10.35 · Washer 5/16” shake proof · p344 · 140147
+- 15-10.36 · Spring Washer M8 · p344 · 586038/A 210026
+- 15-10.37 · Nut · p344 · 141051
+- 15-10.38 · Hexagonal Nylock Nut M8 x 9.5 · p344 · 586004/A 142182
+- 15-10.39 · Flanged hex nut (M8 x 1.25) · p344 · 586005/A 145867/A
+- 15-10.40 · Gear box plate · p344 · 801020
+- 15-10.41 · Engine plate LH, Front · p344 · 801257 801026
+- 15-10.42 · Engine plate LH, Front · p344
+- 15-10.43 · Engine plate RH, Front · p344 · 801256 801025
+- 15-10.44 · Engine plate RH, Front · p344
+- 15-10.45 · Stay, Engine · p344 · 145554/A 141239/B
+- 15-10.46 · Hex nut (Metric) · p344 · 140302/3 586057/A
+- 15-10.47 · Hex. Nut, 3/8” CEI X (Inches) · p344 · 140300
+- 15-10.48 · Plain Washer, M8 · p344 · 586036/A 140080/2
+- 15-10.49 · Plain Washer, M8 · p344 · 586036/A 140080/2
+- 15-10.50 · Stud M8 x 65 · p346 · 141058
+- 15-10.51 · Flanged hex nut (M8 x 55) · p346 · 145864/A 145776/A
+
+
+## Current and equipment
+
+### [16-10 · Battery and loom](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=348) · 15
+
+- 16-10.01 · Main Cable harness and Tail Light Wire Kit (Std) · p348 · 888302
+- 16-10.02 · Main cable harness, AC - DC · p348 · 144350
+- 16-10.03 · Main cable harness · p348 · 147257/B 144586/E
+- 16-10.04 · Main cable harness · p350 · 147258/A
+- 16-10.05 · Fuse carrier complete assy. (Nylon 6 Black with 20 Amps Fuse) · p350 · 142932
+- 16-10.06 · Fuse carrier complete assy. (Red wire with 20 Amps Fuse) · p350 · 147349/A 142930
+- 16-10.07 · Fuse (Catridge) 20 Amps - Tubular · p350
+- 16-10.08 · Wiring harness, Tail light · p350 · 144352/B
+- 16-10.09 · Wiring harness, Tail light · p350 · 540076/A
+- 16-10.10 · Wiring harness, Tail light · p350 · 147294/A
+- 16-10.11 · Trafficator & Tail Lamp Lead · p350 · 143587
+- 16-10.12 · Snap on connector · p350 · 140714
+- 16-10.13 · Flange hex bolt · p352 · 586002/A 145862/A
+- 16-10.14 · Terminal Insulator Cap · p352 · 143133/B
+- 16-10.15 · Battery 12V - 5AH · p352 · 141433
+
+### [16-20 · Headlamp and pilots](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=354) · 35
+
+- 16-20.01 · Head lamp assembly with bulb (50/40W) - Chrome plated · p354
+- 16-20.02 · Head lamp assembly with bulb (45/40W) · p354 · 145981/C
+- 16-20.03 · Head lamp assembly without bulb (50/40W) · p354
+- 16-20.04 · Head lamp assembly without bulb (45/40W) · p354
+- 16-20.05 · Head lamp assembly with bulb, Electra · p354
+- 16-20.06 · Head lamp assembly with bulb, STD & Electra, 4SP · p354 · 147772/A
+- 16-20.07 · Head lamp assembly without bulb · p354
+- 16-20.08 · Pilot lamp assembly without bulb · p354
+- 16-20.09 · Pilot lamp assembly with bulb · p354 · 144372/E 144372/D
+- 16-20.10 · Front Rim, Head lamp · p354 · 141632
+- 16-20.11 · Head Lamp Rim · p354
+- 16-20.12 · Unit Light · p354 · 140270
+- 16-20.13 · Head lamp unit with bulb · p354 · 146833/A
+- 16-20.14 · Head lamp assy. without bulb · p354
+- 16-20.15 · Bulb 12V - 50 / 40 W · p354 · 142301
+- 16-20.16 · Bulb 12V - 45 / 40 W · p354
+- 16-20.17 · Bulb 12V - 35/35w (head lamp) · p354 · 146835/A 146835
+- 16-20.18 · Rim Fixing (Head lamp fixing rim) · p356 · 141634
+- 16-20.19 · Screw · p356 · 141635
+- 16-20.20 · Plate - H/L Rim fixing clamp · p356 · 141636
+- 16-20.21 · Slotted RD. HD. Screw, Rim fixing · p356 · 140247
+- 16-20.22 · Rim fixing wire - Clip · p356 · 141649/A 141649
+- 16-20.23 · Bulb holder with wire · p356 · 141637
+- 16-20.24 · Bulb holder · p356 · 146836/A
+- 16-20.25 · Bulb pilot lamp · p356 · 141715
+- 16-20.26 · Bulb pilot lamp 12V-2W BA 9S · p356 · 144514
+- 16-20.27 · Parking Lamp Rubber mounting · p356
+- 16-20.28 · Pilot Lamp Holder Assy. · p356
+- 16-20.29 · Side Lamp Lens, Pilot lamp · p356
+- 16-20.30 · Pilot lamp fixing rim · p356 · 583884/A 140732
+- 16-20.31 · Screw - Rim fixing · p356 · 140247
+- 16-20.32 · Pan Head Screw M5 X 0.8 X 12 · p356 · 147491/A
+- 16-20.33 · Grommet · p358 · 143843/C
+- 16-20.34 · Add On Lead Head Light · p358
+- 16-20.35 · Main Light Bulb 12V 35/35 W · p358 · 141713
+
+### [16-30 · Instruments](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=360) · 18
+
+- 16-30.01 · Ammeter, Two - 2 Pin Coupler - 12V · p360 · 144355
+- 16-30.02 · Ammeter, Single - 4 Pin Coupler - 12V · p360 · 146996/A
+- 16-30.03 · Rubber ring ammeter · p360 · 140248
+- 16-30.04 · Bulb, 12V 2W (Ammeter) · p360
+- 16-30.05 · Ammeter Bulb, 12V 2W (BA 7S) · p360 · 146125
+- 16-30.06 · Ammeter Bulb, 12V 4W (B 7S) · p360
+- 16-30.07 · Bulb 12V, 2W · p360
+- 16-30.08 · Speedometer assembly - 12V.3.4 W Bulb (Chrome Plated) · p360 · 144360/C
+- 16-30.09 · Speedometer assembly (Chrome Plated) · p360
+- 16-30.10 · Cable assy, High beem / Trafficator · p360
+- 16-30.11 · Cable assy, Speedo bulbs · p360
+- 16-30.12 · Bulb 12V 3.4 W BA 9S cap (Speedometer) · p360 · 144514
+- 16-30.13 · Speedo cable complete - Top nut 1/2” Dia x 26 TPI · p362
+- 16-30.14 · Speedo cable complete (Drive Old Type 3mm Square) · p362 · 145980/D
+- 16-30.15 · Inner cable speedo complete (Removable) · p362 · 124267
+- 16-30.16 · Speedometer Rubber ring · p362 · 110179
+- 16-30.17 · Lead switch, RH Main Harness cable · p362 · 147293/A
+- 16-30.18 · Bulb Holder Assy. Ammeter · p362
+
+### [16-50 · Ignition and switches](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=366) · 44
+
+- 16-50.01 · Spark Plug Cap with HT Lead · p366 · 888301
+- 16-50.02 · Common key set AC / DC, Imp. Steering Lock · p366 · 145375/A 145052
+- 16-50.03 · Common key set · p366 · 540062/A
+- 16-50.04 · Common key set, Std · p366 · 146825/C
+- 16-50.05 · Common key set, Std · p366 · 147545/A
+- 16-50.06 · Steering lock mounting screw · p366 · 146435/A
+- 16-50.07 · Hex.Screw M6 X 12 (CSK Head with Socket) · p366 · 145143
+- 16-50.08 · Regulator cum rectifier (2 Piece construction) · p366 · 145377/A 112240
+- 16-50.09 · Serial Integral Regulator rectifier assembly · p366 · 145510/A
+- 16-50.10 · Regulator · p366 · 112242
+- 16-50.11 · Rectifier · p366 · 145377/A 112241
+- 16-50.12 · Hex. Screw M6 x 16 · p368 · 142274
+- 16-50.13 · Lock Washer, Internal Teeth · p368 · 140129 142127
+- 16-50.14 · Hex. Screw M6 x 16 · p368 · 142274
+- 16-50.15 · Hex screw M6 x 25 · p368 · 586053/A 143498
+- 16-50.16 · Plain washer · p368 · 586032/A 141061/1
+- 16-50.17 · Lock Washer, Internal Teeth · p368 · 140129
+- 16-50.18 · Hexagonal Nut M6 x 1 (Metric) · p368 · 586029/A 141060
+- 16-50.19 · Ignition Coil Grommet · p368
+- 16-50.20 · Slotted Cheese Head Screw · p368 · 141093 586048/A
+- 16-50.21 · Ignition coil · p368 · 124559/3
+- 16-50.22 · Lock Washer, Internal Teeth · p368 · 140129
+- 16-50.23 · Nut · p368 · 586029/A 141060
+- 16-50.24 · High Tension Lead · p368 · 140149
+- 16-50.25 · Lock Washer, Internal Teeth · p368 · 140129
+- 16-50.26 · Hexagonal Nut M6 x 1 (Metric) · p368 · 586029/A 141060
+- 16-50.27 · Flasher unit - Old Type · p368
+- 16-50.28 · Flasher unit - Electronic - New Type · p368 · 580396/A
+- 16-50.29 · Bracket, flasher mounting AC / DC · p368 · 144519
+- 16-50.30 · Bracket, flasher mounting · p368 · 144331/2
+- 16-50.31 · Lock battery cover with keys · p370 · 597132
+- 16-50.32 · Blank Key · p370 · 999991 144791
+- 16-50.33 · Cap Assembly Fuel Tank with Key · p370 · 597128 143180/C
+- 16-50.34 · Steering lock assy. with key (without barrel) · p370 · 597129
+- 16-50.35 · Series integral rectifier regulator assembly · p370 · 145510/A
+- 16-50.36 · Silicon rectifier · p370
+- 16-50.37 · High Tension Lead · p370 · 140149
+- 16-50.38 · Cap, Spark plug M14 (without metal clad) · p370 · 144059
+- 16-50.39 · Cap, Suppressor, Spark plug · p370 · 144056
+- 16-50.40 · Spark plug, M14x1.25 (Mico W145Z1) · p370 · 141148
+- 16-50.41 · AC Regulator · p372 · 143777/3
+- 16-50.42 · Ignition switch with key · p372 · 146842/B
+- 16-50.43 · Ignition switch with key · p372 · 597130
+- 16-50.44 · Tool Box Lock RH / LH with Key · p372 · 597127
+
+### [16-60 · Horn](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=374) · 11
+
+- 16-60.01 · Horn, Bullet X · p374 · 146168/B
+- 16-60.02 · Horn LH · p374 · 145912/A 141732/C
+- 16-60.03 · Plain washer · p374 · 586032/A 141061/1
+- 16-60.04 · Flanged Hex. Bolt M8 x 20 · p376 · 586002/A 145862/A
+- 16-60.05 · Spring Washer · p376 · 143407
+- 16-60.06 · Spring Washer · p376 · 586038/A 143407
+- 16-60.07 · Horn - 12V - Old Type · p376 · 210777
+- 16-60.08 · Strap · p376 · 141162/C
+- 16-60.09 · Plain washer · p376 · 586032/A 141061/1
+- 16-60.10 · Lock Washer, Internal Teeth · p376 · 140129
+- 16-60.11 · Hex screw M6 x 16 · p376 · 142274 586052/A
+
+### [16-70 · Tail lamp](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=378) · 17
+
+- 16-70.01 · Tail lamp assembly with bulb, Std · p378 · 144357/E
+- 16-70.02 · Screw, Tail lamp lens · p378 · 140986
+- 16-70.03 · Lens, Tail lamp (Polystrene Red) · p378 · 140987
+- 16-70.04 · Lens Complete, Tail lamp, Std · p378 · 583892/A
+- 16-70.05 · Gasket, Tail Lamp Assy. Natural rubber Black, Bullet · p378
+- 16-70.06 · Gasket, Tail Lamp, Std · p378 · 583893/A
+- 16-70.07 · Gasket Black, Std · p378
+- 16-70.08 · T.L. Base Securing Bolt · p378
+- 16-70.09 · Slotted Cheese Head Screw · p378 · 124539/1
+- 16-70.10 · Base assembly, Tail lamp Std · p378 · 583891/A
+- 16-70.11 · Base plate assembly, Tail lamp Std · p378
+- 16-70.12 · Spring Washer M5 · p380
+- 16-70.13 · Tail Lamp Base Fixing Screw Nut M5 · p380
+- 16-70.14 · Tail Lamp Cable Grommet · p380
+- 16-70.15 · Bulb tail lamp 12V 21/5 W (Ref. ISI 606) · p380 · 141718
+- 16-70.16 · Bulb tail / brake lamp 12V 21/5 W · p380 · 141755 591214/C
+- 16-70.17 · Tail Lamp Bulb - 6V 21/5 W (Base 1158 Lug) · p380 · 140233
+
+### [16-80 · Indicators](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=382) · 36
+
+- 16-80.01 · Trafficator Kit LH & RH - Clear Lens (5S) · p382 · 597404
+- 16-80.02 · Trafficator Kit - Oldest Type · p382
+- 16-80.03 · Trafficator Kit with Bracket · p382
+- 16-80.04 · Bracket set, Trafficator · p382 · 597118
+- 16-80.05 · Trafficator assy, RH Front / LH Rear · p382
+- 16-80.06 · Trafficator assy RH Front (Amber Glass) · p382 · 146067/C
+- 16-80.07 · Trafficator assy RH Front · p382 · 146773/C
+- 16-80.08 · Trafficator assy RH Rear · p382
+- 16-80.09 · Trafficator assy RH Rear · p382 · 146775/C
+- 16-80.10 · Trafficator assy, RH Rear / LH Front · p382
+- 16-80.11 · Trafficator assy, LH Front (Amber Glass) · p382 · 146066/C
+- 16-80.12 · Trafficator assy, LH Front · p382 · 146772/C
+- 16-80.13 · Trafficator assy, LH Rear · p382 · 146156/C
+- 16-80.14 · Trafficator assy, LH Rear · p382 · 146774/C
+- 16-80.15 · Bulb 12V 10W - Trafficator · p382 · 142721 146456
+- 16-80.16 · Bracket LH, Front · p382 · 145373/A 143981
+- 16-80.17 · Bracket LH, Front · p382 · 540097/B
+- 16-80.18 · Bracket RH, Front · p384 · 145374/A 143982
+- 16-80.19 · Bracket RH, Front · p384 · 540098/B
+- 16-80.20 · Lens (PMMA Amber) Trafficator · p384 · 582648/A
+- 16-80.21 · Hexagonal Nylock Nut M8 x 9.5 · p384 · 586004/A 142182
+- 16-80.22 · Trafficator assy FRH - 12V · p384 · 143448
+- 16-80.23 · Trafficator assy FRH - 12V · p384 · 144375
+- 16-80.24 · Trafficator assy FLH - 12V · p384 · 143449
+- 16-80.25 · Trafficator assy FLH - 12V · p384 · 144376
+- 16-80.26 · Trafficator assy RRH - 12V · p384 · 143450
+- 16-80.27 · Trafficator assy RRH - 12V · p384 · 144374
+- 16-80.28 · Trafficator assy RLH - 12V · p384 · 143451
+- 16-80.29 · Trafficator assy RLH - 12V · p384 · 144373
+- 16-80.30 · Screw · p384 · 141303
+- 16-80.31 · Washer · p384 · 140143
+- 16-80.32 · Washer, shake proof · p384 · 140129
+- 16-80.33 · Hexagonal Nut M6 x 1 (Metric) · p384 · 586029/A 141060
+- 16-80.34 · Spacer - RH · p384 · 143431
+- 16-80.35 · Spacer - LH · p384 · 143432
+- 16-80.36 · Rubber Stay Trafficator · p384 · 582647/A
+
+### [17-10 · Travelling kit](https://oemship.com/wp-content/uploads/2026/01/20131231RetiredModelsPartsCatalogue-1.pdf#page=386) · 15
+
+- 17-10.01 · Tool kit - AR, (Inches) · p386 · 145161/A
+- 17-10.02 · Tool kit · p386 · 145546
+- 17-10.03 · Tool kit · p386
+- 17-10.04 · Helmet Lock Assy. with Two Keys Kit · p386 · 597176
+- 17-10.05 · Wallet, Tool kit · p386 · 140484
+- 17-10.06 · Tubular spanner · p386 · 142631
+- 17-10.07 · Tommy bar · p386
+- 17-10.08 · Screw driver · p386
+- 17-10.09 · Double end spanner 5/16" x 1/4" · p386
+- 17-10.10 · Double end spanner 10 x 13 mm · p386
+- 17-10.11 · First aid kit · p386
+- 17-10.12 · Helmet lock with 2 Keys · p388 · 145475/A
+- 17-10.13 · Bracket · p388 · 145476/A
+- 17-10.14 · Lock Washer, Internal Teeth · p388 · 140129
+- 17-10.15 · Hex. Screw M6 x 10 · p388 · 141093 586048/A

@@ -1,0 +1,140 @@
+[
+  {
+    "step": 1,
+    "reason": "The tubes and folded fins seem like a direct start on building the radiator with spaces for air.",
+    "choice": 1,
+    "expectation": "I expect the fins to fit between the tubes, leaving air passages; I’m unsure how the tanks will attach.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Building the water pump also looks useful, but I want to start with the radiator."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fins bridge the tubes while leaving gaps for air, as expected; the tanks are the next available radiator parts.",
+    "reaction": "The visible gaps make the air path clear.",
+    "step": 2,
+    "reason": "Adding the tanks looks like the direct next step toward completing the radiator.",
+    "choice": 1,
+    "expectation": "I expect the tanks to attach to the tube ends at the top and bottom, allowing liquid to pass through the tubes.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The pump also needs building, but I want to finish the radiator first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tanks span the tube ends and have hose connections; the new goal is to return cooled liquid to the engine.",
+    "reaction": "The hose necks make the next connection easy to picture.",
+    "step": 3,
+    "reason": "The hoses appear to connect the radiator to the engine, advancing the new goal.",
+    "choice": 2,
+    "expectation": "I expect the hoses to attach to the radiator necks, though I’m unsure where the thermostat fits.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The pump also needs building, but I want to connect the radiator first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The thermostat sits in the upper elbow and opens as the engine warms, letting hot water reach the radiator.",
+    "reaction": "That explains the thermostat's purpose clearly.",
+    "step": 4,
+    "reason": "Building the pump is the only offered combination and should advance the remaining cooling-system goals.",
+    "choice": 1,
+    "expectation": "I expect the bladed wheel to fit inside the housing, forming a pump; I'm unsure how it will connect to the fan.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cutaway shows liquid entering near the wheel’s centre and leaving at its rim; the fan and pulley can now attach to the pump.",
+    "reaction": "The streak makes the liquid’s path easy to picture.",
+    "step": 5,
+    "reason": "This is the only offered combination and should bring the fan and pump together.",
+    "choice": 1,
+    "expectation": "I expect the fan and pulley to attach to the pump shaft so they can turn together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump wheel share a shaft and turn together, completing that goal.",
+    "reaction": "The shared shaft makes their connection clear.",
+    "step": 6,
+    "reason": "This is the only offered combination and should attach the pump and fan to the engine.",
+    "choice": 1,
+    "expectation": "I expect the pump and fan assembly to mount on the engine, though I don't yet know how it will be driven.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump are mounted on the engine, with the pulley aligned to a lower wheel.",
+    "reaction": "The aligned wheels suggest how the belt will drive the fan and pump.",
+    "step": 7,
+    "reason": "The fan belt is the only offered combination and should connect the aligned wheels.",
+    "choice": 1,
+    "expectation": "I expect the belt to loop around both wheels so the lower wheel can turn the fan and pump.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The belt links the wheels, and the lower wheel turns the fan as expected.",
+    "reaction": "The belt drive is straightforward to picture.",
+    "step": 8,
+    "reason": "This is the only offered combination and should connect the radiator to the engine's cooling system.",
+    "choice": 1,
+    "expectation": "I expect the hoses to connect the radiator and engine, allowing liquid to circulate, though the exact route is uncertain.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed circuit shows cooled liquid returning to the engine and explains how heat passes from the tubes to the fins and then to the air.",
+    "reaction": "Following the tracer beads made the cooling path satisfying to picture.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the radiator to the engine brought the parts together: I can now explain how hot liquid gives up heat through the tubes and fins before returning.",
+        "steps": [
+          1,
+          2,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Mounting the fan and pump was straightforward but less revealing on its own; several consecutive decisions had only one offered combination.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "The thermostat closes when the engine is cold and opens as it warms, controlling when hot water reaches the radiator. I had been unsure where it fitted or what it did.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No action felt purposeless, although I initially relied on the thermostat label and guessed where it would fit; the result explained its role.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another system explained through similarly clear paths and motions, although the run of single-option choices was less engaging.",
+        "steps": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

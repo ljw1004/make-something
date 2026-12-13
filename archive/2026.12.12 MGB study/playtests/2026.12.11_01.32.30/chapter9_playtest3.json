@@ -1,0 +1,161 @@
+[
+  {
+    "step": 1,
+    "reason": "The toothed hoop appears to fit around the flywheel’s smooth rim, directly addressing the first goal.",
+    "choice": {
+      "combine": "Flywheel tooth ring",
+      "with": "Flywheel"
+    },
+    "expectation": "The flywheel will gain a toothed rim that the starter gear can catch.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The flywheel now has a toothed rim, and the next goal is to make the starter turn the engine.",
+    "reaction": "The ring fitting around the disc was straightforward.",
+    "step": 2,
+    "reason": "The gear’s spiral grooves appear to match the sleeve’s spiral ridges, suggesting a way for the gear to slide.",
+    "choice": {
+      "combine": "Small starter gear",
+      "with": "Spiral starter sleeve"
+    },
+    "expectation": "The gear will fit onto the sleeve and be able to slide along it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gear follows the sleeve’s spiral ridges, giving it a sliding path; it still needs a motor.",
+    "reaction": "The matching grooves and ridges worked as expected.",
+    "step": 3,
+    "reason": "The motor’s protruding shaft looks like the place to mount the starter gear and sleeve.",
+    "choice": {
+      "combine": "Starter gear on spiral",
+      "with": "Electric starter motor"
+    },
+    "expectation": "The gear and sleeve will fit onto the motor shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gear and sleeve are now on the motor, completing the sliding-gear goal.",
+    "reaction": "The gear’s movement along the spiral is clear, though its direction toward the motor surprised me.",
+    "step": 4,
+    "reason": "The flywheel belongs on the end of the crankshaft, where the starter can turn the engine through its toothed rim.",
+    "choice": {
+      "combine": "Toothed flywheel",
+      "with": "Engine and radiator"
+    },
+    "expectation": "The toothed flywheel will attach to the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The toothed flywheel is now attached to the crankshaft, ready for the starter gear.",
+    "reaction": "Its position on the engine makes the connection clear.",
+    "step": 5,
+    "reason": "The starter's small gear should engage the toothed rim on the flywheel.",
+    "choice": {
+      "combine": "Starter with sliding gear",
+      "with": "Flywheel on crankshaft"
+    },
+    "expectation": "The starter will mount alongside the flywheel so its gear can engage the rim.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The starter cannot currently be combined with anything, so I will prepare its electrical supply before trying to connect it to the engine.",
+    "reaction": "I was surprised that the starter and flywheel could not yet be combined.",
+    "step": 6,
+    "reason": "The linking cable has two clamps that appear to connect the two batteries.",
+    "choice": {
+      "combine": "Battery linking cable",
+      "with": "Two six-volt batteries"
+    },
+    "expectation": "The cable will link the batteries together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two six-volt batteries are linked into a twelve-volt supply, with two posts free for connections.",
+    "reaction": "The plus-to-minus link makes the arrangement visible.",
+    "step": 7,
+    "reason": "The switch and cables appear to connect the battery supply to the starter, which was not ready to combine with the flywheel.",
+    "choice": {
+      "combine": "Starter switch and cables",
+      "with": "Linked twelve-volt batteries"
+    },
+    "expectation": "The switch and cables will connect to the linked batteries, preparing a switched supply for the starter.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The batteries now have a switched supply, which may allow the starter to be connected.",
+    "reaction": "The cable to the switch is visible, but the starter connection remains to be made.",
+    "step": 8,
+    "reason": "The switched supply should power the starter motor, which could not previously be combined with the flywheel.",
+    "choice": {
+      "combine": "Switched battery supply",
+      "with": "Starter with sliding gear"
+    },
+    "expectation": "The supply will connect to the starter so it can turn the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The switched batteries now power the starter motor, so I can try connecting it to the flywheel again.",
+    "reaction": "The spinning shaft makes the electrical connection clear.",
+    "step": 9,
+    "reason": "The powered starter's small gear should engage the flywheel's toothed rim and turn the crankshaft.",
+    "choice": {
+      "combine": "Battery-powered starter",
+      "with": "Flywheel on crankshaft"
+    },
+    "expectation": "The starter will engage the flywheel and turn the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The powered starter engages the flywheel and moves the pistons; the gear then travels back once the engine outruns it. All goals are complete.",
+    "reaction": "Seeing the small gear turn the large rim and then withdraw made the mechanism satisfying to follow.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the powered starter to the flywheel showed how the little gear turns the larger disc and starts the pistons moving. I can now predict the engagement and withdrawal, though I cannot fully explain why the gear moves along the spiral.",
+        "steps": [
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed attempt to connect the starter to the flywheel was frustrating: the message did not explain why the apparently matching parts could not yet connect.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The gear moved toward the motor along the spiral, and the starter could not be attached to the flywheel until after the electrical supply was assembled.",
+        "steps": [
+          3,
+          5,
+          8,
+          9
+        ]
+      },
+      "arbitrary": {
+        "text": "Requiring the starter to be powered before it could be combined with the flywheel felt arbitrary; the failure gave no reason for that ordering.",
+        "steps": [
+          5,
+          8,
+          9
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another mechanism explained through its moving parts, although I would hope for clearer feedback when a plausible combination is unavailable.",
+        "steps": [
+          5,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

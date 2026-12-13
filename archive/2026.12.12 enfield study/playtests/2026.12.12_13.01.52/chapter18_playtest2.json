@@ -1,0 +1,158 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal names both parts.",
+    "choice": {
+      "combine": "Handlebar and casquette",
+      "with": "Front fork"
+    },
+    "expectation": "The bars should turn the fork with them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bars must wait for some preparation.",
+    "reaction": "Surprised the only goal was blocked.",
+    "step": 2,
+    "reason": "The fork needs to swivel where it meets the frame. The earlier crank bearing went into its housing first.",
+    "choice": {
+      "combine": "Steering bearing",
+      "with": "Frame"
+    },
+    "expectation": "The frame should have a lined opening for the fork stem.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Steering bearing",
+          "with": "Front fork"
+        },
+        "reason": "The balls might fit around the stem first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The collar fits the frame, but the new name points me to the rear.",
+    "reaction": "Odd switch of ends while working on steering.",
+    "step": 3,
+    "reason": "The frame explicitly names the missing guard.",
+    "choice": {
+      "combine": "Rear mudguard",
+      "with": "Frame without rear mudguard"
+    },
+    "expectation": "The guard should arch over the space for the rear wheel.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front fork",
+          "with": "Frame without rear mudguard"
+        },
+        "reason": "The collar looks ready for the stem."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The frame now calls for the fork.",
+    "reaction": "Relieved to return to steering.",
+    "step": 4,
+    "reason": "The fork stem should fit the bright collar.",
+    "choice": {
+      "combine": "Front fork",
+      "with": "Frame ready for the fork"
+    },
+    "expectation": "The fork should pivot on the frame and accept the bars.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork is now part of the chassis, so I can retry the goal.",
+    "reaction": "The slope through the bearing makes the joint easy to picture.",
+    "step": 5,
+    "reason": "The chassis now includes the fork.",
+    "choice": {
+      "combine": "Handlebar and casquette",
+      "with": "Chassis"
+    },
+    "expectation": "The bars should attach above the bearing and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both wheel spaces are ready in the picture.",
+    "reaction": "Satisfying to see the two gaps match the remaining parts.",
+    "step": 6,
+    "reason": "I want to finish the steering end first.",
+    "choice": {
+      "combine": "Front wheel",
+      "with": "Chassis without wheels"
+    },
+    "expectation": "The front wheel should sit between the fork legs.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rear wheel",
+          "with": "Chassis without wheels"
+        },
+        "reason": "The other space looks equally ready."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Only the rear wheel remains.",
+    "reaction": "The tyre under the guard looks like a neat fit.",
+    "step": 7,
+    "reason": "Only pair left.",
+    "choice": {
+      "combine": "Rear wheel",
+      "with": "Chassis without rear wheel"
+    },
+    "expectation": "The rear wheel should fit on the swinging arm and let the bike roll.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can see what a rolling chassis is with the engine space still empty.",
+    "reaction": "Both tyres touching the same line made a satisfying finish.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the fork through the collar helped me picture where the steering turns relative to the frame.",
+        "steps": [
+          2,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The first failure gave no clue what was missing, even though I had paired the two parts named in the goal.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "I expected to put the bars on a loose fork. They worked once the fork was on the frame.",
+        "steps": [
+          1,
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "I followed the frame name to fit the rear guard. I still cannot explain why that would make the front ready for the fork, or what the bearing races are.",
+        "steps": [
+          2,
+          3,
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. Seeing the empty frame between the wheels made me curious how the engine will fit and how the chain will reach the rear wheel.",
+        "steps": [
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

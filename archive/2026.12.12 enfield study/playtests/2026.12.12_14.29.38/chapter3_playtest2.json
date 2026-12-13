@@ -1,0 +1,99 @@
+[
+  {
+    "step": 1,
+    "reason": "Start with the larger valve since air comes in first.",
+    "choice": 1,
+    "expectation": "The broad head should fill one round seat.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Either valve seems fine to seat first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The right opening is for exhaust.",
+    "reaction": "The empty side made the next fit obvious.",
+    "step": 2,
+    "reason": "Fill the remaining seat with the smaller valve. Only move.",
+    "choice": 1,
+    "expectation": "Both stems will stick up and the goal will clear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I can picture a coil slipping over each stem.",
+    "reaction": "The pair came out as expected.",
+    "step": 3,
+    "reason": "Only move and the goal names the springs.",
+    "choice": 1,
+    "expectation": "Springs around both stems might return the valves to their seats.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The caps look like places for levers to press.",
+    "reaction": "Curious to see the coils compress.",
+    "step": 4,
+    "reason": "Fit the only offered part to see how a rocker arm acts on a valve.",
+    "choice": 1,
+    "expectation": "A lever will pivot and push a stem down to open a passage.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The arms touch the stem tips. I still do not know what moves them.",
+    "reaction": "A little disappointed to see them only at rest.",
+    "step": 5,
+    "reason": "Only move. The little threaded valve might fit between the arms.",
+    "choice": 1,
+    "expectation": "It might let pressure out of the cylinder. Unsure why that helps.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The release fits the gap, but I still cannot explain when to use it.",
+    "reaction": "Satisfying fit, with the purpose left hanging.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing coils around the stems and then levers touching the tips gave me a model I could picture. I suspect a lever opens a valve and the spring closes it.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The second valve was a repeat. The head name gave away the only move and I saw just the stems, so I lost sight of the different valve sizes.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I expected two valves from the breathing introduction. The gap between the arms made room for a third little valve.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The release fit physically, but I followed the goal without understanding why anyone would want to let pressure out.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what rocks the arms and how their timing matches the piston. After the first choice every move was forced, so that question is what keeps me interested.",
+        "steps": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

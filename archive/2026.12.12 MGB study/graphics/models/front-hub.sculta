@@ -1,0 +1,57 @@
+# Steering swivel uses Z for the kingpin, and +Y for the wheel spindle.
+units("mm")
+def steel(p) = p | smooth(35) | mat("forged swivel",color=(.37,.40,.42),metallic=.76,roughness=.42)
+def bright(p) = p | smooth(34) | mat("turned bearing steel",color=(.64,.67,.67),metallic=.85,roughness=.27)
+def hub_iron(p) = p | smooth(34) | mat("splined cast hub",color=(.34,.38,.41),metallic=.65,roughness=.48)
+def bronze(p) = p | smooth(32) | mat("bronze bearing cage",color=(.62,.46,.26),metallic=.72,roughness=.38)
+
+kingpin = bright(revolve([(0,-117),(10,-117),(12,-114),(12,-99),(15,-96),(15,-78),
+  (13,-76),(13,64),(15,67),(15,88),(12.5,91),(12.5,115),(10,120),(0,120)],segs=72))
+_kingpin_eyes = pipe(25,15.4,37,segs=52,at=(0,0,-78))
+  | add(pipe(23,15.4,34,segs=52,at=(0,0,74)))
+_knuckle = loft([(-80,[(-14,-10),(14,-10),(19,10),(14,24),(-14,24),(-19,10)]),
+ (-60,[(-19,-10),(19,-10),(26,8),(22,23),(-22,23),(-26,8)]),
+ (0,[(-37,-9),(37,-9),(42,16),(35,17),(-35,17),(-42,16)]),
+ (65,[(-21,-10),(21,-10),(27,7),(19,22),(-19,22),(-27,7)]),
+ (82,[(-15,-10),(15,-10),(19,6),(15,19),(-15,19),(-19,6)])])
+_stub = revolve([(0,12),(26,12),(28,18),(28,27),(21,32),(21,49),(17,51),(17,79),
+ (13,81),(13,99),(11,101),(11,119),(9.6,123),(0,123)],segs=80) | rot(-90,0,0)
+swivel = steel(_knuckle | add(_kingpin_eyes) | add(_stub) | cut(cyl(15.4,205,segs=64))
+  | add(pipe(13,6.5,13,segs=48,at=(135,8,-26)))
+  | add(tube([(135,8,-26),(63,6,-26),(23,4,-26)],r=9))
+  | cut(cyl(6.5,26,segs=44,at=(135,8,-26))))
+pivot_block = hub_iron(box(95,41,25,at=(0,0,0)) | add(cyl(27,25,segs=56))
+  | cut(cyl(12.6,36,segs=52)) | cut(cyl(8,110,segs=48,axis=x)))
+pivot_washer = bright(pipe(22,12.8,4.1,segs=64))
+pivot_shim = bronze(pipe(22.5,13.2,1.6,segs=64))
+
+# Before rotation into the car, the bearing stack is longitudinal in local Z.
+_hub_casting = revolve([(35,26),(44,26),(49,28),(50,35),(49,39),(42,44),
+  (36,47),(30,51),(28,56),(28,77),(27.4,82),(27.4,98),(24,105),(22,120),(14,120),(14,96),
+  (24.5,96),(24.5,80),(23,77),(23,46),(39,41),(39,28),(35,26)],segs=100)
+_window = extrude2d([(0,0),(80,2),(80,83),(31,90)],20,129)
+hub_casting = hub_iron(_hub_casting | cut(_window))
+def spline(a) = box(3.2,2.8,37,at=(0,27.4,88)) | rot(0,0,a)
+_spline_bank = spline(92) | add(spline(102)) | add(spline(112)) | add(spline(122))
+ | add(spline(132)) | add(spline(142)) | add(spline(152)) | add(spline(162))
+ | add(spline(172)) | add(spline(182)) | add(spline(192)) | add(spline(202))
+ | add(spline(212)) | add(spline(222)) | add(spline(232)) | add(spline(242))
+ | add(spline(252)) | add(spline(262)) | add(spline(272)) | add(spline(282))
+ | add(spline(292)) | add(spline(302)) | add(spline(312)) | add(spline(322))
+ | add(spline(332)) | add(spline(342)) | add(spline(352))
+splines = bright(_spline_bank | cut(_window))
+wheel_thread = bright(revolve([(14,108),(22,108),(23,111),(23,131),(22,134),
+  (14,128),(14,108)],segs=76) | cut(_window))
+hub_stud = bright(cyl(4.6,28,segs=36,z0=-25) | add(cyl(7.6,5,segs=6,z0=2)))
+
+def outer_race(r,w) = revolve([(r-w,0),(r,0),(r,11),(r-2,13),(r-w-2,13),(r-w,0)],segs=80)
+def inner_race(b,r) = revolve([(b,0),(r,0),(r-2,13),(b,13),(b,0)],segs=80)
+inner_race_large = bright(inner_race(21.2,27))
+outer_race_large = hub_iron(outer_race(39,4.5) | cut(_window | move(0,0,-80)))
+inner_race_small = bright(inner_race(13.2,17.9))
+outer_race_small = hub_iron(outer_race(24.5,3.1) | cut(_window | move(0,0,-80)))
+roller_large = bronze(cone(3.65,3.1,11,segs=24,z0=1))
+roller_small = bronze(cone(2.35,1.91,11,segs=24,z0=1))
+spacer = bright(revolve([(17.2,0),(21.7,0),(21.7,5),(20,7),
+  (18.8,35),(18.8,39),(17.2,39),(17.2,0)],segs=80))
+shim = bronze(pipe(22.3,17.3,1.1,segs=72))

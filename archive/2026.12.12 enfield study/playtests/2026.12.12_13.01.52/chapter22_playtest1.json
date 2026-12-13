@@ -1,0 +1,110 @@
+[
+  {
+    "step": 1,
+    "reason": "The intro says the hollow under the tank fits the frame tube.",
+    "choice": {
+      "combine": "Petrol tank",
+      "with": "Motorcycle chassis"
+    },
+    "expectation": "The tank should sit over the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tank has to wait. I will try the part that goes below the saddle first.",
+    "reaction": "Surprised the only fit described in the intro was blocked.",
+    "step": 2,
+    "reason": "The tools go below the saddle, so that space should be easy to reach now.",
+    "choice": {
+      "combine": "Toolbox",
+      "with": "Motorcycle chassis"
+    },
+    "expectation": "The box should mount on the frame below the seat area.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Saddle",
+          "with": "Motorcycle chassis"
+        },
+        "reason": "The seat also belongs on the frame."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bare backbone sounds like the top tube. I will retry the tank.",
+    "reaction": "Seeing the box fill the triangle made its position clear.",
+    "step": 3,
+    "reason": "The backbone is mentioned first and fits the tank hollow.",
+    "choice": {
+      "combine": "Petrol tank",
+      "with": "Bullet"
+    },
+    "expectation": "The tank should cover the backbone and leave the saddle rails free.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Saddle",
+          "with": "Bullet"
+        },
+        "reason": "The rails are explicitly bare too."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Only the saddle remains.",
+    "reaction": "Straddling the frame makes sense of the hollow.",
+    "step": 4,
+    "reason": "The bike names the only missing part.",
+    "choice": {
+      "combine": "Saddle",
+      "with": "Bullet without a saddle"
+    },
+    "expectation": "The saddle should sit behind the tank and complete the bike.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The saddle completed the bike.",
+    "reaction": "The matching finishes made a pleasing final picture, though I wanted to see it run.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the tank made the hollow easy to picture. It sits down around the frame tube.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The first rejection gave me no clue what was in the way.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "The same tank fit after I added a box down at the side.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "I take backbone to mean the top tube, but I still cannot explain why the toolbox had to go on before the tank.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would like to see it start and find out how petrol gets from the tank tap to the carburettor. I never saw that connection.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

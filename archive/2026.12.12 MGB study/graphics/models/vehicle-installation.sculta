@@ -1,0 +1,43 @@
+# Chassis coordinates. Front axle at X=1156 and rear at X=-1156.
+def brake_pipe(p) = p | smooth(35) | mat("brake line copper nickel",color=(.64,.43,.24),metallic=.70,roughness=.35)
+def fitting() = brass(cyl(8.6,15,segs=6) | cut(cyl(3.8,21,segs=44)))
+pipe_end = fitting()
+rear_near_pipe = brake_pipe(tube([(-1133,120,335),(-1129,155,335),(-1122,191,337),
+  (-1123,367,338),(-1126,505,340),(-1130,536,353),(-1156,546,386),(-1156,568,390)],r=3.8))
+rear_far_pipe = brake_pipe(tube([(-1133,120,335),(-1133,75,335),(-1131,23,431),
+  (-1130,-93,435),(-1131,-132,348),(-1133,-219,333),(-1127,-482,337),
+  (-1121,-527,356),(-1156,-552,382),(-1156,-568,390)],r=3.8))
+# Bench sections follow the installed centre lines at the same diameter.
+rear_pipe_bend = brake_pipe(tube([(-1126,505,340),(-1130,536,353),(-1156,546,386),
+  (-1156,568,390)],r=3.8))
+rear_near_stub = brake_pipe(tube([(-1133,120,335),(-1129,155,335),(-1122,191,337)],r=3.8))
+rear_far_stub = brake_pipe(tube([(-1133,120,335),(-1133,75,335),(-1132,49,383)],r=3.8))
+rear_pipe_union_near = fitting() | rot(90,0,0)
+rear_pipe_union_far = fitting() | rot(-90,0,0)
+rear_tee = brass(box(32,47,23) | bevel(all,3,segs=2)
+  | add(box(36,43,7,at=(-22,0,-10)))
+  | cut(cyl(5.5,53,segs=48,axis=y))
+  | cut(cyl(5.5,31,segs=48,z0=0))
+  | cut(cyl(4.8,16,segs=40,at=(-29,0,-8))))
+rear_hose = rubber(tube([(-1133,120,347),(-1133,120,363),(-1131,127,383),
+  (-1123,146,397),(-1096,153,400),(-1066,148,394),(-1042,137,389),(-1024,137,393),
+  (-1014,139,407),(-1014,139,421)],r=6.6))
+rear_hose_lower_end = fitting() | move(-1133,120,352)
+rear_hose_upper_end = fitting() | move(-1014,139,419)
+# The continuous rear line terminates at the master line's four-way junction.
+body_pipe = brake_pipe(tube([(-1014,139,427),(-1013,140,435),(-994,143,442),
+ (-951,149,433),(-887,145,423),(-833,108,423),(-804,-169,423),(-744,-245,351),
+ (-276,-252,348),(203,-253,346),(286,-265,366),(319,-285,456),
+ (343,-286,550),(395,-286,574),(504,-286,574)],r=3.8))
+body_pipe_at_master = brake_pipe(tube([(343,-286,550),(395,-286,574),(504,-286,574)],r=3.8))
+
+mount_rubber = rubber(box(71,79,34) | bevel(all,8,segs=3))
+mount_faces = metal(box(78,89,6,at=(0,0,18)) | bevel(all,5,segs=2)
+ | add(box(78,89,6,at=(0,0,-18)) | bevel(all,5,segs=2)))
+mount_stud = metal(cyl(6.3,23,segs=44) | add(cyl(10,6,segs=6,z0=7)))
+engine_bracket = iron(extrude2d([(-45,-57),(45,-57),(45,-23),(30,23),
+ (22,86),(-22,86),(-29,30),(-46,-18)],-6,6)
+ | add(box(83,43,7,at=(0,74,-27)) | rot(23,0,0))
+ | cut(cyl(7.6,22,segs=42,at=(-25,-34,0)))
+ | cut(cyl(7.6,22,segs=42,at=(25,-34,0)))
+ | cut(cyl(7.6,44,segs=42,at=(0,73,0))))

@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "reason": "The two exhaust tubes appear to connect to the two openings in the branches, starting the path from the engine.",
+    "choice": {
+      "combine": "Twin exhaust downpipe",
+      "with": "Exhaust branches"
+    },
+    "expectation": "The downpipe should attach to the exhaust branches.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two openings connect to the downpipe, leaving one tube to continue the exhaust path.",
+    "reaction": "The matching openings made that connection satisfying and clear.",
+    "step": 2,
+    "reason": "The front silencer and pipe seem like the next section after the downpipe; this is a guess based on their names and shapes.",
+    "choice": {
+      "combine": "Front silencer and pipe",
+      "with": "Branches with downpipe"
+    },
+    "expectation": "The front silencer and pipe should extend the exhaust from the downpipe.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The front and rear silencers join each other first, forming a continuous section that may now connect to the downpipe.",
+    "reaction": "I guessed the order wrong, but the automatic connection clarified it.",
+    "step": 3,
+    "reason": "The two silencers form the remaining exhaust section, so connecting them to the branches and downpipe should complete the path.",
+    "choice": {
+      "combine": "Two exhaust silencers",
+      "with": "Branches with downpipe"
+    },
+    "expectation": "The silencer section should attach to the downpipe, ending at the tailpipe.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The silencers joined the downpipe, completing the exhaust and revealing the engine-fitting goal.",
+    "reaction": "The continuous path from branches to tailpipe is clear.",
+    "step": 4,
+    "reason": "The accelerator cable appears to connect the pedal to the carburettors' air valves.",
+    "choice": {
+      "combine": "Accelerator pedal",
+      "with": "Accelerator cable"
+    },
+    "expectation": "The cable should attach to the accelerator pedal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable is attached to the pedal, ready to connect to the carburettors.",
+    "reaction": "The hooked wire makes the pedal connection easy to picture.",
+    "step": 5,
+    "reason": "The twin carburettors have a linkage that turns both air valves, so the pedal cable should connect to it.",
+    "choice": {
+      "combine": "Pedal with pull cable",
+      "with": "Twin carburettors with fuel"
+    },
+    "expectation": "Pressing the pedal should pull the cable and operate both air valves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pedal cable now operates both carburettor valves together, completing that goal.",
+    "reaction": "The shared linkage makes the two valves moving together clear.",
+    "step": 6,
+    "reason": "The intake needs to fit the engine, which is part of the rear drive assembly.",
+    "choice": {
+      "combine": "Pedal-linked carburettors",
+      "with": "Rear drive on wheels"
+    },
+    "expectation": "The carburettors should attach to the engine's intake side.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The carburettors are now fitted to the engine; the spark leads and exhaust remain.",
+    "reaction": "The intake connection was straightforward.",
+    "step": 7,
+    "reason": "The ignition assembly has leads for the four plugs, so it should fit the engine next.",
+    "choice": {
+      "combine": "Ignition for four cylinders",
+      "with": "Engine with fuel intake"
+    },
+    "expectation": "The ignition coil and distributor leads should connect to the engine's spark plugs.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The distributor leads now reach the four plugs, leaving the exhaust to fit.",
+    "reaction": "The four separate leads make the connections easy to follow.",
+    "step": 8,
+    "reason": "The exhaust branches should attach to the engine to carry away used gases.",
+    "choice": {
+      "combine": "Complete exhaust pipe",
+      "with": "Engine with spark leads"
+    },
+    "expectation": "The exhaust should connect to the engine and extend back towards the tailpipe.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The exhaust is fitted, completing the path from fresh mixture entering the engine to used gases leaving it, and all chapter goals are complete.",
+    "reaction": "Tracing that path through the assembled engine was satisfying.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the pedal to the twin carburettors showed how one cable and linkage tilt both air valves together; I can now predict that pressing the pedal moves both.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Joining the front silencer to the downpipe was a wrong guess about assembly order; the compatibility feedback resolved it, but the reason for joining the silencers first was not clear.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I expected the front silencer to attach to the downpipe first, but it joined the rear silencer before the combined section connected to the branches.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "The required silencer assembly order felt somewhat arbitrary: I relied on the part labels and then the compatibility feedback, rather than an explanation of why that order mattered.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would choose another chapter for the clear cause-and-effect explanations, especially how a single pedal operates both air valves, although some assembly ordering required guessing.",
+        "steps": [
+          2,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Bullet · Artwork</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#dad9bd url(../../contrib/mechanic-enfield/assets/jali.webp) left top / cover fixed; color:#413e39;
+    font: 14px/1.5 system-ui, sans-serif; }
+  main { max-width:1240px; margin:0 auto; padding:0 3vw 48px }
+  section { display:flex; flex-wrap:wrap; justify-content:center; gap:12px }
+  section h2 { width:100%; border-top:1px solid #403f3629; padding:16px 0 4px; margin:32px 0 8px;
+    font-size:15px; font-weight:500; font-variant-numeric:tabular-nums }
+  a { color:inherit; display:block; text-decoration:none; text-align:center }
+  section a { width:clamp(124px, 18%, 210px); flex-grow:1; max-width:300px; padding:14px 0 10px }
+  section a:hover { background:#fff4 }
+  img { display:block; width:100%; height:clamp(110px,17vw,185px); object-fit:contain; margin:auto auto 10px }
+  header { min-height:54svh; display:grid; align-content:center; padding:5vh 0 1vh }
+  header img { height:min(62svh,66vw); max-width:960px }
+  header a { margin:0 auto; width:100% }
+  section:last-child a { width:100%; max-width:960px }
+  section:last-child img { height:min(60svh,65vw) }
+  @media(max-width:560px) { section a { width:43%; font-size:12px } header { min-height:0 } }
+</style>
+<main>
+  <header><a href="#bench23"><img src="../../contrib/mechanic-enfield/assets/items/bullet.webp" alt="Royal Enfield Bullet 350"></a></header>
+</main>
+<script type="module">
+  const main = document.querySelector('main')
+  const story = new URL('../../contrib/mechanic-enfield/enfield.md', location.href)
+  const manuscript = await (await fetch(story)).text()
+  for (const [i,chapter] of manuscript.split(/^## /m).slice(1).entries()) {
+    const section = document.createElement('section')
+    section.id = 'bench' + (i + 1)
+    const heading = document.createElement('h2')
+    heading.textContent = String(i+1).padStart(2,'0') + '　' + chapter.split('\n')[0].replace(/^`\w+` /,'')
+    section.append(heading)
+    // Show each returned item at the scale and angle of this bench.
+    const returned = manuscript.split('\n')
+      .filter(line => line.startsWith('  - from chapter `' + section.id + '` icon:'))
+      .map(line => line.replace(/^  - from chapter `\w+` /, '  - ')).join('\n')
+    const views = returned + '\n' + chapter
+    for (const [,name,url] of views.matchAll(/^  - icon: !\[([^\]]+)\]\((assets\/items\/[^)]+)\)/gm)) {
+      const tile = document.createElement('a')
+      tile.href = new URL(url, story).href
+      const image = document.createElement('img')
+      image.loading = 'lazy'
+      image.src = tile.href
+      image.alt = ''
+      tile.append(image,name)
+      section.append(tile)
+    }
+    main.append(section)
+  }
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+</script>
+</html>

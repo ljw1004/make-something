@@ -1,0 +1,33 @@
+# The valve axis is Z. Increase nose travel by shifting +Z into the spring.
+units("mm")
+
+def spring_point(i,pitch) = (5.2*cos(i*pi/15),5.2*sin(i*pi/15),pitch*(i-4)/30)
+def coil(pitch,count,height) = tube([spring_point(i,pitch) for i in range(count)],r=1.05)
+  | cut(box(26,26,8,at=(0,0,-4)))
+  | cut(box(26,26,8,at=(0,0,height+4)))
+def spring_steel(part) = part | smooth(40)
+  | mat("tempered spring steel",color=(0.27,0.3,0.32),metallic=0.78,roughness=0.38)
+
+valve_spring = spring_steel(coil(5.2,251,41))
+compressed_spring = spring_steel(coil(4.3,251,34))
+
+valve_plunger = revolve([(0,-24),(5,-24),(7,-23),(8.2,-21.3),(8.5,-20),
+  (8.5,2.8),(8,4),(6.6,4),(6.15,2.6),(6.15,-13),
+  (5.2,-14.2),(0,-14.2)],segs=96)
+  | smooth(36)
+  | mat("ground plunger steel",color=(0.61,0.63,0.62),metallic=0.81,roughness=0.31)
+
+# The section exposes both the axial bore and the return to the sump.
+_section_body = box(44,40,90,at=(0,5,4))
+  | bevel(outer_rim,2,segs=2)
+_section_holes = _section_body
+  | cut(cyl(8.8,78,z0=-33,segs=72))
+  | cut(cyl(6.2,15,z0=-45,segs=64))
+  | cut(cyl(5.6,27,z0=-5,segs=64) | rot(0,90,0) | move(0,0,-15))
+  | cut(box(49,23,74,at=(0,-11.5,3)))
+relief_section = _section_holes
+  | mat("sectioned relief casting",color=(0.44,0.42,0.37),metallic=0.52,roughness=0.61)
+
+valve_cap = revolve([(0,39),(9.2,39),(9.2,43),(11.4,43),
+  (12.1,44),(12.1,50),(11.1,51),(0,51)],segs=12)
+  | mat("valve cap steel",color=(0.4,0.42,0.42),metallic=0.72,roughness=0.45)

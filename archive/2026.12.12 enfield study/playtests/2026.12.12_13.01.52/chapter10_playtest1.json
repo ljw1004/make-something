@@ -1,0 +1,101 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal names both parts directly.",
+    "choice": {
+      "combine": "Rear engine plates",
+      "with": "Engine"
+    },
+    "expectation": "One group of holes should attach to the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plates give the gearbox somewhere to attach later.",
+    "reaction": "The new name made the second set of holes make sense.",
+    "step": 2,
+    "reason": "The toothed wheel looks like the part that would engage the gears.",
+    "choice": {
+      "combine": "Kick-start ratchet",
+      "with": "Four-speed gearbox"
+    },
+    "expectation": "The ratchet should fit the gearbox and leave a place for the lever.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Kick lever",
+          "with": "Kick-start ratchet"
+        },
+        "reason": "They might go together first as a separate starter."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The ratchet goes on the lower of the two shafts. I will add the lever there.",
+    "reaction": "I still cannot picture what the pawl does.",
+    "step": 3,
+    "reason": "The lever is the remaining starter part and the gearbox now has the ratchet.",
+    "choice": {
+      "combine": "Kick lever",
+      "with": "Gearbox"
+    },
+    "expectation": "Pressing the lever should turn the lower shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The starter is complete so I can mount the gearbox.",
+    "reaction": "I wanted to see what moved during a kick. I only saw where the lever sticks out.",
+    "step": 4,
+    "reason": "The only two items left match the new goal.",
+    "choice": {
+      "combine": "Four-speed gearbox",
+      "with": "Engine ready for the gearbox"
+    },
+    "expectation": "The plates should hold the gearbox behind the engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the gearbox behind the crankcase now, but I still cannot trace the kick to the crank.",
+    "reaction": "Satisfying to see the plates finally carrying both parts.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the plates and later seating the gearbox explained why the holes were in two groups.",
+        "steps": [
+          1,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Adding the lever only showed where it sticks out. I wanted to see what turns when I press it.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The ratchet went straight onto the lower shaft. I had considered building the starter separately.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The parts had clear destinations. I guessed the order because I could not tell how the pawl catches or how the lever drives the ratchet.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what carries rotation from that separate gearbox to the engine. The plates explain how they stay together.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

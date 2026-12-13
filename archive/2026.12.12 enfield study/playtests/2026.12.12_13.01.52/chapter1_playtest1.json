@@ -1,0 +1,159 @@
+[
+  {
+    "step": 1,
+    "reason": "The hoop looks sized for a groove around the piston.",
+    "choice": {
+      "combine": "Piston ring",
+      "with": "Piston"
+    },
+    "expectation": "The ring should fit into a groove.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "All three grooves are filled in one move. The rod comes next on that side.",
+    "reaction": "Satisfying fit, though I still wonder what the rings do.",
+    "step": 2,
+    "reason": "The goal names the pair and the disc has an off-centre hole.",
+    "choice": {
+      "combine": "Crankpin",
+      "with": "Flywheel"
+    },
+    "expectation": "The pin should sit off centre and travel in a circle as the wheel turns.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture the crank as the disc with its offset pin.",
+    "reaction": "The name makes more sense seeing the two parts together.",
+    "step": 3,
+    "reason": "The large eye is bare and the bronze sleeve looks like the lining in the small eye.",
+    "choice": {
+      "combine": "Floating bush",
+      "with": "Connecting rod"
+    },
+    "expectation": "The sleeve should line the large eye for the crankpin.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Piston pivot pin",
+          "with": "Connecting rod"
+        },
+        "reason": "The small eye explicitly matches that pin."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both eyes are lined. I still cannot explain what floats.",
+    "reaction": "Spotting the matching bronze paid off.",
+    "step": 4,
+    "reason": "The pin matches the small eye in diameter.",
+    "choice": {
+      "combine": "Piston pivot pin",
+      "with": "Connecting rod"
+    },
+    "expectation": "The pin should pass through the small eye so the rod can swing.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Piston pivot pin",
+          "with": "Piston ready for its rod"
+        },
+        "reason": "The piston also has a pin hole."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pin has to wait. I will try aligning the rod with the piston first.",
+    "reaction": "Confusing after the explicit diameter clue.",
+    "step": 5,
+    "reason": "The piston says it is ready for its rod.",
+    "choice": {
+      "combine": "Piston ready for its rod",
+      "with": "Connecting rod"
+    },
+    "expectation": "The small eye should line up with the piston hole for the pin.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Connecting rod",
+          "with": "Crank"
+        },
+        "reason": "The lined large eye could go over the projecting pin first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I see how one pin can pass through both pieces.",
+    "reaction": "Seeing the eye through the hole cleared up the order.",
+    "step": 6,
+    "reason": "The holes now line up.",
+    "choice": {
+      "combine": "Piston pivot pin",
+      "with": "Unpinned piston and rod"
+    },
+    "expectation": "The pin should hold the rod to the piston while allowing it to pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The free eye is the remaining connection to the crank.",
+    "reaction": "The flush fit was satisfying.",
+    "step": 7,
+    "reason": "Only two assemblies remain and the free eye should fit the projecting crankpin.",
+    "choice": {
+      "combine": "Piston and rod",
+      "with": "Crank"
+    },
+    "expectation": "The rod should swing as the pin circles, linking up-and-down motion to rotation.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can trace the two motions through the rod, but still cannot explain why the piston gets just one push every two turns.",
+    "reaction": "It was satisfying to picture both ends moving differently.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Matching the bare eye to the bronze sleeve let me work out where a floating bush goes from its appearance alone.",
+        "steps": [
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The rejected pin gave no clue about the missing alignment. Seeing the bronze eye through the piston hole finally explained it.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "The explicit diameter match was right even though the pair failed. The pin joins both pieces at once.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The order made sense once aligned. I still cannot explain what makes the bush floating or what the piston rings do.",
+        "steps": [
+          1,
+          3,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can picture the crank turning now and want to know what keeps it going between pushes.",
+        "steps": [
+          2,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

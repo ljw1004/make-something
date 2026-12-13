@@ -1,0 +1,144 @@
+[
+  {
+    "step": 1,
+    "reason": "The spiral spring appears suited to the needle’s thin shaft and directly serves the first goal.",
+    "choice": {
+      "combine": "Needle return spring",
+      "with": "Metal cup and needle"
+    },
+    "expectation": "The spring will fit on the needle shaft so it can return toward zero.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring surrounds the pointer shaft, leaving the magnet to complete the first goal.",
+    "reaction": "The spring’s position makes its connection to the needle clear.",
+    "step": 2,
+    "reason": "The remaining first goal calls for the magnet alongside the cup and needle.",
+    "choice": {
+      "combine": "Speedometer magnet",
+      "with": "Cup with hairspring"
+    },
+    "expectation": "The magnet will fit near the cup and complete the needle mechanism.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The magnet sits inside the cup without touching it; how it moves the needle remains unexplained.",
+    "reaction": "The small gap is intriguing.",
+    "step": 3,
+    "reason": "The mileage carry gears and number wheels directly match the remaining goal.",
+    "choice": {
+      "combine": "Mileage carry gears",
+      "with": "Mileage number wheels"
+    },
+    "expectation": "The small gears will link the numbered wheels so they can advance together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The carry gears now sit between neighboring number wheels; the mileage-wheel goal is not yet marked complete.",
+    "reaction": "Their position suggests how one wheel could advance another.",
+    "step": 4,
+    "reason": "The reduction gears are the remaining mileage-related parts and likely drive the linked wheels.",
+    "choice": {
+      "combine": "Mileage reduction gears",
+      "with": "Interlinked number wheels"
+    },
+    "expectation": "The reduction gears will connect to the number wheels to control their advance.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The reduction gears complete the counter; an off-centre peg and lever advance it one tooth at a time.",
+    "reaction": "The stepping motion makes the counter’s gradual advance clearer.",
+    "step": 5,
+    "reason": "The counter needs a rotating input, so the drive shaft looks like a plausible next connection.",
+    "choice": {
+      "combine": "Speedometer drive shaft",
+      "with": "Geared mile counter"
+    },
+    "expectation": "The shaft will connect to the reduction gears and drive the mileage counter.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft connects the cable socket to the counter’s reduction gear, clarifying how the cable can advance the mileage wheels.",
+    "reaction": "The spiral-to-gear connection is clearer now.",
+    "step": 6,
+    "reason": "The magnet also needs a spinning input, so I’ll try connecting it to the shaft and counter.",
+    "choice": {
+      "combine": "Magnet inside needle cup",
+      "with": "Mile counter with shaft"
+    },
+    "expectation": "The magnet will connect to the drive shaft while remaining clear of the needle cup.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The needle mechanism and mileage counter are now assembled around the drive shaft, though the magnet’s effect on the cup is still unexplained.",
+    "reaction": "It is useful to see both mechanisms together.",
+    "step": 7,
+    "reason": "The dial and case should house the assembled speed and mileage works.",
+    "choice": {
+      "combine": "Speedometer dial and case",
+      "with": "Speed and mileage works"
+    },
+    "expectation": "The works will fit into the case with the needle and number wheels visible through the dial.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dial and case now display the speed needle and mileage digits; the cable remains to be connected.",
+    "reaction": "The two readings are now easy to distinguish.",
+    "step": 8,
+    "reason": "The cable's square tip matches the drive shaft socket and the remaining goal.",
+    "choice": {
+      "combine": "Speedometer cable",
+      "with": "Speedometer"
+    },
+    "expectation": "The cable will connect to the speedometer and drive its mechanisms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The final result explains why the needle returns to zero while the mileage wheels stay put: the magnet stops tugging and the spring returns the needle. It does not explain how the magnet tugs without touching the cup.",
+    "reaction": "The contrast between the two readings is satisfying, though the magnet’s action remains puzzling.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the reduction gears to the mileage wheels was most worthwhile: the off-centre peg and rocking lever make their gradual, tooth-by-tooth advance understandable.",
+        "steps": [
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the dial and case was straightforward assembly, but added less to my understanding than the moving mechanisms.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The magnet sits clear of the needle cup yet is said to tug it; I can predict that the spring returns the needle when the cable stops, but not explain the tug itself.",
+        "steps": [
+          2,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Connecting the magnet assembly to the shaft was a plausible guess from the goal, but the resulting picture did not explain how the magnet drives the needle.",
+        "steps": [
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would choose another chapter: tracing the mileage counter was engaging, although I would hope for a clearer explanation of effects such as the magnet’s tug.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

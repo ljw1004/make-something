@@ -1,0 +1,134 @@
+[
+  {
+    "step": 1,
+    "reason": "I'll start the heat exchanger by combining the tubes and fins, matching the two paths described in the introduction.",
+    "choice": 1,
+    "expectation": "I expect a radiator core where coolant passes through tubes and air passes between the fins, though it may still need tanks.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The pump parts also seem useful, but I want to build the radiator first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tubes and fins formed a radiator core; I can add the tanks next.",
+    "reaction": "The result fits the expected construction, though it doesn't explain heat transfer yet.",
+    "step": 2,
+    "reason": "Adding the header tanks seems like the next step toward completing the heat exchanger.",
+    "choice": 1,
+    "expectation": "I expect a radiator with tanks attached to the core, providing a path for coolant through its tubes.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The pump also needs building, but I want to finish the radiator first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tanks completed the heat exchanger, and closing the cooling circuit is now a goal.",
+    "reaction": "The assembly was straightforward, though the result doesn't yet explain how the fins transfer heat.",
+    "step": 3,
+    "reason": "I'll connect the hoses and thermostat to the radiator to advance the cooling circuit.",
+    "choice": 2,
+    "expectation": "I expect a radiator with hoses and a thermostat attached, though it may still need the pump and engine to complete the circuit.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The pump also seems necessary, but the radiator connection is available now."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hoses and thermostat formed a radiator circuit; the pump remains to be built.",
+    "reaction": "The label confirms the assembly, but doesn't explain the thermostat's role.",
+    "step": 4,
+    "reason": "This is the only offered combination, and it should build the water pump.",
+    "choice": 1,
+    "expectation": "I expect the impeller to fit inside the casting to form a pump, though I don't yet know how it moves coolant.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The impeller and casting made a water pump; the fan and pulley can now be attached.",
+    "reaction": "That matches my expectation, but the pump's operation remains unexplained.",
+    "step": 5,
+    "reason": "This is the only offered combination and should advance the belt drive.",
+    "choice": 1,
+    "expectation": "I expect the fan and pulley to attach to the pump, ready for a belt to turn them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and pump are assembled, and the game marks the belt-drive goal complete even though I haven't fitted the belt.",
+    "reaction": "I'm a little surprised by the goal completion; the belt's role remains unclear.",
+    "step": 6,
+    "reason": "This is the only offered combination, and attaching the pump to the engine should advance the cooling circuit.",
+    "choice": 1,
+    "expectation": "I expect the fan and water pump to be mounted on the engine; the belt and radiator circuit may still need connecting.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pump is now attached to the engine, and the belt can be fitted next.",
+    "reaction": "That matches my expectation; I’m still curious how the belt drives the pump and fan.",
+    "step": 7,
+    "reason": "This is the only offered combination and should connect the belt to the engine assembly.",
+    "choice": 1,
+    "expectation": "I expect the belt to connect the engine to the fan and pump pulley so they can turn together; the radiator circuit may still need attaching.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The belt made the cooling pump belt-driven; the radiator circuit can now be connected.",
+    "reaction": "The name supports my expectation, though it doesn't show how the belt turns the pump.",
+    "step": 8,
+    "reason": "This is the only offered combination and should close the cooling circuit.",
+    "choice": 1,
+    "expectation": "I expect the radiator and engine pump to form a connected cooling system, possibly with an explanation of coolant and airflow.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed system explains that hot coolant passes through tubes, fins conduct heat to passing air, and the belt turns both the water-moving impeller and the fan.",
+    "reaction": "That ties the separate assemblies together satisfyingly, especially the fan's role when the car is stationary.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the radiator circuit to the pump was most worthwhile: the explanation made the coolant and air paths and the belt's shared role understandable.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Making the thermostatic radiator circuit was less informative: its label did not explain what the thermostat does.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "The belt-drive goal completed before I fitted the belt, which made the sequence confusing.",
+        "steps": [
+          5,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "The thermostat and hoses combination had an apparent purpose in connecting the circuit, but I had to rely on the thermostat's label because its function wasn't explained.",
+        "steps": [
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the final explanation made the parts work together in a way I can picture, although I would hope for clearer explanations earlier in the assembly.",
+        "steps": [
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

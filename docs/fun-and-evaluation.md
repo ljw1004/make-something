@@ -90,7 +90,7 @@ Detailed retesting may be skipped when there is a reasoned expectation that the 
 
 Normally use three independent players, one fresh grader per playthrough, and a separate fresh reviewer for the chapter synthesis, following [reviewer independence](#reviewer-independence). Explicit experiment designs can change the count or compare models. Individual graders assess only their assigned playthrough; the chapter reviewer deliberately receives all three records and their completed grades. Comparing two grader models requires two fresh graders for each record; keep model-specific aggregates distinct. A player remembers its own actions within its single chapter, then retires.
 
-Use **Terra Medium** (`gpt-6.1-terra`, reasoning effort `medium`) for players and **Astra High** (`gpt-6-astra`, reasoning effort `high`) for graders unless the experiment explicitly specifies other models. These are the provisional defaults selected from the Mars chapter comparison, not a claim of human equivalence. Record the actual model and effort in each chapter report's run metadata. The organizer or external adapter must select them; the CLI's `--model` flag labels a run but does not select a provider model.
+Use **Astra Low** (`gpt-6.3-astra`, reasoning effort `low`) for players and **Astra 6.3 High** for graders unless the experiment explicitly specifies other models. These are the provisional defaults selected from the Mars chapter comparison, not a claim of human equivalence. Record the actual model and effort in each chapter report's run metadata. The organizer or external adapter must select them; the CLI's `--model` flag labels a run but does not select a provider model.
 
 ### Parallel scheduling
 

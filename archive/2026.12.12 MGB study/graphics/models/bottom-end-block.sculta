@@ -1,0 +1,101 @@
+# Five-main, four-cylinder cast-iron block. X is frontward; Z=0 is the deck.
+units("mm")
+
+def casting(part) = part | smooth(37) | mat("engine_burgundy",color=(0.29,0.052,0.056),metallic=0.14,roughness=0.61)
+def deck_iron(part) = part | smooth(34) | mat("machined_deck",color=(0.41,0.37,0.35),metallic=0.61,roughness=0.45)
+def section_iron(part) = part | smooth(34) | mat("exposed_cast_iron",color=(0.55,0.34,0.27),metallic=0.35,roughness=0.62)
+
+def outline(x,y,c) = [(-x+c,-y),(x-c,-y),(x,-y+c),(x,y-c),(x-c,y),(-x+c,y),(-x,y-c),(-x,-y+c)]
+_upper = loft([(-180,outline(211,85,17)),(-161,outline(216,91,16)),
+  (-115,outline(218,94,15)),(-75,outline(217,100,15)),(-17,outline(214,102,13)),
+  (-8,outline(219,106,12)),(-4,outline(222,108,11)),(-3.14,outline(222,107.8,11))])
+_skirt = loft([(-267,outline(229,110,10)),(-265,outline(232,112,11)),(-255,outline(232,112,11)),
+  (-251,outline(228,108,10)),(-222,outline(222,108,12)),(-188,outline(217,94,14)),
+  (-171,outline(212,85,16))])
+_crank_chamber = loft([(-271,outline(196,91,15)),(-227,outline(197,88,16)),
+  (-201,outline(195,85,21)),(-181,outline(190,76,22)),
+  (-165,outline(186,57,21)),(-161,outline(184,51,20))])
+
+# Wide transverse main webs join the lower skirt to the cylinder bank.
+_main_centres = [-192,-96,0,96,192]
+_web = loft([(-252,outline(13.8,53,5)),(-248,outline(14,66,6)),(-222,outline(14.8,85,7)),
+  (-190,outline(17,91,8)),(-164,outline(19,69,9)),(-156,outline(18,61,9))])
+_webs = _web | move(-192,0,0) | array(5,step=(96,0,0))
+_saddle_bores = cyl(29.15,35,axis=x,segs=88,at=(-192,0,-251)) | array(5,step=(96,0,0))
+_main_bolts_left = cyl(5.4,24,segs=48,at=(-192,-43,-249)) | array(5,step=(96,0,0))
+_main_bolts_right = _main_bolts_left | mirror(y)
+_main_lower_relief = box(421,178,25,at=(0,0,-263.5))
+
+# The slight lead-in bevel distinguishes the machined bores from the casting.
+_bore = revolve([(0,-190),(41.25,-190),(41.25,-165),(40.65,-162),
+  (40.65,-2.3),(42.2,0.15),(42.2,4),(0,4)],segs=96)
+_bores = _bore | move(-144,0,0) | array(4,step=(96,0,0))
+_stud = cyl(5.4,14,segs=37)
+_coolant = cyl(6.4,14,segs=37)
+_pushrod_hole = cyl(9.8,14,segs=41,at=(-165,-62,0)) | array(2,step=(42,0,0)) | array(4,step=(96,0,0))
+
+# Cast side ribs, rounded core plugs, and tapped bosses on the body of the casting.
+_side_rib = loft([(-245,outline(10,12,5)),(-231,outline(12,13,5)),
+  (-204,outline(13.5,14,6)),(-183,outline(15,13,7)),(-166,outline(12,11,6)),(-152,outline(7,8,5))])
+_ribs_near = _side_rib | move(-146,-90,0) | array(4,step=(96,0,0))
+_ribs_far = _ribs_near | mirror(y)
+_core_boss = cyl(23.5,19,axis=y,segs=64,at=(-144,-93,-72))
+_core_bosses = _core_boss | array(4,step=(96,0,0))
+_core_recess = cyl(19.5,14,axis=y,segs=64,at=(-144,-102,-72))
+_core_recesses = _core_recess | array(4,step=(96,0,0))
+_mount = loft([(-210,outline(44,17,9)),(-207,outline(48,19,9)),(-183,outline(42,17,8)),
+  (-165,outline(29,13,7))]) | move(119,-92,0)
+_mount_far = _mount | mirror(y)
+_mount_bore = cyl(6.1,35,segs=40,at=(111,-106,-205))
+_mount_bore_far = _mount_bore | mirror(y)
+_pan_near = cyl(4,22,segs=40,at=(-193,-100,-263)) | array(7,step=(64,0,0))
+_pan_far = _pan_near | mirror(y)
+
+# Raised front timing-face registers and the rear face at the flywheel end.
+_timing_register = cyl(54,20,axis=x,segs=96,at=(219,0,-220))
+_pump_register = cyl(40,21,axis=x,segs=88,at=(219,20,-48))
+_pump_opening = cyl(20.8,22,axis=x,segs=72,at=(225,20,-48))
+_cam_side_boss = cyl(31,22,axis=x,segs=72,at=(217,57,-159))
+_cam_bore = cyl(18,34,axis=x,segs=72,at=(224,57,-159))
+_front_bore = cyl(37,49,axis=x,segs=96,at=(217,0,-251))
+# The flywheel flange flares to 42 mm radius at the back lip of the skirt.
+_rear_bore = _front_bore | mirror(x)
+  | add(cyl(43,16,axis=x,segs=96,at=(-234.5,0,-251)))
+_rear_flange = loft([(-260,outline(9,78,14)),(-235,outline(12,86,15)),
+  (-137,outline(11,94,15)),(-120,outline(9,84,13))]) | move(-211,0,0)
+_timing_relief = box(52,140,47,at=(224,0,-274.5))
+
+_block = _upper | add(_skirt) | add(_ribs_near) | add(_ribs_far) | add(_core_bosses)
+  | add(_mount) | add(_mount_far) | add(_timing_register) | add(_cam_side_boss) | add(_rear_flange) | add(_pump_register)
+  | cut(_crank_chamber) | add(_webs) | cut(_main_lower_relief)
+  | cut(_saddle_bores) | cut(_main_bolts_left) | cut(_main_bolts_right)
+  | cut(_bores) | cut(_core_recesses)
+  | cut(_pan_near) | cut(_pan_far) | cut(_mount_bore) | cut(_mount_bore_far)
+  | cut(_front_bore) | cut(_rear_bore) | cut(_cam_bore) | cut(_timing_relief) | cut(_pump_opening)
+
+_deck = loft([(-3.14,outline(222,107.8,11)),(0,outline(221.5,107,11))])
+  | cut(_bores) | cut(_pushrod_hole)
+  | cut(_stud,at=(-192,44,0)) | cut(_stud,at=(-96,54,0))
+  | cut(_stud,at=(0,56,0)) | cut(_stud,at=(96,54,0)) | cut(_stud,at=(192,48,0))
+  | cut(_stud,at=(-205,-38,0)) | cut(_stud,at=(-96,-42,0)) | cut(_stud,at=(0,-43,0))
+  | cut(_stud,at=(96,-42,0)) | cut(_stud,at=(204,-37,0)) | cut(_stud,at=(214,12,0))
+  | cut(_coolant,at=(-185,19,0)) | cut(_coolant,at=(-94,31,0)) | cut(_coolant,at=(0,32,0))
+  | cut(_coolant,at=(94,31,0)) | cut(_coolant,at=(195,-12,0))
+_cast = _block
+
+block_body = casting(_cast)
+block_deck = deck_iron(_deck)
+
+_plug_blank = revolve([(0,-3.7),(18.15,-3.7),(19.2,-3.15),(19.2,-1.85),
+  (18.5,0),(16.2,0),(14.7,-1.1),(0,-1.1)],segs=72)
+_core_plug = _plug_blank | rot(90,0,0) | move(-144,-105,-72)
+core_plugs = _core_plug | array(4,step=(96,0,0)) | smooth(42)
+  | mat("pressed_steel_core_plugs",color=(0.46,0.43,0.35),metallic=0.67,roughness=0.44)
+
+# Saw through the front half. Export the freshly exposed strip as a separate material.
+_near_half = box(560,300,400,at=(0,-153,-150))
+_section_strip = box(560,1.35,400,at=(0,-2.325,-150))
+_section_body = box(560,300,400,at=(0,-151.65,-150))
+section_body = casting(_cast | cut(_section_body))
+section_deck = deck_iron(_deck | cut(_near_half))
+section_face = section_iron(_cast | intersect(_section_strip))

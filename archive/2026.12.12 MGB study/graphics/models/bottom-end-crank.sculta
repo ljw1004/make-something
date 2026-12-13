@@ -1,0 +1,88 @@
+# Counterweighted inline-four crank and split bearings. Crank lies on world X.
+units("mm")
+
+def polished(part) = part | smooth(37) | mat("turned_x_crank_steel",color=(0.54,0.56,0.56),metallic=0.88,roughness=0.20)
+def forged(part) = part | smooth(39) | mat("forged_crank_steel",color=(0.27,0.29,0.30),metallic=0.72,roughness=0.49)
+def shell_metal(part) = part | smooth(35) | mat("bearing_alloy",color=(0.59,0.58,0.51),metallic=0.81,roughness=0.28)
+
+_crank_z = -251
+# No. 1 and No. 4 rise together. No. 2 and No. 3 are 180 degrees away.
+_phase = 53.130102354
+def outer_throw(part,x) = part | rot(_phase,0,0) | move(x,0,_crank_z)
+def inner_throw(part,x) = part | rot(_phase+180,0,0) | move(x,0,_crank_z)
+
+_main_blank = revolve([(0,-20.3),(25.8,-20.3),(26.9,-15.7),(26.4,-14.4),(26.28,-13.4),
+  (26.28,13.4),(26.4,14.4),(26.9,15.7),(25.8,20.3),(0,20.3)],segs=88) | rot(0,90,0)
+_main_oil = cyl(2.3,16,segs=40,at=(-3,0,26.28)) | rot(57,0,0)
+_main_journal = _main_blank | cut(_main_oil)
+main_journals = polished(_main_journal | move(-192,0,_crank_z) | array(5,step=(96,0,0)))
+
+_rod_journal = revolve([(0,-20),(22.8,-20),(22.2,-15),(21.75,-13.5),
+  (21.75,13.5),(22.2,15),(22.8,20),(0,20)],segs=88) | rot(0,90,0)
+  | cut(cyl(2.05,15,segs=40,at=(-4,0,21.76)) | rot(42,0,0))
+  | move(0,0,44.5)
+rod_journals = polished(outer_throw(_rod_journal,-144) | add(inner_throw(_rod_journal,-48))
+  | add(inner_throw(_rod_journal,48)) | add(outer_throw(_rod_journal,144)))
+
+# The forged cheeks are narrow around each crankpin and broad opposite it.
+# Coordinates are (-Z,Y) before the profiles are turned to face world X.
+def cheek_profile(s) = [(-67*s,-15*s),(-61*s,-22*s),(-48*s,-26*s),(-24*s,-28*s),
+  (0,-34*s),(30*s,-40*s),(52*s,-40*s),(65*s,-33*s),(73*s,-20*s),(77*s,-7*s),
+  (77*s,7*s),(73*s,20*s),(65*s,33*s),(52*s,40*s),(30*s,40*s),(0,34*s),
+  (-24*s,28*s),(-48*s,26*s),(-61*s,22*s),(-67*s,15*s),(-69*s,7*s),(-69*s,-7*s)]
+_cheek = loft([(-5.45,cheek_profile(0.91)),(-4.4,cheek_profile(0.98)),(-3.1,cheek_profile(1)),
+  (3.1,cheek_profile(1)),(4.4,cheek_profile(0.98)),(5.45,cheek_profile(0.91))])
+  | rot(0,90,0)
+# The inspection section opens the near cheek at the pin, exposing the rod
+# and its detachable cap. The far cheek shows the complete forged profile.
+_near_cheek = _cheek | cut(cyl(39.5,16,axis=x,segs=84,at=(0,0,44.5)))
+_cheek_pair = _cheek | move(-24.65,0,0) | add(_near_cheek,at=(24.65,0,0))
+crank_cheeks = forged(outer_throw(_cheek_pair,-144) | add(inner_throw(_cheek_pair,-48))
+  | add(inner_throw(_cheek_pair,48)) | add(outer_throw(_cheek_pair,144)))
+
+# Timing-sprocket land, Woodruff keyway, and the narrower pulley register.
+_nose_blank = revolve([(0,211.9),(25.7,211.9),(25.7,220),(25.3,228),(22.3,230),
+  (20.2,234),(16.4,235),(16.4,271),(13.9,272),(13.9,288),(12.95,289),(0,289)],segs=88)
+_nose = _nose_blank | rot(0,90,0) | cut(box(37,5.1,7,at=(255,0,18.8)))
+  | cut(cyl(5.95,21,axis=x,segs=48,at=(288,0,0))) | move(0,0,_crank_z)
+crank_nose = polished(_nose)
+crank_key = box(25,4.95,3.3,at=(254,0,_crank_z+16.75))
+  | mat("key_steel",color=(0.44,0.45,0.43),metallic=0.74,roughness=0.38)
+
+# The back flange pilots the flywheel and has six actual bolt holes.
+_flywheel_hole = cyl(4.9,30,axis=x,segs=44,at=(-238,30,0))
+_flywheel_holes = _flywheel_hole | add(_flywheel_hole | rot(60,0,0))
+  | add(_flywheel_hole | rot(120,0,0)) | add(_flywheel_hole | rot(180,0,0))
+  | add(_flywheel_hole | rot(240,0,0)) | add(_flywheel_hole | rot(300,0,0))
+_flywheel_blank = revolve([(0,-244),(19,-244),(19,-240.6),(40.5,-240.6),
+  (42,-239),(42,-231),(40.5,-228.5),(29,-224),(26.4,-216),(25.8,-211.9),(0,-211.9)],segs=96)
+crank_flange = polished(_flywheel_blank | rot(0,90,0) | cut(_flywheel_holes)
+  | cut(cyl(10.4,26,axis=x,segs=64,at=(-243,0,0))) | move(0,0,_crank_z))
+
+# One cast main-bearing cap, centred on its upper split. Five use the same seat.
+def cap_outline(x,y,c) = [(-x+c,-y),(x-c,-y),(x,-y+c),(x,y-c),(x-c,y),(-x+c,y),(-x,y-c),(-x,-y+c)]
+_cap_arch = revolve([(0,-13.8),(36.5,-13.8),(38.4,-11.3),(40,-7),(40,7),(38.4,11.3),
+  (36.5,13.8),(0,13.8)],segs=88) | rot(0,90,0)
+_cap_foot = loft([(-23,cap_outline(11.5,9.5,2)),(-21,cap_outline(13.8,12,3)),
+  (-6,cap_outline(13.8,12.5,3)),(0,cap_outline(13.5,12,2))])
+  | move(0,43,0)
+_cap_holes = cyl(5.65,37,segs=48,at=(0,43,-13)) | add(cyl(8.2,9,segs=48,at=(0,43,-22)))
+  | add(cyl(5.65,37,segs=48,at=(0,-43,-13))) | add(cyl(8.2,9,segs=48,at=(0,-43,-22)))
+main_cap = _cap_arch | add(_cap_foot) | add(_cap_foot | mirror(y))
+  | cut(box(80,150,65,at=(0,0,32.5))) | cut(cyl(29.15,38,axis=x,segs=88))
+  | cut(_cap_holes) | smooth(36)
+  | mat("cast_iron_bearing_cap",color=(0.31,0.28,0.25),metallic=0.5,roughness=0.55)
+
+# Half liners have a stepped edge and a punched hole in the upper oil groove.
+_shell_profile = revolve([(26.52,-13.4),(28.6,-13.4),(29.07,-12.9),(29.07,12.9),
+  (28.6,13.4),(26.52,13.4),(26.4,12.9),(26.4,-12.9),(26.52,-13.4)],segs=88)
+  | rot(0,90,0)
+_oil_groove = cyl(27.0,3.6,axis=x,segs=88)
+main_upper_shell = shell_metal(_shell_profile | cut(box(50,68,45,at=(0,0,-22.55)))
+  | cut(_oil_groove) | cut(cyl(2.65,13,segs=44,at=(0,0,28))))
+main_lower_shell = shell_metal(_shell_profile | cut(box(50,68,45,at=(0,0,22.55))))
+
+# The bolts sit down in the spotfaces and disappear into the main webs.
+_main_fastener = cyl(7.8,5.5,segs=6,at=(0,43,-19.9))
+  | add(cyl(7.65,1.9,segs=48,at=(0,43,-16.8))) | add(cyl(5.1,22,segs=48,at=(0,43,-6.5)))
+main_fasteners = forged(_main_fastener | add(_main_fastener | mirror(y)))

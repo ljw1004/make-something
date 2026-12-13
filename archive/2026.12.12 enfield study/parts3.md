@@ -1,0 +1,225 @@
+# The playable build
+
+One complete route through the [manuscript](../../contrib/mechanic-enfield/enfield.md). Each assembly gives its chapter and picture description. Each loose supply gives the approximate span of one example and the corresponding [factory group](parts0.md). Sets of repeated parts share a gesture. The [selection review](culling-review.md) explains the omissions. Other fitting orders lead to the same assemblies.
+
+- **Royal Enfield Bullet 350** · 22 · *Gold lines curve around the black tank. In the running cutaway the clutch centre turns with the drum. The short chain drives the clutch and the long one turns the back wheel.*
+  - **Bullet without a toolbox** · 22 · *The triangle between the spring and the air cleaner is empty.*
+    - **Bullet** · 22 · *Two rubber footrests project below the saddle. The top tube is bare.*
+      - **Chassis** · 22 · *A rubber footrest sticks out below the kick starter.*
+        - **Motorcycle chassis** · 21 · *The engine sits between the wheels. The chain runs down the left side and the exhaust down the right.*
+          - **Chassis without battery** · 21 · *There’s room for the battery beside the air cleaner.*
+            - **Chassis** · 21 · *The air cleaner and carburettor lead into the cylinder. A chrome pipe leads out.*
+              - **Chassis** · 21 · *The exhaust curves under the engine. A gap separates the air cleaner from the head.*
+                - **Chassis** · 21 · *The air cleaner sits beneath the top tube. Its rubber sleeve points towards the cylinder.*
+                  - **Chassis** · 21 · *A black guard follows the chain round the top of the rear sprocket.*
+                    - **Chassis** · 21 · *The chain runs from the small sprocket on the gearbox to the large one on the back wheel.*
+                      - **Chassis without rear chain** · 21 · *The engine sits in the frame. A cutaway shows the two bare sprockets on the far side.*
+                        - **Rolling chassis** · 18 · *Both tyres meet the same line. The centre of the frame is empty.*
+                          - **Chassis without rear wheel** · 18 · *The ribbed tyre nestles under the forward guard.*
+                            - **Chassis without wheels** · 18 · *The headlamp sits above the fork. Two guards hang over empty wheel spaces.*
+                              - **Chassis** · 18 · *The fork stem projects through the steering bearings. Its top is bare.*
+                                - **Frame ready for the fork** · 18 · *The steering bearings sit at the front of the frame and the mudguard curves over the back.*
+                                  - **Frame without rear mudguard** · 18 · *Bright rings line the top and bottom of the steering head.*
+                                    - **Frame** · 16 · *Two feet reach down beneath the pivot. A spring unit joins each side of the arm to the frame.*
+                                      - **Frame without stand** · 16 · *A pair of spring units slopes down to the swinging arm.*
+                                        - **Frame** · 16 · *The rear arm reaches back from the low frame pivot.*
+                                          - Main frame · ≈130 cm · 15-10+12-40
+                                          - Swinging arm · ≈55 cm · 11-40
+                                        - **Rear suspension unit** · 16 · *A chrome spring wraps round the damper body.*
+                                          - Rear damper · ≈32 cm · 11-40
+                                          - Rear coil spring · ≈24 cm · 11-40
+                                      - Centre stand · ≈34 cm · 13-10
+                                    - Steering bearing · ≈7 cm · 09-10
+                                  - Rear mudguard · ≈81 cm · 12-50+16-80
+                                - **Front fork** · 15 · *A curved guard bridges the two lower legs. In the demonstration the legs rise and fall together.*
+                                  - **Fork without mudguard** · 15 · *Two legs stand either side of the steering stem.*
+                                    - Fork yoke and stem · ≈24 cm · 09-20
+                                    - **Fork legs** · 15 · *A coil shows through each opening.*
+                                      - **Fork legs without springs** · 15 · *A narrow tube slides inside each wider one. A long opening shows the empty space inside.*
+                                        - Fork sliders · ≈34 cm · 09-20
+                                        - Fork tubes · ≈54 cm · 09-20
+                                      - Fork springs · ≈38 cm · 09-20
+                                  - Front mudguard · ≈72 cm · 10-10
+                              - **Casquette** · 17 · *A wide handlebar sits behind the two dials. The ribbed headlamp fills the front of the casting.*
+                                - **Casquette** · 17 · *The speedometer sits beside the smaller ammeter above the headlamp.*
+                                  - **Casquette without speedometer** · 17 · *A chrome rim fills the mouth between two small lamps. The round socket on top is empty.*
+                                    - Casquette · ≈26 cm · 09-10
+                                    - **Headlamp** · 17 · *A ribbed lens covers the reflector.*
+                                      - **Headlamp without lens** · 17 · *A glass globe occupies the centre of the silver bowl.*
+                                        - Reflector · ≈18 cm · 16-20
+                                        - Headlamp bulb · ≈6 cm · 16-20
+                                      - Headlamp lens · ≈18 cm · 16-20
+                                  - Speedometer · ≈9 cm · 16-30
+                                - Handlebar · ≈75 cm · 08-10
+                            - **Front wheel** · 13 · *The brake plate closes the hub. Its two arms are linked.*
+                              - **Front wheel with open drum** · 13 · *A ribbed tyre surrounds the rim. The open drum is still visible.*
+                                - **Front wheel without tyre** · 13 · *Each wire reaches the inside of the bright rim.*
+                                  - **Front hub inside rim** · 13 · *The drum sits at the centre of the bare rim. A clear gap separates the two rows of holes.*
+                                    - Front rim · ≈50 cm · 10-20
+                                    - Front hub and drum · ≈23 cm · 10-20
+                                  - Front spoke · ≈26 cm · 10-20
+                                - **Front tyre** · 13 · *The inner tube shows at the inside lip with its little valve.*
+                                  - Ribbed front tyre · ≈68 cm · 10-20
+                                  - Inner tube · ≈61 cm · 10-20
+                              - **Front brake** · 12 · *A slim rod links the two arms. In the cutaway the longer arm pulls the rod up. Both cams turn and the shoes spread slightly before the springs pull them back.*
+                                - **Front brake without link rod** · 12 · *The shoes rest against the cams. Springs pull the shoes together. The outside arms are still separate.*
+                                  - **Front brake plate** · 12 · *Two arms stick out from the plate. The flat ends of the shafts face the shoes.*
+                                    - Front brake plate · ≈18 cm · 10-30
+                                    - Brake cams · ≈5 cm · 10-30
+                                  - **Brake shoes** · 12 · *Two curved shoes have brown friction strips along their outer edges.*
+                                    - Brake shoes · ≈16 cm · 10-30
+                                    - Brake linings · ≈16 cm · 10-30
+                                - Brake link rod · ≈15 cm · 10-30
+                          - **Rear wheel** · 14 · *The ring of teeth covers the rubber pockets at the hub.*
+                            - **Rear wheel without sprocket** · 14 · *Block tread surrounds the spokes. Rubber pockets remain visible at the centre.*
+                              - **Rear wheel without tyre** · 14 · *Crossed spokes join the hub to the rim. The little nuts are still accessible inside the rim.*
+                                - **Rear hub inside rim** · 14 · *The hub sits inside the bare rim. The slots in the rubber blocks face out.*
+                                  - Rear rim · ≈50 cm · 12-10
+                                  - **Cush drive** · 14 · *Four black blocks fill the pockets around the hub. Each block has a slot in the middle.*
+                                    - Rear hub · ≈20 cm · 12-10
+                                    - Rubber blocks · ≈6 cm · 12-10
+                                - Rear spoke · ≈26 cm · 12-10
+                              - Rear tyre and tube · ≈68 cm · 12-10
+                            - **Rear brake and sprocket** · 14 · *A single brake arm lies inside the ring of sprocket teeth.*
+                              - Sprocket drum · ≈24 cm · 12-10
+                              - Rear brake · ≈16 cm · 12-20
+                        - **Power unit** · 20 · *Two caps sit on the cylinder head. The long chaincase cover is on the left of the engine.*
+                          - **Power unit without a chaincase cover** · 20 · *Two caps sit on the cylinder head. The clutch and alternator are exposed.*
+                            - **Power unit** · 11 · *A magnet on the crank sits inside a ring of copper coils. The chain is visible behind the alternator.*
+                              - **Primary drive** · 11 · *With the clutch lever pulled in, the drum turns more slowly than the small sprocket. The centre of the clutch stays still.*
+                                - **Power unit** · 11 · *Two shafts project through the chaincase. The crank is at the narrow end.*
+                                  - **Engine and gearbox** · 10 · *The separate gearbox sits on the black plates just behind the crankcase.*
+                                    - **Engine ready for the gearbox** · 10 · *Black mounting plates project behind the crankcase.*
+                                      - **Engine** · 5 · *The timing cover sits over the gears. An oil pipe runs up to the rocker arms.*
+                                        - **Four-stroke engine** · 4 · *In the moving cutaway each rising rod tips a rocker to open a valve. The piston rises once with both valves shut and once with the exhaust valve open.*
+                                          - **Engine ready for its head** · 4 · *Each foot rests on a cam. As the cam turns, its bump lifts the foot and pushes the rod up.*
+                                            - **Engine** · 4 · *The single dots on the two large wheels meet above the small gear.*
+                                              - **Engine without inlet cam** · 4 · *The double dots meet where the two gears mesh. A single dot faces the empty shaft.*
+                                                - **Engine without exhaust cam** · 4 · *Two dots on the small gear face the nearest empty shaft.*
+                                                  - **Iron-barrel engine** · 2 · *In the cutaway, the piston slides between the straight walls of the iron cylinder.*
+                                                    - **Crankcase and piston** · 2 · *The flywheel sits on a shaft in the bearing. The piston stands above the crankcase.*
+                                                      - **Crankcase ready for the crank** · 2 · *A ring of rollers surrounds the opening in the empty crankcase.*
+                                                        - Crankcase · ≈38 cm · 02-15
+                                                        - Main bearing · ≈9 cm · 02-15
+                                                      - **Crank assembly** · 1 · *The big end of the rod follows the crankpin in a circle. As the crank turns, the piston moves straight up and down.*
+                                                        - **Crank** · 1 · *A steel pin projects from the flywheel above its centre.*
+                                                          - Flywheel · ≈23 cm · 02-25
+                                                          - Crankpin · ≈5 cm · 02-25
+                                                        - **Piston and rod** · 1 · *A hollow pin sits flush with the piston. The large eye of the rod hangs free.*
+                                                          - **Unpinned piston and rod** · 1 · *The holes on both sides of the piston line up with the small eye of the rod.*
+                                                            - **Piston ready for its rod** · 1 · *Three bands fill the grooves above the empty pin hole.*
+                                                              - Piston · ≈8 cm · 02-30
+                                                              - Piston ring · ≈7 cm · 02-30
+                                                            - **Connecting rod** · 1 · *A silver sleeve fits inside the dark ring at the wide end of the rod.*
+                                                              - Connecting rod · ≈22 cm · 02-25
+                                                              - Floating bush · ≈5 cm · 02-25
+                                                          - Piston pivot pin · ≈6 cm · 02-30
+                                                    - **Iron barrel** · 2 · *A narrow seam runs along the bottom flange.*
+                                                      - Iron barrel · ≈18 cm · 02-35
+                                                      - Base gasket · ≈15 cm · 02-35
+                                                  - Crank gear · ≈4 cm · 02-50
+                                                - Exhaust cam wheel · ≈8 cm · 02-50
+                                              - Inlet cam wheel · ≈8 cm · 02-50
+                                            - Pushrods · ≈26 cm · 02-35
+                                          - **Cylinder head** · 3 · *A small brass release sits between the two rocker arms.*
+                                            - **Cylinder head** · 3 · *Two short arms rest on the stem tips with a gap between them.*
+                                              - **Head without rocker arms** · 3 · *A coil surrounds each stem. Bright caps hold the tops.*
+                                                - **Head without springs** · 3 · *Two long stems project above the casting.*
+                                                  - **Head without exhaust valve** · 3 · *A stem rises on the left. The opening on the right is empty.*
+                                                    - Cylinder head casting · ≈19 cm · 02-40
+                                                    - Inlet valve · ≈10 cm · 02-40
+                                                  - Exhaust valve · ≈10 cm · 02-40
+                                                - Valve spring · ≈6 cm · 02-40
+                                              - Rocker arm · ≈9 cm · 02-45
+                                            - Compression release · ≈6 cm · 02-40
+                                        - **Timing cover** · 5 · *A pale felt filter sits below the pump discs in the timing cover.*
+                                          - **Timing cover** · 5 · *The two discs share a spindle. The right plunger is wider.*
+                                            - **Timing cover without return pump** · 5 · *A narrow plunger sits in the left circle. The right seat is empty.*
+                                              - **Timing cover** · 5 · *A shaft bridges the two open circles.*
+                                                - Timing cover · ≈30 cm · 02-55
+                                                - Pump spindle · ≈21 cm · 02-55
+                                              - Feed pump disc · ≈5 cm · 02-55
+                                            - Return pump disc · ≈6 cm · 02-55
+                                          - Oil filter · ≈10 cm · 02-55
+                                      - Rear engine plates · ≈29 cm · 15-10
+                                    - **Four-speed gearbox** · 10 · *The long kick lever rises from the lower shaft on the right of the gearbox.*
+                                      - **Gearbox** · 10 · *A small ratchet sits on the lower shaft.*
+                                        - **Four-speed gearbox** · 9 · *A second, shorter pedal sits behind the change lever.*
+                                          - **Gearbox** · 9 · *A long pedal projects in front of the case.*
+                                            - **Gearbox** · 9 · *Each large gear faces a small one on the other shaft.*
+                                              - **Gearbox without mainshaft** · 9 · *A cluster of gears fills the lower row. Two empty bearings face each other above it.*
+                                                - Gearbox casing · ≈26 cm · 04-10
+                                                - Layshaft · ≈19 cm · 04-10
+                                              - **Mainshaft** · 9 · *A gold fork sits in the groove.*
+                                                - **Mainshaft** · 9 · *A narrow groove runs around the sliding gear on the loose shaft.*
+                                                  - Mainshaft · ≈23 cm · 04-10
+                                                  - Sliding gear · ≈9 cm · 04-10
+                                                - Selector fork · ≈9 cm · 04-10
+                                            - Gear pedal · ≈19 cm · 04-20
+                                          - Neutral finder · ≈12 cm · 04-20
+                                        - Kick-start ratchet · ≈9 cm · 04-15
+                                      - Kick lever · ≈27 cm · 04-20
+                                  - Inner chaincase · ≈44 cm · 04-45
+                                - **Primary chain assembly** · 11 · *The chain wraps around both sprockets. The two holes at their centres line up with the shafts on the engine and gearbox.*
+                                  - **Primary chain without clutch** · 11 · *The small sprocket fits inside the tighter curve. The wider end of the chain is empty.*
+                                    - Primary chain · ≈40 cm · 04-45
+                                    - Engine sprocket · ≈9 cm · 04-45
+                                  - **Clutch** · 8 · *Six springs press the stack of plates together.*
+                                    - **Unclamped clutch** · 8 · *The shallow plate rests over the stack.*
+                                      - **Clutch pack** · 8 · *A cutaway shows the flat steel plate resting against the pads on the friction disc.*
+                                        - **Clutch drum** · 8 · *Brown segments sit in the outer slots.*
+                                          - Clutch drum · ≈17 cm · 04-55
+                                          - Friction disc · ≈15 cm · 04-55
+                                        - **Clutch centre** · 8 · *The inner teeth meet the ridges on the hub.*
+                                          - Clutch centre · ≈10 cm · 04-55
+                                          - Steel clutch plate · ≈14 cm · 04-55
+                                      - Pressure plate · ≈15 cm · 04-55
+                                    - Spring cap · ≈12 cm · 04-55
+                              - Alternator · ≈14 cm · 04-60
+                            - Rocker cover · ≈14 cm · 02-45
+                          - Primary chaincase cover · ≈46 cm · 04-65
+                      - Rear chain · ≈82 cm · 12-40
+                    - Chain guard · ≈69 cm · 12-40
+                  - Air cleaner · ≈23 cm · 06-30
+                - Exhaust system · ≈143 cm · 07-10
+              - **Carburettor** · 6 · *The cutaway shows the slide and needle rising together. A metal bowl encloses the floats on the bike.*
+                - **Carburettor without float chamber** · 6 · *Two amber floats hang from a hinge beneath the body. The short needle points up into the fuel inlet.*
+                  - **Carburettor without float** · 6 · *The long needle enters the jet from above. An empty hinge sits below the body.*
+                    - **Carburettor body** · 6 · *A brass tube stands beneath an empty vertical bore.*
+                      - Carburettor body · ≈13 cm · 05-10
+                      - Needle jet · ≈4 cm · 05-10
+                    - **Throttle slide** · 6 · *A brass point hangs from the silver cylinder.*
+                      - Throttle slide · ≈5 cm · 05-10
+                      - Tapered needle · ≈6 cm · 05-10
+                  - Carburettor float · ≈6 cm · 05-10
+                - Float chamber · ≈8 cm · 05-10
+            - **Ignition system** · 7 · *The cutaway shows a spark as the contacts open. On the bike, the coil sits in a black can and a cap covers the contacts.*
+              - **Ignition coil** · 7 · *A red wire runs from the coil to the hinged contact breaker.*
+                - **Ignition coil** · 7 · *Thick turns wrap around the fine winding.*
+                  - **Coil core** · 7 · *Fine copper lines surround the middle of the core.*
+                    - Iron core · ≈11 cm · 16-50
+                    - Fine inner winding · ≈9 cm · 16-50
+                  - Thick outer winding · ≈10 cm · 16-50
+                - Contact breaker · ≈9 cm · 03-10
+              - **Spark plug and lead** · 7 · *The black elbow grips the top of the white plug.*
+                - Spark plug · ≈7 cm · 16-50
+                - Plug lead · ≈23 cm · 16-50
+          - Battery and carrier · ≈19 cm · 14-40+16-10
+        - Footrests · ≈75 cm · 12-30
+      - **Saddle** · 20 · *A slim bright seam runs under the ribbed black saddle.*
+        - **Uncovered saddle** · 20 · *The foam rests on the curved metal pan.*
+          - Saddle pan · ≈73 cm · 11-30
+          - Saddle foam · ≈71 cm · 11-30
+        - Saddle cover · ≈73 cm · 11-30
+    - **Petrol tank** · 19 · *A red and gold badge sits inside two sweeping gold lines.*
+      - **Tank without badge** · 19 · *A cap and tap close the two openings. The black panel between the gold lines is bare.*
+        - **Tank with open filler** · 19 · *A brass tap hangs from the low rear corner. The filler neck is open.*
+          - Petrol tank · ≈54 cm · 11-10
+          - Petrol tap · ≈9 cm · 11-20
+        - Filler cap · ≈9 cm · 11-10
+      - Winged tank badge · ≈22 cm · 11-10
+  - **Toolbox** · 19 · *The door stands open. The ring of the spanner shows above the canvas pocket inside the box.*
+    - Empty toolbox · ≈26 cm · 14-20
+    - **Tool roll** · 19 · *A bright ring end projects from a canvas pocket.*
+      - Empty tool roll · ≈22 cm · 17-10
+      - Ring spanner · ≈16 cm · 17-10

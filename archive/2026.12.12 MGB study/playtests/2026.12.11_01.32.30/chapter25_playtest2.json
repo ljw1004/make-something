@@ -1,0 +1,163 @@
+[
+  {
+    "step": 1,
+    "reason": "The roller appears to fit on the lifting arm, directly addressing one goal.",
+    "choice": {
+      "combine": "Window roller",
+      "with": "Window crank and arm"
+    },
+    "expectation": "The roller should attach to the arm so it can run along a track as the arm moves.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The roller is now on the arm tip, completing that goal; I can prepare the glass next.",
+    "reaction": "The result fits the expected lifting arrangement.",
+    "step": 2,
+    "reason": "The grooved bottom track looks suited to the long bottom edge of the glass.",
+    "choice": {
+      "combine": "Bottom window track",
+      "with": "Side window glass"
+    },
+    "expectation": "The track should fit along the bottom of the pane.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bottom track now holds the glass and leaves an open channel below it.",
+    "reaction": "That matches the expected fit.",
+    "step": 3,
+    "reason": "The two felt-lined channels appear designed to guide the pane at its sides.",
+    "choice": {
+      "combine": "Felt side tracks",
+      "with": "Glass in bottom track"
+    },
+    "expectation": "The side tracks should guide the glass as it moves up and down.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pane now has guides on both sides, and the remaining goal is to hang and latch the door.",
+    "reaction": "The side tracks fit as expected.",
+    "step": 4,
+    "reason": "The roller on the lifting arm should fit into the open track beneath the glass.",
+    "choice": {
+      "combine": "Window arm with roller",
+      "with": "Glass in side tracks"
+    },
+    "expectation": "The arm should engage the bottom track and lift the guided pane when cranked.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The roller now sits in the track beneath the glass, connecting the crank arm to the pane.",
+    "reaction": "That fit makes the lifting arrangement clearer, though I haven't yet seen it move.",
+    "step": 5,
+    "reason": "The assembled window belongs inside the hollow door.",
+    "choice": {
+      "combine": "Hand-cranked window",
+      "with": "Door with vent window"
+    },
+    "expectation": "The window mechanism should fit into the door alongside the vent window.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The assembled window cannot currently be combined, so the door likely needs other fittings first.",
+    "reaction": "That was unexpected; the required order isn't clear yet.",
+    "step": 6,
+    "reason": "The handle and latch appear to belong on the door and address the remaining catch goal.",
+    "choice": {
+      "combine": "Door handle and latch",
+      "with": "Door with vent window"
+    },
+    "expectation": "The handle and latch should fit onto the door.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The handle and latch are fitted to the door; the striker and body shell remain relevant to hanging and catching it.",
+    "reaction": "The latch placement makes sense, though the window's required order remains unclear.",
+    "step": 7,
+    "reason": "The hinged door should attach to the body shell before its catch can meet the striker.",
+    "choice": {
+      "combine": "Door with push button",
+      "with": "Roadster body shell"
+    },
+    "expectation": "The door should hang on the body shell.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The window fitted automatically after the handle and latch were installed; the door is now ready for the remaining body and striker fittings.",
+    "reaction": "The feedback clarified the required order, though it was not obvious beforehand.",
+    "step": 8,
+    "reason": "The striker should give the door latch a catch on the body.",
+    "choice": {
+      "combine": "Door striker",
+      "with": "Roadster body shell"
+    },
+    "expectation": "The striker should attach to the body where the door latch can meet it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The strikers are now fitted to the body, ready to meet the door latches.",
+    "reaction": "Their position on the rear edge makes the catch arrangement clearer.",
+    "step": 9,
+    "reason": "The completed door can now hang in the prepared body opening.",
+    "choice": {
+      "combine": "Door with wind-up glass",
+      "with": "Body with door catches"
+    },
+    "expectation": "The door should attach to the body and its latch meet the striker.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed door shows how the roller slides sideways as the arm swings, allowing the guided glass to rise straight.",
+    "reaction": "That explanation resolved the motion I had been curious about.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the roller arm to the glass and seeing the finished mechanism explained how circular handle motion lifts a guided pane without tipping it.",
+        "steps": [
+          4,
+          9
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed attempt to put the window into the door was confusing because the required fitting order was not apparent.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I expected the assembled window to fit the hollow door immediately; it became compatible only after the handle and latch were installed.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "arbitrary": {
+        "text": "Installing the handle and latch before the window felt like an unexplained ordering requirement, even though both clearly belong in the door.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another everyday mechanism explained through its moving parts, although I would hope for clearer clues about fitting order.",
+        "steps": [
+          4,
+          5,
+          7,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,143 @@
+[
+  {
+    "step": 1,
+    "reason": "The carrier's pegs seem made to hold the small gears, starting the goal of nesting them in the ring.",
+    "choice": 1,
+    "expectation": "The planet gears will sit on the carrier's pegs, ready to mesh with the other gears.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "That also advances a goal, but I want to assemble the gear set first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The planets sit on the carrier as expected, leaving a central space for the sun gear.",
+    "reaction": "The matching pegs make the assembly easy to picture.",
+    "step": 2,
+    "reason": "The sun gear looks suited to the space between the planet gears, advancing the gear set.",
+    "choice": 1,
+    "expectation": "The sun gear will fit in the middle and mesh with the surrounding gears.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "It advances the other goal, but I want to finish assembling the gears first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The central gear meshes with the surrounding gears, leaving the outer ring to complete the set.",
+    "reaction": "The arrangement is easy to picture from the descriptions.",
+    "step": 3,
+    "reason": "The inward-facing teeth of the outer ring seem suited to mesh with the planet gears.",
+    "choice": 1,
+    "expectation": "The ring will surround the planets, with its teeth meeting theirs.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "It advances the other goal, but I want to finish the gear set first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer ring meshes with the planet gears, completing the nested gear set and revealing the goal of fitting the overdrive behind the gearbox.",
+    "reaction": "The inward-facing teeth make the fit easy to picture.",
+    "step": 4,
+    "reason": "The brake ring and housing should provide the gripping surface the other goal calls for.",
+    "choice": 1,
+    "expectation": "The brake ring will fit inside the housing, leaving its sloping face available for the cone.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "I considered adding the cone to the gears, but want to prepare its gripping surface first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake ring now lines the housing, providing the cone's gripping surface.",
+    "reaction": "The matching sloped surfaces make the purpose clear.",
+    "step": 5,
+    "reason": "This is the only offered combination, and it should connect the cone to the gear set.",
+    "choice": 1,
+    "expectation": "The sliding cone will attach to the nested gears, ready to fit into the housing; its exact role is still unclear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone is aligned with the gear set, with its lining facing outward toward the housing's brake ring.",
+    "reaction": "The orientation makes the next fit easy to picture, though I still don't know how it changes the speed.",
+    "step": 6,
+    "reason": "This is the only offered combination and should fit the cone and gears into the prepared housing.",
+    "choice": 1,
+    "expectation": "The gear set will sit inside the housing, with the cone's lining facing the brake ring; I'm unsure how they engage.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cone and fixed ring face each other inside the housing, but how they engage remains unclear.",
+    "reaction": "Their alignment is easy to picture; I'm curious how the controls move them.",
+    "step": 7,
+    "reason": "This is the only offered combination and should add a way to operate the overdrive.",
+    "choice": 1,
+    "expectation": "The controls will attach to the housing and may move the cone against the ring, though I don't yet know how.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The controls complete the overdrive, and the picture shows the small gears traveling around a stationary center gear; how the controls produce that motion is still unclear.",
+    "reaction": "I'm curious how this arrangement changes the output speed.",
+    "step": 8,
+    "reason": "This is the only offered combination and should fit the overdrive behind the gearbox.",
+    "choice": 1,
+    "expectation": "The overdrive will attach to the gearbox, perhaps showing how it allows slower engine speed while cruising.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The final explanation links a stationary central gear and orbiting small gears to fewer engine turns at the same road speed, though I still cannot predict exactly how the controls hold the gear still.",
+    "reaction": "The connection to quieter cruising is satisfying, but the speed change remains a little hard to picture.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the completed overdrive to the gearbox was most worthwhile: the final explanation connected the nested gears to the chapter's cruising question.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Adding the controls was less clear: the result showed the central gear stationary but did not explain how the controls caused it.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The small gears can travel around a stationary central gear and push the outer ring ahead, allowing fewer engine turns at the same road speed.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "The cone's attachment to the gear set was hard to infer beyond the offered compatible option; its exact role in changing speed was not explained at that point.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes, tentatively: the physical fits were easy to picture, and I'd like to see more connections to how the car moves, though I would want clearer explanations of the mechanisms.",
+        "steps": [
+          1,
+          2,
+          3,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

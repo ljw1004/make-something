@@ -1,0 +1,138 @@
+[
+  {
+    "step": 1,
+    "reason": "The crank is inside the engine and needs teeth to drive the cam wheels.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Engine"
+    },
+    "expectation": "The small gear will turn with the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now there are teeth on the engine to mesh with.",
+    "reaction": "The picture confirmed the fit despite the unchanged name.",
+    "step": 2,
+    "reason": "I am guessing two dots mean two contacts, one with the crank and one with the other cam.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine"
+    },
+    "expectation": "The exhaust wheel will mesh with the crank gear.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Inlet cam wheel",
+          "with": "Engine"
+        },
+        "reason": "Both have teeth and I do not know the dot convention."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I take pinion to mean the little crank gear. A larger driven wheel makes slower rotation plausible.",
+    "reaction": "Glad to see the relative sizes. The dots are still a guess.",
+    "step": 3,
+    "reason": "The engine names the missing wheel.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine without inlet cam"
+    },
+    "expectation": "The inlet wheel will mesh with the exhaust wheel and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can trace the motion from the bump through the rod to the valve now.",
+    "reaction": "The flat foot suddenly makes sense.",
+    "step": 4,
+    "reason": "The rocker arms need to be above the cams for the rods to reach them.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine"
+    },
+    "expectation": "The head will sit on the barrel with a gap left for the rods.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Pushrod and follower",
+          "with": "Engine"
+        },
+        "reason": "The feet might go onto the bumps first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rods must go on first.",
+    "reaction": "I could see both orders working and got no clue why this one failed.",
+    "step": 5,
+    "reason": "The only remaining pair puts the sliding feet on the cams.",
+    "choice": {
+      "combine": "Pushrod and follower",
+      "with": "Engine"
+    },
+    "expectation": "The rods will stand alongside the barrel ready for the rockers.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The head is explicitly next.",
+    "reaction": "Satisfying to picture the rods spanning that distance.",
+    "step": 6,
+    "reason": "Only the head remains and it carries the rockers.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine ready for its head"
+    },
+    "expectation": "The rods will tip the rockers and complete the four-stroke engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Half speed now makes sense. Each bump comes round once in two crank turns, so the two piston rises can differ.",
+    "reaction": "Seeing the same upward motion do two jobs was the payoff.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "The bump lifting the foot made it easy to picture how a spinning wheel opens a valve through a lever.",
+        "steps": [
+          3,
+          5,
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed head fit told me nothing about what was in the way.",
+        "steps": [
+          4
+        ]
+      },
+      "surprise": {
+        "text": "I had not pictured the piston rising once with a valve open and again with both shut. That gave the half-speed clue a purpose.",
+        "steps": [
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "I still cannot explain why rods must go in before the head or how to align the dots. I inferred pinion means the small gear and follower means the sliding foot.",
+        "steps": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what goes through the valves and which stroke gives the piston its push.",
+        "steps": [
+          3,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

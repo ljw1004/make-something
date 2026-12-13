@@ -1,0 +1,143 @@
+[
+  {
+    "step": 1,
+    "reason": "The toothed ring should fit the flywheel’s smooth rim, completing one of the stated goals.",
+    "choice": 1,
+    "expectation": "I expect a toothed flywheel that the small starter gear can eventually engage.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The spiral grooves suggest the gear can slide along the sleeve, but I’ll prepare the flywheel first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The toothed rim is in place, so the next goal is to make the starter turn the engine.",
+    "reaction": "The ring fitting around the disc was straightforward.",
+    "step": 2,
+    "reason": "The gear’s spiral grooves appear to match the sleeve’s ridges, advancing the sliding-gear goal.",
+    "choice": 1,
+    "expectation": "I expect the gear to fit on the sleeve and be able to slide along it, though I’m not yet sure what makes it move.",
+    "alternatives": [
+      {
+        "choice": 3,
+        "reason": "The toothed flywheel should eventually go on the engine, but I’ll prepare the starter gear first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gear follows the spiral along the sleeve, though what drives its movement is still unclear.",
+    "reaction": "The matching ridges and grooves make sense, but I’m curious how the motor moves the gear.",
+    "step": 3,
+    "reason": "Attaching the gear assembly to the starter motor should advance the sliding starter mechanism.",
+    "choice": 1,
+    "expectation": "I expect the motor and spiral-mounted gear to form a starter assembly; I’m unsure exactly how the gear will slide into engagement.",
+    "alternatives": [
+      {
+        "choice": 3,
+        "reason": "The flywheel also needs to attach to the engine, but I want to finish the starter mechanism first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spinning motor shaft moves the gear along the spiral to its end stop, completing the sliding-gear goal.",
+    "reaction": "It is useful to see the movement, though exactly why spinning makes the gear slide is still unclear.",
+    "step": 4,
+    "reason": "The toothed flywheel needs to join the engine before the starter can turn it.",
+    "choice": 2,
+    "expectation": "I expect the flywheel to attach to the engine, positioning its toothed rim for the starter gear.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The batteries will likely power the starter, but I want to connect the flywheel first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The flywheel is bolted to the crankshaft, so turning the disc should turn the crank.",
+    "reaction": "The connection is clear from the picture.",
+    "step": 5,
+    "reason": "Connecting the batteries is the only offered combination and should prepare the starter's power supply.",
+    "choice": 1,
+    "expectation": "I expect the cable to link the two batteries; I’m unsure how the starter switch will connect to them.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two six-volt batteries are linked to make twelve volts, leaving two posts free for connections.",
+    "reaction": "The plus-to-minus link is clear, though the voltage addition is given by the label rather than explained.",
+    "step": 6,
+    "reason": "The switch and cables are the only offered combination and should prepare power for the starter.",
+    "choice": 1,
+    "expectation": "I expect the switch and cables to connect to the linked batteries, though I don't know the exact wiring.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The linked batteries now connect to a separate starter switch; the motor still needs to be connected.",
+    "reaction": "The cable route is clear, though the complete wiring is not yet shown.",
+    "step": 7,
+    "reason": "Connecting the starter to the switched supply is the only offered combination and should provide its power.",
+    "choice": 1,
+    "expectation": "I expect the starter motor to connect to the battery supply through the switch, though I’m unsure how the remaining connections are arranged.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Closing the switch now spins the starter shaft; it remains to connect the starter to the flywheel.",
+    "reaction": "The switch-to-motor relationship is clear.",
+    "step": 8,
+    "reason": "This is the only offered combination and should let the starter turn the crankshaft through the flywheel.",
+    "choice": 1,
+    "expectation": "I expect the small gear to slide into the flywheel teeth and turn the engine when the switch closes.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The starter gear engages the flywheel and turns the pistons; it travels back once the engine outruns it. I still don't know exactly why the spiral makes it slide.",
+    "reaction": "Seeing the small gear turn the large disc brought the assembly together; its return was a surprise.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the starter to the flywheel made the chain of motion clear: the small gear turns the disc, which is bolted to the crankshaft, and the pistons move.",
+        "steps": [
+          4,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The battery and switch connections were a run of only-offered combinations. The twelve-volt result was named rather than explained, so I had to rely on the label.",
+        "steps": [
+          5,
+          6,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The little starter gear travels back after the engine outruns the starter; I hadn't predicted how it would disengage.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "No action seemed purposeless, but I had to accept that the spinning shaft moves the gear along the spiral without an explanation of why.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "I would continue: the final movement was satisfying and made me curious about how the starter gear slides and returns.",
+        "steps": [
+          3,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

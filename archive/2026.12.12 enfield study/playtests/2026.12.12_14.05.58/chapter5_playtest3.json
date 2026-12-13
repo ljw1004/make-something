@@ -1,0 +1,119 @@
+[
+  {
+    "step": 1,
+    "reason": "The shaft looks like it fits the channel between the two recesses.",
+    "choice": {
+      "combine": "Pump spindle",
+      "with": "Timing cover"
+    },
+    "expectation": "A pin should reach each pump position.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spindle is the shared shaft for both pumps.",
+    "reaction": "Satisfying to see the circles joined.",
+    "step": 2,
+    "reason": "The wide plunger sounds like the larger pump that clears the flywheels. The cover now holds its shaft.",
+    "choice": {
+      "combine": "Return pump disc",
+      "with": "Timing cover"
+    },
+    "expectation": "The return disc should fit over one end pin.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Feed pump disc",
+          "with": "Timing cover"
+        },
+        "reason": "The other end looks equally ready."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The feed pump goes on the left.",
+    "reaction": "The empty seat makes the next fit obvious.",
+    "step": 3,
+    "reason": "The cover names the missing disc.",
+    "choice": {
+      "combine": "Feed pump disc",
+      "with": "Timing cover without feed pump"
+    },
+    "expectation": "The small plunger will fill the left seat and complete the pair.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can tell the pumps apart but see no seat for the filter.",
+    "reaction": "Curious how the spinning shaft moves those plungers.",
+    "step": 4,
+    "reason": "I cannot tell whether the felt cylinder fits the cover or the engine.",
+    "choice": {
+      "inspect": "Oil filter"
+    },
+    "expectation": "I expect the cover since it holds the pumps.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Oil filter",
+          "with": "Timing cover"
+        },
+        "reason": "That would be my guess based on proximity."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The filter fits below the discs. The whole cover can now go on the engine.",
+    "reaction": "Glad to see where it sits, though I still cannot trace the oil through it.",
+    "step": 5,
+    "reason": "These are the only pieces left and the spindle teeth might engage an engine gear.",
+    "choice": {
+      "combine": "Timing cover",
+      "with": "Engine"
+    },
+    "expectation": "The engine should drive the pumps and oil should circulate around the crank.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The oil supply reaches the rocker arms too. I still do not know what drives the spindle.",
+    "reaction": "The pipe was a surprise. I wanted to follow the oil back down.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the return disc first let me use the opening clue. The wider plunger suggested this was the pump clearing oil from the flywheels, and I could compare the two once both were in.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The second disc was an easy fit, but the picture repeated the width difference. I still cannot explain what a plunger does in its slot or how a turning spindle moves it.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I expected to see oil around the crank. The pipe up to the rocker arms showed me another place that needs oil.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The filter belongs in the oil supply, but I needed compatibility feedback to place it. The space below the discs only became apparent after fitting it. I still cannot tell which pump sends oil through the felt.",
+        "steps": [
+          4
+        ]
+      },
+      "continue": {
+        "text": "Yes. Seeing the pipe reach parts I recognized made me curious to follow more connections, especially how the crank ultimately turns the back wheel.",
+        "steps": [
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,173 @@
+[
+  {
+    "step": 1,
+    "reason": "The dashboard needs wiring, and the charging and light bundle provides electrical connections.",
+    "choice": {
+      "combine": "Charging and light wiring",
+      "with": "Complete dashboard"
+    },
+    "expectation": "The wiring will connect to the dashboard instruments and lights.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wiring now reaches the dashboard lamps and gauge terminals, leaving the heater and trim to fit.",
+    "reaction": "The branching wires make the connection clear.",
+    "step": 2,
+    "reason": "The heater and vents belong in the car, matching the cabin-fitting goal.",
+    "choice": {
+      "combine": "Cabin heater and vents",
+      "with": "MGB on four wheels"
+    },
+    "expectation": "The heater and its vents will be installed in the car.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater is installed, with ducts to the windscreen and an outlet by the floor; the cabin trim still needs fitting.",
+    "reaction": "The cutaway makes the two outlet directions easy to picture.",
+    "step": 3,
+    "reason": "The carpets and trim belong inside the heated car and are part of the current goal.",
+    "choice": {
+      "combine": "Cabin carpets and trim",
+      "with": "MGB with heater"
+    },
+    "expectation": "The carpets and trim will be fitted inside the cabin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The heater and cabin trim goal is complete; the wired dashboard still needs fitting.",
+    "reaction": "The carpet following the tunnel makes its placement clear.",
+    "step": 4,
+    "reason": "The wired dashboard belongs in the car and advances the remaining goal.",
+    "choice": {
+      "combine": "Wired dashboard",
+      "with": "Carpeted cabin"
+    },
+    "expectation": "The dashboard will be installed in the cabin.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The wired dashboard cannot currently be combined with anything, so I’ll prepare the remaining tools first.",
+    "reaction": "I’m unsure what must happen before the dashboard can be fitted.",
+    "step": 5,
+    "reason": "The crank handle appears to operate the side-lifting jack.",
+    "choice": {
+      "combine": "Jack crank handle",
+      "with": "Side-lifting jack"
+    },
+    "expectation": "The handle will fit the jack so it can be operated.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crank fits the jack, preparing it for the tool bundle.",
+    "reaction": "The fit was as expected.",
+    "step": 6,
+    "reason": "The jack belongs in the canvas tool bag mentioned in the introduction.",
+    "choice": {
+      "combine": "Jack with crank",
+      "with": "Canvas tool bag"
+    },
+    "expectation": "The jack will be packed into the bag.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The jack cannot currently be combined, so it may need to be packed after another tool.",
+    "reaction": "The packing order is unclear.",
+    "step": 7,
+    "reason": "The introduction suggests a tool bundle, and the wheel hammer may fit into the bag first.",
+    "choice": {
+      "combine": "Copper wheel hammer",
+      "with": "Canvas tool bag"
+    },
+    "expectation": "The hammer will go into the tool bag.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The hammer is packed, and its soft face is explained as a way to strike the wheel nut’s ears. The jack may now fit into the bag.",
+    "reaction": "The explanation makes the hammer’s purpose clear, though the packing order was not obvious.",
+    "step": 8,
+    "reason": "The bag now contains the hammer, so I’ll try adding the prepared jack again.",
+    "choice": {
+      "combine": "Bag with wheel hammer",
+      "with": "Jack with crank"
+    },
+    "expectation": "The jack will be added to the tool bag.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The jack and crank now lie alongside the bagged hammer, completing the wheel tools.",
+    "reaction": "I expected them inside the bag, so their arrangement alongside it surprised me slightly.",
+    "step": 9,
+    "reason": "The introduction says the tool bundle belongs in the boot, so I’ll try fitting it to the car.",
+    "choice": {
+      "combine": "MGB wheel tools",
+      "with": "Carpeted cabin"
+    },
+    "expectation": "The wheel tools will be stowed in the car’s boot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tools are stowed beside the spare wheel; the dashboard opening is still bare, so I’ll try fitting the wired dashboard now.",
+    "reaction": "The visible empty opening makes the remaining task clear.",
+    "step": 10,
+    "reason": "The car now has its tools aboard, and the wired dashboard belongs in the empty opening.",
+    "choice": {
+      "combine": "Wired dashboard",
+      "with": "MGB with tools aboard"
+    },
+    "expectation": "The dashboard will fit into the cabin opening.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dashboard fit once the tools were aboard, completing the car and all goals. The final cutaway connects the piston’s movement to the rear wheels.",
+    "reaction": "The return to the piston was a satisfying finish, although the required dashboard order remains unexplained.",
+    "step": 11,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Packing the copper hammer was most worthwhile: the explanation makes its relationship to the two-eared wheel nut clear and explains why its striking face is soft.",
+        "steps": [
+          7
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The failed dashboard and jack-fitting attempts were confusing because neither result explained what had to happen first.",
+        "steps": [
+          4,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I expected the jack to go inside the tool bag, but the completed tools show it alongside the bag.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Having to stow the tools before fitting the wired dashboard felt arbitrary; the empty dashboard opening was already visible, but the earlier attempt failed without an explanation.",
+        "steps": [
+          4,
+          9,
+          10
+        ]
+      },
+      "continue": {
+        "text": "I would be curious to continue for more explanations like the hammer and wheel-nut relationship, though I would hope for clearer feedback about required ordering.",
+        "steps": [
+          4,
+          7,
+          10
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

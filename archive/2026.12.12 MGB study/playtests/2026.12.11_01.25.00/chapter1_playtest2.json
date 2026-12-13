@@ -1,0 +1,154 @@
+[
+  {
+    "step": 1,
+    "reason": "The sealing rings look sized to fit the grooves around the piston, matching the first goal.",
+    "choice": {
+      "combine": "Piston",
+      "with": "Piston sealing rings"
+    },
+    "expectation": "The sealing rings will fit around the piston.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sealing rings fill the upper grooves, leaving a wider groove that may take the oil-control ring.",
+    "reaction": "The remaining empty groove makes the next fitting clear.",
+    "step": 2,
+    "reason": "The oil-control ring is the remaining ring and looks suited to the empty groove.",
+    "choice": {
+      "combine": "Piston with sealing rings",
+      "with": "Oil-control ring"
+    },
+    "expectation": "The oil-control ring will fit into the lower groove.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The piston now has both kinds of ring, and the next goal is to connect its motion to the crank.",
+    "reaction": "The new goal makes me curious how the straight motion becomes rotation.",
+    "step": 3,
+    "reason": "The bearing caps and linings look shaped to fit the curved saddles under the engine block, matching the bearing goal.",
+    "choice": {
+      "combine": "Engine block",
+      "with": "Bearing caps and linings"
+    },
+    "expectation": "The bearings will fit into the block to support the crankshaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The block now has lined seats and caps ready to support the crankshaft.",
+    "reaction": "The matching half-round linings make the support easier to picture.",
+    "step": 4,
+    "reason": "The crankshaft appears to fit into the lined seats, matching the bearing goal.",
+    "choice": {
+      "combine": "Block with lined bearings",
+      "with": "Crankshaft"
+    },
+    "expectation": "The crankshaft will be cradled in the lined bearings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The crankshaft is now supported by lined seats and caps, completing the bearing goal; the piston still needs a connection to it.",
+    "reaction": "The closed circles around the shaft make the bearing arrangement clearer.",
+    "step": 5,
+    "reason": "The pivot pin looks sized to pass through the piston's side hole and the connecting rod's small eye.",
+    "choice": {
+      "combine": "Piston with all its rings",
+      "with": "Piston pivot pin"
+    },
+    "expectation": "The pin will fit through the piston, preparing it to join the connecting rod.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Piston with all its rings",
+          "with": "Connecting rod"
+        },
+        "reason": "The rod might attach to the piston directly, with the pin added as part of that operation."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod must be positioned inside the piston before the pivot pin can pass through their aligned holes.",
+    "reaction": "The aligned holes make the earlier failed attempt understandable.",
+    "step": 6,
+    "reason": "The pin should now pass through the aligned piston holes and rod eye.",
+    "choice": {
+      "combine": "Rod inside piston",
+      "with": "Piston pivot pin"
+    },
+    "expectation": "The pin will join the rod to the piston while allowing it to pivot.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The pin joins the piston and rod while leaving the rod free to swing.",
+    "reaction": "Seeing that the rod swings makes the pivot's purpose clearer.",
+    "step": 7,
+    "reason": "The rod's open half-circle looks able to fit around an offset section of the crankshaft, connecting the piston to it.",
+    "choice": {
+      "combine": "Pinned piston and rod",
+      "with": "Crankshaft in its bearings"
+    },
+    "expectation": "The rod will attach to the crankshaft, possibly leaving its cap to be fitted afterward.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rod now cups an offset part of the crank, but its other side remains open.",
+    "reaction": "The offset connection makes the path from piston motion to rotation easier to picture.",
+    "step": 8,
+    "reason": "The rod cap's half-circle should close around the bare side of the crank pin.",
+    "choice": {
+      "combine": "Open rod end on crank",
+      "with": "Connecting rod cap"
+    },
+    "expectation": "The cap will secure the rod around the crank pin while allowing it to turn.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cap completes the connection, and the moving picture explains how the swinging rod lets a straight-moving piston turn the crank.",
+    "reaction": "The motion description makes the assembled parts feel purposeful.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the rod to the offset crank and closing it with the cap was most worthwhile: the final motion description connects the piston's straight travel to the crank turning.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the two sets of rings was straightforward, but their different functions were not explained, so that passage taught me less.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I expected to add the pivot pin first, but the rod had to be positioned inside the piston so their holes aligned before the pin could join them.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The oil-control ring's name suggested where it belonged, but the game did not explain what its slots do or how it controls oil.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "I would continue: seeing the rod swing and the offset crank turn made me curious how the rest of the car connects to that motion.",
+        "steps": [
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

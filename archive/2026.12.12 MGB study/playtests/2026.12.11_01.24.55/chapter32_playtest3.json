@@ -1,0 +1,139 @@
+[
+  {
+    "step": 1,
+    "reason": "Start building the generator by putting its rotating part inside the casing, matching one of the goals.",
+    "choice": 1,
+    "expectation": "I expect the rotor to sit inside the wound casing; I don't yet know how it produces electricity.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The headlight fits its bowl by shape, but I want to tackle the power source first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rotor is inside the casing, with its segmented copper ring exposed for another part.",
+    "reaction": "The exposed ring makes me curious how the brushes connect to it.",
+    "step": 2,
+    "reason": "Continue building the generator by fitting the brushes and end plate to the exposed end.",
+    "choice": 1,
+    "expectation": "I expect the end plate to close the casing and the spring-loaded brushes to touch the segmented ring, though their electrical role isn't yet clear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brushes press against the segmented ring, completing the generator, though their electrical role remains unclear.",
+    "reaction": "The contact matches my expectation, but I’m still curious how it generates electricity.",
+    "step": 3,
+    "reason": "Add the charge control box to progress toward connecting the charging wires.",
+    "choice": 1,
+    "expectation": "I expect the box to connect to the dynamo and help control charging, though I don't know how.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The headlight and bowl address the other goal, but I want to continue the charging assembly first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dynamo is now wired to the control box, although the box's operation remains unexplained.",
+    "reaction": "The short leads make the connection clear, but not how charging is controlled.",
+    "step": 4,
+    "reason": "Continue the charging assembly by connecting the warning lamp.",
+    "choice": 3,
+    "expectation": "I expect the lamp to connect to the dynamo and control box, though I don't know when it will light.",
+    "alternatives": [
+      {
+        "choice": 1,
+        "reason": "The headlight and bowl address the remaining goal, but I want to finish the charging connections first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The warning lamp is connected, but the result doesn't explain when it lights.",
+    "reaction": "I’m still curious what the warning indicates.",
+    "step": 5,
+    "reason": "Seat the headlight in its adjustable bowl to complete the remaining assembly goal.",
+    "choice": 1,
+    "expectation": "I expect the round headlight to fit into the cradle, where the screws can adjust its aim.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Connecting the rear lamp also advances the wiring, but the headlight directly matches the current goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The headlight is seated in its bowl, completing that goal; the spring and screw remain visible at the edge.",
+    "reaction": "The fitting is clear, though the result doesn't show the adjustment moving.",
+    "step": 6,
+    "reason": "Connect the rear lamp to the wiring bundle; it's the only offered combination and advances the lights goal.",
+    "choice": 1,
+    "expectation": "I expect the brake and tail lamp to connect to branches of the wiring bundle, though I don't know how its two filaments are controlled.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Two wires now connect the rear bulb holder to the wiring bundle, though their separate functions remain unclear.",
+    "reaction": "The connection is visible, but I still don't know how the two filaments are controlled.",
+    "step": 7,
+    "reason": "Connect the headlight to the wired rear lamp; this is the only offered combination and continues the lighting circuit.",
+    "choice": 1,
+    "expectation": "I expect the headlight to join the same wiring bundle as the rear lamp, though I'm unsure how the connections are arranged.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The headlight and rear lamp are now at opposite ends of the same branching wiring bundle.",
+    "reaction": "The layout is clear, though the individual circuits remain unexplained.",
+    "step": 8,
+    "reason": "Connect the dynamo assembly to the lighting wires; it is the only offered combination and addresses the remaining goal.",
+    "choice": 1,
+    "expectation": "I expect the generator and control box to connect to the light wiring, though I am unsure how the battery and warning lamp fit into the circuit.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The completed wiring shows that the warning lamp goes out when the dynamo catches up and the voltage on its two sides becomes nearly equal. I still don't understand how the dynamo generates electricity or how the control box works.",
+    "reaction": "The warning lamp finally getting an explanation was satisfying, though I would have liked more detail about the generator.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the dynamo to the lights was most worthwhile: the final explanation made the warning lamp's changing state more understandable.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Connecting the rear lamp to the wiring bundle was less informative: two wires appeared, but their separate roles and the two filaments remained unexplained.",
+        "steps": [
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that the warning lamp goes out when the voltages on its two sides become nearly equal, rather than simply whenever the dynamo turns.",
+        "steps": [
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "Adding the warning lamp felt somewhat arbitrary at the time: I followed the offered connection without knowing when it would light. The final result clarified its purpose.",
+        "steps": [
+          4,
+          8
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter for another clear explanation of a familiar car feature, although I would hope for more detail about mechanisms that are only named here.",
+        "steps": [
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

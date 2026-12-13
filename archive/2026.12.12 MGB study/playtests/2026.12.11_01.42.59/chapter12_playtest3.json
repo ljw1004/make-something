@@ -1,0 +1,175 @@
+[
+  {
+    "step": 1,
+    "reason": "The sleeve's internal teeth and the hub's outer ridges look made to fit together, a promising start for the speed matcher.",
+    "choice": {
+      "combine": "Gear-changing sleeve",
+      "with": "Synchroniser hub"
+    },
+    "expectation": "The sleeve should fit around the hub and slide along it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The sleeve slides along the hub while turning with it; the speed-matching rings look like the next pieces to add.",
+    "reaction": "The sliding fit matches what I expected.",
+    "step": 2,
+    "reason": "The rings are labelled for third and fourth, matching the current speed-matcher goal.",
+    "choice": {
+      "combine": "Third and fourth speed-matching rings",
+      "with": "Sleeve sliding on hub"
+    },
+    "expectation": "The rings should fit alongside the hub and sleeve to help match speeds before the teeth engage.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The rings sit at either end of the hub, completing the third-and-fourth speed matcher. How they match speeds is not yet clear from the picture.",
+    "reaction": "The sleeve reaching either ring makes the arrangement easier to picture.",
+    "step": 3,
+    "reason": "The fork prongs and notched selector rods look like parts of the mechanism for moving one fork at a time.",
+    "choice": {
+      "combine": "Gear selector forks",
+      "with": "Linked selector rods"
+    },
+    "expectation": "The forks should attach to the rods, with the linked rods restricting their movement.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The forks attach to the selector rods, and the picture shows one moving while the others stay put.",
+    "reaction": "That makes the one-at-a-time goal easy to picture, though the locking mechanism remains unclear.",
+    "step": 4,
+    "reason": "The completed third-and-fourth synchroniser belongs in the gearbox to put those gears within reach of the lever.",
+    "choice": {
+      "combine": "Third and fourth synchroniser",
+      "with": "Gearbox with reverse gear"
+    },
+    "expectation": "The synchroniser should fit onto the gearbox shaft near third gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The third-and-fourth synchroniser has no available combination yet, so another gearbox part likely needs fitting first.",
+    "reaction": "That was unexpected; its placement isn't clear yet.",
+    "step": 5,
+    "reason": "The hub and brass ring are labelled for second gear, so they may need to go into the gearbox before the other synchroniser.",
+    "choice": {
+      "combine": "Hub and brass ring for second",
+      "with": "Gearbox with reverse gear"
+    },
+    "expectation": "I am guessing this fits the second-gear section of the gearbox.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Gearbox with reverse gear"
+        },
+        "reason": "Checking its available partners would avoid another guess."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The second-gear hub combines with the sliding first gear, producing a two-way sliding gear; the gearbox placement order is still unclear.",
+    "reaction": "I hadn't expected those two parts to join first.",
+    "step": 6,
+    "reason": "The new two-way sliding gear may now be ready to fit into the gearbox, but that placement is a guess.",
+    "choice": {
+      "combine": "Two-way sliding gear",
+      "with": "Gearbox with reverse gear"
+    },
+    "expectation": "It may fit onto the gearbox shaft to provide access to first and second gears.",
+    "alternatives": [
+      {
+        "choice": {
+          "inspect": "Gearbox with reverse gear"
+        },
+        "reason": "Its available partners could clarify the fitting order."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "First and second are now in place. The brass ring rubs second gear to match its speed before the teeth lock, clarifying how a speed matcher works.",
+    "reaction": "The same sliding wheel serving both gears was a useful surprise.",
+    "step": 7,
+    "reason": "With first and second fitted, the third-and-fourth synchroniser may now be ready to join the gearbox.",
+    "choice": {
+      "combine": "Third and fourth synchroniser",
+      "with": "First and second in place"
+    },
+    "expectation": "The synchroniser should fit near third and fourth gears on the gearbox shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The third-and-fourth synchroniser is now installed between third gear and the input gear.",
+    "reaction": "Its position between the two gears makes the two-way arrangement clearer.",
+    "step": 8,
+    "reason": "The selector forks can engage the grooves in the sliding parts to move them.",
+    "choice": {
+      "combine": "Forks on selector rods",
+      "with": "Speed matchers in the gearbox"
+    },
+    "expectation": "The forks should fit around the grooved sliding parts so the rods can select gears.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The forks engage the sleeve grooves, so moving a selector rod slides a sleeve along the shaft.",
+    "reaction": "The picture makes the connection between the rods and sliding gears clear.",
+    "step": 9,
+    "reason": "The gear lever is the remaining control needed to move the selectors and put the gears within reach.",
+    "choice": {
+      "combine": "Gear lever",
+      "with": "Gearbox with selector forks"
+    },
+    "expectation": "The lever should connect to the selector rods so it can move the forks and select a gear.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lever completes the gearbox. Fourth joins the two shafts directly, after a ring brings their speeds together before the teeth engage.",
+    "reaction": "Seeing fourth connect the shafts directly clarified what that selection does.",
+    "step": 10,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the two-way sliding gear was most worthwhile: it explained that the brass ring rubs second gear up to speed before the teeth lock, while the same wheel slides the other way for first.",
+        "steps": [
+          6
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Trying to install the third-and-fourth synchroniser failed without explaining what had to be fitted first. The later successful installation made the order apparent, but not why it was required.",
+        "steps": [
+          4,
+          7
+        ]
+      },
+      "surprise": {
+        "text": "I was surprised that one sliding wheel serves both first and second, with a different action in each direction.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The required order of fitting first and second before the third-and-fourth synchroniser felt unexplained. I had to guess, and compatibility feedback supplied the first-gear pairing.",
+        "steps": [
+          4,
+          5,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see how the gearbox connects to the wheels: the sliding sleeves and selector forks became understandable, though the rods' one-at-a-time locking mechanism remains unclear.",
+        "steps": [
+          3,
+          8,
+          9
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

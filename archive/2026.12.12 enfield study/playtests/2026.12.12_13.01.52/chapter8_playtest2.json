@@ -1,0 +1,139 @@
+[
+  {
+    "step": 1,
+    "reason": "The outward tabs match the drum slots and the goal names both parts.",
+    "choice": {
+      "combine": "Friction disc",
+      "with": "Clutch drum"
+    },
+    "expectation": "The tabs should make the disc turn with the drum.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outer slots are occupied, so I will match the inner teeth next.",
+    "reaction": "Satisfying fit, though I expected the tabs to be named.",
+    "step": 2,
+    "reason": "The steel plate has inward teeth that should catch the ridges on the hub.",
+    "choice": {
+      "combine": "Steel clutch plate",
+      "with": "Clutch centre"
+    },
+    "expectation": "The steel plate should turn with the centre.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Steel clutch plate",
+          "with": "Clutch drum"
+        },
+        "reason": "That would put steel next to the friction disc directly."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now have two sets of parts held at opposite edges.",
+    "reaction": "The teeth meeting the ridges confirmed my guess about the fit.",
+    "step": 3,
+    "reason": "Interleaving means alternating the plates, so the hub belongs inside the basket.",
+    "choice": {
+      "combine": "Clutch centre",
+      "with": "Clutch drum"
+    },
+    "expectation": "Steel and brown faces should lie against each other.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The goal says interleaved but inside sounds like two rings side by side. I am unsure where they rub.",
+    "reaction": "I wanted a side view of the stack.",
+    "step": 4,
+    "reason": "The three coils match the three spring pockets.",
+    "choice": {
+      "combine": "Spring cap",
+      "with": "Pressure plate"
+    },
+    "expectation": "The springs should seat in the plate.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Pressure plate",
+          "with": "Clutch pack"
+        },
+        "reason": "The plate might need to sit on the pack before the springs press down."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cap has to wait. Only the plate and pack remain usable.",
+    "reaction": "A little frustrating that the matching pockets gave no clue about order.",
+    "step": 5,
+    "reason": "The pressure plate needs a stack to press on.",
+    "choice": {
+      "combine": "Pressure plate",
+      "with": "Clutch pack"
+    },
+    "expectation": "The plate should cover the pack with the pockets exposed.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Stack clears up the layout and unclamped tells me what the springs do.",
+    "reaction": "Glad to have the layers confirmed.",
+    "step": 6,
+    "reason": "The only remaining pair should supply pressure across the stack.",
+    "choice": {
+      "combine": "Spring cap",
+      "with": "Unclamped clutch"
+    },
+    "expectation": "The springs should squeeze the plates so friction makes the drum and centre turn together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can infer how friction couples the parts, but I still cannot explain how the rider releases the pressure or which side connects to the engine.",
+    "reaction": "I expected to see the clutch let one side stop while the other kept turning.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Matching the steel teeth to the hub after fitting the outer tabs gave me a reason for two different plates. Each can carry a different part around.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "A disc inside a ring sounded like one flat layer. Only the later word stack helped me picture what interleaved meant here.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Unclamped made me realize the plates can already be together without gripping each other.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "arbitrary": {
+        "text": "The three pockets and coils suggested a direct fit. I still do not know why the plate must go on the pack first.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the turning drum and hub to find out which can stop with the wheel and how the rider makes that happen.",
+        "steps": [
+          2,
+          3,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

@@ -1,0 +1,143 @@
+[
+  {
+    "step": 1,
+    "reason": "The spring and needle share a shaft, so fitting them together is a direct start toward the speed-needle goal.",
+    "choice": {
+      "combine": "Needle return spring",
+      "with": "Metal cup and needle"
+    },
+    "expectation": "The spring will attach to the needle shaft and provide a return force.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring now surrounds the pointer shaft; the magnet is still needed for the speed-needle goal.",
+    "reaction": "The placement makes the spring's connection to the pointer clear.",
+    "step": 2,
+    "reason": "The goal calls for both a return spring and a magnet, so the magnet is the natural next piece.",
+    "choice": {
+      "combine": "Speedometer magnet",
+      "with": "Cup with hairspring"
+    },
+    "expectation": "The magnet will fit near the cup as part of the speed-reading mechanism.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The magnet sits inside the cup without touching it; the speed-needle goal is complete, though how it moves the needle is not yet clear.",
+    "reaction": "I'm curious how the magnet moves the cup across that gap.",
+    "step": 3,
+    "reason": "The tiny carry gears and numbered wheels appear intended to mesh, matching the remaining goal.",
+    "choice": {
+      "combine": "Mileage carry gears",
+      "with": "Mileage number wheels"
+    },
+    "expectation": "The carry gears will link the number wheels so one can advance the next.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The carry gears now link neighbouring number wheels; the reduction gears may provide their drive.",
+    "reaction": "Their placement makes the connection between wheels clearer.",
+    "step": 4,
+    "reason": "The mileage reduction gears are the remaining obvious part of the mileage mechanism.",
+    "choice": {
+      "combine": "Mileage reduction gears",
+      "with": "Interlinked number wheels"
+    },
+    "expectation": "The reduction gears will attach to the number wheels to drive their mileage count.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The mileage mechanism is assembled: a slow gear rocks a lever to advance the counter one tooth at a time.",
+    "reaction": "The off-centre peg's stepping action is a useful detail.",
+    "step": 5,
+    "reason": "Both readings need the spinning drive, so I expect the drive shaft to connect to the needle mechanism.",
+    "choice": {
+      "combine": "Speedometer drive shaft",
+      "with": "Magnet inside needle cup"
+    },
+    "expectation": "The shaft will connect to the magnet so it can spin inside the cup.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The shaft connects to the mileage counter first; its spiral ridge drives the gear beside the lever. I still need to connect the needle mechanism and cable.",
+    "reaction": "I was surprised the shaft fitted the counter rather than the magnet first.",
+    "step": 6,
+    "reason": "The shaft now carries the mileage mechanism, and both readings must share the spinning drive, so I’ll try adding the magnet and needle assembly.",
+    "choice": {
+      "combine": "Magnet inside needle cup",
+      "with": "Mile counter with shaft"
+    },
+    "expectation": "The needle mechanism will join the shaft and mileage counter.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The needle and mileage mechanisms are now together on the drive assembly; the dial, case and cable remain to be fitted.",
+    "reaction": "The shared assembly makes the two readings' connection clearer, although the magnet's effect on the cup remains unexplained.",
+    "step": 7,
+    "reason": "The dial and case should enclose the assembled works and display both readings.",
+    "choice": {
+      "combine": "Speedometer dial and case",
+      "with": "Speed and mileage works"
+    },
+    "expectation": "The works will fit inside the case, with the needle and number wheels visible through the dial.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The dial now displays both the speed needle and mileage digits; the cable remains to be connected.",
+    "reaction": "The two readings are clearly brought together on the dial.",
+    "step": 8,
+    "reason": "The cable has a square tip that matches the drive shaft's square socket, and connecting it is the remaining goal.",
+    "choice": {
+      "combine": "Speedometer cable",
+      "with": "Speedometer"
+    },
+    "expectation": "The cable will connect to the speedometer's drive shaft and turn its mechanisms.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable completes the speedometer. The explanation says the spinning magnet tugs the cup without touching it, while the spring balances the pull; the mileage reading stays put when the needle returns to zero.",
+    "reaction": "The contact-free movement was surprising, though I still cannot explain exactly how the magnet tugs the cup.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Connecting the cable brought both readings together and explained why the speed needle can return to zero while the mileage remains. I can now predict that the spring opposes the magnet’s pull on the needle.",
+        "steps": [
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Fitting the dial and case was straightforward but revealed little about how the mechanism works.",
+        "steps": [
+          7
+        ]
+      },
+      "surprise": {
+        "text": "The drive shaft had to join the mileage counter before the magnet assembly, contrary to my guess. The feedback showed that its spiral ridge meshes with the counter’s gear.",
+        "steps": [
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "The required assembly order for the shaft felt somewhat arbitrary at first: I expected it to connect directly to the magnet. The compatibility feedback resolved what to do, though not why that order was necessary.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I would be curious to see another everyday mechanism explained through its moving parts, especially when the final result connects them to a familiar reading.",
+        "steps": [
+          4,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

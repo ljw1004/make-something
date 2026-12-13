@@ -1,0 +1,150 @@
+[
+  {
+    "step": 1,
+    "reason": "Start the water supply for the little radiator by joining the valve and hoses.",
+    "choice": 1,
+    "expectation": "The valve and hoses will form a connection for water to reach the heater radiator; I’m unsure how the valve is controlled.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The fan and motor also directly address a goal, but I chose to follow the water path first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The valve is now attached to a hose; I can connect the assembly to the heater radiator next.",
+    "reaction": "The placement is clear, though the lever's control remains unexplained.",
+    "step": 2,
+    "reason": "Continue the water path by attaching the hoses to the little radiator.",
+    "choice": 1,
+    "expectation": "The hoses will connect to the radiator, providing a route for hot water; I don't yet know where the other ends attach.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "Building the fan also serves a goal, but I want to finish the water connection first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both hoses now connect to the heater radiator, though their connection to the engine isn't shown.",
+    "reaction": "The hose connections are clear; the valve's control is still unclear.",
+    "step": 3,
+    "reason": "Build the fan by attaching its wheel to the motor, as the remaining goal asks.",
+    "choice": 1,
+    "expectation": "The barrel fan wheel will fit on the motor shaft so the motor can turn it.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cable and flap may control the air direction, but I chose to assemble the fan first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan wheel is on the motor shaft, ready to fit into the casing.",
+    "reaction": "The shaft-to-wheel connection is straightforward.",
+    "step": 4,
+    "reason": "Fit the fan into the casing to continue assembling the heater.",
+    "choice": 1,
+    "expectation": "The motor-driven fan will sit in the casing’s round opening, positioned to move air through the heater.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cable and flap may direct airflow, but I’ll fit the fan first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan now sits in the heater box, ready to be paired with the radiator.",
+    "reaction": "Its position in the round opening is easy to picture.",
+    "step": 5,
+    "reason": "Add the plumbed radiator to the fan box to bring the heating and airflow parts together.",
+    "choice": 1,
+    "expectation": "The radiator will fit in the box beside the fan so air can pass through its fins; the exact airflow path is not yet clear.",
+    "alternatives": [
+      {
+        "choice": 2,
+        "reason": "The cable and flap may control airflow, but I want to assemble the main heater first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fan and radiator are together in the case, though the airflow path remains unclear.",
+    "reaction": "Their side-by-side placement is easy to picture.",
+    "step": 6,
+    "reason": "The only offered combination joins the control cable to the flap, which may direct the warm air.",
+    "choice": 1,
+    "expectation": "The cable will attach to the flap so it can be moved; I’m unsure how it selects the outlets.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The cable hooks to the flap's lever, suggesting it can move the flap.",
+    "reaction": "The connection is clear, though its effect on airflow is not yet shown.",
+    "step": 7,
+    "reason": "The only offered combination fits the controlled flap to the heater assembly.",
+    "choice": 1,
+    "expectation": "The flap will fit into the heater case and may direct air toward different outlets.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The flap sits across the heater outlet, suggesting it can redirect airflow; the outlet paths are not yet shown.",
+    "reaction": "Its placement makes the flap's role clearer.",
+    "step": 8,
+    "reason": "The only offered combination adds the windscreen and foot outlets to the heater.",
+    "choice": 1,
+    "expectation": "The outlets will connect to the heater, possibly letting the flap direct warm air toward the glass or feet.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The outlets and final explanation show that the flap directs warm air either down to the feet or up to the windscreen. The engine connections and valve control remain unclear.",
+    "reaction": "The completed air paths make the flap’s purpose satisfying and easier to picture.",
+    "step": 9,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Adding the outlets completed the picture: I can now explain how the flap sends heated air to the feet or windscreen.",
+        "steps": [
+          7,
+          8
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Joining the hoses to the radiator was clear physically, but calling it a water supply felt incomplete without showing their connection to the engine.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "surprise": {
+        "text": "The cable-controlled flap redirects the same warm air between the windscreen and feet; its placement and the final outlets clarified that relationship.",
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      },
+      "arbitrary": {
+        "text": "No combination felt purposeless, though I relied on the offered compatible option to connect the cable and flap before seeing how it directed air.",
+        "steps": [
+          6,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes, I would try another chapter: the final explanation connected familiar controls to a mechanism I can now picture, although I would hope for clearer connections to the engine.",
+        "steps": [
+          2,
+          7,
+          8
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

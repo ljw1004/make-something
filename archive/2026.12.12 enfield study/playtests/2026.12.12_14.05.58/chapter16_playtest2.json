@@ -1,0 +1,134 @@
+[
+  {
+    "step": 1,
+    "reason": "The broad coil looks wide enough to surround the damper cylinder, like the spring and sliding parts in the front fork.",
+    "choice": {
+      "combine": "Rear coil spring",
+      "with": "Rear damper"
+    },
+    "expectation": "The spring should fit around the damper to make the rear suspension unit.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Swinging arm",
+          "with": "Main frame"
+        },
+        "reason": "The other goal names this pair directly."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring fits outside the damper. I still need somewhere to attach its two eyes.",
+    "reaction": "Satisfying to have guessed the fit from the width.",
+    "step": 2,
+    "reason": "The pivot tube should let the arm swing relative to the frame as described.",
+    "choice": {
+      "combine": "Swinging arm",
+      "with": "Main frame"
+    },
+    "expectation": "The arm should pivot on the frame and give the suspension a lower attachment point.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Centre stand",
+          "with": "Main frame"
+        },
+        "reason": "The new goal suggests supporting the frame first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The arm is low enough that I can picture a spring above it, but the only current goal is the stand.",
+    "reaction": "I was expecting a suspension goal now.",
+    "step": 3,
+    "reason": "The stand has two feet to hold the frame upright.",
+    "choice": {
+      "combine": "Centre stand",
+      "with": "Frame"
+    },
+    "expectation": "The frame should stand on its own.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rear suspension unit",
+          "with": "Frame"
+        },
+        "reason": "The arm is in place so the unit might fit already."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The stand has to wait. That leaves the suspension unit and frame.",
+    "reaction": "Confusing to be told to fit the stand when it cannot go anywhere.",
+    "step": 4,
+    "reason": "The only remaining pair also makes physical sense if the unit bridges the arm and frame.",
+    "choice": {
+      "combine": "Rear suspension unit",
+      "with": "Frame"
+    },
+    "expectation": "The spring should compress as the arm swings up toward the frame.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can see where the two units sit. The frame name now explicitly calls for the stand.",
+    "reaction": "I had pictured just one spring unit.",
+    "step": 5,
+    "reason": "This is the only pair left and the frame now says what is missing.",
+    "choice": {
+      "combine": "Centre stand",
+      "with": "Frame without stand"
+    },
+    "expectation": "The stand should now fit and support the frame.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The feet sit below the arm pivot. All goals are complete.",
+    "reaction": "Relieved the same stand worked this time.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the spring units slope down to the arm made the low pivot meaningful. I could picture a bump lifting the arm and squeezing the springs. I still cannot explain what the piston inside the damper does to stop bouncing.",
+        "steps": [
+          1,
+          2,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The stand was my only goal and the failed attempt gave me no clue about what was missing.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I built what looked like one spring around one damper, then saw a pair on the frame.",
+        "steps": [
+          1,
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "I could see why the suspension needed the arm. I could not see why the stand needed the suspension fitted first, even after seeing its feet below the pivot.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see how the rear wheel fits those slotted ends and what happens to the chain as the arm swings.",
+        "steps": [
+          2,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

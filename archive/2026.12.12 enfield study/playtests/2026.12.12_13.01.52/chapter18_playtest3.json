@@ -1,0 +1,157 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal names both parts.",
+    "choice": {
+      "combine": "Handlebar and casquette",
+      "with": "Front fork"
+    },
+    "expectation": "Turning the bars should turn the fork.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Something has to go on first.",
+    "reaction": "Surprised the only goal led to a dead end.",
+    "step": 2,
+    "reason": "The fork needs to turn where it meets the frame. I am unsure which side takes the bearing.",
+    "choice": {
+      "inspect": "Steering bearing"
+    },
+    "expectation": "Find where the steel balls fit.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front wheel",
+          "with": "Front fork"
+        },
+        "reason": "The legs could hold the wheel."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bearing goes in the frame. Its new name suggests the next part.",
+    "reaction": "Puzzled why the rear guard comes up during steering assembly.",
+    "step": 3,
+    "reason": "The frame explicitly says what is missing.",
+    "choice": {
+      "combine": "Rear mudguard",
+      "with": "Frame"
+    },
+    "expectation": "The guard will sit over the space for the rear wheel.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front fork",
+          "with": "Frame"
+        },
+        "reason": "The steering head could take the fork stem now."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can mount the fork now.",
+    "reaction": "Still unclear why the guard had to come first.",
+    "step": 4,
+    "reason": "The fork stem should fit the collar in the ready frame.",
+    "choice": {
+      "combine": "Front fork",
+      "with": "Frame ready for the fork"
+    },
+    "expectation": "The fork should pivot in the frame.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork now passes through the bearing so I can try the bars again.",
+    "reaction": "Satisfying to picture the angled joint.",
+    "step": 5,
+    "reason": "The top of the mounted fork should now take the bars.",
+    "choice": {
+      "combine": "Handlebar and casquette",
+      "with": "Chassis"
+    },
+    "expectation": "The bars should steer the fork and complete the goal.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both wheels are next.",
+    "reaction": "The two empty spaces make the finish easy to picture.",
+    "step": 6,
+    "reason": "I want to finish the steering end first.",
+    "choice": {
+      "combine": "Front wheel",
+      "with": "Chassis"
+    },
+    "expectation": "The wheel will fit between the fork legs.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Rear wheel",
+          "with": "Chassis"
+        },
+        "reason": "The back space looks ready too."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Only the rear wheel remains.",
+    "reaction": "The ribbed tyre is a familiar detail.",
+    "step": 7,
+    "reason": "This is the only pair left.",
+    "choice": {
+      "combine": "Rear wheel",
+      "with": "Chassis"
+    },
+    "expectation": "The bike should roll and steer without an engine.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the rolling chassis with room for the engine.",
+    "reaction": "Seeing both tyres touch the same line was satisfying. I wanted to see the steering move too.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the fork through the collar let me picture where the fork turns relative to the frame.",
+        "steps": [
+          2,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The only goal suggested a pair that failed without a clue about what was missing.",
+        "steps": [
+          1
+        ]
+      },
+      "surprise": {
+        "text": "The bearing went into the frame and the bars only worked after the fork was mounted. I still cannot explain what the bearing races are.",
+        "steps": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "arbitrary": {
+        "text": "I followed the frame name. I cannot explain why fitting a rear mudguard makes the front ready for a fork.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. The empty middle made me want to see how the engine fits and how its turning reaches the back wheel.",
+        "steps": [
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

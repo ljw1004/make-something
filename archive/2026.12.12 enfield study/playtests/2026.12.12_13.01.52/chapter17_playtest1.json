@@ -1,0 +1,113 @@
+[
+  {
+    "step": 1,
+    "reason": "The hole in the shiny bowl looks sized for the bulb base.",
+    "choice": {
+      "combine": "Headlamp bulb",
+      "with": "Reflector"
+    },
+    "expectation": "The bulb should sit in the middle so the bowl reflects light forward.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lamp can be assembled outside the casquette.",
+    "reaction": "Satisfying fit at the centre.",
+    "step": 2,
+    "reason": "The lamp names its missing part.",
+    "choice": {
+      "combine": "Headlamp lens",
+      "with": "Headlamp without lens"
+    },
+    "expectation": "The glass disc should cover the bowl and complete the lamp.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Now I need to mount the finished lamp.",
+    "reaction": "Predictable. I still wonder what the ribs do to the light.",
+    "step": 3,
+    "reason": "The round mouth of the casquette matches the lamp rim.",
+    "choice": {
+      "combine": "Headlamp",
+      "with": "Casquette"
+    },
+    "expectation": "The lamp should face forward with the top socket still free.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Speedometer",
+          "with": "Casquette"
+        },
+        "reason": "The dial could go in the top socket first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The empty top socket confirms where the dial goes.",
+    "reaction": "The two smaller lamps came as a surprise.",
+    "step": 4,
+    "reason": "The casquette now explicitly asks for the speedometer.",
+    "choice": {
+      "combine": "Speedometer",
+      "with": "Casquette without speedometer"
+    },
+    "expectation": "The dial should face up where the rider can read it.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can picture the shared housing now, though I cannot tell what moves the needle.",
+    "reaction": "Nice to see both openings filled.",
+    "step": 5,
+    "reason": "The only remaining pair matches the goal.",
+    "choice": {
+      "combine": "Handlebar",
+      "with": "Casquette"
+    },
+    "expectation": "The straight middle of the bar should clamp behind the dial.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The bar crosses the top. I still cannot tell which lever operates what.",
+    "reaction": "A quick finish with little to decide.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Filling the front and top openings made the unfamiliar word casquette stick. I can picture how one housing serves both the road ahead and the rider looking down.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The last pair was forced and the picture told me little about the controls.",
+        "steps": [
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Two small lamps appeared beside the main one. I still do not know what they are for.",
+        "steps": [
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "No pairing felt arbitrary. The lens fit was obvious, though I cannot explain why the glass is ribbed.",
+        "steps": [
+          2
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see what makes the speedometer needle move and how the hand levers connect to the rest of the bike.",
+        "steps": [
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

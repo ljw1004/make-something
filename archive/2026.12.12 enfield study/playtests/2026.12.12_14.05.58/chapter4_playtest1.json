@@ -1,0 +1,110 @@
+[
+  {
+    "step": 1,
+    "reason": "Both gears have a pair of dots marking where their teeth might meet.",
+    "choice": {
+      "combine": "Crank gear",
+      "with": "Exhaust cam wheel"
+    },
+    "expectation": "The two pairs of dots should line up, leaving the single dot for the inlet wheel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gear needs mounting on the engine first. Its dots now point to a shaft.",
+    "reaction": "I was surprised the game mounted it for me after the mismatch.",
+    "step": 2,
+    "reason": "The exhaust wheel has the matching two dots and the engine names the missing part.",
+    "choice": {
+      "combine": "Exhaust cam wheel",
+      "with": "Engine without exhaust cam"
+    },
+    "expectation": "The wheel should sit on that shaft with the double dots together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The single dot points to the next mounting position just as the double dots did.",
+    "reaction": "Satisfying to see the original dot match confirmed.",
+    "step": 3,
+    "reason": "The inlet wheel has the matching single dot.",
+    "choice": {
+      "combine": "Inlet cam wheel",
+      "with": "Engine without inlet cam"
+    },
+    "expectation": "The single dots should meet and both cam wheels should be in mesh.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Twice the teeth explains half speed. One cam turn now matches the two crank turns per piston push from the opening.",
+    "reaction": "That made the speed ratio click.",
+    "step": 4,
+    "reason": "The flat feet of the pushrods look like surfaces the rotating bumps could lift.",
+    "choice": {
+      "combine": "Pushrods",
+      "with": "Engine"
+    },
+    "expectation": "Each bump should raise a rod as it turns underneath.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture where the upward push comes from. The rocker arms could pass it to the valves.",
+    "reaction": "Curious to see how lifting opens a valve below the arm.",
+    "step": 5,
+    "reason": "The engine explicitly asks for the head and these are the only pieces left.",
+    "choice": {
+      "combine": "Cylinder head",
+      "with": "Engine ready for its head"
+    },
+    "expectation": "The rods should lift one end of each rocker so the other end presses a valve down.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I see why the cams need to distinguish successive rises of the piston. I still have to infer how the rods move the rockers.",
+    "reaction": "The two different rises were memorable, but I wanted to see the lever move too.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the inlet wheel gave me a way to work out half speed from the tooth counts. The two different piston rises then showed why that matters.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The final fit was automatic in my mind. I wanted the cutaway to follow the push up to the rocker and down to the valve. That connection is still a guess.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I expected the marked gears to fit together loose. Once mounted, the dots also pointed out which shaft to use next.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The mounting order was unclear until I saw the shaft. After that the marks made sense, though I still cannot explain how their positions set the timing of each bump.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can trace motion from the crank to the rods now. I want to know when the inlet opens and what happens on the two downward trips. I could not yet explain all four strokes.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

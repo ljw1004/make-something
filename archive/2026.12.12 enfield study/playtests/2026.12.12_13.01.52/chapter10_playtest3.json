@@ -1,0 +1,100 @@
+[
+  {
+    "step": 1,
+    "reason": "The goal names both parts directly.",
+    "choice": {
+      "combine": "Rear engine plates",
+      "with": "Engine"
+    },
+    "expectation": "One group of holes should attach to the engine, leaving the other free.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The name tells me the gearbox goes on the projecting mount.",
+    "reaction": "Nice to know what the spare holes might be for.",
+    "step": 2,
+    "reason": "The toothed wheel looks like the part that could engage gears inside the box.",
+    "choice": {
+      "combine": "Kick-start ratchet",
+      "with": "Four-speed gearbox"
+    },
+    "expectation": "The ratchet should fit the gearbox and leave a place for the lever.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Kick lever",
+          "with": "Kick-start ratchet"
+        },
+        "reason": "They might form a complete starter first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The ratchet sits on the lower shaft, so I will add the lever there.",
+    "reaction": "I can place it now, though I still have no idea what a pawl does.",
+    "step": 3,
+    "reason": "The rubber tread is where I would push to turn that shaft.",
+    "choice": {
+      "combine": "Kick lever",
+      "with": "Gearbox"
+    },
+    "expectation": "The lever should complete the kick starter.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Both assemblies are ready to join.",
+    "reaction": "I wanted to see what moved when I kicked it.",
+    "step": 4,
+    "reason": "Only two parts remain and the goal names both.",
+    "choice": {
+      "combine": "Four-speed gearbox",
+      "with": "Engine ready for the gearbox"
+    },
+    "expectation": "The gearbox should mount behind the engine on the plates.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The plates hold the separate gearbox behind the engine. I still cannot trace a kick from the lower shaft to the crank.",
+    "reaction": "Satisfying fit, but I missed seeing the engine turn.",
+    "step": 5,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the gearbox sit on the plates paid off my guess about the two groups of holes.",
+        "steps": [
+          1,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The lever sticking up told me where it was, but I wanted to see what turned when it went down.",
+        "steps": [
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I had pictured the ratchet teeth meeting gears. Learning it sits on the lower shaft gave me a more specific place to picture it.",
+        "steps": [
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "I guessed whether to attach the lever to the ratchet first. I still cannot explain what the pawl is or how it works with the teeth.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. Now that I can see the gearbox is separate, I want to find out what carries the turning motion across to the engine.",
+        "steps": [
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

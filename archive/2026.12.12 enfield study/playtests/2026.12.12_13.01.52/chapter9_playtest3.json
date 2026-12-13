@@ -1,0 +1,122 @@
+[
+  {
+    "step": 1,
+    "reason": "The case has two rows of supports for shafts.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The mainshaft should fill one row.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The gear goes on while the shaft is loose.",
+    "reaction": "I missed that order. The groove looks useful for the fork.",
+    "step": 2,
+    "reason": "The shaft now carries a gear and still needs support.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox casing"
+    },
+    "expectation": "One row should now hold the shaft.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The fork fits before installation too. It could push the gear along the shaft.",
+    "reaction": "Nice fit, but the same name after both changes makes progress hard to track.",
+    "step": 3,
+    "reason": "The layshaft already has its row of wheels. I will try seating that first.",
+    "choice": {
+      "combine": "Layshaft cluster",
+      "with": "Gearbox casing"
+    },
+    "expectation": "The shorter shaft should sit in one row of bearings.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now picture the mainshaft above the shorter shaft.",
+    "reaction": "The empty bearings make the next fit clear.",
+    "step": 4,
+    "reason": "The upper row explicitly needs the mainshaft.",
+    "choice": {
+      "combine": "Mainshaft",
+      "with": "Gearbox without mainshaft"
+    },
+    "expectation": "The upper and lower gear teeth should mesh.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Different wheel sizes suggest different speeds, but I cannot see which pair drives at a given time.",
+    "reaction": "Satisfying to get the teeth together. I want to see the fork move.",
+    "step": 5,
+    "reason": "The gear pedal seems the likely control for changing speeds.",
+    "choice": {
+      "combine": "Gear pedal",
+      "with": "Gearbox"
+    },
+    "expectation": "Pressing the pedal should move the selector fork.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I know where the pedal sits. Its link to the fork is still a guess.",
+    "reaction": "Disappointed that nothing moved inside.",
+    "step": 6,
+    "reason": "The only remaining lever has the heel pad mentioned in the opening.",
+    "choice": {
+      "combine": "Neutral finder",
+      "with": "Gearbox"
+    },
+    "expectation": "A heel tap should take the gearbox out of fourth into neutral.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the heel pedal behind the change lever, but still cannot explain what disconnects in neutral.",
+    "reaction": "I wanted to see the heel tap from the opening.",
+    "step": 7,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the fork sit in the groove gave me a way to picture pushing a spinning gear sideways.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Both pedal results just told me where they sit. I was waiting to see what moved inside.",
+        "steps": [
+          5,
+          6
+        ]
+      },
+      "surprise": {
+        "text": "I expected to mount the shaft first. The game fitted both the gear and fork while it was loose, automatically correcting me twice.",
+        "steps": [
+          1,
+          2
+        ]
+      },
+      "arbitrary": {
+        "text": "The parts made sense, but I could not tell why the fork had to go on before the shaft went into the case. I took pinions to mean gears from the lower row picture.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the turning gears to the back wheel, though I still cannot explain how the pedal selects one of four speeds or how the heel lever skips straight to neutral.",
+        "steps": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

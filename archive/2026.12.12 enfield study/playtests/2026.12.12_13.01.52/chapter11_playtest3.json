@@ -1,0 +1,118 @@
+[
+  {
+    "step": 1,
+    "reason": "The inner shell looks like it goes behind both wheels, so I want it on first.",
+    "choice": {
+      "combine": "Inner chaincase",
+      "with": "Engine and gearbox"
+    },
+    "expectation": "The shell should span the engine and gearbox.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Engine sprocket",
+          "with": "Engine and gearbox"
+        },
+        "reason": "That directly matches one half of the goal."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The two shafts give me places for the wheels.",
+    "reaction": "Satisfying to see why the shell went on first.",
+    "step": 2,
+    "reason": "The small toothed wheel is named for the engine.",
+    "choice": {
+      "combine": "Engine sprocket",
+      "with": "Power unit"
+    },
+    "expectation": "It should fit the engine shaft at the small end.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new name points to the clutch as the missing wheel.",
+    "reaction": "I remember the toothed basket, but had not called it a sprocket.",
+    "step": 3,
+    "reason": "The unit explicitly lacks the clutch and its toothed drum could take the chain.",
+    "choice": {
+      "combine": "Clutch",
+      "with": "Power unit without clutch"
+    },
+    "expectation": "The clutch will fill the large end and complete both sprockets.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The goal confirms the clutch supplies the second sprocket.",
+    "reaction": "The two wheel sizes now make sense of the loop shape.",
+    "step": 4,
+    "reason": "The unit says it is ready and the chain matches the wheels.",
+    "choice": {
+      "combine": "Duplex primary chain",
+      "with": "Power unit ready for the chain"
+    },
+    "expectation": "The chain should carry rotation from the small wheel to the clutch.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The same moving chain takes longer to go round the larger wheel, so the clutch turns slower.",
+    "reaction": "That speed difference was the payoff for noticing the sizes. I am puzzled that Power unit is still a goal.",
+    "step": 5,
+    "reason": "These are the only two items left.",
+    "choice": {
+      "combine": "Alternator",
+      "with": "Power unit"
+    },
+    "expectation": "I guess a shaft will spin the magnet in the coils to make electricity.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can place the alternator at the crank, but its electrical role is still a guess.",
+    "reaction": "The chain behind the ring helped me picture the layers.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Fitting the chain explained why the wheel sizes matter. The same length of moving chain turns the smaller wheel farther.",
+        "steps": [
+          3,
+          4
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Power unit named the first assembly, the goal and both final results. I could not tell what was missing from the name.",
+        "steps": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "Only one part was called a sprocket. Completing the goal with the clutch showed me that its toothed drum counts as the other one.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "arbitrary": {
+        "text": "I fitted the alternator by elimination. I see where it sits but cannot explain what it powers or why it completes this goal. I also still do not know what duplex means.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I can follow the chain to the clutch drum now and want to see how the plates pass that motion to the gearbox and back wheel.",
+        "steps": [
+          3,
+          4
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

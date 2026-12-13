@@ -1,0 +1,522 @@
+# Curated MGB build tree
+
+This is the playable selection for the early-1966 right-hand-drive MGB. **325 supplied items imply 324 pairwise combinations.** The tree names 162 assemblies, including the car. The other 162 outputs will be intermediate builds when we choose the recipes.
+
+Read the bullets as physical membership. A plain bullet is one item the player receives, whether it is a loose part or a unit with details already fitted. A bold bullet is something the player makes. Each italic sentence identifies what to show. Sibling order is open. A repeated piston, valve spring, carburettor or wheel build serves every matching position. Paired or handed fittings can appear together in their installed positions.
+
+Sizes are longest spans. The ≈ sign marks a planning estimate, including estimates for consolidated units. For a repeated local part, the size describes one example. A distributed circuit spans its installed endpoints. Positive tags carry forward reasons established in the survey. Every item here has been selected for play, including plain leaves whose value emerges beside their partners. [Design brief](../../contrib/mechanic-mgb/design-brief.md) · [Retained survey before curation](parts2.md) · [Size review](culling-review.md)
+
+| Branch | Supplied items | Joins within branch |
+|---|---:|---:|
+| Power unit | 86 | 85 |
+| Electrical equipment | 32 | 31 |
+| Drivetrain | 56 | 55 |
+| Running gear | 65 | 64 |
+| Body and weather equipment | 46 | 45 |
+| Passenger compartment | 40 | 39 |
+| Joining the 6 branches into the car | — | 5 |
+| **Whole car** | **325** | **324** |
+
+## What the player gets to see
+
+**One cylinder over two crank turns.** The ringed piston, rod and crank move in the same view as the timing chain, cam, tappet, pushrod, rocker and valves. The open exhaust valve explains why two upward strokes do different work. Use the sprocket sizes and timing marks to show the difference between speed ratio and timing.
+
+**Two ways to apply the same rear shoes.** Compare master and caliper piston diameters. Keep the drum open long enough to see fluid pressure and handbrake cable tension reach the same shoes. Show the cable casing bearing on the compensator and the short cable reaching the opposite brake.
+
+**Three motions at the gearbox.** Follow the power into the laygear, watch the baulk ring match speeds before the sleeve engages, then follow the direct path in fourth. In overdrive, hold the sun gear still and watch the annulus gain on the carrier.
+
+**A window that rises and a door that shuts squarely.** Fit the roller where the lifting arm meets the glass channel. Show the latch meeting its striker with the cutaway sill below. The door gearing arrives on the arm, while the steering rack gets the close view of meshing teeth.
+
+**Small things with visible consequences.** Show the hub shim edge-on beside its spacer and the differential shim beside its carrier bearing. At the speedometer, show the gap between the magnet and cup and the hairspring opposing rotation. The identification plates and grille medallion arrive fitted and readable.
+
+**The finished roadster.** One corner demonstrates lacing a wheel, and one sill cutaway explains both door openings. Spend the larger-scale joins on closing the sill box, stretching the rubber seat diaphragm across its frame, extending the three hood bows, and setting the chrome grille into the nose.
+
+## Parts and assemblies
+
+- **1966 MGB Mk I roadster** [important:finish] [important:legal] [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: 390 cm] *The engine drives the rear wheels through the clutch, gearbox, propeller shaft and axle. Putting that chain into the open bodyshell shows where the car carries both the driving forces and its occupants.*
+  - **Power unit** [important:finish] [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈370 cm] *The four-cylinder engine draws fuel and air through two carburettors and rejects heat through a water circuit. These connections let it run continuously under load.*
+    - Power unit mounts with rubber isolators [important:mechanical] [important:physics] [important:structural] [size: ≈130 cm]
+    - **Engine** [important:finish] [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈130 cm] *Over two crank revolutions each cylinder draws in mixture, compresses it, delivers a power stroke as the burning gases expand, and expels exhaust. On the two upward strokes, closed valves trap the fresh charge for compression and an open exhaust valve lets spent gas out.*
+      - **Cylinder block and main bearings** [important:finish] [important:mechanical] [important:structural] [size: ≈47 cm] *The caps and split shells complete bearing housings around a one-piece crankshaft. The block fixes those housings in line with all four cylinder bores.*
+        - Five-main-bearing block with engine number plate and gallery closures [important:finish] [size: ≈47 cm]
+        - Matched main bearing cap [size: ≈11 cm]
+        - Split main bearing shells [size: ≈7 cm]
+      - **Crankshaft and flywheel** [important:mechanical] [important:physics] [important:whole-car] [size: ≈57 cm] *The throws on the crankshaft turn the pistons’ strokes into rotation. The flywheel stores energy between firing strokes and provides the face for the clutch.*
+        - Crankshaft [important:mechanical] [size: ≈54 cm]
+        - **Flywheel end** [important:whole-car] [size: ≈31 cm] *The starter pinion engages the toothed ring around the flywheel. The same large disc smooths the engine’s rotation and presents a friction face to the clutch.*
+          - Flywheel [size: ≈30 cm]
+          - Starter ring gear [size: ≈31 cm]
+        - **Torsional damper** [important:physics] [size: ≈16 cm] *A rubber layer couples the pulley hub to an outer inertia ring. Their slight relative motion dissipates energy from torsional vibration in the crankshaft.*
+          - Crankshaft pulley hub [size: ≈8 cm]
+          - Torsional damper rubber [size: ≈13 cm]
+          - Crankshaft pulley outer ring [size: ≈16 cm]
+      - **Pistons and connecting rods** [important:mechanical] [size: ≈26 cm] *A connecting rod swings as its big end follows the crank throw, letting a piston move straight up and down while delivering torque.*
+        - **Ringed piston** [important:mechanical] [size: ≈8 cm] *Compression rings seal against the bore while the oil-control ring meters the film left on its wall. Their different edges are visible before the piston enters the block.*
+          - Piston [important:mechanical] [size: 8 cm]
+          - Compression ring set [size: ≈8 cm]
+          - Oil-control ring [size: ≈8 cm]
+        - **Connecting rod big end** [important:mechanical] [size: ≈21 cm] *A matched cap closes the rod around the crankpin, capturing two bearing shells. The split explains how the rod can be fitted to a one-piece crankshaft.*
+          - Connecting rod with small-end bush [size: ≈21 cm]
+          - Matched big-end cap and bearing shells [size: ≈8 cm]
+        - Gudgeon pin [important:mechanical] [size: ≈7 cm]
+      - **Camshaft and timing drive** [important:mechanical] [size: ≈49 cm] *The chain turns the camshaft in step with the crankshaft. Each lobe’s profile sets how far and for how long the follower rises, and its angular position places that lift within the piston’s four strokes.*
+        - Camshaft [important:mechanical] [size: ≈46 cm]
+        - **Sprockets and chain** [important:mechanical] [size: ≈24 cm] *The chain links the smaller crank sprocket to the larger cam sprocket, turning the camshaft once for every two crank revolutions.*
+          - Crankshaft timing sprocket [important:mechanical] [size: ≈7 cm]
+          - Camshaft timing sprocket [important:mechanical] [size: ≈14 cm]
+          - Timing chain [important:mechanical] [size: ≈24 cm]
+        - Spring-loaded chain tensioner [important:mechanical] [size: ≈8 cm]
+      - **Cylinder head and valves** [important:mechanical] [important:physics] [important:whole-car] [size: ≈45 cm] *The four-cylinder head has two shared inlet ports and three exhaust outlets, with the centre pair of cylinders sharing an exhaust outlet. Fitting the manifolds against the head shows why four cylinders need only five port openings on this face.*
+        - **Combustion chamber and head joint** [important:physics] [size: ≈45 cm] *The gasket surrounds the bores and separates them from oil and water passages. Placing the spark plug in the chamber shows where ignition starts the power stroke.*
+          - Head casting with guides and valve seats [size: ≈45 cm]
+          - Head gasket [size: ≈45 cm]
+          - Spark plug [important:physics] [size: ≈8 cm]
+        - **Sprung inlet and exhaust valves** [important:mechanical] [size: ≈12 cm] *The inlet and exhaust valves seat over different passages. Compressing the springs with the rockers opens those passages, and the springs close them again as the cam turns.*
+          - Inlet valve [important:mechanical] [size: ≈11 cm]
+          - Exhaust valve [important:mechanical] [size: ≈11 cm]
+          - **Valve springs and retainers** [important:mechanical] [size: ≈5 cm] *The springs push the valve back onto its seat. Split cotters lock the retainer to the stem so the spring force can pull the valve shut.*
+            - Nested valve springs [important:mechanical] [size: ≈5 cm]
+            - Spring retainer and split cotters [size: ≈3 cm]
+        - **Rocker gear** [important:mechanical] [size: ≈38 cm] *The cam lies in the block and the valves sit above the head. Pushrods bridge that distance and rockers reverse the direction of motion.*
+          - **Rocker and pushrod** [important:mechanical] [size: ≈30 cm] *A cam lobe lifts the tappet and pushrod, tipping the rocker so its opposite end pushes the valve open against its springs. Seeing the piston alongside that movement distinguishes an open exhaust stroke from a closed compression stroke.*
+            - Tappet [important:mechanical] [size: 5.8 cm]
+            - Pushrod [important:mechanical] [size: 22 cm]
+            - Rocker arm [important:mechanical] [size: ≈8 cm]
+          - Pedestals and hollow oil-fed rocker shaft [important:mechanical] [size: ≈36 cm]
+        - Rocker cover with vented filler cap [important:whole-car] [size: ≈44 cm]
+      - **Crankcase breathing circuit** [important:mechanical] [important:physics] [important:whole-car] [size: ≈55 cm] *Gases pass from the crankcase through the oil separator to a diaphragm valve at the inlet manifold. The vented cap on the rocker cover admits replacement air.*
+        - **Tappet chest and oil separator** [important:physics] [size: ≈38 cm] *The tappet chest communicates with the crankcase. Mesh in the breather cover catches oil droplets before the gases pass on to the inlet.*
+          - Front tappet chest cover [size: ≈16 cm]
+          - Breather oil separator mesh [size: ≈7 cm]
+        - **Crankcase ventilation valve** [important:physics] [size: ≈30 cm] *Manifold suction draws fumes through the breather, and a diaphragm moves the valve to regulate that draw as inlet pressure changes.*
+          - Control valve and manifold connection [size: ≈11 cm]
+          - Diaphragm with plunger and spring [size: ≈9 cm]
+        - Crankcase breather hose [size: ≈22 cm]
+      - **Oil supply** [important:mechanical] [important:physics] [important:whole-car] [size: ≈100 cm] *The pump picks up oil from the sump, the relief valve limits its pressure and the cooler and filter condition it on the way to the bearings.*
+        - Sump pan with drain plug [size: ≈48 cm]
+        - **Oil pump** [important:mechanical] [size: ≈28 cm] *The pump draws oil through a screened pickup and carries it between rotating lobes into the engine’s pressure feed.*
+          - Strainer and pickup pipe [size: ≈24 cm]
+          - **Pump body and rotors** [important:mechanical] [size: ≈16 cm] *Turning the nested rotors opens and closes pockets that carry oil from inlet to outlet.*
+            - Pump body with drive spindle and cover [size: ≈12 cm]
+            - Inner pump rotor [size: ≈5 cm]
+            - Outer pump rotor [size: ≈6 cm]
+        - **Pressure relief valve** [important:physics] [size: ≈11 cm] *Oil pressure acting on the plunger can overcome the spring and open a bypass. Putting the two together explains what sets the pressure limit.*
+          - Oil pressure relief valve plunger [size: ≈4 cm]
+          - Relief valve spring [size: ≈8 cm]
+        - **Oil filter and cooler** [important:mechanical] [important:physics] [important:whole-car] [size: ≈100 cm] *Oil flows through a cooler and filter on its way back to the engine, shedding heat and leaving particles in the element.*
+          - Filter head and canister [size: ≈18 cm]
+          - Replaceable filter element [size: ≈12 cm]
+          - Oil cooler with flow and return hoses [important:physics] [size: ≈95 cm]
+    - **Cooling** [important:mechanical] [important:physics] [important:whole-car] [size: ≈80 cm] *Coolant picks up heat around the cylinders and gives it up in the radiator. Closing the loop shows why the engine needs both a pump and an airflow path.*
+      - **Coolant pump and fan** [important:mechanical] [important:whole-car] [size: ≈39 cm] *The same belt drive turns the coolant pump and the fan, moving water through the engine and air through the radiator.*
+        - **Water pump** [important:mechanical] [size: ≈19 cm] *The impeller spins inside a fixed casting, driving coolant out into the circuit. The shaft seal separates that wet chamber from the pulley end.*
+          - Water pump casting [size: ≈18 cm]
+          - Impeller and spindle [size: ≈13 cm]
+        - **Belt-driven fan** [important:mechanical] [size: ≈39 cm] *The belt wraps the pump pulley and turns the fan fixed to it, so air can pass through the radiator even when the car is standing still.*
+          - Pump pulley [size: ≈12 cm]
+          - Mechanical fan [size: 33 cm]
+          - Fan belt [size: ≈39 cm]
+      - **Thermostat and radiator** [important:physics] [important:whole-car] [size: ≈68 cm] *The thermostat opens the path to the radiator as coolant warms. The radiator then exposes that heat to a stream of air.*
+        - **Radiator tubes and tanks** [important:physics] [size: ≈50 cm] *Coolant travels through narrow tubes between two tanks. Fins fitted against those tubes carry heat to a much larger area in contact with the air.*
+          - Bank of radiator coolant tubes [size: ≈47 cm]
+          - Corrugated radiator fins [important:physics] [size: ≈47 cm]
+          - Upper radiator tank [size: ≈50 cm]
+          - Lower radiator tank [size: ≈50 cm]
+        - **Thermostat outlet and hoses** [important:whole-car] [size: ≈55 cm] *The outlet elbow directs hot coolant from the head towards the top of the radiator, and the bottom hose brings cooled water back to the pump.*
+          - Thermostat [size: ≈5.5 cm]
+          - Water outlet elbow [size: ≈11 cm]
+          - Formed top and bottom radiator hoses [size: ≈40 cm]
+    - **Fuel, induction and exhaust** [important:mechanical] [important:physics] [important:whole-car] [size: ≈370 cm] *Fuel travels from the rear tank to the carburettors, where it joins the inlet air. After combustion, a separate manifold collects the exhaust from the cylinders.*
+      - **Fuel tank and lines** [important:mechanical] [important:whole-car] [size: ≈330 cm] *The tank supplies a pump through a low pickup, and a pipe carries fuel forwards to the carburettors. The filler and overflow have separate destinations.*
+        - Fuel tank with filler and pickup [important:mechanical] [size: ≈88 cm]
+        - Formed fuel lines with unions [important:whole-car] [size: ≈290 cm]
+      - **SU electric pump** [important:mechanical] [important:physics] [size: ≈19 cm] *An electromagnet retracts the diaphragm and a spring drives its delivery stroke. When the float valves close, fuel pressure holds the diaphragm back and pumping pauses.*
+        - **Pump chamber and valves** [important:physics] [size: ≈10 cm] *The diaphragm changes the chamber volume while two one-way valves direct the flow. Their opposite orientations turn alternating suction and pressure into delivery in one direction.*
+          - Pump body [size: ≈10 cm]
+          - Inlet check valve [size: ≈2 cm]
+          - Outlet check valve [size: ≈2 cm]
+        - **Electromagnetic diaphragm drive** [important:physics] [size: ≈11 cm] *Fitting the diaphragm spindle to the armature shows how a magnetic pull produces a pump stroke and loads the return spring.*
+          - Diaphragm and spindle [size: ≈8 cm]
+          - Diaphragm return spring [size: ≈5 cm]
+          - Wound electromagnet and armature [size: ≈9 cm]
+        - Over-centre contact breaker [important:mechanical] [size: ≈6 cm]
+      - **Twin SU HS4 carburettors and inlet manifold** [important:mechanical] [important:physics] [important:whole-car] [size: ≈42 cm] *A throttle shaft links the two HS4s on their common inlet manifold. Build one metering mechanism in close-up, then show its twin supplying the other inlet branch.*
+        - HS4 body with butterfly and float bowl [size: ≈19 cm]
+        - **Float valve and fuel outlet** [important:mechanical] [size: ≈11 cm] *Rising fuel lifts a float that presses the needle into its seat, stopping inflow. The feed tube takes fuel from the bowl to the jet at that controlled level.*
+          - Hinged float and lid [size: ≈8 cm]
+          - Float needle and seat [size: ≈2 cm]
+        - **SU piston and metering jet** [important:mechanical] [important:physics] [size: ≈16 cm] *A pressure difference lifts the suction piston and its tapered needle together, varying both the air passage and the fuel opening as demand changes.*
+          - **Suction piston and damper** [important:physics] [size: ≈13 cm] *The suction piston rises against its weight and spring as the engine demands more air. Oil in the damper briefly slows that rise when the throttle opens, increasing suction at the jet and enriching the mixture during acceleration.*
+            - Suction chamber [size: ≈10 cm]
+            - Suction piston [size: ≈9 cm]
+            - Damper piston and rod [size: ≈10 cm]
+            - Piston return spring [size: ≈12 cm]
+          - **Needle and adjustable jet** [important:mechanical] [important:physics] [size: ≈9 cm] *The needle projects into the jet, leaving an annular gap for fuel. Lifting the thinner portion into the opening enlarges that gap.*
+            - Fixed tapered metering needle [important:mechanical] [size: ≈5.5 cm]
+            - Main metering jet [size: ≈6 cm]
+        - Inlet manifold with heat shield [important:physics] [size: ≈42 cm]
+        - Paired air cleaners [size: ≈18 cm]
+      - **Accelerator and twin throttle linkage** [important:mechanical] [important:whole-car] [size: ≈100 cm] *The cable pulls against its fixed casing and rotates the common linkage. Watching both butterflies open with one pedal movement connects the driver’s foot to the two air passages.*
+        - Accelerator pedal [size: ≈27 cm]
+        - Throttle cable in its anchored casing [size: ≈95 cm]
+        - Interconnecting shaft and pickup levers [important:mechanical] [size: ≈22 cm]
+      - **Exhaust tract** [important:physics] [important:whole-car] [size: ≈320 cm] *The downpipe gathers exhaust into a run beneath the car. Silencers reduce the pressure pulses reaching the tailpipe and flexible supports let the run move.*
+        - Exhaust manifold [size: ≈40 cm]
+        - Twin downpipe with collector [size: ≈75 cm]
+        - Silencers and tailpipe [size: ≈220 cm]
+  - **Electrical equipment** [important:finish] [important:legal] [important:mechanical] [important:physics] [important:whole-car] [size: ≈370 cm] *The batteries supply the starter, ignition and lights, while the engine-driven dynamo puts charge back. Tracing the earth connections completes circuits that appear to have only one wire.*
+    - **Ignition, starting and charging** [important:mechanical] [important:physics] [important:whole-car] [size: ≈250 cm] *Starting draws energy from the batteries, ignition releases the fuel’s energy in timed bursts, and charging returns energy to the batteries once the engine is running.*
+      - **Distributor** [important:mechanical] [important:physics] [size: ≈45 cm] *One rotating shaft times the opening of the ignition points and carries the rotor past the plug leads, matching each coil discharge to a cylinder.*
+        - **Centrifugal advance** [important:physics] [size: ≈12 cm] *As the shaft speeds up, pivoted weights swing out against springs and advance the points cam. The spark can then start the burn earlier in the piston stroke.*
+          - Pivoted advance weights on distributor spindle [size: ≈12 cm]
+          - Advance return spring [size: ≈2 cm]
+          - Four-lobe points cam [size: ≈3.5 cm]
+        - Contact breaker plate with points and condenser [important:physics] [size: ≈12 cm]
+        - Rotor arm [size: ≈5 cm]
+        - Distributor cap [size: ≈9 cm]
+      - **Ignition coil and high-tension leads** [important:physics] [important:whole-car] [size: ≈65 cm] *The coil produces a high-voltage pulse and the insulated leads route it through the distributor to a plug gap.*
+        - **Coil windings and casing** [important:physics] [size: ≈14 cm] *Two windings surround a common iron core. Interrupting the primary current changes the magnetic flux through the many turns of the secondary and induces the ignition voltage.*
+          - Iron core [size: ≈10 cm]
+          - Primary winding [important:physics] [size: ≈9 cm]
+          - Secondary winding [important:physics] [size: ≈10 cm]
+          - Insulated coil can and cap [size: ≈12 cm]
+        - High-tension lead set [important:whole-car] [size: ≈60 cm]
+      - **Inertia starter and remote solenoid** [important:mechanical] [important:physics] [important:whole-car] [size: ≈50 cm] *A small current from the ignition switch operates a remote switch for the heavy starter current. The spinning motor then engages the flywheel through its inertia pinion.*
+        - Wound starter motor [important:physics] [size: ≈25 cm]
+        - **Remote solenoid** [important:physics] [size: ≈9 cm] *A small coil pulls a plunger that bridges the heavy terminals. The dashboard switch can therefore control starter current without carrying that current through the fascia.*
+          - Solenoid coil [size: ≈4 cm]
+          - Moving iron plunger and contact bridge [size: ≈5 cm]
+        - **Inertia pinion drive** [important:mechanical] [size: ≈12 cm] *As the starter shaft accelerates, the pinion’s inertia makes it travel along a helical sleeve into the ring gear. The running engine overruns the starter and drives the pinion back.*
+          - Inertia starter pinion [size: ≈4 cm]
+          - Helical sleeve with return spring [size: ≈10 cm]
+      - **Dynamo and regulator** [important:mechanical] [important:physics] [important:whole-car] [size: ≈75 cm] *The belt drives a DC dynamo whose output varies with speed. A separate control box regulates charging and disconnects the batteries from a slow or stopped dynamo.*
+        - **Dynamo field and armature** [important:physics] [size: ≈22 cm] *Turning the armature through the field induces voltage in its windings. The segmented commutator presents a supply of one polarity at the brushes.*
+          - Dynamo yoke with field winding [size: ≈16 cm]
+          - Armature with commutator and drive pulley [size: ≈22 cm]
+          - Spring-loaded brush gear [size: ≈9 cm]
+        - Regulator and cut-out box [important:physics] [size: ≈15 cm]
+    - **Batteries, wiring and lighting** [important:finish] [important:legal] [important:mechanical] [important:physics] [important:whole-car] [size: ≈370 cm] *Harnesses carry battery power to lamps and controls around the body. Tracing a lamp back through its switch, supply and earth reveals its complete circuit.*
+      - **Twin batteries and heavy cables** [important:physics] [important:whole-car] [size: ≈240 cm] *The link joins opposite terminals of two six-volt batteries to give twelve volts across the remaining posts. The positive lead reaches the body and the negative lead feeds the starter circuit.*
+        - Matched six-volt batteries [size: ≈22 cm]
+        - Inter-battery link cable [size: ≈35 cm]
+        - Starter feed and positive-earth straps [important:whole-car] [size: ≈240 cm]
+      - **Car wiring loom** [important:physics] [important:whole-car] [size: ≈350 cm] *The branched loom carries current around the body. At the ignition warning lamp, show the battery-fed terminal and the dynamo terminal. As their voltages converge the lamp goes dark.*
+        - Branched loom with terminal connectors [important:whole-car] [size: ≈350 cm]
+        - Fuse box and charging leads [important:physics] [size: ≈85 cm]
+        - Ignition warning lamp with its two leads [important:physics] [size: ≈40 cm]
+      - **Rear stop and tail lamps** [important:physics] [size: ≈22 cm] *Separate circuits energise the two filaments in the stop/tail bulb behind a common red lens. The higher-power filament makes the same patch of red shine brighter under braking.*
+        - Rear lamp body with bulb holder [size: ≈22 cm]
+        - Twin-filament stop/tail bulb [size: ≈5 cm]
+        - Red stop/tail lens [size: ≈12 cm]
+      - **Headlamps** [important:finish] [important:mechanical] [important:whole-car] [size: ≈21 cm] *A lamp unit produces the beam and an adjustable cradle aims it relative to the body. The UK dipping pattern lets the driver light the nearside verge.*
+        - Headlamp bowl with sprung aiming cradle [important:mechanical] [size: ≈20 cm]
+        - Left-dipping headlamp light unit for UK traffic [size: ≈18 cm]
+        - Chrome outer rim [size: ≈21 cm]
+  - **Drivetrain** [important:finish] [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈210 cm] *Follow the drive from the flywheel through the clutch, gearbox and propeller shaft to the rear wheels. Along that path the driver can disconnect the engine, exchange speed for torque and let the two wheels turn at different speeds.*
+    - **Clutch and pedals** [important:mechanical] [important:physics] [important:whole-car] [size: ≈120 cm] *The clutch pedal moves a master piston, and a hydraulic line carries that displacement to the release mechanism on the engine. The connection can flex as the engine moves on its mounts.*
+      - **Clutch control** [important:mechanical] [important:physics] [important:whole-car] [size: ≈110 cm] *Pressing the pedal displaces fluid at the master cylinder and drives a piston at the bellhousing. Following that path explains how the release fork can move without a rigid rod from the cockpit.*
+        - Clutch pedal and master cylinder [important:mechanical] [size: ≈31 cm]
+        - Clutch pipe and flexible hose [size: ≈90 cm]
+        - Slave cylinder and pushrod [important:physics] [size: ≈20 cm]
+      - **Friction clutch and release** [important:mechanical] [important:physics] [size: ≈30 cm] *The diaphragm clamps a friction plate against the flywheel to drive the gearbox. Pressing the centre of the diaphragm releases the clamp so the engine can turn independently of the wheels.*
+        - **Driven plate** [important:physics] [size: 20 cm] *The friction facings grip the flywheel and pressure plate, while the splined hub drives the gearbox shaft. Springs between the hub and carrier soften sudden changes in torque.*
+          - Driven plate splined hub [size: ≈7 cm]
+          - Driven plate carrier with friction facings [size: ≈20 cm]
+          - Hub damper spring [size: ≈4 cm]
+        - **Spring-loaded pressure plate** [important:mechanical] [size: ≈26 cm] *The cover supports a diaphragm spring that presses the pressure plate against the driven plate. A push at the diaphragm’s centre tips it on its fulcrum and relieves the pressure at the rim.*
+          - Pressure plate [size: ≈23 cm]
+          - Diaphragm spring [size: ≈19 cm]
+          - Pressed clutch cover [size: ≈26 cm]
+        - Release fork with carbon bearing [important:mechanical] [size: ≈23 cm]
+    - **Four-speed gearbox** [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈74 cm] *The box offers three reduced forward ratios and a direct fourth, with a sliding first gear and synchronisers for second through fourth. Seeing each drive path explains why selecting a gear changes wheel torque at the same engine speed.*
+      - Three-synchro casing with integral bellhousing [size: ≈48 cm]
+      - **Input and laygear** [important:mechanical] [size: ≈40 cm] *The input gear keeps the laygear cluster turning whenever the clutch drives the box. Its different-sized gears provide the alternative paths that the mainshaft can take up.*
+        - Input shaft with constant-mesh gear [size: ≈27 cm]
+        - **Laygear and bearings** [important:mechanical] [size: ≈24 cm] *The cluster turns as one piece on needle rollers around a fixed layshaft. Seeing its unequal gear diameters on the same axis explains how it offers several ratios from one input.*
+          - Layshaft [size: ≈24 cm]
+          - Laygear cluster [size: ≈21 cm]
+      - **Mainshaft and reverse** [important:mechanical] [size: ≈55 cm] *The mainshaft receives drive through the selected forward gearing or through an extra mesh in reverse. The change of rotation is visible by following the teeth from the laygear to the shaft.*
+        - **Second and third gears on mainshaft** [important:mechanical] [size: ≈55 cm] *Second and third run on bushes on the mainshaft while remaining in mesh with the laygear. A selected gear only transmits torque to the shaft once the synchroniser locks it to the hub.*
+          - Overdrive gearbox mainshaft [size: ≈55 cm]
+          - Second gear [size: ≈10 cm]
+          - Third gear [size: ≈9 cm]
+        - Reverse idler and spindle [important:mechanical] [size: ≈12 cm]
+      - **Synchronisers and selectors** [important:mechanical] [important:physics] [size: ≈32 cm] *The driver shifts a fork to bring mating parts together. Friction at the synchroniser first matches their speeds, allowing the dog teeth to carry torque once engaged.*
+        - Sliding first-speed wheel and second-gear synchroniser [important:mechanical] [size: ≈10 cm]
+        - **Third and fourth gear synchroniser** [important:mechanical] [size: ≈9 cm] *The sleeve slides one way to lock third gear to the mainshaft or the other to couple the input shaft directly for fourth. A ring at each end matches speeds before the dog teeth meet.*
+          - Third/fourth synchroniser hub [size: ≈7 cm]
+          - Third/fourth sliding sleeve [important:mechanical] [size: ≈9 cm]
+          - Third/fourth baulk ring [important:mechanical] [size: ≈7 cm]
+        - Selector forks and interlocked rods [important:mechanical] [size: ≈32 cm]
+      - Gear lever and remote linkage [important:mechanical] [important:whole-car] [size: ≈42 cm]
+    - **Laycock D-type overdrive** [important:finish] [important:mechanical] [important:physics] [important:whole-car] [size: ≈130 cm] *The D-type adds an electrically selected ratio behind the four-speed box. Holding the sun wheel lets the planets drive the output faster than the input, reducing engine speed at a given road speed.*
+      - **Epicyclic gear train** [important:mechanical] [size: ≈17 cm] *The gearbox drives the planet carrier and the annulus drives the output. Holding the sun wheel forces the planets to roll around it, sending the annulus round faster than the carrier.*
+        - Sun wheel [size: ≈8 cm]
+        - Planet carrier [size: ≈13 cm]
+        - Planet wheel [size: ≈4 cm]
+        - Annulus gear [size: ≈17 cm]
+      - **Cone clutch** [important:mechanical] [size: ≈19 cm] *The spring-loaded cone couples the sun wheel to the annulus for direct drive, including on the overrun. Moving its other face against the stationary brake ring holds the sun still for overdrive.*
+        - Lined sliding cone [size: ≈17 cm]
+        - Stationary brake ring [size: ≈19 cm]
+      - **Hydraulic engagement circuit** [important:mechanical] [important:physics] [size: ≈20 cm] *A cam-driven pump draws oil through a strainer, and valves maintain pressure and direct it to the operating pistons. This circuit supplies the force needed to move the cone clutch.*
+        - Cam-driven oil pump [important:mechanical] [size: ≈11 cm]
+        - Operating valve and passages [important:mechanical] [size: ≈7 cm]
+        - Hydraulic pistons and bridge [important:physics] [size: ≈16 cm]
+      - **One-way roller clutch** [important:mechanical] [size: ≈10 cm] *Rollers wedge between ramps and the outer race to transmit forward torque in direct drive. When the output outruns the input in overdrive the rollers release.*
+        - Roller clutch inner member [size: ≈8 cm]
+        - Spring-loaded roller cage [size: ≈9 cm]
+        - One-way clutch roller [size: ≈2 cm]
+      - **Overdrive control** [important:finish] [important:mechanical] [important:whole-car] [size: ≈130 cm] *The driver selects overdrive at the toggle. The gearbox switch permits engagement in third or fourth, and the vacuum circuit can delay release until the throttle opens. The solenoid lever connects the circuit to the hydraulic valve.*
+        - Dashboard toggle, relay and inhibitor loom [important:finish] [important:whole-car] [size: ≈120 cm]
+        - Vacuum switch with manifold hose [size: ≈42 cm]
+        - Solenoid with operating lever [important:mechanical] [size: ≈19 cm]
+      - **Casings and output** [important:whole-car] [size: ≈36 cm] *The casing supports the output end of the planetary gears and provides drives to both the propeller shaft and speedometer cable. Their common location makes the gauge respond to road speed through an overdrive change.*
+        - Overdrive casing with output flange [size: ≈35 cm]
+        - **Speedometer takeoff** [important:whole-car] [size: ≈13 cm] *A gear on the overdrive output turns a pinion connected to the flexible speedometer cable. Its position downstream of the ratio change keeps the reading tied to the wheels.*
+          - Speedometer driving gear [size: ≈5 cm]
+          - Speedometer driven pinion [important:whole-car] [size: ≈7 cm]
+    - **Propeller shaft and rear axle** [important:mechanical] [important:structural] [important:whole-car] [size: ≈140 cm] *The propeller shaft carries torque to an axle that rises and falls under the body. The final drive turns that torque across the car and shares it between two independently turning wheels.*
+      - **Propeller shaft** [important:mechanical] [size: 79 cm] *The sliding spline lets the shaft change length as the axle moves. Show the same cross-and-yoke joint at both ends, with the shaft yokes in phase so one joint can cancel the other’s speed variation at equal working angles.*
+        - Propshaft tube and fixed yoke [size: ≈51 cm]
+        - Sliding splined yoke [size: ≈17 cm]
+        - **Universal joint** [important:mechanical] [size: ≈9 cm] *Two yokes pivot on perpendicular pairs of journals on a cross. Needle rollers let each yoke swing as torque passes through a joint whose shafts meet at an angle.*
+          - Universal joint cross [size: ≈7 cm]
+          - Bearing cups with captive needles [size: ≈3 cm]
+          - Flange yoke [size: ≈9 cm]
+      - **Axle case and final drive** [important:mechanical] [important:structural] [important:whole-car] [size: ≈130 cm] *The pinion drives a larger crown wheel on a transverse axis, reducing speed and increasing torque. The crown wheel turns the differential cage between the two axle shafts.*
+        - Banjo housing with removable carrier [size: ≈120 cm]
+        - Drive pinion [size: ≈22 cm]
+        - **Differential cage and crown wheel** [important:mechanical] [size: ≈21 cm] *The crown wheel drives the bolted-on cage, which carries the differential cross pin around with it. Moving shim thickness from one carrier bearing to the other shifts the crown wheel sideways and sets the play between its teeth and the pinion.*
+          - Crown wheel [size: ≈20 cm]
+          - Differential cage [size: ≈17 cm]
+          - Carrier bearing and adjusting shims [important:mechanical] [size: ≈8 cm]
+        - **Differential bevel gears** [important:mechanical] [size: ≈14 cm] *The cage carries planet gears on a cross pin between two side gears. In a bend the planets turn on that pin so the outside half-shaft can gain the speed the inside one loses.*
+          - Differential side gear [size: ≈8 cm]
+          - Differential planet gear [size: ≈5 cm]
+          - Planet cross pin [important:mechanical] [size: ≈13 cm]
+        - Half-shafts and splined rear hubs [important:mechanical] [important:structural] [important:whole-car] [size: ≈130 cm]
+  - **Running gear** [important:finish] [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈320 cm] *The tyres pass steering and braking forces to the road. Following their mounts back to the shell shows how those forces reach the car while the wheels move over bumps.*
+    - **Suspension, steering and road wheels** [important:finish] [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈310 cm] *The front wheels steer on swivels and rise independently on wishbones, while the rear wheels share a driven axle carried on leaf springs. Both suspension layouts keep load on the tyre contact patches as the road height changes.*
+      - **Front suspension** [important:mechanical] [important:physics] [important:structural] [size: ≈130 cm] *The crossmember carries the front spring loads and holds the left and right wishbone pivots in position. This gives both front wheels a common structural reference beneath the engine.*
+        - Front crossmember [size: ≈100 cm]
+        - Pivoted wishbone and lower spring pan [important:mechanical] [size: ≈35 cm]
+        - Front coil spring [size: ≈25 cm]
+        - **Front lever-arm dampers** [important:mechanical] [important:physics] [size: ≈30 cm] *The front Armstrong damper arms serve as the upper suspension links. Wheel movement rocks their spindle and drives pistons inside the oil-filled housing, so the same assembly guides the wheel and damps its bounce.*
+          - Oil-filled damper housing and valves [size: ≈16 cm]
+          - Lever arm and spindle [size: ≈23 cm]
+          - Internal rocker, links and pistons [important:physics] [size: ≈12 cm]
+        - Anti-roll bar and drop links [important:physics] [size: ≈110 cm]
+        - **Swivels and front hubs** [important:mechanical] [size: ≈32 cm] *The swivel lets the stub axle turn around the kingpin when steering, while the hub spins around the stub axle as the car rolls. Fitting one pivot inside the other separates the two motions.*
+          - **Swivel axle and kingpin** [important:mechanical] [size: ≈28 cm] *The swivel turns on bushes around the kingpin while a thrust washer takes load along the pin. A shim sets end float along this steering axis, distinct from the clearance of the rotating hub on the stub axle.*
+            - Swivel axle and stub axle [size: ≈23 cm]
+            - Kingpin [size: ≈26 cm]
+            - Upper trunnion [size: ≈10 cm]
+            - Trunnion thrust washer [important:mechanical] [size: ≈4 cm]
+            - Trunnion adjustment shim [important:mechanical] [size: ≈4 cm]
+          - **Splined front hub and bearings** [important:mechanical] [size: ≈18 cm] *Two tapered roller bearings support the rotating hub on the stub axle and take both radial and cornering loads. A spacer and shims set the axial clearance when the stationary inner races are clamped.*
+            - Splined front hub [size: ≈17 cm]
+            - Opposed tapered roller bearings [size: ≈8 cm]
+            - Bearing distance spacer [important:mechanical] [size: ≈6 cm]
+            - Hub bearing shim [important:mechanical] [size: ≈4 cm]
+      - **Rear springs and dampers** [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈130 cm] *The leaf springs support and locate the live axle while links connect it to dampers on the body. A view with the shell raised shows how the axle can move as a unit without being free to wander.*
+        - **Leaf spring pack** [important:physics] [size: ≈110 cm] *The long main leaf carries the spring eyes and the shorter leaves support it progressively closer to the axle seat. Together they spread the bending load along a flexible beam.*
+          - Main spring leaf with eyes [size: ≈110 cm]
+          - Graduated stack of shorter spring leaves [size: ≈94 cm]
+        - Rear shackle with paired plates and bushes [size: ≈11 cm]
+        - Rear lever-arm damper and axle link [important:mechanical] [size: ≈28 cm]
+        - Spring seat and U-bolts [important:structural] [size: ≈18 cm]
+      - **Steering wheel, column and rack** [important:finish] [important:mechanical] [size: ≈145 cm] *The steering column turns the rack pinion, and the rack pushes one steering arm while pulling the other. Ball joints let that sideways pull steer wheels whose height changes with suspension travel.*
+        - **Steering column and wheel** [important:finish] [important:mechanical] [size: ≈120 cm] *The driver’s hands act at the rim. The spokes carry their torque to the hub and the column takes it through a joint to the rack pinion.*
+          - **Banjo steering wheel** [important:finish] [size: 42 cm] *Groups of slender wire spokes join the rim to the wheel boss, giving the driver leverage on the shaft and giving the early cockpit its characteristic banjo-wheel appearance.*
+            - Steering wheel rim [size: 42 cm]
+            - Banjo wheel wire spokes [size: ≈16 cm]
+            - Steering wheel hub [size: ≈11 cm]
+          - Steering column with universal joint [size: ≈95 cm]
+        - **Rack and pinion** [important:mechanical] [size: ≈85 cm] *Meshing the pinion with the rack shows how a turn of the steering wheel moves the track rods sideways.*
+          - RHD steering rack housing [size: ≈65 cm]
+          - Rack bar [size: ≈75 cm]
+          - Pinion shaft [size: ≈19 cm]
+        - **Track rod ball joints** [important:mechanical] [size: ≈34 cm] *Ball-and-socket joints at the track rod ends transmit a push or pull while allowing the rods to change angle as the wheels rise, fall and steer.*
+          - Track rod with inner ball and socket [size: ≈24 cm]
+          - Outer ball joint and steering arm [size: ≈20 cm]
+      - **Laced road wheel and tyre** [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈63 cm] *The splined centre takes torque at the hub, crossed spokes transmit it to the rim, and one spinner seats the wheel on its tapers. The load passes through three visibly different kinds of joint.*
+        - **Laced wheel** [important:structural] [size: ≈39 cm] *Long and short spokes cross between offset holes in the centre and rim. A view along the axle reveals both the dish that braces the wheel sideways and the crossed paths that carry braking torque.*
+          - Splined wire-wheel centre [size: ≈18 cm]
+          - Pierced rim with protective rim band [size: ≈39 cm]
+          - Long and short spokes with nipples [size: ≈17 cm]
+        - **Tyre, tube and rim protection** [important:physics] [size: ≈63 cm] *The inflated tube holds pressure inside the tyre casing, whose tread meets the road. On the pierced wire rim a band lies between the tube and the spoke nipples to protect the tube from chafing.*
+          - Road tyre [size: ≈63 cm]
+          - Inner tube with valve stem [size: ≈59 cm]
+        - Handed two-eared spinner [important:mechanical] [size: ≈16 cm]
+    - **Brakes** [important:mechanical] [important:physics] [important:whole-car] [size: ≈280 cm] *One hydraulic circuit conveys pedal pressure to front discs and rear drums, where friction turns the car's motion into heat. The handbrake applies the rear shoes through a separate mechanical path.*
+      - **Pedal and master cylinder** [important:mechanical] [important:physics] [important:whole-car] [size: ≈42 cm] *The pedal multiplies the driver's force and the pushrod applies it to the master piston. Once the fluid chamber closes to the reservoir, that force on the piston area produces hydraulic pressure.*
+        - Brake pedal and master pushrod [size: ≈34 cm]
+        - Master piston with cup and return spring [important:physics] [size: ≈16 cm]
+        - Single-circuit master cylinder casting [size: ≈18 cm]
+      - **Brake lines** [important:whole-car] [size: ≈270 cm] *The single pressure line branches to both front calipers and both rear wheel cylinders. Rigid pipes follow the car structure and flexible sections bridge joints where the wheels or axle move.*
+        - Front pipes and four-way junction [important:whole-car] [size: ≈130 cm]
+        - **Rear brake circuit** [important:whole-car] [size: ≈230 cm] *A flexible hose crosses from the body to the moving rear axle. The axle union splits the supply into rigid pipes to the left and right wheel cylinders, putting the flexibility exactly where relative motion occurs.*
+          - Front-to-rear rigid pipe [size: ≈210 cm]
+          - Rear flexible brake hose [size: ≈32 cm]
+          - Axle branch pipes with three-way union [size: ≈110 cm]
+      - **Front discs and calipers** [important:mechanical] [important:physics] [size: ≈31 cm] *The disc turns with the wheel between pads held by a stationary caliper. The two pistons press the pads against opposite faces so braking torque passes from the hub to the suspension and heat flows into the disc.*
+        - Front brake disc [size: 27 cm]
+        - **Opposed-piston caliper** [important:mechanical] [important:physics] [size: ≈18 cm] *The fixed caliper feeds pressure to a piston on each side of the disc so both pads clamp it. For either piston the push equals pressure times piston area, which makes the diameter of each bore worth seeing.*
+          - Opposed-bore caliper body with crossover passage [important:mechanical] [size: ≈18 cm]
+          - **Piston and seals** [important:mechanical] [size: ≈6 cm] *The pressure seal sits in a groove around the piston. It distorts slightly under braking and draws the piston back as it recovers, giving the pad clearance.*
+            - Caliper piston [size: 5.4 cm]
+            - Square-section pressure seal [size: ≈5.8 cm]
+        - **Brake pads** [important:physics] [size: ≈9 cm] *The steel backing plate takes the piston load and spreads it into the friction material. The opposite face of that material rubs on the rotating disc and converts motion to heat.*
+          - Brake pad friction material [important:physics] [size: 7.9 cm]
+          - Pad steel backing plate [size: ≈9 cm]
+      - **Rear drums and wheel cylinders** [important:mechanical] [important:physics] [important:whole-car] [size: ≈29 cm] *The rear wheel turns the drum around shoes carried on a fixed backplate. Hydraulic pressure spreads the shoes during a pedal stop, and mechanical levers apply those same shoes when parking.*
+        - Rear brake backplate with handbrake shoe lever [size: ≈28 cm]
+        - **Wheel cylinder** [important:physics] [size: ≈9 cm] *Hydraulic pressure moves the sealed pistons against the shoe ends. Show the wheel-cylinder bore beside the master and caliper bores at a common scale to connect piston area with force and travel.*
+          - Wheel cylinder body [size: ≈8 cm]
+          - Wheel cylinder piston and cup [size: ≈3 cm]
+        - **Shoes and return springs** [important:mechanical] [size: ≈25 cm] *The cylinder spreads the lined shoes against the drum, whose rotation tends to pull the leading shoe harder into contact. Springs connect the shoes and draw them back when the pressure falls.*
+          - Lined leading shoe [size: ≈23 cm]
+          - Lined trailing shoe [size: ≈23 cm]
+          - Shoe return springs [size: ≈14 cm]
+        - **Shoe clearance adjuster** [important:mechanical] [size: ≈7 cm] *Turning the adjuster advances a wedge between the tappets, moving the shoe ends outwards. This takes up lining wear while preserving a small running clearance at the drum.*
+          - Adjuster body [size: ≈6 cm]
+          - Adjuster wedge [size: ≈4 cm]
+          - Adjuster tappet [size: ≈3 cm]
+        - Brake drum [size: ≈29 cm]
+      - **Handbrake lever and cable** [important:mechanical] [important:whole-car] [size: ≈180 cm] *The cockpit lever holds cable tension with a ratchet, and the rear compensator shares the pull between the two brakes. This route can hold the parked car with the hydraulic circuit at rest.*
+        - **Pawl and ratchet** [important:mechanical] [size: ≈34 cm] *The pawl catches successive teeth as the handbrake rises. Its link to the button shows how the driver releases it.*
+          - Handbrake lever with release button and pawl rod [size: ≈34 cm]
+          - Ratchet pawl [size: ≈5 cm]
+          - Ratchet quadrant [size: ≈9 cm]
+        - Front handbrake cable and anchored casing [important:mechanical] [size: ≈170 cm]
+        - **Compensator** [important:mechanical] [size: ≈75 cm] *The long inner wire pulls one rear brake while its outer casing pushes a compensating lever on the axle. That lever pulls the opposite brake through a short transverse cable, sharing the load between the drums.*
+          - Compensator levers on their axle pivot [size: ≈12 cm]
+          - Short transverse handbrake cable [important:mechanical] [size: ≈70 cm]
+  - **Body and weather equipment** [important:finish] [important:legal] [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈390 cm] *The roadster’s welded shell carries the running gear and the people. Doors, folding hood and windscreen close the openings in that shell while still letting the driver open up the cockpit.*
+    - **Bodyshell and exterior panels** [important:finish] [important:legal] [important:mechanical] [important:structural] [important:whole-car] [size: ≈390 cm] *The floor, sills, bulkheads and longitudinal rails share the bending and twisting loads. Seeing the bare shell explains how this open car can carry its suspension without a separate chassis frame.*
+      - **Front structure** [important:legal] [important:mechanical] [important:structural] [important:whole-car] [size: ≈150 cm] *The two front rails project from the bulkhead to carry the engine mounts and the front suspension crossmember. Their connection to the centre shell shows where the weight of the nose goes.*
+        - Front chassis legs with pedestals and wheelarches [important:structural] [size: ≈120 cm]
+        - Radiator duct and lock platform [important:whole-car] [size: ≈130 cm]
+        - Front wings with mouldings, wing mirror and sidelights [important:mechanical] [size: ≈150 cm]
+        - Chrome front bumper with registration plate [important:legal] [important:mechanical] [size: ≈150 cm]
+      - **Scuttle and centre structure** [important:legal] [important:structural] [size: ≈180 cm] *The floor and bulkhead connect the two sides of the car, and the boxed sills carry loads lengthwise past the door openings. Closing these sections makes the structure of the open cockpit visible.*
+        - Scuttle and bulkhead with identification plates and washer jets [important:legal] [important:structural] [size: ≈140 cm]
+        - **Floor and transmission tunnel** [important:structural] [size: ≈150 cm] *The raised tunnel gives the transmission and propeller shaft room below the cockpit. The floorpans and centre crossmember connect the tunnel to the sills to carry loads across the car.*
+          - Pressed floorpans and crossmember [size: ≈130 cm]
+          - Transmission tunnel [size: ≈150 cm]
+        - **Sill boxes** [important:structural] [size: ≈170 cm] *The diaphragm and sill pressings close into deep beams under the door openings, where the roadster has no fixed roof to brace the shell. Keeping those openings in shape lets the doors continue to meet their strikers.*
+          - Inner sill with closing plates [size: ≈160 cm]
+          - Sill diaphragm [important:structural] [size: ≈160 cm]
+          - Castle rail [size: ≈160 cm]
+          - Outer sill pressing [size: ≈170 cm]
+      - **Rear structure** [important:finish] [important:legal] [important:structural] [important:whole-car] [size: ≈170 cm] *The rear shell ties the luggage floor, cockpit bulkhead and suspension anchorages together. The spring hangers show where the weight and driving forces from the rear axle enter the body.*
+        - Rear rails with spring hangers and wheel tubs [important:structural] [size: ≈140 cm]
+        - Boot floor and battery cradles [size: ≈135 cm]
+        - Rear deck, quarter panels and latch pillars [size: ≈150 cm]
+        - Chrome rear bumper with registration plate [important:finish] [important:legal] [size: ≈150 cm]
+      - **Radiator grille** [important:finish] [size: ≈90 cm] *The rails space vertical slats inside the bright surround so air can reach the radiator through the grille. The central badge housing gives the early nose its recognisable face.*
+        - Chrome grille surround [size: ≈90 cm]
+        - Slatted grille insert on its rails [size: ≈83 cm]
+        - Centre bar with MG medallion [important:finish] [size: ≈24 cm]
+    - **Doors, bonnet and boot** [important:finish] [important:mechanical] [important:structural] [important:whole-car] [size: ≈360 cm] *Each moving panel needs a hinge axis, a closed position and a latch on the fixed body. Fitting them shows why the edges must clear their openings while the catches meet accurately.*
+      - **Working roadster door** [important:finish] [important:mechanical] [important:structural] [size: ≈110 cm] *The shell provides mounting points for the latch, guides and window winder. Closing the finished door brings its latch into line with the striker on the sill-braced opening.*
+        - Door shell with hinges, trim and quarterlight [important:finish] [important:structural] [size: ≈110 cm]
+        - **Latches and strikers** [important:mechanical] [size: ≈24 cm] *The door-mounted latch captures the fixed striker as the door closes and lets it go when the release moves. Fitting one to each side of the gap reveals why alignment matters.*
+          - Push-button handle and linked latch [size: ≈24 cm]
+          - Striker on the body pillar [size: ≈6 cm]
+        - **Wind-up windows** [important:mechanical] [size: ≈83 cm] *The driver turns a pinion that swings a geared lifting arm under the glass. The guide channels constrain the pane to move up or down as the arm sweeps an arc.*
+          - Drop glass in its guides [size: ≈75 cm]
+          - Lower glass carrier channel [size: ≈65 cm]
+          - **Lifting arm and travel stop** [important:mechanical] [size: ≈48 cm] *The lifting arm swings through an arc, while its roller can travel sideways in the glass carrier. Viewed from inside the door, that sliding contact lets the pane rise straight up.*
+            - Lifting arm with winder gearing and handle [size: ≈48 cm]
+            - Arm-to-channel roller [important:mechanical] [size: ≈4 cm]
+      - **Bonnet and catch** [important:mechanical] [important:structural] [size: ≈150 cm] *The bonnet pivots at the rear, so its front edge needs both a driver-operated release and a second catch. Opening the bonnet exposes the two successive restraints.*
+        - Braced bonnet panel on hinges [important:structural] [size: ≈130 cm]
+        - Spring-loaded lock pin and safety catch [important:mechanical] [size: ≈15 cm]
+        - Bonnet release handle and cable [important:mechanical] [size: ≈140 cm]
+      - **Boot closure and stowage** [important:finish] [important:mechanical] [important:whole-car] [size: ≈110 cm] *The hinges carry the badged lid clear of the opening and the stay holds it there. The open boot reveals tools that fit the finished car’s sill socket and wheel spinners.*
+        - Braced and badged boot lid with lock [important:finish] [size: ≈110 cm]
+        - Boot hinges and folding stay [size: ≈40 cm]
+        - **Wheel-changing kit in the boot** [important:whole-car] [size: ≈55 cm] *The jack engages the sill socket and the copper-faced hammer suits the eared wheel spinner. Matching the tools to these two features makes the kit specific to this car.*
+          - Side-lift jack [size: ≈47 cm]
+          - Jack handle [size: ≈55 cm]
+          - Copper-faced wheel hammer in the tool bag [size: ≈40 cm]
+    - **Windscreen, hood and visibility** [important:finish] [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈190 cm] *The framed windscreen anchors the raised hood and locates the two wipers. Their swept arcs show how much of this low glass the driver can see through in rain.*
+      - **Windscreen** [important:structural] [important:whole-car] [size: ≈140 cm] *The pillars carry the framed glass from the scuttle and the upper rail receives the hood latches. The screen is also the front attachment of the roof when the hood is raised.*
+        - Windscreen glass [size: ≈120 cm]
+        - Pillars and rails with glazing rubber [important:structural] [size: ≈130 cm]
+        - Centre tension rod [size: ≈36 cm]
+      - **Folding hood** [important:finish] [important:mechanical] [size: ≈140 cm] *Pivoted side links carry bows that extend to support the fabric and fold together behind the seats. The front rail and rear attachments then tension the raised roof across the cockpit.*
+        - **Folding frame and bows** [important:mechanical] [size: ≈140 cm] *On the optional early folding hood, the side linkage spaces three bows to support the fabric and hinged over-centre links locate the header rail. Following those links as they fold shows a different movement from unlatching the rail at the windscreen.*
+          - Folding side linkages with over-centre joints [size: ≈88 cm]
+          - Front, middle and rear hood bows [size: ≈130 cm]
+        - Header rail with over-centre linkage attachments and catches [size: ≈130 cm]
+        - Tailored hood fabric with clear rear window [important:finish] [size: ≈140 cm]
+      - **Windscreen wipers** [important:mechanical] [size: ≈130 cm] *The motor drives a crank that pushes and pulls a flexible rack past both wheelboxes. Each pinion turns that shared motion into a sweep across the screen.*
+        - Wiper motor with worm and park switch [important:mechanical] [size: ≈16 cm]
+        - **Worm wheel and crank linkage** [important:mechanical] [size: ≈14 cm] *The worm turns a larger wheel with an off-centre crankpin. The connecting rod takes one push and one pull from every revolution, and the crank radius sets the stroke.*
+          - Worm wheel with eccentric crankpin [size: ≈7 cm]
+          - Connecting rod and crosshead [size: ≈8 cm]
+        - Flexible rack in its curved guide tubes [important:mechanical] [size: ≈110 cm]
+        - Wheelboxes with pinions and spindles [important:mechanical] [size: ≈10 cm]
+        - Wiper arms and blades [important:mechanical] [size: ≈38 cm]
+  - **Passenger compartment** [important:finish] [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈270 cm] *The cabin puts instruments and controls within the driver’s reach and supports the occupants within the bodyshell. The heater also sends air to the windscreen so they can see out in cold weather.*
+    - **Cabin, seating and trim** [important:finish] [important:mechanical] [important:physics] [important:structural] [important:whole-car] [size: ≈180 cm] *Seat runners and belt anchors connect the occupants to the structure. Trim covers those connections and forms the surfaces a driver sees and touches.*
+      - Crinkle-black fascia with glovebox, speaker grille and switches [important:finish] [size: ≈130 cm]
+      - Fitted cockpit trim and floor coverings [important:finish] [important:physics] [size: ≈180 cm]
+      - **Seats and runners** [important:finish] [important:mechanical] [important:structural] [size: ≈82 cm] *A diaphragm carries the cushion on a tubular frame and slides attach that frame to the floor. The load path runs through parts hidden by the finished leather.*
+        - **Base frames and suspended cushion** [important:structural] [size: ≈54 cm] *Hooks tension the rubber diaphragm across the open base frame. Placing the foam on it shows where a seated person’s weight goes before it reaches the runners.*
+          - Tubular seat base frame [size: ≈52 cm]
+          - Rubber seat diaphragm with hooks [important:structural] [size: ≈45 cm]
+          - Cushion foam [size: ≈50 cm]
+        - Piped leather cushion cover [size: ≈52 cm]
+        - Upholstered fixed-rake seat back [important:mechanical] [size: ≈58 cm]
+        - Latching floor runners [important:mechanical] [size: ≈47 cm]
+      - **Seat belts** [important:mechanical] [important:structural] [size: ≈95 cm] *The static belt passes across lap and shoulder and anchors at three body points. Closing the buckle completes the restraint’s load path around the occupant.*
+        - Static belt webbing and tongue [important:mechanical] [size: ≈91 cm]
+        - Buckle and short stalk [size: ≈25 cm]
+        - Floor, tunnel and shoulder anchor fittings [important:structural] [size: ≈90 cm]
+    - **Instruments** [important:finish] [important:mechanical] [important:physics] [important:whole-car] [size: ≈270 cm] *The instruments sample rotation, pressure, temperature or electrical current at different points on the car and turn them into readings on one fascia.*
+      - **Speedometer and mileage counters** [important:finish] [important:mechanical] [important:physics] [size: ≈120 cm] *One rotating cable supplies two different measurements. Magnetic drag indicates road speed while geared number drums accumulate distance with each turn.*
+        - **Magnetic drive and pointer** [important:physics] [size: ≈8 cm] *A rotating magnet induces currents in the nearby conductive cup and drags it against a hairspring. The pointer settles where spring torque balances magnetic drag, even though the two rotating parts never touch.*
+          - Cable-driven rotating magnet [important:physics] [size: ≈4 cm]
+          - Drag cup with spindle and pointer [important:physics] [size: ≈5 cm]
+          - Hairspring [size: ≈2.5 cm]
+        - **Mileage counter train** [important:mechanical] [size: ≈7 cm] *A worm reduces the speed of the cable drive to turn the number drums. A carry gear advances the next drum as the preceding one rolls over, accumulating distance mechanically.*
+          - Odometer drive worm [size: ≈3 cm]
+          - Bank of odometer number drums [size: ≈5 cm]
+          - Odometer carry gear [size: ≈1.5 cm]
+        - MPH dial, glass and case [important:finish] [size: ≈11 cm]
+        - Flexible speedometer drive cable [important:mechanical] [size: ≈110 cm]
+      - **Electrical tachometer** [important:physics] [important:whole-car] [size: ≈13 cm] *This early positive-earth tachometer senses pulses in the ignition feed, so its reading follows engine speed even while the car is stationary.*
+        - Inductive pickup and ignition feed loop [size: ≈4 cm]
+        - Tachometer movement with electronics and RPM dial [size: ≈11 cm]
+      - **Oil pressure and coolant temperature instrument** [important:finish] [important:physics] [important:whole-car] [size: ≈100 cm] *One dashboard case holds two pressure-sensitive movements. Oil pressure reaches one through a pipe, while heat changes the pressure of a sealed charge connected to the other.*
+        - **Oil pressure movement** [important:physics] [size: ≈4 cm] *Oil supplied from the engine tends to straighten a curved tube. The linkage magnifies the movement of its free end into a sweep of the pointer.*
+          - Curved oil pressure Bourdon tube [size: ≈3 cm]
+          - Oil pressure pointer and linkage [size: ≈2.5 cm]
+        - Oil pressure pipe with flexible engine connection [important:whole-car] [size: ≈80 cm]
+        - **Temperature bulb and movement** [important:physics] [size: ≈90 cm] *Heat changes the pressure of the sealed charge in the bulb and capillary. At dial scale, show the Bourdon tube flexing and turning the pointer. Keep the bulb, capillary and tube connected in the finished instrument.*
+          - Temperature-sensing bulb [size: ≈7 cm]
+          - Sealed capillary tube [size: ≈90 cm]
+          - Temperature Bourdon tube and pointer linkage [size: ≈3 cm]
+        - Dual gauge case and dial [important:finish] [size: ≈6 cm]
+      - **Fuel gauge and sender** [important:physics] [important:whole-car] [size: ≈270 cm] *The sender varies resistance as the tank level changes and the gauge responds to the resulting current. Joining sender and instrument makes the fuel supply visible at the dashboard.*
+        - **Float and sender resistance** [important:physics] [size: ≈24 cm] *The float arm sweeps a contact along the winding, turning a change in fuel level into a change in resistance.*
+          - Sender float and arm [size: ≈19 cm]
+          - Resistance winding with sliding contact [size: ≈4 cm]
+        - **Heated gauge movement** [important:physics] [size: ≈45 cm] *The sender current heats a winding around a bimetal strip. The strip bends and moves the pointer slowly enough to smooth changes as fuel sloshes.*
+          - Bimetal strip with pointer and dial [size: ≈5 cm]
+          - Gauge heater winding [size: ≈2.5 cm]
+    - **Cabin heating and ventilation** [important:finish] [important:mechanical] [important:physics] [important:whole-car] [size: ≈130 cm] *The heater draws heat from the engine coolant and moves warmed air to the occupants or the windscreen. The scuttle intake also admits outside air.*
+      - **Heater and coolant pipes** [important:mechanical] [important:physics] [important:whole-car] [size: ≈95 cm] *The valve and hoses branch from the engine’s cooling circuit to a small radiator inside the heater box, giving waste heat a second use.*
+        - Heater box with distribution flap [important:physics] [size: ≈42 cm]
+        - Heater matrix [size: ≈22 cm]
+        - Electric blower and impeller [important:mechanical] [size: ≈19 cm]
+        - **Heater valve and return circuit** [important:whole-car] [size: ≈85 cm] *Following the valve outlet to the matrix and the return pipe back to the pump shows how hot coolant can heat the cabin and rejoin the engine circuit.*
+          - Heater water valve [size: ≈12 cm]
+          - Valve-to-matrix hose [important:whole-car] [size: ≈25 cm]
+          - Matrix return pipe and hoses [size: ≈55 cm]
+      - **Cabin air outlets** [important:finish] [important:mechanical] [important:whole-car] [size: ≈120 cm] *Air leaving the heater box can reach the footwells or pass through twin ducts to the base of the windscreen. The two outlets show where the distribution flap sends it.*
+        - Twin demister ducts and nozzles [important:finish] [important:whole-car] [size: ≈110 cm]
+        - Footwell outlet and control linkage [size: ≈40 cm]

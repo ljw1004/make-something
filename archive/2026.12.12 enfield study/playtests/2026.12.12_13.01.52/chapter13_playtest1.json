@@ -1,0 +1,159 @@
+[
+  {
+    "step": 1,
+    "reason": "The tube should nest inside the thicker tyre.",
+    "choice": {
+      "combine": "Inner tube",
+      "with": "Ribbed front tyre"
+    },
+    "expectation": "The tube will sit inside with its valve sticking out.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tyre can wait until the rim is ready.",
+    "reaction": "A straightforward fit.",
+    "step": 2,
+    "reason": "The bent head looks like a hook for a hole on the hub.",
+    "choice": {
+      "combine": "Front spoke",
+      "with": "Front hub and drum"
+    },
+    "expectation": "Spokes will fan out with the nut ends free for the rim.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front spoke",
+          "with": "Front rim"
+        },
+        "reason": "The rim also has holes so I could start at the nut end."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Neither spoke end can go on yet. I will try filling the drum first.",
+    "reaction": "Surprised the holes were no use yet.",
+    "step": 3,
+    "reason": "The brake shoes push outward inside a drum and this one is open.",
+    "choice": {
+      "combine": "Front brake",
+      "with": "Front hub and drum"
+    },
+    "expectation": "The shoes will sit inside with the linked arms outside.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "With brake and spoke unavailable I will try aligning the two rows of holes.",
+    "reaction": "Confusing to get no hint twice.",
+    "step": 4,
+    "reason": "The hub and rim need to be concentric for the spokes to bridge them.",
+    "choice": {
+      "combine": "Front hub and drum",
+      "with": "Front rim"
+    },
+    "expectation": "An unconnected wheel layout ready for spokes.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front tyre",
+          "with": "Front rim"
+        },
+        "reason": "The tyre fits the channel but could cover the spoke holes."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "Positioning loose pieces counts as a combination. Now both ends have somewhere to go.",
+    "reaction": "The gap makes the next move clear.",
+    "step": 5,
+    "reason": "The spoke bridges the two rows of holes.",
+    "choice": {
+      "combine": "Front spoke",
+      "with": "Front hub inside rim"
+    },
+    "expectation": "A set of wires will hold the hub in the middle.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The new goal confirms the brake belongs in the hub. The wheel name suggests tyre first.",
+    "reaction": "Satisfying to close that gap.",
+    "step": 6,
+    "reason": "The bare rim is ready for the tyre and tube.",
+    "choice": {
+      "combine": "Front tyre",
+      "with": "Front wheel without tyre"
+    },
+    "expectation": "The tyre will wrap around the rim with the drum still open.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Front brake",
+          "with": "Front wheel without tyre"
+        },
+        "reason": "The new goal points directly to the brake."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The open drum leaves just the brake to fit.",
+    "reaction": "As expected.",
+    "step": 7,
+    "reason": "Only pair left and the goal confirms it.",
+    "choice": {
+      "combine": "Front brake",
+      "with": "Front wheel with open drum"
+    },
+    "expectation": "The shoes go inside and the linked arms stay visible.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The brake plate closes the hub and leaves the linkage visible.",
+    "reaction": "A neat finish, though I wanted to see the brake work.",
+    "step": 8,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Seeing the gap between the rows of holes and then bridging it made the connection from hub to rim easy to picture.",
+        "steps": [
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "Two identical dead ends left me guessing which piece had to go first.",
+        "steps": [
+          2,
+          3
+        ]
+      },
+      "surprise": {
+        "text": "I could combine the hub and rim while they were still separated by air.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "I still cannot explain why I could not hook a spoke into the hub first or fit the brake while the drum was already open.",
+        "steps": [
+          2,
+          3,
+          4,
+          7
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to follow the drive to the back wheel. Here I could see where the spokes go, but I still cannot explain how the wires pull on the rim during braking or what keeps the brake plate from turning with the drum.",
+        "steps": [
+          5,
+          7
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

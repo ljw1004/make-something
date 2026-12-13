@@ -1,0 +1,114 @@
+[
+  {
+    "step": 1,
+    "reason": "The slide has a hole for the needle named in the goal.",
+    "choice": {
+      "combine": "Tapered needle",
+      "with": "Throttle slide"
+    },
+    "expectation": "The needle should hang point down through the slide.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The point is exposed, so I think it will enter the jet.",
+    "reaction": "The fit was as expected.",
+    "step": 2,
+    "reason": "The other goal names the cup where the float belongs.",
+    "choice": {
+      "combine": "Float and valve",
+      "with": "Float chamber"
+    },
+    "expectation": "The float should swing up inside the cup as petrol rises.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The float is in place but I still cannot tell what the valve shuts off.",
+    "reaction": "I wanted to see the arm move.",
+    "step": 3,
+    "reason": "I think the tube needs to stay still below the moving slide, so I will mount it first.",
+    "choice": {
+      "combine": "Needle jet",
+      "with": "Carburettor body"
+    },
+    "expectation": "The little opening should face up into the slide bore.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Throttle slide",
+          "with": "Needle jet"
+        },
+        "reason": "The point could fit directly into the tube."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The tube is directly under the path of the slide.",
+    "reaction": "Satisfying to predict the alignment.",
+    "step": 4,
+    "reason": "The empty bore should guide the point into the tube.",
+    "choice": {
+      "combine": "Throttle slide",
+      "with": "Carburettor body"
+    },
+    "expectation": "Raising the slide should open the air passage and leave more space around the thinner part of the needle for petrol.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The lower end of the jet looks like it will dip into the cup.",
+    "reaction": "I can now picture where the petrol starts.",
+    "step": 5,
+    "reason": "The name spells out the only remaining fit.",
+    "choice": {
+      "combine": "Float chamber",
+      "with": "Carburettor without float chamber"
+    },
+    "expectation": "The chamber should sit under the jet and complete the carburettor.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The slide and taper rise together, which supports my guess about opening both paths. I still cannot explain what draws petrol up the jet.",
+    "reaction": "I was glad to see movement but wanted to see what the float did too.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Placing the jet first let me predict where the needle would go. I could see why a taper would leave a wider gap as it rose.",
+        "steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The float result just showed the two floats on an arm. I still cannot explain which opening their valve controls.",
+        "steps": [
+          2
+        ]
+      },
+      "surprise": {
+        "text": "I thought of the jet as a socket for the needle. Seeing it stick out underneath made me think of it as a route from the cup to the air passage.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "No fit felt arbitrary. I took throat to mean the air passage, but had to guess from context.",
+        "steps": [
+          5
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see how twisting the throttle lifts that slide and how petrol gets up into the passing air.",
+        "steps": [
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]

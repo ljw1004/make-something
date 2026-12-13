@@ -46,6 +46,41 @@ test('crossing a skipped chapter applies its changes; replaying an earlier state
   assert.equal(itemPresentation(story, 0, 'id:array').icon?.url, 'assets/clean.svg');
 });
 
+test('an already solved finale shows the finished item and the bridge from a skipped chapter', () => {
+  const story = parseStory(`# ![Workshop](icon.png) Workshop
+## Assembly
+background: ![Workshop](workshop.webp)
+**Goals**
+- Build -- \`bike\`
+**Items**
+- Frame
+- Wheels
+- \`bike\` Bike
+  - from chapter "Cutaway" icon: ![Running](running.webp)
+**Combinations**
+- Frame [consume] + Wheels [consume] -> \`bike\` (tutorial)
+## Inspection
+[If skipped] Ready to ride.
+**Goals**
+- Inspect -- \`bike\`
+## Cutaway
+Watch the wheels turn.
+
+[If skipped] This should never appear.
+**Goals**
+- Complete -- \`bike\`
+`);
+  const built = act(story, newGame(story), {type:'combine', a:'name:Frame', b:'name:Wheels'});
+  const ending = act(story, built, {type:'advance'});
+  assert.deepEqual(ending.visited, [0, 2]);
+  assert(ending.completed);
+  assert.equal(ending.pending[0].markdown, 'Ready to ride.\n\nWatch the wheels turn.');
+  assert.equal(ending.tokens['id:bike'].chapter, 2);
+  assert(lookaheadArtwork(story, built, true).includes('running.webp'));
+  assert(currentArtwork(story, ending).includes('running.webp'));
+  assert.deepEqual(replay(story, ending.actions), ending);
+});
+
 test('artwork planning selects current and scrollback variants and preloads changes to carried items', () => {
   const story = parseStory(changingArray), landing = checkpoint(story, 0), storm = checkpoint(story, 1);
   assert(!currentArtwork(story, landing).includes('assets/dusty.svg'));

@@ -1,0 +1,116 @@
+[
+  {
+    "step": 1,
+    "reason": "The open end looks wide enough to take the coil.",
+    "choice": {
+      "combine": "Fork spring",
+      "with": "Fork tube"
+    },
+    "expectation": "The spring should slide inside the tube.",
+    "alternatives": [
+      {
+        "choice": {
+          "combine": "Fork tube",
+          "with": "Fork slider"
+        },
+        "reason": "The two tubes might need to telescope together first."
+      }
+    ],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The spring has to wait. I will make the leg first.",
+    "reaction": "Surprised the open end was a false lead.",
+    "step": 2,
+    "reason": "The hollow lower tube could slide over the polished one.",
+    "choice": {
+      "combine": "Fork tube",
+      "with": "Fork slider"
+    },
+    "expectation": "They should form a telescopic leg.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The leg now explicitly lacks a spring.",
+    "reaction": "Satisfying to picture the nested tubes.",
+    "step": 3,
+    "reason": "The opening exposes space for the coil.",
+    "choice": {
+      "combine": "Fork spring",
+      "with": "Fork leg without spring"
+    },
+    "expectation": "The coil should compress as the tubes slide together.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "The leg is ready to mount.",
+    "reaction": "I wanted to see the spring move.",
+    "step": 4,
+    "reason": "The two sockets look like holders for matching legs.",
+    "choice": {
+      "combine": "Fork leg",
+      "with": "Fork yoke and stem"
+    },
+    "expectation": "The crosspiece should hold two legs parallel.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I can now place the steering stem between the legs.",
+    "reaction": "The two sockets paid off as a clue.",
+    "step": 5,
+    "reason": "The only remaining part is named in the result.",
+    "choice": {
+      "combine": "Front mudguard",
+      "with": "Fork without mudguard"
+    },
+    "expectation": "The guard should arch between the legs above the wheel space.",
+    "alternatives": [],
+    "lookedAgain": false
+  },
+  {
+    "effect": "I now picture both lower tubes moving together with the guard.",
+    "reaction": "Glad to see motion at last. I still wonder where the oil goes.",
+    "step": 6,
+    "report": {
+      "mostWorthwhile": {
+        "text": "Nesting the tubes and then seeing both sliders rise and fall made telescopic click for me.",
+        "steps": [
+          2,
+          5
+        ]
+      },
+      "leastWorthwhile": {
+        "text": "The coil showing through the opening only confirmed its location. I still cannot explain how oil slows the bounce after the spring pushes back.",
+        "steps": [
+          3,
+          5
+        ]
+      },
+      "surprise": {
+        "text": "I fitted one leg and got a pair. The two sockets let me predict that.",
+        "steps": [
+          4
+        ]
+      },
+      "arbitrary": {
+        "text": "I see why the tubes fit, but still have no physical reason the spring could not go into the open tube first.",
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "continue": {
+        "text": "Yes. I want to see how the wheel attaches to the moving sliders and how the stem lets the whole fork steer. I am still guessing that stay means the support for the guard.",
+        "steps": [
+          4,
+          5
+        ]
+      }
+    },
+    "lookedAgain": false
+  }
+]
