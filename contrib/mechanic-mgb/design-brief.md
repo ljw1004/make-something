@@ -183,6 +183,8 @@ Build the British car with **right-hand drive**. Take left and right from the dr
 
 Finish the roadster in **British Racing Green with tan leather seats**. Carry the same enamel from the first loose sill and door skins through the wing panels, bonnet, boot, whole-car rewards and cover. Show the same leather and darker piping on loose upholstery, installed seats and the finished cockpit. Keep the dark folding hood, chrome, rubber, red lamps and blue fitting marks distinct from the body colour.
 
+On the cover, show the roadster beside the racetrack grandstand, facing left in a low three-quarter view. Let the sky reflect across the glossy green wings and bonnet.
+
 ### Check the build against the real car
 
 After the novice trials, change the question from “Can a newcomer work out the fit?” to “Could these parts go together and work as shown on this MGB?” An owner can recognise the wrong fan, distributor or spinner at a glance. Correct even small historical discrepancies wherever the evidence settles them. Apply the same rules for one object, scale, visibility and motion throughout the corrections.

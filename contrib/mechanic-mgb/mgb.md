@@ -1,6 +1,6 @@
 # ![British Racing Green MGB with tan seats](assets/icon.png) MGB Roadster
 
-background: ![The finished MGB and its working parts](assets/cover.png)
+background: ![A glossy British racing green MGB beside the racetrack grandstand](assets/cover.png)
 
 Make a car from scratch! A 1966 MG roadster, from an individual piston through to the complete car.
 

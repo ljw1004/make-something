@@ -1,6 +1,6 @@
 # ![Gold-lined Bullet tank](icon.png) Royal Enfield Bullet
 
-background: ![Black and gold Bullet](assets/cover.png)
+background: ![The black and gold Bullet on sunlit stone](assets/cover.png)
 
 Build a Royal Enfield Bullet 350 from scratch. Follow the power from one piston to the back wheel.
 

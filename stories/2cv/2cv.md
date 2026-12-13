@@ -1,6 +1,6 @@
 # ![A grey 2CV](assets/icon.png) Citroën 2CV
 
-background: ![The finished grey 2CV at a farm gate](assets/cover.webp)
+background: ![The grey 2CV outside the factory gates](assets/cover.webp)
 
 Build a classic 1952 Citroën, a car you can completely understand inside out.
 
