@@ -1,6 +1,6 @@
 # Make Something Worthwhile
 
-[Watch the 30-second gameplay demo](assets/make-something-worthwhile-demo.mp4)
+[Watch the 29-second gameplay demo](assets/make-something-worthwhile-demo.mp4)
 
 The 29-second App Store previews are available for [iPhone (886 × 1920)](assets/make-something-worthwhile-iphone-preview.mp4) and [iPad (1200 × 1600)](assets/make-something-worthwhile-ipad-preview.mp4).
 
