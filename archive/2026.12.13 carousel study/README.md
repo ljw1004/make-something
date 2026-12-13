@@ -1,6 +1,6 @@
 # Carousel study · 13 December 2026
 
-[View the selected covers on phone and tablet](selected-covers.jpg). Each column shows one story in the installed web layout. The three production WebPs preserve the original dimensions and pixels of the PNG masters. The [UX guide](../../docs/ux.md#catalogue-and-story-identity) owns the shared layout.
+[View the selected covers on phone and tablet](selected-covers.jpg). Each column shows one story in the installed web layout. The three production WebPs use the top-centred iPhone 13 Pro view of each original PNG master, rendered at 780 × 1688 and encoded losslessly. The [UX guide](../../docs/ux.md#catalogue-and-story-identity) owns the shared layout.
 
 | Selected cover | Production artwork | Master | Built-in image generation prompts |
 |---|---|---|---|

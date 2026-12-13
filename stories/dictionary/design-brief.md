@@ -26,7 +26,7 @@ For an etymology, give the source language, the source word and its meaning. Omi
 
 ## Carousel cover
 
-The dictionary rests open to a spread of equally weighted entries. Use black type on white pages, a muted blue binding and a Midnight background (`#2F395A`). Use a 1170 × 2532 canvas (390 × 844 at 3×) so the book and its gap above the banner scale together on portrait phones and tablets. Compose the book within the artwork for the [shared carousel framing](../../docs/ux.md#catalogue-and-story-identity). The book spans almost the full width on iPhone, with the lower binding about 324 points from the top of the 390-point-wide cover. Leave the binding clear of the dots on portrait iPads.
+The dictionary rests open to a spread of equally weighted entries. Use black type on white pages, a muted blue binding and a Midnight background (`#2F395A`). Keep the book and its gap above the banner in proportion on portrait phones and tablets. Export at the [shared carousel resolution](../../docs/ux.md#catalogue-and-story-identity). The book spans almost the full width on iPhone, with the lower binding about 324 points from the top of the 390-point-wide cover. Leave the binding clear of the dots on portrait iPads.
 
 ## Chapter backgrounds
 

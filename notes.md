@@ -2685,6 +2685,8 @@ The [carousel study](<archive/2026.12.13 carousel study/README.md>) records the 
 
 The production build, eight focused carousel checks and the iOS offline resource audit passed. Chromium rendered all three web covers and WebKit rendered the two bundled covers at 390 × 844 and 1032 × 1376 with no description overflow. These were browser checks. Detailed lint returned zero errors and 23 warnings for Settlement, four for Mars and one for Ideas. The warnings concern item use, optional construction opportunities and the 20,000-state fixed-item analysis limit in Settlement and Mars. None concerns cover artwork.
 
+The three cover masters initially shipped at their original proportions. Re-exporting the phone view at 780 × 1688 kept the selected phone composition and gave Mars a tighter tablet crop. The archived PNG masters are unchanged. Dictionary was subsequently reduced from 1170 × 2532 to 780 × 1688 to match every other cover exactly. The carousel test checks both pixel dimensions and the wide-screen frame width. Phone and tablet previews showed all three descriptions clear of the footer.
+
 ## 13 December 2026 — Gameplay videos
 
 The original demo (`b9bd0b49`) and portrait previews (`c36d2b73`, `644220df`) used chapter checkpoints, staged item positions, Playwright touch gestures in Chromium, a touch ring, chapter headings and a dissolve to the app icon. FFmpeg assembled the frames. The local production scripts were in `runs/demo-cut/` and `runs/store-previews/`. The music auditions in `runs/music-auditions/` explain why their original score scripts differ from the [released soundtrack](README.md#make-something-worthwhile) in `c86e4ff2`.

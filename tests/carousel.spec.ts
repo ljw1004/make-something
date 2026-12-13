@@ -199,21 +199,25 @@ test('carousel wraps, swipes across the artwork, and launches a touch tutorial',
   } finally { await context.close(); }
 });
 
-test('carousel covers align at the top and use their own aspect ratios in a wide pane', async ({page}) => {
+test('all carousel covers are 780 × 1688 pixels and keep the same frame in a wide pane', async ({page}) => {
+  await page.setViewportSize({width:1440, height:900});
   await page.goto('/');
   const art = page.locator('.carousel-slide:visible .carousel-art');
-  for (const name of ['Citroën 2CV', 'Dictionary Game']) {
-    await page.setViewportSize({width:1032, height:1376});
-    await page.getByRole('button', {name, exact:true}).click();
-    const ratio = await art.evaluate(async (img: HTMLImageElement) => {
+  const dots = page.locator('.carousel-slide:visible .carousel-dots button');
+  const count = await dots.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    await dots.nth(i).click();
+    const {src, width, height} = await art.evaluate(async (img: HTMLImageElement) => {
       await img.decode();
-      return img.naturalWidth / img.naturalHeight;
+      return {src: img.src, width: img.naturalWidth, height: img.naturalHeight};
     });
-    await expect(art).toHaveCSS('object-position', '50% 0%');
-    await expect.poll(async () => (await art.boundingBox())?.y).toBe(0);
-    await page.setViewportSize({width:1440, height:900});
-    await expect.poll(async () => (await art.boundingBox())?.width).toBeCloseTo(900 * ratio, 0);
+    expect({width, height}, src).toEqual({width:780, height:1688});
+    await expect.poll(async () => (await art.boundingBox())?.width).toBeCloseTo(900 * 390 / 844, 0);
   }
+  await page.setViewportSize({width:1032, height:1376});
+  await expect(art).toHaveCSS('object-position', '50% 0%');
+  await expect.poll(async () => (await art.boundingBox())?.y).toBe(0);
 });
 
 test('long carousel titles fit on one line between the arrows and regain their size on wider covers', async ({page}) => {

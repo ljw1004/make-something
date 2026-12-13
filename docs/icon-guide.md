@@ -201,6 +201,8 @@ For stories with illustrated scenes, maintain a scene plan covering recurring lo
 
 ### Compose backgrounds for their intended frame
 
+For a carousel cover, use the [exact export dimensions](ux.md#catalogue-and-story-identity). Scale uniformly to fill, centre horizontally and anchor the top. Check the wider portrait crop with the title, description and footer visible.
+
 The [UX framing rule](ux.md#work-surface-and-dragging) determines cropping from the image and pane proportions. Use the usual **390:844** composition (for example, **780 × 1688** pixels) for tall scenes. Keep the setting recognizable near the top and leave usable working space below. Shorter fill-mode panes, including portrait tablets, crop the bottom. Taller and narrower panes crop the sides. Keep essential fixed targets clear of the expected cropped edges. Inspect the complete composition in landscape and nearly square panes, which reveal all of it and enlarge its objects together. Broader artwork fits in full even on phones.
 
 ### Register changing scenery
