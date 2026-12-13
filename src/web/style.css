@@ -380,7 +380,8 @@ body:has(> #catalogue-app){background:#000}
   --carousel-action-icon-size: 1.05em;
   --carousel-abstract-weight: 400;
   --carousel-dot-glow: 0 0 5px #000d;
-  --carousel-bar-top: 47cqh;
+  /* Follow the 390 × 844 cover as it scales. Leave room for the bar, description and footer on short frames. */
+  --carousel-bar-top: clamp(47cqh, 47cqw * 844 / 390, 100cqh - 280px);
   --carousel-bar-inset: clamp(7px, 2.3%, 16px);
   --carousel-settle: 240ms;
   --carousel-arrow-settle: 500ms;

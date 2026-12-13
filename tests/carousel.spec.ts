@@ -199,23 +199,27 @@ test('carousel wraps, swipes across the artwork, and launches a touch tutorial',
   } finally { await context.close(); }
 });
 
-test('theology banner sits near mid-screen and its subtitle stays readable at the shared font size', async ({page}) => {
+test('the carousel banner follows the cover scale and leaves room for the Theology description', async ({page}) => {
   await page.goto('/');
   await page.getByRole('button', {name:'Theology', exact:true}).click();
   const carousel = page.locator('.carousel-slide:not([hidden])');
   await expect(carousel.getByRole('heading')).toHaveText('Theology');
-  for (const viewport of [{width:417,height:911}, {width:320,height:568}, {width:1440,height:900}]) {
-    await page.setViewportSize(viewport);
+  for (const [width, height, expectedTop] of [
+    [390, 844, 397], [417, 911, 428], [820, 1180, 834], [1032, 1376, 1050],
+    [320, 568, 288], [1440, 900, 423],
+  ]) {
+    await page.setViewportSize({width, height});
     await expect.poll(() => carousel.evaluate(el => {
       const bar = el.querySelector('.carousel-bar')!.getBoundingClientRect();
       const abstract = el.querySelector<HTMLElement>('.carousel-description')!;
       return {
-        nearMiddle: (bar.y + bar.height / 2) / innerHeight < .56 && bar.y / innerHeight > .4,
+        top: Math.round(bar.y),
+        clearOfFooter: abstract.getBoundingClientRect().bottom <= el.querySelector('.carousel-footer')!.getBoundingClientRect().top,
         fitsOrScrolls: abstract.scrollHeight <= abstract.clientHeight || (innerHeight === 568 && getComputedStyle(abstract).overflowY === 'auto'),
         inset: bar.x > el.getBoundingClientRect().x && bar.right < el.getBoundingClientRect().right,
         matchesArtworkWidth: Math.abs(parseFloat(getComputedStyle(abstract).fontSize) - Math.max(16, Math.min(18, el.clientWidth * .039))) < .03,
       };
-    })).toEqual({nearMiddle:true,fitsOrScrolls:true,inset:true,matchesArtworkWidth:true});
+    })).toEqual({top:expectedTop,clearOfFooter:true,fitsOrScrolls:true,inset:true,matchesArtworkWidth:true});
     const subtitle = carousel.locator('.carousel-description');
     expect(await subtitle.evaluate(el => {
       el.scrollTop = el.scrollHeight;
