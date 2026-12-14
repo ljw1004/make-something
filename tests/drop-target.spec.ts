@@ -96,13 +96,17 @@ async function place(page:Page,tile:Locator,x:number,y:number) {
 for(const icons of [false,true])for(const mode of ['overlap','cursor','stacking'] as const)test(`${icons?'icon':'text'} drops choose by compatibility, cursor and stacking (${mode})`,async({page})=>{
   await openFixture(page,icons);
   const a=item(page,'A'),b=item(page,'B'),c=item(page,'C'),blocker=item(page,'Blocker');
-  await place(page,a,20,650);
+  await place(page,a,20,270);
   await place(page,b,100,400);
-  const width=(await b.boundingBox())!.width;
-  await place(page,c,100+width/4,400);
-  await place(page,blocker,65,400); // The frontmost incompatible target must not block either recipe.
-  const pointerX=mode==='overlap'?99:mode==='cursor'?105:105+width/4;
-  await pickup(page,a);await page.mouse.move(pointerX,415);
+  // Build a stable stack. Keep each pair below the slip threshold.
+  const {width,height}=(await b.boundingBox())!;
+  await place(page,c,100+.75*width,400);
+  await place(page,blocker,100+.5*width,400-.75*height);
+  // Aim just above both, inside B only, or inside both. The frontmost
+  // incompatible blocker is under the cursor in all three cases.
+  const x=100+(mode==='cursor' ? .65 : .85)*width, y=mode==='overlap'?399:408;
+  expect(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest<HTMLElement>('[data-item]')?.dataset.item,{x,y})).toBe('name:Blocker');
+  await pickup(page,a);await page.mouse.move(x,y);
   const winner=mode==='cursor'?b:c,other=mode==='cursor'?c:b;
   await expect(winner).toHaveClass(/will-create/);await expect(other).not.toHaveClass(/will-create/);
   await expect(blocker).not.toHaveClass(/will-create/);
@@ -132,7 +136,11 @@ for(const icons of [false,true])for(const region of ['point','horizontal','verti
   expect(preview.x+preview.width).toBeGreaterThan(target.x);
   expect(preview.y+preview.height).toBeGreaterThan(target.y);
   await page.mouse.up();
-  await expect(item(page,'X')).toHaveCount(0);expect(await a.boundingBox()).toEqual(preview);
+  await expect(item(page,'X')).toHaveCount(0);
+  // This misses the recipe but covers enough of the drawing to slide.
+  const settled=(await a.boundingBox())!;
+  expect(Math.hypot(settled.x-preview.x,settled.y-preview.y)).toBeGreaterThan(5);
+  expect(await b.boundingBox()).toEqual(target);
   await pick();await page.mouse.move(hit.x,hit.y);
   await expect(b).toHaveClass(/will-create/);
   await page.mouse.up();await expect(item(page,'X')).toBeVisible();
@@ -153,6 +161,33 @@ for(const circular of [false,true])test(`station overlap respects its ${circular
     await expect(oven).toHaveClass(/will-create/);await page.mouse.up();
   }
   await expect(item(page,'X')).toBeVisible();
+});
+
+for (const station of [false, true]) test(`a slide exposing a ${station ? 'hotspot' : 'piece'} waits for mouse input before highlighting it`, async ({page}) => {
+  await openFixture(page, true, station);
+  if (!station) await page.emulateMedia({reducedMotion:'no-preference'});
+  const blocker = item(page,'Blocker'), target = station ? page.locator('[data-hotspot]') : item(page,'B');
+  if (!station) await place(page, target, 280, 410);
+  const source = (await blocker.boundingBox())!, receiver = (await target.boundingBox())!;
+  // Grab near the bottom so even the smaller station slide uncovers the cursor.
+  const x = receiver.x + receiver.width / 2, y = receiver.y + receiver.height / 2 + source.height / 2 - 5;
+  await page.mouse.move(source.x + source.width / 2, source.y + source.height - 5);
+  await page.mouse.down();
+  await page.mouse.move(x, y, {steps:4});
+  await page.mouse.up();
+  await page.waitForTimeout(160); // After the slide, during the released piece's feedback.
+  expect(await target.evaluate((el,{x,y}) => el.contains(document.elementFromPoint(x,y)), {x,y})).toBe(true);
+  expect(await target.locator('.icon-name').isVisible()).toBe(false);
+  if (!station) await page.mouse.move(x + 1, y);
+  await page.waitForTimeout(300); // Expiring that feedback must not trigger hover either.
+  await expect(target).not.toHaveClass(/pressed/);
+  await expect(target.locator('.icon-name')).toBeHidden();
+  await expect(item(page,'A')).not.toHaveClass(/possible/);
+  if (station) await page.mouse.down();
+  else await page.mouse.move(x + 2, y);
+  await expect(target).toHaveClass(/pressed/);
+  await expect(item(page,'A')).toHaveClass(/possible/);
+  if (station) await page.mouse.up();
 });
 
 test('hovering another item replaces release feedback immediately and survives its former deadline',async({page})=>{

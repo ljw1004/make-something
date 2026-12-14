@@ -118,6 +118,10 @@ These are unaccepted possibilities. Apply the [worthwhile-hook requirement](../d
 | Restoration, shoreline, literature and Chinese thought | Reuse the act of combining in different physical or conceptual contexts. | [Seven-theme checkpoint](<../archive/2026.10.30 initial experiments/docs/shared-campaign-ui-20261027.md>) and archived tangible-campaign sketches. No automatic promotion to active stories. |
 | Why This Boat / alternative causality | Make a different causal structure perceptible through actions and outcomes. | [Legacy design direction](<../archive/2026.10.30 initial experiments/DESIGN_PRINCIPLES.md>). Requires a playable distinction, not philosophical labels alone. |
 
+## Feedback on failed drops
+
+Watch first-time players retry spent combinations and rearrange crowded boards. Do they notice the [slide](../docs/ux.md#work-surface-and-dragging), understand why nothing happened and use the gold outline to adjust their next attempt? Check deliberate parking with off-centre grips and over large fixed hotspots, and recovery of small pieces hidden under larger ones. Compare the [scripted results](../notes.md#14-december-2026--slide-trials) with the observed gestures.
+
 ## Contextual onboarding evaluation
 
 Evaluate the [contextual tutorials](../docs/ux.md#contextual-tutorials) with fresh players: do they drag onto the demonstrated target rather than tap or wait for autoplay, and does the contact-ring goals cue invite a deliberate tap? The [tutorial research notes](../notes.md#31-october-2026--contextual-tutorial-research) retain sources and evidence limits. Browser interaction checks cannot establish comprehension or enjoyment; native-device and human validation remain pending. A [screenshot-based Creation pilot](../notes.md#2-december-2026--creation-first-visit-pilot) records the participant instructions, observed choices and limits for future comparisons.

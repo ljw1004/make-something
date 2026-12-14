@@ -166,10 +166,10 @@ ${icons.map(([name, file]) => `- ${name}\n  - icon: ![${name}](assets/icons/${fi
   const settled = (await dragged.boundingBox())!;
   const distance = Math.hypot(settled.x - x, settled.y - y);
   expect(distance, `${name} onto ${receiverName}`).toBeGreaterThan(1);
-  expect(distance).toBeLessThanOrEqual(.8 * Math.min(a.width, a.height, b.width, b.height) + .02);
+  expect(distance).toBeLessThanOrEqual(Math.min(a.width, a.height, b.width, b.height) + .02);
   const overlapWidth = Math.min(settled.x + a.width, b.x + b.width) - Math.max(settled.x, b.x);
   const overlapHeight = Math.min(settled.y + a.height, b.y + b.height) - Math.max(settled.y, b.y);
-  expect(overlapWidth * overlapHeight / (b.width * b.height)).toBeCloseTo(.3, 2);
+  expect(overlapWidth * overlapHeight / Math.min(a.width * a.height, b.width * b.height)).toBeCloseTo(.3, 2);
   expect(await receiver.boundingBox()).toEqual(b);
 });
 
@@ -182,7 +182,7 @@ async function openChapterOne(page: Page, story: string) {
 async function expectCentredSlip(page: Page, dragged: Locator, receiver: Locator, hotspot?: Locator) {
   const a = (await dragged.boundingBox())!, b = (await receiver.boundingBox())!;
   const x = b.x + (b.width - a.width) / 2, y = b.y + (b.height - a.height) / 2;
-  const limit = .8 * Math.min(a.width, a.height, b.width, b.height);
+  const limit = Math.min(a.width, a.height, b.width, b.height);
   expect(Math.hypot(a.x - x, a.y - y)).toBeGreaterThan(limit);
   await moveTo(page, dragged, x, y);
   const settled = (await dragged.boundingBox())!;
@@ -231,6 +231,12 @@ test('Creation chapter one slips Fire and Proto-Earth over the spent Void in eit
   await next.click();
   await item(page, 'Earth').dragTo(space, {targetPosition:{x:215, y:64}});
   await next.click();
+  // Land on a bare part of the spent Void, away from the Sun and Proto-Earth.
+  const station = (await space.boundingBox())!, size = (await fire.boundingBox())!;
+  const x = station.x + 31 - size.width/2, y = station.y + 36.5 - size.height/2;
+  await moveTo(page, fire, x, y);
+  const settled = (await fire.boundingBox())!;
+  expect(Math.hypot(settled.x - x, settled.y - y)).toBeCloseTo(16, 1);
   await expectCentredSlip(page, fire, world, space);
   await moveTo(page, fire, 94, 255);
   await expectCentredSlip(page, world, fire, space);

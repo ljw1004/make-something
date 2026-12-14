@@ -17,6 +17,7 @@ export interface DropResolution<T> {
   target?: T;
   action?: Extract<Action, {type: 'combine'}>;
   usefulPlacement?: boolean;
+  retainsPlacement?: boolean;
   ambiguous: string[];
 }
 
@@ -32,7 +33,11 @@ function intersectsTarget(rectangle: Rect, target: HotspotRegion): boolean {
 /** Snapshot legal choices once per gesture; geometry remains live during scrolling. */
 export function createDropResolver(story: Story, state: State, item: string) {
   const actions = legalActions(story, state).filter(action => action.a === item);
-  const placements = new Set(placementHints(story, state).filter(hint => hint.item === item).map(hint => hint.hotspot));
+  // Lift the item for this check only. Returning an ingredient to its useful
+  // station should neither compete with new actions nor signal a failed drop.
+  const token = state.tokens[item];
+  const lifted = token?.hotspot ? {...state, tokens:{...state.tokens, [item]:{...token, hotspot:undefined}}} : state;
+  const placements = new Set(placementHints(story, lifted).filter(hint => hint.item === item).map(hint => hint.hotspot));
   return <T>(point: {x: number; y: number}, rectangle: Rect, targets: DropTarget<T>[], clip?: Rect): DropResolution<T> => {
     const centre = {x: rectangle.x + rectangle.width / 2, y: rectangle.y + rectangle.height / 2};
     const x = Math.max(Math.min(point.x, centre.x), clip?.x ?? -Infinity);
@@ -49,7 +54,9 @@ export function createDropResolver(story: Story, state: State, item: string) {
     const resolved = ranked.map<DropResolution<T>>(target => {
       if (target.item) return {target: target.value, action: actions.find(action => action.b === target.item), ambiguous: []};
       const result = hotspotDrop(story, state, item, target.hotspot!, target.chapter, actions);
-      return {target: target.value, ...result, usefulPlacement: placements.has(target.hotspot!)};
+      const useful = placements.has(target.hotspot!);
+      const alreadyThere = token?.hotspot === target.hotspot;
+      return {target: target.value, ...result, usefulPlacement: useful && !alreadyThere, retainsPlacement: useful && alreadyThere};
     });
     // Incompatible objects and unresolved stations cannot mask an unambiguous useful drop.
     return resolved.find(result => result.action || (result.usefulPlacement && !result.ambiguous.length))

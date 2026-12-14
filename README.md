@@ -188,6 +188,7 @@ The manuscripts were subsequently renamed from `story.md` to `<slug>.md`, and fo
 | Type checker | `npm run check` | Check active TypeScript source. |
 | Default tests | `npm test` | Run semantic tests and Chromium interaction checks. |
 | Browser tests | `npm run browser-test` | Run just the Chromium checks. |
+| Drop benchmarks | `npm run benchmark:drops` | Measure failed attempts and deliberate rearrangement in Chromium. See the [short run and the Mars and 2CV shape checks](docs/engineering.md#drop-benchmarks). |
 | Production build | `npm run build` | Type-check and bundle the browser game; story lint is separate. |
 | Checkpoint generator | `npm run checkpoint -- STORY CHAPTER_INDEX [OUTPUT.json]` | Prepare a chapter through a legal replay. |
 | Logical player | `npm run play -- list` | List stories; start human play with `npm run play -- --fast STORY` or `--detailed STORY`. |

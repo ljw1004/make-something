@@ -1697,6 +1697,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function movedEnough(d:PointerPress,e:PointerEvent){return Math.hypot(e.clientX-d.startX,e.clientY-d.startY)>5*elementGeometry(d.el).scale*previewScale(app);}
   let hotspotPress:(PointerPress&{key:string})|undefined;
   const feedback=new ItemFeedback(highlight,()=>clearHighlights());
+  let slipPointer: {x:number; y:number} | undefined;
+  function resumeHover() {
+    slipPointer = undefined;
+    app.classList.remove('after-slip');
+  }
   let suppressReleaseClick=false;
   const historyTap = new HistoryTap();
   function onEmptyBoard(target: Element) {
@@ -1709,6 +1714,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   // See every contact before controls, capture or the primary-pointer filter can consume it.
   document.addEventListener('pointerdown', event => {
     suppressReleaseClick = false;
+    if (slipPointer && event.pointerType === 'mouse') resumeHover();
     if (event.pointerType !== 'touch') return historyTap.cancel();
     const target = event.target;
     historyTap.down(event, boardReady() && !previewing && target instanceof Element &&
@@ -1743,8 +1749,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     // Targeting uses this same geometry; fitting happens only after the drop.
     sizeCarriedItem(d,chapter);
     const {width,height}=layoutSize(d.el);
-    const position={x:(e.clientX-rect.left)/size+bounds.x-d.grabX*width,y:(e.clientY-rect.top)/size-d.grabY*height};
-    return {chapter,scene,position,rectangle:{x:rect.left+(position.x-bounds.x)*size,y:rect.top+position.y*size,width:width*size,height:height*size}};
+    const pointer={x:(e.clientX-rect.left)/size+bounds.x,y:(e.clientY-rect.top)/size};
+    const position={x:pointer.x-d.grabX*width,y:pointer.y-d.grabY*height};
+    return {chapter,scene,position,pointer,rectangle:{x:rect.left+(position.x-bounds.x)*size,y:rect.top+position.y*size,width:width*size,height:height*size}};
   }
   function dropTargets(scene:HTMLElement,chapter:number):DropTarget<HTMLElement>[] {
       return [...scene.querySelectorAll<HTMLElement>('[data-item],[data-hotspot]')].map(el=>{
@@ -1831,6 +1838,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     updateTutorial();
   });
   document.addEventListener('pointermove',e=>{
+    if (slipPointer && e.pointerType === 'mouse' && Math.hypot(e.clientX - slipPointer.x, e.clientY - slipPointer.y) >= 2) {
+      resumeHover();
+      // The mouse may still be inside the exposed piece, with no new pointerover.
+      if (e.target instanceof Element && app.contains(e.target)) hoverTarget(e);
+    }
     historyTap.track(e);
     trackBoard(e);
     if(hotspotPress?.pointer===e.pointerId){hotspotPress.moved ||= movedEnough(hotspotPress,e);return;}
@@ -1934,7 +1946,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     // A quick release can be the first event reporting travel beyond click tolerance.
     if(!d.moved&&!movedEnough(d,e)){inputTrace?.record('drag:click',{item:d.id,travel:Math.hypot(e.clientX-d.startX,e.clientY-d.startY),threshold:5*elementGeometry(d.el).scale*previewScale(app)});restoreGestureTile(d);if(feedback.release(d.id,true)){suppressReleaseClick=true;read(d.id);}return;}
     // Resolve the final rectangle from release coordinates before resetting any drag visuals.
-    const destination=dragDestination(d,e),{target,action,ambiguous,usefulPlacement}=dropAt(d,e,destination);
+    const destination=dragDestination(d,e),{target,action,ambiguous,usefulPlacement,retainsPlacement}=dropAt(d,e,destination);
     inputTrace?.record('drop:resolved',{item:d.id,pointer:{x:e.clientX,y:e.clientY},chapter:destination.chapter,position:destination.position,rectangle:destination.rectangle,target:target?feedbackKey(target):null,action,ambiguous});
     d.el.style.removeProperty('scale');d.el.style.removeProperty('transform-origin');
     d.el.classList.remove('dragging');app.classList.remove('is-dragging');
@@ -1946,20 +1958,25 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const release = fitOnBoard(destination.position.x, destination.position.y, size.width, size.height, bounds);
       const hotspot = target?.dataset.hotspot;
       let slip;
-      if (!usefulPlacement) {
+      if (!usefulPlacement && !retainsPlacement) {
         const region = hotspot && target ? chapterHotspotRegion(destination.chapter, hotspot, target) : undefined;
         const neighbours = [...destination.scene.querySelectorAll<HTMLElement>('[data-item]')]
           .filter(el => el.dataset.item !== d.id)
           .map(el => ({rect:{...tileRect(el), ...layoutSize(el)}, mask:() => slipArtwork.mask(el)}));
         slip = slipDrop({rect:{...release, ...size}, mask:() => slipArtwork.mask(d.el)}, neighbours,
-          bounds, {x:d.startX - e.clientX, y:d.startY - e.clientY}, region);
+          bounds, {x:d.startX - e.clientX, y:d.startY - e.clientY}, region, destination.pointer);
       }
       commit({type:'move', item:d.id, chapter:destination.chapter, ...(slip ?? release), ...(hotspot ? {hotspot} : {})});
       // An authored hotspot position can take precedence when the move is committed.
       const settled = state.tokens[d.id];
-      if (slip && settled?.x === slip.x && settled.y === slip.y && !reducedMotion.matches) {
-        tile(d.id)?.animate([{translate:`${release.x - slip.x}px ${release.y - slip.y}px`}, {translate:'0 0'}],
-          {id:'drop-slip', duration:140, easing:'ease-out'});
+      if (slip && settled?.x === slip.x && settled.y === slip.y) {
+        // A slide can generate pointerout/over and CSS :hover without mouse movement.
+        if (e.pointerType === 'mouse') {
+          slipPointer = {x:e.clientX, y:e.clientY};
+          app.classList.add('after-slip');
+        }
+        if (!reducedMotion.matches) tile(d.id)?.animate([{translate:`${release.x - slip.x}px ${release.y - slip.y}px`}, {translate:'0 0'}],
+          {id:'drop-slip', duration:110, easing:'cubic-bezier(.12,.66,.32,1)'});
       }
     }
     restoreGestureTile(d);
@@ -1995,8 +2012,17 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if(e.target===app && buttons!==0 &&
       (drag?.pointer===pointerId||hotspotPress?.pointer===pointerId||boardPress?.id===pointerId))cancelGesture('lost-pointer-capture');
   });
-  app.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!drag&&!hotspotPress){const el=(e.target as Element).closest<HTMLElement>('[data-item],[data-hotspot]');if(el&&!document.querySelector('dialog'))feedback.hover(feedbackKey(el));}});
-  app.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!drag&&!hotspotPress){const next=e.relatedTarget instanceof Element?e.relatedTarget.closest<HTMLElement>('[data-item],[data-hotspot]'):null;feedback.hover(next&&app.contains(next)?feedbackKey(next):undefined);}});
+  function hoverTarget(e: PointerEvent) {
+    if (e.pointerType !== 'mouse' || slipPointer || drag || hotspotPress) return;
+    const el = (e.target as Element).closest<HTMLElement>('[data-item],[data-hotspot]');
+    if (el && !document.querySelector('dialog')) feedback.hover(feedbackKey(el));
+  }
+  app.addEventListener('pointerover', hoverTarget);
+  app.addEventListener('pointerout', e => {
+    if (e.pointerType !== 'mouse' || slipPointer || drag || hotspotPress) return;
+    const next = e.relatedTarget instanceof Element ? e.relatedTarget.closest<HTMLElement>('[data-item],[data-hotspot]') : null;
+    feedback.hover(next && app.contains(next) ? feedbackKey(next) : undefined);
+  });
   // Also reject queued/synthetic activation, rather than relying only on inert.
   app.addEventListener('click', e => {
     if (suppressReleaseClick && e.detail > 0) {

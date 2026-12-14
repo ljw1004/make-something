@@ -102,6 +102,13 @@ background: ![room](room.svg)
   const choose=createDropResolver(contextual,newGame(contextual),'name:A');
   const result=choose({x:90,y:110},box(80,100,100),[station('Bench',80,100),item('C',120,100,5)]);
   assert.equal(result.target,'Bench');assert.equal(result.usefulPlacement,true);assert.equal(result.action,undefined);
+  const prepared=act(contextual,newGame(contextual),{type:'move',item:'name:A',chapter:0,x:80,y:100,hotspot:'name:Bench'});
+  const reposition=createDropResolver(contextual,prepared,'name:A');
+  const same=reposition({x:90,y:110},box(80,100,100),[station('Bench',80,100)]);
+  assert.ok(same.retainsPlacement);
+  assert.ok(!same.usefulPlacement);
+  const combine=reposition({x:90,y:110},box(80,100,100),[station('Bench',80,100),item('C',120,100,5)]);
+  assert.equal(combine.action?.b,'name:C');
 });
 test('an ambiguous station requires a geometrically targeted occupant and uses its receiving surface',()=>{
   const contextual=parseStory(`# Context
