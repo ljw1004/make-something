@@ -28,7 +28,7 @@ import { ItemFeedback } from './item-feedback.ts';
 import { restoreItemOrder } from './item-order.ts';
 import {browserItemText} from '../story/text-only.ts';
 import {browserReadings, dismissTextOnlyWonders, hasEncyclopediaExtension} from './item-readings.ts';
-import { readingBody, goalPresentation, type GoalPresentation } from './presentation.ts';
+import { readingAction, readingBody, readingClose, goalPresentation, type GoalPresentation } from './presentation.ts';
 import { captureChapter, isNoopMove, noteChapterAction, displayedGoals, type ChapterSession } from './chapter-session.ts';
 import { DraftStore, fingerprint, loadStoryDocument, resolveStoryURL, resolveStoryAsset, storyQuery } from './story-document.ts';
 import { AuthoringSession } from './authoring.ts';
@@ -893,12 +893,12 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function captureCarouselResume(): CarouselResume | undefined {
     const kind = dialogContext?.kind;
     const scrollTop = readingScrollContainer()?.scrollTop ?? 0;
-    if (kind === 'pending' && state.pending[0]) return {kind, key:state.pending[0].key, scrollTop};
+    if ((kind === 'pending' || pendingEndingOpen()) && state.pending[0]) return {kind:'pending', key:state.pending[0].key, scrollTop};
     if (kind === 'entry') return {kind, scrollTop};
     if (dialogContext?.kind === 'chapter') return {kind:'chapter', chapter:dialogContext.chapter, scrollTop};
     if (!kind) return state.pending[0] ? {kind:'pending', key:state.pending[0].key, scrollTop:0} : {kind:'board'};
   }
-  function goHome(cause: 'swipe' | 'home' | 'ending-home', offset = 0) {
+  function goHome(cause: 'swipe' | 'home', offset = 0) {
     if (leaving) return;
     selectStory(catalogueURL, carouselStoryPath(catalogueURL, documentURL));
     if (!starting && !loadFailed) {
@@ -909,11 +909,13 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         while (state.pending[0]?.kind==='wonder' && !browserItemText(state.pending[0].markdown)) dismissNotice();
         closeDialog();
       }
-      if (cause === 'ending-home' && dialogContext?.kind === 'pending') dismissNotice();
-      carouselResume = cause === 'ending-home' ? {kind:'board'} : captureCarouselResume();
+      if (cause === 'home' && pendingEndingOpen()) {
+        dismissNotice();
+        carouselResume = {kind:'board'};
+      } else carouselResume = captureCarouselResume();
       if (cause === 'swipe' && dialogContext) dialogLayer.inert = true;
       else closeDialog();
-        save();
+      save();
     }
     leaving = true;
     if (options) options.home();
@@ -975,16 +977,30 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       for (const control of footer.children) chapterFooterResize.observe(control);
     }
     if (focused?.closest('.story-editor')) focused.focus({ preventScroll: true });
-    else if (committed && (changing || !focused?.isConnected)) dialog.querySelector<HTMLElement>(kind === 'wonder' ? 'button[data-command="dismiss"]' : context.kind === 'chapter' ? '.chapter-close' : 'button, a[href]')?.focus({ preventScroll: true });
+    else if (committed && (changing || !focused?.isConnected)) dialog.querySelector<HTMLElement>(kind === 'wonder' ? 'button[data-command="dismiss"]' : context.kind === 'chapter' ? '.reading-close' : 'button, a[href]')?.focus({ preventScroll: true });
     return dialog;
   }
-  const encyclopediaLabel = `<span class="chapter-book-icon popup-action-icon" aria-hidden="true">${openBook}</span><span class="chapter-book-label popup-action-label">Encyclopedia</span>`;
-  const popupHomeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 9v12h5v-7h4v7h5V9"/></svg>';
-  const popupRestartIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>';
-  function popupHome(placement: 'ending' | 'chapter') {
+  function popupIcon(paths: string) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  }
+  const popupRestartIcon = popupIcon('<path d="M3.5 10a8.6 8.6 0 1 1 1.7 7.4"/><path d="M3 4.4v6.1h6.1"/>');
+  const popupHomeIcon = popupIcon('<path d="m2 11 10-8.5L22 11m-17-1v10h5v-6h4v6h5V10"/><path d="M16 5V3.3h2.8v4"/>');
+  const popupBookIcon = popupIcon('<path d="M2 4q5-2 10 1.5Q17 2 22 4v15q-5-2-10 1-5-3-10-1zM12 5.5V20M5 8q2-.2 4 1m6 0q2-1.2 4-1M5 12q2-.3 4 1m6 0q2-1.3 4-1"/>');
+  const encyclopediaLabel = `<span class="chapter-book-icon popup-action-icon" aria-hidden="true">${popupBookIcon}</span><span class="chapter-book-label popup-action-label">Encyclopedia</span>`;
+  function popupHome() {
     return entryContext?.fromCarousel
-      ? `<a class="popup-home" href="${escape(catalogueURL.href)}"${placement === 'ending' ? ' data-command="ending-home"' : ''}>${placement === 'chapter' ? popupHomeIcon : ''}<span class="popup-action-label">Home</span>${placement === 'ending' ? popupHomeIcon : ''}</a>`
+      ? `<a class="popup-home" href="${escape(catalogueURL.href)}">${popupHomeIcon}<span class="popup-action-label">Home</span></a>`
       : '';
+  }
+  // The first ending is a queued chapter notice. Reopening Goals has no notice to consume.
+  function pendingEndingOpen() {
+    return dialogContext?.kind === 'chapter' && dialogContext.chapter === state.chapter &&
+      state.completed && state.pending[0]?.kind === 'chapter';
+  }
+  function acknowledgeEnding() {
+    if (!pendingEndingOpen()) return;
+    dismissNotice();
+    if (chapterSlide) chapterSlide.state = state;
   }
   function wonderOpen() { return dialogContext?.kind === 'pending' && state.pending[0]?.kind === 'wonder'; }
   function pendingContent() {
@@ -993,19 +1009,19 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (notice.kind === 'chapter') return chapterEntryContent(notice.markdown, 'dismiss');
     const bookLink = notice.item && hasEncyclopediaExtension(story, state, notice.item, notice.key)
       ? `<a class="wonder-book-link chapter-book-icon" href="#encyclopedia-detail" data-command="wonder-entry" aria-label="Encyclopedia">${openBook}</a>` : '';
-    return `${readingBody(browserItemText(notice.markdown), asset)}<div class="dialog-actions wonder-actions"><button data-command="dismiss">Continue</button></div>${bookLink}`;
+    return `${readingBody(browserItemText(notice.markdown), asset)}<div class="dialog-actions wonder-actions">${readingAction('Continue', 'dismiss')}</div>${bookLink}`;
   }
   function chapterIntroduction(chapter = state.chapter) {
     const visit = chapter === state.chapter ? chapterSession : chapterVisit(chapter);
     return chapterText(story, visit.entry, chapter, visit.combinations > 0);
   }
   function chapterEntryContent(text: string, command: 'dismiss' | 'close') {
-    const ending = state.completed;
     const body = text.trim() ? readingBody(text, asset) : `<h1>${escape(story.chapters[state.chapter].name)}</h1>`;
-    return `${body}<div class="dialog-actions${ending ? ' ending-actions' : ''}"><button data-command="${command}">${ending ? 'End' : 'Begin'}</button>${ending ? popupHome('ending') : ''}</div>`;
+    return `${body}<div class="dialog-actions">${readingAction('Begin', command)}</div>`;
   }
   function showChapterEntry(duringEntrance = false) {
     if (state.pending[0]?.kind === 'chapter') { showPending(duringEntrance); return; }
+    if (state.completed) { showChapterReading(state.chapter); return; }
     // Re-reading an introduction is presentation only. Do not dismiss an
     // already queued discovery or add a synthetic action to the save history.
     modal(chapterEntryContent(chapterIntroduction(), 'close'), 'intertitle', { kind: 'entry' });
@@ -1017,12 +1033,15 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function openPendingReading() {
     const notice = state.pending[0];
+    if (notice.kind === 'chapter' && state.completed) { showChapterReading(state.chapter); return; }
     if (notice.kind === 'wonder') goalPulses.wonder(notice.key);
     modal(pendingContent(), notice.kind === 'wonder' ? 'wonder' : 'intertitle', { kind: 'pending' });
     if (notice.kind === 'wonder') encyclopediaHistory.wonder = notice.item;
   }
   function chapterContent(chapter: number) {
-    const text = chapterIntroduction(chapter);
+    // On arrival the new chapter session is recorded after its first render.
+    const notice = state.pending[0];
+    const text = chapter === state.chapter && notice?.kind === 'chapter' ? notice.markdown : chapterIntroduction(chapter);
     const encyclopedia = encyclopediaEntries(story, state).length
       ? `<button class="chapter-encyclopedia" data-command="encyclopedia">${encyclopediaLabel}</button>`
       : '';
@@ -1032,8 +1051,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         <button data-command="reset-chapter" ${previewing && chapter!==state.chapter ? 'disabled' : ''}>${chapter === state.chapter ? 'Restart chapter' : 'Restart from this chapter...'}</button>
         <button data-command="confirm-reset-story">Restart story...</button>
       </div></div>`;
-    const header = `<header class="chapter-popup-header"><button class="chapter-close" data-command="close" aria-label="Close" title="Close"><span aria-hidden="true">×</span></button></header>`;
-    return `${header}${readingBody(text, asset)}<div class="chapter-actions">${restart}${popupHome('chapter')}${encyclopedia}</div>`;
+    return `${readingClose}${readingBody(text, asset)}<div class="chapter-actions">${restart}${popupHome()}${encyclopedia}</div>`;
   }
   function closeRestartOptions(restoreFocus = false) {
     const trigger = dialogLayer.querySelector<HTMLButtonElement>('.recovery-action[aria-expanded="true"]');
@@ -1067,11 +1085,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     footer.classList.remove('icons-only');
     const controls = [...footer.children];
     const gap = parseFloat(getComputedStyle(footer).columnGap) || 0;
-    const widths = controls.map(node => measuredRect(node).width);
-    // With all three controls, Home is centered on the whole row.
-    const natural = widths.length === 3
-      ? Math.max(widths[0], widths[2]) * 2 + widths[1] + gap * 2
-      : widths.reduce((sum, width) => sum + width, 0) + gap * Math.max(0, widths.length - 1);
+    const natural = controls.reduce((sum, node) => sum + measuredRect(node).width, 0) + gap * (controls.length - 1);
     footer.classList.toggle('icons-only', natural > measuredRect(footer).width + .01);
   }
   const chapterFooterResize = new ResizeObserver(entries => {
@@ -1185,6 +1199,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (dialogContext?.kind === 'encyclopedia') openEncyclopedia(dialogContext.item, false);
   }
   function dismissReading() {
+    acknowledgeEnding();
     closeDialog(); showPending(); save();
   }
   function read(id: string) {
@@ -1462,7 +1477,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function renderLanding() {
     const bg = story.cover ?? background(story, 0);
     frameControls(imageGeometry(bg));
-    reconcile(surface, `<div class="viewport story-landing">${worldHTML([{chapter: 0, image: bg, content: '', label: `${story.title} opening scene`}])}</div><button class="story-start" data-command="start-story">Start</button>`);
+    reconcile(surface, `<div class="viewport story-landing">${worldHTML([{chapter: 0, image: bg, content: '', label: `${story.title} opening scene`}])}</div>${readingAction('Start', 'start-story')}`);
     setScroll(0); updateEditingIndicators();
   }
   function beginStory() {
@@ -2003,7 +2018,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (home) {
       if (!plainNavigation(e, home)) return;
       e.preventDefault();
-      goHome(home.dataset.command === 'ending-home' ? 'ending-home' : 'home');
+      goHome('home');
       return;
     }
     const target=element.closest<HTMLElement>('[data-command]');if(!target)return;
@@ -2043,7 +2058,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       if (!previewing) tutorialProgress?.openedGoals();
       goalPulses.resetCounter(); showChapterReading(chapter); save();
     }
-    else if(command==='encyclopedia')openEncyclopedia();
+    else if(command==='encyclopedia') { acknowledgeEnding(); openEncyclopedia(); }
     else if(command==='encyclopedia-read') {
       const item = target.dataset.reading!;
       openEncyclopedia(item, true);

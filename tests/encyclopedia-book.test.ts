@@ -41,7 +41,7 @@ test('book markup keeps index and detail together with page-local accessible Clo
   const detail = selected.slice(selected.indexOf('<section class="encyclopedia-detail"'));
   assert.match(detail, /data-command="close"/);
   assert.equal((selected.match(/aria-label="Close"/g) ?? []).length, 2);
-  assert.equal((selected.match(/<span aria-hidden="true">×<\/span>/g) ?? []).length, 2);
+  assert.equal((selected.match(/class="reading-close"/g) ?? []).length, 2);
   assert.match(detail, /Index<\/button>/);
   assert.doesNotMatch(detail, /> Back<\/button>/);
   assert.match(detail, /data-command="encyclopedia-back"/);

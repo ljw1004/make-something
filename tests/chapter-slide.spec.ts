@@ -149,7 +149,7 @@ test('Home from the immediate ending reading settles the board before navigation
     (arrow as HTMLElement).click();
     const surface = document.querySelector('.game-surface')!;
     const moving = surface.classList.contains('chapter-sliding');
-    document.querySelector<HTMLElement>('[data-command="ending-home"]')!.click();
+    document.querySelector<HTMLElement>('dialog.chapter-popup .popup-home')!.click();
     const saved = JSON.parse(Object.entries(localStorage).find(([key]) => key.startsWith('combination-progress-v2:'))![1]);
     return {moving, settled:!surface.classList.contains('chapter-sliding'), resume:saved.view.carouselResume.kind, atDestination:saved.view.chapterView === 1};
   });

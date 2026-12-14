@@ -127,7 +127,7 @@ test('Mac shortcuts restore the chosen chocolate cake and the dismissed Cookbook
   }
   await expect(fitted).toHaveCount(1);
   await button(page,'Continue story').click();
-  await button(page,'End').click();
+  await button(page,'Close').click();
   await page.keyboard.press('Meta+z');
   await expect(cake).toBeInViewport();
   await expect(fitted).toHaveCount(0);

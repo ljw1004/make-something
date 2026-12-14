@@ -1,5 +1,13 @@
 import { markdown } from './markdown.ts';
 
+export function readingAction(label: 'Start' | 'Begin' | 'Continue', command: 'start-story' | 'dismiss' | 'close') {
+  return `<button class="reading-action${command === 'start-story' ? ' story-start' : ''}" data-command="${command}" aria-label="${label}"><span>${label}</span></button>`;
+}
+
+export const readingClose = `<button class="reading-close" data-command="close" aria-label="Close" title="Close">
+  <svg aria-hidden="true" viewBox="-8 -8 16 16" stroke="currentColor" stroke-linecap="round" fill="none"><path d="M-4.5 -4.5L4.5 4.5M-4.5 4.5L4.5 -4.5"/></svg>
+</button>`;
+
 /** Item readings are authored paragraphs, not paragraphs plus an invented caption. */
 export function readingBody(text:string,asset:(path:string)=>string = p=>p):string {
   return `<div class="reading-text">${markdown(text,asset)}</div>`;

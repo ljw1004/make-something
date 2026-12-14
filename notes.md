@@ -2696,3 +2696,15 @@ The recut uses the current saved history format and a separate capture for each 
 The local recut scripts in `runs/recut/` use Vite on port 5274. Run `node runs/recut/prepare.mjs` once, then `DEMO_DEVICE=demo node runs/recut/film.mjs bread brick mars sun glacier gear title` and `python3 runs/recut/export.py demo`. Repeat the last two commands with `iphone` and `ipad`. These local scripts are outside Git. All three exports reuse the 29-second AAC track from the iPhone preview in `assets/` and retain the credits from their respective MP4s. The demo uses H.264 High 4.0 and the previews use 11 Mbps CBR. The [README](README.md#make-something-worthwhile) links all three files.
 
 All three files decoded through the last frame. Checked the direct cut from the glacier to the two gearbox combinations, the turning gears and the title dissolve. These are Chromium captures. No store upload or publication.
+
+## 13 December 2026 — Goals popup
+
+The [popup study](<archive/2026.12.13 goals popup study/README.md>) concluded with T. The [chapter flow](docs/ux.md#minimal-chapter-flow) records the adopted design. The original Cookbook screenshot was supplied inline. The study includes a reconstruction of that original.
+
+The production build, three book markup tests and 23 targeted Chromium and WebKit checks passed. The browser checks covered footer fit, restart choices, reading scroll and dismissal, keyboard focus, wonder controls and book navigation. Checked Settlement at phone and tablet widths and a three-action fixture in Chromium. No physical device check.
+
+## 13 December 2026 — Reading buttons and ending
+
+[Reading button study](<archive/2026.12.13 goals popup study/README.md#reading-buttons-and-ending--13-december-2026>). The production build and nine focused Chromium checks passed for the final popup, chapter transition, Home, restart, Encyclopedia, dismissal, reload and undo/redo. At 390 × 844 with 2× rendering, the Settlement fixture’s automatic ending matched the approved preview and the reopened Goals dialog exactly. The fixture used the authored closing text and art. No physical device check.
+
+The [tinted buttons](<archive/2026.12.13 goals popup study/reading-buttons/tinted-buttons.jpg>) use the shared paper image directly because WebKit skipped the backdrop saturation in the preview. Checked Creation and a Settlement wonder fixture in Chromium and WebKit at 390 × 844. Both rendered the paper tint, 2.205px letter spacing and 44px targets. The production build and both targeted browser tests passed.

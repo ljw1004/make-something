@@ -164,7 +164,7 @@ test('live title edits replace installation metadata without waiting for older i
 test('Goals keeps Restart, Home and Encyclopedia in one adaptive row', async ({page}) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.setViewportSize({width:320,height:600});
+  await page.setViewportSize({width:390,height:844});
   const library = manuscript.replace('- Frame\n- Tool\n', '- Frame\n\n  Frame explanation.\n\n- Tool\n\n  Tool explanation.\n\n- Guide\n\n  Guide explanation.\n\n');
   await page.route('**/stories/cookbook/cookbook.md', route => route.fulfill({contentType:'text/markdown',body:library}));
   await page.goto('/');
@@ -178,7 +178,10 @@ test('Goals keeps Restart, Home and Encyclopedia in one adaptive row', async ({p
   const book = footer.getByRole('button',{name:'Encyclopedia',exact:true});
   for (const control of [restart, home, book]) await expect(control).toBeVisible();
   const [row, left, center, right] = (await Promise.all([footer,restart,home,book].map(el=>el.boundingBox()))).map(box=>box!);
-  expect(center.x + center.width / 2).toBeCloseTo(row.x + row.width / 2, 0);
+  await expect(footer).not.toHaveClass(/icons-only/);
+  expect(row.height).toBe(44);
+  expect((left.x + right.x + right.width) / 2).toBeCloseTo(row.x + row.width / 2, 0);
+  expect(center.x - left.x - left.width).toBeCloseTo(right.x - center.x - center.width, 0);
   expect(left.x + left.width).toBeLessThan(center.x);
   expect(center.x + center.width).toBeLessThan(right.x);
   const narrow = await page.addStyleTag({content:'.chapter-actions{max-width:170px;width:100%;align-self:center}'});

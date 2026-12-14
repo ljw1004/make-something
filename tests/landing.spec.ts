@@ -53,6 +53,10 @@ test('fresh story shows background and centered Start without saving; reload bef
   await expect(page.locator('.scene-art')).toHaveAttribute('src', /\/landing-fixture\/assets\/bg\.svg$/);
   const start = (await page.getByRole('button', { name: 'Start', exact: true }).boundingBox())!;
   const app = (await page.locator('#app').boundingBox())!;
+  expect(start.height).toBeGreaterThanOrEqual(44);
+  const face = page.locator('.story-start span');
+  await expect(face).toHaveCSS('text-transform', 'uppercase');
+  await expect(face).not.toHaveCSS('box-shadow', 'none');
   expect(start.x + start.width / 2).toBeCloseTo(app.x + app.width / 2, 0);
   expect(start.y + start.height / 2).toBeCloseTo(app.y + app.height / 2, 0);
   expect(await progressKeys(page)).toEqual([]);
@@ -60,7 +64,14 @@ test('fresh story shows background and centered Start without saving; reload bef
   await expectLanding(page);
   expect(await progressKeys(page)).toEqual([]);
   await page.getByRole('button', { name: 'Start', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Begin', exact: true })).toBeVisible();
+  const begin = page.getByRole('button', { name: 'Begin', exact: true });
+  await expect(begin).toBeVisible();
+  const paperFilter = await begin.locator('span').evaluate(el => getComputedStyle(el, '::before').filter);
+  expect(paperFilter).toBe('saturate(1.65) brightness(0.9)');
+  await expect(begin.locator('span')).toHaveCSS('letter-spacing', '2.205px');
+  await expect(begin.locator('span')).toHaveCSS('height', '40px');
+  expect((await begin.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('dialog')).toHaveCSS('padding', '33px 44px 12px');
   await expect(page.locator('[data-item="name:Frame"]')).toHaveCount(1);
   expect((await progressKeys(page)).length).toBe(1);
   await page.reload();

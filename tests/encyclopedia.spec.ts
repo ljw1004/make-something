@@ -129,9 +129,15 @@ test('the divider controls the link for each queued wonder, even with identical 
   const footer = page.locator('.wonder-actions');
   const dismiss = footer.getByRole('button', {name:'Continue', exact:true});
   await expect(dismiss).toBeFocused();
-  await expect(page.locator('dialog.wonder')).toHaveCSS('padding', '28px');
+  await expect(page.locator('dialog.wonder')).toHaveCSS('padding', '33px 44px 12px');
+  await expect(footer).toHaveCSS('margin-top', '14px');
+  const paperFilter = await dismiss.locator('span').evaluate(el => getComputedStyle(el, '::before').filter);
+  expect(paperFilter).toBe('saturate(1.65) brightness(0.9)');
+  await expect(dismiss.locator('span')).toHaveCSS('height', '40px');
+  await expect(dismiss.locator('span')).toHaveCSS('text-transform', 'uppercase');
   await expect(page.locator('dialog.wonder button')).toHaveCount(1);
   const row = (await footer.boundingBox())!, button = (await dismiss.boundingBox())!, target = (await more.boundingBox())!;
+  expect(button.height).toBeGreaterThanOrEqual(44);
   expect(button.x + button.width / 2).toBeCloseTo(row.x + row.width / 2, 0);
   const paper = (await page.locator('dialog.wonder').boundingBox())!;
   expect(target.width).toBe(44);
@@ -140,6 +146,8 @@ test('the divider controls the link for each queued wonder, even with identical 
   expect(Math.abs(target.y + target.height / 2 - paper.y)).toBeLessThanOrEqual(1);
   const icon = more.locator('.open-book');
   await expect(icon).toBeVisible();
+  await expect(icon).toHaveCSS('width', '26px');
+  await expect(icon).toHaveCSS('height', '23px');
   // The outer corner sits on the backdrop, beyond the visible book glyph.
   await more.click({position:{x:2,y:2}});
   await expect(page.locator('.encyclopedia-reading')).toContainText('A shared reading.');
@@ -180,18 +188,22 @@ test('Goals and wonders dismiss on backdrop taps and the chapter introduction st
   const goals = page.getByRole('button', { name: 'Read this chapter' });
   await goals.click();
   const dialog = page.locator('dialog'), close = page.getByRole('button', { name: 'Close', exact: true });
-  await expect(close).toHaveText('×');
+  await expect(close.locator('svg')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Encyclopedia', exact: true })).toBeVisible();
   const popup = (await dialog.boundingBox())!, x = (await close.boundingBox())!;
-  expect(x.x).toBeGreaterThan(popup.x + popup.width / 2);
+  expect([x.width, x.height]).toEqual([44, 44]);
+  expect(x.x + x.width).toBeCloseTo(popup.x + popup.width - 1, 0);
   expect(x.y - popup.y).toBeLessThan(12);
-  const recovery = (await page.getByRole('button', { name: 'Restart', exact: true }).boundingBox())!;
   const footer = (await page.locator('.chapter-actions').boundingBox())!;
-  expect(recovery.x).toBeCloseTo(footer.x, 0);
+  expect(footer.height).toBe(44);
+  expect(footer.y + footer.height).toBeCloseTo(popup.y + popup.height - 1, 0);
   await page.locator('.chapter-popup .reading-text').click();
   await expect(dialog).toBeVisible();
   // A text-selection gesture ending outside must not become a backdrop dismissal.
   const prose = (await page.locator('.chapter-popup .reading-text').boundingBox())!;
+  expect(prose.x + prose.width).toBeLessThanOrEqual(x.x);
+  expect(prose.x + prose.width / 2).toBeCloseTo(popup.x + popup.width / 2, 0);
+  expect(prose.y - popup.y - 1).toBeCloseTo(footer.y - prose.y - prose.height, 0);
   await page.mouse.move(prose.x + 10, prose.y + 10); await page.mouse.down();
   await page.mouse.move(4, 4); await page.mouse.up();
   await expect(dialog).toBeVisible();
@@ -210,9 +222,7 @@ test('Goals and wonders dismiss on backdrop taps and the chapter introduction st
   await expect(dialog).toHaveCount(0);
   await goals.click();
   await expect(page.getByRole('button', { name: 'Restart' })).toBeVisible();
-  const restart = (await page.getByRole('button', { name: 'Restart' }).boundingBox())!;
-  const row = (await page.locator('.chapter-actions').boundingBox())!;
-  expect(restart.x).toBeCloseTo(row.x, 0);
+  await expect(page.getByRole('button', {name:'Encyclopedia', exact:true})).toBeVisible();
 });
 
 test('the compact chapter row opens the book through either its icon or label and keeps long prose scrollable', async ({ page }) => {
@@ -231,14 +241,14 @@ test('the compact chapter row opens the book through either its icon or label an
   await expect(book).toBeInViewport();
   const bookBox = (await book.boundingBox())!, row = (await page.locator('.chapter-actions').boundingBox())!;
   const restart = (await page.getByRole('button', { name: 'Restart', exact: true }).boundingBox())!;
-  expect(restart.x).toBeCloseTo(row.x, 0);
-  expect(bookBox.x + bookBox.width).toBeCloseTo(row.x + row.width, 0);
+  expect(restart.x).toBeGreaterThan(row.x);
+  expect((restart.x + bookBox.x + bookBox.width) / 2).toBeCloseTo(row.x + row.width / 2, 0);
   expect(bookBox.y + bookBox.height / 2).toBeCloseTo(restart.y + restart.height / 2, 0);
   const prose = (await body.boundingBox())!;
   expect(bookBox.y).toBeGreaterThanOrEqual(prose.y + prose.height);
-  expect(await label.evaluate(el => getComputedStyle(el).textDecorationLine)).toBe('underline');
+  await expect(label).toHaveCSS('text-decoration-line', 'none');
   await label.hover();
-  expect(await label.evaluate(el => getComputedStyle(el).textDecorationLine)).toBe('underline');
+  await expect(label).toHaveCSS('text-decoration-line', 'none');
   expect(await book.evaluate(el => getComputedStyle(el).borderWidth)).toBe('0px');
   const restartControl = page.getByRole('button', {name:'Restart', exact:true});
   await expect(restartControl.locator('.popup-action-icon')).toBeVisible();
@@ -419,8 +429,8 @@ test('the active page is centered with a facing edge; wide proportions expose bo
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openFixture(page, manuscript.replace('- Tool\n', '- Extra\n\n  Extra description.\n\n- Tool\n'));
   await page.getByRole('button', { name: 'Read this chapter' }).click();
-  const glyph = page.getByRole('button', { name: 'Encyclopedia', exact: true }).locator('.open-book');
-  expect(await glyph.evaluate(el => [getComputedStyle(el).width, getComputedStyle(el).height])).toEqual(['20px', '18px']);
+  const glyph = page.getByRole('button', { name: 'Encyclopedia', exact: true }).locator('svg');
+  expect(await glyph.evaluate(el => [getComputedStyle(el).width, getComputedStyle(el).height])).toEqual(['19px', '19px']);
   await page.getByRole('button', { name: 'Encyclopedia', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Encyclopedia', exact: true });
   const index = page.locator('.encyclopedia-index'), detail = page.locator('.encyclopedia-detail');
@@ -487,7 +497,7 @@ test('the active page is centered with a facing edge; wide proportions expose bo
   })).toBe(true);
   await expect.poll(() => page.evaluate(() => !!document.elementFromPoint(innerWidth - 1, innerHeight / 2)?.closest('.encyclopedia-track'))).toBe(true);
   await page.getByRole('link', { name: 'Grain', exact: true }).click();
-  await expect(index.locator('.encyclopedia-close')).toBeHidden();
+  await expect(index.locator('.reading-close')).toBeHidden();
   expect((await index.boundingBox())!.x).toBeLessThan(0);
   expect(await page.evaluate(() => !!document.elementFromPoint(1, innerHeight / 2)?.closest('.encyclopedia-track'))).toBe(true);
   await page.setViewportSize({ width: 2200, height: 1800 });

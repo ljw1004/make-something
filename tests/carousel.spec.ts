@@ -46,7 +46,8 @@ test('the automatic chapter popup previews live edits on reentry from the carous
 test('Start skips the cover, final Home preserves progress, and Restart keeps shared tutorial flags', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.route('**/stories/cookbook/cookbook.md', route => route.fulfill({contentType:'text/markdown', body:story}));
-  await page.route('**/stories/mars/mars.md', route => route.fulfill({contentType:'text/markdown', body:story}));
+  const withBook = story.replace('- Frame\n', '- Frame\n\n  A frame reading.\n\n');
+  await page.route('**/stories/mars/mars.md', route => route.fulfill({contentType:'text/markdown', body:withBook}));
   const active = page.locator('.carousel-slide:visible');
   const launch = active.locator('a[data-story]');
   await page.goto('/');
@@ -59,13 +60,15 @@ test('Start skips the cover, final Home preserves progress, and Restart keeps sh
   await page.getByRole('button', {name:'Continue story'}).click();
   await expect(page.getByText('The kit is ready.', {exact:true})).toBeVisible();
   await expect(page.getByRole('button', {name:'Begin'})).toHaveCount(0);
-  const end = page.getByRole('button', {name:'End', exact:true});
-  const endingLink = page.getByRole('link', {name:'Home', exact:true});
-  await expect(end).toBeVisible();
-  const row = (await page.locator('.ending-actions').boundingBox())!, centered = (await end.boundingBox())!, aligned = (await endingLink.boundingBox())!;
-  expect(centered.x + centered.width / 2).toBeCloseTo(row.x + row.width / 2, 0);
-  expect(aligned.y + aligned.height / 2).toBeCloseTo(centered.y + centered.height / 2, 0);
-  expect(aligned.x + aligned.width).toBeCloseTo(row.x + row.width, 0);
+  const popup = page.locator('dialog.chapter-popup');
+  const footer = popup.locator('.chapter-actions');
+  const close = popup.getByRole('button',{name:'Close',exact:true});
+  await expect(close).toBeFocused();
+  await expect(footer.locator('.popup-action-label')).toHaveText(['Restart','Home','Encyclopedia']);
+  await footer.getByRole('button', {name:'Restart', exact:true}).click();
+  await page.getByRole('button', {name:'Restart story...', exact:true}).click();
+  await page.getByRole('button', {name:'Cancel', exact:true}).click();
+  await expect(popup).toContainText('The kit is ready.');
   await page.evaluate(() => localStorage.setItem('make-something-carousel-v1:/', 'stories/cookbook/cookbook.md'));
   await page.getByRole('link', {name:'Home', exact:true}).click();
   await expect(page).toHaveURL(/\/index.html$/);
@@ -73,12 +76,13 @@ test('Start skips the cover, final Home preserves progress, and Restart keeps sh
   await expect(launch).toContainText('Continue');
   await launch.click();
   await expect(page.getByRole('dialog')).toContainText('The kit is ready.');
-  await page.getByRole('button', {name:'End', exact:true}).click();
+  await close.click();
   await expect(page.getByText('The End', {exact:true})).toBeVisible();
   await page.getByRole('button', {name:'Read this chapter'}).click();
   const home = page.getByRole('link', {name:'Home', exact:true});
   const restart = page.getByRole('button', {name:'Restart', exact:true});
   await expect(home).toBeVisible();
+  await expect(footer.locator('.popup-action-label')).toHaveText(['Restart','Home','Encyclopedia']);
   await restart.click();
   await expect(page.getByRole('button', {name:'Restart chapter', exact:true})).toBeEnabled();
   await expect(page.getByRole('button', {name:'Restart story...', exact:true})).toBeEnabled();
@@ -310,7 +314,7 @@ test('carousel continues navigating when storage is blocked', async ({page}) => 
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('the direct ending offers only End, which dismisses and stays in the story', async ({page}) => {
+test('the direct ending uses Goals without Home and stays dismissed on reload', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.route('**/stories/mars/mars.md', route => route.fulfill({contentType:'text/markdown', body:story}));
   await page.goto('/index.html?story=stories/mars/mars.md');
@@ -320,13 +324,43 @@ test('the direct ending offers only End, which dismisses and stays in the story'
   await page.locator('[data-item="name:Frame"]').dragTo(page.locator('[data-item="name:Tool"]'));
   await page.getByRole('button', {name:'Continue story'}).click();
   await expect(page.getByRole('link', {name:'Home', exact:true})).toHaveCount(0);
-  await page.getByRole('button', {name:'End', exact:true}).click();
+  const popup = page.locator('dialog.chapter-popup');
+  await expect(popup.locator('.popup-action-label')).toHaveText(['Restart']);
+  await expect(popup.getByRole('button', {name:'End', exact:true})).toHaveCount(0);
+  await popup.getByRole('button', {name:'Close', exact:true}).click();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByText('The End', {exact:true})).toBeVisible();
   await expect(page.locator('dialog')).toHaveCount(0);
   await expect(page.getByText('The End', {exact:true})).toBeVisible();
   await expect(page).toHaveURL(address);
   await page.getByRole('button', {name:'Read this chapter'}).click();
   await expect(page.getByRole('link', {name:'Home', exact:true})).toHaveCount(0);
   await expect(page.getByRole('button', {name:'Restart', exact:true})).toBeVisible();
+});
+
+test('the ending can open Encyclopedia without requeuing the reading on close', async ({page}) => {
+  const withBook = story.replace('- Frame\n', '- Frame\n\n  A frame reading.\n\n');
+  await page.route('**/ending/story.md', route => route.fulfill({contentType:'text/markdown',body:withBook}));
+  await page.goto('/index.html?story=ending/story.md');
+  const button = (name:string) => page.getByRole('button',{name,exact:true});
+  await button('Start').click();
+  await button('Begin').click();
+  await page.locator('[data-item="name:Frame"]').dragTo(page.locator('[data-item="name:Tool"]'));
+  await button('Continue story').click();
+  await button('Encyclopedia').click();
+  await expect(page.getByRole('dialog',{name:'Encyclopedia'})).toBeVisible();
+  await button('Close').click();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await button('Read this chapter').click();
+  await button('Restart').click();
+  await button('Restart chapter').click();
+  await expect(page.locator('.chapter-popup')).toContainText('The kit is ready.');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByText('The End',{exact:true})).toBeVisible();
+  await expect(page.locator('dialog')).toHaveCount(0);
 });
 
 test('arrow buttons slide in both directions quickly, retain focus and accept repeat clicks', async ({page}) => {

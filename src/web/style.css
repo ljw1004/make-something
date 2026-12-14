@@ -210,54 +210,50 @@ dialog button,dialog select{min-height:44px}
   object-fit:cover;object-position:center top;z-index:-2;
   clip-path:inset(0 calc(-1 * var(--scene-left,0px)) max(0px,calc(var(--scene-height,844px) - var(--panel-height,844px))));
 }
-.chapter-panel .thing{transform:none;width:112px;padding:7px 6px;line-height:1.2;min-height:44px;font-size:12px;overflow-wrap:normal}.thing .slot{font-size:9px;line-height:17px;height:19px;text-overflow:ellipsis}.item-label{white-space:normal}.chapter-panel .hotspot{width:108px;min-height:76px;height:auto;background:#f3eddfd9}.chapter-panel .thing.born{animation:markdown-arrival .6s ease-out}.reading-text{font-family:Georgia,serif;font-size:20px;line-height:1.55}.reading-text p{font-size:inherit;line-height:inherit}.reading-text img{max-width:100%;max-height:45cqh;object-fit:contain;border-radius:6px}.intertitle{text-align:center}.wonder{width:min(94vw,560px);padding:28px;background:#fff9e9}.wonder .reading-text{font-size:21px}.wonder .result-caption{margin:22px 0}.dialog-actions{justify-content:center;margin-top:22px}dialog details{font-size:12px;margin-top:24px}dialog details ul{padding-left:16px;max-height:40vh;overflow:auto}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px!important;color:#716858}.chooser{max-width:560px;padding:42px 20px}.chooser h1{font:normal 38px/1.13 Georgia,serif;letter-spacing:-.03em;margin:20px 0}.chooser nav{margin-top:28px}.chooser a{padding:20px;border-radius:10px}.chooser a strong{font:normal 24px Georgia,serif}.chooser a p{font-size:13px;margin-bottom:0;color:#666656}.debug-button{right:max(8px,calc((100vw - 390px)/2 + 8px),env(safe-area-inset-right));background:transparent;border-radius:0;width:44px;height:44px;padding:10px;color:#605b50b3;display:grid;place-items:center;filter:drop-shadow(0 1px 1px #fffaf0b3)}.debug-button svg{width:22px;height:22px}.debug-button:hover{color:#35382f}.chapter-next{bottom:20px}.arrival-divider{z-index:0}.chapter-panel:has(.dragging){z-index:100}.is-dragging .hud-stack:not(.goals-leaving){opacity:1!important}.crowded::after{content:' ';display:block}@keyframes markdown-arrival{from{scale:.8;background:#ffe3a3;box-shadow:0 0 18px #d58b36}to{scale:1}}@media(prefers-reduced-motion:reduce){.thing.born{animation:none!important}}
+.chapter-panel .thing{transform:none;width:112px;padding:7px 6px;line-height:1.2;min-height:44px;font-size:12px;overflow-wrap:normal}.thing .slot{font-size:9px;line-height:17px;height:19px;text-overflow:ellipsis}.item-label{white-space:normal}.chapter-panel .hotspot{width:108px;min-height:76px;height:auto;background:#f3eddfd9}.chapter-panel .thing.born{animation:markdown-arrival .6s ease-out}.reading-text{font-family:Georgia,serif;font-size:20px;line-height:1.55}.reading-text p{font-size:inherit;line-height:inherit}.reading-text img{max-width:100%;max-height:45cqh;object-fit:contain;border-radius:6px}.intertitle{text-align:center}.wonder{--dialog-paper:#fff9e9}.wonder .result-caption{margin:22px 0}.dialog-actions{justify-content:center;margin-top:22px}dialog details{font-size:12px;margin-top:24px}dialog details ul{padding-left:16px;max-height:40vh;overflow:auto}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px!important;color:#716858}.chooser{max-width:560px;padding:42px 20px}.chooser h1{font:normal 38px/1.13 Georgia,serif;letter-spacing:-.03em;margin:20px 0}.chooser nav{margin-top:28px}.chooser a{padding:20px;border-radius:10px}.chooser a strong{font:normal 24px Georgia,serif}.chooser a p{font-size:13px;margin-bottom:0;color:#666656}.debug-button{right:max(8px,calc((100vw - 390px)/2 + 8px),env(safe-area-inset-right));background:transparent;border-radius:0;width:44px;height:44px;padding:10px;color:#605b50b3;display:grid;place-items:center;filter:drop-shadow(0 1px 1px #fffaf0b3)}.debug-button svg{width:22px;height:22px}.debug-button:hover{color:#35382f}.chapter-next{bottom:20px}.arrival-divider{z-index:0}.chapter-panel:has(.dragging){z-index:100}.is-dragging .hud-stack:not(.goals-leaving){opacity:1!important}.crowded::after{content:' ';display:block}@keyframes markdown-arrival{from{scale:.8;background:#ffe3a3;box-shadow:0 0 18px #d58b36}to{scale:1}}@media(prefers-reduced-motion:reduce){.thing.born{animation:none!important}}
 .chapter-panel .thing{width:calc(112px * var(--card-scale,1));font-size:calc(12px * var(--label-scale,1));min-height:calc(44px * var(--label-scale,1))}.chapter-panel .slot{font-size:calc(9px * var(--label-scale,1));height:calc(19px * var(--label-scale,1));line-height:calc(17px * var(--label-scale,1))}.chapter-panel .hotspot{font-size:calc(11px * var(--label-scale,1))}.scene-art{-webkit-user-drag:none;pointer-events:none}
 
-.game-dialog-layer dialog:is(.intertitle,.wonder){transform:translateX(0)}
+.game-dialog-layer dialog:is(.intertitle,.wonder){transform:translateX(0);padding:33px 44px 12px;color:#271e15}
+:is(.intertitle,.wonder) .dialog-actions{margin-top:14px}
+:is(.intertitle,.wonder) .reading-text{overflow-wrap:anywhere}
+:is(.intertitle,.wonder) .reading-text>:first-child{margin-top:0}
+:is(.intertitle,.wonder) .reading-text>:last-child{margin-bottom:0}
 @media(prefers-reduced-motion:no-preference){.game-dialog-layer dialog:is(.intertitle,.wonder){transition:transform .18s ease-out}}
 /* Keep Close and the footer available while the reading scrolls. */
 .game-dialog-layer dialog:is(.chapter-popup,.wonder){display:flex;flex-direction:column;overflow:hidden}
-.game-dialog-layer dialog.chapter-popup{padding:12px 16px}
-.chapter-popup-header{display:flex;align-items:center;justify-content:space-between;flex:none;margin:-6px -8px 0 0}
-.chapter-popup-header .chapter-close{margin-left:auto}
+.game-dialog-layer dialog.chapter-popup{--side-pad:16px;padding-inline:var(--side-pad);padding-bottom:0}
+.reading-close{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:transparent}
+.reading-close svg,.chapter-actions svg{color:#76572c}
+.reading-close svg{width:16px;height:16px}
+.chapter-popup .reading-close{position:absolute;top:1px;right:0}
 :is(.chapter-popup,.wonder) .reading-text{min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.chapter-popup .reading-text>:first-child{margin-top:0}
-.chapter-popup .reading-text>:last-child{margin-bottom:0}
-.chapter-actions{display:flex;align-items:center;justify-content:space-between;flex:none;gap:8px;margin-top:12px}
-.chapter-actions button,.popup-home{border:0;background:transparent;box-shadow:none;color:#746b5c;font-size:12px;padding:4px 0}
+.chapter-popup .reading-text{margin-inline:calc(44px - var(--side-pad))}
+.chapter-actions{position:relative;display:flex;align-items:center;justify-content:center;flex:none;gap:min(7cqw,33px);margin-top:33px}
+@container game (max-width:426px){.chapter-actions{gap:5cqw}}
+.chapter-actions::before,.chapter-actions::after{content:"";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.chapter-actions::before{width:100%;height:1px;background:linear-gradient(to right,transparent,#92704388 32%,#92704399 calc(50% - 11px),transparent calc(50% - 11px),transparent calc(50% + 11px),#92704399 calc(50% + 11px),#92704388 68%,transparent)}
+.chapter-actions::after{width:12px;height:12px;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);background:#76552b}
+.chapter-actions button,.popup-home{border:0;background:transparent;box-shadow:none;color:inherit;font-size:12px;padding:4px 0}
 .chapter-encyclopedia,.recovery-action,.popup-home{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none}
-.chapter-popup :is(.chapter-encyclopedia,.recovery-action,.popup-home){gap:3px}
 .chapter-actions :is(button,a){flex:none;text-align:left;white-space:nowrap}
-.chapter-actions .chapter-encyclopedia{text-align:right}
-.chapter-actions:not(.icons-only) .chapter-encyclopedia:nth-child(2){margin-inline-start:auto}
-.chapter-actions:not(.icons-only):has(.popup-home):has(.chapter-encyclopedia){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
-.chapter-actions:not(.icons-only):has(.popup-home):has(.chapter-encyclopedia)>:first-child{justify-self:start}
-.chapter-actions:not(.icons-only):has(.popup-home):has(.chapter-encyclopedia)>:last-child{justify-self:end}
-.chapter-actions.icons-only{justify-content:center;gap:clamp(8px,3cqw,14px)}
+.chapter-actions svg{flex:none;width:19px;height:19px}
+.chapter-actions.icons-only{gap:clamp(8px,3cqw,14px)}
 .chapter-actions.icons-only :is(button,a){min-width:44px;justify-content:center}
-.chapter-actions.icons-only :is(.recovery-action,.popup-home) svg{width:20px;height:20px}
-.chapter-actions.icons-only .chapter-book-icon .open-book{width:22px;height:20px}
 .chapter-actions.icons-only .popup-action-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .restart-control{position:relative}
+.restart-control:only-child .restart-options{left:50%;transform:translateX(-50%)}
 .restart-options{position:absolute;z-index:1;bottom:100%;left:0;display:grid;width:max-content;padding:4px;border:1px solid #c6b99e;border-radius:8px;background:var(--dialog-paper);box-shadow:0 3px 12px #352b2033}
 .recovery-action[aria-expanded="false"]+.restart-options{display:none}
 .game-dialog-layer dialog.chapter-popup:has(.recovery-action[aria-expanded="true"]){overflow:visible}
 .chapter-actions .restart-options button{padding:8px 12px;color:#352e24;font-size:14px;text-align:start}
 .restart-options button:is(:hover,:focus-visible){background:#49392212}
 .popup-action-icon{display:grid;place-items:center;flex:none}
-.chapter-book-icon .open-book{width:20px;height:18px;filter:saturate(.45)}
-:is(.recovery-action,.popup-home) svg{width:16px;height:16px;flex:none}
-.chapter-book-label,:is(.recovery-action,.popup-home)>span{text-decoration:underline;text-decoration-color:#746b5c66;text-underline-offset:3px}
+.wonder-book-link .open-book{width:26px;height:23px;filter:saturate(.45)}
 :is(.chapter-encyclopedia,.recovery-action,.popup-home):hover{color:#35382f}
-:is(.chapter-encyclopedia,.recovery-action,.popup-home):hover>span{text-decoration-color:currentColor}
 .game-dialog-layer dialog.wonder:has(.wonder-book-link){overflow:visible;max-height:calc(100cqh - 44px)}
 .wonder-book-link{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center}
 .wonder-actions{flex:none}
-.wonder-actions button{min-width:44px;min-height:44px}
-.ending-actions{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.ending-actions button{grid-column:2}
-.ending-actions .popup-home{grid-column:3;justify-self:end}
-@container game (max-width:359px){.game-dialog-layer dialog.chapter-popup{padding-inline:12px}}
+@container game (max-width:359px){.game-dialog-layer dialog.chapter-popup{--side-pad:12px}}
 /* The final goal stays anchored above the incoming arrow, fading without blocking it. */
 .goals-leaving{animation:goals-depart var(--goal-exit-duration) ease-out both;pointer-events:none}
 .goals-leaving *{pointer-events:none!important}
@@ -289,7 +285,7 @@ dialog button,dialog select{min-height:44px}
   width:100%;max-width:none;height:var(--book-height);padding:0;border:0;overflow:hidden;display:flex;flex-direction:column;border-radius:0;background:transparent
 }
 .encyclopedia-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:14px 16px 10px;min-height:68px}
-.encyclopedia-header .encyclopedia-close,.chapter-popup .chapter-close{display:grid;place-items:center;flex:none;margin-left:auto;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;font:normal 28px/1 sans-serif}
+.encyclopedia-header .reading-close{margin-left:auto}
 .encyclopedia-header h1{font:normal 25px/1.2 Georgia,serif;margin:0}
 .encyclopedia-pages{flex:1;min-height:0;overflow:hidden;isolation:isolate}
 .encyclopedia-track{display:flex;width:calc(2 * var(--book-page-width) + 14px);height:100%;margin-left:calc((100% - var(--book-page-width))/2 - 1px);border:1px solid #c6b99e;border-radius:8px;overflow:hidden;background:#fff;transform:translateX(0);transition:transform .24s ease-in-out}
@@ -314,7 +310,7 @@ dialog button,dialog select{min-height:44px}
 .encyclopedia-reading .reading-text{font-size:19px;line-height:1.5;overflow-wrap:anywhere}
 .encyclopedia-reading .reading-text>:first-child{margin-top:8px}
 .encyclopedia-placeholder{color:#857b69;font:italic 17px/1.5 Georgia,serif;margin-top:16px}
-.game-dialog-layer dialog.story-dialog-texture { color: #000; }
+.game-dialog-layer dialog.story-dialog-texture:not(.intertitle,.wonder) { color: #000; }
 .story-dialog-texture:not(.encyclopedia), .story-dialog-texture :is(.encyclopedia-track, .restart-options) {
   background-image: var(--story-dialog-image);
   background-repeat: repeat;
@@ -333,7 +329,8 @@ dialog button,dialog select{min-height:44px}
 
 /* Covers share the same framing policy as chapters. */
 .story-landing{overflow:hidden}
-.story-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;min-width:112px;min-height:48px;padding:10px 24px;border:1px solid #718571;border-radius:8px;background:#fffaf0;color:#35382f;font:20px/1.3 Georgia,serif;box-shadow:0 2px 9px #302b2533}
+.story-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3}
+.story-start span{box-shadow:0 0 0 1px #fff9eead,0 2px 5px #271e1540}
 
 .chooser img{display:block;max-width:100%;height:auto}
 
@@ -364,9 +361,9 @@ body:has(> #catalogue-app){background:#000}
 @media (prefers-reduced-motion:reduce) { .story-entry-loading::before { animation:none; } }
 .story-carousel{position:absolute;inset:0;display:grid;place-items:center;background:#000;touch-action:pinch-zoom}
 /* Carousel tuning: cqw and cqh follow the artwork frame. */
+.carousel-frame,.reading-action{--carousel-action-size:clamp(11px,3.25cqw,16px)}
 .carousel-frame {
   --carousel-title-size: clamp(17px, 9.74cqw, 48px);
-  --carousel-action-size: clamp(11px, 3.25cqw, 16px);
   --carousel-arrow-width: clamp(44px, 13cqw, 64px);
   --carousel-dots-height: clamp(32px, 10cqw, 48px);
   /* Follow the 390 × 844 cover as it scales. Leave room for the controls, description and footer on short frames. */
@@ -426,10 +423,27 @@ body:has(> #catalogue-app){background:#000}
   margin:0;width:max-content;white-space:nowrap;letter-spacing:-.025em;
   font:500 var(--carousel-title-size)/1.06 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 }
-.carousel-action{
+/* Keep the full tap target around the compact face of each reading button. */
+.reading-action{
+  display:grid;place-items:center;min-height:44px;min-width:44px;padding:0;border:0;background:none;
+  font-family:"Avenir Next",system-ui,sans-serif;
+}
+.dialog-actions .reading-action span{
+  --tracking:.1575em;
+  display:grid;place-items:center;min-width:69px;height:40px;padding:0 9.5px 0 calc(9.5px + var(--tracking));
+  font:500 14px/1.2 system-ui,sans-serif;letter-spacing:var(--tracking);text-transform:uppercase;
+  position:relative;isolation:isolate;color:rgb(0 0 0 / 63%);
+}
+/* Filter only the paper. WebKit can skip backdrop filters inside a button. */
+.dialog-actions .reading-action span::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;
+  background:var(--dialog-paper) var(--story-dialog-image,none);
+  filter:saturate(1.65) brightness(.9);
+}
+.carousel-action,.story-start span{
   display:flex;align-items:center;gap:.38em;padding:.58em 1.48em;border-radius:.3em;
   font-size:var(--carousel-action-size);font-weight:600;line-height:1.2;letter-spacing:.11em;text-transform:uppercase;
-  background:var(--carousel-ink);color:var(--carousel-paper);
+  background:var(--carousel-ink,#271e15);color:var(--carousel-paper,#f8f6ef);
 }
 .carousel-action svg{width:1.23em;height:1.23em}
 .carousel-arrow{position:absolute;top:50%;translate:0 -50%;display:grid;place-items:center;border:0;border-radius:8px;background:none;width:var(--carousel-arrow-width);height:var(--carousel-arrow-width);padding:0;box-shadow:none}

@@ -380,7 +380,7 @@ test('touch-opened readings and chapter picker have no focus decorations', async
     await goals.tap();
     const close = page.getByRole('button', { name: 'Close', exact: true });
     await undecorated(close);
-    await expect(page.locator('.recovery-action .popup-action-label')).toHaveCSS('text-decoration-line', 'underline');
+    await expect(page.locator('.recovery-action .popup-action-label')).toHaveCSS('text-decoration-line', 'none');
     await page.getByRole('button', { name: 'Encyclopedia', exact: true }).tap();
     const grain = page.getByRole('link', { name: 'Grain', exact: true });
     await expect(grain).toBeFocused();
