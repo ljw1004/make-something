@@ -9,16 +9,17 @@ Use the repository’s Node version, Python via uv, and a Mac with an OpenGL 3.3
 ```sh
 export PYTHONDONTWRITEBYTECODE=1
 uv run --with moderngl --with pillow --with numpy --with resvg-py python "archive/2026.12.12 2cv study/graphics/bake.py"
+uv run --with moderngl --with pillow --with numpy --with resvg-py python "archive/2026.12.12 2cv study/graphics/details.py"
 uv run --with moderngl --with pillow --with numpy --with resvg-py --with scipy python "archive/2026.12.12 2cv study/graphics/journey.py"
 ```
 
-For a smaller pass append bench numbers to the first command, for example `5 20`. A new version of a reused assembly may also need its return views rebaked. The second command makes the square badge, cover, paper and final drive, and encodes the starting handle from `manivelle/art/turn.webp`.
+For a smaller pass append bench numbers to the first command, for example `5 20`. A new version of a reused assembly may also need its return views rebaked. The second command renders the separate reading illustrations. Append any of `19 22 25 29` to limit it to selected benches. The third command makes the square badge, cover, paper and final drive, and encodes the starting handle from `manivelle/art/turn.webp`.
 
 The [cover renderer](cover.mjs) uses Playwright Chromium to place the rendered car and its shadows on the [Farm Gate watercolour](farm-gate.png). The 12 December 2026 cover uses a background generated with built-in imagegen. Keep the same source for all aspect ratios. See the [cover framing](../../../docs/ux.md#catalogue-and-story-identity).
 
 [The encoder](encode.py) works from fresh renders in `runs/deux/`. Keep the original dimensions. Encode the transparent stills at quality 85 and the two full-page images at 86. Leave the workshop yard and PNG icon in their own formats. [The motion encoder](animation.cpp) reads complete poses from the reference loops and preserves their timestamps. Always start from these renders or the original prototype when changing settings. Repeated compression of the shipped images degrades the ink. For the steering rack, front hubs, sprung chassis and field crossing, the encoder takes every other pose and holds it twice as long. Keep the full set of poses when calculating the crop.
 
-The renderer’s `motion_frames` table distinguishes moving views from stills. Both have the same extension. Use `review.py` to check the delivered counts and durations against the reference loops. The 26 mechanism loops contain 1,289 delivered poses. The encoder merges consecutive holds on the gear lever into longer frames. The gear train, lever and final drive use lossless intermediate renders to keep the stationary casing stable across frames. For the speedometer, take frames 70 through 109 of the 180-frame reference, counting from zero. This gives one complete turn at 16 km/h. The wipers keep all 180 frames including the pause at rest. The starting handle and the drive add 48 each.
+The renderer’s `motion_frames` table distinguishes moving views from stills. Both have the same extension. Use `review.py` to check the delivered counts and durations against the reference loops. The 27 bench mechanism loops contain 1,329 delivered poses. The separate manual sweep in the wiper entry adds 42. The encoder merges consecutive holds on the gear lever into longer frames. The gear train, lever and final drive use lossless intermediate renders to keep the stationary casing stable across frames. For the speedometer, take frames 70 through 109 of the 180-frame reference, counting from zero. This gives one complete turn at 16 km/h. The wipers keep all 180 frames including the pause at rest. The starting handle and the drive add 48 each.
 
 ## How the drawings fit
 

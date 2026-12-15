@@ -10,6 +10,18 @@ Look for informed and consequential choices; learning and usable predictions; sa
 
 In these games, choosing which useful independent construction to pursue is an important kind of interesting decision. The branches may all be required and converge on the same conclusion; neither failure risk nor different final outcomes is necessary. Building `A+B` or `C+D` first before joining their results offers different sensible work. Adding B or C to the same A first usually offers only a local assembly permutation. The [authoring guide](story-authoring.md#make-combining-worthwhile) owns that design distinction. Distinguish actual choices between live constructive paths from the routine steps after the choice has disappeared. Do not manufacture strategic dilemmas, resource accounting or hidden rules to justify Fun.
 
+## The pleasure of being right
+
+**Anticipate the good ideas the player might have, and give them the pleasure of being right.**
+
+A player thinks “I bet this will work.” They try it and it does. In [Cookbook](../stories/cookbook/cookbook.md#caramel), a player who puts sugar straight into the saucepan gets caramel. So does a player who starts by making a syrup. Each can feel clever without ever discovering the other route. Choosing between two outcomes is a separate pleasure, one that depends on noticing the choice.
+
+Sometimes the player acts without a second thought. They have become fluent at finding partners by picking things up, or at using a skill they learned several chapters ago. A sudden refusal may be the first time they notice the rule they thought they understood. Look for opportunities to let them apply it to something new.
+
+Ask what the player gets to enjoy after a decision, and how long they get to enjoy it. A popup can explain a surprising result. In [2CV](../stories/2cv/2cv.md) the player can watch the pistons they fitted move together. A workbench clears as the pieces find their places. Preparations from many chapters fill [Cookbook’s tea stand](../stories/cookbook/cookbook.md#afternoon-tea). In [Creation](../stories/creation/creation.md#forest-recovery-and-mammal-diversity), rebuilding a forest can bring several lines of work to a satisfying conclusion. A simple last gesture can deliver a substantial reward.
+
+When looking for learning, distinguish **what the player first tries** from **what they expect to happen**. Did they bring that knowledge with them, repeat a familiar action, follow a highlight or apply an earlier lesson in a new situation? Record the evidence for each interpretation. A successful first attempt alone cannot tell us which occurred. Describe fluency and rewards in the qualitative assessment without adding decisions to the Fun score.
+
 ## Research retained and its limits
 
 These are interpretations carried forward from the project's source reviews, not new literature verification. The linked archival ledgers preserve original source URLs, access limitations, contrary claims and the original hypotheses.
@@ -48,6 +60,47 @@ Use the [authoring review table](story-authoring.md#choose-reviews-by-question) 
 Every review assignment and revision requires a new agent with no inherited history (`fork_turns: "none"`). This applies to players, graders, narrative, continuity, authenticity and artwork reviewers. Never reuse an earlier participant under a new name or ask it to forget. A participant remembers the stages within its one defined assignment, then retires; a different case, chapter, revision or review role requires a new participant. If fresh review is unavailable, report that limitation rather than substituting a returning reviewer.
 
 Choose the evidence for the assignment. An informed manuscript reviewer receives the current manuscript and relevant standing guidance or brief, excluding earlier drafts, criticism, outcomes and working notes. The organizer supplies the applicable current requirements without the history of how they arose. Blind readers and players receive only the context specified below. Keep requests in plain English and record what was supplied. Retain concise findings and adopted changes under the [verification policy](engineering.md#verification-records), or the explicitly requested [playtest deliverables](#run-files).
+
+## Audit for good ideas
+
+Give a [fresh reviewer](#reviewer-independence) the current story, its brief, artwork and applicable rules. Keep player complaints, earlier findings and any cases you hope the reviewer will catch out of the assignment. This is an informed editorial review. Use the following prompt across stories.
+
+> Where could this story give players the pleasure of being right, even if they never notice another route? Work through the story in order. For each goal, start with what the player is trying to accomplish, what they have learned so far and what they might already know about the subject. Before consulting the authored solution, ask two questions.
+>
+> 1. What would I reach for or expect to have available, even if the chapter never supplies it? Look at the scene and read the goals, captions and advice separately from the inventory. What does the story itself invite me to try?
+> 2. Given what I can actually see, what would I try first? What else would make good sense, and what would I expect to happen?
+>
+> Check those ideas against the pictures, available items and actual combinations, including earlier preparations and different orders of work. Can I follow my idea through to a useful result? Where might the story turn down a sound inference, silently leave out what I need, or surprise me for a good reason?
+>
+> Check six sources of expectation before ranking findings.
+>
+> - **Ordinary knowledge.** What would someone familiar with the subject naturally do?
+> - **Skills taught by play.** Where could I apply a technique that worked earlier?
+> - **Symmetry.** Which similar cases would I expect to work the same way?
+> - **Explicit teaching.** What alternatives do the words of the story suggest?
+> - **Illustrated possibilities.** What do the pictures invite me to make or do?
+> - **Earlier preparations.** What might I expect to use again because I already made or discovered it?
+>
+> Check each alternative the story explicitly names or illustrates. Would it serve the player's purpose here? Distinguish what the player must learn to make from the uses they might reasonably choose for it.
+>
+> Report the strongest cases first, then include other well-supported gaps. For each finding, name the chapter, the likely intention, the cue and what the story allows. Offer at least two concrete options and recommend one. Explain what the player gains and what each choice costs in clarity, pace, continuity or artwork. Keeping the current behaviour can be a good option. Preserve useful shortcuts and avoid making extra work compulsory. Include an idea the story already rewards and an omission you would keep. State what you covered and what you could not check.
+
+Check findings against the story's teaching purpose and pace. A reasonable idea may deserve an optional route, a clearer depiction of work already done, or a genuine constraint the player can understand. Consider the cost of crowding the board. Keep a short list of promising changes instead of enumerating every possible pair.
+
+### Check the wider effects of a recommendation
+
+After the independent readings, review the proposed changes against the whole story, first separately and then together. For each one, name the experience at risk and decide whether to keep the recommendation, revise it or leave the story alone for now.
+
+- **When can the idea first work?** Trace the ingredients back to their first meeting. [Recipes are global](story-format-spec.md#specification). Distinguish items the chapter brings together from items a player could fetch from an earlier board. A staged goal can hide an instruction while the combination already works.
+- **What else will the player try?** Compare the opening items, likely intermediate states and [partner highlights](ux.md#work-surface-and-dragging). Follow new pairings one step further. Check for tempting dead ends, indistinguishable choices, redundant pieces and unintended previews of later work.
+- **What can disappear?** Try both orders, including the old route after the new one becomes possible. An alternative can let the engine retire an ingredient that used to be essential. Check what returns, what still has a use and what the player can now finish without learning.
+- **Where does the reward land?** Check goals, explanations, pictures, motion and later returns on each route. Preserve the chance to infer the answer before giving it away. Look for neighbouring changes that together repeat a reward or remove the need for a discovery.
+
+Before setting a finding aside, check each alternative against the same risks. Try it with the other proposed changes and replay the familiar route. Record which part of the player’s idea each option rewards, what still fails and which option to use.
+
+Use focused comparisons for uncertain cases. Record which effects follow from the rules, which appeared on a particular route and which are predictions about players. A playable route alone cannot establish that the choices or the teaching survived.
+
+To test the audit, set aside a known player observation before the review. Compare it with the unaided findings afterwards. Did the reviewer identify the specific intention and where it breaks down? Record misses too. Finding a known case shows the method can surface it once. To learn whether players independently have the idea, use a [blind reading](#blind-combination-and-story-beat-readings) or observe play. An absent item can leave no trace in an action log.
 
 ## Blind combination and story-beat readings
 

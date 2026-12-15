@@ -249,7 +249,7 @@ background: ![Toast and warm apples](assets/cooks-pen/backgrounds/warm-apples-co
 - Sliced bread
 - Apples
 - Apple juice
-- Unstrained yoghurt
+- Yoghurt
 - Herb-buttered bread
   - icon: ![Herb-buttered bread](assets/cooks-pen/items/herb-buttered-bread.png)
 - Compote yoghurt
@@ -260,7 +260,7 @@ background: ![Toast and warm apples](assets/cooks-pen/backgrounds/warm-apples-co
 - Herb butter [consume] + Sliced bread [transform] -> Herb-buttered bread
 - Herb-buttered bread [transform] @ Grill -> Herb toast
 - Apples + Apple juice @ `orchard-stove-orchard-lunch` -> Apple compote
-- Unstrained yoghurt + Apple compote -> Compote yoghurt
+- Yoghurt [transform] + Apple compote -> Compote yoghurt
 
 ## Vegetable broth and onion soup
 background: ![A pot of broth](assets/cooks-pen/backgrounds/onions-and-a-bowl-of-broth.webp)

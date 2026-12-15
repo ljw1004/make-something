@@ -7,11 +7,11 @@ One complete route through the [manuscript](../../contrib/mechanic-enfield/enfie
     - **Bullet** · 22 · *Two rubber footrests project below the saddle. The top tube is bare.*
       - **Chassis** · 22 · *A rubber footrest sticks out below the kick starter.*
         - **Motorcycle chassis** · 21 · *The engine sits between the wheels. The chain runs down the left side and the exhaust down the right.*
-          - **Chassis without battery** · 21 · *There’s room for the battery beside the air cleaner.*
+          - **Chassis without battery** · 21 · *The battery carrier fits on the far side of the frame, behind the air cleaner.*
             - **Chassis** · 21 · *The air cleaner and carburettor lead into the cylinder. A chrome pipe leads out.*
               - **Chassis** · 21 · *The exhaust curves under the engine. A gap separates the air cleaner from the head.*
                 - **Chassis** · 21 · *The air cleaner sits beneath the top tube. Its rubber sleeve points towards the cylinder.*
-                  - **Chassis** · 21 · *A black guard follows the chain round the top of the rear sprocket.*
+                  - **Chassis** · 21 · *A black guard follows the chain round the top of the rear sprocket. Two mounting points show beneath the top tube, one on either side of the frame.*
                     - **Chassis** · 21 · *The chain runs from the small sprocket on the gearbox to the large one on the back wheel.*
                       - **Chassis without rear chain** · 21 · *The engine sits in the frame. A cutaway shows the two bare sprockets on the far side.*
                         - **Rolling chassis** · 18 · *Both tyres meet the same line. The centre of the frame is empty.*
@@ -31,11 +31,11 @@ One complete route through the [manuscript](../../contrib/mechanic-enfield/enfie
                                       - Centre stand · ≈34 cm · 13-10
                                     - Steering bearing · ≈7 cm · 09-10
                                   - Rear mudguard · ≈81 cm · 12-50+16-80
-                                - **Front fork** · 15 · *A curved guard bridges the two lower legs. In the demonstration the legs rise and fall together.*
+                                - **Front fork** · 15 · *A curved guard bridges the two lower legs. In the demonstration, both sliders rise and fall together and the cutaway shows amber oil inside them.*
                                   - **Fork without mudguard** · 15 · *Two legs stand either side of the steering stem.*
                                     - Fork yoke and stem · ≈24 cm · 09-20
-                                    - **Fork legs** · 15 · *A coil shows through each opening.*
-                                      - **Fork legs without springs** · 15 · *A narrow tube slides inside each wider one. A long opening shows the empty space inside.*
+                                    - **Fork legs** · 15 · *The coil springs sit above the oil in both legs.*
+                                      - **Fork legs without springs** · 15 · *A narrow tube slides inside each wider one. Oil shows in the lower openings and the upper tubes have room for the springs.*
                                         - Fork sliders · ≈34 cm · 09-20
                                         - Fork tubes · ≈54 cm · 09-20
                                       - Fork springs · ≈38 cm · 09-20
@@ -52,7 +52,7 @@ One complete route through the [manuscript](../../contrib/mechanic-enfield/enfie
                                   - Speedometer · ≈9 cm · 16-30
                                 - Handlebar · ≈75 cm · 08-10
                             - **Front wheel** · 13 · *The brake plate closes the hub. Its two arms are linked.*
-                              - **Front wheel with open drum** · 13 · *A ribbed tyre surrounds the rim. The open drum is still visible.*
+                              - **Front wheel and open drum** · 13 · *A ribbed tyre surrounds the rim. The open drum is still visible.*
                                 - **Front wheel without tyre** · 13 · *Each wire reaches the inside of the bright rim.*
                                   - **Front hub inside rim** · 13 · *The drum sits at the centre of the bare rim. A clear gap separates the two rows of holes.*
                                     - Front rim · ≈50 cm · 10-20
@@ -73,9 +73,9 @@ One complete route through the [manuscript](../../contrib/mechanic-enfield/enfie
                           - **Rear wheel** · 14 · *The ring of teeth covers the rubber pockets at the hub.*
                             - **Rear wheel without sprocket** · 14 · *Block tread surrounds the spokes. Rubber pockets remain visible at the centre.*
                               - **Rear wheel without tyre** · 14 · *Crossed spokes join the hub to the rim. The little nuts are still accessible inside the rim.*
-                                - **Rear hub inside rim** · 14 · *The hub sits inside the bare rim. The slots in the rubber blocks face out.*
+                                - **Cush drive** · 14 · *The hub sits inside the bare rim. The slots in the rubber blocks face out.*
                                   - Rear rim · ≈50 cm · 12-10
-                                  - **Cush drive** · 14 · *Four black blocks fill the pockets around the hub. Each block has a slot in the middle.*
+                                  - **Cushioned rear hub** · 14 · *Four black blocks fill the pockets around the hub. Each block has a slot in the middle.*
                                     - Rear hub · ≈20 cm · 12-10
                                     - Rubber blocks · ≈6 cm · 12-10
                                 - Rear spoke · ≈26 cm · 12-10
@@ -101,7 +101,7 @@ One complete route through the [manuscript](../../contrib/mechanic-enfield/enfie
                                                       - **Crankcase ready for the crank** · 2 · *A ring of rollers surrounds the opening in the empty crankcase.*
                                                         - Crankcase · ≈38 cm · 02-15
                                                         - Main bearing · ≈9 cm · 02-15
-                                                      - **Crank assembly** · 1 · *The big end of the rod follows the crankpin in a circle. As the crank turns, the piston moves straight up and down.*
+                                                      - **Crank assembly** · 1 · *In the cutaway, the closed eye of the rod slips over the crankpin. The near end of the shaft slides into place. As the crank turns, the piston moves straight up and down.*
                                                         - **Crank** · 1 · *A steel pin projects from the flywheel above its centre.*
                                                           - Flywheel · ≈23 cm · 02-25
                                                           - Crankpin · ≈5 cm · 02-25
@@ -183,7 +183,7 @@ One complete route through the [manuscript](../../contrib/mechanic-enfield/enfie
                   - Air cleaner · ≈23 cm · 06-30
                 - Exhaust system · ≈143 cm · 07-10
               - **Carburettor** · 6 · *The cutaway shows the slide and needle rising together. A metal bowl encloses the floats on the bike.*
-                - **Carburettor without float chamber** · 6 · *Two amber floats hang from a hinge beneath the body. The short needle points up into the fuel inlet.*
+                - **Carburettor without float chamber** · 6 · *The long needle enters the jet from above. Beside it, a short needle rises from the float hinge to the fuel inlet.*
                   - **Carburettor without float** · 6 · *The long needle enters the jet from above. An empty hinge sits below the body.*
                     - **Carburettor body** · 6 · *A brass tube stands beneath an empty vertical bore.*
                       - Carburettor body · ≈13 cm · 05-10
@@ -193,7 +193,7 @@ One complete route through the [manuscript](../../contrib/mechanic-enfield/enfie
                       - Tapered needle · ≈6 cm · 05-10
                   - Carburettor float · ≈6 cm · 05-10
                 - Float chamber · ≈8 cm · 05-10
-            - **Ignition system** · 7 · *The cutaway shows a spark as the contacts open. On the bike, the coil sits in a black can and a cap covers the contacts.*
+            - **Ignition system** · 7 · *In the demonstration, two leads run to a workshop battery beside the coil. A spark jumps as the contacts open. On the bike, the coil sits in a black can and a cap covers the contacts.*
               - **Ignition coil** · 7 · *A red wire runs from the coil to the hinged contact breaker.*
                 - **Ignition coil** · 7 · *Thick turns wrap around the fine winding.*
                   - **Coil core** · 7 · *Fine copper lines surround the middle of the core.*

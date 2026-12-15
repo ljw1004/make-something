@@ -276,11 +276,15 @@ def main():
         if shop is None or shop.cutaway != (ch == 1):
             shop = Workshop(items, cutaway=ch == 1)
         shop.chapter = ch
-        shop.sections = sections[ch]
+        layout = importlib.import_module(f"layouts.ch{ch}")
         for title in (*RETURNS.get(ch, ()), *order[ch]):
             if selected and title not in selected:
                 continue
-            shop.place(title, Matrix.Identity(4))
+            shop.sections = getattr(layout, "BENCH_SECTIONS", {}).get(title, sections[ch])
+            pose = getattr(layout, "BENCH_POSES", {}).get(title)
+            if pose:
+                shop.items["_bench"] = pose
+            shop.place("_bench" if pose else title, Matrix.Identity(4))
             bpy.context.view_layer.update()
             eye = views[ch].get(title, EYES[ch])
             path = OUT / icon_name(title, ch)

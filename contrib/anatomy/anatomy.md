@@ -230,12 +230,12 @@ An arm needs living bone as well as pulling muscle. Return to the embryonic-cell
   - icon: ![Anatomical illustration](assets/composition-review/opening/assets/arm-with-biceps.png)
   {The same arm skeleton now has a biceps muscle in front of the upper arm. Its tendons run from the shoulder blade to the radius across the front of the elbow. Only the actual muscle, tendons and existing bones are shown, with no cell inset or pulling arrow.}
 
-  The biceps attaches across the front of the elbow. When it shortens, it bends the joint.
+  A tendon connects the biceps to the radius across the front of the elbow. When the muscle shortens, it pulls on the radius and bends the joint.
 - `arm-with-muscles` Arm with biceps and triceps
   - icon: ![Anatomical illustration](assets/composition-review/opening/assets/arm-with-muscles.png)
   {The triceps now lies behind the upper arm, with its tendon reaching the ulna's elbow tip. The biceps and all bones remain in their original positions. The completed physical assembly has no duplicate arm, loose cell callout or action diagram.}
 
-  The triceps attaches behind the elbow. Its pull straightens the joint; the biceps bends it.
+  The triceps tendon reaches the tip of the ulna behind the elbow. Pulling here straightens the joint.
 
 **Combinations**
 - `prelude-daughters` [preserve] + `arm-bmp2` [consume] -> `arm-bone-cells`
@@ -316,9 +316,11 @@ The kinds of nerve cells we have examined are organized into the brain, spinal c
 - Protect the brain and spinal cord
   - both: `school-protected-brain`
   - and: `school-protected-cord`
-- next: Connect the protected brain and spinal cord -- `central-nervous-system-model`
+- next: Connect the protected brain and spinal cord
+  - either: `central-nervous-system-model`
+  - or: `nervous-system-model`
 - Join sensory and motor roots into a spinal nerve -- `school-peripheral-nerves`
-- next: Connect the spinal nerve to the brain-and-cord model -- `nervous-system-model`
+- next: Complete the nervous system model -- `nervous-system-model`
 
 **Items**
 - `brain-model` Brain
@@ -345,7 +347,6 @@ The kinds of nerve cells we have examined are organized into the brain, spinal c
   - icon: ![Anatomical illustration](assets/composition-review/nervous/assets/central-nervous-system.png)
   {The rear-view brainstem continues through the skull base into the cord inside the opened posterior vertebral canal. Descending lower roots continue into the sacrum, and one selected lateral nerve exit remains open.}
 
-  The spinal cord carries signals between body and brain. Its local circuits can also produce rapid responses without waiting for a conscious decision.
 - `sensory-routes` Sensory nerve root
   - icon: ![Anatomical illustration](assets/composition-review/nervous/assets/sensory-root.png)
   {A sensory root has fine rootlets at its inner end, an oval ganglion swelling and a short continuing bundle. Only actual nervous tissue and its connective covering are present.}
@@ -355,10 +356,15 @@ The kinds of nerve cells we have examined are organized into the brain, spinal c
 - `school-peripheral-nerves` Spinal nerve
   - icon: ![Anatomical illustration](assets/composition-review/nervous/assets/spinal-nerve.png)
   {Sensory and motor roots form one continuous Y-shaped junction. The sensory ganglion and converging motor rootlets remain distinct before their fibres enter a shared short trunk with a prepared outer cut end.}
+- `cord-with-spinal-nerve` Cord with spinal nerve
+  - icon: ![A spinal nerve branching through the backbone](assets/composition-review/nervous/assets/cord-with-spinal-nerve.png)
+  {Sensory and motor roots meet in a short nerve extending through a side opening of the backbone. The upper end of the cord is exposed.}
 - `nervous-system-model` Nervous system model
   - icon: ![Anatomical illustration](assets/composition-review/nervous/assets/nervous-system.png)
   - from chapter `full-assembly-regions` icon: ![Anatomical illustration](assets/composition-review/finale/assets/head-and-spine.png)
   {The same rear-view skull and column enclose continuous brainstem, cord and descending roots. One selected nerve shows converging sensory rootlets, an oval ganglion, a separate lower motor root and one common trunk extending through the exposed lateral exit. No separate inset, arrow or duplicate organ is added.}
+
+  The spinal cord carries signals between body and brain. Its local circuits can also produce rapid responses without waiting for a conscious decision.
 
 **Combinations**
 - `brain-model` [transform] + `school-skull` [consume] -> `school-protected-brain`
@@ -366,6 +372,8 @@ The kinds of nerve cells we have examined are organized into the brain, spinal c
 - `school-protected-brain` [transform] + `school-protected-cord` [consume] -> `central-nervous-system-model`
 - `sensory-routes` [transform] + `motor-routes` [consume] -> `school-peripheral-nerves`
 - `central-nervous-system-model` [transform] + `school-peripheral-nerves` [consume] -> `nervous-system-model`
+- `school-protected-cord` [transform] + `school-peripheral-nerves` [consume] -> `cord-with-spinal-nerve`
+- `cord-with-spinal-nerve` [transform] + `school-protected-brain` [consume] -> `nervous-system-model`
 
 > NOTE: Five required actions independently protect brain and cord and prepare peripheral routes before their meeting. The whole-organ views contain the already organized nervous tissue examined previously; they are supplied changes of scale, not newly fabricated organs or a second addition of fibres to tissue that already contained them. This sacrifices a literal recipe from generic tissue to brain in favour of honest anatomy and simpler knowledge demands. The brain includes its regions without a naming catalogue. The cord ends above the bottom of the adult vertebral canal. Protective membranes, fluid and openings for nerves are included. Sensory cell bodies remain peripheral where appropriate; motor cell bodies remain central. A spinal nerve is a real tissue-bound anatomical trunk formed where sensory and motor roots meet, not an arbitrary collection of fibres. The root names are introduced by their visible positions and message directions; dorsal/ventral vocabulary, nerve-layer names and plexus routes are not tested. This selected nerve represents the same pattern repeated along the cord, with the rest of the peripheral anatomy supplied in the system view. Roots and nerve carry their normal connective tissue. Mixed spinal nerves contain separate incoming and outgoing fibres. Source: [OpenStax, peripheral nerves and roots](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system). Further sources: [OpenStax, central nervous system](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system) and [peripheral nervous system](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system).
 
@@ -500,6 +508,9 @@ A voice begins as moving air. Build the route that passes vibrations inward and 
 - Middle-ear bones
   - icon: ![Anatomical illustration](assets/composition-review/senses/assets/ear-bones.png)
   {Three tiny articulated bones form one chain, with their joint surfaces and the stirrup-shaped end visible. They match the size and orientation of the installed chain.}
+- Eardrums with middle-ear bones
+  - icon: ![The eardrum and its chain of tiny bones](assets/composition-review/senses/assets/drums-and-bones.png)
+  {In this representative ear, the first of the three tiny middle-ear bones meets the inner surface of the eardrum.}
 - Sound-conducting ears
   - icon: ![Anatomical illustration](assets/composition-review/senses/assets/conducting-ear.png)
   {The linked bones now join the eardrum to the inner end of the same cutaway. Only the assembled ear tissue, membrane and bones are present.}
@@ -525,6 +536,8 @@ A voice begins as moving air. Build the route that passes vibrations inward and 
 **Combinations**
 - Outer ears and canals [transform] + Eardrums [consume] -> Outer ears with eardrums
 - Outer ears with eardrums [transform] + Middle-ear bones [consume] -> Sound-conducting ears
+- Eardrums [transform] + Middle-ear bones [consume] -> Eardrums with middle-ear bones
+- Outer ears and canals [transform] + Eardrums with middle-ear bones [consume] -> Sound-conducting ears
 - Coiled inner-ear chambers and fluid [transform] + Hearing cells with tiny hairs [consume] -> Vibration-sensitive inner ears
 - Sound-conducting ears [transform] + Vibration-sensitive inner ears [consume] -> Ears
 
@@ -581,7 +594,7 @@ background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
 Blood contains living cells suspended in a liquid called plasma. Prepare its oxygen-carrying cells and its liquid separately, then bring the components together. The liquid can carry dissolved materials that do not ride on red cells.
 
 **Goals**
-- Prepare red cells carrying oxygen -- Red cells carrying oxygen
+- Bind oxygen to a separate sample of red cells -- Red cells carrying oxygen
 - Make the liquid that carries the cells -- Plasma
 - next: Bring the blood components together -- Blood
 
@@ -602,7 +615,7 @@ Blood contains living cells suspended in a liquid called plasma. Prepare its oxy
   - icon: ![Anatomical illustration](assets/composition-review/blood/assets/oxygenated-red-cells.png)
   {The same biconcave red cells contain oxygen bound internally to hemoglobin; that binding is below the resolution of this cell-scale view.}
 
-  Red cells carry much of the blood's oxygen. It can attach in the lungs and leave again near tissues that use it.
+  Oxygen binds to a protein called hemoglobin inside the red cells. It attaches in the lungs and comes off near tissues that use it.
 - Plasma water
   - icon: ![Anatomical illustration](assets/composition-review/blood/assets/water.png)
   {An irregular pale-blue aqueous volume has a soft, freely spreading boundary.}
@@ -882,8 +895,8 @@ The paired whole lungs contain many of the lobules just examined. They are now s
 
 **Goals**
 - Connect the lungs to their blood supply -- Heart and lungs
-- Build the muscular chest -- `art-breathing-apparatus`[Diaphragm]
-- next: Bring breathing and blood flow together -- `art-breathing-apparatus`[Diaphragm, Heart and lungs]
+- Build the muscular chest -- `art-breathing-apparatus`[Muscles between the ribs, Diaphragm]
+- next: Bring breathing and blood flow together -- `art-breathing-apparatus`[Muscles between the ribs, Diaphragm, Heart and lungs]
 
 **Items**
 - `atlas-whole-lungs` Lungs
@@ -894,45 +907,45 @@ The paired whole lungs contain many of the lobules just examined. They are now s
   {The heart rests between the paired lungs, with continuous pulmonary vessels entering their hila alongside the pale bronchi.}
 
   Blood brings carbon dioxide to the lungs and carries oxygen away. Fresh air must keep reaching the sacs for exchange to continue.
-- Rib cage
-  - icon: ![Anatomical illustration](assets/composition-review/circulation/assets/rib-cage.png)
-  {The open anterior thorax retains its lateral and posterior ribs attached to the posterior thoracic spine; the sternum is absent.}
 - Muscles between the ribs
   - icon: ![Anatomical illustration](assets/composition-review/circulation/assets/muscles-between-the-ribs.png)
   {Curved intercostal muscle bands occupy the spaces between adjacent ribs at the same thoracic scale.}
 - Diaphragm
   - icon: ![Anatomical illustration](assets/composition-review/circulation/assets/diaphragm.png)
   {A shallow double-domed diaphragm has a pale central tendon and radiating muscular fibers.}
-- `art-breathing-apparatus` Breathing apparatus (compound)
-  - icon: ![Anatomical illustration](assets/composition-review/circulation/assets/breathing-apparatus.png)
-  - from chapter `full-assembly-regions` icon: ![Anatomical illustration](assets/body/assets/chest-regional-base.png)
+- `art-breathing-apparatus` Rib cage (compound)
+  - icon: ![The open rib cage](assets/composition-review/circulation/assets/rib-cage.png)
+  - name after creating `art-breathing-apparatus`[Muscles between the ribs, Diaphragm, Heart and lungs]: Breathing apparatus
+  - slot: Rib muscles, accepts Muscles between the ribs, icon: ![Muscles filling the spaces between ribs](assets/composition-review/circulation/assets/breathing-apparatus.png)
   - slot: Lower chest muscle, accepts Diaphragm, icon: ![Anatomical illustration](assets/composition-review/circulation/assets/chest-diaphragm-layer.png)
   - slot: Heart and lungs, accepts Heart and lungs, icon: ![Anatomical illustration](assets/composition-review/circulation/assets/chest-organ-layer.png)
-  {The open rib cage contains its intercostal muscle bands, with the posterior spine visible through the empty cavity.}
+  {The ribs curve around from the thoracic spine. The front of the rib cage is open.}
+- `art-breathing-apparatus`
+  [Muscles between the ribs]
+  {Bands of muscle fill the spaces between adjacent ribs on both sides.}
 - `art-breathing-apparatus`
   [Diaphragm]
-  {The muscular rib cage contains its shallow domed diaphragm attached at the lower ribs.}
+  {The shallow domes of the diaphragm rise from the lower ribs.}
 - `art-breathing-apparatus`
   [Heart and lungs]
-  {The heart and paired lungs occupy the muscular rib cage, obscuring the posterior spine; the diaphragm is not yet fitted.}
+  {The heart and paired lungs sit inside the rib cage in front of the spine.}
 - `art-breathing-apparatus`
-  [Diaphragm, Heart and lungs]
-  {One coherent open thorax contains lateral ribs and intercostal muscles, with both lungs and heart resting directly on the domed diaphragm.}
+  [Muscles between the ribs, Diaphragm, Heart and lungs]
+  {The heart and lungs rest on the domed diaphragm, surrounded by the ribs and the bands of muscle between them.}
 
   Making more room lowers the air pressure inside the lungs, so air flows in. When the muscles relax, the lungs recoil and air flows out.
 
 **Combinations**
-- Rib cage [transform] + Muscles between the ribs [consume] -> `art-breathing-apparatus`
 - `atlas-whole-lungs` [transform] + Heart with connected vessels [consume] -> Heart and lungs
 
-> NOTE: Four required actions include two independent projects: connect the built lungs to circulation, and make a muscular chest with diaphragm. Their convergence links ventilation and blood flow without adding an artificial ingredient or action. Diaphragm/lung fitting order alone is not credited as Fun; this short chapter is retained as a physiology payoff after constructing blood, vessels, the heart and lung exchange surfaces. It has two initial projects but low measured decision density; the matched merge experiment did not improve its combined passage. The payoff is the contrast between moving air and exchanging gases, not mere anatomical completion. The lung coverings and fluid film supply the real pleural coupling; no operand tests pleural anatomy. The construction supplies the anatomy used for ordinary quiet inspiration and passive expiration; the still artwork depicts one physical arrangement rather than a motion sequence. The later final assembly joins the constructed neural routes to the same chest anatomy. Existing ribs, diaphragm and circulation are anatomical views of one body, not implanted detached organs. Source: [OpenStax, breathing](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing).
+> NOTE: Four required actions include two independent projects: connect the built lungs to circulation, and make a muscular chest with diaphragm. Their convergence links ventilation and blood flow without adding an artificial ingredient or action. The three chest fittings can go on in any order. This freedom alone is not credited as Fun; this short chapter is retained as a physiology payoff after constructing blood, vessels, the heart and lung exchange surfaces. It has two initial projects but low measured decision density; the matched merge experiment did not improve its combined passage. The payoff is the contrast between moving air and exchanging gases, not mere anatomical completion. The lung coverings and fluid film supply the real pleural coupling; no operand tests pleural anatomy. The construction supplies the anatomy used for ordinary quiet inspiration and passive expiration; the still artwork depicts one physical arrangement rather than a motion sequence. The later final assembly joins the constructed neural routes to the same chest anatomy. Existing ribs, diaphragm and circulation are anatomical views of one body, not implanted detached organs. Source: [OpenStax, breathing](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing).
 
 ## `full-the-air-we-breathe` The air we breathe
 background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
 Air brings dust and microbes as well as oxygen. Build two defenses: a moving, sticky lining in the air passages, and white blood cells that catch some microbes farther inside.
 
 **Goals**
-- Catch and sweep particles toward the throat -- Mucus with trapped particles
+- Catch and sweep particles toward the throat -- Sweeping airway lining
 - Catch bacteria in a lung air sac -- Lung white cells containing bacteria
 
 **Items**
@@ -951,7 +964,11 @@ Air brings dust and microbes as well as oxygen. Build two defenses: a moving, st
 - Mucus with trapped particles
   - icon: ![Anatomical illustration](assets/composition-review/immune/assets/trapped-mucus.png)
   {The same shallow mucus sheet holds dust grains and small rods within its translucent surface layer.}
-  The airway's tiny hairs move mucus and its trapped particles away from the lungs.
+- Sweeping airway lining
+  - icon: ![A loaded mucus sheet resting on the sweeping hairs](assets/composition-review/immune/assets/sweeping-airway.png)
+  {The tiny hairs on the airway cells support a sheet of mucus with dust grains and small rods trapped in it.}
+
+  Sticky mucus traps particles. The tiny hairs beat together to move the mucus and its catch toward the throat.
 - Lung white blood cells
   - icon: ![Anatomical illustration](assets/composition-review/immune/assets/lung-white-cells.png)
   {One pale amoeboid macrophage has a kidney-shaped nucleus, granular cytoplasm and small internal vesicles.}
@@ -963,10 +980,12 @@ Air brings dust and microbes as well as oxygen. Build two defenses: a moving, st
   {The same macrophage contains intact small rod-shaped bacteria inside a clearly bounded cytoplasmic vesicle, separate from the nucleus.}
 **Combinations**
 - Airway lining with sweeping hairs [transform] + Airway mucus [consume] -> Mucus-covered airway lining
-- Mucus-covered airway lining [preserve] + Inhaled particles and bacteria [consume] -> Mucus with trapped particles
+- Mucus-covered airway lining [transform] + Inhaled particles and bacteria [consume] -> Sweeping airway lining
+- Airway mucus [transform] + Inhaled particles and bacteria [consume] -> Mucus with trapped particles
+- Airway lining with sweeping hairs [transform] + Mucus with trapped particles [consume] -> Sweeping airway lining
 - Lung white blood cells [transform] + Bacteria in a lung air sac [consume] -> Lung white cells containing bacteria
 
-> NOTE: Three operations in two distinct physical locations. The living airway lining persists as mucus with its trapped material moves toward the throat; white cells physically contain the deeper bacteria. Both are closeups of tissues in the existing body, not new organs to reinstall. Cilia move mucus; the air sacs use resident macrophages rather than mucus/cilia. The bacterial supplies denote different members of the inhaled population. No result claims complete protection. Sources: OpenStax 21.2. The later injury example returns to the previously built skin segment.
+> NOTE: Three operations in two distinct physical locations. The living airway lining, mucus and trapped material share the final view in either order; white cells physically contain the deeper bacteria. Both are closeups of tissues in the existing body, not new organs to reinstall. Cilia move mucus; the air sacs use resident macrophages rather than mucus/cilia. The bacterial supplies denote different members of the inhaled population. No result claims complete protection. Sources: OpenStax 21.2. The later injury example returns to the previously built skin segment.
 
 ## `full-supply-and-return` A return route for tissue fluid
 background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
@@ -1013,7 +1032,7 @@ Some fluid continually leaves the smallest blood vessels and enters the spaces a
 ## `full-adaptive-memory` A response that remembers
 background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
 
-Some bacteria escape the first defenses. In a lymph node—a small immune organ along the lymph vessels—white blood cells called lymphocytes encounter recognizable bacterial molecules called antigens. Help from neighbouring immune cells can activate a matching lymphocyte, and the node supports its descendants as they multiply. Some descendants make antibodies; others remain as memory cells.
+Some bacteria escape the first defenses. How can a lymph node help clear them? Inside this small organ along the lymph vessels, white blood cells called lymphocytes recognize bacterial molecules called antigens. With help from nearby cells, a matching lymphocyte can multiply and give rise to antibody-producing cells and memory cells.
 
 **Goals**
 
@@ -1099,6 +1118,8 @@ Some bacteria escape the first defenses. In a lymph node—a small immune organ 
 
   {Several separate Y-shaped antibody proteins retain the same illustrative size used for their bound counterparts.}
 
+  Some bacteria are hard for white blood cells to engulf. These antibodies stick to the bacteria and mark them for the white cells.
+
   ---
 
   Antibodies bind particular antigens. Antibody-producing cells use their protein-making machinery to join amino acids into these proteins and release them.
@@ -1139,10 +1160,10 @@ Some bacteria escape the first defenses. In a lymph node—a small immune organ 
 ## `full-nutrition-meal` Breaking down a meal
 background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
 
-Food contains molecules too large to cross the gut lining. Different enzymes break different bonds: amylase starts starch digestion, other sugar-digesting enzymes finish it, proteases act on proteins, and lipase acts on fat. Bile has a different job: it spreads fat into smaller droplets. Water and the appropriate digestive conditions are included in these samples.
+Food contains molecules too large to cross the gut lining. Digestion starts in the mouth. Different enzymes break different bonds, and bile spreads fat into smaller droplets. Water and the appropriate digestive conditions are included in these samples.
 
 **Goals**
-- Break starch and protein into small molecules
+- Start starch digestion with saliva and break down protein
   - both: Meal glucose
   - and: Meal amino acids
 - Spread fat into smaller droplets -- Small fat droplets
@@ -1161,6 +1182,8 @@ Food contains molecules too large to cross the gut lining. Different enzymes bre
 - `meal-saliva` Saliva with amylase
   - icon: ![Anatomical illustration](assets/arm-food/assets/saliva-amylase.png)
   {The same green amylase protein is physically dispersed in the irregular salivary fluid. It contains no bread, starch chain or digestion product before food is added.}
+
+  Amylase in saliva starts breaking starch into shorter chains. Intestinal enzymes finish the job.
 - Shorter starch chains
   - icon: ![Anatomical illustration](assets/arm-food/assets/short-starch.png)
   {Several short chains of linked sugar units lie in clear fluid. Every visible unit is part of the current short chains; no original long chain, bread fragment, enzyme or destination is pictured beside them.}
@@ -1245,7 +1268,7 @@ Food inside the gut is still separated from the blood. Build either side first: 
 - Intestinal absorbing surface
   - icon: ![Anatomical illustration](assets/composition-review/body/assets/intestinal-absorbing-surface.png)
   {One continuous mucosal cutaway shows the thin epithelial covering around three connective-tissue villi. Capillaries run inside those cores, connected to the supplied arterial feeder and the small collecting vein within the common tissue base.}
-  Folds provide more surface. Thin walls keep the crossing short, and flowing blood carries absorbed molecules away.
+  Folds provide more surface. Glucose and amino acids from the meal cross the thin lining into the capillaries. Flowing blood carries them away.
 - Lining with intestinal capillaries
   - icon: ![Anatomical illustration](assets/composition-review/body/assets/lining-with-intestinal-capillaries.png)
   {The same folded epithelial covering and cores contain the capillary loops. The larger outgoing vein is not yet attached.}
@@ -1263,7 +1286,7 @@ Food inside the gut is still separated from the blood. Build either side first: 
 
 ## `full-between-one-meal-and-the-next` Fuel between meals
 background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
-Meals arrive in bursts, but cells keep using fuel between them. Store some of the meal’s glucose in liver cells while exploring how insulin helps muscle store its own supply. Then compare the later, between-meal scene: a different pancreatic message, glucagon, prompts the liver to release glucose.
+Blood carries glucose from the intestine to the liver. Compare two groups of pancreatic cells at different times. After a meal, insulin helps muscle cells take in glucose while the liver stores some of the meal’s supply. Between meals, glucagon prompts the liver to release glucose.
 
 **Goals**
 - Release insulin, then store glucose in muscle -- Muscle carbohydrate store
@@ -1283,10 +1306,10 @@ Meals arrive in bursts, but cells keep using fuel between them. Store some of th
   {The same intact liver cells now contain many small branched glycogen granules. The stored carbohydrate stays physically inside the cells.}
 
   The liver joins glucose into stored carbohydrate. Between meals, it can separate those units again.
-- `meal-insulin-cells` Insulin-producing pancreatic cells
+- `meal-insulin-cells` Insulin-producing cells as blood glucose rises
   - icon: ![Anatomical illustration](assets/body/assets/meal-insulin-cells.png)
   {A group of insulin-producing pancreatic cells, with nuclei and fine secretory granules inside their membranes.}
-- `meal-glucagon-cells` Glucagon-producing pancreatic cells
+- `meal-glucagon-cells` Glucagon-producing cells as blood glucose falls
   - icon: ![Anatomical illustration](assets/body/assets/meal-glucagon-cells.png)
   {A group of glucagon-producing pancreatic cells, with nuclei and fine secretory granules inside their membranes.}
 - Insulin in blood
@@ -1630,9 +1653,6 @@ The plug holds blood in, but a gap remains in the skin. Clear broken fragments f
 - Support-building skin cells
   - icon: ![Anatomical illustration](assets/body/assets/support-building-skin-cells.png)
   {Living spindle-shaped fibroblasts with nuclei and cytoplasm. No future collagen product accompanies the cells.}
-- `school-repair-protein-blocks` Protein building blocks
-  - icon: ![Anatomical illustration](assets/body/assets/school-repair-protein-blocks.png)
-  {Small amino-acid molecules alone, using the shared material representation.}
 - Skin cells at the cut's edge
   - icon: ![Anatomical illustration](assets/composition-review/body/assets/skin-cells-at-the-cut-s-edge.png)
   {A small section of living epidermal cells from the wound edge, with their nuclei and intact membranes.}
@@ -1667,6 +1687,8 @@ The plug holds blood in, but a gap remains in the skin. Clear broken fragments f
 - New supporting protein fibres
   - icon: ![Anatomical illustration](assets/body/assets/new-supporting-protein-fibres.png)
   {Fresh short bundles of supporting protein fibres alone, shaped to occupy the deeper wound when fitted.}
+
+  The support-building cells use the amino acids in this mixture to make proteins. The new protein fibres strengthen the healing skin.
 - `art-repaired-skin-segment` Repaired skin segment
   - icon: ![Anatomical illustration](assets/composition-review/body/assets/repaired-skin-segment.png)
   - from chapter `full-assembly-regions` icon: ![Anatomical illustration](assets/composition-review/finale/assets/repaired-skin-at-body-scale.png)
@@ -1676,11 +1698,11 @@ The plug holds blood in, but a gap remains in the skin. Clear broken fragments f
 **Combinations**
 - Skin with a reinforced clot [transform] + Debris-clearing white blood cells [preserve] -> Skin with a cleared wound
 - Nearby capillary [preserve] + Protein messengers from the wound [preserve] -> Capillary sprout
-- Support-building skin cells [preserve] + `school-repair-protein-blocks` [consume] -> New supporting protein fibres
+- Support-building skin cells [preserve] + `school-repair-fuel` [consume] -> New supporting protein fibres
 - Skin cells at the cut's edge [preserve] + `school-repair-fuel` [consume] -> New skin cells
 - Skin with a cleared wound[Capillary sprout, New skin cells, New supporting protein fibres] [transform] + Clot-clearing enzymes [preserve] -> `art-repaired-skin-segment`
 
-> NOTE: Eight required actions including three implicit fittings. All changing wound objects remain views of the same local skin segment from `full-a-living-surface` and `full-renewal-breach`; the repaired segment is the endpoint, with no whole-body installation. Surface growth, matrix production and vessel sprouting are independently available and can proceed while debris clearance prepares the whole-wound view. The opening and first goal explicitly name that preparation before incorporation; the model orders the depicted gap clearance and closure, not all biological repair into non-overlapping phases. The support-building cells are fibroblasts making extracellular matrix, including collagen. They retain their normal gene-expression, secretion and processing machinery; the operation supplies amino acids and represents elapsed growth, rather than treating nutrients as a differentiation instruction. No separate transcription/translation lesson is required here. The surface cells migrate and divide using existing local nutrition; their consumed material input explicitly provides oxygen, glucose and amino acids rather than implying that fuel alone builds tissue. A capillary sprout requires connection to another vessel before the model depicts through-flow. The fittings show the produced skin cells spreading into the open gap, new fibres joining the surviving supporting tissue, and the new vessel branch meeting another vessel. Before these fittings, the cell/fibre product views leave the corresponding gaps open; no creation and installation step both claim to close the same gap. These are local growth and incorporation, not detached grafts. Producer populations remain: support-building cells secrete fibres and edge cells produce descendants. The sprout remains attached to its parent vessel; local oxygen, glucose, amino acids and water supporting vessel growth are included rather than supplied by the chemical repair signal. Fibrin removal overlaps repair; the final operation selects its later visible consequence. Scars may persist and may not regain original tissue strength. Worth: closing a wound and restoring its strength require different living tissues. Sources: OpenStax [4.6 Tissue Injury and Aging](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-6-tissue-injury-and-aging), [18.5 Hemostasis](https://openstax.org/books/anatomy-and-physiology-2e/pages/18-5-hemostasis).
+> NOTE: Eight required actions including three implicit fittings. All changing wound objects remain views of the same local skin segment from `full-a-living-surface` and `full-renewal-breach`; the repaired segment is the endpoint, with no whole-body installation. Surface growth, matrix production and vessel sprouting are independently available and can proceed while debris clearance prepares the whole-wound view. The opening and first goal explicitly name that preparation before incorporation; the model orders the depicted gap clearance and closure, not all biological repair into non-overlapping phases. The support-building cells are fibroblasts making extracellular matrix, including collagen. They retain their normal gene-expression, secretion and processing machinery; the two cell groups each use a portion of the same supply. The operation represents elapsed growth. No separate transcription/translation lesson is required here. The surface cells migrate and divide using existing local nutrition; their consumed material input explicitly provides oxygen, glucose and amino acids rather than implying that fuel alone builds tissue. A capillary sprout requires connection to another vessel before the model depicts through-flow. The fittings show the produced skin cells spreading into the open gap, new fibres joining the surviving supporting tissue, and the new vessel branch meeting another vessel. Before these fittings, the cell/fibre product views leave the corresponding gaps open; no creation and installation step both claim to close the same gap. These are local growth and incorporation, not detached grafts. Producer populations remain: support-building cells secrete fibres and edge cells produce descendants. The sprout remains attached to its parent vessel; local oxygen, glucose, amino acids and water supporting vessel growth are included rather than supplied by the chemical repair signal. Fibrin removal overlaps repair; the final operation selects its later visible consequence. Scars may persist and may not regain original tissue strength. Worth: closing a wound and restoring its strength require different living tissues. Sources: OpenStax [4.6 Tissue Injury and Aging](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-6-tissue-injury-and-aging), [18.5 Hemostasis](https://openstax.org/books/anatomy-and-physiology-2e/pages/18-5-hemostasis).
 
 ## `full-renewal-turnover` Still becoming
 background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
@@ -1734,7 +1756,7 @@ background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
 The parts you built now return at one whole-body scale. Prepare the head, chest, lower body and skin in whichever order helps you see their connections. The Chest region is the completed breathing apparatus shown at this scale, with its diaphragm, heart and lungs already present. The model supplies unstudied tissues and the opposite arm. Finish each region, join them, then fit the skin covering.
 
 **Goals**
-- Place the eye and ears in the head -- `nervous-system-model`[`art-eye-with-optic-nerve`, `final-ears`]
+- Fit the eye and ears for vision, hearing and balance -- `nervous-system-model`[`art-eye-with-optic-nerve`, `final-ears`]
 - Prepare both regions: gut and urinary organs below; arm and lymph vessels at the chest
   - both: Lower body[`art-digestive-tract`, `final-urinary-organs`]
   - and: `atlas-final-chest`[`art-arm-assembly`, `art-lymph-drainage-network`]
@@ -1755,6 +1777,8 @@ The parts you built now return at one whole-body scale. Prepare the head, chest,
 - `nervous-system-model`
   [`final-ears`]
   {The near-side ear fills its temporal receiving region, representing the completed hearing and balance structures at this scale. Its cranial connections meet the same head; other fitted parts remain.}
+
+  The ear sends the brain information about sound and movement. The hearing cells detect vibrations, and the balance organs sense how the head moves.
 - `art-eye-with-optic-nerve`
 - `final-ears` Ears
   - icon: ![Anatomical illustration](assets/composition-review/finale/assets/ears.png) (center 1120px, 105px)

@@ -38,7 +38,9 @@ for (const [chapter, {items}] of chapters.entries()) {
     assert.ok(entry.startsWith('**' + names[id] + '**\n\n'), id);
     assert.doesNotMatch(names[id], /\b(with|without|awaiting|ready for|missing)\b/i, id);
     const images = Array.from(entry.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g), m => m[1]);
-    assert.deepEqual(images, [moving ?? icons[id]], id);
+    // The shared rear-hub result uses the close-up of the four rubber pockets.
+    const illustrated = id === 'id:rearcentred' ? icons['id:cush'] : icons[id];
+    assert.deepEqual(images, [moving ?? illustrated], id);
   }
   const entries = encyclopediaEntries(story, state);
   assert.equal(new Set(entries.map(e => e.name)).size, entries.length);

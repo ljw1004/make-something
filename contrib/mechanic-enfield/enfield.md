@@ -129,11 +129,11 @@ Between one thump of the Bullet and the next, the crank turns twice.
 
   ![Crank assembly](assets/items/crank-animated.webp)
 
-  {The big end of the rod follows the crankpin in a circle. As the crank turns, the piston moves straight up and down.}
+  {In the cutaway, the closed eye of the rod slips over the crankpin. The near end of the shaft slides into place. As the crank turns, the piston moves straight up and down.}
 
   Watch the bottom of the connecting rod go round like a bicycle pedal. Its pin sits 45 mm off centre, so the piston travels 90 mm from top to bottom.
 
-  The heavy disc is a flywheel. A second one normally sits on the near side of the rod. The flywheels store energy as the burning petrol drives the piston down. That keeps the crank turning through the next three strokes.
+  The rod has a closed eye. It slips over the crankpin before the second flywheel goes on. In this cutaway you can see the whole far flywheel and just the centre of the near one. The flywheels store energy as the burning petrol drives the piston down. That keeps the crank turning through the next three strokes.
 
 **Combinations**
 - `rings` [consume] + `piston` [transform] -> `slug` (tutorial)
@@ -154,7 +154,9 @@ Air flowing between the fins keeps the iron cylinder cool.
 **Goals**
 - Main bearing in the crankcase -- `seat`
 - next: Iron barrel over the piston -- `short`
-- Gasket under the barrel -- `sealed`
+- Base gasket in place
+  - either: `sealed`
+  - or: `gasketed`
 
 **Items**
 - `case` Crankcase
@@ -206,6 +208,13 @@ Air flowing between the fins keeps the iron cylinder cool.
 
   {The flywheel sits on a shaft in the bearing. The piston stands above the crankcase.}
 
+- `gasketed` Crankcase with base gasket
+  - icon: ![Crankcase with base gasket](assets/items/gasketed.webp)
+
+  ---
+
+  {A thin copper-coloured gasket lies on the ledge around the piston.}
+
 - `short` Iron-barrel engine
   - icon: ![Iron-barrel engine](assets/items/short-animated.webp)
   - from chapter `bench4` icon: ![Iron-barrel engine](assets/items/short-4.webp)
@@ -226,6 +235,8 @@ Air flowing between the fins keeps the iron cylinder cool.
 - `bearing` [consume] + `case` [transform] -> `seat`
 - `base` [consume] + `barrel` [transform] -> `sealed`
 - `crank` [consume] + `seat` [transform] -> `bottom`
+- `base` [consume] + `bottom` [transform] -> `gasketed`
+- `barrel` [consume] + `gasketed` [transform] -> `short`
 - `sealed` [consume] + `bottom` [transform] -> `short`
 
 ## `bench3` Cylinder head
@@ -564,8 +575,7 @@ A twist of the throttle lets more air and petrol into the engine.
 
 **Goals**
 - Needle in the throttle slide -- `meter`
-- next: Needle inside the jet -- `throttle`
-- next: Float on its hinge -- `level`
+- next: Needle in the jet and float on its hinge -- `level`
 - next: Float chamber in place -- `carb`
 - Jet in the carburettor body -- `nozzle`
 
@@ -619,12 +629,19 @@ A twist of the throttle lets more air and petrol into the engine.
 
   {A brass point hangs from the silver cylinder.}
 
+- `hinged` Carburettor without slide
+  - icon: ![Carburettor without slide](assets/items/hinged.webp)
+
+  ---
+
+  {The float hangs beneath the jet. The bore at the top is open.}
+
 - `level` Carburettor without float chamber
   - icon: ![Carburettor without float chamber](assets/items/level.webp)
 
   ---
 
-  {Two amber floats hang from a hinge beneath the body. The short needle points up into the fuel inlet.}
+  {The long needle enters the jet from above. Beside it, a short needle rises from the float hinge to the fuel inlet.}
 
 - `nozzle` Carburettor body
   - icon: ![Carburettor body](assets/items/nozzle.webp)
@@ -660,6 +677,8 @@ A twist of the throttle lets more air and petrol into the engine.
 - `needle` [consume] + `slide` [transform] -> `meter`
 - `jet` [consume] + `body` [transform] -> `nozzle`
 - `meter` [consume] + `nozzle` [transform] -> `throttle`
+- `float` [consume] + `nozzle` [transform] -> `hinged`
+- `meter` [consume] + `hinged` [transform] -> `level`
 - `float` [consume] + `throttle` [transform] -> `level`
 - `bowl` [consume] + `level` [transform] -> `carb`
 
@@ -673,7 +692,6 @@ It takes thousands of volts to make a spark jump the tiny gap in the plug.
 
 **Goals**
 - Ignition coil -- `coil`
-- next: Contact breaker wired to the coil -- `breaker`
 - next: Spark across the gap -- `spark`
 - Lead on the spark plug -- `capped`
 
@@ -756,6 +774,13 @@ It takes thousands of volts to make a spark jump the tiny gap in the plug.
 
   {A red wire runs from the coil to the hinged contact breaker.}
 
+- `wiredplug` Coil and spark plug
+  - icon: ![Coil and spark plug](assets/items/wiredplug.webp)
+
+  ---
+
+  {A thick black lead arches from the coil to the plug. The lower winding has a free end.}
+
 - `spark` Ignition system
   - icon: ![Ignition system](assets/items/spark-animated.webp)
   - from chapter `bench21` icon: ![Ignition system](assets/items/spark-21.webp)
@@ -766,7 +791,9 @@ It takes thousands of volts to make a spark jump the tiny gap in the plug.
 
   ![Ignition system](assets/items/spark-animated.webp)
 
-  {The cutaway shows a spark as the contacts open. On the bike, the coil sits in a black can and a cap covers the contacts.}
+  {In the demonstration, two leads run to a workshop battery beside the coil. A spark jumps as the contacts open. On the bike, the coil sits in a black can and a cap covers the contacts.}
+
+  The workshop battery on the left powers this demonstration. The Bullet carries its own battery on the frame.
 
   Watch the little pair of contacts below the spark plug. The moment they part, a spark jumps across the gap in the plug.
 
@@ -777,6 +804,8 @@ It takes thousands of volts to make a spark jump the tiny gap in the plug.
 - `thick` [consume] + `inside` [transform] -> `coil`
 - `lead` [consume] + `plug` [transform] -> `capped`
 - `points` [consume] + `coil` [transform] -> `breaker`
+- `capped` [consume] + `coil` [transform] -> `wiredplug`
+- `points` [consume] + `wiredplug` [transform] -> `spark`
 - `capped` [consume] + `breaker` [transform] -> `spark`
 
 ## `bench8` Clutch
@@ -959,6 +988,13 @@ A tap of the rider’s right heel takes the Bullet straight from fourth gear to 
 
   In 1946 Royal Enfield gave riders a shortcut. A tap of the right heel on a separate lever takes the gearbox from second, third or fourth straight into neutral. The engine can turn without driving the wheel.
 
+- `forkedgear` Sliding gear and fork
+  - icon: ![Sliding gear and fork](assets/items/forkedgear.webp)
+
+  ---
+
+  {The fork straddles the groove in the gear. The shaft hole through its centre is open.}
+
 - `select` Mainshaft
   - icon: ![Mainshaft](assets/items/select.webp)
 
@@ -1021,6 +1057,8 @@ A tap of the rider’s right heel takes the Bullet straight from fourth gear to 
 
 **Combinations**
 - `slider` [consume] + `main` [transform] -> `select`
+- `fork` [consume] + `slider` [transform] -> `forkedgear`
+- `forkedgear` [consume] + `main` [transform] -> `shift`
 - `fork` [consume] + `select` [transform] -> `shift`
 - `lay` [consume] + `gearcase` [transform] -> `lower`
 - `shift` [consume] + `lower` [transform] -> `pair`
@@ -1386,12 +1424,20 @@ When the brake stops the hub, it’s the spokes that stop the rim.
 
   {The inner tube shows at the inside lip with its little valve.}
 
-- `shod` Front wheel with open drum
-  - icon: ![Front wheel with open drum](assets/items/shod.webp)
+- `shod` Front wheel and open drum
+  - icon: ![Front wheel and open drum](assets/items/shod.webp)
 
   ---
 
+  **Front wheel and open drum**
+
+  ![Front wheel and open drum](assets/items/shod.webp)
+
   {A ribbed tyre surrounds the rim. The open drum is still visible.}
+
+  The hollow drum at the hub receives the front brake. Look at the spokes where they join the edge of the hub.
+
+  Follow a spoke from the rim towards the hub. It misses the centre by quite a distance. That angle gives the spoke leverage. When the brake slows the hub, some spokes pull harder on the rim and slow it too.
 
 - `front` Front wheel
   - icon: ![Front wheel](assets/items/front.webp)
@@ -1406,8 +1452,6 @@ When the brake stops the hub, it’s the spokes that stop the rim.
   {The brake plate closes the hub. Its two arms are linked.}
 
   The brake grips the wheel at its centre, the hub. The tyre grips the road out at the rim. The spokes connect the two.
-
-  Follow a spoke from the rim towards the hub. It misses the centre by quite a distance. That angle gives the spoke leverage. When the brake slows the hub, some spokes pull harder on the rim and slow it too.
 
 **Combinations**
 - `hub` [consume] + `rim` [transform] -> `centred`
@@ -1425,8 +1469,7 @@ background: ![Work surface](assets/jali.webp)
 Rubber blocks inside the hub soften each tug of the chain.
 
 **Goals**
-- Rubber blocks in the hub -- `cush`
-- next: Hub inside the rim -- `rearcentred`
+- Cushioned hub inside the rim -- `rearcentred`
 - next: Spokes in place -- `rearlace`
 - next: Tyre on the rim -- `quick`
 - next: Sprocket on the rear wheel -- `rear`
@@ -1482,8 +1525,29 @@ Rubber blocks inside the hub soften each tug of the chain.
 
   {A long bright spoke has a small head at one end.}
 
-- `cush` Cush drive
-  - icon: ![Cush drive](assets/items/cush.webp)
+- `cush` Cushioned rear hub
+  - icon: ![Cushioned rear hub](assets/items/cush.webp)
+
+  ---
+
+  {Four black blocks fill the pockets around the hub. Each block has a slot in the middle.}
+
+- `rearbrake` Rear brake and sprocket
+  - icon: ![Rear brake and sprocket](assets/items/rearbrake.webp)
+
+  ---
+
+  {A single brake arm lies inside the ring of sprocket teeth.}
+
+- `barecentre` Bare hub inside rim
+  - icon: ![Bare hub inside rim](assets/items/barecentre.webp)
+
+  ---
+
+  {The hub sits in the middle of the rim with all four pockets open.}
+
+- `rearcentred` Cush drive
+  - icon: ![Cush drive](assets/items/rearcentred.webp)
 
   Those four slots are where the pull of the chain reaches the wheel. The rubber takes the jolt.
 
@@ -1493,25 +1557,11 @@ Rubber blocks inside the hub soften each tug of the chain.
 
   ![Cush drive](assets/items/cush.webp)
 
-  {Four black blocks fill the pockets around the hub. Each block has a slot in the middle.}
+  {The hub sits inside the bare rim. The slots in the rubber blocks face out.}
 
   A single-cylinder engine delivers its power in a series of pulses. The cush drive softens each pulse on its way to the back wheel.
 
   Four metal blades on the back of the sprocket drum fit into the slots in these rubber blocks. Each time the chain pulls, the blades squeeze the rubber a little.
-
-- `rearbrake` Rear brake and sprocket
-  - icon: ![Rear brake and sprocket](assets/items/rearbrake.webp)
-
-  ---
-
-  {A single brake arm lies inside the ring of sprocket teeth.}
-
-- `rearcentred` Rear hub inside rim
-  - icon: ![Rear hub inside rim](assets/items/rearcentred.webp)
-
-  ---
-
-  {The hub sits inside the bare rim. The slots in the rubber blocks face out.}
 
 - `rearlace` Rear wheel without tyre
   - icon: ![Rear wheel without tyre](assets/items/rearlace.webp)
@@ -1546,6 +1596,8 @@ Rubber blocks inside the hub soften each tug of the chain.
 **Combinations**
 - `rubber` [consume] + `rearhub` [transform] -> `cush`
 - `rearplate` [consume] + `toothed` [transform] -> `rearbrake`
+- `rearhub` [consume] + `hoop` [transform] -> `barecentre`
+- `rubber` [consume] + `barecentre` [transform] -> `rearcentred`
 - `cush` [consume] + `hoop` [transform] -> `rearcentred`
 - `wires` [consume] + `rearcentred` [transform] -> `rearlace`
 - `backtyre` [consume] + `rearlace` [transform] -> `quick`
@@ -1570,7 +1622,7 @@ The oil in the fork keeps the bike from bouncing after a bump.
 
   ---
 
-  {Each hollow lower tube has a clamp for the axle.}
+  {An opening in each slider shows amber oil above the axle clamp.}
 
 - `stanchion` Fork tubes
   - icon: ![Fork tubes](assets/items/stanchion.webp)
@@ -1605,14 +1657,14 @@ The oil in the fork keeps the bike from bouncing after a bump.
 
   ---
 
-  {A narrow tube slides inside each wider one. A long opening shows the empty space inside.}
+  {A narrow tube slides inside each wider one. Oil shows in the lower openings and the upper tubes have room for the springs.}
 
 - `leg` Fork legs
   - icon: ![Fork legs](assets/items/leg.webp)
 
   ---
 
-  {A coil shows through each opening.}
+  {The coil springs sit above the oil in both legs.}
 
 - `pairlegs` Fork without mudguard
   - icon: ![Fork without mudguard](assets/items/pairlegs.webp)
@@ -1631,11 +1683,11 @@ The oil in the fork keeps the bike from bouncing after a bump.
 
   ![Front fork](assets/items/forks-animated.webp)
 
-  {A curved guard bridges the two lower legs. In the demonstration the legs rise and fall together.}
+  {A curved guard bridges the two lower legs. In the demonstration, both sliders rise and fall together and the cutaway shows amber oil inside them.}
 
   The front fork holds the wheel and lets the rider steer. Watch both legs shorten together, just as they do over a bump.
 
-  Springs inside the fork push the wheel back down. Oil squeezes through narrow passages as the legs slide. This slows the bounce and warms the oil a little.
+  Springs inside the fork push the wheel back down. Look for the amber oil in the lower part of each leg. As the leg shortens, oil squeezes through narrow passages. This slows the bounce and warms the oil a little.
 
 **Combinations**
 - `stanchion` [consume] + `sliderleg` [transform] -> `telescopic`
@@ -1916,8 +1968,7 @@ Even at this stage you could wheel the Bullet out of the workshop.
 **Goals**
 - Steering bearings and rear mudguard on the frame -- `readyframe`
 - next: Fork through the steering bearings -- `steered`
-- next: Handlebar on the fork -- `guards`
-- next: Both wheels on the chassis -- `roller`
+- next: Both wheels and handlebar on the chassis -- `roller`
 
 **Items**
 - `race` Steering bearing
@@ -1961,6 +2012,27 @@ Even at this stage you could wheel the Bullet out of the workshop.
   ---
 
   {The fork stem projects through the steering bearings. Its top is bare.}
+
+- `frontonly` Chassis with front wheel
+  - icon: ![Chassis with front wheel](assets/items/frontonly.webp)
+
+  ---
+
+  {Only the front wheel is on the chassis. The fork stem projects above the yoke.}
+
+- `rearonly` Chassis with rear wheel
+  - icon: ![Chassis with rear wheel](assets/items/rearonly.webp)
+
+  ---
+
+  {The wheel sits beneath the rear mudguard. The fork ends are bare.}
+
+- `bothwheels` Chassis without Casquette
+  - icon: ![Chassis without Casquette](assets/items/bothwheels.webp)
+
+  ---
+
+  {The chassis stands on both wheels. The fork stem sticks up between the tops of the fork legs.}
 
 - `guards` Chassis without wheels
   - icon: ![Chassis without wheels](assets/items/guards.webp)
@@ -2006,6 +2078,13 @@ Even at this stage you could wheel the Bullet out of the workshop.
 - `race` [consume] + `guarded` [transform] -> `readyframe`
 - `forks` [consume] + `readyframe` [transform] -> `steered`
 - `bars` [consume] + `steered` [transform] -> `guards`
+- `front` [consume] + `steered` [transform] -> `frontonly`
+- `rear` [consume] + `steered` [transform] -> `rearonly`
+- `rear` [consume] + `frontonly` [transform] -> `bothwheels`
+- `front` [consume] + `rearonly` [transform] -> `bothwheels`
+- `bars` [consume] + `frontonly` [transform] -> `firstfront`
+- `bars` [consume] + `rearonly` [transform] -> `firstrear`
+- `bars` [consume] + `bothwheels` [transform] -> `roller`
 - `front` [consume] + `guards` [transform] -> `firstfront`
 - `rear` [consume] + `guards` [transform] -> `firstrear`
 - `rear` [consume] + `firstfront` [transform] -> `roller`
@@ -2140,6 +2219,20 @@ At the factory near Madras, painters still stripe Bullet tanks by hand.
 
   {A bright ring end projects from a canvas pocket.}
 
+- `boxroll` Toolbox with empty roll
+  - icon: ![Toolbox with empty roll](assets/items/boxroll.webp)
+
+  ---
+
+  {An empty canvas pocket faces out through the open door.}
+
+- `boxspanner` Toolbox with spanner
+  - icon: ![Toolbox with spanner](assets/items/boxspanner.webp)
+
+  ---
+
+  {A silver spanner rests inside the open box. Both rings are visible.}
+
 - `tools` Toolbox
   - icon: ![Toolbox](assets/items/tools.webp)
   - from chapter `bench22` icon: ![Toolbox](assets/items/tools-22.webp)
@@ -2172,6 +2265,10 @@ At the factory near Madras, painters still stripe Bullet tanks by hand.
 - `lid` [consume] + `uncapped` [transform] -> `tank`
 - `tap` [consume] + `untapped` [transform] -> `tank`
 - `spanner` [consume] + `pouch` [transform] -> `toolroll`
+- `spanner` [consume] + `toolbox` [transform] -> `boxspanner`
+- `pouch` [consume] + `toolbox` [transform] -> `boxroll`
+- `pouch` [consume] + `boxspanner` [transform] -> `tools`
+- `spanner` [consume] + `boxroll` [transform] -> `tools`
 - `toolroll` [consume] + `toolbox` [transform] -> `tools`
 
 ## `bench20` Saddle and engine covers
@@ -2302,7 +2399,15 @@ A second chain carries power from the gearbox to the rear wheel.
 
   ---
 
-  {A short rubber sleeve projects from the top of a tall black box.}
+  **Air cleaner**
+
+  ![Air cleaner](assets/items/airbox.webp)
+
+  {A metal bracket runs down the side of a tall black box. A short rubber sleeve projects from the top.}
+
+  The air cleaner traps dust before it can enter the engine. Its bracket fixes to the frame. The carburettor sits on the engine, which shakes as it runs.
+
+  The ribbed rubber sleeve joins the two. It can flex while keeping dust out of the clean air on its way to the carburettor.
 
 - `battery` Battery and carrier
   - icon: ![Battery and carrier](assets/items/battery.webp)
@@ -2358,9 +2463,13 @@ A second chain carries power from the gearbox to the rear wheel.
 - `chainshield` Chassis
   - icon: ![Chassis](assets/items/chainshield.webp)
 
+  ![Mountings for the air cleaner and battery carrier](assets/items/mountings.webp)
+
+  The two bolts on this side hold the air cleaner. The battery carrier fits on the far side. We’ll fit the air cleaner first.
+
   ---
 
-  {A black guard follows the chain round the top of the rear sprocket.}
+  {A black guard follows the chain round the top of the rear sprocket. Two mounting points show beneath the top tube, one on either side of the frame.}
 
 - `plugged` Chassis
   - icon: ![Chassis](assets/items/plugged.webp)
@@ -2444,7 +2553,7 @@ A second chain carries power from the gearbox to the rear wheel.
 
   ---
 
-  {The carburettor sits behind the cylinder. There’s room beside it for the battery.}
+  {The carburettor sits behind the cylinder. Both mounting brackets are still bare.}
 
 - `cleanwired` Chassis
   - icon: ![Chassis](assets/items/cleanwired.webp)
@@ -2514,7 +2623,7 @@ A second chain carries power from the gearbox to the rear wheel.
 
   ---
 
-  {There’s room for the battery beside the air cleaner.}
+  {The battery carrier fits on the far side of the frame, behind the air cleaner.}
 
 - `runner` Motorcycle chassis
   - icon: ![Motorcycle chassis](assets/items/runner.webp)

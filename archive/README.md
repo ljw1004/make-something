@@ -18,6 +18,10 @@ Keep one archive home per story study or project, using its earliest archive dat
 
 Supplied inspiration photographs, artwork and selected style references are valuable project material under the [retention policy](../docs/engineering.md#verification-records). Keep their originals in an indexed `inspiration/` or reference collection even when they were not used in the final artwork. When consolidating, inventory retained files before moving them, preserve distinct work and original image bytes, and verify against the original files or Git objects. Update navigation and supported export paths; keep historical prompts, source hashes and frozen reports identifiable as records of their original versions. Record provenance and any recovery limits in the project index or [working notes](../notes.md).
 
+### Learnt consistency
+
+The [cross-story audit](<2026.12.14 learnt-consistentcy/README.md>) records 146 findings across eleven stories, including the paused Cookbook work. See the [audit method](../docs/fun-and-evaluation.md#audit-for-good-ideas) and [implementation checks](../notes.md#14-december-2026--applying-the-outstanding-learnt-consistency-findings).
+
 ### Goals popup
 
 The [Goals popup study](<2026.12.13 goals popup study/README.md>) collects the layout, close mark and footer comparisons leading to design T, the reading button studies and the selected ending.

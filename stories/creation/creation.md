@@ -281,6 +281,7 @@ Sunlight turns ocean water into vapour. Clouds form, rain falls on land, and riv
   Dissolved salts mostly remain behind. This is why evaporation can move water out of a salty ocean without carrying its salt into the clouds.
 - Clouds
   - icon: ![Clouds](assets/icons/clouds.webp) (circular)
+  The droplets are still tiny. More water can help them grow heavy enough to fall.
 
   ---
 
@@ -693,6 +694,7 @@ Cells release oxygen into the sea, where it reacts with iron. Oxygen builds up i
 - Living cell [transform] + Oxygen [transform] -> Oxygen-using cells
 - Oxygen-using cells [transform] + Living cell [transform] -> Partnered cells
 - Oxygen-rich sky [transform] + Microbial mats [transform] -> Sheltered microbes
+- Oxygen [transform] + Microbial mats [transform] -> Sheltered microbes
 
 ## Multicellular life
 
@@ -788,7 +790,7 @@ Cells form colonies in the water. Their membranes let them exchange signals and 
 **Combinations**
 - Partnered cells [transform] + Water -> Cell colonies
 - Cell colonies [transform] + Membranes [transform] -> Multicellular life
-- Multicellular life [transform] + Sun [transform] -> Algae
+- Multicellular life [transform] + Light [transform] -> Algae
 - Multicellular life [transform] + Ocean [transform] -> Soft-bodied animals
 - Soft-bodied animals [transform] + Oxygen [transform] -> Swimming animals
 - Swimming animals [transform] + Light [transform] -> `eyes`
@@ -805,7 +807,7 @@ Kelp grips submerged rock and grows in cool water rich in nutrients. Corals buil
 - Grow a kelp forest -- Kelp forest
 - next: Hollow a sea cave with waves -- `cave`
 - Let corals build a limestone reef -- Coral reef
-- next: Bring kelp nurseries and coral reefs together along the coast -- Living coast
+- next: Let young fish shelter among both kelp and coral -- Living coast
 
 **Items**
 - Kelp forest
@@ -856,6 +858,15 @@ Kelp grips submerged rock and grows in cool water rich in nutrients. Corals buil
   **Nursery waters**
 
   Kelp provides hiding places from predators and supports small organisms that young fish can eat. Off central California, young kelp rockfish settle among the fronds near the surface. As they grow, they move down through the forest toward the holdfasts. [Field observations of young kelp rockfish](https://pubmed.ncbi.nlm.nih.gov/11137503/).
+- Reef nursery
+  - icon: ![Young fish sheltered between coral branches](assets/icons/reef-nursery.webp) (circular)
+
+  ---
+
+  **Reef nursery**
+
+  A small fish can dart between the branches of a coral where a larger hunter cannot follow. As the fish grows, it needs wider spaces and may move to a different part of the reef.
+
 - Living coast
   - icon: ![Living coast](assets/icons/coastal-mosaic.webp) (circular)
   Along this coast, young animals find food and shelter among kelp fronds and in the crevices of coral reefs.
@@ -892,6 +903,9 @@ Kelp grips submerged rock and grows in cool water rich in nutrients. Corals buil
 - Reef partnership [transform] + Mineral-rich sea [transform] -> Coral reef
 - Swimming animals [transform] + Kelp forest [transform] -> Nursery waters
 - Nursery waters [transform] + Coral reef [transform] -> Living coast
+- Swimming animals [transform] + Coral reef [transform] -> Reef nursery
+- Reef nursery [transform] + Kelp forest [transform] -> Living coast
+- Reef nursery [transform] + Nursery waters [transform] -> Living coast
 - Ocean [transform] + Air -> Waves
 - Waves [transform] + Intertidal Shore [transform] -> `cave`
 
@@ -1272,7 +1286,9 @@ background: ![Browsing world](assets/backgrounds/c15-browsing-world.webp)
 Flowers grow in sunlight. Insects carry pollen between them, helping seeds form. Wind blows seeds away, and animals spread them by eating fruit.
 
 **Goals**
-- Send seeds on the wind -- Windborne seeds
+- Spread seeds by wind and by animals
+  - and: Windborne seeds
+  - and: Seed dispersal
 - Spread flowering plants through the forest -- Flowering forest
 
 **Items**
@@ -1343,7 +1359,7 @@ Flowers grow in sunlight. Insects carry pollen between them, helping seeds form.
 
   **Seed dispersal**
 
-  A small mammal can carry fruit away from the parent plant before eating it. Seeds that it drops or passes in its dung may sprout in new places.
+  A bird or a small mammal can carry fruit away from the parent plant. Seeds dropped as it feeds or passed in its droppings may sprout in new places.
 - Flowering forest
   - icon: ![Flowering forest](assets/icons/large-flowering-forest.webp) (circular)
 
@@ -1351,7 +1367,7 @@ Flowers grow in sunlight. Insects carry pollen between them, helping seeds form.
 
   **Flowering forest**
 
-  Animals carry seeds of flowering plants to new parts of the forest. Seeds that reach suitable ground germinate, and their roots draw on nutrients returned by decomposition. Over generations, flowering plants become part of the renewing forest.
+  Wind can lift a winged seed over the trees. Animals can carry seeds inside fruit to another part of the forest. Seeds that reach suitable ground germinate, and their roots draw on nutrients returned by decomposition. Over generations, flowering plants become part of the renewing forest.
 
 **Combinations**
 - Shore plants [transform] + Sun [transform] -> Flowers
@@ -1361,7 +1377,9 @@ Flowers grow in sunlight. Insects carry pollen between them, helping seeds form.
 - Seeds [transform] + Air -> Windborne seeds
 - Seeds [transform] + Flowers -> Fruit
 - Fruit [transform] + Small furred animals [transform] -> Seed dispersal
+- Fruit [transform] + Birds [transform] -> Seed dispersal
 - Seed dispersal [transform] + Renewing forest [transform] -> Flowering forest
+- Windborne seeds [transform] + Renewing forest [transform] -> Flowering forest
 
 ## Seasons and landscapes
 
@@ -1542,7 +1560,7 @@ Grass feeds herds, and scent on the wind helps hunters find them. Insects feed o
 
   **Predator and prey**
 
-  A hunting mammal can follow a herd by the scent it leaves on the wind. The hunter still has to catch its prey, while a grazer that detects the hunter in time may escape. Changes in either population can also affect the plants the grazers eat.
+  A hunting mammal can follow a herd by scent or pick up its trail where the animals gather to drink. The hunter still has to catch its prey, while a grazer that detects the hunter in time may escape. Changes in either population can also affect the plants the grazers eat.
 - Dung
   - icon: ![Dung](assets/icons/dung.webp) (circular)
 
@@ -1597,11 +1615,12 @@ Grass feeds herds, and scent on the wind helps hunters find them. Insects feed o
 - Grassland [transform] + Limbed vertebrates [transform] -> Grazing herds
 - Small furred animals [transform] + Air -> Scent tracking
 - Scent tracking [transform] + Grazing herds [transform] -> Predator and prey
-- Grazing herds [transform] + Grassland [transform] -> Dung
+- Scent tracking [transform] + Watering place [transform] -> Predator and prey
+- Grazing herds [preserve] + Grassland [transform] -> Dung
 - Dung [transform] + Insects [transform] -> Dung beetles
 - Dung beetles [transform] + Soil [transform] -> Fertile grassland
 - Fertile grassland [transform] + Predator and prey [transform] -> Food web
-- Grazing herds [transform] + Water -> Watering place
+- Grazing herds [preserve] + Water -> Watering place
 
 ## Bird migration and island life
 
@@ -1728,7 +1747,7 @@ As the impact winter darkens the sky, trees in the flowering forest die and fall
 
 **Goals**
 - Help small mammals survive -- Small survivors
-- Grow new plants from surviving seeds -- Green shoots
+- Grow shoots from seeds the mammals left behind -- Green shoots
 
 **Items**
 - Fallen forest
@@ -1743,7 +1762,6 @@ As the impact winter darkens the sky, trees in the flowering forest die and fall
   Recovery depends partly on what remains: living roots, seeds, nearby vegetation and dead organic material. A forest floor stripped of its soil offers very different conditions from one still covered with fallen wood.
 - Deadwood refuge
   - icon: ![Deadwood refuge](assets/icons/deadwood-refuge.webp) (circular)
-  Fungi feed on fallen trees, using energy stored before the impact. The dead wood shelters small animals and supports food they can eat while few plants are growing.
 
   ---
 
@@ -1752,8 +1770,18 @@ As the impact winter darkens the sky, trees in the flowering forest die and fall
   Fallen wood contains energy previously captured by trees through photosynthesis. Fungi break down the wood, while small animals feed on fungi or on other organisms living inside it. Hollow trunks and loose bark also provide shelter.
 
   This food web relies on stored organic matter rather than immediate plant growth. It can persist through periods of reduced sunlight, but its food supply is finite and eventually needs replenishing.
+- Sheltered mammals
+  - icon: ![Two small mammals shelter in a fallen trunk](assets/icons/sheltered-mammals.webp) (circular)
+
+  ---
+
+  **Sheltered mammals**
+
+  The hollow of a fallen tree gives a small mammal cover from wind and predators. A safe hiding place solves only part of the problem. In the darkness after the impact, little fresh food is growing.
+
 - Small survivors
   - icon: ![Small survivors](assets/icons/small-survivors.webp) (circular)
+  Fungi feed on fallen trees, using energy stored before the impact. The dead wood shelters small animals and supports food they can eat while few plants are growing.
 
   ---
 
@@ -1788,6 +1816,8 @@ As the impact winter darkens the sky, trees in the flowering forest die and fall
 - Impact winter [transform] + Flowering forest [transform] -> Fallen forest
 - Fallen forest [transform] + Fungi [transform] -> Deadwood refuge
 - Deadwood refuge [transform] + Small furred animals [transform] -> Small survivors
+- Fallen forest [transform] + Small furred animals [transform] -> Sheltered mammals
+- Sheltered mammals [transform] + Fungi [transform] -> Small survivors
 - Small survivors [transform] + Seeds [transform] -> Seed cache
 - Seed cache [transform] + Soil [transform] -> Green shoots
 
@@ -1815,6 +1845,16 @@ Fungi return nutrients to the soil around new shoots. Insects pollinate the grow
   After a disturbance, trees can establish on open ground where surviving seeds or new arrivals germinate. Fast-growing species often benefit from abundant light and reduced competition.
 
   As their crowns spread, shade and leaf litter change conditions beneath them. Species that flourish in the first woodland may differ from those that grow well in an older forest.
+- Woodland flowers
+  - icon: ![Woodland flowers](assets/icons/woodland-flowers.webp) (circular)
+
+  ---
+
+  **Woodland flowers**
+
+  Sunlight reaches the ground between young trees. Flowering plants can flourish in these gaps while the woodland is still open.
+
+  A single plant may carry tight buds and open flowers on the same branch. As the buds open in turn, insects can visit the branch over several days.
 - Returning pollinators
   - icon: ![Returning pollinators](assets/icons/returning-pollinators.webp) (circular)
 
@@ -1822,9 +1862,9 @@ Fungi return nutrients to the soil around new shoots. Insects pollinate the grow
 
   **Returning pollinators**
 
-  As plants recover, insects can feed among their flowers again. Pollen carried between compatible flowers allows fertilization and seed production to resume.
+  A broken tree trunk can offer nesting holes to bees. When flowers open nearby, bees need travel only a short distance to find food.
 
-  The woodland supplies food and habitat; surviving insects supply the visitors. A forest recovering from disturbance needs relationships as well as individual trees. Restoring plants without their pollinators may leave some species unable to reproduce.
+  On a visit for nectar or pollen, a bee can pick up pollen on its body and carry it to another flower of the same species.
 - Returning fruit
   - icon: ![Returning fruit](assets/icons/returning-fruit.webp) (circular)
 
@@ -1896,11 +1936,14 @@ Fungi return nutrients to the soil around new shoots. Insects pollinate the grow
 - Green shoots [transform] + Fungi [transform] -> Pioneer woodland
 - Pioneer woodland [transform] + Insects [transform] -> Returning pollinators
 - Returning pollinators [transform] + Flowers -> Returning fruit
+- Pioneer woodland [transform] + Flowers -> Woodland flowers
+- Woodland flowers [transform] + Insects [transform] -> Returning fruit
 - Returning fruit [transform] + Small survivors [transform] -> Spreading mammals
 - Spreading mammals [transform] + Canopy life [transform] -> Tree dwellers
 - Spreading mammals [transform] + Ocean [transform] -> Whales
 - Spreading mammals [transform] + Air -> Bats
 - Returning pollinators [transform] + Spreading mammals [transform] -> Recovering world
+- Woodland flowers [transform] + Spreading mammals [transform] -> Recovering world
 
 ## An ice age
 
@@ -2264,7 +2307,7 @@ People tell stories about the heavens. Their wonder gives rise to curiosity. Why
   The changing appearance of the Moon marks this geometry; moonlight itself does not pull the water. Observers can notice the pattern long before they understand gravity. [NOAA: spring and neap tides](https://oceanservice.noaa.gov/facts/springtide.html).
 - Lunar hypothesis
   - icon: ![Lunar hypothesis](assets/icons/lunar-hypothesis.webp) (circular)
-  Why are some tides higher than others? Can it be connected to the skies?
+  Does the difference between high and low tide change with the phase of the Moon?
 
   ---
 
@@ -2275,13 +2318,13 @@ People tell stories about the heavens. Their wonder gives rise to curiosity. Why
   A prediction made before observing the result is a stronger test than an explanation adjusted afterward to fit whatever happened. Failed predictions can reveal a mistaken hypothesis, a missing factor or a problem with the measurements.
 - Discovery
   - icon: ![Seen from behind, an observer points to the high tide reaching a mark on the rock beneath the full Moon](assets/icons/discovery.webp) (circular)
-  There it is! We've discovered that full moons bring higher tides!
+  We marked the Moon’s phases on our calendar. There it is! The difference between high and low tide was greater near the full Moon than at the quarter Moon.
 
   ---
 
   **Discovery**
 
-  A lunar calendar can be used to predict which of two dates will have the greater tidal range. Observers can test that prediction by measuring high and low water against the same fixed point on both dates.
+  Recording the Moon’s phase beside each date on a calendar lets observers predict which of two dates will have the greater tidal range. Observers can test that prediction by measuring high and low water against the same fixed point on both dates.
 
   The larger range usually comes near the full Moon. It returns near the new Moon, too. At both phases the Sun, Earth and Moon are nearly in line, so the tidal effects of the Sun and Moon reinforce each other. These larger swings are called spring tides and occur in every season. The smaller swings near quarter Moons are called neap tides. [NOAA on spring and neap tides](https://oceanservice.noaa.gov/facts/springtide.html).
 - Night vision
@@ -2298,7 +2341,7 @@ People tell stories about the heavens. Their wonder gives rise to curiosity. Why
 **Combinations**
 - Social group [transform] + Call [transform] -> Language
 - Language [transform] + Memory [transform] -> Story
-- Story [transform] + Stars [transform] -> Constellations
+- Story [preserve] + Stars [transform] -> Constellations
 - Constellations [transform] + Seasons [transform] -> Calendar
 - `eyes` [transform] + Stars [transform] -> Wonder
 - Wonder [transform] + Language [transform] -> Question
@@ -2403,7 +2446,7 @@ In a dimly lit cave, we create art and songs about the world around us. We teach
   The first surviving instrument need not mark the beginning of music. Voices and objects made from perishable materials could have been used much earlier without leaving recognizable traces.
 - Teaching
   - icon: ![Teaching](assets/icons/teaching.webp) (circular)
-  People tell their children how they learned to predict the tides. The next generation can begin with what the last one learned.
+  A story or a song can teach children when to expect the highest tides. The next generation can begin with what the last one learned.
 
   ---
 
@@ -2424,6 +2467,7 @@ In a dimly lit cave, we create art and songs about the world around us. We teach
 - Call [transform] @ Painted cave with stars -> Echo
 - Echo [transform] + Memory [transform] -> Song
 - Discovery [transform] + Story [transform] -> Teaching
+- Discovery [transform] + Song [transform] -> Teaching
 
 ## A day of rest
 

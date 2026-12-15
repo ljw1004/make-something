@@ -17,6 +17,12 @@ Length is settled. Current priorities are playability, enjoyment, intelligibilit
 
 These threads can cross and return after a gap. A carried item should contribute evidence, an argument or a method to its next use. Shared subject matter alone does not justify a combination. Connections are not automatically claims of direct historical influence.
 
+Let either rival account meet the horses or the observations of Venus first. The common conclusion must explain both accounts even if the player saw only one intermediate reading. At the clinic, carry the shared comparison of the horses. Mara can request review as soon as she has the refusal and the records. Keep the decision pending until the player can explain what kinship establishes and what the records add.
+
+Let players compare the wood trials before interpreting moonlight and use either lunar tables or the tested clock to work out longitude. Keep the separate tasks of explaining heat and testing the clock. In the lead inquiry, reconstruct a published estimate, check the laboratory blank and only then disclose the modern measurements. In the logic passage, ask about bits before asking about switches.
+
+The observatory can start its trial from a surprising trace or a familiar comparison. Recall the wood trial in the explanation either way. Let readers put the finding alongside its records before asking what makes a source checkable. Keep the failed citation and the error-correction lesson in both routes to a message readers can check.
+
 ## Voice and action
 
 Put the player in successive investigators' positions. Give each scene a particular question and let the combinations do the explanatory work. A small calculation, an objection the player can judge, a contrasting observation or a disputed rule can explain an abstract idea without requiring an essay or a new way to enter answers.

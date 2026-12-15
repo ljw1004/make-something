@@ -104,6 +104,12 @@ plug_section_casting = _casting | cut(box(455,167,53,at=(0,-82.8,20.4)))
   | cut(_plug_window) | smooth(38)
   | mat("oxide red cast iron",color=(0.31,0.067,0.066),metallic=0.37,roughness=0.59)
 
+# Before the gasket arrives, keep the thin deck and the near half of
+# the chamber lips in section. Leave the plug-side bosses in place.
+deck_section_casting = _casting | cut(box(455,165,88,at=(0,-50,46.65)))
+  | cut(_plug_window) | smooth(38)
+  | mat("oxide red cast iron",color=(0.31,0.067,0.066),metallic=0.37,roughness=0.59)
+
 def seat(inner,outer) = revolve([(inner,13.8),(outer-0.3,11.3),(outer,12.1),
   (outer,15.3),(inner,15.3),(inner,13.8)],segs=72) | smooth(38)
   | mat("turned_z valve seat",color=(0.59,0.57,0.52),metallic=0.84,roughness=0.32)

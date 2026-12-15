@@ -141,6 +141,7 @@ for route in ("in", "screen", "foot"):
 ITEMS = {
     "Heater water valve": VALVE,
     "Heater water hose": HOSE,
+    "Little radiator with hose": [*CORE, *HOSE, m("heater_return"), m("heater_return_end")],
     "Little heater radiator": CORE,
     "Heater fan motor": MOTOR,
     "Barrel fan wheel": FAN,
@@ -152,6 +153,7 @@ ITEMS = {
     "Heater core": [r("Heater water line"), *CORE, m("heater_return"), m("heater_return_end")],
     "Heater fan": [*FAN, *MOTOR],
     "Heater box awaiting its radiator": [m("heater_case"), r("Heater fan")],
+    "Heater box without fan": [m("heater_case"), r("Heater core")],
     "Heater without an air flap": [r("Heater box awaiting its radiator"), r("Heater core")],
     "Air flap assembly": [*FLAP, *CABLE],
     "Heater without air ducts": [r("Heater without an air flap"), r("Air flap assembly")],
@@ -170,6 +172,7 @@ SCALE = {"Heater water valve": 1.45, "Heater control cable": 1.28}
 VIEWS = {}
 HIGHLIGHTS = {
     "Heater water line": ["Heater water valve"],
+    "Little radiator with hose": ["heater_feed"],
     "Heater without air ducts": [p.name for p in FLAP],
 }
 REWARDS = {"Heater fan": 2, "Cabin heater": 5}

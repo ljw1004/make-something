@@ -197,6 +197,7 @@ Augustine is a Christian bishop in Roman North Africa, writing a short handbook 
 - `gold-before-justice` [preserve] + `justice-above-gold` [preserve] -> `greed-not-gold`
 - `health-lost` + `greed-not-gold` [preserve] -> `being-hurt-is-not-the-same-as-doing-wrong`
 - `health-lost` + `genesis-creation-was-very-good` [preserve] -> `augustine-loss`
+- `being-hurt-is-not-the-same-as-doing-wrong` [preserve] + `genesis-creation-was-very-good` [preserve] -> `augustine-loss`
 
 > NOTE: Source `aug-evil`: [Augustine, Enchiridion §§9–15, 23–27, 42–52](https://www.newadvent.org/fathers/1302.htm). Created goodness, evil as privation, and the fallen will. §§26–27 and 42–48 describe inherited corruption and condemnation, distinct from an infant’s own acts; “inherited condition” must not be reduced to a learned habit or only bodily illness.
 
@@ -219,6 +220,23 @@ Peter promises to remain faithful to Jesus, then denies knowing him. Why is a si
 - Why would an infant need forgiveness? -- `condition-not-act`
 
 **Items**
+- `shared-inheritance` Both infants inherit Adam’s damaged nature
+  - from chapter `world-that-harms`: Augustine: Both infants inherit Adam’s damaged nature
+  - from chapter `trinity`: Both infants inherit Adam’s damaged nature
+  - from chapter `cathar-rite`: Augustine: Both infants inherit Adam’s damaged nature
+
+  Does the healthy child escape Adam’s inheritance?
+
+  One child is ill and the other healthy. Both descend from Adam. The injury his disobedience did to our nature reaches both children before either can choose.
+
+  *Both infants inherit Adam’s damaged nature*
+
+  ---
+
+  **What the children share**
+
+  In Augustine’s account, Adam’s disobedience affects the human nature his descendants receive. The two children illustrate the difference between inheriting that condition and choosing an act for oneself. [Enchiridion 26–27](https://www.newadvent.org/fathers/1302.htm).
+
 
 - `peters-promise` Consider: Peter promises to remain faithful to Jesus
   - from chapter `world-that-harms`: Augustine example: Peter promises to remain faithful to Jesus
@@ -411,10 +429,10 @@ Peter promises to remain faithful to Jesus, then denies knowing him. Why is a si
 
   Augustine also distinguishes this inherited bond from another person’s later misconduct. He argues that someone else’s subsequent wrongdoing cannot simply make the child guilty without the child’s consent. His explanation of original sin is thus a particular claim about humanity’s relation to Adam, not a general rule that infants acquire guilt from whatever adults around them do. [Letter 98.1–2](https://www.newadvent.org/fathers/1102098.htm).
 
-- `two-infants` Consider: one infant is ill, one well; neither chose wrong
-  - from chapter `world-that-harms`: Augustine example: one infant is ill, one well; neither chose wrong
-  - from chapter `trinity`: Consider: one infant is ill, one well; neither chose wrong
-  - from chapter `cathar-rite`: Augustine example: one infant is ill, one well; neither chose wrong
+- `two-infants` Consider: one infant is ill, one healthy. Does illness show a wrongful choice?
+  - from chapter `world-that-harms`: Augustine example: one infant is ill, one healthy. Does illness show a wrongful choice?
+  - from chapter `trinity`: Consider: one infant is ill, one healthy. Does illness show a wrongful choice?
+  - from chapter `cathar-rite`: Augustine example: one infant is ill, one healthy. Does illness show a wrongful choice?
 
   Imagine two infants, one ill and one healthy. Neither has chosen to do wrong. Illness does not show that one is more guilty than the other.
 
@@ -436,6 +454,8 @@ Peter promises to remain faithful to Jesus, then denies knowing him. Why is a si
 - `knowing-doing-gap` [preserve] + `love-help` [preserve] -> `aided-choice`
 - `two-infants` [preserve] + `augustines-church-baptizes-infants-for-forgiveness` [preserve] -> `why-forgive-an-infant-who-has-not-chosen-wrong`
 - `why-forgive-an-infant-who-has-not-chosen-wrong` [preserve] + `adam-condition` [preserve] -> `condition-not-act`
+- `two-infants` [preserve] + `adam-condition` [preserve] -> `shared-inheritance`
+- `shared-inheritance` [preserve] + `augustines-church-baptizes-infants-for-forgiveness` [preserve] -> `condition-not-act`
 
 > NOTE: Source `aug-grace`: [Augustine, On the Grace of Christ I](https://www.newadvent.org/fathers/15061.htm). Grace as inward help for willing and acting, beyond nature and instruction alone. I.49–50 uses Peter’s denial and repentance, citing Ambrose; Augustine understands Christ’s look as inward action upon Peter’s will. His Tractates on John 66.1 also distinguishes Peter’s genuine desire from his strength. These are scriptural cases interpreted by Augustine, not invented incidents.
 
@@ -1000,6 +1020,21 @@ Aquinas is now in Naples, writing about baptism. Water washes the body, but he s
 - next: Are these two rites saying the same thing? -- `rites-different`
 
 **Items**
+- `appointment-question` Who appointed each rite to give an inward gift?
+  - from chapter `coin-or-supper`: Aquinas: Who appointed each rite to give an inward gift?
+
+  Why compare washing with the laying on of hands?
+
+  The Lyon ritual promises the Spirit through hands and a Gospel book. Baptism promises new life through water. In each case a person performs a visible action and claims a gift only God can give.
+
+  *Who appointed each rite to give an inward gift?*
+
+  ---
+
+  **Two claims about outward acts**
+
+  For Aquinas the decisive question concerns authority. If God alone can give grace, the person performing a ceremony cannot establish its power by choosing a gesture. [Summa theologiae III, q.64, a.2](https://www.newadvent.org/summa/4064.htm#article2).
+
 
 - `aquinass-example-the-axe-cuts-the-wood` Consider: the axe cuts the wood
   - from chapter `coin-or-supper`: Aquinas example: the axe cuts the wood
@@ -1091,6 +1126,8 @@ Aquinas is now in Naples, writing about baptism. Water washes the body, but he s
 
   God appointed baptism and works through water to give the soul new life. Cathar ministers lay hands and a Gospel book on the believer, promising forgiveness and the Holy Spirit. They appeal to the apostles’ laying on of hands in Acts.
 
+  The minister asked who made the hands that give the blessing. Even if God made them, we still have to ask whether he appointed this use of them.
+
   *Using water or hands does not prove that a rite comes from God*
 
   ---
@@ -1109,6 +1146,8 @@ Aquinas is now in Naples, writing about baptism. Water washes the body, but he s
 - `aquinass-example-the-axe-cuts-the-wood` [preserve] + `the-craftsperson-uses-the-axe-to-make-a-bed` [preserve] -> `dependent-tool`
 - `dependent-tool` [preserve] + `instituted-baptism` [preserve] -> `instrumental-baptism`
 - `instrumental-baptism` + `the-rite-claims-a-spiritual-gift-through-hands-and` -> `rites-different`
+- `the-rite-claims-a-spiritual-gift-through-hands-and` [preserve] + `instituted-baptism` [preserve] -> `appointment-question`
+- `appointment-question` [preserve] + `instrumental-baptism` [preserve] -> `rites-different`
 
 > NOTE: Source `summa-doctrine`: [Aquinas, Summa I q.1 aa.1,8](https://www.newadvent.org/summa/1001.htm). Reason and revelation; grace perfects nature. Augustine is an explicit authority in this question.
 
@@ -1133,6 +1172,21 @@ Aquinas turns to Communion, the Christian meal of bread and wine. Jesus said of 
 - Do water and bread have the same religious role? -- `two-material-roles`
 
 **Items**
+- `taste-question` How can this be Christ’s body if it still tastes like bread?
+  - from chapter `coin-or-supper`: Aquinas: How can this be Christ’s body if it still tastes like bread?
+
+  Should we distrust our taste?
+
+  Christ says “This is my body.” After the blessing our eyes still see bread and our tongues still taste it. What can the senses tell us about what we receive?
+
+  *How can this be Christ’s body if it still tastes like bread?*
+
+  ---
+
+  **The reach of the senses**
+
+  Thomas Aquinas takes the persistence of colour and taste seriously. In the Summa theologiae he asks how the senses can accurately report those qualities while the words of Christ speak of his body. [Summa theologiae III, q.75, a.5](https://www.newadvent.org/summa/4075.htm#article5).
+
 
 - `bread-taste` Consider: after the blessing, the bread still looks and tastes like bread
   - from chapter `coin-or-supper`: Aquinas example: after the blessing, the bread still looks and tastes like bread
@@ -1242,6 +1296,8 @@ Aquinas turns to Communion, the Christian meal of bread and wine. Jesus said of 
 **Combinations**
 - `jesus-this-is-my-body` [preserve] + `aquinas-what-was-bread-becomes-christs-body` [preserve] -> `aquinas-reads-christs-words-as-changing-bread-into-his`
 - `bread-taste` [preserve] + `aquinas-reads-christs-words-as-changing-bread-into-his` [preserve] -> `eucharist-account`
+- `jesus-this-is-my-body` [preserve] + `bread-taste` [preserve] -> `taste-question`
+- `taste-question` [preserve] + `aquinas-what-was-bread-becomes-christs-body` [preserve] -> `eucharist-account`
 - `eucharist-account` + `instrumental-baptism` -> `two-material-roles`
 
 > NOTE: Source `summa-eucharist`: [Aquinas, Summa III q.75 aa.1,2,4,5](https://www.newadvent.org/summa/4075.htm). Change of substance with sensible appearances remaining.
@@ -1515,7 +1571,9 @@ Luther says that faith in Christ makes us right with God. Good deeds do not earn
 
   Why feed the family if it earns us nothing?
 
-  With one coin and no supper, the household needs food before an indulgence letter. Christ served us freely. We can spend the coin on supper for the family’s sake.
+  Faith receives God’s acceptance as a gift. Christ served us freely, so we too can serve others freely.
+
+  With one coin and no supper, the household needs food before an indulgence letter. We can spend the coin on supper for the family’s sake.
 
   *Feeding the household serves others; it does not buy God’s acceptance*
 
@@ -1573,6 +1631,7 @@ Luther says that faith in Christ makes us right with God. Good deeds do not earn
 
 **Combinations**
 - `feed-before-letter` [preserve] + `christ-serves` [preserve] -> `care-not-purchase`
+- `feed-before-letter` [preserve] + `gift-acceptance` [preserve] -> `care-not-purchase`
 - `gift-acceptance` [preserve] + `aided-choice` [preserve] -> `two-grace-questions`
 - `body-practice` [preserve] + `care-not-purchase` -> `practice-not-price`
 
@@ -1590,11 +1649,26 @@ Huldrych Zwingli, the reformer of Zürich, meets Luther and other reformers at M
 
 **Goals**
 - (three goals are a lot but okay here because the Communion positions, the unbelieving guest, and shared agreement are distinct comparisons; the review found the three simultaneous questions intelligible)
-- What is received in Communion? -- `three-supper-accounts`
+- How does Luther’s account of the bread differ from the other two? -- `three-supper-accounts`
 - Does receiving the gift guarantee its benefit? -- `received-not-benefited`
 - What can these opponents agree on? -- `shared-belief-in-the-trinity-leaves-their-communion-dispute`
 
 **Items**
+- `trust-and-benefit` Without trust the guest misses forgiveness
+  - from chapter `trent-justification`: Luther: Without trust the guest misses forgiveness
+
+  What does the unbelieving guest miss?
+
+  Luther says that Christ promises forgiveness in Communion. Faith takes him at his word. A guest who eats without trusting the promise misses its benefit. That still leaves the question of what the guest eats.
+
+  *Without trust the guest misses forgiveness*
+
+  ---
+
+  **Trust in the promise**
+
+  Luther’s Small Catechism asks what benefit eating and drinking give and how a person receives that benefit. His answer turns on trusting the words “for you.” [Small Catechism, Sacrament of the Altar, questions 3–5](https://bookofconcord.org/small-catechism/).
+
 
 - `zwingli-a-ring-recalls-a-beloved-without-containing-their` Consider: a widow shows her husband’s ring and calls it “my late husband”
   - from chapter `trent-justification`: Zwingli example: a widow shows her husband’s ring and calls it “my late husband”
@@ -1865,6 +1939,8 @@ Huldrych Zwingli, the reformer of Zürich, meets Luther and other reformers at M
 - `two-presence-accounts` [preserve] + `zwingli-reading` -> `three-supper-accounts`
 - `unbelieving-guest` [preserve] + `luther-christs-words-give-his-body-with-the-bread` -> `guest-not-maker`
 - `guest-not-maker` [preserve] + `faith-benefit` [preserve] -> `received-not-benefited`
+- `unbelieving-guest` [preserve] + `faith-benefit` [preserve] -> `trust-and-benefit`
+- `trust-and-benefit` [preserve] + `luther-christs-words-give-his-body-with-the-bread` [preserve] -> `received-not-benefited`
 - `marburgs-signers-affirm-one-god-in-three-persons` + `trinity-bounded` [preserve] -> `shared-trinity`
 - `shared-trinity` [preserve] + `signed-supper` -> `shared-belief-in-the-trinity-leaves-their-communion-dispute`
 - `zwingli-reading` + `luther-christs-words-give-his-body-with-the-bread` -> `luther-zwingli-contrast`
@@ -2047,6 +2123,21 @@ Calvin also reports two troubling examples: images of Stephen’s attackers hono
 - (three goals are a lot but okay here because the changed prayer recipient and instrument comparison form one sequence, while the images and supposed relic pose separate questions)
 
 **Items**
+- `identity-question` How do we know whom or what we are honouring?
+  - from chapter `trent-reply`: Calvin: How do we know whom or what we are honouring?
+
+  What went wrong in both cases?
+
+  People honoured Stephen’s attackers as saints. Others honoured a stone as part of Peter’s body. In each case the worshippers were sure of an identity they had mistaken.
+
+  *How do we know whom or what we are honouring?*
+
+  ---
+
+  **Mistaken identities**
+
+  In his Treatise on Relics, Calvin uses mistakes about figures in pictures to question the confidence placed in the names attached to relics. Identifying the object and deciding whether to honour it are separate problems. [Treatise on Relics, p. 281](https://www.ccel.org/ccel/calvin/treatise_relics.v.html).
+
 
 - `friend-request` Believers may ask one another to pray for the Church
   - from chapter `trent-reply`: Calvin: Believers may ask one another to pray for the Church
@@ -2171,7 +2262,7 @@ Calvin also reports two troubling examples: images of Stephen’s attackers hono
   Calvin finds no divine command to address the dead and no promise that the requests reach them. In his view Christians already have a reason to pray with confidence, because Christ gives them access to God. Seeking a hearing through departed saints puts that confidence at risk. [Institutes III.20.19–24](https://www.ccel.org/ccel/calvin/institutes.v.xxi.html).
 
 - `agency-not-permission` God’s use of water does not show he permits prayers to saints
-  - from chapter `trent-reply`: Calvin: God’s use of water does not show he permits prayers to saints
+  - from chapter `trent-reply`: Calvin: May we address dead saints, and can they hear us?
 
   Does God using water in baptism justify addressing departed saints?
 
@@ -2251,6 +2342,8 @@ Calvin also reports two troubling examples: images of Stephen’s attackers hono
 - `saint-warrant-question` [preserve] + `instrumental-baptism` -> `agency-not-permission`
 - `stephen-and-attackers` [preserve] + `calvin-pictures` [preserve] -> `calvin-panel-answer`
 - `peters-supposed-brain` [preserve] + `pumice-report` [preserve] -> `reverence-and-scrutiny`
+- `stephen-and-attackers` [preserve] + `pumice-report` [preserve] -> `identity-question`
+- `identity-question` [preserve] + `peters-supposed-brain` [preserve] -> `reverence-and-scrutiny`
 - `reverence-and-scrutiny` + `calvin-even-genuine` -> `authenticity-not-permission`
 
 > NOTE: The prayer case follows [Augustine, Sermon 316.5](https://www.augustinus.it/latino/discorsi/discorso_455_testo.htm). Its invocation of Stephen and Paul is explicit. Calvin’s questions are applied editorially; this is not a documented response to that sermon. The same passage’s “picture” is not used as evidence of a physical artwork, since that interpretation is disputed.

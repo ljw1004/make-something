@@ -355,21 +355,21 @@ A cylinder takes in fuel and air, compresses the mixture, produces power and exp
 
   ---
 
-  {The large toothed wheel stands upright on one end of the shaft. Egg-shaped bumps run away from it.}
+  {The hole through the large sprocket lines up with the end of the camshaft. A short gap separates them.}
 
 - Block with an empty camshaft bore
   - icon: ![Block with an empty camshaft bore](assets/items/block-with-crank-sprocket.webp)
 
   ---
 
-  {A small toothed wheel sits on the nose of the crank. The space for the larger cam wheel above it is open.}
+  {A small toothed wheel lines up just ahead of the crank nose. The bore above it is empty.}
 
 - Block with bare crank nose
   - icon: ![Block with bare crank nose](assets/items/camshaft-in-the-block.webp)
 
   ---
 
-  {A second shaft runs alongside the cylinders, above the crank. Its large wheel stands out at the front.}
+  {A second shaft runs alongside the cylinders, above the crank. A large wheel is poised just beyond its tip.}
 
 - Bare timing sprockets
   - icon: ![Bare timing sprockets](assets/items/bare-timing-sprockets.webp)
@@ -377,14 +377,14 @@ A cylinder takes in fuel and air, compresses the mixture, produces power and exp
 
   ---
 
-  {Two wheels stand in the same plane on the front of the block. A dot on each rim faces the other dot.}
+  {Two wheels line up just clear of their shafts. A dot on each rim faces the other dot.}
 
 - Slack timing chain
   - icon: ![Slack timing chain](assets/items/slack-timing-chain.webp)
 
   ---
 
-  {The chain loops over both toothed wheels. One run bows outward between them.}
+  {The wheels sit on their shafts with the chain looped over both. One run bows outwards between them.}
 
 - Timing drive
   - icon: ![Timing drive](assets/items/tensioned-timing-chain.webp)
@@ -409,7 +409,7 @@ A cylinder takes in fuel and air, compresses the mixture, produces power and exp
 
   ---
 
-  {Four plugs tilt into the head, one per cylinder. Their ribbed tops show through openings in the cutaway casting.}
+  {Four plugs tilt into the head, one per cylinder. Below the valves the cutaway exposes a flat face with four curved openings.}
 
 - `head-sealed` Head
   - icon: ![Head](assets/items/cylinder-head-and-gasket.webp)
@@ -2165,6 +2165,20 @@ The rear axle rises and falls on its springs. Joints at both ends let the shaft 
 
   {The tube fork cups the other two arms of the cross. Four round bearing caps show, one in each fork ear.}
 
+- Capped sliding fork
+  - icon: ![Capped sliding fork](assets/items/ch15-capped-sliding-fork.webp)
+
+  ---
+
+  {Two round caps close the ears of the sliding fork. Two bare arms of the cross project sideways.}
+
+- Sliding joint with open flange ears
+  - icon: ![Sliding joint with open flange ears](assets/items/ch15-sliding-joint-with-open-flange-ears.webp)
+
+  ---
+
+  {The sliding fork carries two caps. The arms of the cross show through the open ears of the flange fork.}
+
 - Sliding joint without bearing cups
   - icon: ![Sliding joint without bearing cups](assets/items/ch15-sliding-joint-without-bearing-cups.webp)
 
@@ -2174,6 +2188,7 @@ The rear axle rises and falls on its springs. Joints at both ends let the shaft 
 
 - Sliding end joint
   - icon: ![Sliding end joint](assets/items/ch15-sliding-end-joint.webp)
+  - icon after creating Sliding joint with open flange ears: ![Sliding end joint](assets/items/ch15-sliding-end-joint-after-sliding-joint-with-open-flange-ears.webp)
 
   ---
 
@@ -2218,6 +2233,9 @@ The rear axle rises and falls on its springs. Joints at both ends let the shaft 
 - Flange joint [consume] + Drive shaft tube [transform] -> Shaft with one bare end
 - Flange fork [consume] + Cross in one fork [transform] -> Sliding joint without bearing cups
 - Roller-lined bearing cup [consume] + Sliding joint without bearing cups [transform] -> Sliding end joint
+- Roller-lined bearing cup [consume] + Cross in one fork [transform] -> Capped sliding fork
+- Flange fork [consume] + Capped sliding fork [transform] -> Sliding joint with open flange ears
+- Roller-lined bearing cup [consume] + Sliding joint with open flange ears [transform] -> Sliding end joint
 - Sliding end joint [consume] + Shaft with one bare end [transform] -> Propeller shaft
 - `gearbox-with-overdrive` [consume] + `pedal-operated-engine-clutch` [transform] -> Engine and gearbox
 - Propeller shaft [consume] + `driven-rear-axle` [transform] -> Drive shaft ready to couple
@@ -2864,10 +2882,11 @@ The brake pedal pushes a small piston into a cylinder of fluid. Pressure in the 
 - `front-hydraulic-brakes` Front brakes
   - icon: ![Front brakes](assets/items/ch20-front-brakes.webp)
   - from chapter "The car on its wheels" icon: ![Front brakes](assets/items/ch35-from20-front-brakes.webp)
+  - from chapter "The car on its wheels": Front brakes with open rear outlet
 
   ---
 
-  {A cutaway follows the pedal’s metal rod into a cylinder. Two flexible hoses end at calipers where pads pinch the spinning discs.}
+  {The pedal rod enters the master cylinder. Two hoses lead to calipers gripping the discs. One outlet on the junction is open.}
 
   The pedal pushes a small piston into a cylinder full of brake fluid. The same pressure acts on larger pistons in the calipers. Their larger area produces a stronger push over a shorter distance.
 
@@ -3325,7 +3344,7 @@ A hollow beam runs below each door. Together these beams help the open body resi
 **Goals**
 - Closed beam under the door -- Closed sill beam
 - next: Complete bodyshell -- `roadster-body-shell`
-- Centre tunnel in the floor -- Floor missing one sill beam
+- Both sills and centre tunnel in place -- Reinforced floor
 
 **Items**
 - Sill partition
@@ -3419,14 +3438,22 @@ A hollow beam runs below each door. Together these beams help the open body resi
 
   {The tunnel bridges the central gap. One deep sill runs parallel to it along the far edge. The near edge is still flat.}
 
-  The raised tunnel stiffens the floor in the same way that a fold stiffens a flat sheet.
+- Floor without a tunnel
+  - icon: ![Floor without a tunnel](assets/items/ch24-floor-without-a-tunnel.webp)
+
+  ---
+
+  {Two closed beams border the floor. A long gap separates the panels down the middle.}
 
 - Reinforced floor
   - icon: ![Reinforced floor](assets/items/ch24-floor-awaiting-its-rear-body.webp)
+  - icon after creating Floor without a tunnel: ![Reinforced floor](assets/items/ch24-floor-awaiting-its-rear-body-after-floor-without-a-tunnel.webp)
 
   ---
 
   {A deep closed beam runs along each outside edge of the floor, parallel to the raised tunnel.}
+
+  The raised tunnel stiffens the floor in the same way that a fold stiffens a flat sheet.
 
 - Engine bay
   - icon: ![Engine bay](assets/items/ch24-engine-bay.webp)
@@ -3459,6 +3486,8 @@ A hollow beam runs below each door. Together these beams help the open body resi
 - Outer sill panel [consume] + Open sill beam [transform] -> Closed sill beam
 - Transmission tunnel [consume] + Floor panels with one sill [transform] -> Floor missing one sill beam
 - Closed sill beam [consume] + Floor missing one sill beam [transform] -> Reinforced floor
+- Closed sill beam [consume] + Floor panels with one sill [transform] -> Floor without a tunnel
+- Transmission tunnel [consume] + Floor without a tunnel [transform] -> Reinforced floor
 - Front cockpit wall [consume] + Front rails and arches [transform] -> Engine bay
 - Rear body section [consume] + Reinforced floor [transform] -> Body missing its engine bay
 - Engine bay [consume] + Body missing its engine bay [transform] -> `roadster-body-shell`
@@ -4438,8 +4467,16 @@ Hot coolant flows through a small radiator inside the heater. A flap directs war
 
   {A small valve sits at one end of the curved hose, its lever pointing up.}
 
+- Little radiator with hose
+  - icon: ![Little radiator with hose](assets/items/ch31-little-radiator-with-hose.webp)
+
+  ---
+
+  {A flexible hose curves off the small finned radiator. Its free end stands apart from the copper end of the return pipe.}
+
 - Heater core
   - icon: ![Heater core](assets/items/ch31-heater-core.webp)
+  - icon after creating Little radiator with hose: ![Heater core](assets/items/ch31-heater-core-after-little-radiator-with-hose.webp)
 
   ---
 
@@ -4459,8 +4496,16 @@ Hot coolant flows through a small radiator inside the heater. A flap directs war
 
   {The drum of curved blades fills the round opening at one end of the open heater box.}
 
+- Heater box without fan
+  - icon: ![Heater box without fan](assets/items/ch31-heater-box-without-fan.webp)
+
+  ---
+
+  {The finned radiator fills the rectangular chamber. The round opening beside it is empty.}
+
 - Heater without an air flap
   - icon: ![Heater without an air flap](assets/items/ch31-heater-without-an-air-flap.webp)
+  - icon after creating Heater box without fan: ![Heater without an air flap](assets/items/ch31-heater-without-an-air-flap-after-heater-box-without-fan.webp)
 
   ---
 
@@ -4493,9 +4538,13 @@ Hot coolant flows through a small radiator inside the heater. A flap directs war
 **Combinations**
 - Heater water valve [consume] + Heater water hose [transform] -> Heater water line
 - Little heater radiator [consume] + Heater water line [transform] -> Heater core
+- Heater water hose [consume] + Little heater radiator [transform] -> Little radiator with hose
+- Heater water valve [consume] + Little radiator with hose [transform] -> Heater core
 - Heater fan motor [consume] + Barrel fan wheel [transform] -> Heater fan
 - Heater fan [consume] + Heater casing [transform] -> Heater box and fan
 - Heater core [consume] + Heater box and fan [transform] -> Heater without an air flap
+- Heater core [consume] + Heater casing [transform] -> Heater box without fan
+- Heater fan [consume] + Heater box without fan [transform] -> Heater without an air flap
 - Heater control cable [consume] + Air flap [transform] -> Air flap assembly
 - Air flap assembly [consume] + Heater without an air flap [transform] -> Heater without air ducts
 - Windscreen and foot outlets [consume] + Heater without air ducts [transform] -> `cabin-heater`
@@ -4638,9 +4687,11 @@ The batteries can power the lights with the engine stopped. With the engine runn
 
   ---
 
-  {Coloured dots trace the leads between the wiring bundle, lamp and dynamo. As the pulley speeds up the red lamp fades.}
+  {Two linked batteries supply the lamps while the pulley is still. As the dynamo speeds up, the red warning lamp fades and coloured dots travel back towards the batteries.}
 
   The same belt drives the fan, water pump and dynamo. Inside the dynamo, coils of wire spin in a magnetic field to generate electricity. Two stationary carbon brushes touch the spinning copper segments and carry current into the wires. When the dynamo voltage catches up with the battery voltage, the red warning light goes out.
+
+  Here the batteries from the starter circuit also supply the lights. The headlamps and rear lamps go on with the body panels. A loose branch of the same harness runs to the instruments behind the dashboard.
 
 **Combinations**
 - Dynamo outer casing [consume] + Dynamo rotor [transform] -> Rotor in dynamo casing
@@ -4762,21 +4813,21 @@ The grille lets air through to the radiator.
 
   ---
 
-  {The long bonnet and rounded front wings extend forward from the cabin. Behind the seats the boot lid sits flush.}
+  {Round headlamps flank the grille. Behind the seats the boot lid sits flush between the rear lamps.}
 
 - Body with open boot
   - icon: ![Body with open boot](assets/items/ch33-body-with-open-boot.webp)
 
   ---
 
-  {The grille sits between the front wings. At the rear the boot opening has a bare hinge at each side.}
+  {The grille sits between the front wings. A round headlamp sits in each wing. At the rear the boot opening has a bare hinge at each side.}
 
 - Body without a nose
   - icon: ![Body without a nose](assets/items/ch33-body-without-a-nose.webp)
 
   ---
 
-  {The badged lid fits flush into the rear deck. Seams outline its curved edges.}
+  {The badged lid fits flush into the rear deck between the red tail lamps.}
 
 - `finished-mgb-body` MGB body
   - icon: ![MGB body](assets/items/ch33-mgb-body.webp)
@@ -4883,12 +4934,33 @@ The accelerator opens two valves that admit more air and fuel to the engine. The
 
   {The wire hooks into the pedal lever beside a coil of black cable.}
 
+- Carburettors with cable
+  - icon: ![Carburettors with cable](assets/items/ch34-carburettors-with-cable.webp)
+
+  ---
+
+  {A black cable hooks onto the throttle lever between the carburettors. A metal nipple sticks out of the free end.}
+
 - Throttle assembly
   - icon: ![Throttle assembly](assets/items/ch34-throttle-assembly.webp)
 
   ---
 
   {A loop of cable links the pedal to the two carburettors. The two round throttle plates tilt together as the pedal dips.}
+
+- Engine with exhaust
+  - icon: ![Engine with exhaust](assets/items/ch34-engine-with-exhaust.webp)
+
+  ---
+
+  {The exhaust branches curve down from the head. Two inlet ports above them are open. The spark plugs have bare tips.}
+
+- Engine without carburettors
+  - icon: ![Engine without carburettors](assets/items/ch34-engine-without-carburettors.webp)
+
+  ---
+
+  {Four leads now reach the plugs. On the other side of the head two inlet ports stand open above the exhaust branches.}
 
 - Engine without ignition
   - icon: ![Engine without ignition](assets/items/ch34-engine-awaiting-ignition.webp)
@@ -4899,6 +4971,7 @@ The accelerator opens two valves that admit more air and fuel to the engine. The
 
 - Engine without ignition leads
   - icon: ![Engine without ignition leads](assets/items/ch34-engine-without-ignition-leads.webp)
+  - icon after creating Engine with exhaust: ![Engine without ignition leads](assets/items/ch34-engine-without-ignition-leads-after-engine-with-exhaust.webp)
 
   ---
 
@@ -4928,10 +5001,16 @@ The accelerator opens two valves that admit more air and fuel to the engine. The
 - Silencer assembly [consume] + Open exhaust downpipe [transform] -> Exhaust system
 - Accelerator pedal [consume] + Accelerator cable [transform] -> Throttle pedal assembly
 - Throttle pedal assembly [consume] + `twin-carburettors-with-fuel` [transform] -> Throttle assembly
+- Accelerator cable [consume] + `twin-carburettors-with-fuel` [transform] -> Carburettors with cable
+- Accelerator pedal [consume] + Carburettors with cable [transform] -> Throttle assembly
 - Throttle assembly [consume] + `rear-drive-on-wheels` [transform] -> Engine without ignition
+- Exhaust system [consume] + `rear-drive-on-wheels` [transform] -> Engine with exhaust
 - `ignition-for-four-cylinders` [consume] + Engine without ignition [transform] -> Engine without an exhaust
 - Exhaust system [consume] + Engine without an exhaust [transform] -> `engine-and-rear-drive`
 - Exhaust system [consume] + Engine without ignition [transform] -> Engine without ignition leads
+- Throttle assembly [consume] + Engine with exhaust [transform] -> Engine without ignition leads
+- `ignition-for-four-cylinders` [consume] + Engine with exhaust [transform] -> Engine without carburettors
+- Throttle assembly [consume] + Engine without carburettors [transform] -> `engine-and-rear-drive`
 - `ignition-for-four-cylinders` [consume] + Engine without ignition leads [transform] -> `engine-and-rear-drive`
 
 ## The car on its wheels
@@ -5181,7 +5260,9 @@ The dashboard sits beneath the windscreen. The jack and copper-faced wheel hamme
 **Goals**
 - Wired dashboard -- Dashboard assembly
 - next: Complete 1966 MGB -- 1966 MGB roadster
-- Heater and carpets fitted -- Cockpit ready for its dashboard
+- Heater and carpets fitted
+  - either: Cockpit ready for its dashboard
+  - or: MGB without a dashboard
 
 **Items**
 - Cabin carpets and trim
@@ -5226,12 +5307,27 @@ The dashboard sits beneath the windscreen. The jack and copper-faced wheel hamme
 
   {Behind the black panel, branches of a wrapped wire bundle run to the lamps and the terminals on the gauges.}
 
+- Roadster with tools in the boot
+  - icon: ![Roadster with tools in the boot](assets/items/ch37-roadster-with-tools-in-the-boot.webp)
+
+  ---
+
+  {A strapped canvas bag sits beside the spare wheel. The space below the windscreen is empty.}
+
 - Uncarpeted cockpit
   - icon: ![Uncarpeted cockpit](assets/items/ch37-cockpit-awaiting-carpet.webp)
 
   ---
 
   {Below the windscreen, a cutaway shows the heater box with two ducts rising and a short open vent by the floor.}
+
+- Uncarpeted cockpit with tools
+  - icon: ![Uncarpeted cockpit with tools](assets/items/ch37-uncarpeted-cockpit-with-tools.webp)
+  - icon after creating Roadster with tools in the boot: ![Uncarpeted cockpit with tools](assets/items/ch37-uncarpeted-cockpit-with-tools-after-roadster-with-tools-in-the-boot.webp)
+
+  ---
+
+  {The heater ducts rise behind the windscreen. The floor is bare and a strapped bag sits beside the spare.}
 
 - Cockpit ready for its dashboard
   - icon: ![Cockpit ready for its dashboard](assets/items/ch37-cockpit-ready-for-its-dashboard.webp)
@@ -5242,6 +5338,7 @@ The dashboard sits beneath the windscreen. The jack and copper-faced wheel hamme
 
 - MGB without a dashboard (exclusive with MGB without its tool kit)
   - icon: ![MGB without a dashboard](assets/items/ch37-mgb-awaiting-its-dashboard.webp)
+  - icon after creating Uncarpeted cockpit with tools: ![MGB without a dashboard](assets/items/ch37-mgb-awaiting-its-dashboard-after-uncarpeted-cockpit-with-tools.webp)
 
   ---
 
@@ -5268,14 +5365,22 @@ The dashboard sits beneath the windscreen. The jack and copper-faced wheel hamme
 
   {The copper-faced hammer nestles in the open tool bag, with its wooden handle beside the straps.}
 
-  The two ears on a wheel nut give the hammer a striking surface. The softer copper face takes the dent.
+- Bag with jack
+  - icon: ![Bag with jack](assets/items/ch37-bag-with-jack.webp)
+
+  ---
+
+  {The jack lies along one side of the open canvas bag. Its crank handle bends across the top.}
 
 - MGB wheel tools
   - icon: ![MGB wheel tools](assets/items/ch37-mgb-wheel-tools.webp)
+  - icon after creating Bag with jack: ![MGB wheel tools](assets/items/ch37-mgb-wheel-tools-after-bag-with-jack.webp)
 
   ---
 
   {The jack and its crank handle nest in the canvas bag with the copper hammer. The straps close around all three tools.}
+
+  The wheel spinner has two ears for the hammer to strike. The copper face is softer than the spinner, so the hammer takes the dent.
 
 - 1966 MGB roadster
   - icon: ![1966 MGB roadster](assets/items/ch37-1966-mgb-roadster.webp)
@@ -5291,9 +5396,15 @@ The dashboard sits beneath the windscreen. The jack and copper-faced wheel hamme
 - `cabin-heater` [consume] + `mgb-on-four-wheels` [transform] -> Uncarpeted cockpit
 - Cabin carpets and trim [consume] + Uncarpeted cockpit [transform] -> Cockpit ready for its dashboard
 - MGB wheel tools [consume] + Cockpit ready for its dashboard [transform] -> MGB without a dashboard
+- MGB wheel tools [consume] + `mgb-on-four-wheels` [transform] -> Roadster with tools in the boot
+- MGB wheel tools [consume] + Uncarpeted cockpit [transform] -> Uncarpeted cockpit with tools
+- `cabin-heater` [consume] + Roadster with tools in the boot [transform] -> Uncarpeted cockpit with tools
+- Cabin carpets and trim [consume] + Uncarpeted cockpit with tools [transform] -> MGB without a dashboard
 - Jack crank handle [consume] + Side-lifting jack [transform] -> Wheel jack
 - Copper wheel hammer [consume] + Canvas tool bag [transform] -> Partly filled tool bag
-- Partly filled tool bag [consume] + Wheel jack [transform] -> MGB wheel tools
+- Wheel jack [consume] + Partly filled tool bag [transform] -> MGB wheel tools
+- Wheel jack [consume] + Canvas tool bag [transform] -> Bag with jack
+- Copper wheel hammer [consume] + Bag with jack [transform] -> MGB wheel tools
 - Dashboard assembly [consume] + MGB without a dashboard [transform] -> 1966 MGB roadster
 - Dashboard assembly [consume] + Cockpit ready for its dashboard [transform] -> MGB without its tool kit
 - MGB wheel tools [consume] + MGB without its tool kit [transform] -> 1966 MGB roadster

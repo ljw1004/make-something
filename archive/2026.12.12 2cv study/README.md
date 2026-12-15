@@ -6,6 +6,10 @@ What happens to the windscreen wipers at a red light? Start with a piston ring a
 
 The 375 cc saloon is a representative early car. [Citroën's illustrated catalogue No. 446](https://stardeuche.fr/wp-content/uploads/2011/10/2CV-Parts-1952.pdf) covers several years and the delivery van as well. The [technical notes](technical-accuracy.md) give the selection, plate references, other sources and the limits of each drawing. The [design brief](../../stories/2cv/design-brief.md) sets out what the player should discover. The [French references](references/README.md) trace the words, anecdotes and details of daily use.
 
+## 14 December 2026 · Alternative fits
+
+Six new intermediate views let the mechanic fit the cleaner, doors and lighting in more orders. The tank also accepts the pickup after the filler. The [graphics instructions](graphics/README.md) include the clutch installation loop and separate reading illustrations for the dampers, brace, fuel route and manual wiper drive. The inventory check covers the three independent fittings on each of the door, loom and dashboard benches.
+
 ## 12 December 2026 · Web and iOS
 
 The manuscript, active design brief and all 675 game assets moved from the web contributions to [the curated collection](../../stories/2cv/). The game has its own copy of the starting-handle animation so the prototype remains playable separately. The [graphics tools](graphics/README.md) and checks below now use the curated edition. The original patent drawings and their reading guide moved here from the undated archive. They remain local in `references/patents/`, alongside the [research notes](references/README.md).

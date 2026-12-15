@@ -6,6 +6,19 @@ This guide owns the art-development workflow. Use [UX](ux.md#item-artwork) for c
 
 ## 1. Establish the brief
 
+### Before making artwork for an existing story
+
+Do this before the first generation request, edit or render, including a small addition, a replacement, or a new variant of an existing object. Each person or agent producing art needs to understand the process for the family they are working on.
+
+1. Read the [active design brief](story-authoring.md#keep-one-active-design-brief), the relevant manuscript passages and the production records the brief points to. Check the study index, later corrections, source masters, export plans and tools. Identify which decisions are current and which belonged to earlier drafts.
+2. Trace a comparable finished asset back to its source and forward through production. Identify what the artist or generator supplies, what code constructs, and what the engine supplies. Check the actual export dimensions, scale, alpha, masks, registration, shared layers, framing and file format where relevant. For moving parts, trace the poses, camera and last-fit highlights. Inspect the inputs, result, alternate orders and later appearances together.
+3. Establish the method before asking for pixels. For example, [Creation](../stories/creation/design-brief.md#visual-intent) needs full-bleed square paintings. Its exporter supplies the circle and trim. A prompt asking for an identical finished token would give the painter work the exporter needs to control. If a source or step is missing, resolve the gap or establish an equivalent method and check before generating artwork.
+4. Run one representative piece through the established process first. Compare it with an accepted neighbour at playing size and test exact properties mechanically, such as matching alpha masks or unchanged attachment coordinates. Resolve discrepancies before a batch. Repeat for a different asset family or pipeline.
+
+Keep the production method and any reusable correction with its owner. Record the reference, checks and any unrecovered step in the project record. Apply the [existing-artwork audit](story-authoring.md#keep-one-active-design-brief) to earlier work affected by a correction.
+
+### Establishing a new direction
+
 For a catalogue identity, choose one subject or composition that carries the whole story. An ordinary image in the manuscript heading supplies it; [UX](ux.md#catalogue-and-story-identity) owns its display treatment and the [specification](story-format-spec.md#specification) owns validation. Review it at the actual catalogue size, with the title, on both light and dark surfaces, and in the shared [home-screen presentation](ux.md#home-screen-apps). Transparent PNG keeps an isolated silhouette; an opaque square lets a scene or coloured ground extend to every edge. Check how the composition reads inside the platform's mask, especially whether a circular scene acquires an unwanted second frame. Keep native-device observations separate from simulated masks. A 256 × 256 runtime export is useful, while the selected larger master remains available for future uses. Broad forms and strong light/dark relationships matter more than small decorative details. This identity need not use the same medium as every in-game illustration.
 
 Describe the story's setting, tone, objects and intended audience. Decide what the artwork should contribute: immediate recognition, a particular atmosphere, pleasure in discovering objects, visible construction, or clearer preparation states. Name the specific appearances to pursue or avoid and explain why they suit this story.

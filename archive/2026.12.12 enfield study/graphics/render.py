@@ -20,7 +20,7 @@ BLENDER = os.getenv(
 scratch = HERE.parents[2] / "runs" / "enfield-3d"
 scratch.mkdir(exist_ok=True, parents=True)
 frames = {
-    "crank": 32,
+    "crank": 72,
     "short": 32,
     "timed": 64,
     "carb": 32,
@@ -58,7 +58,7 @@ def export(k, n, dest, seq):
     pad = 30
     dx = max(pad, (177 - x1 + x) // 2)
     dy = max(pad, (177 - y1 + y) // 2)
-    whole_bike = n >= 18 and {"rearhub", "hub", "framebare"} <= pieces[k]
+    whole_bike = n >= 18 and {"rearhub", "hub", "framebare", "casque"} <= pieces[k]
     # Crop the current piece, including all poses of an animation. Never
     # reserve pickup space for a part that has yet to be fitted. The complete
     # chassis already fills the camera and carries through to the running view.
@@ -82,7 +82,7 @@ def export(k, n, dest, seq):
     pending.replace(dest)
 
 
-def opening():
+def opening(only):
     script = Path(__file__).with_name("forge.py").resolve()
     scratch = script.parents[3] / "runs" / "enfield-forge"
 
@@ -96,12 +96,15 @@ def opening():
             "-P",
             script,
             "--",
+            *only,
         ],
         check=True,
     )
-    for k in CHAPTERS[0][1]:
+    for k in only or CHAPTERS[0][1]:
         seq = []
         for i in range(frames.get(k, 1)):
+            if k == "crank" and i >= 52:
+                i = 72 - i
             with Image.open(scratch / f"{k}-{i:02}.png") as im:
                 seq.append(im.convert("RGBA"))
         export(k, 1, PATHS[k], seq)
@@ -109,13 +112,15 @@ def opening():
 
 def bake(n, only=()):
     if n == 1:
-        return opening()
+        return opening(only)
     jobs = []
     for k in CHAPTERS[n - 1][1] + [x for x, j in returns.items() if j == n]:
         if only and k not in only:
             continue
         count = frames.get(k, 1) if k in CHAPTERS[n - 1][1] else 1
         jobs.append([k, sorted(pieces[k]), count])
+    if n == 21 and (not only or "mountings" in only):
+        jobs.append(["mountings", sorted(pieces["chainshield"]), 1])
     assert jobs
 
     subprocess.run(
@@ -154,6 +159,11 @@ def drive_window(frame, layer):
 
 def finish(n, jobs):
     for k, _, count in jobs:
+        if k == "mountings":
+            # This close view is a popup illustration, not a movable item.
+            with Image.open(scratch / f"{n}-{k}-0.png") as im:
+                im.save(PATHS["chainshield"].with_name("mountings.webp"), quality=80, method=4)
+            continue
         seq = []
         for i in range(count):
             pose = min(i, count - i) if k in ("carb", "forks", "frontbrake") else i

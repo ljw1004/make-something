@@ -803,7 +803,7 @@ background: ![Images and magnification](assets/atlas-optical-workroom.webp)
 
 *Optical inquiry and lens craft, Mediterranean and European workshops, c. 1200–1300 CE*
 
-The same room now holds the image box and a lens blank. Compare a projection on a screen with a close view through curved glass.
+The same room now holds the image box and a lens blank. Compare a projection on a screen with what you see when you hold a page close to the curved glass. Follow the light from a tiny ink mark on the page.
 
 **Goals**
 - Where does the upper part of the image land? -- "An inverted image on the screen"
@@ -847,7 +847,7 @@ The same room now holds the image box and a lens blank. Compare a projection on 
 
 - "A magnified close-up view"
 
-  Why does a nearby mark look larger through the lens?
+  Why does the ink mark look larger through the lens?
 
   A convex lens, thicker in the middle, brings parallel incoming rays together at its focus. Place a mark closer than that distance: light passing through the lens appears to come from a larger upright image.
 
@@ -975,6 +975,17 @@ Medieval philosophers disagree about why one word can apply to many things. Two 
 
   *Common concepts, not a shared thing outside the mind*
 
+- "The two horses share a common nature in the realist account"
+
+  What would these two horses share if nobody named them?
+
+  The realist points to what makes each animal a horse. The animals themselves have a common nature that gives us a reason to apply the same word to both.
+
+  On this account the name picks out something real in the horses. Could a concept in the mind explain our use of the word on its own?
+
+  *The two horses share a common nature in the realist account*
+
+
 - "One shared name, rival accounts"
 
   What makes both animals horses?
@@ -988,6 +999,8 @@ Medieval philosophers disagree about why one word can apply to many things. Two 
 **Combinations**
 - "This horse and that horse are distinct; both are called horses" [preserve] + "A concept can apply to many individuals without being a shared external thing" [preserve] -> "Common concepts, not a shared thing outside the mind"
 - "Common concepts, not a shared thing outside the mind" [preserve] + "A realist grounds the shared name “horse” in a real common nature" [preserve] -> "One shared name, rival accounts"
+- "This horse and that horse are distinct; both are called horses" [preserve] + "A realist grounds the shared name “horse” in a real common nature" [preserve] -> "The two horses share a common nature in the realist account"
+- "The two horses share a common nature in the realist account" [preserve] + "A concept can apply to many individuals without being a shared external thing" [preserve] -> "One shared name, rival accounts"
 
 > NOTE: [William of Ockham](https://plato.stanford.edu/entries/ockham/). The horse comparison is authored. Rejecting separate Platonic Forms does not by itself establish nominalism; Aristotle is no longer used as its sufficient ingredient.
 
@@ -1299,11 +1312,22 @@ Venus can appear nearly full. Decide which arrangement fails that test; then exa
 
   *Nearly full Venus challenges Ptolemy’s standard arrangement*
 
+- "Tycho’s arrangement permits nearly full Venus"
+
+  Can a telescope show a nearly full Venus while Earth stays still?
+
+  In Tycho’s model the Sun circles Earth and Venus circles the Sun. When Venus passes beyond the Sun but remains visible beside it, almost all the face we see is sunlit.
+
+  The telescope shows just such a phase. Tycho’s arrangement passes this test. Another arrangement might pass it too.
+
+  *Tycho’s arrangement permits nearly full Venus*
+
+
 - "A stationary-Earth alternative remains live"
 
   Do Venus’s phases require Earth to move?
 
-  The standard Ptolemaic arrangement fails the nearly-full-phase test. Tycho instead lets Venus and the other planets circle the Sun while the Sun circles a stationary Earth.
+  Ptolemy’s standard arrangement keeps Venus on Earth’s side of the Sun, where it cannot show the nearly full phase seen through the telescope. Tycho lets Venus circle the Sun while the Sun circles a stationary Earth.
 
   That arrangement permits the observed phases. The test distinguishes some models while leaving both Tycho’s and a moving-Earth alternative available.
 
@@ -1322,6 +1346,8 @@ Venus can appear nearly full. Decide which arrangement fails that test; then exa
 **Combinations**
 - "The full range of Venus’s phases" [preserve] + "Ptolemy’s predictive heavens" [preserve] -> "Nearly full Venus challenges Ptolemy’s standard arrangement"
 - "Nearly full Venus challenges Ptolemy’s standard arrangement" [preserve] + "Tycho keeps Earth still while planets circle the Sun" [preserve] -> "A stationary-Earth alternative remains live"
+- "The full range of Venus’s phases" [preserve] + "Tycho keeps Earth still while planets circle the Sun" [preserve] -> "Tycho’s arrangement permits nearly full Venus"
+- "Tycho’s arrangement permits nearly full Venus" [preserve] + "Ptolemy’s predictive heavens" [preserve] -> "A stationary-Earth alternative remains live"
 - "Earth as a moving planet" [preserve] + "Tycho’s Mars observations resist a perfect-circle fit" [preserve] -> "An elliptical path for Mars"
 
 > NOTE: Kepler’s eight-minute discrepancy: [Astronomia Nova, chapter 19, primary excerpt at St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/quotations/). [NASA’s account of Kepler’s laws](https://science.nasa.gov/solar-system/orbits-and-keplers-laws/) supports the ellipse and focus description. This is a bounded model comparison, not a reconstructed orbital calculation.
@@ -1387,7 +1413,7 @@ background: ![Heat trials across workshops](assets/atlas-natural-philosophy-work
 
 *Imagined workshops in early seventeenth-century Europe, following Bacon’s heat inquiry of 1620*
 
-Sun and flame suggest that heat belongs to luminous bodies. Test that proposal, then open the reply from a second workshop that followed the published wood trial.
+Sun and flame suggest that heat belongs to luminous bodies. Two workshops report what happened when they rubbed dry wood. Compare their trials and test the proposal about light and warmth.
 
 **Goals**
 - Must warmth come from something shining? -- "Heat must be sought beyond luminous bodies"
@@ -1442,8 +1468,9 @@ Sun and flame suggest that heat belongs to luminous bodies. Test that proposal, 
 
 **Combinations**
 - "Sun and flame give both light and warmth" [transform] + "Bright moonlight, little warmth" [transform] -> "Brightness need not bring comparable felt warmth"
-- "Brightness need not bring comparable felt warmth" [preserve] + `matched-wood` [transform] -> "Heat must be sought beyond luminous bodies"
+- "Brightness need not bring comparable felt warmth" [preserve] + `matched-wood` [preserve] -> "Heat must be sought beyond luminous bodies"
 - "Heat must be sought beyond luminous bodies" [transform] + "Second workshop repeats dry-wood, 60-second trial: only rubbed piece warms" [transform] -> "The heat comparison crosses workshops"
+- `matched-wood` [preserve] + "Second workshop repeats dry-wood, 60-second trial: only rubbed piece warms" [transform] -> "The heat comparison crosses workshops"
 
 > NOTE: Both workshop records are explicitly authored illustrations, not Bacon’s historical data. Bacon’s heat tables distinguish luminous and nonluminous cases and include rubbed bodies: [Novum Organum, book II](https://www.gutenberg.org/files/45988/45988-h/45988-h.htm). Moonlight transfers energy even when its warming is imperceptible here.
 
@@ -1671,7 +1698,7 @@ A ship needs the time at a known meridian as well as its own local time. Compare
 
 - "Local noon follows the Sun at this place"
 
-  Illustrative worked case: it is noon by the local Sun, while a reliable reference clock reads 14:00. Earth turns through 360 degrees in 24 hours.
+  Suppose it is noon by the ship’s local Sun. At that instant, either a lunar observation or a sea-tested clock gives 14:00 at the reference meridian after corrections. Earth turns through 360° in 24 hours.
 
 - "H4 Barbados trial: about 40 seconds’ error after seven weeks"
 
@@ -1701,9 +1728,9 @@ A ship needs the time at a known meridian as well as its own local time. Compare
 
   Is the ship east or west when local noon arrives at reference time 14:00?
 
-  A reliable sea clock reads 14:00 while the local Sun marks noon. Earth turns 360° in 24 hours, or 15° per hour.
+  Suppose a navigator uses lunar tables or a sea-tested clock. After corrections, the reference time is 14:00 at the ship’s local noon. Earth turns 360° in 24 hours, or 15° per hour.
 
-  The two-hour difference is 30°. Local noon arrives later, so the ship lies west of the reference meridian. This invented calculation assumes the relevant solar-time corrections.
+  Noon came to the reference meridian two hours earlier. In those two hours Earth turned 30°, so the ship lies 30° west of that meridian.
 
   *Longitude from local solar time and reference time*
 
@@ -1711,6 +1738,7 @@ A ship needs the time at a known meridian as well as its own local time. Compare
 - "An archive of planetary motion" [preserve] + "New lunar readings and prepared reference-time tables" [preserve] -> "A lunar route to longitude"
 - "A calibrated portable clock set to a reference meridian" [preserve] + "H4 Barbados trial: about 40 seconds’ error after seven weeks" [preserve] -> "Sea-tested reference time"
 - "Sea-tested reference time" [preserve] + "Local noon follows the Sun at this place" [preserve] -> "Longitude from local solar time and reference time"
+- "A lunar route to longitude" [preserve] + "Local noon follows the Sun at this place" [preserve] -> "Longitude from local solar time and reference time"
 
 > NOTE: Source `longitude`: [Royal Museums Greenwich: Harrison and longitude](https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem). Chronometers and lunar distances coexisted. Sea trials, cost and reproducibility matter alongside invention.
 
@@ -1807,6 +1835,7 @@ A loom engraving explains a craft; its references lead into mechanics. A publish
 **Combinations**
 - "Permission to print can hide a disputed reading" [preserve] + "Loom engraving with references to motion and weaving" [preserve] -> "Knowledge joined by cross-reference"
 - "A reply must answer the objection" [preserve] + "A weaver objects: the diagram omits the broken thread" [preserve] -> "A weaver’s objection exposes what the diagram omits"
+- "Loom engraving with references to motion and weaving" [preserve] + "A weaver objects: the diagram omits the broken thread" [preserve] -> "A weaver’s objection exposes what the diagram omits"
 
 > NOTE: Source `encyclopedie`: [University of Chicago ARTFL Encyclopédie](https://encyclopedie.uchicago.edu/).
 
@@ -2723,7 +2752,7 @@ The image box gains a surface that retains what light projects. Once the resulti
 
   What happens when the familiar doorway opens onto a sea?
 
-  The photograph records an ordinary entrance. The invented collage replaces the expected room with a sea, interrupting the scene’s familiar relations.
+  Take the photographed doorway, perhaps from one of the many prints. In this invented collage, a strip of sea fills the opening where you expect to see a room.
 
   The alteration can invite readings of escape, danger or desire. Surrealist experiments explore such disruptions and associations; no single interpretation is forced by the image.
 
@@ -2733,6 +2762,7 @@ The image box gains a surface that retains what light projects. Once the resulti
 - "A prepared dark-room image box" [preserve] + "A light-sensitive plate records the open doorway, not the room beyond" [transform] -> "A photograph records from a selected viewpoint"
 - "A photograph records from a selected viewpoint" [preserve] + "One negative can yield many prints" [transform] -> "The image can circulate in many copies"
 - "A photograph records from a selected viewpoint" [preserve] + "Illustrative collage: the doorway opens onto a sea instead of a room" [transform] -> "An altered scene disrupts ordinary expectations"
+- "The image can circulate in many copies" [preserve] + "Illustrative collage: the doorway opens onto a sea instead of a room" [transform] -> "An altered scene disrupts ordinary expectations"
 
 > NOTE: [Metropolitan Museum, Talbot and photography](https://www.metmuseum.org/essays/william-henry-fox-talbot-1800-1877-and-the-invention-of-photography); [Metropolitan Museum, Surrealism](https://www.metmuseum.org/essays/surrealism). Doorway and collage are authored illustrations. No chemical procedure or clinical claim is taught.
 
@@ -2822,9 +2852,9 @@ The map that served navigation becomes a record to rearrange. In the early twent
 
   What would make a continental reconstruction more than a resemblance of outlines?
 
-  A common map locates the Atlantic margins. Bringing them together also aligns matching fossil distributions and rock belts.
+  On a common map, bring the Atlantic margins together. Fossils can connect rock beds now far apart. Does this proposed join place the matching beds side by side?
 
-  Matching rocks and fossils give reasons to accept the arrangement beyond how well the coastlines seem to fit. The reconstruction explains several patterns at once, while how the continents could move remains a separate problem.
+  The fossil patterns line up across the join, and so do the rock belts. These are independent checks on the fit of the coastlines. How the continents could move remains a separate problem.
 
   *Separated lands share a geological past*
 
@@ -2844,6 +2874,7 @@ The map that served navigation becomes a record to rearrange. In the early twent
 
 **Combinations**
 - "Coordinates connect positions to distances" [preserve] + "Atlantic margins fit; matching fossils and rock belts cross the join" [transform] -> "Separated lands share a geological past"
+- "Matching fossils connect separate rock beds" [preserve] + "Atlantic margins fit; matching fossils and rock belts cross the join" [transform] -> "Separated lands share a geological past"
 - "Separated lands share a geological past" [transform] + "Wegener’s proposed driving forces are inadequate" [transform] -> "Matching continents need a better explanation of their motion"
 
 > NOTE: [USGS, This Dynamic Earth](https://pubs.usgs.gov/gip/dynamic/dynamic.html). Distinguish evidence for continental movement from Wegener's rejected driving mechanisms.
@@ -2854,7 +2885,7 @@ background: ![Isotopes and contamination](assets/atlas-earth-science-map-room.we
 
 *Patterson and isotope researchers, United States, c. 1950–1970 CE*
 
-Layer order cannot tell us the elapsed years. Radioactive clocks can—but measuring tiny amounts also exposes material added by the laboratory and, eventually, by industry.
+Layer order alone cannot tell us the elapsed years. Reconstruct the reasoning behind a published estimate of Earth’s age, then check how the laboratory measured such tiny amounts of lead.
 
 **Goals**
 - How can a sequence acquire years? -- "Earth is about 4.54 billion years old"
@@ -2889,9 +2920,9 @@ Layer order cannot tell us the elapsed years. Radioactive clocks can—but measu
 
   *Earth is about 4.54 billion years old*
 
-- "The test contains lead even when no meteorite is added"
+- "Check on the published estimate: lead in a blank test"
 
-  A blank is a test that follows the same chemical procedure without adding a meteorite. Any lead in it must come from the procedure or surroundings.
+  To check the measurement, repeat the chemical procedure without adding a meteorite. Even this empty test, called a blank, contains lead.
 
 - "The laboratory can contaminate an ancient clock"
 
@@ -2903,9 +2934,10 @@ Layer order cannot tell us the elapsed years. Radioactive clocks can—but measu
 
   *The laboratory can contaminate an ancient clock*
 
-- "Clean measurements find more lead in modern than preindustrial environments"
+- `lead-samples` Lead samples from different periods
+  - name after creating "The laboratory can contaminate an ancient clock": Clean measurements find more lead in modern than preindustrial environments
 
-  Patterson’s environmental comparisons identify widespread modern contamination beyond dirty equipment. The analytical obstacle becomes a separate pollution question.
+  Compare measurements of lead in modern and preindustrial samples. How could you tell whether a difference came from the samples or from the way they were tested?
 
 - "The search for stray lead reveals industrial pollution"
 
@@ -2920,8 +2952,8 @@ Layer order cannot tell us the elapsed years. Radioactive clocks can—but measu
 **Combinations**
 - "Sequence is not duration" [preserve] + "Closed mineral example: one-quarter of the original parent isotope remains" [transform] -> "Two half-lives have elapsed"
 - "Two half-lives have elapsed" [transform] + "Lead isotopes in meteorites help date the early solar system" [transform] -> "Earth is about 4.54 billion years old"
-- "Earth is about 4.54 billion years old" [transform] + "The test contains lead even when no meteorite is added" [transform] -> "The laboratory can contaminate an ancient clock"
-- "The laboratory can contaminate an ancient clock" [transform] + "Clean measurements find more lead in modern than preindustrial environments" [transform] -> "The search for stray lead reveals industrial pollution"
+- "Earth is about 4.54 billion years old" [transform] + "Check on the published estimate: lead in a blank test" [transform] -> "The laboratory can contaminate an ancient clock"
+- "The laboratory can contaminate an ancient clock" [transform] + `lead-samples` [transform] -> "The search for stray lead reveals industrial pollution"
 
 > NOTE: The quarter-parent example is authored, not a historical experiment. [NIST, radiometric clocks](https://www.nist.gov/how-do-you-measure-it/how-do-you-know-age-fossils-and-other-old-things); [USGS, Age of the Earth](https://pubs.usgs.gov/gip/geotime/age.html); [Caltech, Getting the Lead Out](https://www.caltech.edu/about/news/getting-lead-out-47935).
 
@@ -2992,7 +3024,8 @@ background: ![Logic, programs and limits](assets/atlas-code-and-feedback-laborat
 Switches and rules for handling symbols can perform logical operations. A machine that follows those rules gains extraordinary reach without gaining a method that decides every possible stopping question.
 
 **Goals**
-- How does a logical condition become an action? -- "Two switches in series perform AND"
+- How can a logical condition be written in bits? -- "Logical relations expressed as 0s and 1s"
+- next: How does a logical condition become an action? -- "Two switches in series perform AND"
 - next: Can one procedure decide whether every program stops? -- "No procedure decides for every program and input whether it stops"
 
 **Items**
@@ -3186,9 +3219,9 @@ Who counts as a responsible carer? This imagined clinic promises to serve every 
 
   What makes Mara Eli’s aunt?
 
-  A common concept can group people by relationships rather than shared appearance. In the invented family diagram, Mara and Eli’s parent are siblings: this makes Mara an aunt to Eli.
+  The argument over the two horses asked how one concept could apply to many individuals. What do we look for when we apply the word “aunt”? In this family, Mara and Eli’s parent are siblings.
 
-  Calling Mara an aunt depends on how these people are related, not on what Mara looks like. Lévi-Strauss studies such relationships in kinship systems; this little example is not a rule for every culture.
+  It is this relationship that makes Mara Eli’s aunt. Lévi-Strauss studies such relationships in kinship systems. Other cultures may group relatives differently.
 
   *Being an aunt depends on how people are related*
 
@@ -3210,20 +3243,33 @@ Who counts as a responsible carer? This imagined clinic promises to serve every 
 
   Mara submits the omitted authorization and appointment history to the exception reviewer. Both are checkable records, not an appeal to personal perspective alone.
 
+- "Mara’s request for an exception awaits review"
+
+  What can Mara do after the clerk turns her away?
+
+  The clinic normally admits parents, but its rule allows a reviewer to grant exceptions. Mara sends the refusal, the parent’s authorization and the record of her care for Eli to that reviewer.
+
+  The request is pending. What does the clinic’s rule miss about Mara’s place in Eli’s family?
+
+  *Mara’s request for an exception awaits review*
+
+
 - "Mara’s records show why the clinic should admit her"
 
   Can the excluded carer’s account be checked?
 
-  The clerk refused Mara as a non-parent. The exception reviewer now checks the parent’s authorization and records showing Mara’s care, then approves her attendance for this visit.
+  The clerk turned Mara away because the rule normally admits only parents. Knowing she is Eli’s aunt tells the reviewer how they are related. To judge what care Mara provides, the reviewer checks the parent’s authorization and Mara’s record of attending appointments with Eli.
 
-  Mara’s account brings forward records the clerk overlooked. Checking them changes this decision; the clinic can still reconsider the rule itself.
+  The records confirm her role. The reviewer approves her attendance for this visit. The clinic can still reconsider the rule itself.
 
   *Mara’s records show why the clinic should admit her*
 
 **Combinations**
-- "Common concepts, not a shared thing outside the mind" [preserve] + "Mara is Eli’s aunt: Mara and Eli’s parent are siblings" [transform] -> "Being an aunt depends on how people are related"
+- "One shared name, rival accounts" [preserve] + "Mara is Eli’s aunt: Mara and Eli’s parent are siblings" [transform] -> "Being an aunt depends on how people are related"
 - "Being an aunt depends on how people are related" [transform] + "Clinic: parents only unless reviewer approves an exception; Mara is refused" [transform] -> "The “parents only” rule blocks an authorized carer"
 - "The “parents only” rule blocks an authorized carer" [transform] + "Parent’s authorization and care record confirm Mara’s role" [transform] -> "Mara’s records show why the clinic should admit her"
+- "Clinic: parents only unless reviewer approves an exception; Mara is refused" [transform] + "Parent’s authorization and care record confirm Mara’s role" [transform] -> "Mara’s request for an exception awaits review"
+- "Mara’s request for an exception awaits review" [transform] + "Being an aunt depends on how people are related" [transform] -> "Mara’s records show why the clinic should admit her"
 
 > NOTE: Entire clinic case is authored and makes no claim about an actual jurisdiction's medical rules. The relational reading is inspired by [Lévi-Strauss's research program](https://www.college-de-france.fr/en/chair/claude-levi-strauss-social-anthropology-statutory-chair); the institutional question has background in [Foucault](https://plato.stanford.edu/entries/foucault/). It is not an incident or argument attributed to either thinker. Historical racial taxonomies and moral genealogy require their own cases and are not equated with this clinic rule.
 
@@ -3390,9 +3436,9 @@ Imagine a distant observatory: its archive-trained model predicts that a candida
 
   What would an away-and-back pointing trial test?
 
-  The wood trials specified a change and a comparison. This fictional proposal does likewise: record both instruments on target, point away, then return.
+  The new trace varies from bright to dim and back. Does that pattern depend on where the instruments point? The wood trials compared rubbed wood with a piece left untouched. Here the proposed comparison changes the pointing direction.
 
-  The trial asks whether the signal follows pointing direction. People can judge the proposed test without accepting the model’s explanation for the signal.
+  Record both instruments on target, point away, then return. People can inspect the proposed test while the cause of the variation remains open.
 
   *A model proposes an experiment that people can inspect*
 
@@ -3413,6 +3459,7 @@ Imagine a distant observatory: its archive-trained model predicts that a candida
 **Combinations**
 - "Archive-trained model predicts a steady trace" [transform] + "New target trace repeats bright–dim–bright, absent from the training examples" [transform] -> "New observations contradict the steady prediction"
 - "The heat comparison crosses workshops" [preserve] + "Proposed trial: point away from the target, then return" [transform] -> "A model proposes an experiment that people can inspect"
+- "New observations contradict the steady prediction" [preserve] + "Proposed trial: point away from the target, then return" [transform] -> "A model proposes an experiment that people can inspect"
 - "A model proposes an experiment that people can inspect" [transform] + "Two instruments lose the varying signal away and recover it on return" [transform] -> "The varying signal survives checks with both instruments"
 
 > NOTE: All observatory operations and observations are authored speculation. [NASA/JPL AEGIS](https://ai.jpl.nasa.gov/public/projects/aegis/) is background for bounded autonomous targeting, not evidence that this laboratory exists. [NIST AI RMF](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) informs model evaluation without guaranteeing reliability.
@@ -3434,13 +3481,24 @@ Earth cannot always reply in time. The imagined observatory must decide what it 
 
   Keep both instruments’ readings while pointed at the target and away from it, along with their pointing records and any later corrections. These let readers compare the report with what was measured.
 
+- "A report pairs the finding with both instruments’ records"
+
+  Which records belong with the finding?
+
+  The team reports that both instruments lost the varying signal when pointed away and recovered it on return. Lay each trace beside its pointing log so readers can line up the changes in direction with the changes in signal.
+
+  Include the original values and any revisions in the report. Readers will need to see how the team got from those measurements to its claim.
+
+  *A report pairs the finding with both instruments’ records*
+
+
 - "Raw traces and logs make the observation checkable"
 
   What would let a distant reader check how the observation was made?
 
   A citation to a nonexistent page gave no support for its claim. This observatory record instead supplies both instruments’ readings, where they were pointed, and any changes made to the results.
 
-  Readers can compare the report with the records behind it. They have ways to find mistakes, rather than only a label asking them to trust the source.
+  Readers can match each change of direction to the trace from each instrument. Did the variation disappear when both pointed away and return when they pointed back?
 
   *Raw traces and logs make the observation checkable*
 
@@ -3474,6 +3532,8 @@ Earth cannot always reply in time. The imagined observatory must decide what it 
 
 **Combinations**
 - "A scholarly-looking citation fails its source check" [transform] + "Both instruments’ on/off-target traces, pointing logs, raw values and revisions" [transform] -> "Raw traces and logs make the observation checkable"
+- "The varying signal survives checks with both instruments" [transform] + "Both instruments’ on/off-target traces, pointing logs, raw values and revisions" [transform] -> "A report pairs the finding with both instruments’ records"
+- "A report pairs the finding with both instruments’ records" [transform] + "A scholarly-looking citation fails its source check" [transform] -> "Raw traces and logs make the observation checkable"
 - "Raw traces and logs make the observation checkable" [transform] + "A message designed to recover from specified errors" [transform] -> "Distant readers can check the report against the observations"
 - "Pointing controller: measured error left, correction right; zero error, hold" [transform] + "Two requests: adjust pointing, or erase observations not yet sent to Earth" [transform] -> "Repoint now; preserve the sole raw record"
 

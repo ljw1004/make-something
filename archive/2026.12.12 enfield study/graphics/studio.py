@@ -174,6 +174,9 @@ def stage(k, keys, count):
         d.z += 0.24
     if k == "race":
         d.z = 1.35
+    if k == "airbox":
+        # Look at the back to see the tongue that fits the frame.
+        d = Vector((0.48, 1, 0.33))
     if n == 21 and k in ["carb", "spark"]:
         d = Vector((0.39, -1, 0.29))
     # Work at installed scale by default. Close-ups are explicit so an
@@ -201,7 +204,10 @@ def stage(k, keys, count):
         scale = 0.52
     if n == 14 and k in ("toothed", "rearplate", "rearbrake"):
         scale = 0.475
-    if n == 19 and k in ("pouch", "toolroll", "spanner", "tools", "toolbox"):
+    toolbox = n == 19 and k in (
+        "pouch", "toolroll", "spanner", "tools", "toolbox", "boxroll", "boxspanner"
+    )
+    if toolbox:
         scale = 0.675
         d = Vector((0.25, -1, 0.37))
     if k == "rests":
@@ -222,7 +228,7 @@ def stage(k, keys, count):
         aim = mid
     if count > 1 and n in (2, 4, 6, 7, 11, 15):
         aim = mid
-    if n == 19 and k in ("tools", "toolbox", "pouch", "spanner", "toolroll"):
+    if toolbox:
         aim = Vector((55, -74, 0))
     if n == 15:
         aim = Vector((-170, 0, 326))
@@ -268,6 +274,13 @@ def stage(k, keys, count):
     frame = fixed_view(n, k, visible)
     if frame:
         centre, pixels = map(np.array, frame)
+    if k == "mountings":
+        # Move round the down tube to separate the near and far mounting
+        # faces. Frame the area between the top tube and the gearbox.
+        aim = Vector((-320, 22, 214))
+        cam.location = aim + Vector((0.63, -1, 0.30)).normalized() * dist
+        f.aim(cam, aim)
+        centre, pixels, scale = np.zeros(2), np.array([1000, 688]), 0.59
     cam.data.lens = 36 * dist * scale * 4 / max(pixels)
     cam.data.shift_x, cam.data.shift_y = centre * scale * 4 / max(pixels)
     scene.render.resolution_x, scene.render.resolution_y = map(int, pixels)

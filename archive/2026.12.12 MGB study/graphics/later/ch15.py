@@ -38,6 +38,8 @@ FLANGE_JOINT = "Flange joint"
 CROSS_SLIDE = "Cross awaiting its second fork"
 BARE_SHAFT = "Shaft with one bare end"
 BARE_JOINT = "Sliding joint without bearing cups"
+CAPPED = "Capped sliding fork"
+OPEN_FLANGE = "Sliding joint with open flange ears"
 SLIDING_JOINT = "Sliding end joint"
 PROP = "Propeller shaft"
 POWER = "Power unit awaiting its drive shaft"
@@ -136,7 +138,11 @@ ITEMS = {
     FLANGE_JOINT: [r(UNCAPPED), *CUPS_FLANGE],
     CROSS_SLIDE: [r(SLIDER), r(CROSS)],
     BARE_JOINT: [r(CROSS_SLIDE), r(FLANGE)],
-    SLIDING_JOINT: [r(BARE_JOINT), *CUPS_FLANGE, *CUPS_TUBE],
+    CAPPED: [r(CROSS_SLIDE), *CUPS_TUBE],
+    OPEN_FLANGE: [r(CAPPED), r(FLANGE)],
+    # Fit comparison counts existing cups first. Keep the sleeve pair
+    # first so only the flange pair is blue on the two-stage route.
+    SLIDING_JOINT: [r(OPEN_FLANGE), *CUPS_FLANGE],
     "_Rear flange": [r(FLANGE), *CUPS_FLANGE],
     "_Front flange": [r(FLANGE), *CUPS_FLANGE],
     "_Front sliding fork": [r(SLIDER), *CUPS_TUBE],
@@ -177,6 +183,8 @@ HIGHLIGHTS = {
     FLANGE_JOINT: [CUP],
     CROSS_SLIDE: [CROSS],
     BARE_JOINT: [FLANGE],
+    CAPPED: [CUP],
+    OPEN_FLANGE: [FLANGE],
     SLIDING_JOINT: [CUP],
     READY: ["_Mounted propeller shaft"],
 }

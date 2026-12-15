@@ -389,9 +389,37 @@ sets = {
 }
 
 
+def front_cheek(parent):
+    # Only the load path of the second cheek is left in the cutaway.
+    sleeve(parent, steel, 17, 12.1, -36.5, -19.5, pos=(0, 0, 45), edge=0.55)
+    bridge = [(-12.5, 12.5), (12.5, 12.5), (12.5, 31.5), (-12.5, 31.5)]
+    slab(parent, forged, bridge, 7.5, -28, 3)
+    turn(
+        parent,
+        steel,
+        [
+            (7.8, -93),
+            (8.9, -91),
+            (8.9, -76),
+            (13, -76),
+            (13, -41),
+            (17, -38),
+            (17, -18),
+            (3, -18),
+            (3, -93),
+        ],
+    )
+
+
+def fit(frame, start, stop):
+    return (1 + cos(pi * min(1, max(0, (frame - start) / (stop - start))))) / 2
+
+
 def pose(key, frame):
     scene.cycles.samples = 4 if key == "crank" else 7
-    angle = tau * frame / 32
+    # Slide the closed eye on first, then seat the near cheek. One turn
+    # ends at the same dead centre, ready for the replay to separate them.
+    angle = tau * max(0, frame - 20) / 32
     x, z = (45 * sin(angle), 45 * cos(angle)) if key == "crank" else (0, 0)
     wrist_z = z + sqrt(175**2 - x * x) if rod in sets.get(key, []) else 0
     visible = sets.get(key, [bpy.data.objects.get(key)])
@@ -408,6 +436,13 @@ def pose(key, frame):
     fly.rotation_euler.y = angle
     if key in ("ecc", "crank"):
         pin.location = (x, 0, z if key == "crank" else 45)
+    for obj in cheek.children:
+        obj.hide_render = key != "crank"
+    if key == "crank":
+        for g in (piston, rings, wrist, rod, bush):
+            g.location.y = -66 * fit(frame, 0, 10)
+        cheek.location.y = -124 * fit(frame, 10, 20)
+        cheek.rotation_euler.y = angle
     if key == "rings":
         rings.rotation_euler.z = -2.1
         rings.location.z = -7.8
@@ -436,7 +471,10 @@ def pose(key, frame):
 
 
 if __name__ == "__main__":
+    cheek = group("Inspection section of near cheek")
+    front_cheek(cheek)
+    scene.render.use_persistent_data = True
     for name in sys.argv[sys.argv.index("--") + 1 :] or shots:
         key, _, single = name.partition(":")
-        for frame in [int(single)] if single else range(32 if key == "crank" else 1):
+        for frame in [int(single)] if single else range(52 if key == "crank" else 1):
             pose(key, frame)

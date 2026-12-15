@@ -96,7 +96,7 @@ We need a meal before we can get back to work. We will grow plants, fruit and gr
 - Earth + Rain -> Plant
 - Plant + Air -> Grain
 - Grain [transform] + Stone -> Flour
-- Flour [transform] + Water -> Dough
+- Flour [preserve] + Water -> Dough
 - Dough [transform] + Fire -> Flatbread
 - Plant + Water -> Fruit
 - Fruit [transform] + Water -> Fruit juice
@@ -254,6 +254,15 @@ The moving stream can power a mill. Grind grain for the village and press the ga
 - Press seed oil -- Seed oil
 
 **Items**
+- Milled flour
+  - icon: ![Milled flour](assets/icons/milled-flour.png)
+
+  The miller feeds grain between the turning stones. Flour pours into a tub below the millstones.
+
+  ---
+
+  Grooves cut into the faces of the millstones guide grain from the centre towards the rim. The miller adjusts the gap between the stones to control how finely they grind.
+
 - Flour sack
   - icon: ![Flour sack](assets/icons/flour-sack.png)
 - Seed oil
@@ -309,7 +318,9 @@ The moving stream can power a mill. Grind grain for the village and press the ga
 - Waterwheel [consume] + Wooden gear [consume] -> Mill gearing
 - Mill gearing [consume] + Millstone [consume] -> Grain mill
 - Cloth [transform] + Thread [consume] -> Sack
-- Sack [transform] + Flour [consume] -> Flour sack
+- Sack [transform] + Flour [preserve] -> Flour sack
+- Grain [preserve] + Grain mill [preserve] -> Milled flour
+- Milled flour [consume] + Sack [transform] -> Flour sack
 - Plant + Fruit [transform] -> Oil-bearing seeds
 - Oil-bearing seeds [transform] + Weighted seed press [preserve] -> Seed oil
 - Water + Wheel [transform] -> Waterwheel
@@ -332,11 +343,14 @@ The mill now supplies flour for regular baking. Bread will feed the settlement.
 > NOTE: Hotspot **Warm cellar** is centred at (86%, 34.5%) from the background’s top-left: (671, 582) pixels in the 780×1688 asset. The background itself depicts the stone cellar entrance cut into the existing right-hand earth bank. Its separate 352×376 icon is 100% transparent and defines only the 88×94 hit area on the 390px board. Hover, focus and compatible drags reveal its name and outline; no separate miniature is drawn over the scenery.
 
 **Hotspots**
+- Bread oven (center 98px, 304px)
+  - icon: ![Bread oven](assets/hotspots/warm-cellar.png)
 - Warm cellar (center 670.8px, 582.36px)
   - icon: ![Warm cellar](assets/hotspots/warm-cellar.png)
 
 **Items**
 - Warm cellar
+- Bread oven
 - Bread
   - icon: ![Bread](assets/icons/bread.png)
 - Picnic basket
@@ -353,20 +367,22 @@ The mill now supplies flour for regular baking. Bread will feed the settlement.
 - Wild starter
   - icon: ![Wild starter](assets/icons/wild-starter.png)
 
-  Moistened flour, tended over time, has become a living culture of yeasts and bacteria from the flour and its surroundings. The bubbling starter can help bread dough rise.
+  The starter is bubbling. Fed with flour and water over several days, its yeasts and bacteria can help bread dough rise.
 
   ---
 
-  A sourdough starter is a living culture of yeasts and bacteria in flour and water. Wild yeasts are already present on flour; they do not have to be deliberately caught from the air. Regular additions of flour and water sustain the culture, and fermentation produces the gas that helps dough rise. Developing and maintaining a starter takes time and care. [Colorado State University Extension: Sourdough Starter Best Practices](https://extension.colostate.edu/resource/sourdough-starter-best-practices/).
+  To start a culture, mix flour and water or save a small piece of dough. Both supply the flour and moisture that yeasts and bacteria need. Wild yeasts are already present on flour; they do not have to be deliberately caught from the air. Regular additions of flour and water sustain the culture, and fermentation produces the gas that helps dough rise. Developing and maintaining a starter takes time and care. [Colorado State University Extension: Sourdough Starter Best Practices](https://extension.colostate.edu/resource/sourdough-starter-best-practices/).
 
 **Combinations**
 - Flour [transform] + Air -> Wild starter
+- Dough [preserve] + Air -> Wild starter
 - Wild starter + Dough [transform] @ Warm cellar -> Risen dough
 - Risen dough [transform] + Fire -> Bread
+- Risen dough [transform] @ Bread oven -> Bread
 - Plant fiber [transform] + Rope [consume] -> Basket
 - Bread [consume] + Basket [transform] -> Picnic basket
 
-> NOTE: Wild starter: Flour + Air includes moistening and tending. Air stands for the surroundings; it does not imply dry-flour fermentation or microbes arriving only on a breeze. Reusing the starter for cider is a story simplification, not a claim that one culture suits every fermentation.
+> NOTE: Wild starter: Flour + Air includes moistening and tending. Dough + Air reserves a small portion for the same process. Air stands for the surroundings; it does not imply dry-flour fermentation or microbes arriving only on a breeze. Reusing the starter for cider is a story simplification, not a claim that one culture suits every fermentation.
 
 ## The potter's yard
 
@@ -448,7 +464,7 @@ Cooking and storing food call for sturdy vessels. Firing clay in the potter's ki
 - Clay [transform] + Planks -> Tile
 - Formed clay bowl [transform] + Glaze mixture [consume] @ Kiln yard -> Fired glazed bowl
 - Planks [consume] + Wood [consume] -> Table
-- Table [transform] + Tile [consume] -> Tiled table
+- Table [transform] + Tile [preserve] -> Tiled table
 
 > NOTE: Pottery: Wheel stands for the turning pottery tool, not a complete cart-wheel conversion procedure. The formed bowl becomes part of the coiled jar; it is not a reusable mould. Drying, suitable glaze selection, coating, firing and cooling are compressed into the relevant craft actions. The fictional glaze has no implied food-contact or heat-resistance certification.
 
@@ -513,10 +529,11 @@ The orchard has more fruit than we can eat fresh. Preserves and cider will let u
 **Combinations**
 - Fruit [transform] + Fire -> Jam
 - Planks [transform] + Fired glazed jar -> Jar lid
-- Jam [consume] + Fired glazed jar [transform] -> Preserve jar
-- Preserve jar [transform] + Jar lid [consume] -> Covered preserves
+- Jam [consume] + Fired glazed jar [preserve] -> Preserve jar
+- Preserve jar [transform] + Jar lid [preserve] -> Covered preserves
+- Jam [consume] + Covered clay jar [preserve] -> Covered preserves
 - Wild starter + Fruit juice [transform] -> Cider
-- Cider [consume] + Fired glazed jar [transform] -> Cider jar
+- Cider [consume] + Fired glazed jar [preserve] -> Cider jar
 - Glass [transform] + Air -> Glass bottle
 - Cider [consume] + Glass bottle [transform] -> Cider bottle
 
@@ -547,6 +564,13 @@ There's iron ore here in the ground. We'll smelt it in a charcoal-fired furnace 
   - icon: ![Iron quarry](assets/hotspots/iron-quarry.png)
 
 **Items**
+- Fuelled kiln (exclusive with Unfuelled forge)
+  - icon: ![Fuelled kiln](assets/icons/fuelled-kiln.png)
+
+  Charcoal fills the kiln. The fire will need a steady blast of air to burn hotter.
+
+  ---
+
 - Iron quarry
 - Pickaxe
   - icon: ![Pickaxe](assets/icons/pickaxe.png)
@@ -577,7 +601,7 @@ There's iron ore here in the ground. We'll smelt it in a charcoal-fired furnace 
   ---
 
   Bellows move air through a fire to make it burn more intensely. Opening the boards draws air through a one-way valve; closing them pushes it out through a nozzle. The flexible sides and joints must hold air. A surviving blacksmith's bellows at Brora Heritage Centre uses leather and wood, and was worked by a hand lever or foot treadle. [Museum of the Highlands: Blacksmith's Bellows](https://museumofthehighlands.org/project/blacksmiths-bellows).
-- Unfuelled forge
+- Unfuelled forge (exclusive with Fuelled kiln)
   - icon: ![Unfuelled forge](assets/icons/unfuelled-forge-v2.png)
 
   The bellows are fitted. The furnace needs charcoal before it can smelt the ore.
@@ -653,6 +677,8 @@ There's iron ore here in the ground. We'll smelt it in a charcoal-fired furnace 
 - Wood [transform] + Kiln -> Charcoal
 - Kiln [consume] + Bellows [consume] -> Unfuelled forge
 - Charcoal [consume] + Unfuelled forge [transform] -> Forge
+- Kiln [transform] + Charcoal [consume] -> Fuelled kiln
+- Fuelled kiln [transform] + Bellows [consume] -> Forge
 - Iron ore [transform] + Forge -> Iron
 - Iron [consume] + Wood [consume] -> Pickaxe
 - Iron [transform] + Stone -> Chisel
@@ -761,7 +787,7 @@ The stream is below the growing beds. Use the current to lift water into a raise
 - Water pipe [consume] + Planks [consume] -> Water channel
 - Water channel [transform] + Filled reservoir [preserve] -> Irrigation channel
 - Irrigation channel [consume] + Supported garden [transform] -> Irrigated garden
-- Waterwheel [transform] + Fired glazed jar [consume] -> Waterwheel with jars
+- Waterwheel [transform] + Fired glazed jar [preserve] -> Waterwheel with jars
 
 > NOTE: Waterwheel with jars: The existing pottery supply represents multiple fired vessels. Attachment and positioning are compressed; no lift height or flow rate is specified.
 
@@ -883,13 +909,13 @@ Riverwater carries dirt with it. Soap and clean water help us stay healthy. We'l
 - Water + Water filter [preserve] -> Filtered water
 - Filtered water [transform] + Fire -> Boiled water
 - Boiled water [consume] + Fired glazed bowl [consume] -> Drinking-water bowl
-- Fired glazed jar [transform] + Jar lid [consume] -> Covered clay jar
-- Drinking-water bowl + Covered clay jar [transform] -> Covered water jar
+- Fired glazed jar [preserve] + Jar lid [preserve] -> Covered clay jar
+- Drinking-water bowl + Covered clay jar [preserve] -> Covered water jar
 - Fired glazed bowl [consume] + Table [transform] -> Unplumbed washstand
-- Boiled water [consume] + Fired glazed jar [transform] -> Filled water jar
-- Drinking-water bowl + Fired glazed jar [transform] -> Filled water jar
-- Filled water jar [transform] + Jar lid [consume] -> Covered water jar
-- Boiled water [consume] + Covered clay jar [transform] -> Covered water jar
+- Boiled water [consume] + Fired glazed jar [preserve] -> Filled water jar
+- Drinking-water bowl + Fired glazed jar [preserve] -> Filled water jar
+- Filled water jar [transform] + Jar lid [preserve] -> Covered water jar
+- Boiled water [consume] + Covered clay jar [preserve] -> Covered water jar
 
 > NOTE: Unplumbed washstand: The basin sits on its wooden stand, but the used-water outlet has not yet been fitted.
 
@@ -1041,6 +1067,11 @@ At the river mouth, boats need to find the harbour after dark. A light above the
   - icon: ![Mooring buoy](assets/icons/mooring-buoy.png)
 - Oil-soaked fiber wick
   - icon: ![Oil-soaked fiber wick](assets/icons/oil-soaked-fiber-wick.png)
+
+  ---
+
+  A few plant fibres twisted together make a wick. You can also tease a strand from a length of rope. Oil travels along the narrow gaps between the fibres.
+
 - Oil lamp
   - icon: ![Oil lamp](assets/icons/oil-lamp.png)
 
@@ -1069,9 +1100,10 @@ At the river mouth, boats need to find the harbour after dark. A light above the
 - Oil lamp [transform] + Glass [consume] -> Lantern
 - Brick [consume] + Window [consume] -> Tower
 - Tower [transform] + Lantern [consume] @ Harbour headland -> Lighthouse
-- Wood [consume] + Fired glazed jar [consume] -> Float
+- Wood [consume] + Fired glazed jar [preserve] -> Float
 - Float [transform] + Rope [consume] -> Mooring buoy
 - Plant fiber [consume] + Seed oil [consume] -> Oil-soaked fiber wick
+- Rope [preserve] + Seed oil [consume] -> Oil-soaked fiber wick
 
 > NOTE: Lighthouse: The lamp made in this chapter supplies the tower's light; installation includes mounting it inside the tower.
 
@@ -1104,6 +1136,11 @@ It's time to prepare food for winter. Smoking our fish will help them keep longe
   - icon: ![Net](assets/icons/net.png)
 - Fish
   - icon: ![Fish](assets/icons/fish.png)
+
+  From the sailboat the crew haul in their net. The catch will spoil quickly on shore.
+
+  ---
+
 - Brine
   - icon: ![Brine](assets/icons/brine.png)
 - Smoke
@@ -1168,10 +1205,12 @@ Fresh fruit won't keep all winter, and grain must be stored dry. We need reserve
 - Grain [consume] + Empty grain bin [transform] -> Grain bin
 - Planks [consume] + Net [consume] -> Drying rack
 - Fruit [transform] + Drying rack [preserve] -> Dried fruit
-- Dried fruit [consume] + Covered clay jar [transform] -> Fruit crock
+- Dried fruit [consume] + Covered clay jar [preserve] -> Fruit crock
 - Cider [transform] + Air -> Vinegar
 - Vinegar [consume] + Fruit [consume] -> Pickles
-- Pickles [consume] + Fired glazed jar [transform] -> Pickle jar
+- Pickles [consume] + Fired glazed jar [preserve] -> Pickle jar
+- Pickles [consume] + Covered clay jar [preserve] -> Pickle jar
+- Dried fruit [consume] + Fired glazed jar [preserve] -> Fruit crock
 
 > NOTE: Pickle jar: Reuse the matching covered ceramic-vessel artwork. The opaque glazed jar does not become transparent glass when filled; lid fitting uses the established vessel closures.
 
@@ -1249,7 +1288,7 @@ There'll be music and dancing at the festival. Make some instruments.
 - Drum
   - icon: ![Drum](assets/icons/drum.png)
 
-  The cloth is stretched tightly across the mouth of the jar to make a drumhead.
+  The potter dries and fires the jar. Once it cools, a cloth stretched tightly across its mouth makes a drumhead.
 
   ---
 
@@ -1329,7 +1368,7 @@ After the festival, some of us turn to art and craft.
 - Mosaic
   - icon: ![Mosaic](assets/icons/mosaic.png)
 
-  Coloured glass pieces are set into clay to make a picture.
+  Small pieces of coloured glass or tile are set into clay to make a picture.
 
   ---
 
@@ -1345,13 +1384,14 @@ After the festival, some of us turn to art and craft.
 - Plant fiber [consume] + Wooden tube [consume] -> Brush
 - Paint [consume] + Paper [consume] -> Picture
 - Glass [transform] + Stone -> Mosaic pieces
+- Tile [transform] + Stone -> Mosaic pieces
 - Mosaic pieces [consume] + Clay [consume] -> Mosaic
 
 ## The mechanical workshop
 
 background: ![The printing press](assets/backgrounds/art-studio.webp)
 
-A press can make copies of our pictures. Gears and a pendulum give us another project: a clock.
+We’ll carve a fresh block showing the harbour and use a press to print copies. With gears and a pendulum we can also make a clock.
 
 **Goals**
 - Build a printing press -- Printing press
@@ -1479,6 +1519,7 @@ Some of us turn to studying the world around us. We're fascinated by the plants.
 **Combinations**
 - Plant + Paper [transform] -> Pressed plant specimen
 - Lens + Plant -> Leaf study
+- Lens + Pressed plant specimen [preserve] -> Leaf study
 - Leaf study [consume] + Paper [transform] -> Botanical drawing
 
 
@@ -1572,6 +1613,15 @@ We want to learn about the seasons and weather. *Meteorology*.
 - Record the wind -- Wind record
 
 **Items**
+- Timed wind observation
+  - icon: ![Timed wind observation](assets/icons/timed-wind-observation.png)
+
+  We check the time, then watch which way the windsock points and how high it lifts.
+
+  ---
+
+  A windsock can shift from one moment to the next. Noting the time lets us compare its position with observations at the rain gauge.
+
 - Collected rain level
   - icon: ![Collected rain level](assets/icons/collected-rain-level.png)
 - Windsock
@@ -1611,7 +1661,9 @@ We want to learn about the seasons and weather. *Meteorology*.
 - Rainfall station [transform] + Rain -> Collected rain level
 - Cloth [consume] + Wooden tube [consume] -> Windsock
 - Paper [transform] + Collected rain level [preserve] -> Rain record
-- Windsock [preserve] + Paper [transform] -> Wind record
+- Windsock [transform] + Paper [transform] -> Wind record
+- Windsock [transform] + Clock [preserve] -> Timed wind observation
+- Timed wind observation [transform] + Paper [transform] -> Wind record
 
 > NOTE: Weather observations: The collector measures relative fill levels, not calibrated rainfall depth. Checking and emptying after each interval are included in observation; the clock is set up before collection. Keep the marked strip beside the clear bottle so the water level remains visible.
 

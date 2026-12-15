@@ -13,7 +13,7 @@ from instruments import DRIVE_FRAMES
 from coach import WINDSCREEN, body
 from metal import ROOT, Plate, rx, ry
 from metal import renderer as draw
-from motor import motors
+from motor import motors, mount_clutch
 from orders import recipes
 from PIL import Image
 from transmission import drive
@@ -66,7 +66,10 @@ def angle(n, k=None):
 
 def build(n, keys, t=0):
     p = Plate(keys, t)
-    families[n - 1](p)
+    if n == 10 and p.has("abcdefghi"):
+        mount_clutch(p)
+    else:
+        families[n - 1](p)
     if not p.data:
         raise ValueError((n, keys))
     return np.vstack(p.data)
@@ -184,7 +187,7 @@ def magnifications(n, row, boxes):
 # per view so that e.g. the two gearbox demonstrations can run independently.
 motion_frames = {
     (1, "8"): 32, (2, "8"): 32, (3, "3"): 48, (4, "3"): 120, (5, "8"): 48,
-    (6, "6"): 32, (7, "2"): 32, (7, "8"): 32, (9, "8"): 40, (10, "7"): 40,
+    (6, "6"): 32, (7, "2"): 32, (7, "8"): 32, (9, "8"): 40, (10, "7"): 40, (10, "8"): 40,
     (11, "8"): 36, (12, "8"): 32, (13, "3"): 80, (13, "7"): 136, (14, "7"): 32,
     (16, "7"): 96, (17, "8"): 96, (19, "6"): 32, (20, "9"): 32,
     (21, "7"): 48, (23, "8"): 32, (27, "7"): 32, (28, "8"): DRIVE_FRAMES,
@@ -238,6 +241,9 @@ def bake(n):
             # lossy intermediate makes the housing appear to change every frame.
             gearbox = (n, k) in {(11, "8"), (12, "8"), (13, "7")}
             duration = 55 if n == 11 or count > 40 else 85
+            if (n, k) == (10, "8"):
+                duration = [750, 350] + [80] * (count - 2)
+                duration[14] = duration[27] = 300
             if n in (28, 29):
                 duration = [520] + [40] * (count - 1)
             out[0].save(

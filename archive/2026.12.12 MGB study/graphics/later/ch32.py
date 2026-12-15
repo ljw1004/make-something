@@ -151,6 +151,12 @@ bench_ferrule = rubber(pipe(7.5,3.5,15,z0=-13,segs=32))
 bench_charging_branch = brown_wire(tube([(32,14,28),(105,38,47),(172,54,44),
  (218,67,29),(308,81,22),(428,91,23),(543,76,22)],r=4.8))
 bench_lane_band = pipe(9.6,8,11,z0=-5.5,segs=28) | mat("ochre loom tape",color=(.51,.31,.12),roughness=.78)
+# The two free battery terminals return to the fuse box and the earth lead.
+battery_feed = brown_wire(tube([(-351,88,88),(-316,94,112),(-276,91,108),
+ (-218,50,89),(-171,-4,91),(-109,-29,78),(-45,-18,75),(-16,0,54)],r=5.7))
+battery_earth = electrical_black(tube([(-351,14,88),(-323,-10,119),(-283,-42,104),
+ (-236,-65,92),(-179,-63,70),(-114,-45,44),(-43,-25,29),(-9,-19,28)],r=5.7))
+diagram_feed = brass(sphere(8.6))
 diagram_current = brass(sphere(5.2))
 diagram_voltage = red(sphere(5.5))
 """
@@ -320,9 +326,8 @@ for end, fittings, connectors, terminal_xyz, feet in (
             "bench_terminal", "bench_ferrule",
         ))
 WARNING = [m(name) for name in ("warning_lamp_holder", "warning_lamp_lens", "warning_lamp_wire")]
-# The batteries already belong to the starter circuit. Follow the charging
-# lead back into the loom instead of adding a new battery on this bench.
-for kind in ("diagram_current", "diagram_voltage"):
+# Recall the starter's linked supply in this demonstration only.
+for kind in ("diagram_current", "diagram_voltage", "diagram_feed"):
     for i in range(7):
         SOURCE += f"{kind}_{i} = {kind}\n"
 CURRENTS = [m(f"{kind}_{i}") for kind in ("diagram_current", "diagram_voltage") for i in range(7)]
@@ -331,6 +336,9 @@ DIAGRAM = [
     r("Charging circuit", at=DIAGRAM_POSITION),
     *[m(p.name, at=DIAGRAM_POSITION) for p in CURRENTS],
     m("bench_charging_branch"),
+    r("09:12-volt supply", at=(-401, 44, 451), rot=(0, 0, 180)),
+    m("battery_feed"), m("battery_earth"),
+    *[m(f"diagram_feed_{i}") for i in range(7)],
 ]
 
 ITEMS = {
@@ -434,18 +442,42 @@ VOLTAGE_PATH = tuple(
 )
 
 
+FEED_PATH = (
+    (-351, 88, 88), (-316, 94, 112), (-276, 91, 108), (-218, 50, 89),
+    (-171, -4, 91), (-109, -29, 78), (-45, -18, 75), (-16, 0, 54),
+)
+
+
 def motion(reward, name, t):
-    driven = (1 - cos(2 * pi * t)) / 2
+    if reward == "Wiring harness":
+        # Pause at the battery-only stage, then accelerate and slow smoothly.
+        # Integrate a raised cosine speed curve for exactly two turns.
+        phase = min(1., max(0., (t - .12) / .76))
+        driven = (1 - cos(tau * phase)) / 2
+        if name in ROTOR_NAMES:
+            return turn("X", 720 * (phase - sin(tau * phase) / tau))
+    else:
+        driven = (1 - cos(2 * pi * t)) / 2
     if name in ROTOR_NAMES:
         return turn("X", 360 * (t - sin(2 * pi * t) * 0.115))
     if name == "warning_glow":
         size = max(0.001, (1 - driven) ** 2)
         return stretch((size, size, size), (226, 87, 72))
-    if name.startswith(("diagram_current_", "diagram_voltage_")):
-        path = CURRENT_PATH if name.startswith("diagram_current_") else VOLTAGE_PATH
+    if name.startswith(("diagram_current_", "diagram_voltage_", "diagram_feed_")):
+        # Dots show the path of energy. Before cut-in the batteries supply
+        # the lamps. Once charging, follow the generator back to the pair.
+        if name.startswith("diagram_feed_"):
+            path = FEED_PATH if driven < .5 else FEED_PATH[::-1]
+            size = abs(1 - 2 * driven)
+        elif name.startswith("diagram_voltage_"):
+            path = VOLTAGE_PATH[::-1]
+            size = driven
+        else:
+            path = CURRENT_PATH
+            size = 1 - driven
         i = int(name.rsplit("_", 1)[1])
         p = (2 * t + i / 7) % 1 * (len(path) - 1)
         k = min(int(p), len(path) - 2)
         position = tuple(a + (b - a) * (p - k) for a, b in zip(path[k], path[k + 1]))
-        size = max(0.001, driven if path == CURRENT_PATH else 1 - driven)
+        size = max(.001, size)
         return slide(position) @ stretch((size, size, size))

@@ -128,6 +128,14 @@ The user redirected the three-round revision toward **showing and doing**. Item 
 
 `{...}` passages describe concrete physical anatomy and current material arrangements. Keep them consistent with delivered artwork and the present-state rule above. Do not hide an explanatory essay, future recipe or invisible conclusion inside braces. Review drawable content and continuity, then inspect actual graphics at playing size. Distinguish technical coverage, informed visual review and independent recognition evidence; none establishes student learning without a suitable human study.
 
+### Let the pictured attachment guide the order
+
+A spinal nerve fits the protected cord before or after the brain. The eardrum can first meet the tiny bones or the ear canal. The rib cage accepts the muscles between the ribs, the diaphragm and the connected heart and lungs in any order. Show both muscle groups before crediting the muscular chest. Save the breathing explanation for the complete chest. Use the [registered atlas layers](../../projects/anatomy-study/atlas/composition-review/README.md#alternate-fittings-in-the-playable-manuscript) for each view.
+
+Separate catching particles from moving them. A loose mucus sheet can trap particles. Sweeping needs the hairs beneath it. At the wound, both cell groups draw on the same supply, using its amino acids to build proteins. Show the supporting fibres as one result of that work.
+
+Put a clue where it becomes useful. Name the elbow tendons when their muscles attach. Ask for a separate red-cell sample and start starch digestion in saliva. Explain what antibodies mark as soon as they appear. Follow absorbed glucose toward the liver and distinguish the two pancreatic samples by the direction of change in blood glucose. Recall hearing and balance when the ears fit the head.
+
 ## Compound objects and dissection
 
 Use the existing engine. A completed compound can be an explicitly qualified input to an ordinary transformation, including in the same chapter. Its new identity has its own parts and readings; the old slots do not automatically transfer. The other input must contribute something real. Avoid an empty “completion,” “zoom out” or “next scale” combination solely to rename a tile.

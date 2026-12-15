@@ -8,6 +8,16 @@ The first pass preceded the user's explicit permission for synecdoche. Later rev
 
 The loop is concrete: freeze the current chapter, obtain the independent diagnosis, repair its physical units or whole-and-parts artwork, integrate the actual playable assets, and send a new frozen packet to a fresh reviewer. Accepted chapters stay unchanged unless a shared asset or recipe changes. Registration checks alone never establish visual acceptance.
 
+## Alternate fittings in the playable manuscript
+
+The [production story](../../../../contrib/anatomy/anatomy.md) adds fitted states beyond this study catalogue. Run the [alternative fits exporter](alternative-fits.py) from the repository root.
+
+```sh
+uv run --with numpy --with pillow python projects/anatomy-study/atlas/composition-review/alternative-fits.py
+```
+
+The exporter runs each family’s producer in temporary storage and compares an established plate pixel for pixel with its production PNG before exporting the new view. The posterior spine keeps the same exposed cord end. The middle-ear chain seats against the eardrum after removal of the surrounding tissue. The particle-bearing mucus sheet sits on the bare airway. The rib cage keeps the thorax master’s canvas. The former muscular chest becomes its first overlay, below the diaphragm and organs. The study maps, masters and manuscript stay at their reviewed versions.
+
 ## Tools
 
 Run from the repository root:

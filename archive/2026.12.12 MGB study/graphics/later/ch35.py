@@ -46,9 +46,9 @@ ITEMS = {
         r("Three-way brake joint"), m("rear_near_stub"), m("rear_far_stub"),
     ],
     "_Rear hose at the tee": [r("_Tee with short pipe sections"), r("Rear brake hose")],
-    "_Brake master before rear connection": [r("20:Brake pedal assembly", at=MASTER)],
+    "_Brake master before rear connection": [r("_Installed front hydraulics")],
     "_Brake master with rear connection": [
-        r("_Brake master before rear connection"), m("body_pipe_at_master"),
+        r("_Brake master before rear connection"), m("body_pipe_at_master", at=(-31, 0, 0)),
     ],
     "_Installed front hydraulics": [r("20:_Front hydraulic circuit", at=FRONT)],
     "Brake circuit": [r("_Installed front hydraulics"), r("Rear brake line"), m("body_pipe")],
@@ -89,7 +89,7 @@ SCALE = {
     "Engine mount pad": 1.2,
     "Engine support bracket": 1.2,
     "Rubber engine mount": 1.2,
-    "Brake circuit": 0.36,
+    "Brake circuit": 0.226,
 }
 VIEWS = {
     "Rear brake pipe": (4, 5, 6),
@@ -97,7 +97,7 @@ VIEWS = {
     "Rear brake hose": (4, 5, 6),
     "Brake pipes awaiting their hose": (4, 5, 6),
     "Rear brake line": (4, 5, 6),
-    "Brake circuit": (3, 7, 4),
+    "Brake circuit": (-4, 7, 4),
 }
 FINE_MARKS = ("Powertrain ready to install", "Front axle assembly")
 HIGHLIGHTS = {
@@ -109,6 +109,15 @@ HIGHLIGHTS = {
     "Powertrain ready to install": ["Rubber engine mount"],
 }
 REWARDS = {"MGB roadster": 4.8}
+
+
+def pose_part(title, name, t, pose):
+    # Magnify the tapped outlet on the bench. Its position and axes stay
+    # fixed. The axle and installed circuit use the true-size junction.
+    if title in ("_Brake master before rear connection", "_Brake master with rear connection"):
+        if name == "brake_junction":
+            return stretch((2.3,) * 3, pivot=(235, 89, -43)) @ pose
+    return pose
 
 
 def motion(reward, name, t):

@@ -347,7 +347,7 @@ def speedometer(q, installed=False):
         pointer(q, speed)
 
 
-def wipers(q, codes=None, installed=False):
+def wipers(q, codes=None, installed=False, hand=None):
     """The same cable, reduction and rocking arms on the shelf and on the bench."""
     codes = q if codes is None else codes
     _, phase = road_motion(q.t)
@@ -371,10 +371,17 @@ def wipers(q, codes=None, installed=False):
             for y in [-23, 23]:
                 q.bolt(x, y, 14, 2)
         q.box(0, 28, 0, 13, 8, 26, IRON)
-    x, y = 12 * cos(phase), 12 * sin(phase)
+    # In the stationary cutaway the hand control is free of the worm
+    # wheel. Only the eccentric, connecting rod and blades follow the knob.
+    crank = phase if hand is None else hand
+    x, y = 12 * cos(crank), 12 * sin(crank)
     if "b" in codes:
         q.gear(0, 0, -6, 23, 12, WHEEL_TEETH, BRASS, phase)
-        q.disc(x, y, 6, 2.6, 10, TIN)
+        if hand is None:
+            q.disc(x, y, 6, 2.6, 10, TIN)
+        else:
+            q.rod((0, 0, 14), (x, y, 14), 2.7, BRASS)
+            q.disc(x, y, 14, 2.6, 2, TIN)
     if "c" in codes:
         q.disc(0, 0, 8, 6, 5, IRON, 3)
         q.coil(31, -14, 14, 5, 27, 5, TIN, 1.4, UP)
@@ -382,7 +389,14 @@ def wipers(q, codes=None, installed=False):
     if "d" in codes:
         q.disc(0, 0, 6, 3, 21, TIN)
         q.disc(0, 0, 25, 8, 9, RUBBER)
-        q.ink([(-5, 0, 34), (5, 0, 34)], 0.65)
+        if hand is None:
+            q.ink([(-5, 0, 34), (5, 0, 34)], 0.65)
+        else:
+            # Enlarge the control face in this detail to make the turn legible.
+            dial = q.at((0, 0, 33), rz(hand))
+            dial.disc(0, 0, 0, 13, 6, RUBBER)
+            dial.ink([(-9, 0, 6), (9, 0, 6)], 1.6)
+            dial.disc(9, 0, 6, 2, 0.8, CREAM)
     dist = sqrt(x * x + (y - 30) ** 2)
     angle = atan2(y - 30, x) + np.arccos((dist**2 + 19**2 - 30**2) / (2 * dist * 19))
     u, v = 19 * cos(angle), 30 + 19 * sin(angle)

@@ -1,7 +1,7 @@
 """Flat twin. Open the near faces and follow the crank through the timing pair."""
 
 from collections import Counter
-from math import atan2, cos, pi, sin, sqrt
+from math import atan2, cos, pi, sin, sqrt, tau
 
 import numpy as np
 from lubrication import passages
@@ -593,6 +593,24 @@ def ignition(q):
                         [(155, -118, -71), (144, -126, -71), (165, -123, -71), (155, -131, -71)], 4.2, SPARK
                     )
                     lead.rod((155, -119, -67), (155, -130, -67), 1.7, CREAM)
+
+
+def mount_clutch(q):
+    # The first frame matches the completed assembly on the next bench.
+    # Cut to the bare flange and seat the three groups in turn. Keep the
+    # separate working clutch loop on the earlier, close-up drawing.
+    if not q.t:
+        clutch(q)
+        return
+    ignition(type(q)("abcdefghi", 0, q.data, q.rot @ ry(pi), q.org))
+    tick = round(40 * q.t / tau)
+    for group, start, travel in [("ab", 2, 52), ("cd", 15, 48), ("efgh", 28, 13)]:
+        if tick < start:
+            continue
+        u = min((tick - start) / 12, 1)
+        offset = travel * (1 + cos(pi * u)) / 2
+        p = q.at((0, 0, 45 + offset))
+        clutch(type(q)(group, 0, q.data, p.rot, p.org))
 
 
 def clutch(q):

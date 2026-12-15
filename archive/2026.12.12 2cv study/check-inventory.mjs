@@ -10,6 +10,24 @@ const story = parseStory(readFileSync(new URL('../../stories/2cv/2cv.md', import
 // stays after its first fitting only. The second wheel is the spare in the boot.
 const usedTwice = new Set(['sealed-piston', 'piston-pin', 'finned-barrel', 'shimmed-head', 'road-wheel']
   .map(name => 'id:' + name));
+// Each loose fitting must still work after either of the others goes on.
+const independent = {
+  'id:doors-and-windows': {
+    receivers: ['front-door', 'panel-with-window', 'panel-with-latch', 'glazed-panel-with-latch',
+      'hanging-door', 'hanging-door-with-window', 'hanging-door-with-latch'],
+    parts: ['middle-pillar', 'folding-window', 'door-latch'],
+  },
+  'id:electrical-system': {
+    receivers: ['wiring-loom', 'loom-with-lamp', 'loom-with-lamp-and-horn', 'loom-with-horn',
+      'regulated-loom', 'loom-with-rear-lamp', 'loom-with-controls'],
+    parts: ['regulator', 'horn-control', 'number-plate-lamp'],
+  },
+  'id:dashboard-and-heater': {
+    receivers: ['dashboard-shelf', 'shelf-with-instruments', 'shelf-with-switches', 'shelf-with-heater',
+      'dashboard-with-instruments', 'heated-shelf-with-switches', 'heated-shelf-with-wipers'],
+    parts: ['switch-panel', 'warm-air-supply', 'speedometer-and-wipers'],
+  },
+};
 const covered = new Set();
 let moves = 0;
 
@@ -36,18 +54,12 @@ function checkChapter(entry) {
     if (seen.has(key)) return;
     seen.add(key);
     const menu = choices(story, state);
-    // All three fittings have independent mounts. Check for missing choices
-    // even if deleting a recipe would still leave the chapter solvable.
-    if (story.chapters[state.chapter].id === 'id:dashboard-and-heater') {
-      const shelf = items.find(id => [
-        'dashboard-shelf', 'shelf-with-instruments', 'shelf-with-switches', 'shelf-with-heater',
-        'dashboard-with-instruments', 'heated-shelf-with-switches', 'heated-shelf-with-wipers',
-      ].includes(id.slice(3)));
-      assert(shelf, where);
-      for (const part of ['id:switch-panel', 'id:warm-air-supply', 'id:speedometer-and-wipers']) {
-        if (items.includes(part)) {
-          assert(menu.some(a => a.a === part && a.b === shelf), where + ' / missing ' + part + ' on ' + shelf);
-        }
+    const fits = independent[story.chapters[state.chapter].id];
+    if (fits) {
+      const receiver = items.find(id => fits.receivers.includes(id.slice(3)));
+      for (const part of items.filter(id => fits.parts.includes(id.slice(3)))) {
+        assert(receiver, where);
+        assert(menu.some(a => a.a === part && a.b === receiver), where + ' / missing ' + part + ' on ' + receiver);
       }
     }
     for (const [index, action] of menu.entries()) {

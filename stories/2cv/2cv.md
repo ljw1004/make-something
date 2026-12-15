@@ -941,6 +941,7 @@ How much petrol is left? To read the gauge on a 1952 2CV, the driver has to get 
 - `filler-neck` [consume] + `tank-with-pickup-and-line` [consume] -> `piped-tank-without-gauge`
 - `petrol-dipstick` [consume] + `piped-tank-without-gauge` [consume] -> `complete-piped-tank`
 
+- `petrol-pickup` [consume] + `tank-with-filler` [consume] -> `tank-without-gauge`
 
 ## `carburettor` The Solex carburettor
 
@@ -1267,6 +1268,13 @@ The inlet and exhaust pipes share a manifold. Heat from the exhaust helps the in
 
   {The exhaust runs below the engine and the air cleaner sits above it.}
 
+- `solex-with-cleaner` Solex with cleaner
+  - icon: ![Solex with cleaner](assets/items/08-k.webp)
+
+  ---
+
+  {A round can caps the throat above the float chamber. The mounting foot is still bare.}
+
 **Combinations**
 - `carburettor-spacer` [consume] + `manifold` [consume] -> `insulated-manifold`
 - `solex-carburettor` [consume] + `insulated-manifold` [consume] -> `manifold-with-carburettor`
@@ -1281,6 +1289,8 @@ The inlet and exhaust pipes share a manifold. Heat from the exhaust helps the in
 - `exhaust` [consume] + `twin-with-inlet` [consume] -> `twin-with-exhaust`
 - `fuel-supply` [consume] + `twin-with-exhaust` [consume] -> `breathing-twin`
 
+- `air-cleaner` [consume] + `solex-carburettor` [consume] -> `solex-with-cleaner`
+- `solex-with-cleaner` [consume] + `insulated-manifold` [consume] -> `filtered-intake`
 
 ## `ignition` The ignition coil
 
@@ -1571,13 +1581,21 @@ At a red light the driver can stay in gear with the engine running. Pressing the
 
   With the pedal up, springs clamp the lined disc against the flywheel. Pressing the pedal pushes a graphite ring against three levers, lifting the pressure plate. The disc and gearbox shaft can then stop while the engine keeps running.
 
-- `twin-with-clutch` Twin with clutch
+- `twin-with-clutch` Assembled twin
   - icon: ![Twin with clutch](assets/items/10-8.webp)
   - from chapter `engine-and-controls` icon: ![Twin with clutch](assets/items/25-e.webp)
 
   ---
 
-  {Exposed ring teeth at the back of the engine.}
+  {The toothed flywheel slides onto the crankshaft flange, followed by the lined disc and the spring cover.}
+
+  **Assembled twin**
+
+  ![The three stages of fitting the clutch to the flat twin](assets/items/10-8.webp)
+
+  The flywheel bolts to the end of the crankshaft. The mechanic centres the lined disc on the flywheel and bolts the spring cover over it.
+
+  The flywheel and cover now turn together. The splined hole in the middle of the disc is waiting for the gearbox shaft.
 
 **Combinations**
 - `starter-ring` [consume] + `flywheel` [consume] -> `toothed-flywheel`
@@ -2955,6 +2973,10 @@ The tall tin beside each wheel is one of two dampers that settle it after a bump
   - icon: ![Damped front suspension](assets/items/19-8.webp)
   - from chapter `chassis-and-suspension` icon: ![Damped front suspension](assets/items/21-f.webp)
 
+  ![Rear arm with its pivot at the left and brake drum at the right](assets/rear-mounts.webp)
+
+  The rear arm has the same two places for dampers. A round friction damper fits at the pivot and a tall can goes beside the wheel. The rear pair will go on when both axles are on the chassis.
+
   ---
 
   {Round covers cap the arm pivots. Tall cans stand beside the hubs.}
@@ -3239,7 +3261,7 @@ The axle tubes lie across the chassis. The spring pots run lengthways, linking t
 
 background: ![Scuffed earth in the workshop yard](assets/yard.webp)
 
-A puncture on a country road meant getting out the jack. Inside each narrow tyre was a tube you could patch.
+Inside each narrow tyre is a tube you can patch. For a puncture on a country road, there’s a jack to stow beside the rear wheel.
 
 **Goals**
 - Road wheel -- `road-wheel`
@@ -3343,6 +3365,8 @@ A puncture on a country road meant getting out the jack. Inside each narrow tyre
 - `jack-with-brace` Wheel jack
   - icon: ![Wheel jack](assets/items/22-5.webp)
 
+  ![The six flats of a wheel nut line up with the socket on the wheel brace](assets/brace-socket.webp)
+
   The handle that winds up the jack also fits the three wheel nuts.
 
   ---
@@ -3377,14 +3401,14 @@ A puncture on a country road meant getting out the jack. Inside each narrow tyre
 
   ---
 
-  {Three nuts show on each visible wheel face. The jack stands beside the rear wheel.}
+  {Three nuts show on each visible wheel face. The jack lies in its bracket beside the rear wheel.}
 
 - `wheels-and-jack-on-platform` Wheels and jack on platform
   - icon: ![Wheels and jack on platform](assets/items/22-j.webp)
 
   ---
 
-  {A jack on the frame with wheel nuts still to fit.}
+  {The jack lies along a rear frame rail. The studs on the wheels are still bare.}
 
 - `tyre-with-unvalved-tube` Tube in tyre
   - icon: ![Tube in tyre](assets/items/22-0.webp)
@@ -3846,7 +3870,9 @@ The front wheels pull the car along. The engine and gearbox sit just over them.
 
   **Rolling chassis**
 
-  ![Rolling chassis](assets/items/25-8.webp)
+  ![The tank between the rear rails and the petrol line running forward to the pump](assets/chassis-fuel.webp)
+
+  Look between the frame rails at the back. The dipstick marks the filler neck of the petrol tank. Follow the copper pipe from the other opening all the way to the pump on the engine.
 
   The name *deux chevaux* comes from the car’s French tax rating of two horsepower. The engine actually delivers nine. It drives the front wheels through the clutch and gearbox, leaving the floor clear of a long propeller shaft.
 
@@ -4457,8 +4483,6 @@ The cable from the gearbox drives both the speedometer and the windscreen wipers
 - `two-way-wiper-drive` Two-way wiper drive
   - icon: ![Two-way wiper drive](assets/items/29-3.webp)
 
-  When the car stops, the cable stops too. The driver can keep the blades moving by turning a knob by hand.
-
   ---
 
   {Knob at the front of the housing.}
@@ -4498,7 +4522,11 @@ The cable from the gearbox drives both the speedometer and the windscreen wipers
 
   One cable runs from the gearbox to the speedometer. A screw on that spinning cable also drives the wipers, *les essuie-glaces*.
 
-  Pull the knob and the blades sweep faster as the car gathers speed. At a red light the cable stops. The driver can still work the blades by turning the same knob by hand.
+  Pull the knob and the blades sweep faster as the car gathers speed. At a red light the cable stops.
+
+  ![The marked knob works both blades while the cable and speedometer stand still](assets/wipers-by-hand.webp)
+
+  Turn the same knob by hand and the blades sweep the glass again. Watch the mark on the knob turn while the little gear below the dial stays still.
 
 - `drive-with-speedometer` Drive with speedometer
   - icon: ![Drive with speedometer](assets/items/29-9.webp)
@@ -4882,6 +4910,27 @@ Fresh eggs laid today. The farmer who ordered this car wants a hen and the word 
 
   {The hinge runs along the top of the lower pane.}
 
+- `panel-with-window` Door panel with window
+  - icon: ![Door panel with window](assets/items/31-j.webp)
+
+  ---
+
+  {Two panes meet at a horizontal hinge above the hen. The front edge has no handle.}
+
+- `panel-with-latch` Door panel with latch
+  - icon: ![Door panel with latch](assets/items/31-k.webp)
+
+  ---
+
+  {A bright handle projects from the front edge beneath an empty window frame.}
+
+- `glazed-panel-with-latch` Front door ready to hang
+  - icon: ![Front door ready to hang](assets/items/31-l.webp)
+
+  ---
+
+  {A handle below two panes. The hinge edge stands free of the pillar.}
+
 **Combinations**
 - `door-handle` [consume] + `door-lock` [consume] -> `door-latch`
 - `folding-hinge` [consume] + `upper-door-glass` [consume] -> `upper-window`
@@ -4896,6 +4945,13 @@ Fresh eggs laid today. The farmer who ordered this car wants a hen and the word 
 - `folding-hinge` [consume] + `lower-door-glass` [consume] -> `lower-window-with-hinge`
 - `upper-door-glass` [consume] + `lower-window-with-hinge` [consume] -> `folding-window`
 
+- `folding-window` [consume] + `front-door` [consume] -> `panel-with-window`
+- `door-latch` [consume] + `front-door` [consume] -> `panel-with-latch`
+- `middle-pillar` [consume] + `panel-with-window` [consume] -> `hanging-door-with-window`
+- `middle-pillar` [consume] + `panel-with-latch` [consume] -> `hanging-door-with-latch`
+- `door-latch` [consume] + `panel-with-window` [consume] -> `glazed-panel-with-latch`
+- `folding-window` [consume] + `panel-with-latch` [consume] -> `glazed-panel-with-latch`
+- `middle-pillar` [consume] + `glazed-panel-with-latch` [consume] -> `fitted-front-door`
 
 ## `canvas-roof` The canvas roof
 
@@ -5532,8 +5588,8 @@ Follow the longest branch of the wiring loom. It runs all the way back to the nu
 
   The longest wire reaches the single lamp at the back of the 2CV. One bulb shines red through the curved lens at following traffic and white through a clear window onto the number plate.
 
-- `loom-with-rear-lamp` Loom with rear lamp
-  - icon: ![Loom with rear lamp](assets/items/35-7.webp)
+- `loom-with-rear-lamp` Regulated loom with lamp
+  - icon: ![Regulated loom with lamp](assets/items/35-7.webp)
 
   ---
 
@@ -5554,6 +5610,20 @@ Follow the longest branch of the wiring loom. It runs all the way back to the nu
 
   {The stalk and horn meet one upper branch.}
 
+- `loom-with-lamp` Loom with lamp
+  - icon: ![Loom with lamp](assets/items/35-k.webp)
+
+  ---
+
+  {A red lamp hangs from the long black lead. Four short wires end in bare rings.}
+
+- `loom-with-lamp-and-horn` Loom with lamp and horn
+  - icon: ![Loom with lamp and horn](assets/items/35-l.webp)
+
+  ---
+
+  {A horn above the stalk and a red lamp below. Four leads still have bare rings.}
+
 **Combinations**
 - `regulator` [consume] + `wiring-loom` [consume] -> `regulated-loom`
 - `horn` [consume] + `lighting-stalk` [consume] -> `horn-control`
@@ -5564,6 +5634,11 @@ Follow the longest branch of the wiring loom. It runs all the way back to the nu
 - `starting-circuit` [consume] + `lighting-loom` [consume] -> `wiring-and-battery`
 - `horn-control` [consume] + `wiring-loom` [consume] -> `loom-with-horn`
 - `regulator` [consume] + `loom-with-horn` [consume] -> `loom-with-controls`
+- `number-plate-lamp` [consume] + `wiring-loom` [consume] -> `loom-with-lamp`
+- `regulator` [consume] + `loom-with-lamp` [consume] -> `loom-with-rear-lamp`
+- `horn-control` [consume] + `loom-with-lamp` [consume] -> `loom-with-lamp-and-horn`
+- `number-plate-lamp` [consume] + `loom-with-horn` [consume] -> `loom-with-lamp-and-horn`
+- `regulator` [consume] + `loom-with-lamp-and-horn` [consume] -> `lighting-loom`
 
 ## `dashboard-and-heater` The dashboard and heater
 
@@ -5769,7 +5844,7 @@ background: ![Scuffed earth in the workshop yard](assets/yard.webp)
 
 *« Quatre roues sous un parapluie »*
 
-Four wheels under an umbrella. The empty body bolts to the chassis, leaving the sides open to lift in the benches.
+Four wheels under an umbrella. Once the body is bolted down, a clear floor gives the mechanic room to kneel inside the car.
 
 **Goals**
 - Body on chassis -- `body-on-chassis`

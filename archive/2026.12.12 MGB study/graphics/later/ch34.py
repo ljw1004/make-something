@@ -19,8 +19,11 @@ OPEN = "Open exhaust downpipe"
 SILENCERS = "Silencer assembly"
 EXHAUST = "Exhaust system"
 PEDAL_ASSEMBLY = "Throttle pedal assembly"
+CABLED = "Carburettors with cable"
 THROTTLE = "Throttle assembly"
 AWAITING_IGNITION = "Engine awaiting ignition"
+WITH_EXHAUST = "Engine with exhaust"
+NO_INTAKE = "Engine without carburettors"
 BARE_PLUGS = "Engine without ignition leads"
 NO_EXHAUST = "Engine without an exhaust"
 POWERTRAIN = "Powertrain"
@@ -303,6 +306,15 @@ ITEMS = {
         m("pedal_head", at=PEDAL_NIPPLE), m("link_clip", at=BENCH_CABLE_TIP),
     ],
     "_Accelerator pedal with coiled cable": [r("_Coiled accelerator cable"), r(PEDAL)],
+    "_Throttle with loose nipple": [
+        r("07:_Fed pair"),
+        m("pedal_wire", at=BENCH_PEDAL_SHIFT),
+        m("pedal_head", at=tuple(a + b for a, b in zip(PEDAL_NIPPLE, BENCH_PEDAL_SHIFT))),
+        m("bench_throttle_sheath"),
+        m("throttle_wire"),
+        m("link_clip", at=THROTTLE_END),
+        m("throttle_lever", at=THROTTLE_PIVOT),
+    ],
     "_Pedal and inner cable": [r(PEDAL), m("pedal_wire"), m("pedal_head", at=PEDAL_NIPPLE)],
     "_Throttle bench": [
         r("07:_Fed pair"),
@@ -316,8 +328,11 @@ ITEMS = {
     SILENCERS: [r(FRONT), r(REAR)],
     EXHAUST: [r(OPEN), r(SILENCERS)],
     PEDAL_ASSEMBLY: [r(CABLE), r(PEDAL)],
+    CABLED: [r(CARBURETTORS), r(CABLE), m("throttle_lever", at=THROTTLE_PIVOT)],
     THROTTLE: [r(CARBURETTORS), r(PEDAL_ASSEMBLY), m("throttle_lever", at=THROTTLE_PIVOT)],
     AWAITING_IGNITION: [r(DRIVETRAIN), r(THROTTLE)],
+    WITH_EXHAUST: [r(DRIVETRAIN), r(EXHAUST)],
+    NO_INTAKE: [r(WITH_EXHAUST), r(IGNITION)],
     BARE_PLUGS: [r(AWAITING_IGNITION), r(EXHAUST)],
     NO_EXHAUST: [r(AWAITING_IGNITION), r(IGNITION)],
     POWERTRAIN: [
@@ -334,6 +349,7 @@ DISPLAY = {
     CABLE: "_Coiled accelerator cable",
     PEDAL_ASSEMBLY: "_Accelerator pedal with coiled cable",
     CARBURETTORS: "07:_Fed pair",
+    CABLED: "_Throttle with loose nipple",
     THROTTLE: "_Throttle bench",
 }
 SCALE = {
@@ -348,16 +364,22 @@ SCALE = {
     CABLE: 0.68,
     PEDAL_ASSEMBLY: 0.68,
     THROTTLE: 0.31,
+    CABLED: 0.31,
     IGNITION: 0.55,
 }
-# Keep the return, receiver and both alternative fits on the manifold side.
-VIEWS = dict.fromkeys((DRIVETRAIN, AWAITING_IGNITION, BARE_PLUGS, NO_EXHAUST, POWERTRAIN), (2.5, 8, 6))
-FINE_MARKS = (NO_EXHAUST,)
+# Keep every fitting order on the manifold side.
+VIEWS = dict.fromkeys(
+    (DRIVETRAIN, AWAITING_IGNITION, WITH_EXHAUST, NO_INTAKE, BARE_PLUGS, NO_EXHAUST, POWERTRAIN),
+    (2.5, 8, 6),
+)
+FINE_MARKS = (NO_EXHAUST, NO_INTAKE)
 HIGHLIGHTS = {
     OPEN: [DOWNPIPE],
     "_Accelerator pedal with coiled cable": [PEDAL],
     "_Throttle bench": ["throttle_lever"],
+    "_Throttle with loose nipple": ["pedal_wire", "pedal_head", "bench_throttle_sheath", "throttle_wire", "link_clip"],
     NO_EXHAUST: [IGNITION],
+    NO_INTAKE: [IGNITION],
 }
 REWARDS = {THROTTLE: 3.4, POWERTRAIN: 4.0}
 

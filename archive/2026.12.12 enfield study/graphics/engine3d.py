@@ -48,24 +48,7 @@ PLUG_AXIS = Vector((0, -0.8, 0.6))
 
 
 def bottom_end():
-    # Only the load path of the second cheek is left in the cutaway.
-    ring(f.fly, steel, (0, -28, 45), 17, 12.1, 17)
-    block(f.fly, forged, (0, -28, 22), (25, 15, 19), 3)
-    turn(
-        f.fly,
-        steel,
-        [
-            (7.8, -93),
-            (8.9, -91),
-            (8.9, -76),
-            (13, -76),
-            (13, -41),
-            (17, -38),
-            (17, -18),
-            (3, -18),
-            (3, -93),
-        ],
-    )
+    f.front_cheek(f.fly)
     g = part("case")
     # Rear race sits beyond the flywheel rim (Y=53). The annular seat has
     # a shoulder behind the outer race and leaves the shaft end free.

@@ -148,6 +148,27 @@ ITEMS = {
 VIEWS = {}
 SECTIONS = {("models/head", "section_casting"): "plug_section_casting"}
 
+# Exploded positions are for these bench illustrations only. The moving
+# engine and every later assembly use the seated wheels in ITEMS.
+STANDOFF = (90, 0, 0)
+LARGE = ref("Large cam sprocket", at=STANDOFF)
+SMALL = ref("Small crank sprocket", at=STANDOFF)
+STAGED_CAM = [ref("Camshaft"), LARGE]
+STAGED_BLOCK = [
+    ref("Moving pistons and crank"), *STAGED_CAM,
+    *(mesh(TIMING, "cam_support", at=(x, *CAM)) for x in (-197, 0, 197)),
+]
+BENCH_POSES = {
+    "Camshaft with sprocket": STAGED_CAM,
+    "Block with crank sprocket": [ref("Moving pistons and crank"), SMALL],
+    "Camshaft in the block": STAGED_BLOCK,
+    "Bare timing sprockets": [*STAGED_BLOCK, SMALL],
+}
+BENCH_SECTIONS = dict.fromkeys(
+    ("Pushrod-operated valves", "Spark plugs in the head"),
+    {("models/head", "section_casting"): "deck_section_casting"},
+)
+
 CAM_PARTS = ("camshaft", "cam_sprocket", "cam_mark", "cam_locknut")
 CRANK_WHEEL = ("crank_sprocket", "crank_mark")
 PLUG_PARTS = tuple(p.name for p in ITEMS["Spark plug"])

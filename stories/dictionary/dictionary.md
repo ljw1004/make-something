@@ -128,6 +128,8 @@ background: ![Two teammates move a soccer-ball magnet from Saturday to Sunday as
   • *postseason*, after the regular season
   • *postgame*, taking place after a game
 
+  What if the match moves to an earlier date instead?
+
   ---
 
   **postpone**
@@ -170,8 +172,8 @@ background: ![Two teammates move a soccer-ball magnet from Saturday to Sunday as
 
 **Combinations**
 - `intro-ab` [consume] + `part-normal` [transform] -> `word-abnormal` (tutorial)
-- `intro-pre` [consume] + `part-heat` [transform] -> `word-preheat`
-- `intro-post` [consume] + `part-pone` [transform] -> `word-postpone`
+- `intro-pre` [preserve] + `part-heat` [transform] -> `word-preheat`
+- `intro-post` [consume] + `part-pone` [preserve] -> `word-postpone`
 - `intro-pre` [consume] + `part-pone` [transform] -> `extra-prepone`
 - `intro-post` [consume] + `part-heat` [transform] -> `extra-postheat`
 
@@ -190,6 +192,7 @@ background: ![Two friends with matching bracelets meet palms at a train window.]
 - Free someone from blame or responsibility -- `word-absolve`
 
 **Items**
+- `part-post`
 - `part-wist` wist
 
   ---
@@ -373,12 +376,27 @@ background: ![Two friends with matching bracelets meet palms at a train window.]
 
   Here **solve** means “find an answer.” In *absolve*, the older sense is “loosen” or “release.”
 
+- `extra-postdate` postdate
+
+  ---
+
+  **postdate**
+
+  To put a later date on something, or to come later in time.
+
+  From
+  • **post-**, after, from Latin *post*
+  • **date**, a point in time, from Latin *data*, given, used when dating letters
+
+  The new school building *postdates* the old gym. The gym *predates* the school building.
+
 **Combinations**
 - `part-wist` [consume] + `intro-ful` [transform] -> `word-wistful`
-- `part-pre` [consume] + `part-date` [transform] -> `word-predate`
+- `part-post` [consume] + `part-date` [preserve] -> `extra-postdate`
+- `part-pre` [consume] + `part-date` [preserve] -> `word-predate`
 - `part-hap` [consume] + `intro-less` [transform] -> `word-hapless`
 - `part-ab` [consume] + `part-solve` [transform] -> `word-absolve`
-- `part-date` [consume] + `intro-less` [transform] -> `extra-dateless`
+- `part-date` [preserve] + `intro-less` [transform] -> `extra-dateless`
 - `part-pre` [consume] + `part-solve` [transform] -> `extra-presolve`
 
 ## Able to be, quality of
@@ -773,8 +791,53 @@ background: ![An open book shows a climber reaching across a crumbling ice bridg
 
   The final e of **adverse** drops before **-ity**.
 
+- `extra-adaptability` adaptability
+
+  ---
+
+  **adaptability**
+
+  The ability to adjust to new conditions.
+
+  From
+  • **adaptable**, able to adjust, from Latin *adaptare*, to fit to something
+  • **-ity**, state or quality, from Latin *-itas*
+
+  The ending **-able** becomes **-ability**.
+
+- `extra-vulnerability` vulnerability
+
+  ---
+
+  **vulnerability**
+
+  The state of being open to harm.
+
+  From
+  • **vulnerable**, open to harm, from Latin *vulnus*, a wound
+  • **-ity**, state or quality, from Latin *-itas*
+
+  The ending **-able** becomes **-ability**.
+
+- `extra-feasibility` feasibility
+
+  ---
+
+  **feasibility**
+
+  The quality of being possible in practice.
+
+  From
+  • **feasible**, possible in practice, from Latin *facere*, to do or make
+  • **-ity**, state or quality, from Latin *-itas*
+
+  The ending **-ible** becomes **-ibility**.
+
 **Combinations**
 - `part-peril` [consume] + `intro-ous` [transform] -> `word-perilous`
+- `word-feasible` [transform] + `part-ity` [transform] -> `extra-feasibility`
+- `word-vulnerable` [transform] + `part-ity` [transform] -> `extra-vulnerability`
+- `word-adaptable` [transform] + `part-ity` [transform] -> `extra-adaptability`
 - `part-adapt` [consume] + `part-able` [transform] -> `word-adaptable`
 - `part-clar` [consume] + `part-ity` [transform] -> `word-clarity`
 - `part-vulner` [consume] + `part-able` [transform] -> `word-vulnerable`
@@ -2401,12 +2464,48 @@ background: ![A folded heart peeks out of a locker while its sender looks back.]
 
   Not to be confused with **miss** meaning “send,” as in *missive*. Here the English verb *miss* means to overlook or pass by.
 
+- `extra-disruptive` disruptive
+
+  ---
+
+  **disruptive**
+
+  Likely to interrupt something.
+
+  From
+  • **disrupt**, interrupt, with **rupt** from Latin *rumpere*, to break
+  • **-ive**, having a tendency or quality, from Latin *-ivus*
+
+  A ringing phone can disrupt a concert. That makes it disruptive.
+
+- `extra-dismissive` dismissive
+
+  **Dismissive**
+  • **dismiss**, brush aside, + **-ive**, tending to
+  • A *missive* is a letter. The spelling fits, but *dismissive* comes from *dismiss*.
+  • A dismissive wave brushes a suggestion aside.
+
+  ---
+
+  **dismissive**
+
+  Showing that you think something deserves little attention.
+
+  From
+  • **dismiss**, send away or brush aside, with **miss** from Latin *mittere*, to send
+  • **-ive**, having a tendency or quality, from Latin *-ivus*
+
+  You can spell *dismissive* with **dis-** and *missive*, a letter. The word comes from *dismiss*. A dismissive shrug brushes an idea aside.
+
 **Combinations**
 - `part-ab` [consume] + `intro-duct` [transform] -> `word-abduct`
+- `extra-dismiss` [transform] + `part-ive` [preserve] -> `extra-dismissive`
+- `part-dis` [consume] + `word-missive` [preserve] -> `extra-dismissive`
+- `word-disrupt` [transform] + `part-ive` [preserve] -> `extra-disruptive`
 - `part-ab` [consume] + `part-rupt` [transform] -> `word-abrupt`
 - `intro-port` [consume] + `part-able` [transform] -> `word-portable`
 - `part-dis` [consume] + `part-credit` [transform] -> `word-discredit`
-- `intro-miss` [consume] + `part-ive` [transform] -> `word-missive`
+- `intro-miss` [consume] + `part-ive` [preserve] -> `word-missive`
 - `part-dis` [consume] + `part-rupt` [transform] -> `word-disrupt`
 - `part-dis` [consume] + `part-regard` [transform] -> `word-disregard`
 - `part-dis` [consume] + `intro-miss` [transform] -> `extra-dismiss`
@@ -3209,7 +3308,7 @@ background: ![Two friends draw facing pages of a haunted-house comic.](assets/13
 
   **remit**
 
-  Send money owed to someone.
+  Send money owed to someone. You can *remit* a payment. To send the same message again, *retransmit* it.
 
   From
   • **re-**, again or back, from Latin *re-*
@@ -3335,8 +3434,23 @@ background: ![Two friends draw facing pages of a haunted-house comic.](assets/13
 
   **con-** means “together.” A summons brings people together by calling them.
 
+- `extra-retransmit` retransmit
+
+  ---
+
+  **retransmit**
+
+  Send something again.
+
+  From
+  • **re-**, again, from Latin *re-*
+  • **transmit**, send across, with **mit** from Latin *mittere*, to send
+
+  A radio station can retransmit a message that listeners missed.
+
 **Combinations**
 - `intro-pro` [consume] + `part-mote` [transform] -> `word-promote`
+- `part-re` [consume] + `word-transmit` [transform] -> `extra-retransmit`
 - `part-re` [consume] + `part-plenish` [transform] -> `word-replenish`
 - `intro-co` [consume] + `part-author` [transform] -> `word-coauthor`
 - `part-re` [consume] + `part-voke` [transform] -> `word-revoke`
@@ -3362,7 +3476,7 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
 
 **Goals**
 - A vehicle built to pull heavy loads -- `word-tractor`
-- next: Throw out -- `word-eject`
+- next: Throw something out by mechanical force -- `word-eject`
 - next: Beat or throb in a regular rhythm -- `word-pulsate`
 - Able to be drawn into wire without breaking -- `word-ductile`
 - next: Lead a group of musicians -- `word-conduct`
@@ -3515,7 +3629,7 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
 - `word-eject` eject
 
   **ject** from Latin *jacere*, *jactus*, “throw”
-  • *eject*, force something out of its place
+  • *eject*, force something out of its place (a disc player can push out a disc)
   • *projectile*, an object launched through the air
   • *trajectory*, the path an object follows after it is thrown or launched
 
@@ -3661,7 +3775,7 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
 - `extra-expel` expel
 
   **Expel**
-  • Force someone or something out.
+  • Force someone or something out. A school may expel a student.
   • **ex-** means “out.” The **puls** family takes the form **pel** in *expel*.
 
   ---
@@ -3694,19 +3808,79 @@ background: ![Rings spread through a cup of punch resting on a speaker.](assets/
 
   **con-** changes to **com-** before **p**, and the stem is spelled **pel**.
 
+- `extra-conductor` conductor
+
+  ---
+
+  **conductor**
+
+  A person who leads a group of musicians.
+
+  From
+  • **conduct**, direct musicians, with **duct** from Latin *ducere*, to lead
+  • **-or**, a person or thing that performs an action, from Latin *-or* and *-tor*
+
+  A conductor uses gestures to show the players when to come in and how fast to play.
+
+- `extra-ejector` ejector
+
+  ---
+
+  **ejector**
+
+  A device that forces something out.
+
+  From
+  • **eject**, force out, with **ject** from Latin *jacere*, to throw
+  • **-or**, a person or thing that performs an action, from Latin *-or* and *-tor*
+
+  An ejector can push a finished part out of a mold.
+
+- `extra-extractor` extractor
+
+  ---
+
+  **extractor**
+
+  A device that draws something out.
+
+  From
+  • **extract**, pull out, with **tract** from Latin *trahere*, to draw
+  • **-or**, a person or thing that performs an action, from Latin *-or* and *-tor*
+
+  An extractor fan pulls steam out of a kitchen.
+
+- `extra-contractor` contractor
+
+  ---
+
+  **contractor**
+
+  A person or company hired to do a job under an agreement.
+
+  From
+  • **contract**, make an agreement, with **tract** from Latin *trahere*, to draw
+  • **-or**, a person or thing that performs an action, from Latin *-or* and *-tor*
+
+  A muscle can *contract*, or shrink. You can also *contract* to repair a roof. The second sense gives us *contractor*.
+
 **Combinations**
-- `intro-tract` [consume] + `part-or` [transform] -> `word-tractor`
+- `intro-tract` [preserve] + `part-or` [preserve] -> `word-tractor`
+- `extra-contract` [transform] + `part-or` [preserve] -> `extra-contractor`
+- `extra-extract` [transform] + `part-or` [preserve] -> `extra-extractor`
+- `word-eject` [transform] + `part-or` [preserve] -> `extra-ejector`
+- `word-conduct` [transform] + `part-or` [preserve] -> `extra-conductor`
 - `part-duct` [consume] + `part-ile` [transform] -> `word-ductile`
-- `part-e` [consume] + `intro-ject` [transform] -> `word-eject`
+- `part-e` [preserve] + `intro-ject` [transform] -> `word-eject`
 - `part-con` [consume] + `part-duct` [transform] -> `word-conduct`
 - `intro-puls` [consume] + `part-ate` [transform] -> `word-pulsate`
 - `part-con` [consume] + `part-cede` [transform] -> `word-concede`
-- `part-con` [consume] + `intro-tract` [transform] -> `extra-contract`
-- `part-e` [consume] + `intro-tract` [transform] -> `extra-extract`
-- `intro-tract` [consume] + `part-ile` [transform] -> `extra-tractile`
-- `intro-tract` [consume] + `part-ate` [transform] -> `extra-tractate`
-- `part-e` [consume] + `part-cede` [transform] -> `extra-exceed`
-- `part-e` [consume] + `intro-puls` [transform] -> `extra-expel`
+- `part-con` [consume] + `intro-tract` [preserve] -> `extra-contract`
+- `part-e` [preserve] + `intro-tract` [preserve] -> `extra-extract`
+- `intro-tract` [preserve] + `part-ile` [transform] -> `extra-tractile`
+- `intro-tract` [preserve] + `part-ate` [transform] -> `extra-tractate`
+- `part-e` [preserve] + `part-cede` [transform] -> `extra-exceed`
+- `part-e` [preserve] + `intro-puls` [transform] -> `extra-expel`
 - `part-con` [consume] + `intro-puls` [transform] -> `extra-compel`
 
 ## Life on paper
@@ -4007,7 +4181,9 @@ background: ![A camera and field sketches record raccoons in a skate bowl.](asse
 - next: The study of animals -- `word-zoology`
 - next: Strikingly clear, bright or lifelike -- `word-vivid`
 - Force someone to act -- `word-compel`
-- next: Drive an attack back -- `word-repulse`
+- next: Drive an attack back
+  - either: `word-repulse`
+  - or: `extra-repel`
 
 **Items**
 - `intro-bio` bio
@@ -4153,6 +4329,10 @@ background: ![A camera and field sketches record raccoons in a skate bowl.](asse
 
 - `word-repulse` repulse
 
+  **Repulse**
+  • **re-**, back, + **pulse**, drive
+  • To *repulse* an attack is to *repel* it. The same root appears as **pulse** and **pel**.
+
   ---
 
   **repulse**
@@ -4181,6 +4361,10 @@ background: ![A camera and field sketches record raccoons in a skate bowl.](asse
   • **-id**, having a particular quality, from Latin *-idus*
 
 - `extra-repel` repel
+
+  **Repel**
+  • **re-**, back, + **pel**, drive
+  • You can *repel* an attack or *repulse* it. Both **pel** and **pulse** come from Latin *pellere*, to drive.
 
   ---
 
@@ -4212,7 +4396,7 @@ background: ![A camera and field sketches record raccoons in a skate bowl.](asse
 
 **Combinations**
 - `intro-bio` [consume] + `part-logy` [transform] -> `word-biology`
-- `part-com` [consume] + `part-pel` [transform] -> `word-compel`
+- `part-com` [consume] + `part-pel` [preserve] -> `word-compel`
 - `intro-zoo` [consume] + `part-logy` [transform] -> `word-zoology`
 - `part-re` [consume] + `part-pulse` [transform] -> `word-repulse`
 - `intro-viv` [consume] + `part-id` [transform] -> `word-vivid`
@@ -4766,8 +4950,8 @@ background: ![A comic artist models the hand of a small hero catching a bus.](as
 - `part-a-up` [consume] + `intro-scend` [transform] -> `word-ascend`
 - `part-re` [consume] + `part-vise` [transform] -> `word-revise`
 - `intro-sub` [consume] + `part-tract` [transform] -> `extra-subtract`
-- `intro-super` [consume] + `part-vise` [transform] -> `extra-supervise`
-- `intro-sub` [consume] + `part-human` [transform] -> `extra-subhuman`
+- `intro-super` [preserve] + `part-vise` [transform] -> `extra-supervise`
+- `intro-sub` [consume] + `part-human` [preserve] -> `extra-subhuman`
 - `part-re` [consume] + `part-zero` [transform] -> `extra-rezero`
 - `part-a-up` [consume] + `part-tract` [transform] -> `extra-attract`
 
@@ -5324,7 +5508,9 @@ background: ![A runner lowers a medal to the curb beside a teammate.](assets/21-
 - Friendly and easy to get along with -- `word-amiable`
 - next: Impossible to touch -- `word-intangible`
 - next: Concern for someone else’s troubles -- `word-sympathy`
-- Impossible to hear -- `word-inaudible`
+- Impossible to hear or impossible to see
+  - either: `word-inaudible`
+  - or: `word-invisible`
 - next: Whole and undamaged -- `word-intact`
 - next: Fear or hostility toward people seen as foreign -- `word-xenophobia`
 
@@ -5444,6 +5630,18 @@ background: ![A runner lowers a medal to the curb beside a teammate.](assets/21-
   • **in-** (not), not, from Latin *in-*
   • **audible**, able to be heard, from Latin *audire*, “to hear,” with *-ible*
 
+- `word-invisible` invisible
+
+  ---
+
+  **invisible**
+
+  Unable to be seen.
+
+  From
+  • **in-** (not), not, from Latin *in-*
+  • **visible**, able to be seen, from Latin *videre*, *visus*, with *-ible*
+
 - `word-sympathy` sympathy
 
   **path** from Greek *pathos*, “feeling or suffering”
@@ -5508,11 +5706,12 @@ background: ![A runner lowers a medal to the curb beside a teammate.](assets/21-
 
 **Combinations**
 - `intro-ami` [consume] + `part-able` [transform] -> `word-amiable`
-- `part-in-neg` [consume] + `word-audible` [transform] -> `word-inaudible`
+- `part-in-neg` [preserve] + `word-audible` [transform] -> `word-inaudible`
+- `part-in-neg` [preserve] + `word-visible` [transform] -> `word-invisible`
 - `part-sym` [consume] + `intro-pathy` [transform] -> `word-sympathy`
-- `part-in-neg` [consume] + `part-tact` [transform] -> `word-intact`
+- `part-in-neg` [preserve] + `part-tact` [transform] -> `word-intact`
 - `part-xeno` [consume] + `intro-phobia` [transform] -> `word-xenophobia`
-- `part-in-neg` [consume] + `word-tangible` [transform] -> `word-intangible`
+- `part-in-neg` [preserve] + `word-tangible` [transform] -> `word-intangible`
 
 ## Self and both sides
 background: ![A basketball player’s left-handed shot sits beside tallies for both hands.](assets/22-ambidextrous.png)
@@ -5525,12 +5724,23 @@ background: ![A basketball player’s left-handed shot sits beside tallies for b
 
 **Goals**
 - Equipment that steers a vehicle by itself -- `word-autopilot`
-- next: Seeing everything from your own point of view -- `word-egocentric`
+- next: Seeing everything from your own point of view, using the part meaning “I” -- `word-egocentric`
 - next: Equally skillful with either hand -- `word-ambidextrous`
 - Draw someone’s attention away -- `word-distract`
 - next: Feeling or showing romantic attraction -- `word-amorous`
 
 **Items**
+- `part-graph` graph
+
+  ---
+
+  **graph**
+
+  From Greek *graphein*, *gramma*, “write; something written.” The same family includes **gram**.
+  • *graphite*, a soft, dark form of carbon used in pencils
+  • *biography*, a written account of a life
+  • *autograph*, a signature written by its owner
+
 - `intro-auto` auto-
 
   ---
@@ -5690,6 +5900,10 @@ background: ![A basketball player’s left-handed shot sits beside tallies for b
 
 - `extra-autocentric` autocentric
 
+  **Autocentric**
+  • **auto-**, self, + **centric**, centered on
+  • *Autocentric* fits the idea of seeing things from your own perspective. The clue asks for the part meaning “I.”
+
   ---
 
   **autocentric**
@@ -5700,13 +5914,28 @@ background: ![A basketball player’s left-handed shot sits beside tallies for b
   • **auto-**, self, from Greek *autos*
   • **centric**, centered on, from Greek *kentron*, a center
 
+- `extra-autograph` autograph
+
+  ---
+
+  **autograph**
+
+  A signature written by the person whose name it is.
+
+  From
+  • **auto-**, self, from Greek *autos*
+  • **graph**, write, from Greek *graphein*
+
+  When you sign a friend’s yearbook, you leave your own handwriting behind.
+
 **Combinations**
-- `intro-auto` [consume] + `part-pilot` [transform] -> `word-autopilot`
+- `intro-auto` [preserve] + `part-pilot` [transform] -> `word-autopilot`
+- `intro-auto` [preserve] + `part-graph` [transform] -> `extra-autograph`
 - `part-dis` [consume] + `part-tract` [transform] -> `word-distract`
-- `intro-ego` [consume] + `part-centric` [transform] -> `word-egocentric`
+- `intro-ego` [consume] + `part-centric` [preserve] -> `word-egocentric`
 - `part-amor` [consume] + `part-ous` [transform] -> `word-amorous`
 - `intro-ambi` [consume] + `part-dextrous` [transform] -> `word-ambidextrous`
-- `intro-auto` [consume] + `part-centric` [transform] -> `extra-autocentric`
+- `intro-auto` [preserve] + `part-centric` [transform] -> `extra-autocentric`
 
 ## Hands, feet and movement
 background: ![Two handwritten pages of a novel show its opening lines and a pencilled revision.](assets/23-manuscript.png)
@@ -6210,13 +6439,13 @@ background: ![A bike wheel pauses where a rocky track and a smooth trail diverge
   Its French name originally referred to an earthenware dish. There is real earth in the history of *terrine*.
 
 **Combinations**
-- `intro-aqu` [consume] + `part-arium` [transform] -> `word-aquarium`
+- `intro-aqu` [consume] + `part-arium` [preserve] -> `word-aquarium`
 - `part-amic` [consume] + `part-able` [transform] -> `word-amicable`
 - `intro-mar` [consume] + `part-ine` [transform] -> `word-marine`
 - `part-im-into` [consume] + `part-pede` [transform] -> `word-impede`
-- `intro-terr` [consume] + `part-ain` [transform] -> `word-terrain`
+- `intro-terr` [preserve] + `part-ain` [transform] -> `word-terrain`
 - `intro-terr` [consume] + `part-arium` [transform] -> `extra-terrarium`
-- `intro-terr` [consume] + `part-ine` [transform] -> `extra-terrine`
+- `intro-terr` [preserve] + `part-ine` [transform] -> `extra-terrine`
 
 ## Between, within, around
 background: ![A third friend pulls a chair between two people arguing over lunch.](assets/25-intervene.png)
@@ -8448,10 +8677,10 @@ background: ![A ribbon of tangled tape trails from a cassette into the open play
 - `intro-mal` [consume] + `part-function` [transform] -> `word-malfunction`
 - `part-paci` [consume] + `part-fic` [transform] -> `word-pacific`
 - `intro-mis` [consume] + `part-spell` [transform] -> `word-misspell`
-- `intro-mal` [consume] + `part-factor` [transform] -> `extra-malefactor`
+- `intro-mal` [preserve] + `part-factor` [transform] -> `extra-malefactor`
 - `intro-bene` [consume] + `part-fic` [transform] -> `extra-benefic`
-- `intro-mal` [consume] + `part-fic` [transform] -> `extra-malefic`
-- `intro-mis` [consume] + `part-function` [transform] -> `extra-misfunction`
+- `intro-mal` [preserve] + `part-fic` [transform] -> `extra-malefic`
+- `intro-mis` [consume] + `part-function` [preserve] -> `extra-misfunction`
 
 ## A name and a voice
 background: ![A film festival nomination recognises the sound technician coiling cables.](assets/34-nominate.png)
@@ -10133,3 +10362,9 @@ background: ![Plain midnight blue](assets/41-midnight.png)
 **Items**
 - `closing-dictionary` Dictionary
   - icon: ![An open dictionary with black type on white pages](assets/open-dictionary.png) (center 390px, 660px)
+
+  ---
+
+  **Dictionary**
+
+  Try this with a friend and a real dictionary. Choose a word in secret and read its definition aloud. Can your friend guess the word? Give a clue about one of its parts if needed. Then trade places.

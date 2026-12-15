@@ -16,11 +16,13 @@ Breakfast, afternoon tea and dinner are distinct serving beats. Tea comes about 
 
 Keep plain porridge in Breakfast. Dairy ends with butter, whipped cream and unstrained yoghurt; reserve the fruit-and-yoghurt dish for the later apple compote. Reuse ingredients and preparations meaningfully. Brown butter is welcome; repeated herbed-butter embellishments are not a substitute for good fundamentals. Mushroom filling connects ravioli with Beef Wellington. Preserve excess beans earlier without immediately reopening the can. The boiling-water bath prepares the empty fruit jar before filling and processes the filled jar afterward. Combine the bottled fruit directly with vanilla custard when serving it later.
 
-Name the fermented milk “Unstrained yoghurt” and the result of using the straining cloth “Yoghurt.” Cucumber yoghurt uses that finished yoghurt and the sliced cucumber prepared earlier for sandwiches. Keep the existing illustrations for these preparations.
+Name the fermented milk “Unstrained yoghurt” and the result of using the straining cloth “Yoghurt.” Serve the strained yoghurt with herbs or the sliced cucumber prepared earlier for sandwiches. Bring that same finished yoghurt back for the apple compote. Keep unstrained yoghurt for making soda bread. Keep the existing illustrations for these preparations.
 
 Make cider vinegar the first visible goal in **Vinegar and salad dressing** so the player sees the fermentation work before dressing the green salad.
 
-Use a chef’s knife consistently. Name hob and oven uses clearly. Heat matters where its omission would confuse the preparation, especially milk added to hot roux; do not add a heating gesture to every warm dish. Keep successive sauce states in the saucepan. Toss ravioli with herb brown butter in the frying pan. Assemble the meringue-coated Unbaked Alaska before baking it. Finish and ice the ganache-filled chocolate cake in its preparation chapter, not at dinner. Call the sugar-and-water mixture “Icing.”
+Use a chef’s knife consistently. Name hob and oven uses clearly. Heat matters where its omission would confuse the preparation, especially milk added to hot roux. Avoid adding a heating gesture to every warm dish. Keep successive sauce states in the saucepan. Toss ravioli with herb brown butter in the frying pan. Assemble the meringue-coated Unbaked Alaska before baking it.
+
+Finish the ganache-filled chocolate cake in its preparation chapter. Keep the goal “Fill and ice a chocolate cake.” Accept either white icing or chocolate glaze and show the chosen finish again when the player sets the dinner table. Call the sugar-and-water mixture “Icing.”
 
 Bake the plain sponge as a thin sheet for the roll, trifle and Baked Alaska. Keep the jam-spread sheet flat until adding whipped cream and rolling it in the sponge chapter. Cut plain sheet sponge into cubes for the trifle and trim the Baked Alaska base as part of assembling it with ice cream. In Celebration cakes, bake one round sponge in a tin, split it horizontally with the chef’s knife, then sandwich the two layers with vanilla buttercream.
 

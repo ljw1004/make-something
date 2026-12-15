@@ -107,6 +107,10 @@ Aim for roughly **35 chapters** and hold the opening board to **nine items at mo
 - **Parallel** when each branch makes a recognisable object worth inspecting on its own. The head and timing drive can each do useful work before they meet.
 - **Either order** when two exposed seats are independent. Try the other plausible first move on every branch. The oil relief valve can go in before or after the pump. Once the pump is in, the pan and filter assembly can follow in either order. Preserve the same result, with the right picture for the last fit on each path. For several independent openings, use the existing slots as on the dashboard.
 
+On the propeller shaft, a player can cap the sliding fork before adding its flange. Leave the two remaining arms exposed and let the same cups finish the job. Keep the sliding fork as the starting point for that cross so the two joints stay distinct. On the floor, let the second sill and the centre tunnel go in either order. Name both in the goal.
+
+Let the heater hose start at the little radiator or its valve, as on the engine cooling bench. The fan and core have independent seats in the casing. The accelerator cable can start at the carburettors or the pedal. Pack the jack or hammer first and explain the soft copper face when the bag is complete. Stow it as soon as it is packed, even if the cabin is still bare. Award the heater and carpets goal whichever way the boot work falls.
+
 ### Decide how many gestures a repeated part deserves
 
 One token stands for an unlimited supply, including handed or end-specific variants. Show one representative loose piece. Use `[consume]` on repeated installations so the engine can keep the supply available while another fit needs it and retire it after the last one. The visible places and the value of each placement determine the number of gestures.
@@ -237,6 +241,8 @@ Trace a real connection from the new part into the receiver at this step. If the
 
 See [when to use blue](#when-to-use-blue) for a fitting that becomes hard to find at its installed size. A colour change must preserve the same depth and occlusion as the unmarked model.
 
+Show both sprockets just clear of their shafts until the chain slips over them. Expose the head’s mating face until the gasket covers it. In chapter 35, bring the discs back into view alongside the open rear outlet. The new rear line completes the hydraulic circuit before it meets the wheels. Letting two earlier assemblies meet directly here would also let them meet in chapter 20.
+
 ### Choose the camera from the last join
 
 1. **Hold the receiver still.** Compare the receiving item directly with the result. Its existing parts keep their scale, pose, spacing, material and cutaway. Grow the canvas around a new attachment. The growing engine may occupy most of the workshop. Avoid shrinking the work to keep it inside an earlier bounding box. Change a fitted shape only when the new part visibly causes it, as when a tensioner presses the slack out of a chain.
@@ -256,6 +262,8 @@ Use a chapter-specific icon for a returning object when the working scale change
 4. **Make room before the fit.** In chapter 35 leave the bonnet up while the engine bay is empty, whichever axle goes on first. Close it once the powertrain is in. A seat, opening or exposed contact makes the next move easier to understand.
 
 Preserve the outline that makes an object recognisable. In chapter 19 a wedge missing from a tyre reads as damage. Keep the tyre, tread and tube complete on the bench and on the car. Show the tube at the inner lip and the valve in the opening. Use the spaces between spokes to show the brake behind the wheel. Reserve cutaways for places where the remaining shape still reads as a working part.
+
+In chapter 34 let the exhaust branches seat below the inlet ports before or after the carburettors. Either the complete exhaust or the pedal-linked intake must be in place before ignition. That keeps the ignition from chapter 8 off the bare chapter 23 drivetrain. Once either assembly is on, let the player finish the other two in either order.
 
 ### When to use blue
 
@@ -302,6 +310,8 @@ Trace one moving contact over a whole cycle. Roof bows and hinge links pivot abo
 Test both ends of a flexible connection in every view. In chapter 34 the fitted accelerator cable could stay connected in the car while its nipple drifted off the lever in the shifted bench view. Follow the nipple through the whole pedal stroke in both versions.
 
 Measure a loop at reference-phone size, including its first second and seam. Slow the real movement enough to follow one cycle, keep transparent padding close to its travel and compare encoded sizes when choosing the frame rate. Share meshes across chapters so that the earlier mechanism can still operate inside a larger one.
+
+Use the wiring harness loop to demonstrate how the battery pair already wired to the starter supplies the lamps. Let the warning light fade and the charge flow back as the dynamo speeds up. The headlamps arrive with the nose and the rear lamps with the boot lid, in either order. Identify the loose instrument branch here, since the player may wire the dashboard as soon as its fourth dial goes in.
 
 ### Separate completion from victory
 

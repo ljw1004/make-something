@@ -101,7 +101,16 @@ for (const {id, name, icon, wonders, presentations, discoveryPresentations} of O
     assert.doesNotMatch(label, /\b(?:with|without|and)\b|[+&]/i, `${id} needs a standalone name in the index`);
   }
   titles.add(title);
-  assert.deepEqual(images, moving.length ? moving : [icon.url], `${id} needs only its animation or its still if none exists`);
+  // Two illustrated readings expose details that are hidden on the bench.
+  if (id === 'id:working-chassis') {
+    assert.deepEqual(images, ['assets/chassis-fuel.webp']);
+  } else if (id === 'id:speedometer-and-wipers') {
+    assert.deepEqual(images, [...moving, 'assets/wipers-by-hand.webp']);
+    assert(animated(images.at(-1)));
+    animations.add(images.at(-1));
+  } else {
+    assert.deepEqual(images, moving.length ? moving : [icon.url], `${id} needs its animation or still`);
+  }
   const prose = html.replace(/<strong>.*?<\/strong>/, '').replaceAll(/<[^>]+>/g, '').trim();
   assert(prose, `${id} needs an explanation`);
 }

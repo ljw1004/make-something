@@ -341,6 +341,8 @@ The sheltered room is up. Now I need ceramic blocks for the berth and crop beds,
 - `open-reflector` Open reflector petals
   - icon: ![Open reflector petals](assets/live-feedback/fire-open-reflector.png)
 
+  As the petals open, their folded braces lift a ring into place. It holds the receiver where the reflected sunlight meets.
+
 - `solar-furnace` Assembled solar furnace
   - icon: ![Assembled solar furnace](assets/live-feedback/fire-solar-furnace.png)
 
@@ -450,7 +452,7 @@ I can sleep beneath the rock. The laboratory can stay in the repaired starter ha
 
 background: ![One room for roots](assets/live-feedback/garden/construction-with-service-header.webp)
 
-Potatoes on the left, soybeans against the far wall, lettuce on the right. Three small beds can turn this room into a place that grows food.
+Potatoes on the left, soybeans against the far wall, lettuce on the right. Three small beds can turn this room into a place that grows food. Before I risk any seed, I’ll test each bed’s drip line to see that the granules get wet evenly.
 
 > NOTE: These are three independent crop locations. Each accepts its own ceramic walls, permeable Fabric underlining, prepared medium and individual drip branch, in that order. The ceramic trough base is the selected water-retaining construction premise; Fabric cushions and separates the medium, and is not a waterproof liner. The shared feed header is original room service plumbing. Each drip operation connects its own emitters to that header. Routine metering, nutrients and replenishment are included, without recirculation or a return pump.
 
@@ -721,7 +723,7 @@ After the first harvest, I bring in another pot of meltwater. Brown sludge has c
 - `sludge-microscope-slide` Sludge microscope slide
   - icon: ![Sludge microscope slide](assets/live-feedback/slide-prepared.png)
 
-  A brown smear lies under the cover glass. Its fine structure needs magnification.
+  A brown smear lies under the cover glass. I’ll change the clogged cloth before I filter another pot. First I want a closer look at this sample.
 
 - `laboratory-microscope` Laboratory microscope
   - icon: ![Laboratory microscope](assets/live-feedback/lab-microscope-hit.png)
@@ -788,7 +790,7 @@ background: ![The ground we know](assets/live-feedback/local-core-laboratory.web
 
 background: ![Across the gully](assets/live-feedback/gully-revision/central-gully.webp)
 
-Broken ledges and loose rubble block the rover’s climb. I can scramble to sound rock above the central route and rig the winch. Beyond that ledge, the ice band is still a long drive away.
+Broken ledges and loose rubble block the rover’s climb. I can scramble to sound rock above the central route and rig the winch. The ice band is a long drive beyond the ledge. I pack a piece of reflective insulation cut to fit the core.
 
 > NOTE: The winch is anchored on sound rock at the central far ledge of a steep broken gully, with the ice well beyond it across an intervening plateau. A difficult surveyed foot scramble permits rigging and recovery. Its slack cable snakes down the central route, lying over the terrain and receding in perspective; it is not a straight hanging line. Rover arrival includes the winched climb, unhooking, reeling and the drive beyond the winch to the distant ice. The completed state retains the same winch and shows the same rover smaller, farther away than the winch and near the ice. Both states share an exact artwork canvas and centre. The reached receiver covers the actual brown-layer ice and nearby rover, and does not appear before the pull. The brown band matches the remote core; it supports a sampling association, not certainty about what formed it. Sampling includes a sealed clear liner, routine transfer insulation and existing rover cooling. Site stability, suited access and recovery rating remain qualified scene premises.
 
@@ -835,7 +837,7 @@ Broken ledges and loose rubble block the rover’s climb. I can scramble to soun
 - `remote-ice-core` Remote ice core
   - icon: ![Remote ice core](assets/live-feedback/compact-sample-rack/remote-ice-core.png)
 
-  A brown band runs through the original core inside its thin sealed liner. I wrap it in reflective insulation, secure it in the rover’s cold service and retrace the gully. This ice has never passed through the water pot.
+  A brown band runs through the original core inside its thin sealed liner. I fold the insulation around the ends, secure the core in the rover’s cold store and retrace the gully. This ice has never passed through the water pot.
 
 - `core-drill`
 
@@ -944,9 +946,9 @@ I need vessels for making fuel, and a new support for the lander. The red ground
   Sunlight heats the mineral bath. I connect the shared repair controller to drive the separation.
 
 - `iron-bearing-regolith` Iron-bearing regolith
-  - icon: ![Iron-bearing regolith](assets/items/screened-regolith.png)
+  - icon: ![Iron-bearing regolith](assets/items/iron-bearing-regolith.png)
 
-  Screened local material with magnetic iron-bearing minerals from the red ground.
+  The first batch went into bricks and growing granules. I’ve screened a fresh tray of regolith. The dark magnetic grains among the red ones contain iron.
 
 - `separator-electromagnet` Separator electromagnet
   - icon: ![Separator electromagnet](assets/materials/items/separator-electromagnet.png)
@@ -976,7 +978,7 @@ background: ![Two gases from water](assets/live-feedback/fuel/water-scene.webp)
 
 The iron gives me something to build with. A divided cell will supply hydrogen for methane, and oxygen to keep separate for the engine.
 
-> NOTE: The cell's body and the common Empty tank are locally formed Iron. The unused service insert from the regenerative-power experiment supplies the membrane, electrodes and separate gas paths; it is distinct from the furnace electrodes and does not cannibalize breathing equipment. Allocated gas-service spares provide the necessary short grey valves, seals and dedicated connectors. Local canister strength and useful gas delivery pressure are accepted game premises. The existing electrical service and ordinary safe filling are bundled, without a power-cord action here.
+> NOTE: The cell's body and the common Empty tank are locally formed Iron. The unused service insert from the regenerative-power experiment supplies the membrane, electrodes and separate gas paths; it is distinct from the furnace electrodes and does not cannibalize breathing equipment. Allocated gas-service spares provide the necessary short grey valves, seals and dedicated connectors. Local canister strength and useful gas delivery pressure are accepted game premises. The station lead connects to the shared controller. Protective caps come with the insert. The methane station still needs its own power connection.
 
 > NOTE: Two water-filling actions commission the two sides of one pictured vessel. The first replaces the empty cell with its hydrogen-ready state; the second preserves that state and creates a separate oxygen receiver over the right half. After the first fill, the hydrogen receiver covers the full vessel. The second fill adds the later-painted oxygen receiver over the right half, where it takes drop priority; the remaining exposed left half still receives hydrogen. Receiving areas are independent of the spigots’ painted size. Each rule has exactly one result. Empty tank can be made at the cell before or after water. Its reusable token represents the same limited batch of identical locally made vessels, with dedicated clean gas service, not a bottle switched indiscriminately between gases. Water filling and gas collection include repeated trips and batches.
 
@@ -1009,17 +1011,17 @@ The iron gives me something to build with. A divided cell will supply hydrogen f
 - `water-electrolysis-cell` Empty water cell
   - icon: ![Empty water cell](assets/live-feedback/fuel/cell-empty.png)
 
-  Two compartments, two separate gas outlets. Each side needs water.
+  Both outlets are capped. Each side needs its own delivery of water.
 
 - `hydrogen-cell` H₂ outlet
   - icon: ![Hydrogen side](assets/live-feedback/fuel/cell-hydrogen.png)
 
-  The first side is filled. I can collect hydrogen here; another water delivery will fill the oxygen side.
+  Current from the station lead splits water into hydrogen and oxygen. I can collect hydrogen on the left now. The right outlet stays capped until the next water delivery.
 
 - `oxygen-outlet` O₂ outlet
   - icon: ![Oxygen side](assets/live-feedback/fuel/cell-oxygen-outlet.png)
 
-  Both sides are filled. The right outlet supplies oxygen, kept apart from the hydrogen.
+  Both sides are filled. I’ve uncapped the right outlet to collect oxygen separately.
 
 - `empty-gas-tank` Empty tank
   - icon: ![Empty tank](assets/live-feedback/fuel/tank-empty.png)
@@ -1165,9 +1167,9 @@ Back in the starter hab, the sky has turned amber.
 
 background: ![Keep the roots alive](assets/survival/scenes/keep-the-roots-alive.webp)
 
-Enough warmth, light and water to keep the roots alive. Productive growth can resume when the solar supply recovers.
+I’ve stretched the cargo net I saved over the three beds. The plants need just enough warmth, light and water to stay alive until the solar supply recovers.
 
-> NOTE: The entrance-end thermal screen uses original hab tabs and leaves the sink, door overlap and ventilation route usable. Separate lengths of dry, permeable Fabric cover the three crop beds, supported by the reserved cargo net only a hand-width above each crop's leaves. Their edges overlap the ceramic bed walls. Net ties reach original tabs; no poles, hoops, rails or new hardware are built. Fitting the net and cloth is one complete operation. Open the covers for shortened lamp periods and ordinary ventilation; the picture shows their closed arrangement. The original wall screen is drawn first and the crop covers afterward, preserving either installation order.
+> NOTE: The entrance-end thermal screen uses original hab tabs and leaves the sink, door overlap and ventilation route usable. Separate lengths of dry, permeable Fabric cover the three crop beds, supported by the reserved cargo net only a hand-width above each crop's leaves. Their edges overlap the ceramic bed walls. Net ties reach original tabs; no poles, hoops, rails or new hardware are built. The net is taut on arrival. Fitting the Fabric adds the cloth at the same ties. Open the covers for shortened lamp periods and ordinary ventilation; the picture shows their closed arrangement. The original wall screen is drawn first and the crop covers afterward, preserving either installation order.
 
 > NOTE: Low covers reduce air exchange and slow cooling; they supply no heat. This cave habitat is not an outdoor clear-sky radiation-frost case. Existing heaters and finite reserve power carry the temporary interruption. The same beds and drip feeds remain, with reduced watering as demand falls. No new thermal reservoir or player monitoring chores are added.
 
@@ -1199,7 +1201,7 @@ Enough warmth, light and water to keep the roots alive. Productive growth can re
 - `crop-canopy-supports` Crop beds needing covers
   - icon: ![Crop beds needing covers](assets/live-feedback/garden/storm-cover-target.png)
 
-  The plants need their own close covers. The room already has attachment tabs for the spare cargo net.
+  Ties to the tabs above each bed hold the net a hand’s width above the leaves. It will carry the weight of the cloth.
 
 - `covered-crops` Covered crops
   - icon: ![Covered crops](assets/live-feedback/garden/storm-covered-crops.png)

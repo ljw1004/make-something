@@ -46,14 +46,27 @@ def fuel(installed):
         block(g, alloy, (s * 23, -5, 25), (10, 45, 92), 3)
     ring(g, alloy, (0, -5, 73), 30, 18, 9, "z", 1)
     wheel(g, blue, (0, -5, 83), 27, 10, "z")
-    ring(g, alloy, (0, -5, -26), 19, 7.05, 18, "z", 1)
-    for x in [-32, 32]:
-        block(g, alloy, (x, 2, -30), (27, 45, 10), 2)
+
+    # A section through both seats leaves each needle visible on this
+    # bench. The closed return uses the original casting.
+    def section(parent, mat, centre, r, bore, length, bevel=0.55):
+        obj = ring(parent, mat, centre, r, bore, length, "z", bevel, 0 if installed else 2.35)
+        if not installed:
+            obj.rotation_euler.z = -0.30
+
+    section(g, alloy, (0, -5, -26), 19, 7.05, 18, 1)
+    block(g, alloy, (32, 2, -30), (27, 45, 10), 2)
+    if installed:
+        block(g, alloy, (-32, 2, -30), (27, 45, 10), 2)
+    else:
+        # Cut the front lip away at the float valve.
+        block(g, alloy, (-32, 13, -30), (27, 23, 10), 2)
+        block(g, alloy, (-38, -9, -30), (15, 22, 10), 2)
     # The float arm turns on the body. Its bridge passes behind the needle jet.
     for y in [-19, 12]:
         block(g, alloy, (-36, y, -38), (12, 6, 10))
         ring(g, steel, (-36, y, -47), 6, 3, 6)
-    ring(g, bronze, (-24, -4, -35), 6, 3, 10, "z")
+    section(g, bronze, (-24, -4, -35), 6, 3, 10)
     bowl = part("bowl", parent=base)
     block(bowl, alloy, (0, 20, -60), (102, 9, 48), 4)
     for x in [-47, 47]:
@@ -76,12 +89,12 @@ def fuel(installed):
     )
     for x in (-24, 24):
         bar(g, bronze, (x, -4, -47), (x, -4, -54), 3)
-    bar(g, steel, (-24, -4, -47), (-24, -4, -33), 2.9)
+    bar(g, steel, (-24, -4, -47), (-24, -4, -33 if installed else -31), 2.9)
     g = part("jet", parent=base)
-    ring(g, bronze, (0, -5, -40), 7, 4, 56, "z")
-    ring(g, bronze, (0, -5, -14), 10, 4, 6, "z")
+    section(g, bronze, (0, -5, -40), 7, 4, 56)
+    section(g, bronze, (0, -5, -14), 10, 4, 6)
     for z in range(-64, -36, 5):
-        ring(g, forged, (0, -5, z), 7.3, 6.8, 1, "z")
+        section(g, forged, (0, -5, z), 7.3, 6.8, 1)
     slide = part("slide", parent=base)
     ring(slide, steel, (0, -5, 25), 17, 10, 49, "z")
     ring(slide, steel, (0, -5, 3), 11, 4, 5, "z")
@@ -118,6 +131,12 @@ def fuel(installed):
         block(box, paint, (-313, -78, 221), (131, 95, 192), 19)
         block(box, paint, (-313, -77, 128), (132, 99, 14), 5)
         block(box, paint, (-316, -125, 240), (84, 5, 43), 2)
+        # The mounting tongue is on the inboard face. Show this side
+        # loose, then keep the same tongue behind the housing on the bike.
+        block(box, steel, (-328, 58, 222), (36, 8, 90), 3)
+        ring(box, alloy, (-328, 58, 277), 24, 11, 9)
+        ring(box, iron, (-328, 63, 277), 15, 11, 4)
+        wheel(box, steel, (-328, 65, 199), 10, 9)
         bolt(box, -314, -128, 142, 6)
         block(box, paint, (-297, 1, 221), (101, 107, 210), 14)
         block(box, paint, (-297, 1, 120), (104, 109, 14), 6)
@@ -173,6 +192,29 @@ def ignition(installed):
         ]:
             g = part(name, parent=coilbody)
             coil(g, m, -79, 0, -h / 2, r, h, count, wire)
+        # Workshop supply shown only when the breaker and plug are both
+        # fitted. The two high-current leads end at coil and breaker plate.
+        supply = part("points")
+        block(supply, rubber, (-178, 8, -16), (86, 70, 94), 5)
+        block(supply, paint, (-178, 8, 31), (90, 73, 14), 4)
+        block(supply, white, (-178, -28, -15), (58, 3, 21), 2)
+        for x, material in [(-201, blue), (-155, insulation)]:
+            wheel(supply, steel, (x, 8, 44), 7, 16, "z")
+            wheel(supply, material, (x, 8, 51), 10, 7, "z")
+        # Red side and black side carry matching polarity marks.
+        for x, material in [(-199, blue), (-157, insulation)]:
+            block(supply, material, (x, -31, -15), (14, 2, 4), 0.5)
+        block(supply, insulation, (-157, -31, -15), (4, 2, 14), 0.5)
+        positive = [(-155, 8, 52), (-146, 4, 77), (-121, 0, 78), (-115, 0, 64)]
+        negative = [
+            (-201, 8, 52), (-220, 10, 58), (-231, 13, -16),
+            (-206, 13, -83), (-23, 12, -84), (4, 5, -78),
+        ]
+        path(supply, insulation, positive, 3, True)
+        path(supply, rubber, negative, 3.5, True)
+        # Bond the plug shell to the test circuit as well.
+        bond = [(55, 5, -77), (103, 6, -72), (108, 5, -4), (97, 2, 5)]
+        path(supply, rubber, bond, 2.7, True)
         # Binding post and insulated supply wire. The moving point connects to
         # the other end of the primary, the fixed point to the earthed plate.
         path(g, insulation, [(-42, 0, 35.5), (-61, -28, 48), (-115, 0, 62)], 3.4, True)
@@ -251,6 +293,9 @@ def ignition(installed):
         )
 
     def fire(k, keys, t):
+        if not installed:
+            for obj in supply.children:
+                obj.hide_render = k != "spark"
         mounted = installed and "framebare" in keys
         if installed:
             support.hide_render = not mounted or "core" not in keys

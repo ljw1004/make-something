@@ -76,6 +76,7 @@ ITEMS = {
     "Open sill beam": NEAR_SILL,
     "Closed sill beam": SILL_INSPECTION,
     "Floor missing one sill beam": [r("Floor panels with one sill"), r("Transmission tunnel")],
+    "Floor without a tunnel": [r("Floor panels with one sill"), *NEAR_SILL, m("outer_sill_near")],
     "Floor awaiting its rear body": [
         r("Floor missing one sill beam"),
         *NEAR_SILL,
@@ -102,7 +103,14 @@ HIGHLIGHTS = {
     "Sill awaiting its lower rail": ["sill_partition_near", "spot_weld_near"],
     "Open sill beam": ["lower_sill_near"],
     "Closed sill beam": ["sill_end_cut"],
-    "Floor awaiting its rear body": [part.name for part in NEAR_SILL] + ["outer_sill_near"],
+    "Floor without a tunnel": [part.name for part in NEAR_SILL] + ["outer_sill_near"],
+}
+# The loose beam shows its sectioned end. Restore the outer skin
+# when it is attached and mark the complete visible beam.
+ALTERNATIVES = {
+    "Floor awaiting its rear body": {
+        "Floor missing one sill beam": [p.name for p in NEAR_SILL] + ["outer_sill_near"],
+    },
 }
 REWARDS = {"Bodyshell": 6}
 

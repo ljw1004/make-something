@@ -14,6 +14,7 @@ The editable [Mission to Mars manuscript](../../stories/mars/mars.md), [single a
 | Earlier illustrated reference | [Previous live manuscript](illustrated-baseline/mars.md) and its adjacent artwork, unchanged during archival. |
 | Production sources | [Production index](production/README.md): selected paintings, exact requests, necessary reference inputs, export geometry and historical tooling. |
 | Final live-story refinements | [Feedback revision](production/live-feedback/README.md), [follow-up](production/live-feedback/follow-up.md), and the later [gully foreground correction](production/live-feedback/gully-revision/README.md#foreground-correction-and-earlier-review-failure). |
+| 14 December 2026 | [Learnt consistency production](production/2026.12.14-learnt-consistency/README.md) for the beds, cell, core, regolith and reflector. |
 | Evaluation and art reviews | Timestamped [playtests](playtests/) and [art-review](art-review/) retain their original reports, requested player responses and evidence limits. |
 | Promotion | [4 November record](promotion/README.md), [integrity metadata](promotion.json), and [visual-reference composition](promotion/design-examples.md). |
 

@@ -201,7 +201,7 @@ rear_trim = chrome(rear_strip(-1))
 rear_trim_far = chrome(rear_strip(1))
 """
 
-EYE = (7, -4.4, 3.6)
+EYE = (4, -8, 5.5)
 PX = 0.083
 FACE_ROT = (90, 0, 90)
 REAR_ROT = (90, 0, -90)
@@ -291,7 +291,6 @@ REAR_BUMPER = (
 )
 BODY = [
     r("28:Open cockpit with seats"),
-    r("32:Mounted rear lamps"),
     *(m(name) for name in ("side_trim", "side_trim_far", "rear_trim", "rear_trim_far")),
     *(m("boot_fixed_hinge", at=(-925, y, 801)) for y in (-333, 333)),
 ]
@@ -309,9 +308,9 @@ ITEMS = {
     "Bonnet assembly": [*BONNET, *CATCH],
     "Nose awaiting its grille": [r("Front wings and crosspiece"), r("Bonnet assembly")],
     "Nose assembly": [r("Nose awaiting its grille"), r("MG grille")],
-    "Body without a nose": [*BODY, r("Hinged boot lid")],
+    "Body without a nose": [*BODY, r("Hinged boot lid"), r("32:Mounted rear lamps")],
     "Body with open boot": [*BODY, r("Nose assembly")],
-    "Body without bumpers": [*BODY, r("Hinged boot lid"), r("Nose assembly")],
+    "Body without bumpers": [r("Body without a nose"), r("Nose assembly")],
     "Rear bumper and plate": REAR_BUMPER,
     "MGB body": [
         r("Body without bumpers"),
@@ -320,6 +319,7 @@ ITEMS = {
     ],
     "_MGB with bonnet raised": [
         *BODY,
+        r("32:Mounted rear lamps"),
         r("Hinged boot lid"),
         r("Front wings and crosspiece"),
         r("MG grille"),

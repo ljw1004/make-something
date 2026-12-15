@@ -78,7 +78,8 @@ def fitted_route(obs, n, title, a, b):
     donor = {(src, piece) for src, piece, _, _ in objects(*location(a), marks=())}
     explicit = getattr(chapter(n), "ALTERNATIVES", {}).get(title, {}).get(location(b)[1])
     if explicit is not None:
-        return objects(n, title, marks=explicit)
+        marked = objects(n, title, marks=explicit)
+        return section_view(n, title, marked)
     result = []
     for src, piece, mat, finish in obs:
         key = (src, piece)
@@ -116,6 +117,10 @@ def display(n, origin, title, key, t, alternate=False):
         marks=() if alternate or origin != n else None,
         initial=getattr(chapter(n), "INITIAL", {}).get(key),
     )
+    return section_view(n, title, pieces)
+
+
+def section_view(n, title, pieces):
     # Section meshes are solid cutaways. All parts, including highlighted
     # fittings, share the same depth buffer and the same occluding surfaces.
     sections = getattr(chapter(n), "CUTAWAYS", {}).get(title, {})

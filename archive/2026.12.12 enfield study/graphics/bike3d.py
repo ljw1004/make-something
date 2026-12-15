@@ -521,7 +521,16 @@ def suspension(n):
     for side in [-1, 1]:
         y = side * FORK_Y
         lower = part("sliderleg", (0, y, 0), sliding)
-        ring(lower, alloy, (0, 0, 172), 31, 21.6, 246, "z", 2)
+        if n == 15:
+            # Expose only a short lower section, below the upper tube even
+            # at maximum compression. The oil lies around the damper rod.
+            slit = ring(lower, alloy, (0, 0, 93), 31, 21.6, 64, "z", 1, 1.80)
+            slit.rotation_euler.z = 0.48
+            ring(lower, alloy, (0, 0, 210), 31, 21.6, 170, "z", 1)
+            oil = finish("Amber fork oil", (0.78, 0.235, 0.023), 0.19, 0.001)
+            ring(lower, oil, (0, 0, 93.5), 21.5, 8.1, 65, "z", 0.1)
+        else:
+            ring(lower, alloy, (0, 0, 172), 31, 21.6, 246, "z", 2)
         wheel(lower, alloy, (0, 0, 46), 31, 30, "z", 3)
         ring(lower, blue, (0, 0, 295), 34, 21.6, 23, "z")
         ring(lower, steel, (0, 0, 310), 33, 21.6, 9, "z")
@@ -1128,6 +1137,20 @@ def installation(n):
     chain_guard()
     earth, live, charger, loom = electrical()
 
+    # Expose the two frame attachments during installation. The air cleaner
+    # hangs from the rounded studs. The battery tray uses the tapped holes.
+    intake_seat = part("framebare")
+    block(intake_seat, forged, (-342, 11, 243), (53, 38, 115), 5)
+    for height in (199, 277):
+        wheel(intake_seat, alloy, (-328, 40, height), 23, 31)
+        wheel(intake_seat, steel, (-328, 59, height), 10, 17)
+        bolt(intake_seat, -328, -12, height, 13)
+    battery_seat = part("framebare")
+    block(battery_seat, steel, (-311, 61, 190), (97, 17, 35), 4)
+    block(battery_seat, forged, (-285, 60, 217), (42, 19, 99), 5)
+    for height in (189, 248):
+        ring(battery_seat, alloy, (-285, 42, height), 18, 8, 23)
+
     exhaust()
     timing_side()
     cylinder_head()
@@ -1359,6 +1382,9 @@ def installation(n):
         for control in ("kick", "change", "neutral"):
             for obj in roots[control][0].children:
                 obj.hide_render = control not in keys or cut
+        for seat, item in ((intake_seat, "airbox"), (battery_seat, "battery")):
+            for obj in seat.children:
+                obj.hide_render = n != 21 or "chainguard" not in keys or item in keys
         carrier = roots["battery"][0]
         carrier.location.y = 128 if mounted else -128
         carrier.scale.y = -1 if mounted else 1

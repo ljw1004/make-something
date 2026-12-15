@@ -20,6 +20,8 @@ Prefer cases and examples actually used by the sources when they can do the same
 
 Preserve every combination input. Examples, premises and questions remain available beside the conclusions they support; interpreting a case does not remove its evidence. Each combination adds a distinct result card so the discovery is visible, rather than replacing a similarly worded card in place. Use default preservation, adding `[preserve]` only where the specification's single-use lint requires an explicit fate. Chapter carry selects the next desk's working set.
 
+Let readers bring a case to either premise first when the same reasoning can follow. A question raised by taste, a second rite or a mistaken identity must still meet the claim that can answer it. At Marburg allow either order for the two questions about the guest, and keep Luther in both comparisons of the bread. Keep the speaker clear on each later desk.
+
 ## A particular person, time and place
 
 The conceit is historical fiction: you are a particular person, at a particular time, in a particular place, grappling with big ideas. Choose a definite, historically plausible year for the scene, such as `Augustine, Hippo, 421 AD`. That specificity gives the player a moment to inhabit. Keep the chosen setting consistent between the chapter heading and opening orientation line.

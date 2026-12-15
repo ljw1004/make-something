@@ -55,6 +55,9 @@ OPEN = "Cockpit awaiting carpet"
 READY = "Cockpit ready for its dashboard"
 NO_TOOLS = "MGB without its tool kit"
 NO_DASH = "MGB awaiting its dashboard"
+JACK_BAG = "Bag with jack"
+STOWED = "Roadster with tools in the boot"
+HEATED = "Uncarpeted cockpit with tools"
 PANEL = r(DASH, at=(342, 0, 727), rot=(90, 0, -90))
 BAG = r(TOOLS, at=(-1730, -288, 638), rot=(0, 90, 0))
 ITEMS = {
@@ -71,6 +74,7 @@ ITEMS = {
     "Copper wheel hammer": [m("hammer"), m("mallet"), *[m("face", at=(x, 0, 273)) for x in (-47, 47)]],
     "Canvas tool bag": [m("canvas"), m("flap"), m("belt", at=(0, 0, 73)), m("buckle", at=(0, 0, 73))],
     "Tool bag awaiting its jack": [r("Canvas tool bag"), r("Copper wheel hammer", at=(95, -19, 4))],
+    JACK_BAG: [r("Canvas tool bag"), r(JACK)],
     TOOLS: [
         r("Tool bag awaiting its jack"),
         r(JACK),
@@ -86,6 +90,8 @@ ITEMS = {
     DASH: [r("36:_Full dashboard"), r("_Dashboard branches")],
     "_Open car": [r("35:MGB roadster"), r("19:_Road wheel complete", at=(-1370, 98, 568))],
     OPEN: [r("_Open car"), r("31:Installed cabin heater")],
+    STOWED: [r("_Open car"), BAG],
+    HEATED: [r(OPEN), BAG],
     READY: [r(OPEN), r(CARPET, at=(0, 0, 345))],
     NO_DASH: [r(READY), BAG],
     NO_TOOLS: [r(READY), PANEL, r("32:Engine bay harness"), r("32:Dashboard warning lamp")],
@@ -101,6 +107,7 @@ BENCH = (
     "Copper wheel hammer",
     "Canvas tool bag",
     "Tool bag awaiting its jack",
+    JACK_BAG,
     TOOLS,
 )
 SCALE = {
@@ -121,15 +128,18 @@ REWARDS = {JACK: 3.5}
 # Keep the inspection window open from the empty cockpit to the last fit.
 # The finished roadster has an intact scuttle.
 SCUTTLE = {(24, "cowl"): "open_cowl", (24, "firewall"): "open_firewall"}
-CUTAWAYS = dict.fromkeys(("_Open car", OPEN, READY, NO_TOOLS, NO_DASH), SCUTTLE)
-FINE_MARKS = (OPEN,)
+CUTAWAYS = dict.fromkeys(("_Open car", OPEN, STOWED, HEATED, READY, NO_TOOLS, NO_DASH), SCUTTLE)
+FINE_MARKS = (OPEN, STOWED, HEATED)
 HIGHLIGHTS = {
     DASH: ["_Dashboard branches"],
     OPEN: ["31:Installed cabin heater"],
-    NO_DASH: [TOOLS],
+    STOWED: [TOOLS],
+    JACK_BAG: [JACK],
     NO_TOOLS: [DASH],
     "Tool bag awaiting its jack": ["Copper wheel hammer"],
 }
+# The installed heater uses rerouted pipes and ducts in the cutaway.
+ALTERNATIVES = {HEATED: {STOWED: ["31:Installed cabin heater"]}}
 UNMARKED = (FINAL,)
 
 
@@ -156,7 +166,7 @@ def pose_part(title, name, t, pose):
     if title == FINAL and t is not None:
         return ch34.pose_part(ch34.POWERTRAIN, name, t, pose)
     # The same hinges and the same open boot throughout the last fitting bench.
-    if title in ("_Open car", OPEN, READY, NO_TOOLS, NO_DASH):
+    if title in ("_Open car", OPEN, STOWED, HEATED, READY, NO_TOOLS, NO_DASH):
         if name == "Hinged boot lid":
             return turn("Y", 68, ch33.BOOT_PIVOT) @ pose
         if name == "Complete driver's door":

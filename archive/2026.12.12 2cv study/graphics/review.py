@@ -96,7 +96,11 @@ def draw(n):
                 seq.append(small(frame))
                 times.append(frame.info["duration"])
             assert im.info["loop"] == 0
-            if half_rate:
+            if (n, k) == (10, "8"):
+                expected_times = [750, 350] + [80] * 38
+                expected_times[14] = expected_times[27] = 300
+                assert times == expected_times, times
+            elif half_rate:
                 assert times == [110] * (expected // 2), (n, k, times)
             elif n == 12:
                 # Each stop spans nine 85 ms samples. One straddles the seam.
@@ -189,6 +193,12 @@ def finale():
     size = (base / "2cv.md").stat().st_size + sum((base / path).stat().st_size for path in paths)
     print(f"Playable story {size / 1e6:.3f} MB")
     assert size < 100_000_000, size
+    with Image.open(art / "wipers-by-hand.webp") as hand:
+        assert hand.n_frames == 42 and hand.info["loop"] == 0
+        motion_frames = []
+        for frame in ImageSequence.Iterator(hand):
+            motion_frames.append(small(frame))
+        assert len({f.tobytes() for f in motion_frames}) == len(motion_frames)
     with Image.open(art / "turn.webp") as crank:
         assert crank.n_frames == 48 and crank.info["loop"] == 0
         for frame in ImageSequence.Iterator(crank):

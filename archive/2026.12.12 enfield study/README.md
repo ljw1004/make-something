@@ -15,6 +15,10 @@ Double-click a part with a book symbol to read its entry. The [illustrated encyc
 3. [Selection and scale](culling-review.md) explains what survived. [The build tree](parts3.md) places every supplied piece on one route to the finished motorcycle. The [chapter review](chapter-names.md) covers the names, introductions and alternate orders.
 4. [Text trials](playtests.md) cover the author’s probes, fresh players in both modes and the follow-up trials. [Workshop artwork](graphics/README.md) includes the reusable drawings, motion and checks. The [current review](review.md) covers the rebuilt model. See the earlier [wheel, cover and motion review](art-review/2026.12.12_10.56.00/report.md), [complete 3D review](art-review/2026.12.12_10.27.00/report.md), [opening trial](art-review/2026.12.12_09.19.22/report.md) and the [earlier section review](art-review/2026.12.11_23.35.07/report.md) for scope and remaining limitations.
 
+## Update on 14 December 2026
+
+The [learnt-consistency work](../../projects/learnt-consistency/enfield-learnt-consistency.md) adds ten intermediate views and 21 combinations. The updated [Blender sources](graphics/README.md) and [representative build tree](parts3.md) follow the current manuscript. The comparison below records the original study.
+
 ## Size of the build
 
 | Measure | [MGB](../../archive/2026.12.12%20MGB%20study/README.md) | Bullet |

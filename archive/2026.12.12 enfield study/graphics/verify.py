@@ -184,6 +184,7 @@ def check_installation():
     """Exercise every order of the controls, covers and final installation."""
     for n, base, target, additions, expected in [
         (17, "casque", "bars", ("beam", "speedo", "handle"), 6),
+        (18, "steered", "roller", ("front", "rear", "bars"), 6),
         (20, "unit", "enclosed", ("covers", "rockercap"), 2),
         (
             21,
@@ -199,6 +200,13 @@ def check_installation():
         used = set()
         preliminaries = {
             17: [("bulb", "mirror", "lit"), ("lens", "lit", "beam")],
+            18: [
+                ("race", "frame", "neck"),
+                ("backguard", "frame", "guarded"),
+                ("backguard", "neck", "readyframe"),
+                ("race", "guarded", "readyframe"),
+                ("forks", "readyframe", "steered"),
+            ],
             20: [("foam", "pan", "cushion"), ("cover", "cushion", "saddle")],
             21: [
                 ("enclosed", "roller", "engined"),
@@ -257,6 +265,9 @@ def main():
     if (ART.parent / "icon.png").is_file():
         present.add("icon.png")
     assert wanted == present, (wanted - present, present - wanted)
+    with Image.open(ART / "items" / "mountings.webp") as detail:
+        assert detail.size == (1000, 688) and detail.n_frames == 1
+        detail.load()
     # Compare the front tyre on every complete chassis, including alternate
     # fitting orders. Comparing mirrored wheel spacing would miss a reversal.
     tread = (260, 220, 318, 248)
@@ -282,7 +293,14 @@ def main():
             totals["views"] += 1
             if "framebare" in pieces[k]:
                 view = thumb(k, n)
-                if not {"hub", "rearhub"} <= pieces[k]:
+                if {"hub", "rearhub"} <= pieces[k] and "casque" not in pieces[k]:
+                    # The front tyre stays aligned despite the shorter crop.
+                    registered(
+                        Image.open(dest).convert("RGBA"),
+                        Image.open(path("roller", 18)).convert("RGBA"),
+                        (260, 147, 318, 168),
+                    )
+                elif not {"hub", "rearhub"} <= pieces[k]:
                     # The steering head, then the handlebar, rises on the right.
                     y, x = np.where(np.asarray(view)[:, :, 3] > 150)
                     assert x[y < y.min() + 6].mean() > view.width / 2, (n, k)
