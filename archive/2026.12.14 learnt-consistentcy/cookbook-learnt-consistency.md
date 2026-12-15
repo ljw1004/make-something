@@ -4,7 +4,7 @@
 
 **Coverage** — All 38 chapters reviewed. [Pilot notes](../../notes.md#14-december-2026--cookbook-and-the-pleasure-of-being-right) cover the three independent reviews and their limits.
 
-**Implementation paused.** The statuses record the original agreement. Finding 2 is applied and the other 20 are planned. The technical recommendations below include later refinements to that plan.
+**All 21 findings applied.** The final decisions include the refinements from the wider review. See the [artwork record](<../2026.11.01 cookbook study/rework-art/2026.12.14-learnt-consistency/README.md>) and [technical checks](#technical-checks).
 
 Read the **last paragraph of each finding** for the current recommendation. It takes precedence over the earlier options and wider review. See [combined effects](#combined-effects) and [technical checks](#technical-checks) for interactions and evidence.
 
@@ -12,7 +12,7 @@ Read the **last paragraph of each finding** for the current recommendation. It t
 
 ### 1. Lemon dressing
 
-**Planned** · [5. Vinegar and salad dressing](../../stories/cookbook/cookbook.md#vinegar-and-salad-dressing) · Explicit teaching
+**Applied** · [5. Vinegar and salad dressing](../../stories/cookbook/cookbook.md#vinegar-and-salad-dressing) · Explicit teaching
 
 The quotation suggests several acids, including lemon. Only cider vinegar can go into the dressing.
 
@@ -42,7 +42,7 @@ Chapter 4 teaches straining. The original compote recipe then offered only unstr
 
 ### 3. Toast before buttering
 
-**Planned** · [6. Herb toast and apple compote](../../stories/cookbook/cookbook.md#herb-toast-and-apple-compote) · Ordinary knowledge
+**Applied** · [6. Herb toast and apple compote](../../stories/cookbook/cookbook.md#herb-toast-and-apple-compote) · Ordinary knowledge
 
 A player can spread herb butter before grilling but cannot grill the slices first.
 
@@ -57,7 +57,7 @@ A player can spread herb butter before grilling but cannot grill the slices firs
 
 ### 4. Slice the onions
 
-**Planned** · [7. Vegetable broth and onion soup](../../stories/cookbook/cookbook.md#vegetable-broth-and-onion-soup) · Skills taught by play
+**Applied** · [7. Vegetable broth and onion soup](../../stories/cookbook/cookbook.md#vegetable-broth-and-onion-soup) · Skills taught by play
 
 The knife cuts cucumber and bread. It is beside whole and halved onions, yet only cooking in butter produces slices.
 
@@ -72,7 +72,7 @@ The knife cuts cucumber and bread. It is beside whole and halved onions, yet onl
 
 ### 5. Cut fresh noodles with the knife
 
-**Planned** · [14. Fresh pasta and mushroom filling](../../stories/cookbook/cookbook.md#fresh-pasta-and-mushroom-filling) · Skills taught by play
+**Applied** · [14. Fresh pasta and mushroom filling](../../stories/cookbook/cookbook.md#fresh-pasta-and-mushroom-filling) · Skills taught by play
 
 The knife cuts mushrooms and bread on this page. Only the wheel cuts the pasta sheets into straight ribbons.
 
@@ -87,7 +87,7 @@ The knife cuts mushrooms and bread on this page. Only the wheel cuts the pasta s
 
 ### 6. Olive oil on noodles
 
-**Planned** · [15. Pasta with butter and toasted crumbs](../../stories/cookbook/cookbook.md#pasta-with-butter-and-toasted-crumbs) · Explicit teaching
+**Applied** · [15. Pasta with butter and toasted crumbs](../../stories/cookbook/cookbook.md#pasta-with-butter-and-toasted-crumbs) · Explicit teaching
 
 The advice names oil and butter. Cooked noodles take only butter before the toasted crumbs.
 
@@ -102,7 +102,7 @@ The advice names oil and butter. Cooked noodles take only butter before the toas
 
 ### 7. Herbs in the ravioli butter
 
-**Planned** · [15. Pasta with butter and toasted crumbs](../../stories/cookbook/cookbook.md#pasta-with-butter-and-toasted-crumbs) · Ordinary knowledge
+**Applied** · [15. Pasta with butter and toasted crumbs](../../stories/cookbook/cookbook.md#pasta-with-butter-and-toasted-crumbs) · Ordinary knowledge
 
 The goal asks for brown butter, so a player may toss the ravioli in it directly. The pan requires herbs as well.
 
@@ -117,7 +117,7 @@ The goal asks for brown butter, so a player may toss the ravioli in it directly.
 
 ### 8. Crumble from pastry crumbs
 
-**Planned** · [21. Jam tart and breadcrumb crumble](../../stories/cookbook/cookbook.md#jam-tart-and-breadcrumb-crumble) · Earlier preparations
+**Applied** · [21. Jam tart and breadcrumb crumble](../../stories/cookbook/cookbook.md#jam-tart-and-breadcrumb-crumble) · Earlier preparations
 
 The player has rubbed butter into flour. Only breadcrumbs and butter make the crumble topping.
 
@@ -132,7 +132,7 @@ The player has rubbed butter into flour. Only breadcrumbs and butter make the cr
 
 ### 9. Starch in the uncooked custard
 
-**Planned** · [24. Custard and pastry cream](../../stories/cookbook/cookbook.md#custard-and-pastry-cream) · Symmetry
+**Applied** · [24. Custard and pastry cream](../../stories/cookbook/cookbook.md#custard-and-pastry-cream) · Symmetry
 
 Milk can follow starch in the sweetened yolks. Starch cannot follow milk, even before cooking.
 
@@ -147,7 +147,7 @@ Milk can follow starch in the sweetened yolks. Starch cannot follow milk, even b
 
 ### 10. Bread pudding from slices
 
-**Planned** · [25. Bread pudding and fruit tarts](../../stories/cookbook/cookbook.md#bread-pudding-and-fruit-tarts) · Explicit teaching
+**Applied** · [25. Bread pudding and fruit tarts](../../stories/cookbook/cookbook.md#bread-pudding-and-fruit-tarts) · Explicit teaching
 
 The quotation mentions sliced bread. The soak takes only cubes, which remain visible through baking.
 
@@ -162,7 +162,7 @@ The quotation mentions sliced bread. The soak takes only cubes, which remain vis
 
 ### 11. Jam roll in trifle
 
-**Planned** · [28. Trifle](../../stories/cookbook/cookbook.md#trifle) · Illustrated possibilities
+**Applied** · [28. Trifle](../../stories/cookbook/cookbook.md#trifle) · Illustrated possibilities
 
 A sliced jam roll appears beside the bowl. The player served the roll at tea and can only cut a plain sponge sheet here.
 
@@ -177,7 +177,7 @@ A sliced jam roll appears beside the bowl. The player served the roll at tea and
 
 ### 12. Compote before custard
 
-**Planned** · [28. Trifle](../../stories/cookbook/cookbook.md#trifle) · Ordinary knowledge
+**Applied** · [28. Trifle](../../stories/cookbook/cookbook.md#trifle) · Ordinary knowledge
 
 A player might spoon fruit over sponge first. Only custard can go directly onto the cubes.
 
@@ -192,7 +192,7 @@ A player might spoon fruit over sponge first. Only custard can go directly onto 
 
 ### 13. Two finishes for the chocolate cake
 
-**Planned** · [30. Chocolate cakes and profiteroles](../../stories/cookbook/cookbook.md#chocolate-cakes-and-profiteroles) · Illustrated possibilities
+**Applied** · [30. Chocolate cakes and profiteroles](../../stories/cookbook/cookbook.md#chocolate-cakes-and-profiteroles) · Illustrated possibilities
 
 The page shows a chocolate finish and the player has just made glaze. The filled cake accepts only white icing.
 
@@ -207,7 +207,7 @@ The page shows a chocolate finish and the player has just made glaze. The filled
 
 ### 14. Baking soda in flour
 
-**Planned** · [31. Muffins and soda bread](../../stories/cookbook/cookbook.md#muffins-and-soda-bread) · Skills taught by play
+**Applied** · [31. Muffins and soda bread](../../stories/cookbook/cookbook.md#muffins-and-soda-bread) · Skills taught by play
 
 Chapter 12 invites mixing a raising agent into flour. Here baking soda goes only into yoghurt first.
 
@@ -222,7 +222,7 @@ Chapter 12 invites mixing a raising agent into flour. Here baking soda goes only
 
 ### 15. Blueberry muffins
 
-**Planned** · [31. Muffins and soda bread](../../stories/cookbook/cookbook.md#muffins-and-soda-bread) · Illustrated possibilities
+**Applied** · [31. Muffins and soda bread](../../stories/cookbook/cookbook.md#muffins-and-soda-bread) · Illustrated possibilities
 
 The page depicts blueberry muffins. The fruit batter accepts only apples.
 
@@ -237,7 +237,7 @@ The page depicts blueberry muffins. The fruit batter accepts only apples.
 
 ### 16. Sugar in sorbet
 
-**Planned** · [32. Ice cream and sorbet](../../stories/cookbook/cookbook.md#ice-cream-and-sorbet) · Explicit teaching
+**Applied** · [32. Ice cream and sorbet](../../stories/cookbook/cookbook.md#ice-cream-and-sorbet) · Explicit teaching
 
 The quotation explains sugar’s role in sorbet. Sugar is present, but apple compote accepts only fruit syrup.
 
@@ -252,7 +252,7 @@ The quotation explains sugar’s role in sorbet. Sugar is present, but apple com
 
 ### 17. Berries on meringue nests
 
-**Planned** · [33. Meringues and macarons](../../stories/cookbook/cookbook.md#meringues-and-macarons) · Illustrated possibilities
+**Applied** · [33. Meringues and macarons](../../stories/cookbook/cookbook.md#meringues-and-macarons) · Illustrated possibilities
 
 The [page illustration](../../stories/cookbook/assets/cooks-pen/backgrounds/egg-whites-almonds-and-air.webp) shows a nest heaped with berries. The player can add only apples.
 
@@ -267,7 +267,7 @@ The [page illustration](../../stories/cookbook/assets/cooks-pen/backgrounds/egg-
 
 ### 18. Chocolate on frozen custard
 
-**Planned** · [34. Sundaes and Baked Alaska](../../stories/cookbook/cookbook.md#sundaes-and-baked-alaska) · Symmetry
+**Applied** · [34. Sundaes and Baked Alaska](../../stories/cookbook/cookbook.md#sundaes-and-baked-alaska) · Symmetry
 
 Caramel works on both frozen bases. Chocolate glaze works only on milk ice cream.
 
@@ -282,7 +282,7 @@ Caramel works on both frozen bases. Chocolate glaze works only on milk ice cream
 
 ### 19. Frozen custard in Baked Alaska
 
-**Planned** · [34. Sundaes and Baked Alaska](../../stories/cookbook/cookbook.md#sundaes-and-baked-alaska) · Symmetry
+**Applied** · [34. Sundaes and Baked Alaska](../../stories/cookbook/cookbook.md#sundaes-and-baked-alaska) · Symmetry
 
 Both frozen bases work in sundaes. Only milk ice cream can go onto the sponge sheet.
 
@@ -297,7 +297,7 @@ Both frozen bases work in sundaes. Only milk ice cream can go onto the sponge sh
 
 ### 20. Fruit sundae
 
-**Planned** · [34. Sundaes and Baked Alaska](../../stories/cookbook/cookbook.md#sundaes-and-baked-alaska) · Illustrated possibilities
+**Applied** · [34. Sundaes and Baked Alaska](../../stories/cookbook/cookbook.md#sundaes-and-baked-alaska) · Illustrated possibilities
 
 The page shows a red fruit sundae beside raspberries. The two finishes available are caramel and chocolate.
 
@@ -312,7 +312,7 @@ The page shows a red fruit sundae beside raspberries. The two finishes available
 
 ### 21. Spread mushrooms on the pastry
 
-**Planned** · [35. Beef Wellington](../../stories/cookbook/cookbook.md#beef-wellington) · Ordinary knowledge
+**Applied** · [35. Beef Wellington](../../stories/cookbook/cookbook.md#beef-wellington) · Ordinary knowledge
 
 Only the seared fillet takes the mushroom filling. Spreading it on the pastry first is also a natural way to start wrapping.
 
@@ -327,7 +327,7 @@ Only the seared fillet takes the mushroom filling. Spreading it on the pastry fi
 
 ## Combined effects
 
-The new review leaves the agreed plan and pause in place. Reconsider #6, #8, #15 and #21 before implementing them. The problem with #21 requires fetching an older item. The ordinary chapter 16 board has no mushroom filling. By contrast, the extra ingredients in #6, #8 and #15 arrive automatically.
+The wider review changed #6, #8, #15 and #21. Each now uses prose or illustration. Extra ingredients would have appeared automatically in the first three. Reaching for mushroom filling while working with pastry in chapter 16 requires fetching it from an earlier board.
 
 Treat #9 and #10 as one review of chapter 25. A playable pudding can mask the loss of one bread choice. On the reference route the initial proposal kept cubes only. Reserving slices alone gave slices only. Reserving both gave both and added one item to a board already asking the player to distinguish three custards.
 
@@ -339,8 +339,15 @@ The root-and-bean flatbread accepts filling in either order or mixed beforehand.
 
 ## Technical checks
 
-Detailed lint passed both manuscripts. The combined temporary draft took 218 recipes to 241. All 299 item identities and every recipe had an opportunity. No existing recipe changed its first opportunity in the local analysis. Warnings rose from 15 to 17. Slices, cubes and sweetened yolks now survive some steps and transform at others. Milk ice cream now survives throughout. The unused closing book and the bath placement warning already existed.
+The delivered manuscript has 241 recipes and 299 item identities across 38 chapters. Detailed lint found zero errors, with an opportunity for every item and recipe. All 218 earlier recipes and 284 earlier item identities retained their first chapter of opportunity in local analysis. The largest set of alternatives grew from five to 48, within the limit of 100. The analyzer used 202 actions on its reference route.
 
-Chapter checks used the linter’s logical transitions from generated checkpoints. The 48 dessert cases cross both nest choices, three toppings, both sundae bases, both cake bases and both working orders. The dinner checks tried the two cakes singly and together. The extra opening items on the reference route were lemon juice in 5, slices in 25 and berries in 33 and 34. Chapter 24’s peak also grew from nine to ten. These measurements describe one route. The early opportunities above involve retrieving older objects.
+Of the 16 warnings, 14 concern ingredients kept for one use and transformed or consumed for another. The others concern the closing book declaration and the creation point at the boiling-water bath. The temporary draft had 17 warnings. The delivered Custard mixture survives both uses, leaving it available for pudding.
 
-Existing artwork stood in for new states, including the glazed dinner overlay. The checks establish which identities can appear and which goals they satisfy. They do not verify visual distinctions or physical placement of artwork yet to be drawn. Cookbook remains paused.
+The detailed text player passed 87 positive routes and 14 checks of competing orders, goal requirements and reading timing. To repeat the route checks, vary the following choices from chapter starts.
+
+- Follow 16 routes from dressing through the later salads. Cross the two acids, toast orders, onion preparations and salad dressings. Try cubing and making crumbs early in chapter 3, then both toast orders.
+- Cut noodles with either tool before and after making ravioli. Bake the breadcrumb crumble. Follow eight routes through custard and pudding, varying the timing of starch, saucepan work and choice of bread.
+- Cross both nest toppings, three sundae toppings, two sundae bases, two Alaska bases and both working orders for 48 routes.
+- Follow eight routes from trifle through dinner. Vary layer order, cake finish, profiterole coating and the order of coating. Check the chosen chocolate cake alone, vanilla alone and both together.
+
+The [artwork checks](<../2026.11.01 cookbook study/rework-art/2026.12.14-learnt-consistency/README.md>) include the fitted dinner plate and both new page margins. No physical touch or human playtest was performed.

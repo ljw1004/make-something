@@ -6,7 +6,7 @@ Each story has one worklist. Consider both what players might try with the items
 
 ## Technical decisions
 
-**122 applied · 4 kept · 20 planned** across 146 findings. All ten stories outside Cookbook have been updated. [Cookbook](cookbook-learnt-consistency.md) remains paused after the yoghurt change. Its other twenty decisions are the only planned work.
+**142 applied · 4 kept** across 146 findings in eleven stories. All [21 Cookbook decisions](cookbook-learnt-consistency.md) are applied.
 
 The status under each heading records what happened. The **last paragraph of the finding** gives the final decision. The options and wider review above it explain why. See the [original validation](../../notes.md#14-december-2026--technical-validation-of-learnt-consistency) and [implementation checks](../../notes.md#14-december-2026--applying-the-outstanding-learnt-consistency-findings).
 
@@ -22,7 +22,7 @@ Select a story for all findings, its coverage for interactions between changes, 
 |---|---|---:|---:|---|---|
 | [Anatomy](anatomy-learnt-consistency.md) | [29 chapters · 12 applied](anatomy-learnt-consistency.md#combined-effects) | 5 | 7 | — | [Checks](anatomy-learnt-consistency.md#technical-checks) |
 | [Citroën 2CV](2cv-learnt-consistency.md) | [38 chapters · 11 applied](2cv-learnt-consistency.md#combined-effects) | 4 | 7 | — | [Checks](2cv-learnt-consistency.md#technical-checks) |
-| [Cookbook](cookbook-learnt-consistency.md) | [38 chapters · 20 planned · 1 applied](cookbook-learnt-consistency.md#combined-effects) | 14 | 7 | — | [Checks](cookbook-learnt-consistency.md#technical-checks) |
+| [Cookbook](cookbook-learnt-consistency.md) | [38 chapters · 21 applied](cookbook-learnt-consistency.md#combined-effects) | 14 | 7 | — | [Checks](cookbook-learnt-consistency.md#technical-checks) |
 | [Creation](creation-learnt-consistency.md) | [26 chapters · 12 applied · 1 kept](creation-learnt-consistency.md#combined-effects) | 9 | 3 | [9](creation-learnt-consistency.md#9-follow-the-glacial-river-to-safety) | [Checks](creation-learnt-consistency.md#technical-checks) |
 | [Dictionary Game](dictionary-learnt-consistency.md) | [41 chapters · 15 applied](dictionary-learnt-consistency.md#combined-effects) | 13 | 2 | — | [Checks](dictionary-learnt-consistency.md#technical-checks) |
 | [History of ideas](ideas-learnt-consistency.md) | [58 chapters · 13 applied](ideas-learnt-consistency.md#combined-effects) | 11 | 2 | — | [Checks](ideas-learnt-consistency.md#technical-checks) |
@@ -62,4 +62,4 @@ Give each finding a stable number and a short heading. Under it record the statu
 | Kept | The current behaviour is intentional. Record why. |
 | Applied | The change has been made and checked in the manuscript. |
 
-Cookbook is paused after the yoghurt change. The [pilot notes](../../notes.md#14-december-2026--cookbook-and-the-pleasure-of-being-right) record what the reviewers found independently.
+The [Cookbook implementation](../../notes.md#14-december-2026--completing-cookbook) closes the last twenty findings. The [pilot notes](../../notes.md#14-december-2026--cookbook-and-the-pleasure-of-being-right) record what the reviewers found independently.

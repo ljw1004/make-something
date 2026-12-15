@@ -20,7 +20,7 @@ Supplied inspiration photographs, artwork and selected style references are valu
 
 ### Learnt consistency
 
-The [cross-story audit](<2026.12.14 learnt-consistentcy/README.md>) records 146 findings across eleven stories, including the paused Cookbook work. See the [audit method](../docs/fun-and-evaluation.md#audit-for-good-ideas) and [implementation checks](../notes.md#14-december-2026--applying-the-outstanding-learnt-consistency-findings).
+The [cross-story audit](<2026.12.14 learnt-consistentcy/README.md>) records 146 findings across eleven stories, including all 21 Cookbook findings. See the [audit method](../docs/fun-and-evaluation.md#audit-for-good-ideas) and [implementation checks](../notes.md#14-december-2026--applying-the-outstanding-learnt-consistency-findings).
 
 ### Goals popup
 

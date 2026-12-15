@@ -16,6 +16,7 @@ The [Cookbook design brief](../../stories/cookbook/design-brief.md) owns the sto
 | [Fixed stations](pencil-stations/README.md) | Five candidate drawings, the selected equipment sources, registration and all 35 completed page PNGs. |
 | [Narrative](cookbook/production/narrative/editorial-notes.md) | Practical cookbook rework, research provenance and the earlier travelling-cook manuscript; the current draft lives in the story directory. |
 | [Rework artwork](rework-art/README.md) | Finished replacement food, equipment, serving furniture and home interiors; source paintings, exact prompts, registration and acceptance decisions. |
+| [Cookbook choices](rework-art/2026.12.14-learnt-consistency/README.md) | The alternate preparation and serving illustrations, revised trifle and muffin pages, and export tools. |
 | [Flour and sugar](powder-icons/README.md) | Requested variant sheet and selected comparisons, using containers and utensils to distinguish four similar ingredients without lettering. |
 | [Partly filled flatbreads](rework-art/2026.12.09-flatbreads/README.md) | Bean and roasted-root pita illustrations for the alternate Chapter 8 recipes. |
 | [Bread preparation](rework-art/2026.12.02-bread/README.md) | The December revision’s whole loaf, matched plain slices and untoasted cubes, with masters and generation prompts. |

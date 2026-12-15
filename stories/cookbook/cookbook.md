@@ -190,10 +190,7 @@ background: ![A little sharpness](assets/cooks-pen/backgrounds/apples-into-sharp
 “If something is heavy or fatty on the tongue, add some vinegar or lemon or another type of acid.” — Andrew Carmellini, [The Flavor Bible](https://www.hachettebookgroup.com/titles/andrew-dornenburg/the-flavor-bible/9780316118408/)
 
 **Goals**
-- Make cider vinegar.
-  - either: Cider vinegar
-  - or: Vinaigrette
-  - or: Dressed salad
+- Make cider vinegar. -- Cider vinegar
 - next: Dress a green salad. -- Dressed salad
 
 **Hotspots**
@@ -208,6 +205,8 @@ background: ![A little sharpness](assets/cooks-pen/backgrounds/apples-into-sharp
   - icon: ![Vinegar culture](assets/cooks-pen/items/vinegar-culture.png)
 - Olive oil
   - icon: ![Olive oil](assets/cooks-pen/items/olive-oil.png)
+- Lemon juice
+  - icon: ![Lemon juice](assets/rework/items/lemon-juice.png)
 - Salad leaves
   - icon: ![Salad leaves](assets/cooks-pen/items/salad-leaves.png)
 - Apple juice
@@ -219,6 +218,7 @@ background: ![A little sharpness](assets/cooks-pen/backgrounds/apples-into-sharp
 - Apple juice + Cider yeast [preserve] -> Hard cider
 - Hard cider [transform] + Vinegar culture [preserve] @ Air fed vat -> Cider vinegar
 - Cider vinegar [transform] + Olive oil [preserve] -> Vinaigrette
+- Lemon juice [transform] + Olive oil -> Vinaigrette
 - Salad leaves [consume] + Vinaigrette -> Dressed salad
 
 > NOTE: [Aspall: Vinegar Production](https://www.aspall.co.uk/blogs/our-story/vinegar-production). Producer account of alcohol-to-acid conversion and oxygen supply; no home-preservation guarantee.
@@ -250,15 +250,19 @@ background: ![Toast and warm apples](assets/cooks-pen/backgrounds/warm-apples-co
 - Apples
 - Apple juice
 - Yoghurt
-- Herb-buttered bread
+- Plain toast (exclusive with Herb-buttered bread)
+  - icon: ![Plain toast](assets/rework/items/plain-toast.png)
+- Herb-buttered bread (exclusive with Plain toast)
   - icon: ![Herb-buttered bread](assets/cooks-pen/items/herb-buttered-bread.png)
 - Compote yoghurt
   - icon: ![Compote yoghurt](assets/cooks-pen/items/compote-yogurt.png)
 
 **Combinations**
 - Butter + Herbs -> Herb butter
-- Herb butter [consume] + Sliced bread [transform] -> Herb-buttered bread
+- Herb butter [consume] + Sliced bread -> Herb-buttered bread
 - Herb-buttered bread [transform] @ Grill -> Herb toast
+- Sliced bread @ Grill -> Plain toast
+- Plain toast [transform] + Herb butter [consume] -> Herb toast
 - Apples + Apple juice @ `orchard-stove-orchard-lunch` -> Apple compote
 - Yoghurt [transform] + Apple compote -> Compote yoghurt
 
@@ -282,9 +286,11 @@ background: ![A pot of broth](assets/cooks-pen/backgrounds/onions-and-a-bowl-of-
 **Items**
 - `soup-stove-soup` Hob
 - Root vegetables
-  - icon: ![Root vegetables](assets/cooks-pen/items/root-vegetables.png)
+  - icon: ![Cut root vegetables](assets/rework/items/prepared-roots.png)
 - Onions
   - icon: ![Onions](assets/cooks-pen/items/onions.png)
+- Sliced onions
+  - icon: ![Sliced onions](assets/rework/items/sliced-onions.png)
 - Water
 - Sliced bread
 - Chef’s knife
@@ -307,9 +313,11 @@ background: ![A pot of broth](assets/cooks-pen/backgrounds/onions-and-a-bowl-of-
 **Combinations**
 - Root vegetables + Water -> Vegetable stock pot
 - Vegetable stock pot [transform] @ `soup-stove-soup` -> Vegetable broth
-- Chef’s knife + Sliced bread [transform] -> Bread cubes
-- Vegetable broth + Bread cubes [transform] -> Bread soup
-- Onions [preserve] + Butter @ `soup-stove-soup` -> Softened onions
+- Chef’s knife + Sliced bread -> Bread cubes
+- Vegetable broth + Bread cubes -> Bread soup
+- Onions [transform] + Chef’s knife -> Sliced onions
+- Onions [transform] + Butter @ `soup-stove-soup` -> Softened onions
+- Sliced onions [transform] + Butter @ `soup-stove-soup` -> Softened onions
 - Softened onions [transform] + Vegetable broth -> Onion soup
 - Onion soup [transform] + Herb toast [preserve] -> Onion soup with herb toast
 
@@ -363,7 +371,7 @@ background: ![Roots, beans and crisp edges](assets/cooks-pen/backgrounds/roasted
 - Root flatbread [transform] + Bean stew -> Root-and-bean flatbread
 - Bean flatbread [transform] + Bean stew with roasted roots [consume] -> Root-and-bean flatbread
 - Root flatbread [transform] + Bean stew with roasted roots [consume] -> Root-and-bean flatbread
-- Bread cubes [transform] @ `roasting-oven-roast` -> Croutons
+- Bread cubes @ `roasting-oven-roast` -> Croutons
 
 ## Salads and mustard dressing
 background: ![A salad wants contrast](assets/cooks-pen/backgrounds/leaves-mustard-and-crunch.webp)
@@ -646,10 +654,11 @@ background: ![One sheet, two pastas](assets/cooks-pen/backgrounds/ribbons-and-ra
   - icon: ![Mushroom filling](assets/rework/items/mushroom-filling.png)
 
 **Combinations**
-- Chef’s knife + Bread cubes [transform] -> Breadcrumbs
+- Chef’s knife + Bread cubes -> Breadcrumbs
 - Flour + Eggs -> Egg pasta dough
 - Egg pasta dough [transform] + Rolling pin [preserve] -> Pasta sheets
 - Pasta sheets + Cutting wheel [preserve] -> Fresh noodles
+- Pasta sheets + Chef’s knife -> Fresh noodles
 - Mushrooms [transform] + Chef’s knife [preserve] -> Chopped mushrooms
 - Chopped mushrooms [transform] + Softened onions [transform] @ `mushroom-pan` -> Mushroom filling
 - Pasta sheets + Mushroom filling -> Filled ravioli
@@ -661,11 +670,11 @@ background: ![Pasta at the table](assets/cooks-pen/backgrounds/herb-butter-and-p
 
 *Two pastas*
 
-“The oil or butter must thoroughly and evenly coat every strand, reach into every crevice, and with it carry the flavors of the sauce.” — Marcella Hazan, [Marcella Cucina](https://app.ckbk.com/section/marc71032c03s001ss004sss004/tossing)
+Toss the noodles while they’re hot so the butter melts and coats every strand.
 
 **Goals**
 - Finish noodles with toasted crumbs. -- Noodles with toasted crumbs
-- Serve ravioli with brown butter. -- Ravioli with brown butter
+- Serve ravioli with herb brown butter. -- Ravioli with brown butter
 
 **Hotspots**
 - Cooking pot (center 210.0000006px, 293.0000016px)
@@ -935,7 +944,7 @@ background: ![Tarts from earlier pages](assets/cooks-pen/backgrounds/jam-tart-an
 
 **Goals**
 - Bake a jam tart. -- Jam tart
-- Bake a fruit crumble. -- Fruit crumble
+- Bake a fruit crumble with a breadcrumb topping. -- Fruit crumble
 
 **Hotspots**
 - `supper-oven-fruit-baking` Oven (center 390px, 294.00000656px)
@@ -1074,19 +1083,23 @@ A pouring sauce and a pastry filling.
   - icon: ![Sweetened yolks](assets/cooks-pen/items/sweetened-yolks.png)
 - Pouring custard
   - icon: ![Pouring custard](assets/cooks-pen/items/pouring-custard.png)
-- Yolk-and-starch mixture
+- Yolk-and-starch mixture (exclusive with Custard with corn starch)
   - icon: ![Yolk-and-starch mixture](assets/cooks-pen/items/starch-thickened-yolk-base.png)
 - Pastry cream mixture
   - icon: ![Pastry cream mixture](assets/cooks-pen/items/pastry-cream-mixture.png)
+- Custard with corn starch (exclusive with Yolk-and-starch mixture)
+  - icon: ![Custard with corn starch](assets/cooks-pen/items/pastry-cream-mixture.png)
 
 **Combinations**
 - Egg yolks [preserve] + Sugar -> Sweetened yolks
-- Sweetened yolks [transform] + Milk -> Custard mixture
-- Custard mixture [transform] @ `sugar-pan-custard` -> Pouring custard
+- Sweetened yolks + Milk -> Custard mixture
+- Custard mixture @ `sugar-pan-custard` -> Pouring custard
 - Pouring custard [transform] + Vanilla -> Vanilla custard
 - Sweetened yolks [transform] + Corn starch [preserve] -> Yolk-and-starch mixture
 - Yolk-and-starch mixture [transform] + Milk -> Pastry cream mixture
 - Pastry cream mixture [transform] @ `sugar-pan-custard` -> Pastry cream
+- Custard mixture + Corn starch -> Custard with corn starch
+- Custard with corn starch [transform] @ `sugar-pan-custard` -> Pastry cream
 
 > NOTE: [King Arthur: Pastry Cream](https://www.kingarthurbaking.com/recipes/pastry-cream-creme-patissiere-recipe). Egg yolks, milk, sugar and starch cooked into pastry filling; game separates pouring custard from starch-thickened cream.
 
@@ -1100,13 +1113,16 @@ background: ![Bread soaked, pastry filled](assets/cooks-pen/backgrounds/bread-pu
 **Goals**
 - Fill a fruit cream tart. -- Fruit cream tart
 - next: Serve the bottled fruit with custard. -- Bottled fruit with custard
-- Finish caramel bread pudding. -- Caramel bread pudding
+- Finish caramel bread pudding.
+  - either: Caramel bread pudding
+  - or: Caramel bread pudding with slices
 
 **Hotspots**
 - `custard-oven-custard-baking` Oven (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/custard-oven-custard-baking.png)
   - create: Baked tart case (center 390px, 327.76000656px)
   - create: Bread pudding (center 390px, 327.76000656px)
+  - create: Bread pudding with slices (center 390px, 327.76000656px)
 
 **Items**
 - `custard-oven-custard-baking` Oven
@@ -1119,6 +1135,7 @@ background: ![Bread soaked, pastry filled](assets/cooks-pen/backgrounds/bread-pu
 - Pastry cream
   - icon: ![Pastry cream](assets/cooks-pen/items/pastry-cream.png)
 - Apples
+- Sliced bread
 - Bread cubes
 - Custard mixture
   - icon: ![Custard mixture](assets/cooks-pen/items/custard-mixture.png)
@@ -1130,12 +1147,18 @@ background: ![Bread soaked, pastry filled](assets/cooks-pen/backgrounds/bread-pu
   - icon: ![Cream-filled tart](assets/cooks-pen/items/cream-filled-tart.png)
 - Fruit cream tart
   - icon: ![Fruit cream tart](assets/cooks-pen/items/fruit-cream-tart.png)
-- Custard-soaked bread
+- Custard-soaked bread (exclusive with Custard-soaked slices)
   - icon: ![Custard-soaked bread](assets/cooks-pen/items/custard-soaked-bread.png)
 - Bread pudding
   - icon: ![Bread pudding](assets/cooks-pen/items/bread-pudding.png)
 - Caramel bread pudding
   - icon: ![Caramel bread pudding](assets/cooks-pen/items/caramel-bread-pudding.png)
+- Custard-soaked slices (exclusive with Custard-soaked bread)
+  - icon: ![Custard-soaked slices](assets/rework/items/custard-soaked-slices.png)
+- Bread pudding with slices
+  - icon: ![Bread pudding with slices](assets/rework/items/sliced-bread-pudding.png)
+- Caramel bread pudding with slices
+  - icon: ![Caramel bread pudding with slices](assets/rework/items/caramel-sliced-bread-pudding.png)
 
 **Combinations**
 - Shortcrust [transform] @ `custard-oven-custard-baking` -> Baked tart case
@@ -1144,6 +1167,9 @@ background: ![Bread soaked, pastry filled](assets/cooks-pen/backgrounds/bread-pu
 - Bread cubes [transform] + Custard mixture -> Custard-soaked bread
 - Custard-soaked bread [transform] @ `custard-oven-custard-baking` -> Bread pudding
 - Bread pudding [transform] + Caramel sauce -> Caramel bread pudding
+- Sliced bread [transform] + Custard mixture -> Custard-soaked slices
+- Custard-soaked slices [transform] @ `custard-oven-custard-baking` -> Bread pudding with slices
+- Bread pudding with slices [transform] + Caramel sauce -> Caramel bread pudding with slices
 
 - Vanilla custard + Processed fruit jar [transform] -> Bottled fruit with custard
 
@@ -1221,12 +1247,14 @@ background: ![Inside a choux bun](assets/cooks-pen/backgrounds/cream-in-the-holl
 - Custard-filled choux [transform] + Caramel sauce -> Caramel choux
 
 ## Trifle
-background: ![A roll and a spoonful](assets/cooks-pen/backgrounds/jam-spirals-and-trifle.webp)
+background: ![Sponge cubes and a spoonful](assets/cooks-pen/backgrounds/jam-spirals-and-trifle.webp)
 
 *Trifle*
 
 **Goals**
-- Assemble a cream-topped trifle. -- Cream-topped trifle
+- Assemble a cream-topped trifle.
+  - either: Cream-topped trifle
+  - or: Cream-topped apple trifle
 
 **Items**
 - Sponge sheet
@@ -1237,18 +1265,27 @@ background: ![A roll and a spoonful](assets/cooks-pen/backgrounds/jam-spirals-an
 - Vanilla custard
   - icon: ![Vanilla custard](assets/cooks-pen/items/vanilla-custard.png)
 - Apple compote
-- Trifle base
+- Trifle base (exclusive with Sponge with compote)
   - icon: ![Trifle base](assets/cooks-pen/items/trifle-base.png)
 - Fruit trifle
   - icon: ![Fruit trifle](assets/cooks-pen/items/fruit-trifle.png)
 - Cream-topped trifle
   - icon: ![Cream-topped trifle](assets/cooks-pen/items/cream-topped-trifle.png)
+- Sponge with compote (exclusive with Trifle base)
+  - icon: ![Sponge with compote](assets/rework/items/fruit-first-sponge.png)
+- Custard-topped trifle
+  - icon: ![Custard-topped trifle](assets/rework/items/fruit-first-trifle-layers.png)
+- Cream-topped apple trifle
+  - icon: ![Cream-topped apple trifle](assets/rework/items/fruit-first-trifle.png)
 
 **Combinations**
 - Chef’s knife + Sponge sheet [transform] -> Sponge cubes
 - Sponge cubes [transform] + Vanilla custard -> Trifle base
 - Trifle base [transform] + Apple compote -> Fruit trifle
 - Fruit trifle [transform] + Whipped cream -> Cream-topped trifle
+- Sponge cubes [transform] + Apple compote -> Sponge with compote
+- Sponge with compote [transform] + Vanilla custard -> Custard-topped trifle
+- Custard-topped trifle [transform] + Whipped cream -> Cream-topped apple trifle
 
 ## Chocolate, ganache and glaze
 background: ![Begin with chocolate](assets/cooks-pen/backgrounds/cacao-to-chocolate.webp)
@@ -1291,7 +1328,9 @@ background: ![Chocolate, three finishes](assets/cooks-pen/backgrounds/three-choc
 
 **Goals**
 - (three goals are a lot but okay here because cake, coated marzipan, and profiteroles are distinct finishing tasks at one counter)
-- Fill and ice a chocolate cake. -- Iced chocolate cake
+- Fill and ice a chocolate cake.
+  - either: Iced chocolate cake
+  - or: Glazed chocolate cake
 - Coat marzipan in chocolate. -- Chocolate-coated marzipan
 - Finish chocolate profiteroles. -- Chocolate profiteroles
 
@@ -1319,13 +1358,16 @@ background: ![Chocolate, three finishes](assets/cooks-pen/backgrounds/three-choc
   - icon: ![Ganache-filled chocolate cake](assets/cooks-pen/items/ganache-filled-chocolate-cake.png)
 - Icing
   - icon: ![Icing](assets/cooks-pen/items/water-icing.png)
-- Iced chocolate cake
+- Iced chocolate cake (exclusive with Glazed chocolate cake)
   - icon: ![Iced chocolate cake](assets/cooks-pen/items/iced-chocolate-cake.png)
+- Glazed chocolate cake (exclusive with Iced chocolate cake)
+  - icon: ![Glazed chocolate cake](assets/rework/items/glazed-chocolate-cake.png)
 
 **Combinations**
 - Chocolate sponge [transform] + Chocolate ganache -> Ganache-filled chocolate cake
 - Confectioner’s sugar + Water -> Icing
 - Ganache-filled chocolate cake [transform] + Icing [consume] -> Iced chocolate cake
+- Ganache-filled chocolate cake [transform] + Chocolate glaze -> Glazed chocolate cake
 - Marzipan [transform] + Dark chocolate -> Chocolate-coated marzipan
 - Cream puffs [transform] + Chocolate glaze -> Chocolate profiteroles
 - Cream puffs [transform] + Chocolate ganache -> Chocolate profiteroles
@@ -1369,8 +1411,10 @@ background: ![Bread without waiting](assets/cooks-pen/backgrounds/soda-bread-and
   - icon: ![Fruit muffin batter](assets/cooks-pen/items/fruit-muffin-batter.png)
 - Fruit muffins
   - icon: ![Fruit muffins](assets/cooks-pen/items/fruit-muffins.png)
-- Yoghurt and soda mixture
+- Yoghurt and soda mixture (exclusive with Flour with baking soda)
   - icon: ![Yoghurt and soda mixture](assets/cooks-pen/items/yogurt-and-soda-mixture.png)
+- Flour with baking soda (exclusive with Yoghurt and soda mixture)
+  - icon: ![Flour with baking soda](assets/rework/items/flour-with-baking-soda.png)
 - Soda bread dough
   - icon: ![Soda bread dough](assets/cooks-pen/items/soda-bread-dough.png)
 
@@ -1382,6 +1426,8 @@ background: ![Bread without waiting](assets/cooks-pen/backgrounds/soda-bread-and
 - Fruit muffin batter [transform] @ `tea-oven-crew-baking` -> Fruit muffins
 - Unstrained yoghurt + Baking soda [preserve] -> Yoghurt and soda mixture
 - Yoghurt and soda mixture [transform] + Flour -> Soda bread dough
+- Flour + Baking soda -> Flour with baking soda
+- Flour with baking soda [transform] + Unstrained yoghurt -> Soda bread dough
 - Soda bread dough [transform] @ `tea-oven-crew-baking` -> Soda bread
 
 ## Ice cream and sorbet
@@ -1411,6 +1457,9 @@ background: ![Cold changes things](assets/cooks-pen/backgrounds/three-kinds-of-f
 - Sugar
 - Fruit sorbet base
   - icon: ![Fruit sorbet base](assets/cooks-pen/items/fruit-sorbet-base.png)
+
+  The sugar in the fruit syrup keeps the sorbet soft enough to scoop.
+
 - Fruit sorbet
   - icon: ![Fruit sorbet](assets/cooks-pen/items/fruit-sorbet.png)
 - Milk-and-cream base
@@ -1432,7 +1481,9 @@ background: ![The egg-white pages](assets/cooks-pen/backgrounds/egg-whites-almon
 *Meringues and macarons*
 
 **Goals**
-- Fill fruit meringue nests. -- Fruit meringue nests
+- Fill fruit meringue nests.
+  - either: Fruit meringue nests
+  - or: Berry meringue nests
 - Sandwich chocolate macarons. -- Chocolate macarons
 
 **Hotspots**
@@ -1448,6 +1499,8 @@ background: ![The egg-white pages](assets/cooks-pen/backgrounds/egg-whites-almon
 - Whisk
 - Sugar
 - Whipped cream
+- Berries
+  - icon: ![Berries](assets/rework/items/berries.png)
 - Apples
 - Almond and sugar mixture
   - icon: ![Almond and sugar mixture](assets/cooks-pen/items/almond-and-sugar-mixture.png)
@@ -1458,8 +1511,10 @@ background: ![The egg-white pages](assets/cooks-pen/backgrounds/egg-whites-almon
   - icon: ![Meringue nests](assets/cooks-pen/items/meringue-nests.png)
 - Cream-filled meringue nests
   - icon: ![Cream-filled meringue nests](assets/cooks-pen/items/cream-filled-meringue-nests.png)
-- Fruit meringue nests
+- Fruit meringue nests (exclusive with Berry meringue nests)
   - icon: ![Fruit meringue nests](assets/cooks-pen/items/fruit-meringue-nests.png)
+- Berry meringue nests (exclusive with Fruit meringue nests)
+  - icon: ![Berry meringue nests](assets/rework/items/berry-meringue-nests.png)
 - Macaron batter
   - icon: ![Macaron batter](assets/cooks-pen/items/macaron-batter.png)
 - Macaron shells
@@ -1473,6 +1528,7 @@ background: ![The egg-white pages](assets/cooks-pen/backgrounds/egg-whites-almon
 - Meringue [transform] @ `meringue-oven-meringue` -> Meringue nests
 - Meringue nests [transform] + Whipped cream -> Cream-filled meringue nests
 - Cream-filled meringue nests [transform] + Apples -> Fruit meringue nests
+- Cream-filled meringue nests [transform] + Berries -> Berry meringue nests
 - Meringue [transform] + Almond and sugar mixture -> Macaron batter
 - Macaron batter [transform] @ `meringue-oven-meringue` -> Macaron shells
 - Macaron shells [transform] + Chocolate ganache -> Chocolate macarons
@@ -1490,6 +1546,7 @@ background: ![Ice cream dressed for dinner](assets/cooks-pen/backgrounds/baked-a
 - Finish a sundae.
   - either: Caramel sundae
   - or: Chocolate sundae
+  - or: Fruit sundae
 - Finish Baked Alaska. -- Baked Alaska
 
 **Hotspots**
@@ -1518,21 +1575,27 @@ background: ![Ice cream dressed for dinner](assets/cooks-pen/backgrounds/baked-a
   - icon: ![Baked Alaska](assets/cooks-pen/items/baked-alaska.png)
 - Chocolate sundae
   - icon: ![Chocolate sundae](assets/cooks-pen/items/chocolate-sundae.png)
+- Fruit sundae
+  - icon: ![Fruit sundae](assets/rework/items/fruit-sundae.png)
 
 **Combinations**
-- Frozen custard [transform] + Caramel sauce -> Caramel sundae
+- Frozen custard + Caramel sauce -> Caramel sundae
+- Milk ice cream + Caramel sauce -> Caramel sundae
+- Frozen custard + Chocolate glaze -> Chocolate sundae
+- Milk ice cream + Chocolate glaze -> Chocolate sundae
+- Frozen custard + Berries -> Fruit sundae
+- Milk ice cream + Berries -> Fruit sundae
 - Sponge sheet [transform] + Milk ice cream -> Ice-cream cake
+- Sponge sheet [transform] + Frozen custard -> Ice-cream cake
 - Ice-cream cake [transform] + Meringue -> Unbaked Alaska
 - Unbaked Alaska [transform] @ `meringue-oven-dessert-service` -> Baked Alaska
-- Milk ice cream [transform] + Chocolate glaze -> Chocolate sundae
-- Milk ice cream [transform] + Caramel sauce -> Caramel sundae
 
 ## Beef Wellington
 background: ![Beef Wellington](assets/rework/backgrounds/beef-wellington.webp)
 
 *Beef Wellington*
 
-Beef and mushrooms in puff pastry.
+A thin coat of mushroom filling lies between the seared fillet and the puff pastry.
 
 **Goals**
 - Wrap the beef in pastry. -- Unbaked Wellington
@@ -1620,6 +1683,7 @@ background: ![Dinner](assets/rework/backgrounds/dining-room.webp)
 - Set the table for dinner.
   - either: Dining table[Beef Wellington, Bean pie, Green salad with croutons, Apple juice, Fruit cream tart, Chocolate profiteroles, Vanilla sandwich cake]
   - or: Dining table[Beef Wellington, Bean pie, Green salad with croutons, Apple juice, Fruit cream tart, Chocolate profiteroles, Iced chocolate cake]
+  - or: Dining table[Beef Wellington, Bean pie, Green salad with croutons, Apple juice, Fruit cream tart, Chocolate profiteroles, Glazed chocolate cake]
 
 **Items**
 - Dining table (compound)
@@ -1632,6 +1696,7 @@ background: ![Dinner](assets/rework/backgrounds/dining-room.webp)
   - unnamed slot: accepts Beef Wellington, icon: ![Fitted Beef Wellington](assets/rework/compounds/dining-table/beef-wellington.png)
   - unnamed slot: accepts Chocolate profiteroles, icon: ![Fitted Chocolate profiteroles](assets/rework/compounds/dining-table/chocolate-profiteroles.png)
   - unnamed slot: accepts Iced chocolate cake, icon: ![Fitted Iced chocolate cake](assets/rework/compounds/dining-table/iced-chocolate-cake.png)
+  - unnamed slot: accepts Glazed chocolate cake, icon: ![Fitted Glazed chocolate cake](assets/rework/compounds/dining-table/glazed-chocolate-cake.png)
 - Beef Wellington
 - Bean pie
 - Green salad with croutons

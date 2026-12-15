@@ -4,9 +4,13 @@ Artwork for the revised Cookbook, made with the built-in image generator and ins
 
 The selected Cook’s Pen language continues: observed food structure, fine irregular pen contours and restrained colour washes. The new cooking stations retain the quieter monochrome pencil treatment. Cooking pages retain faint culinary margins; the two serving occasions use furnished rooms with quiet surfaces behind the movable food.
 
+## Further preparations
+
+The [14 December additions](2026.12.14-learnt-consistency/README.md) include alternate preparation stages, desserts and page illustrations. The inventory below records the earlier rework.
+
 ## Delivered work
 
-The current runtime collection contains 58 images: 33 standalone icons, five backgrounds, two compound bases, fourteen fitted layers and four station/receiving images.
+The initial runtime collection contained 58 images: 33 standalone icons, five backgrounds, two compound bases, fourteen fitted layers and four station/receiving images.
 
 - Thirty-three current standalone food/tool illustrations, including generous butter on both bread slices, rounded rustic cucumber sandwiches without a plate, four distinct flour/sugar containers, a chef’s knife, sliced cucumber, tea bags, cups of water and tea, apple juice with a correctly scaled cut apple, and an unbaked Alaska. Sauces remain in the same saucepan. Noodles have plain butter or toasted crumbs; ravioli and its brown butter include sage leaves. Mushroom filling connects ravioli with Wellington, whose raw, seared, coated, wrapped and baked states remain distinct.
 - Fixed stations combine approved pencil drawings with newly generated equipment. Breakfast, Dairy and Wellington backgrounds contain their stations; transparent receiving images avoid drawing them twice. A kettle replaces the parlour hob and is scaled to the painted sideboard. The mushroom pan and freezing churn remain separate fixed drawings. Their receiving geometry is independent of standalone food and tool sizing.
