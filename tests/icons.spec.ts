@@ -464,6 +464,37 @@ test('placing Dough in the cellar prepares a later combination before Wild start
   await starter.dragTo(dough);await expect(page.locator('[data-item="name:Risen dough"]')).toBeVisible();
 });
 
+test('touching a neutral hotspot with an incompatible piece keeps its outline and name hidden', async ({browser}) => {
+  const context = await browser.newContext({viewport:{width:390,height:844}, isMobile:true, hasTouch:true});
+  try {
+    const page = await context.newPage();
+    await openFixture(page, cellarManuscript);
+    const cellar = page.locator('[data-hotspot="name:Warm cellar"]'), label = cellar.locator('.icon-name');
+    const salt = page.locator('[data-item="name:Salt"]');
+    const target = (await cellar.boundingBox())!, start = (await salt.boundingBox())!;
+    const cdp = await context.newCDPSession(page);
+    const checkQuiet = async () => {
+      expect(await label.isVisible()).toBe(false);
+      expect(await cellar.evaluate(el => getComputedStyle(el, '::after').borderStyle)).toBe('none');
+    };
+    // Touch browsers can retain :hover on the last tapped location.
+    await cellar.tap();
+    await expect(label).toBeVisible();
+    await expect(cellar).not.toHaveClass(/pressed/);
+    await cdp.send('Input.dispatchTouchEvent', {type:'touchStart', touchPoints:[{x:start.x+start.width/2, y:start.y+start.height/2}]});
+    await cdp.send('Input.dispatchTouchEvent', {type:'touchMove', touchPoints:[{x:target.x+target.width/2, y:target.y+target.height/2}]});
+    await expect(salt).toHaveClass(/dragging/);
+    await checkQuiet();
+    await cdp.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
+    await checkQuiet();
+    await expect(salt).not.toHaveClass(/pressed/);
+    await checkQuiet();
+    await cellar.tap({position:{x:5, y:5}});
+    await expect(label).toBeVisible();
+    await expect(page.locator('.possible')).toHaveCount(0);
+  } finally { await context.close(); }
+});
+
 test('a touch identifies only the hotspot through release and clears it on cancellation',async({browser})=>{
   const context=await browser.newContext({viewport:{width:320,height:740},isMobile:true,hasTouch:true});
   const page=await context.newPage();await openFixture(page,cellarManuscript);

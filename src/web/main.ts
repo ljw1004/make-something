@@ -1723,10 +1723,6 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   let hotspotPress:(PointerPress&{key:string})|undefined;
   const feedback=new ItemFeedback(highlight,()=>clearHighlights());
   let hoverPausedAt: {x:number; y:number} | undefined;
-  function resumeHover() {
-    hoverPausedAt = undefined;
-    app.classList.remove('hover-paused');
-  }
   let suppressReleaseClick=false;
   const historyTap = new HistoryTap();
   function onEmptyBoard(target: Element) {
@@ -1739,7 +1735,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   // See every contact before controls, capture or the primary-pointer filter can consume it.
   document.addEventListener('pointerdown', event => {
     suppressReleaseClick = false;
-    if (hoverPausedAt && event.pointerType === 'mouse') resumeHover();
+    if (event.pointerType === 'mouse') hoverPausedAt = undefined;
     if (event.pointerType !== 'touch') return historyTap.cancel();
     const target = event.target;
     historyTap.down(event, boardReady() && !previewing && target instanceof Element &&
@@ -1867,7 +1863,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   });
   document.addEventListener('pointermove',e=>{
     if (hoverPausedAt && e.pointerType === 'mouse' && Math.hypot(e.clientX - hoverPausedAt.x, e.clientY - hoverPausedAt.y) >= 2) {
-      resumeHover();
+      hoverPausedAt = undefined;
       // The mouse may still be inside the exposed piece, with no new pointerover.
       if (e.target instanceof Element && app.contains(e.target)) hoverTarget(e);
     }
@@ -2007,7 +2003,6 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       // Wait for fresh mouse input before treating that as a hover.
       if (e.pointerType === 'mouse' && (slip || (hotspot && !accepted))) {
         hoverPausedAt = {x:e.clientX, y:e.clientY};
-        app.classList.add('hover-paused');
       }
       if (slip) {
         const from = rejectStation ? destination.position : release;
