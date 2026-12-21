@@ -232,7 +232,8 @@ dialog button,dialog select{min-height:44px}
 .chapter-popup .reading-close{position:absolute;top:1px;right:0}
 :is(.intertitle,.wonder) .reading-text{min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .intertitle .dialog-actions{flex:none}
-.intro-task{flex:none;display:flex;justify-content:center;margin-top:18px;padding-top:10px;border-top:1px solid #76552b38}
+.intro-task{flex:none;display:flex;justify-content:center;margin-top:18px;padding-top:10px}
+.intro-task,.chapter-actions::before{border-top:1px solid #76552b38}
 .intro-task+.dialog-actions{margin-top:7px}
 .intro-goals{
   flex:none;display:flex;flex-direction:column;justify-content:safe center;
@@ -241,12 +242,10 @@ dialog button,dialog select{min-height:44px}
 .intro-goals .objective-line{flex:none}
 #app:has(.intro-goals) .scene-page[data-active] .hud-stack{visibility:hidden}
 #app>.intro-goals{position:absolute;z-index:51;pointer-events:none;background:#fffaf0eb}
-.chapter-popup .reading-text{margin-inline:calc(44px - var(--side-pad))}
+.chapter-popup .reading-text,.chapter-actions::before{margin-inline:calc(44px - var(--side-pad))}
 .chapter-actions{position:relative;display:flex;align-items:center;justify-content:center;flex:none;gap:min(7cqw,33px);margin-top:33px}
 @container game (max-width:426px){.chapter-actions{gap:5cqw}}
-.chapter-actions::before,.chapter-actions::after{content:"";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.chapter-actions::before{width:100%;height:1px;background:linear-gradient(to right,transparent,#92704388 32%,#92704399 calc(50% - 11px),transparent calc(50% - 11px),transparent calc(50% + 11px),#92704399 calc(50% + 11px),#92704388 68%,transparent)}
-.chapter-actions::after{width:12px;height:12px;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);background:#76552b}
+.chapter-actions::before{content:"";position:absolute;top:0;inset-inline:0;pointer-events:none}
 .chapter-actions button,.popup-home{border:0;background:transparent;box-shadow:none;color:inherit;font-size:12px;padding:4px 0}
 .chapter-encyclopedia,.recovery-action,.popup-home{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none}
 .chapter-actions :is(button,a){flex:none;text-align:left;white-space:nowrap}
