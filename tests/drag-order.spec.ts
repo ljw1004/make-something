@@ -1,4 +1,5 @@
 import {test, expect, type Page, type Locator} from '@playwright/test';
+import {savedGame} from './saved-game.ts';
 import {openDebugPanel} from './debug-helpers.ts';
 
 async function openFixture(page: Page, icons = false) {
@@ -181,7 +182,7 @@ async function openChapterOne(page: Page, story: string) {
   for (const name of ['Start', 'Begin']) await page.getByRole('button', {name, exact:true}).click();
 }
 
-async function expectCentredSlip(page: Page, dragged: Locator, receiver: Locator, hotspot?: Locator) {
+async function expectCentredSlip(page: Page, dragged: Locator, receiver: Locator) {
   const a = (await dragged.boundingBox())!, b = (await receiver.boundingBox())!;
   const x = b.x + (b.width - a.width) / 2, y = b.y + (b.height - a.height) / 2;
   const limit = Math.min(a.width, a.height, b.width, b.height);
@@ -192,14 +193,6 @@ async function expectCentredSlip(page: Page, dragged: Locator, receiver: Locator
   expect(distance).toBeGreaterThan(5);
   expect(distance).toBeLessThanOrEqual(limit + .02);
   expect(await receiver.boundingBox()).toEqual(b);
-  if (hotspot) {
-    const station = (await hotspot.boundingBox())!;
-    const cx = settled.x + settled.width / 2, cy = settled.y + settled.height / 2;
-    expect(cx).toBeGreaterThanOrEqual(station.x);
-    expect(cx).toBeLessThanOrEqual(station.x + station.width);
-    expect(cy).toBeGreaterThanOrEqual(station.y);
-    expect(cy).toBeLessThanOrEqual(station.y + station.height);
-  }
 }
 
 test('Settlement chapter one slips Air and Plant in either order after making Grain', async ({page}) => {
@@ -220,7 +213,7 @@ test('Settlement chapter one slips Air and Plant in either order after making Gr
   await expectCentredSlip(page, plant, air);
 });
 
-test('Creation chapter one slips Fire and Proto-Earth over the spent Void in either order', async ({page}) => {
+test('the spent Void slides both Fire and its own occupant clear', async ({page}) => {
   await openChapterOne(page, 'creation');
   const waters = page.locator('[data-hotspot="name:Waters of the deep"]'), space = page.locator('[data-hotspot="name:Void"]');
   const fire = item(page, 'Fire'), world = page.locator('[data-item="id:primordial-world"]');
@@ -235,13 +228,21 @@ test('Creation chapter one slips Fire and Proto-Earth over the spent Void in eit
   await next.click();
   // Land on a bare part of the spent Void, away from the Sun and Proto-Earth.
   const station = (await space.boundingBox())!, size = (await fire.boundingBox())!;
+  const expectClear = async (piece: Locator) => {
+    const end = (await piece.boundingBox())!;
+    expect(end.x + end.width <= station.x || end.x >= station.x + station.width ||
+      end.y + end.height <= station.y || end.y >= station.y + station.height).toBe(true);
+  };
   const x = station.x + 31 - size.width/2, y = station.y + 36.5 - size.height/2;
   await moveTo(page, fire, x, y);
-  const settled = (await fire.boundingBox())!;
-  expect(Math.hypot(settled.x - x, settled.y - y)).toBeCloseTo(16, 1);
-  await expectCentredSlip(page, fire, world, space);
-  await moveTo(page, fire, 94, 255);
-  await expectCentredSlip(page, world, fire, space);
+  await expectClear(fire);
+  const planet = (await world.boundingBox())!;
+  await moveTo(page, fire, planet.x + (planet.width - size.width)/2, planet.y + (planet.height - size.height)/2);
+  await expectClear(fire);
+  expect(await world.boundingBox()).toEqual(planet);
+  await moveTo(page, world, station.x + 31 - planet.width/2, station.y + 36.5 - planet.height/2);
+  await expectClear(world);
+  expect((await savedGame(page)).tokens['id:primordial-world'].hotspot).toBeUndefined();
 });
 
 test('editing and a clean reload preserve stacking, chapter reset restores arrival order', async ({page}) => {

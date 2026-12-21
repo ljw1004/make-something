@@ -66,7 +66,7 @@ test('icons use intrinsic quarter sizes, partner name badges and circular select
   expect(await house.evaluate(element => getComputedStyle(element, '::after').borderStyle)).toBe('none');
 });
 
-test('automatic arrivals avoid an upper station, while a deliberate placement there survives reload', async ({page}) => {
+test('automatic arrivals avoid an upper station and rejected drops stay clear across reload', async ({page}) => {
   await openFixture(page, manuscript.replace('**Items**', '**Hotspots**\n- Workbench (center 195px, 278.52px)\n  - icon: ![fixed workbench](assets/location-empty.svg)\n\n**Items**\n- Workbench\n'));
   const station=page.locator('[data-hotspot="name:Workbench"]');
   const target=(await station.boundingBox())!;
@@ -76,12 +76,14 @@ test('automatic arrivals avoid an upper station, while a deliberate placement th
   }
   const window=page.locator('[data-item="name:Window"]');
   await window.dragTo(station);
-  const placed=await window.boundingBox();
+  await window.evaluate(el => Promise.all(el.getAnimations().filter(a => a.id === 'drop-slip').map(a => a.finished)));
+  const placed=(await window.boundingBox())!;
+  expect(placed.x+placed.width<=target.x||target.x+target.width<=placed.x||placed.y+placed.height<=target.y||target.y+target.height<=placed.y).toBe(true);
   await page.reload();
   await expect(window).toBeVisible();
   expect(await window.boundingBox()).toEqual(placed);
   const state=await savedGame(page);
-  expect(state.tokens['name:Window'].hotspot).toBe('name:Workbench');
+  expect(state.tokens['name:Window'].hotspot).toBeUndefined();
 });
 
 test('installing compound icons retains nodes, alignment and declaration stacking order', async ({page}) => {
@@ -681,7 +683,7 @@ test('rearranging an occupant preserves its released position and hotspot member
 });
 
 test('an occupied destination falls back, an unrelated card does not mask the hotspot, and re-entering after completion snaps again', async ({page}) => {
-  const text = placedCellar.replace('- Let the dough rise -- Risen dough','- Place dough -- Dough @ Warm cellar').replace('- Wild starter [preserve] + Dough [transform] @ Warm cellar -> Risen dough','');
+  const text = placedCellar.replace('- Let the dough rise -- Risen dough','- Place dough -- Dough @ Warm cellar\n- Store salt -- Salt @ Warm cellar').replace('- Wild starter [preserve] + Dough [transform] @ Warm cellar -> Risen dough','');
   await openFixture(page,text);
   const cellar = page.locator('[data-hotspot="name:Warm cellar"]'), dough = page.locator('[data-item="name:Dough"]'), salt = page.locator('[data-item="name:Salt"]');
   const board = (await page.locator('.chapter-panel').boundingBox())!, box = (await cellar.boundingBox())!;

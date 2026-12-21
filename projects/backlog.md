@@ -120,10 +120,7 @@ These are unaccepted possibilities. Apply the [worthwhile-hook requirement](../d
 
 ## Playtester feedback
 
-Implement the [decisions from the two playtests](feedback/feedback.md#decisions-from-the-two-playtests) in the graphical player. The linked UX sections describe the intended behaviour. Two details remain open.
-
-- For a rejected hotspot drop, try sliding clear of the equipment or returning all the way to pickup. Check that the resting position makes the rejection clear even if the player misses the motion.
-- Consider *A good place to start* in Cookbook’s own description. Keep any recommendation out of the shared title animation and avoid promising that the entire story is easy.
+Following the [two playtests](feedback/feedback.md#decisions-from-the-two-playtests), consider *A good place to start* in Cookbook’s own description. Keep any recommendation out of the shared title animation and avoid promising that the entire story is easy.
 
 ## Feedback on failed drops
 

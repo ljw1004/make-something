@@ -163,13 +163,39 @@ for(const circular of [false,true])test(`station overlap respects its ${circular
   await expect(item(page,'X')).toBeVisible();
 });
 
+test('a rejected hotspot drop slides toward pickup and stops just outside the station', async ({page}) => {
+  await openFixture(page, true, true);
+  const piece = item(page, 'Blocker');
+  const oven = (await page.locator('[data-hotspot]').boundingBox())!;
+  await place(page, piece, 60, oven.y + 8);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await piece.evaluate(el => window.addEventListener('pointerup', () => {
+    el.getAnimations().find(a => a.id === 'drop-slip')?.pause();
+  }, {once:true}));
+  await place(page, piece, oven.x + 5, oven.y + 8);
+  const motion = await piece.evaluate(el => {
+    const animation = el.getAnimations().find(a => a.id === 'drop-slip')!;
+    const duration = Number(animation.effect!.getTiming().duration);
+    animation.currentTime = 0;
+    const start = el.getBoundingClientRect();
+    animation.finish();
+    return {duration, x:start.x, y:start.y};
+  });
+  expect(motion.duration).toBe(180);
+  expect(motion.x).toBeCloseTo(oven.x + 5, 1);
+  expect(motion.y).toBeCloseTo(oven.y + 8, 1);
+  const end = (await piece.boundingBox())!;
+  expect(end.x + end.width).toBeCloseTo(oven.x - 5, 1);
+  expect(end.y).toBeCloseTo(motion.y, 1);
+});
+
 for (const station of [false, true]) test(`a slide exposing a ${station ? 'hotspot' : 'piece'} waits for mouse input before highlighting it`, async ({page}) => {
   await openFixture(page, true, station);
   if (!station) await page.emulateMedia({reducedMotion:'no-preference'});
   const blocker = item(page,'Blocker'), target = station ? page.locator('[data-hotspot]') : item(page,'B');
   if (!station) await place(page, target, 280, 410);
   const source = (await blocker.boundingBox())!, receiver = (await target.boundingBox())!;
-  // Grab near the bottom so even the smaller station slide uncovers the cursor.
+  // Grab near the bottom so a short item slide also uncovers the cursor.
   const x = receiver.x + receiver.width / 2, y = receiver.y + receiver.height / 2 + source.height / 2 - 5;
   await page.mouse.move(source.x + source.width / 2, source.y + source.height - 5);
   await page.mouse.down();

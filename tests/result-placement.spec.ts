@@ -1,4 +1,5 @@
 import {test, expect} from '@playwright/test';
+import {overlapsHotspot} from '../src/web/hotspot-view.ts';
 import {jumpToChapter} from './debug-helpers.ts';
 
 for (const viewport of [{width:390,height:844}, {width:820,height:1180}]) {
@@ -147,6 +148,35 @@ test.describe('Cookbook on a notched phone', () => {
     const session = await page.context().newCDPSession(page);
     await session.send('Emulation.setSafeAreaInsetsOverride', {insets:{top:47,bottom:34}});
     await page.goto('/index.html?story=stories/cookbook/cookbook.md');
+  });
+
+  test('the hob keeps apples through rejected drops and still makes compote', async ({page}) => {
+    await jumpToChapter(page, 'Herb toast and apple compote', true);
+    await page.getByRole('button', {name:'Begin',exact:true}).click();
+    const item = (name:string) => page.locator(`[data-item="name:${name}"]`);
+    const hob = page.locator('[data-hotspot="id:orchard-stove-orchard-lunch"]');
+    const apples = item('Apples');
+    await apples.dragTo(hob);
+    const waiting = (await apples.boundingBox())!;
+    const station = (await hob.boundingBox())!;
+    expect(overlapsHotspot(waiting, station)).toBe(true);
+    for (const name of ['Butter', 'Yoghurt', 'Herbs']) {
+      const ingredient = item(name);
+      const start = (await ingredient.boundingBox())!;
+      await ingredient.dragTo(apples);
+      const end = (await ingredient.boundingBox())!;
+      const x = waiting.x + (waiting.width - end.width) / 2, y = waiting.y + (waiting.height - end.height) / 2;
+      const radius = (p: {x:number; y:number}) => Math.hypot(p.x + end.width/2 - 195, p.y + end.height/2 - 422);
+      expect(radius(end), name).toBeLessThanOrEqual(Math.max(radius(start), radius({x,y})) + .1);
+      const back = Math.atan2(start.y - y, start.x - x);
+      const slide = Math.atan2(end.y - y, end.x - x);
+      expect(Math.cos(slide - back), name).toBeGreaterThanOrEqual(Math.SQRT1_2 - .01);
+      expect(overlapsHotspot(end, station), name).toBe(false);
+      expect(end.y, name).toBeLessThanOrEqual(station.y + station.height + 5.1);
+      expect(await apples.boundingBox()).toEqual(waiting);
+    }
+    await item('Apple juice').dragTo(apples);
+    await expect(item('Apple compote')).toBeVisible();
   });
 
   test('porridge settles below the flatbread left in the cooker', async ({page}) => {

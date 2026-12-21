@@ -5,7 +5,7 @@ import type {Point} from '../../src/story/coordinates.ts';
 import {fitOnBoard, type BoardRect} from '../../src/web/board-geometry.ts';
 import {containsPoint, overlapsHotspot} from '../../src/web/hotspot-view.ts';
 import {createDropResolver} from '../../src/web/drop-target.ts';
-import {slipDrop} from '../../src/web/drop-slip.ts';
+import {rejectHotspot, slipDrop} from '../../src/web/drop-slip.ts';
 import type {Board} from './boards.ts';
 import {artwork, paintedGrips, placements, spacing} from './spacing.ts';
 
@@ -73,7 +73,10 @@ export function sweep(results: Results, story: Story, state: State, board: Board
         const p = centre(rect), q = centre(intended.rect);
         results.attemptedOverlap(Math.max(0,-spacing(a.art,intended.art,p.x-q.x,p.y-q.y)));
       }
-      const slip = slipDrop({rect,mask:a.mask},others,bounds,{x:pick.x-end.x,y:pick.y-end.y},drop.target,end);
+      const back = {x:pick.x-end.x,y:pick.y-end.y};
+      const slip = drop.target
+        ? rejectHotspot(held,drop.target,bounds,back,others.map(t=>t.rect))
+        : slipDrop({rect,mask:a.mask},others,bounds,back,end);
       results.add(group, slip ? distance(rect,slip) : 0, !!drop.target);
     }
     if (!stress) {

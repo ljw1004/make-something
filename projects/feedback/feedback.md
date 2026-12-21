@@ -4,13 +4,13 @@
 
 We want players to see what they could make, form an idea and enjoy finding out whether it works. The [first player](#first-feedback) enjoyed learning about cooking from scratch. The [second player](#second-feedback) found a way to finish Breakfast without noticing what they were trying to make. Neither discovered the other stories.
 
-These are the changes we agreed to make. The collection opening, alternating arrow cues, partner hints on pickup or press and chapter introduction checklists are implemented. The linked sections of [UX](../../docs/ux.md) own the interaction details.
+The graphical player now implements all four decisions below. The linked sections of [UX](../../docs/ux.md) own the interaction details.
 
 ### Make the result of a drop clear
 
 The first player couldn't tell which ingredients had worked after several drops onto equipment. Even a visible slide can leave a rejected ingredient looking as though it belongs there.
 
-When a fixed hotspot rejects an ingredient, move it clear of the equipment. Preserve useful placements. Apples or apple juice can legitimately sit on the hob waiting for the other ingredient. Keep the existing slide between movable items. [Drop feedback](../../docs/ux.md#work-surface-and-dragging)
+When a fixed hotspot rejects an ingredient, slide it just clear of the equipment. Preserve useful placements. Apples or apple juice can legitimately sit on the hob waiting for the other ingredient. Keep the existing slide between movable items. [Drop feedback](../../docs/ux.md#work-surface-and-dragging)
 
 ### Let players look before asking for help
 
@@ -36,7 +36,7 @@ Keep the current distinction between a fresh launch and resuming the app. On a w
 
 Keep Cookbook first as an accessible introduction. Leave the recipes, chapter structure and difficulty alone. These decisions draw on the two reports we have. We can proceed without recruiting another round of players.
 
-The [remaining choices](../backlog.md#playtester-feedback) include whether a rejected ingredient slides just clear of the hotspot or returns all the way to its starting point and whether to describe Cookbook as *A good place to start* in its own catalogue copy.
+The [remaining catalogue question](../backlog.md#playtester-feedback) is whether to describe Cookbook as *A good place to start* in its own catalogue copy.
 
 ## First feedback
 

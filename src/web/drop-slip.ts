@@ -1,6 +1,6 @@
 import type {Point} from '../story/coordinates.ts';
-import {containsPoint, type HotspotRegion} from './hotspot-view.ts';
-import type {BoardRect} from './board-geometry.ts';
+import {overlapsHotspot, type HotspotRegion} from './hotspot-view.ts';
+import {fitOnBoard, type BoardRect} from './board-geometry.ts';
 
 const threshold = .3;
 const shortSlide = 16;
@@ -87,35 +87,69 @@ function coveredArea(upper: Shape, lower: Shape, dx: number, dy: number) {
   return area;
 }
 
-// Keep the centre in the station. Fitting a large tile against a board edge
-// can already leave its centre outside. In that case keep the nearest point in.
-function stationAnchor(rect: BoardRect, station: HotspotRegion): Point {
-  const x = rect.x + rect.width / 2, y = rect.y + rect.height / 2;
-  if (!station.circular) return {
-    x:Math.max(station.x, Math.min(x, station.x + station.width)),
-    y:Math.max(station.y, Math.min(y, station.y + station.height)),
-  };
-  const cx = station.x + station.width / 2, cy = station.y + station.height / 2;
-  const scale = Math.min(1, station.width / 2 / Math.hypot(x - cx, y - cy));
-  return {x:cx + (x - cx) * scale, y:cy + (y - cy) * scale};
-}
-
-function availableTravel(rect: BoardRect, bounds: BoardRect, limit: number, ux: number, uy: number, station?: HotspotRegion) {
+function availableTravel(rect: BoardRect, bounds: BoardRect, limit: number, ux: number, uy: number) {
   const toEdge = (u: number, low: number, high: number) =>
     Math.abs(u) < 1e-9 ? Infinity : (u > 0 ? high : low) / u;
-  let hi = Math.min(limit, toEdge(ux, bounds.x - rect.x, bounds.x + bounds.width - rect.x - rect.width),
+  return Math.min(limit, toEdge(ux, bounds.x - rect.x, bounds.x + bounds.width - rect.x - rect.width),
     toEdge(uy, bounds.y - rect.y, bounds.y + bounds.height - rect.y - rect.height));
-  if (!station || hi <= 0) return hi;
-  const anchor = stationAnchor(rect, station);
-  const inside = (d: number) => containsPoint(station, {x:anchor.x + d * ux, y:anchor.y + d * uy});
-  if (inside(hi)) return hi;
-  let lo = 0;
-  while (hi - lo > .01) {
-    const mid = (lo + hi) / 2;
-    if (inside(mid)) lo = mid;
-    else hi = mid;
+}
+
+function slideAngles(back: Point) {
+  return [Math.atan2(back.y, back.x), ...Array.from({length:32}, (_, n) => n * Math.PI / 16)];
+}
+
+/** back is the displacement from release to pickup in destination scene units. */
+export function rejectHotspot(rect: BoardRect, station: HotspotRegion, bounds: BoardRect, back: Point,
+    others: BoardRect[], visible = bounds): Point | undefined {
+  // Express the board centre as the top-left of a tile centred on it.
+  const cx = visible.x + (visible.width - rect.width) / 2, cy = visible.y + (visible.height - rect.height) / 2;
+  const radius = (p: Point) => Math.hypot(p.x - cx, p.y - cy);
+  const limit = Math.max(radius(rect), radius({x:rect.x + back.x, y:rect.y + back.y}));
+  // Search to the edge of the board, including corners where a large tile
+  // might just clear a circular station. Stop just beyond the receiving area.
+  const direction = Math.atan2(back.y, back.x);
+  const angles = [direction];
+  for (let i = 1; i <= 8; i++) angles.push(direction - i * Math.PI / 32, direction + i * Math.PI / 32);
+  for (const x of [bounds.x, bounds.x + bounds.width - rect.width]) {
+    for (const y of [bounds.y, bounds.y + bounds.height - rect.height]) angles.push(Math.atan2(y - rect.y, x - rect.x));
   }
-  return lo;
+  let best: {position: Point; clear: boolean; excess: number; occupied: number; alignment: number} | undefined;
+  const fitted = fitOnBoard(rect.x, rect.y, rect.width, rect.height, bounds);
+  const entry = (offset: number, u: number) => !offset ? 0 : offset * u > 0 ? offset / u : Infinity;
+  for (const angle of angles) {
+    const alignment = Math.cos(angle - direction);
+    if (alignment < Math.SQRT1_2 - 1e-9) continue;
+    const ux = Math.cos(angle), uy = Math.sin(angle);
+    const max = availableTravel(rect, bounds, Infinity, ux, uy);
+    // Measure the angle from the held drawing, even when it extends off the board.
+    const min = Math.max(entry(fitted.x - rect.x, ux), entry(fitted.y - rect.y, uy));
+    if (max <= 0 || max < min) continue;
+    const at = (d: number) => ({x:rect.x + ux * d, y:rect.y + uy * d});
+    const inside = (d: number) => overlapsHotspot({...rect, ...at(d)}, station);
+    const clear = !inside(max);
+    // Keep a short nudge only until we find a route off the station.
+    if (best?.clear && !clear) continue;
+    let travel = Math.min(max, Math.max(min, shortSlide));
+    if (clear) {
+      let lo = min, hi = max;
+      while (hi - lo > .01) {
+        const mid = (lo + hi) / 2;
+        if (inside(mid)) lo = mid;
+        else hi = mid;
+      }
+      travel = Math.min(max, Math.max(travel, hi + 5));
+    }
+    const position = at(travel);
+    const excess = Math.max(0, radius(position) - limit);
+    if (best && best.clear === clear && excess > best.excess) continue;
+    const occupied = others.reduce((sum, other) => sum + overlap(rect, other, position.x - rect.x, position.y - rect.y), 0);
+    if (clear && !excess && !occupied && angle === direction) return position;
+    if (!best || clear !== best.clear || excess < best.excess || occupied < best.occupied ||
+        (occupied === best.occupied && alignment > best.alignment)) {
+      best = {position, clear, excess, occupied, alignment};
+    }
+  }
+  return best?.position;
 }
 
 interface Receiver {shape: Shape; initial: number; goal: number}
@@ -144,12 +178,12 @@ function uncover(upper: Shape, receiver: Receiver, ux: number, uy: number, max: 
 }
 
 /** All lengths are in the destination scene. Only measure artwork near the drop. */
-export function slipDrop(moved: Tile, others: Tile[], bounds: BoardRect, back: Point, hotspot?: HotspotRegion, pointer?: Point): Point | undefined {
+export function slipDrop(moved: Tile, others: Tile[], bounds: BoardRect, back: Point, pointer?: Point): Point | undefined {
   const rect = moved.rect;
   const maxReach = Math.min(rect.width, rect.height);
   const reach = {x:rect.x - maxReach, y:rect.y - maxReach, width:rect.width + 2 * maxReach, height:rect.height + 2 * maxReach};
   const nearby = others.filter(item => overlap(reach, item.rect, 0, 0));
-  if (!hotspot && !nearby.some(item => overlap(rect, item.rect, 0, 0))) return;
+  if (!nearby.some(item => overlap(rect, item.rect, 0, 0))) return;
   const upper = shape(rect, moved.mask());
   const neighbours = nearby.map(item => {
     const lower = shape(item.rect, item.mask());
@@ -174,22 +208,21 @@ export function slipDrop(moved: Tile, others: Tile[], bounds: BoardRect, back: P
   // Keep a longer separation, but don't let barely crossing 30% turn
   // a recognised attempt into a fraction of a pixel of movement.
   const limit = target ? Math.min(maxReach, target.shape.rect.width, target.shape.rect.height) : maxReach;
-  const minimum = Math.min(limit, feedback || (hotspot ? shortSlide : 0));
-  const ordinary = target && findSlide(upper, neighbours, bounds, back, hotspot, limit, target);
+  const minimum = Math.min(limit, feedback);
+  const ordinary = target && findSlide(upper, neighbours, bounds, back, limit, target);
   if (!minimum || (ordinary && ordinary.travel >= minimum)) return ordinary?.position;
-  const response = findSlide(upper, neighbours, bounds, back, hotspot, minimum);
+  const response = findSlide(upper, neighbours, bounds, back, minimum);
   return ordinary && (!response || ordinary.travel >= response.travel) ? ordinary.position : response?.position;
 }
 
 function findSlide(upper: Shape, neighbours: Receiver[], bounds: BoardRect, back: Point,
-    hotspot: HotspotRegion | undefined, limit: number, target?: Receiver) {
+    limit: number, target?: Receiver) {
   const {rect} = upper;
-  const backAngle = Math.atan2(back.y, back.x);
-  const angles = [backAngle, ...Array.from({length:32}, (_, n) => n * Math.PI / 16)];
+  const angles = slideAngles(back);
   let best: {position: Point; travel: number; excess: number; extended: boolean; occupied: number; alignment: number} | undefined;
   for (const angle of angles) {
     const ux = Math.cos(angle), uy = Math.sin(angle);
-    const max = availableTravel(rect, bounds, limit, ux, uy, hotspot);
+    const max = availableTravel(rect, bounds, limit, ux, uy);
     if (max <= 0) continue;
     const {travel, excess} = target ? uncover(upper, target, ux, uy, max) : {travel:max, excess:limit - max};
     // Preserve ordinary slides on crowded boards. Use the last fifth of a
@@ -204,7 +237,7 @@ function findSlide(upper: Shape, neighbours: Receiver[], bounds: BoardRect, back
       const allowed = target ? 0 : Math.min(item.initial, item.goal);
       return sum + Math.max(0, coveredArea(upper, item.shape, dx, dy) - allowed);
     }, 0);
-    const alignment = Math.cos(angle - backAngle);
+    const alignment = Math.cos(angle - angles[0]);
     if (best && Math.abs(excess - best.excess) <= 1e-6) {
       if (extended !== best.extended) {
         if (extended) continue;

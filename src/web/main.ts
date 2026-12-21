@@ -38,7 +38,7 @@ import { ItemArtwork } from './item-artwork.ts';
 import { IconNames } from './icon-names.ts';
 import {boardArtwork, coverArtwork, currentArtwork, changedArtwork, lookaheadArtwork, placementArtwork, readingImages, scrollbackArtwork, resultArtwork} from './artwork-plan.ts';
 import { arrivalLayout } from './arrival-layout.ts';
-import { SlipArtwork, slipDrop } from './drop-slip.ts';
+import { SlipArtwork, rejectHotspot, slipDrop } from './drop-slip.ts';
 import { fitOnBoard, placeCreation, placeHotspotCreation, placeNearCentre, placeAtCentre, viewportBoard, safeBoardBounds, sceneSize, scenePoint, type BoardRect } from './board-geometry.ts';
 import { partnerHints } from './partner-hints.ts';
 import {createDropResolver, immediateDropTargets, type DropResolution, type DropTarget} from './drop-target.ts';
@@ -1288,12 +1288,15 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       return element ? [tileRect(element)] : [];
     });
   }
+  function authoredPoint(kind: 'place' | 'create', id: string, hotspot: string, chapter: number) {
+    const h = fixedPresentation(chapter, hotspot);
+    const applies = (point: Placement) => point.item.id === id && matches(state.tokens[id], point.item);
+    const creation = kind === 'create' ? h?.creations?.find(applies) : undefined;
+    return creation ?? h?.placements?.find(applies);
+  }
   function authoredPosition(kind: 'place' | 'create', id: string, hotspot: string | undefined, chapter: number) {
     if (!hotspot) return;
-    const h = fixedPresentation(chapter,hotspot), token = state.tokens[id], el = tile(id);
-    const applies = (point: Placement) => point.item.id === id && matches(token, point.item);
-    const creation = kind === 'create' ? h?.creations?.find(applies) : undefined;
-    const point = creation ?? h?.placements?.find(applies);
+    const point = authoredPoint(kind, id, hotspot, chapter), el = tile(id);
     if (!point || !el) return;
     const geometry = boardGeometry(chapter);
     if (!validCentre(point, geometry.scene.image)) return;
@@ -1629,6 +1632,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   interface Drag extends PointerPress {
     pickup?:Pickup;
+    pickupCentre: {x:number; y:number};
     id:string; grabX:number; grabY:number; sizeChapter:number;
     point:Pick<PointerEvent,'clientX'|'clientY'>; lockedChapter?:number; edgeScroll?:DragEdgeScroll;
     edgePosition?:number; edgeSettlement?:{frame:number; to:number};
@@ -1842,7 +1846,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     save();
     const bounds=el.getBoundingClientRect(),boardScale=elementGeometry(el).scale*previewScale(app);
     // Pickup location, not encounter history or the panel crossed mid-drag, owns the restriction.
-    drag={id,pickup,pointer:e.pointerId,el,startX:e.clientX,startY:e.clientY,grabX:(e.clientX-bounds.left)/bounds.width,grabY:(e.clientY-bounds.top)/bounds.height,sizeChapter:state.tokens[id].chapter,moved:false,point:{clientX:e.clientX,clientY:e.clientY},lockedChapter:state.tokens[id].chapter===state.chapter?state.chapter:undefined};
+    const pickupCentre = {x:bounds.x + bounds.width / 2, y:bounds.y + bounds.height / 2};
+    drag={id,pickup,pickupCentre,pointer:e.pointerId,el,startX:e.clientX,startY:e.clientY,grabX:(e.clientX-bounds.left)/bounds.width,grabY:(e.clientY-bounds.top)/bounds.height,sizeChapter:state.tokens[id].chapter,moved:false,point:{clientX:e.clientX,clientY:e.clientY},lockedChapter:state.tokens[id].chapter===state.chapter?state.chapter:undefined};
     if(drag.lockedChapter===undefined){
       const gesture=drag;
       const viewport = app.querySelector<HTMLElement>('.viewport')!;
@@ -1975,30 +1980,36 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     finishCarryMotion(d,destination.chapter);
     if(action)commit(action,{pickup:d.pickup});
     else if(!ambiguous.length){
-      const bounds = safeBounds(boardGeometry(destination.chapter));
+      const geometry = boardGeometry(destination.chapter), bounds = safeBounds(geometry);
       const size = layoutSize(d.el);
       const release = fitOnBoard(destination.position.x, destination.position.y, size.width, size.height, bounds);
       const hotspot = target?.dataset.hotspot;
+      const accepted = hotspot && (usefulPlacement || retainsPlacement || authoredPoint('place', d.id, hotspot, destination.chapter));
       let slip;
-      if (!usefulPlacement && !retainsPlacement) {
-        const region = hotspot && target ? chapterHotspotRegion(destination.chapter, hotspot, target) : undefined;
+      if (hotspot && target && !accepted) {
+        const station = chapterHotspotRegion(destination.chapter, hotspot, target);
+        const held = destination.rectangle, scale = geometry.scale * previewScale(app);
+        const back = {x:(d.pickupCentre.x - held.x - held.width / 2) / scale,
+          y:(d.pickupCentre.y - held.y - held.height / 2) / scale};
+        slip = rejectHotspot({...destination.position, ...size}, station, bounds, back,
+          chapterItemRects(destination.chapter, d.id), geometry.bounds);
+      } else if (!hotspot) {
         const neighbours = [...destination.scene.querySelectorAll<HTMLElement>('[data-item]')]
           .filter(el => el.dataset.item !== d.id)
           .map(el => ({rect:{...tileRect(el), ...layoutSize(el)}, mask:() => slipArtwork.mask(el)}));
         slip = slipDrop({rect:{...release, ...size}, mask:() => slipArtwork.mask(d.el)}, neighbours,
-          bounds, {x:d.startX - e.clientX, y:d.startY - e.clientY}, region, destination.pointer);
+          bounds, {x:d.startX - e.clientX, y:d.startY - e.clientY}, destination.pointer);
       }
-      commit({type:'move', item:d.id, chapter:destination.chapter, ...(slip ?? release), ...(hotspot ? {hotspot} : {})});
-      // An authored hotspot position can take precedence when the move is committed.
-      const settled = state.tokens[d.id];
-      if (slip && settled?.x === slip.x && settled.y === slip.y) {
+      commit({type:'move', item:d.id, chapter:destination.chapter, ...(slip ?? release), ...(accepted ? {hotspot} : {})});
+      if (slip) {
         // A slide can generate pointerout/over and CSS :hover without mouse movement.
         if (e.pointerType === 'mouse') {
           slipPointer = {x:e.clientX, y:e.clientY};
           app.classList.add('after-slip');
         }
-        if (!reducedMotion.matches) tile(d.id)?.animate([{translate:`${release.x - slip.x}px ${release.y - slip.y}px`}, {translate:'0 0'}],
-          {id:'drop-slip', duration:110, easing:'cubic-bezier(.12,.66,.32,1)'});
+        const from = hotspot ? destination.position : release;
+        if (!reducedMotion.matches) tile(d.id)?.animate([{translate:`${from.x - slip.x}px ${from.y - slip.y}px`}, {translate:'0 0'}],
+          {id:'drop-slip', duration:hotspot ? 180 : 110, easing:hotspot ? 'ease-out' : 'cubic-bezier(.12,.66,.32,1)'});
       }
     }
     restoreGestureTile(d);
