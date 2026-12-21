@@ -118,6 +118,13 @@ These are unaccepted possibilities. Apply the [worthwhile-hook requirement](../d
 | Restoration, shoreline, literature and Chinese thought | Reuse the act of combining in different physical or conceptual contexts. | [Seven-theme checkpoint](<../archive/2026.10.30 initial experiments/docs/shared-campaign-ui-20261027.md>) and archived tangible-campaign sketches. No automatic promotion to active stories. |
 | Why This Boat / alternative causality | Make a different causal structure perceptible through actions and outcomes. | [Legacy design direction](<../archive/2026.10.30 initial experiments/DESIGN_PRINCIPLES.md>). Requires a playable distinction, not philosophical labels alone. |
 
+## Playtester feedback
+
+Implement the [decisions from the two playtests](feedback/feedback.md#decisions-from-the-two-playtests) in the graphical player. The linked UX sections describe the intended behaviour. Two details remain open.
+
+- For a rejected hotspot drop, try sliding clear of the equipment or returning all the way to pickup. Check that the resting position makes the rejection clear even if the player misses the motion.
+- Consider *A good place to start* in Cookbook’s own description. Keep any recommendation out of the shared title animation and avoid promising that the entire story is easy.
+
 ## Feedback on failed drops
 
 Watch first-time players retry spent combinations and rearrange crowded boards. Do they notice the [slide](../docs/ux.md#work-surface-and-dragging), understand why nothing happened and use the gold outline to adjust their next attempt? Check deliberate parking with off-centre grips and over large fixed hotspots, and recovery of small pieces hidden under larger ones. Compare the [scripted results](../notes.md#14-december-2026--slide-trials) with the observed gestures.
