@@ -17,8 +17,6 @@ background: ![Begin with breakfast](assets/rework/backgrounds/breakfast.webp)
 
 *Breakfast from scratch*
 
-Juice, porridge, bread.
-
 **Goals**
 - (three goals are a lot but okay here because flatbread, juice, and porridge form a familiar breakfast that can be prepared in different orders)
 - Cook flatbread. -- Flatbread
@@ -26,10 +24,10 @@ Juice, porridge, bread.
 - Cook porridge. -- Porridge
 
 **Hotspots**
-- Cookstove (center 210.6px, 295.4px)
+- Cookstove (rebuff bad drops) (center 210.6px, 295.4px)
   - icon: ![Cookstove receiving area](assets/rework/stations/receiving-area.png)
 
-- Fruit press (center 569.4px, 295.4px)
+- Fruit press (rebuff bad drops) (center 569.4px, 295.4px)
   - icon: ![Fruit press](assets/rework/stations/receiving-area.png)
 
 **Items**
@@ -67,10 +65,10 @@ background: ![Milk, two ways](assets/rework/backgrounds/dairy.webp)
 - Make unstrained yoghurt. -- Unstrained yoghurt
 
 **Hotspots**
-- Warm shelf (center 210.6px, 297.99999264px)
+- Warm shelf (rebuff bad drops) (center 210.6px, 297.99999264px)
   - icon: ![Warm shelf receiving area](assets/rework/stations/receiving-area.png)
 
-- Butter churn (center 569.4px, 295.4px)
+- Butter churn (rebuff bad drops) (center 569.4px, 295.4px)
   - icon: ![Butter churn](assets/rework/stations/receiving-area.png)
 
 **Items**
@@ -107,9 +105,9 @@ What could be nicer than freshly baked bread with butter?
 - next: Make cucumber finger sandwiches. -- Cucumber finger sandwiches
 
 **Hotspots**
-- Proofing shelf (center 219.9999984px, 307.9999916px)
+- Proofing shelf (rebuff bad drops) (center 219.9999984px, 307.9999916px)
   - icon: ![Proofing shelf receiving area](assets/cooks-pen/hotspots/proofing-shelf.png)
-- `bakehouse-oven-bread` Oven (center 582.000003px, 294.00000656px)
+- `bakehouse-oven-bread` Oven (rebuff bad drops) (center 582.000003px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/bakehouse-oven-bread.png)
   - create: Bread (center 582.000003px, 327.76000656px)
 
@@ -194,7 +192,7 @@ background: ![A little sharpness](assets/cooks-pen/backgrounds/apples-into-sharp
 - next: Dress a green salad. -- Dressed salad
 
 **Hotspots**
-- Air fed vat (center 390px, 293.0000016px)
+- Air fed vat (rebuff bad drops) (center 390px, 293.0000016px)
   - icon: ![Air fed vat receiving area](assets/cooks-pen/hotspots/air-fed-vat.png)
 
 **Items**
@@ -233,9 +231,9 @@ background: ![Toast and warm apples](assets/cooks-pen/backgrounds/warm-apples-co
 - Serve compote yoghurt. -- Compote yoghurt
 
 **Hotspots**
-- Grill (center 210.0000006px, 352.99999536px)
+- Grill (rebuff bad drops) (center 210.0000006px, 352.99999536px)
   - icon: ![Grill receiving area](assets/cooks-pen/hotspots/grill.png)
-- `orchard-stove-orchard-lunch` Hob (center 569.9999994px, 293.0000016px)
+- `orchard-stove-orchard-lunch` Hob (rebuff bad drops) (center 569.9999994px, 293.0000016px)
   - icon: ![Stove receiving area](assets/cooks-pen/hotspots/orchard-stove-orchard-lunch.png)
   - create: Apple compote (center 569.9999994px, 242.3600016px)
 
@@ -278,7 +276,7 @@ background: ![A pot of broth](assets/cooks-pen/backgrounds/onions-and-a-bowl-of-
 - Serve onion soup with herb toast. -- Onion soup with herb toast
 
 **Hotspots**
-- `soup-stove-soup` Hob (center 390px, 293.0000016px)
+- `soup-stove-soup` Hob (rebuff bad drops) (center 390px, 293.0000016px)
   - icon: ![Stove receiving area](assets/cooks-pen/hotspots/soup-stove-soup.png)
   - create: Vegetable broth (center 390px, 242.3600016px)
   - create: Softened onions (center 390px, 242.3600016px)
@@ -332,7 +330,7 @@ background: ![Roots, beans and crisp edges](assets/cooks-pen/backgrounds/roasted
 - Bake croutons. -- Croutons
 
 **Hotspots**
-- `roasting-oven-roast` Oven (center 390px, 294.00000656px)
+- `roasting-oven-roast` Oven (rebuff bad drops) (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/roasting-oven-roast.png)
   - create: Bean stew (center 390px, 327.76000656px)
   - create: Roasted roots (center 390px, 327.76000656px)
@@ -426,7 +424,7 @@ background: ![Fruit, sugar and time](assets/cooks-pen/backgrounds/citrus-peel-an
 - Cook marmalade. -- Marmalade
 
 **Hotspots**
-- `saucepan-preserves` Saucepan (center 390px, 322.99999848px)
+- `saucepan-preserves` Saucepan (rebuff bad drops) (center 390px, 322.99999848px)
   - icon: ![Saucepan receiving area](assets/cooks-pen/hotspots/saucepan-preserves.png)
 
 **Items**
@@ -471,7 +469,7 @@ background: ![Cake lightened with air](assets/cooks-pen/backgrounds/air-in-the-s
 - Bake a chocolate sponge. -- Chocolate sponge
 
 **Hotspots**
-- `choux-oven-sponge` Oven (center 390px, 294.00000656px)
+- `choux-oven-sponge` Oven (rebuff bad drops) (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/choux-oven-sponge.png)
   - create: Sponge sheet (center 390px, 327.76000656px)
   - create: Chocolate sponge (center 390px, 327.76000656px)
@@ -523,11 +521,11 @@ background: ![Scones for tea](assets/cooks-pen/backgrounds/scones-jam-and-cream.
 - Bake brown-butter biscuits. -- Brown-butter biscuits
 
 **Hotspots**
-- `tea-oven-tea` Oven (center 210.0000006px, 294.00000656px)
+- `tea-oven-tea` Oven (rebuff bad drops) (center 210.0000006px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/tea-oven-tea.png)
   - create: Scones (center 210.0000006px, 327.76000656px)
   - create: Brown-butter biscuits (center 210.0000006px, 327.76000656px)
-- `chocolate-pan-tea` Saucepan (center 569.9999994px, 328.0000064px)
+- `chocolate-pan-tea` Saucepan (rebuff bad drops) (center 569.9999994px, 328.0000064px)
   - icon: ![Saucepan receiving area](assets/cooks-pen/hotspots/chocolate-pan-tea.png)
 
 **Items**
@@ -580,7 +578,7 @@ background: ![Afternoon tea](assets/rework/backgrounds/afternoon-parlour.webp)
 - Brew a cup of tea. -- Cup of tea
 
 **Hotspots**
-- `afternoon-tea-kettle` Kettle (center 390px, 363.359999988px)
+- `afternoon-tea-kettle` Kettle (rebuff bad drops) (center 390px, 363.359999988px)
   - icon: ![Kettle](assets/rework/stations/kettle.png)
 
 **Items**
@@ -625,7 +623,7 @@ background: ![One sheet, two pastas](assets/cooks-pen/backgrounds/ribbons-and-ra
 - Prepare breadcrumbs. -- Breadcrumbs
 
 **Hotspots**
-- `mushroom-pan` Frying pan (center 390px, 295.4px)
+- `mushroom-pan` Frying pan (rebuff bad drops) (center 390px, 295.4px)
   - icon: ![Frying pan](assets/rework/stations/mushroom-pan.png)
 
 **Items**
@@ -677,9 +675,9 @@ Toss the noodles while they’re hot so the butter melts and coats every strand.
 - Serve ravioli with herb brown butter. -- Ravioli with brown butter
 
 **Hotspots**
-- Cooking pot (center 210.0000006px, 293.0000016px)
+- Cooking pot (rebuff bad drops) (center 210.0000006px, 293.0000016px)
   - icon: ![Cooking pot receiving area](assets/cooks-pen/hotspots/cooking-pot.png)
-- Frying pan (center 569.9999994px, 351.00000232px)
+- Frying pan (rebuff bad drops) (center 569.9999994px, 351.00000232px)
   - icon: ![Frying pan receiving area](assets/cooks-pen/hotspots/frying-pan.png)
 
 **Items**
@@ -731,7 +729,7 @@ background: ![Two ways with butter](assets/cooks-pen/backgrounds/butter-between-
 - Fold laminated dough. -- Laminated dough
 
 **Hotspots**
-- Pastry bench (center 390px, 324.00000344px)
+- Pastry bench (rebuff bad drops) (center 390px, 324.00000344px)
   - icon: ![Pastry bench receiving area](assets/cooks-pen/hotspots/pastry-bench.png)
 
 **Items**
@@ -766,7 +764,7 @@ background: ![What pastry can hold](assets/cooks-pen/backgrounds/pastry-shells-a
 - next: Bake cheese straws. -- Cheese straws
 
 **Hotspots**
-- `pastry-oven-pastry` Oven (center 390px, 294.00000656px)
+- `pastry-oven-pastry` Oven (rebuff bad drops) (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/pastry-oven-pastry.png)
   - create: Fruit tart (center 390px, 327.76000656px)
   - create: Puff pastry (center 390px, 327.76000656px)
@@ -813,7 +811,7 @@ background: ![The sauce page](assets/cooks-pen/backgrounds/the-ribbon-of-white-s
 - Prepare cheese sauce. -- Cheese sauce
 
 **Hotspots**
-- `saucepan-sauce` Saucepan (center 390px, 322.99999848px)
+- `saucepan-sauce` Saucepan (rebuff bad drops) (center 390px, 322.99999848px)
   - icon: ![Saucepan receiving area](assets/cooks-pen/hotspots/saucepan-sauce.png)
 
 **Items**
@@ -846,9 +844,9 @@ background: ![A vegetable supper](assets/cooks-pen/backgrounds/cauliflower-to-gr
 - Bake cheese noodles. -- Baked cheese noodles
 
 **Hotspots**
-- Steamer (center 210.0000006px, 293.0000016px)
+- Steamer (rebuff bad drops) (center 210.0000006px, 293.0000016px)
   - icon: ![Steamer receiving area](assets/cooks-pen/hotspots/steamer.png)
-- `supper-oven-gratin` Oven (center 569.9999994px, 294.00000656px)
+- `supper-oven-gratin` Oven (rebuff bad drops) (center 569.9999994px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/supper-oven-gratin.png)
   - create: Cauliflower gratin (center 569.9999994px, 327.76000656px)
   - create: Baked cheese noodles (center 569.9999994px, 327.76000656px)
@@ -894,10 +892,10 @@ background: ![What keeping really means](assets/cooks-pen/backgrounds/fruit-kept
 - Can spare bean stew. -- Processed bean-stew tin
 
 **Hotspots**
-- Boiling-water bath (center 210.0000006px, 305.99999856px)
+- Boiling-water bath (rebuff bad drops) (center 210.0000006px, 305.99999856px)
   - icon: ![Boiling-water bath receiving area](assets/cooks-pen/hotspots/controlled-fruit-line.png)
   - create: Sterilized jar (center 210px, 510px)
-- Canning machine (center 569.9999994px, 311.99999456px)
+- Canning machine (rebuff bad drops) (center 569.9999994px, 311.99999456px)
   - icon: ![Canning machine receiving area](assets/cooks-pen/hotspots/controlled-stew-line.png)
 
 **Items**
@@ -947,7 +945,7 @@ background: ![Tarts from earlier pages](assets/cooks-pen/backgrounds/jam-tart-an
 - Bake a fruit crumble with a breadcrumb topping. -- Fruit crumble
 
 **Hotspots**
-- `supper-oven-fruit-baking` Oven (center 390px, 294.00000656px)
+- `supper-oven-fruit-baking` Oven (rebuff bad drops) (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/supper-oven-fruit-baking.png)
   - create: Jam tart (center 390px, 327.76000656px)
   - create: Fruit crumble (center 390px, 327.76000656px)
@@ -1030,7 +1028,7 @@ background: ![Sugar taken further](assets/cooks-pen/backgrounds/amber-sugar-and-
 - Prepare caramel sauce. -- Caramel sauce
 
 **Hotspots**
-- `sugar-pan-caramel` Saucepan (center 390px, 322.99999848px)
+- `sugar-pan-caramel` Saucepan (rebuff bad drops) (center 390px, 322.99999848px)
   - icon: ![Saucepan receiving area](assets/cooks-pen/hotspots/sugar-pan-caramel.png)
 
 **Items**
@@ -1066,7 +1064,7 @@ A pouring sauce and a pastry filling.
 - Cook pastry cream. -- Pastry cream
 
 **Hotspots**
-- `sugar-pan-custard` Saucepan (center 390px, 322.99999848px)
+- `sugar-pan-custard` Saucepan (rebuff bad drops) (center 390px, 322.99999848px)
   - icon: ![Saucepan receiving area](assets/cooks-pen/hotspots/sugar-pan-custard.png)
 
 **Items**
@@ -1118,7 +1116,7 @@ background: ![Bread soaked, pastry filled](assets/cooks-pen/backgrounds/bread-pu
   - or: Caramel bread pudding with slices
 
 **Hotspots**
-- `custard-oven-custard-baking` Oven (center 390px, 294.00000656px)
+- `custard-oven-custard-baking` Oven (rebuff bad drops) (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/custard-oven-custard-baking.png)
   - create: Baked tart case (center 390px, 327.76000656px)
   - create: Bread pudding (center 390px, 327.76000656px)
@@ -1185,9 +1183,9 @@ background: ![Steam does the lifting](assets/cooks-pen/backgrounds/the-hollow-ch
 - Bake cheese puffs. -- Cheese puffs
 
 **Hotspots**
-- `choux-pan-choux` Saucepan (center 210.0000006px, 328.0000064px)
+- `choux-pan-choux` Saucepan (rebuff bad drops) (center 210.0000006px, 328.0000064px)
   - icon: ![Saucepan receiving area](assets/cooks-pen/hotspots/choux-pan-choux.png)
-- `choux-oven-choux` Oven (center 569.9999994px, 294.00000656px)
+- `choux-oven-choux` Oven (rebuff bad drops) (center 569.9999994px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/choux-oven-choux.png)
   - create: Hollow choux buns (center 569.9999994px, 327.76000656px)
   - create: Cheese puffs (center 569.9999994px, 327.76000656px)
@@ -1382,7 +1380,7 @@ background: ![Bread without waiting](assets/cooks-pen/backgrounds/soda-bread-and
 - Bake soda bread. -- Soda bread
 
 **Hotspots**
-- `tea-oven-crew-baking` Oven (center 390px, 294.00000656px)
+- `tea-oven-crew-baking` Oven (rebuff bad drops) (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/tea-oven-crew-baking.png)
   - create: Fruit muffins (center 390px, 327.76000656px)
   - create: Soda bread (center 390px, 327.76000656px)
@@ -1444,7 +1442,7 @@ background: ![Cold changes things](assets/cooks-pen/backgrounds/three-kinds-of-f
 - Churn milk ice cream. -- Milk ice cream
 
 **Hotspots**
-- Freezing churn (center 390px, 295.4px)
+- Freezing churn (rebuff bad drops) (center 390px, 295.4px)
   - icon: ![Freezing churn](assets/rework/stations/freezing-churn.png)
 
 **Items**
@@ -1487,7 +1485,7 @@ background: ![The egg-white pages](assets/cooks-pen/backgrounds/egg-whites-almon
 - Sandwich chocolate macarons. -- Chocolate macarons
 
 **Hotspots**
-- `meringue-oven-meringue` Oven (center 390px, 294.00000656px)
+- `meringue-oven-meringue` Oven (rebuff bad drops) (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/meringue-oven-meringue.png)
   - create: Meringue nests (center 390px, 327.76000656px)
   - create: Macaron shells (center 390px, 327.76000656px)
@@ -1550,7 +1548,7 @@ background: ![Ice cream dressed for dinner](assets/cooks-pen/backgrounds/baked-a
 - Finish Baked Alaska. -- Baked Alaska
 
 **Hotspots**
-- `meringue-oven-dessert-service` Oven (center 390px, 294.00000656px)
+- `meringue-oven-dessert-service` Oven (rebuff bad drops) (center 390px, 294.00000656px)
   - icon: ![Oven receiving area](assets/cooks-pen/hotspots/meringue-oven-dessert-service.png)
   - create: Baked Alaska (center 390px, 327.76000656px)
 
@@ -1602,10 +1600,10 @@ A thin coat of mushroom filling lies between the seared fillet and the puff past
 - next: Bake Beef Wellington. -- Beef Wellington
 
 **Hotspots**
-- `wellington-hob` Hob (center 210.6px, 295.4px)
+- `wellington-hob` Hob (rebuff bad drops) (center 210.6px, 295.4px)
   - icon: ![Hob](assets/rework/stations/receiving-area.png)
   - create: Seared beef fillet (center 210.6px, 244.76px)
-- `wellington-oven` Oven (center 569.4px, 295.4px)
+- `wellington-oven` Oven (rebuff bad drops) (center 569.4px, 295.4px)
   - icon: ![Oven](assets/rework/stations/receiving-area.png)
   - create: Beef Wellington (center 569.4px, 329.16px)
 
@@ -1644,7 +1642,7 @@ background: ![Celebration cakes](assets/cooks-pen/backgrounds/a-supper-built-fro
 - Make a vanilla sandwich cake. -- Vanilla sandwich cake
 
 **Hotspots**
-- `celebration-oven` Oven (center 390px, 294px)
+- `celebration-oven` Oven (rebuff bad drops) (center 390px, 294px)
   - icon: ![Oven with a round cake tin](assets/rework/stations/round-tin-oven.png)
   - create: Round sponge (center 390px, 327.76px)
 

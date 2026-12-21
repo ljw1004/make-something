@@ -1,3 +1,4 @@
+import {hotspotDefinition} from '../../src/engine/fixed-items.ts';
 import {placementHints} from '../../src/engine/placement-hints.ts';
 import {legalActions, type State} from '../../src/engine/game.ts';
 import type {Story} from '../../src/story/types.ts';
@@ -74,8 +75,8 @@ export function sweep(results: Results, story: Story, state: State, board: Board
         results.attemptedOverlap(Math.max(0,-spacing(a.art,intended.art,p.x-q.x,p.y-q.y)));
       }
       const back = {x:pick.x-end.x,y:pick.y-end.y};
-      const slip = drop.target
-        ? rejectHotspot(held,drop.target,bounds,back,others.map(t=>t.rect))
+      const slip = drop.target?.hotspot && hotspotDefinition(story, drop.target.chapter, drop.target.hotspot).rebuffBadDrops
+        ? rejectHotspot(held,drop.target.region,bounds,back,others.map(t=>t.rect))
         : slipDrop({rect,mask:a.mask},others,bounds,back,end);
       results.add(group, slip ? distance(rect,slip) : 0, !!drop.target);
     }

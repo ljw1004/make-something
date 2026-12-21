@@ -149,3 +149,14 @@ test('title-only chapter symbols remain stable when chapters move and unknown re
   assert.deepEqual(original.definition(manuscript.indexOf('`missing`')), []);
   assert.equal(original.references(manuscript.indexOf('`missing`'), {includeDeclaration: false}).length, 1);
 });
+
+test('hotspot hover uses the local drop rule and excludes annotations from the name', () => {
+  const source = '# Workshop\n## One\n**Hotspots**\n- Bench (rebuff bad drops)\n## Two\nbackground: ![two](other.png)\n**Hotspots**\n- Bench';
+  const doc = new StoryLanguageDocument(source);
+  for (const position of [source.indexOf('Bench'), source.lastIndexOf('Bench')]) {
+    const hover = doc.hover(position);
+    assert(hover?.kind === 'symbol');
+    assert.equal(hover.properties.includes('Rebuffs bad drops'), position === source.indexOf('Bench'));
+    assert.equal(source.slice(hover.range.from, hover.range.to), 'Bench');
+  }
+});

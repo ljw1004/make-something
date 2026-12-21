@@ -1,4 +1,5 @@
 import {test, expect, type Page, type Locator} from '@playwright/test';
+import {jumpToChapter} from './debug-helpers.ts';
 
 async function openFixture(page:Page,icons=true,station=false,circular=false) {
   const text=`# Drop workshop
@@ -7,7 +8,7 @@ background: ![room](room.svg)
 Arrange and combine.
 **Goals**
 - Make X -- X
-${station?'**Hotspots**\n- Oven (center 546px, 1012.8px)\n  - icon: ![Oven](station.svg)'+(circular?' (circular)':''):''}
+${station?'**Hotspots**\n- Oven (rebuff bad drops) (center 546px, 1012.8px)\n  - icon: ![Oven](station.svg)'+(circular?' (circular)':''):''}
 **Items**
 ${['A','B','C','Blocker'].map((name,i)=>`- ${name}${icons?`\n  - icon: ![${name}](tile.svg) (center ${(15+i*22)*7.8}px, 337.6px)`:''}`).join('\n')}
 - X
@@ -216,7 +217,8 @@ for (const station of [false, true]) test(`a slide exposing a ${station ? 'hotsp
   }
   await page.mouse.down();
   await expect(target).toHaveClass(/pressed/);
-  await expect(item(page,'A')).toHaveClass(/possible/);
+  if (station) await expect(item(page,'A')).not.toHaveClass(/possible/);
+  else await expect(item(page,'A')).toHaveClass(/possible/);
   await page.mouse.up();
 });
 
@@ -335,4 +337,29 @@ test('drag tracing identifies cancellation and preserves the last trace across a
   expect(trace.entries.at(-1).type).toBe('event:pagehide');
   await page.evaluate(()=>window.dragTrace!.start());
   expect(await page.evaluate(()=>JSON.parse(window.dragTrace!.stop()).entries.map((entry:{type:string})=>entry.type))).toEqual(['trace:start','trace:stop']);
+});
+
+test('both Mars ports keep clear until filled, then allow ordinary parking', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/index.html?story=stories/mars/mars.md');
+  await jumpToChapter(page, 'Fuel for the return', true);
+  await page.getByRole('button', {name:'Begin', exact:true}).click();
+  const cylinder = (gas:string) => page.locator(`[data-item="id:${gas}-cylinder"]`);
+  const port = (gas:string) => page.locator(`[data-hotspot="id:lander-${gas}-port"]`);
+  for (const [gas, other] of [['methane','oxygen'], ['oxygen','methane']]) {
+    await port(gas).click();
+    await expect(page.locator('.possible')).toHaveCount(0);
+    await cylinder(other).dragTo(port(gas));
+    const a = (await cylinder(other).boundingBox())!, b = (await port(gas).boundingBox())!;
+    expect(a.x+a.width <= b.x || a.x >= b.x+b.width || a.y+a.height <= b.y || a.y >= b.y+b.height).toBe(true);
+  }
+  await cylinder('methane').dragTo(port('methane'));
+  const filled = page.locator('[data-hotspot="id:methane-transferred"]');
+  await expect(filled).toBeVisible();
+  const next = page.getByRole('button', {name:'Continue', exact:true});
+  if (await next.isVisible()) await next.click();
+  await cylinder('oxygen').dragTo(filled);
+  const a = (await cylinder('oxygen').boundingBox())!, b = (await filled.boundingBox())!;
+  expect(a.x+a.width/2).toBeCloseTo(b.x+b.width/2, 0);
+  expect(a.y+a.height/2).toBeCloseTo(b.y+b.height/2, 0);
 });

@@ -1,3 +1,4 @@
+import {hotspotDefinition} from '../engine/fixed-items.ts';
 import {parseStory} from './parser.ts';
 import {chapterSymbolID} from './chapters.ts';
 import type {SourceReference} from './source-reference.ts';
@@ -114,7 +115,9 @@ export class StoryLanguageDocument implements StoryLanguageService {
       };
     }
     const item = story.items[symbol.id];
-    const hotspot = symbol.kind === 'hotspot' ? story.hotspots[symbol.id] : undefined;
+    const hotspot = symbol.kind === 'hotspot'
+      ? hotspotDefinition(story, story.chapters.findLastIndex(c => c.source.line <= reference.source.line), symbol.id)
+      : undefined;
     const name = (id: string) => story.items[id]?.name ?? story.hotspots[id]?.name ?? id.replace(/^(?:id|name):/, '');
     const label = (ref: Ref) => `${name(ref.id)}${ref.slots.length ? `[${ref.slots.map(name).join(', ')}]` : ''}`;
     const input = (ingredient: Ingredient) => `${label(ingredient.ref)} [${ingredient.fate}${ingredient.explicit ? '' : ', default'}]`;
@@ -133,6 +136,7 @@ export class StoryLanguageDocument implements StoryLanguageService {
       if (item.icon) properties.push(`Icon: ${item.icon.url}`);
     }
     if (hotspot) {
+      if (hotspot.rebuffBadDrops) properties.push('Rebuffs bad drops');
       if (hotspot.x !== undefined && hotspot.y !== undefined) properties.push(`Center: ${hotspot.x}px, ${hotspot.y}px (background pixels)`);
       for (const placement of hotspot.placements ?? []) properties.push(`Places ${label(placement.item)} with center ${placement.x}px, ${placement.y}px (background pixels)`);
       for (const point of hotspot.creations ?? []) properties.push(`Creates ${label(point.item)} with center ${point.x}px, ${point.y}px (background pixels)`);

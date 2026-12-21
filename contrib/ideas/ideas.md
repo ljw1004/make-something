@@ -810,7 +810,7 @@ The same room now holds the image box and a lens blank. Compare a projection on 
 - How does placement change the view? -- "A magnified close-up view"
 
 **Hotspots**
-- "Dark room"
+- "Dark room" (rebuff bad drops)
 
 **Items**
 - "Dark room"

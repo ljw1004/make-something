@@ -91,19 +91,19 @@ I need to power the hab’s air scrubber before the air runs out.
 
 **Hotspots**
 - (three hotspots are a lot but okay here because the array connection, air scrubber and antenna mounting have three distinct physical jobs)
-- `solar-array-base` (center 296.499996px, 366.5000792px)
+- `solar-array-base` (rebuff bad drops) (center 296.499996px, 366.5000792px)
   - icon: ![solar-array-base](assets/survival/items/air-solar-array-base.png)
   - hitbox: (center 157.500018px, 452.9999512px) (size 298.999974px, 80.0000592px)
-- `deployed-solar-array` (center 296.499996px, 366.5000792px)
+- `deployed-solar-array` (rebuff bad drops) (center 296.499996px, 366.5000792px)
   - icon: ![deployed-solar-array](assets/survival/items/air-deployed-solar-array.png)
   - hitbox: (center 157.500018px, 398.9999872px) (size 298.999974px, 193.9999832px)
-- `station-power` (center 296.499996px, 366.5000792px)
+- `station-power` (rebuff bad drops) (center 296.499996px, 366.5000792px)
   - icon: ![station-power](assets/survival/items/air-station-power.png)
   - hitbox: (center 157.500018px, 398.9999872px) (size 298.999974px, 193.9999832px)
-- `habitat-scrubber` (center 661.999962px, 393.4999768px)
+- `habitat-scrubber` (rebuff bad drops) (center 661.999962px, 393.4999768px)
   - icon: ![habitat-scrubber](assets/live-feedback/air-targets/scrubber-base.png)
   - hitbox: (center 686.000016px, 391.5000344px) (size 175.99998px, 182.9999624px)
-- `antenna-mount` (center 575.49999px, 99.500004px)
+- `antenna-mount` (rebuff bad drops) (center 575.49999px, 99.500004px)
   - icon: ![antenna-mount](assets/survival/items/air-antenna-mount.png)
 
 **Items**
@@ -170,9 +170,9 @@ After air, water. Pale ice shows beneath a dusty bank a short walk from the hab.
 - (three hotspots are a lot but okay here because the ice bank, heater and temporary pot sitting on that heater have separate actions)
 - `visible-ice` (center 372.499998px, 507.000084px)
   - icon: ![Visible ice](assets/survival/items/water-visible-ice.png)
-- `heater` (center 600.6px, 658.32px)
+- `heater` (rebuff bad drops) (center 600.6px, 658.32px)
   - icon: ![Battery heater](assets/live-feedback/battery-heater-base.png)
-- `pot-on-heater` (center 620.88px, 589.112px)
+- `pot-on-heater` (rebuff bad drops) (center 620.88px, 589.112px)
   - icon: ![Empty pot on heater](assets/live-feedback/pot-empty.png)
 
 **Items**
@@ -404,11 +404,11 @@ I can sleep beneath the rock. The laboratory can stay in the repaired starter ha
 **Hotspots**
 - `berth-alcove` (center 405.500004px, 649.5000312px)
   - icon: ![berth alcove](assets/survival/items/a-bed-under-the-hill-berth-alcove.png)
-- `ceramic-berth` (center 405.500004px, 649.5000312px)
+- `ceramic-berth` (rebuff bad drops) (center 405.500004px, 649.5000312px)
   - icon: ![ceramic berth](assets/survival/items/a-bed-under-the-hill-ceramic-berth.png)
-- `insulated-ceramic-berth` (center 405.500004px, 649.5000312px)
+- `insulated-ceramic-berth` (rebuff bad drops) (center 405.500004px, 649.5000312px)
   - icon: ![insulated ceramic berth](assets/survival/items/a-bed-under-the-hill-insulated-ceramic-berth.png)
-- `cave-berth` (center 405.500004px, 649.5000312px)
+- `cave-berth` (rebuff bad drops) (center 405.500004px, 649.5000312px)
   - icon: ![cave berth](assets/survival/items/a-bed-under-the-hill-cave-berth.png)
 
 **Items**
@@ -470,33 +470,33 @@ Potatoes on the left, soybeans against the far wall, lettuce on the right. Three
 - (three hotspots are a lot but okay here because the three crop beds occupy separate established locations and replace their own construction states)
 - `potato-plot` (center 134.999982px, 538.5000208px)
   - icon: ![Potato bed](assets/live-feedback/garden/potato-floor.png)
-- `potato-bed-walls` (center 134.999982px, 538.5000208px)
+- `potato-bed-walls` (rebuff bad drops) (center 134.999982px, 538.5000208px)
   - icon: ![Potato bed](assets/live-feedback/garden/potato-ceramic.png)
-- `lined-potato-bed` (center 134.999982px, 538.5000208px)
+- `lined-potato-bed` (rebuff bad drops) (center 134.999982px, 538.5000208px)
   - icon: ![Potato bed](assets/live-feedback/garden/potato-fabric.png)
-- `filled-potato-bed` (center 134.999982px, 538.5000208px)
+- `filled-potato-bed` (rebuff bad drops) (center 134.999982px, 538.5000208px)
   - icon: ![Potato bed](assets/live-feedback/garden/potato-medium.png)
-- `watered-potato-bed` (center 134.999982px, 538.5000208px)
+- `watered-potato-bed` (rebuff bad drops) (center 134.999982px, 538.5000208px)
   - icon: ![Potato bed](assets/live-feedback/garden/potato-dripped.png)
 - `soybean-plot` (center 409.00002px, 467.0000544px)
   - icon: ![Soybean bed](assets/live-feedback/garden/soybean-floor.png)
-- `soybean-bed-walls` (center 409.00002px, 467.0000544px)
+- `soybean-bed-walls` (rebuff bad drops) (center 409.00002px, 467.0000544px)
   - icon: ![Soybean bed](assets/live-feedback/garden/soybean-ceramic.png)
-- `lined-soybean-bed` (center 409.00002px, 467.0000544px)
+- `lined-soybean-bed` (rebuff bad drops) (center 409.00002px, 467.0000544px)
   - icon: ![Soybean bed](assets/live-feedback/garden/soybean-fabric.png)
-- `filled-soybean-bed` (center 409.00002px, 467.0000544px)
+- `filled-soybean-bed` (rebuff bad drops) (center 409.00002px, 467.0000544px)
   - icon: ![Soybean bed](assets/live-feedback/garden/soybean-medium.png)
-- `watered-soybean-bed` (center 409.00002px, 467.0000544px)
+- `watered-soybean-bed` (rebuff bad drops) (center 409.00002px, 467.0000544px)
   - icon: ![Soybean bed](assets/live-feedback/garden/soybean-dripped.png)
 - `lettuce-plot` (center 664.999998px, 538.5000208px)
   - icon: ![Lettuce bed](assets/live-feedback/garden/lettuce-floor.png)
-- `lettuce-bed-walls` (center 664.999998px, 538.5000208px)
+- `lettuce-bed-walls` (rebuff bad drops) (center 664.999998px, 538.5000208px)
   - icon: ![Lettuce bed](assets/live-feedback/garden/lettuce-ceramic.png)
-- `lined-lettuce-bed` (center 664.999998px, 538.5000208px)
+- `lined-lettuce-bed` (rebuff bad drops) (center 664.999998px, 538.5000208px)
   - icon: ![Lettuce bed](assets/live-feedback/garden/lettuce-fabric.png)
-- `filled-lettuce-bed` (center 664.999998px, 538.5000208px)
+- `filled-lettuce-bed` (rebuff bad drops) (center 664.999998px, 538.5000208px)
   - icon: ![Lettuce bed](assets/live-feedback/garden/lettuce-medium.png)
-- `watered-lettuce-bed` (center 664.999998px, 538.5000208px)
+- `watered-lettuce-bed` (rebuff bad drops) (center 664.999998px, 538.5000208px)
   - icon: ![Lettuce bed](assets/live-feedback/garden/lettuce-dripped.png)
 
 **Items**
@@ -633,15 +633,15 @@ The stems have grown. More medium will keep new potatoes out of the light; the f
 
 **Hotspots**
 - (three hotspots are a lot but okay here because the two tended crops and the first lettuce occupy the three established beds)
-- `growing-potato-bed` (center 140.000016px, 572.5000544px)
+- `growing-potato-bed` (rebuff bad drops) (center 140.000016px, 572.5000544px)
   - icon: ![Low-sided potato bed](assets/survival/items/under-the-leaves-growing-potato-bed.png)
-- `hilled-potato-bed` (center 140.000016px, 572.5000544px)
+- `hilled-potato-bed` (rebuff bad drops) (center 140.000016px, 572.5000544px)
   - icon: ![Hilled potato bed](assets/survival/items/under-the-leaves-hilled-potato-bed.png)
-- `growing-soybean-row` (center 406.499964px, 487.4999704px)
+- `growing-soybean-row` (rebuff bad drops) (center 406.499964px, 487.4999704px)
   - icon: ![Unsupported soybean row](assets/survival/items/under-the-leaves-growing-soybean-row.png)
-- `supported-soybean-row` (center 406.499964px, 487.4999704px)
+- `supported-soybean-row` (rebuff bad drops) (center 406.499964px, 487.4999704px)
   - icon: ![Supported soybean row](assets/survival/items/under-the-leaves-supported-soybean-row.png)
-- `lettuce-tray` (center 668.000034px, 595.5000672px)
+- `lettuce-tray` (rebuff bad drops) (center 668.000034px, 595.5000672px)
   - icon: ![Lettuce tray ready to pick](assets/survival/items/under-the-leaves-lettuce-tray.png)
 
 
@@ -706,9 +706,9 @@ After the first harvest, I bring in another pot of meltwater. Brown sludge has c
 - next: Examine it under the microscope -- `examined-sludge-slide`
 
 **Hotspots**
-- `water-filter` (center 224.64px, 303.84px)
+- `water-filter` (rebuff bad drops) (center 224.64px, 303.84px)
   - icon: ![Clogged filter on the galley pot](assets/live-feedback/pot-filter-clogged.png)
-- `laboratory-microscope` (center 560.04px, 271.768px)
+- `laboratory-microscope` (rebuff bad drops) (center 560.04px, 271.768px)
   - icon: ![Laboratory microscope](assets/live-feedback/lab-microscope-hit.png)
   - create: `examined-sludge-slide` (center 560.04px, 324.096px)
 
@@ -758,7 +758,7 @@ background: ![The ground we know](assets/live-feedback/local-core-laboratory.web
 - next: Protect it before the farther expedition -- `stored-source-core`
 
 **Hotspots**
-- `visible-ice` (center 179.4px, 376.424px)
+- `visible-ice` (rebuff bad drops) (center 179.4px, 376.424px)
   - icon: ![Visible ice](assets/live-feedback/local-ice-hit.png)
 
 **Items**
@@ -800,7 +800,7 @@ Broken ledges and loose rubble block the rover’s climb. I can scramble to soun
 - next: Bring back ice from within the band -- `remote-ice-core`
 
 **Hotspots**
-- `bedrock-anchor` (center 441.000000012px, 282.9999999392px)
+- `bedrock-anchor` (rebuff bad drops) (center 441.000000012px, 282.9999999392px)
   - icon: ![Bedrock anchor](assets/live-feedback/gully-revision/central-bedrock-hit.png)
   - hitbox: (center 441.000000012px, 282.9999999392px) (size 240.000000006px, 180.0000000168px)
 - `anchored-winch` (center 470.000000028px, 439.9999999848px)
@@ -859,7 +859,7 @@ The remote core is back in laboratory cooling. A small shaving on a glass slide 
 - next: Look through the ice -- `examined-ice-core`
 
 **Hotspots**
-- `laboratory-microscope` (center 560.04px, 271.768px)
+- `laboratory-microscope` (rebuff bad drops) (center 560.04px, 271.768px)
   - icon: ![Laboratory microscope](assets/live-feedback/lab-microscope-hit.png)
   - create: `examined-ice-core` (center 560.04px, 324.096px)
 
@@ -989,15 +989,15 @@ The iron gives me something to build with. A divided cell will supply hydrogen f
   - and: `oxygen-cylinder`
 
 **Hotspots**
-- `water-electrolysis-cell` (center 296.000016px, 550.9999984px)
+- `water-electrolysis-cell` (rebuff bad drops) (center 296.000016px, 550.9999984px)
   - icon: ![Empty water cell](assets/live-feedback/fuel/cell-empty.png)
   - create: `empty-gas-tank` (center 427.44px, 506.4px)
-- `hydrogen-cell` (center 296.000016px, 550.9999984px)
+- `hydrogen-cell` (rebuff bad drops) (center 296.000016px, 550.9999984px)
   - icon: ![Hydrogen side](assets/live-feedback/fuel/cell-hydrogen.png)
   - hitbox: (center 296.000016px, 550.9999984px) (size 300.000012px, 240.0000088px)
   - create: `empty-gas-tank` (center 163.999992px, 645.9999632px)
   - create: `hydrogen-cylinder` (center 156px, 506.4px)
-- `oxygen-outlet` (center 364.999986px, 549.000056px)
+- `oxygen-outlet` (rebuff bad drops) (center 364.999986px, 549.000056px)
   - icon: ![Oxygen side](assets/live-feedback/fuel/cell-oxygen-outlet.png)
   - hitbox: (center 370.99998px, 550.9999984px) (size 150.000006px, 240.0000088px)
   - create: `oxygen-cylinder` (center 430.000038px, 506.4px)
@@ -1071,7 +1071,7 @@ One of the iron tanks makes the reaction chamber.
 **Hotspots**
 - `fuel-assembly` (center 390px, 574.9999824px)
   - icon: ![Methane-making installation](assets/live-feedback/fuel/reactor-base.png)
-- `habitat-scrubber` (center 661.999962px, 393.4999768px)
+- `habitat-scrubber` (rebuff bad drops) (center 661.999962px, 393.4999768px)
   - icon: ![Air scrubber](assets/live-feedback/air-targets/fuel-scrubber-base.png)
   - hitbox: (center 686.000016px, 391.5000344px) (size 175.99998px, 182.9999624px)
 
@@ -1121,13 +1121,13 @@ Back in the starter hab, the sky has turned amber.
 - next: Secure the water reserve -- `water-service-secured`
 
 **Hotspots**
-- `reserve-power-selector` (center 249.500004px, 334.0000024px)
+- `reserve-power-selector` (rebuff bad drops) (center 249.500004px, 334.0000024px)
   - icon: ![Reserve power selector](assets/survival/items/amber-noon-reserve-power-selector.png)
-- `reserve-power-selected` (center 249.500004px, 334.0000024px)
+- `reserve-power-selected` (rebuff bad drops) (center 249.500004px, 334.0000024px)
   - icon: ![Reserve power selected](assets/survival/items/amber-noon-reserve-power-selected.png)
-- `water-service-control` (center 396.499974px, 334.0000024px)
+- `water-service-control` (rebuff bad drops) (center 396.499974px, 334.0000024px)
   - icon: ![Water-service control](assets/survival/items/amber-noon-water-service-control.png)
-- `water-service-secured` (center 396.499974px, 334.0000024px)
+- `water-service-secured` (rebuff bad drops) (center 396.499974px, 334.0000024px)
   - icon: ![Water service secured](assets/survival/items/amber-noon-water-service-secured.png)
 
 **Items**
@@ -1232,9 +1232,9 @@ A pale edge of sunlight returns. Under the dust, the panels are still connected.
 - Wipe the panels and restore power -- `restored-power`
 
 **Hotspots**
-- `dust-covered-solar-panels` (center 161.999994px, 399.4999728px)
+- `dust-covered-solar-panels` (rebuff bad drops) (center 161.999994px, 399.4999728px)
   - icon: ![Dust-covered solar panels](assets/survival/items/sun-on-the-floor-dust-covered-solar-panels.png)
-- `restored-power` (center 161.999994px, 399.4999728px)
+- `restored-power` (rebuff bad drops) (center 161.999994px, 399.4999728px)
   - icon: ![restored power](assets/survival/items/sun-on-the-floor-restored-power.png)
 
 **Items**
@@ -1261,13 +1261,13 @@ The plant is working again. Now I can finish the repair that will let this cabin
 - next: Fit the permanent iron support -- `level-launch-platform`
 
 **Hotspots**
-- `landing-footing-site` (center 479.500008px, 626.0000328px)
+- `landing-footing-site` (rebuff bad drops) (center 479.500008px, 626.0000328px)
   - icon: ![landing-footing-site](assets/survival/items/the-leg-that-stays-landing-footing-site.png)
-- `ceramic-landing-footing` (center 479.500008px, 626.0000328px)
+- `ceramic-landing-footing` (rebuff bad drops) (center 479.500008px, 626.0000328px)
   - icon: ![ceramic-landing-footing](assets/survival/items/the-leg-that-stays-ceramic-landing-footing.png)
-- `clear-support-gap` (center 479.500008px, 626.0000328px)
+- `clear-support-gap` (rebuff bad drops) (center 479.500008px, 626.0000328px)
   - icon: ![clear-support-gap](assets/survival/items/the-leg-that-stays-clear-support-gap.png)
-- `level-launch-platform` (center 479.500008px, 626.0000328px)
+- `level-launch-platform` (rebuff bad drops) (center 479.500008px, 626.0000328px)
   - icon: ![level-launch-platform](assets/live-feedback/lander-support-fit/lander-permanent-leg.png)
 
 **Items**
@@ -1318,11 +1318,11 @@ I bring over oxygen and methane in their separate cylinders. The lander’s cool
   - and: `oxygen-transferred`
 
 **Hotspots**
-- `lander-methane-port` (center 602.000022px, 564.9999328px)
+- `lander-methane-port` (rebuff bad drops) (center 602.000022px, 564.9999328px)
   - icon: ![lander-methane-port](assets/live-feedback/fuel/port-ch4.png)
 - `methane-transferred` (center 602.000022px, 564.9999328px)
   - icon: ![methane-transferred](assets/live-feedback/fuel/transfer-ch4.png)
-- `lander-oxygen-port` (center 185.00001px, 554.0000808px)
+- `lander-oxygen-port` (rebuff bad drops) (center 185.00001px, 554.0000808px)
   - icon: ![lander-oxygen-port](assets/live-feedback/fuel/port-o2.png)
 - `oxygen-transferred` (center 185.00001px, 554.0000808px)
   - icon: ![oxygen-transferred](assets/live-feedback/fuel/transfer-o2.png)
@@ -1372,11 +1372,11 @@ Mara confirms a hold for rendezvous alignment. The spacecraft is ready, the spec
 
 **Hotspots**
 - (three hotspots are a lot but okay here because each mature crop has its own established bed and the sink remains scenery)
-- `harvest-potato-bed` (center 144.000012px, 505.4999584px)
+- `harvest-potato-bed` (rebuff bad drops) (center 144.000012px, 505.4999584px)
   - icon: ![Potato bed ready to harvest](assets/live-feedback/garden/potato-harvest-target.png)
-- `harvest-soybean-bed` (center 423.499986px, 457.999976px)
+- `harvest-soybean-bed` (rebuff bad drops) (center 423.499986px, 457.999976px)
   - icon: ![Soybean bed ready to harvest](assets/live-feedback/garden/soybean-harvest-target.png)
-- `harvest-lettuce-bed` (center 673.49997px, 581.9999496px)
+- `harvest-lettuce-bed` (rebuff bad drops) (center 673.49997px, 581.9999496px)
   - icon: ![Lettuce bed ready to harvest](assets/live-feedback/garden/lettuce-harvest-target.png)
 
 **Items**
@@ -1449,7 +1449,7 @@ Rendezvous clearance. The mission’s sample rack has room for four cores. I sec
 - Secure both original cores on flight cooling -- `flight-sample-rack`[`stored-source-core`,`remote-ice-core`]
 
 **Hotspots**
-- `flight-sample-rack` (center 370.999999968px, 368.0000000456px)
+- `flight-sample-rack` (rebuff bad drops) (center 370.999999968px, 368.0000000456px)
   - icon: ![Four-sample return rack](assets/live-feedback/compact-sample-rack/sample-rack-target.png)
 
 **Items**
@@ -1475,9 +1475,9 @@ I take the pilot’s seat and close the hatch. The last command is mine.
 - Fit the arming plug and launch -- `ascent-underway`
 
 **Hotspots**
-- `flight-console` (center 315.999996px, 634.4999568px)
+- `flight-console` (rebuff bad drops) (center 315.999996px, 634.4999568px)
   - icon: ![Flight console](assets/survival/items/my-hand-on-the-switch-flight-console.png)
-- `ascent-underway` (center 315.999996px, 634.4999568px)
+- `ascent-underway` (rebuff bad drops) (center 315.999996px, 634.4999568px)
   - icon: ![Ascent underway](assets/survival/items/my-hand-on-the-switch-ascent-underway.png)
 
 **Items**

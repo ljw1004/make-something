@@ -120,9 +120,11 @@ These are unaccepted possibilities. Apply the [worthwhile-hook requirement](../d
 
 ## Playtester feedback
 
-Following the [two playtests](feedback/feedback.md#decisions-from-the-two-playtests), consider *A good place to start* in Cookbook’s own description. Keep any recommendation out of the shared title animation and avoid promising that the entire story is easy.
+Following the two playtests, consider *A good place to start* in Cookbook’s own description. Keep any recommendation out of the shared title animation and avoid promising that the entire story is easy.
 
 ## Feedback on failed drops
+
+Use the [hotspot review](<../archive/2026.12.21 hotspot audit/README.md>) to compare parking a piece in open scenery with trying an incompatible ingredient on a visible receiver. Check whether players discover useful targets by picking up pieces when pressing the receiver only identifies it.
 
 Watch first-time players retry spent combinations and rearrange crowded boards. Do they notice the [slide](../docs/ux.md#work-surface-and-dragging), understand why nothing happened and use the gold outline to adjust their next attempt? Check deliberate parking with off-centre grips and over large fixed hotspots, and recovery of small pieces hidden under larger ones. Compare the [scripted results](../notes.md#14-december-2026--slide-trials) with the observed gestures.
 

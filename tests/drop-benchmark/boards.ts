@@ -59,6 +59,6 @@ export async function measure(page: Page, story: Story, state: State) {
   assert.deepEqual(board.tiles.flatMap(t=>t.item ? [t.item] : []).sort(),ids.sort());
   assert.ok(Math.abs(board.bounds.x + board.bounds.width/2 - 195)<1 &&
     Math.abs(board.bounds.y + board.bounds.height/2 - 422)<1 && board.scale>0, 'active chapter is off screen');
-  return {...board, tiles:board.tiles.map(t=>({...t,value:t.region,rect:t.region,mask:()=>t.parts}))};
+  return {...board, tiles:board.tiles.map(t=>({...t,value:t,rect:t.region,mask:()=>t.parts}))};
 }
 export type Board = Awaited<ReturnType<typeof measure>>;

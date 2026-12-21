@@ -9,7 +9,7 @@ import './item-artwork.css';
 import { parseStory } from '../story/parser.ts';
 import type { Placement, Story } from '../story/types.ts';
 import { newGame, act, availableTokens, label, chapterComplete, chapterText, matches, recipeFor } from '../engine/game.ts';
-import {isFixed, presentHotspots} from '../engine/fixed-items.ts';
+import {hotspotDefinition, isFixed, presentHotspots} from '../engine/fixed-items.ts';
 import { activeHotspots, background, indexStory } from '../engine/analysis.ts';
 import { hotspotPresentation, itemPresentation } from '../engine/presentation.ts';
 import type { State, Action } from '../engine/types.ts';
@@ -1619,9 +1619,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     clearHighlights(selected);selected?.classList.add('pressed');selected?.classList.toggle('reading-selected',pressed);
     const locations=[...app.querySelectorAll<HTMLElement>('[data-hotspot]')];
     if(isHotspot)locations.filter(el=>el.dataset.hotspot===id).forEach(el=>el.classList.add('pressed'));
-    if(!pressed)return;
+    if(!pressed||isHotspot)return;
     try{
-      const hints=partnerHints(story,state,{kind:isHotspot?'hotspot':'item',id},drag?.id===id&&drag.moved?'from':'either');
+      const hints=partnerHints(story,state,{kind:'item',id},drag?.id===id&&drag.moved?'from':'either');
       hints.items.forEach(item=>tile(item)?.classList.add('possible'));
       locations.filter(el=>hints.hotspots.has(el.dataset.hotspot!)).forEach(el=>el.classList.add('possible'));
     }catch(error){authoring?.setPreviewStatus(`Partner analysis is unavailable: ${(error as Error).message}`);}
@@ -1847,7 +1847,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const bounds=el.getBoundingClientRect(),boardScale=elementGeometry(el).scale*previewScale(app);
     // Pickup location, not encounter history or the panel crossed mid-drag, owns the restriction.
     const pickupCentre = {x:bounds.x + bounds.width / 2, y:bounds.y + bounds.height / 2};
-    drag={id,pickup,pickupCentre,pointer:e.pointerId,el,startX:e.clientX,startY:e.clientY,grabX:(e.clientX-bounds.left)/bounds.width,grabY:(e.clientY-bounds.top)/bounds.height,sizeChapter:state.tokens[id].chapter,moved:false,point:{clientX:e.clientX,clientY:e.clientY},lockedChapter:state.tokens[id].chapter===state.chapter?state.chapter:undefined};
+    const chapter = state.tokens[id].chapter;
+    drag={id,pickup,pickupCentre,pointer:e.pointerId,el,startX:e.clientX,startY:e.clientY,grabX:(e.clientX-bounds.left)/bounds.width,grabY:(e.clientY-bounds.top)/bounds.height,sizeChapter:chapter,moved:false,point:{clientX:e.clientX,clientY:e.clientY},lockedChapter:chapter===state.chapter?chapter:undefined};
     if(drag.lockedChapter===undefined){
       const gesture=drag;
       const viewport = app.querySelector<HTMLElement>('.viewport')!;
@@ -1985,15 +1986,16 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const release = fitOnBoard(destination.position.x, destination.position.y, size.width, size.height, bounds);
       const hotspot = target?.dataset.hotspot;
       const accepted = hotspot && (usefulPlacement || retainsPlacement || authoredPoint('place', d.id, hotspot, destination.chapter));
+      const rejectStation = hotspot && !accepted && hotspotDefinition(story, destination.chapter, hotspot).rebuffBadDrops;
       let slip;
-      if (hotspot && target && !accepted) {
+      if (rejectStation && target) {
         const station = chapterHotspotRegion(destination.chapter, hotspot, target);
         const held = destination.rectangle, scale = geometry.scale * previewScale(app);
         const back = {x:(d.pickupCentre.x - held.x - held.width / 2) / scale,
           y:(d.pickupCentre.y - held.y - held.height / 2) / scale};
         slip = rejectHotspot({...destination.position, ...size}, station, bounds, back,
           chapterItemRects(destination.chapter, d.id), geometry.bounds);
-      } else if (!hotspot) {
+      } else if (!accepted) {
         const neighbours = [...destination.scene.querySelectorAll<HTMLElement>('[data-item]')]
           .filter(el => el.dataset.item !== d.id)
           .map(el => ({rect:{...tileRect(el), ...layoutSize(el)}, mask:() => slipArtwork.mask(el)}));
@@ -2007,9 +2009,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
           slipPointer = {x:e.clientX, y:e.clientY};
           app.classList.add('after-slip');
         }
-        const from = hotspot ? destination.position : release;
+        const from = rejectStation ? destination.position : release;
         if (!reducedMotion.matches) tile(d.id)?.animate([{translate:`${from.x - slip.x}px ${from.y - slip.y}px`}, {translate:'0 0'}],
-          {id:'drop-slip', duration:hotspot ? 180 : 110, easing:hotspot ? 'ease-out' : 'cubic-bezier(.12,.66,.32,1)'});
+          {id:'drop-slip', duration:rejectStation ? 180 : 110, easing:rejectStation ? 'ease-out' : 'cubic-bezier(.12,.66,.32,1)'});
       }
     }
     restoreGestureTile(d);

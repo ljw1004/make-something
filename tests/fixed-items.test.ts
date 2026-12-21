@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {parseStory} from '../src/story/parser.ts';
 import {lintStory} from '../src/lint/lint.ts';
 import {act, newGame, legalActions} from '../src/engine/game.ts';
-import {fixedCentre, presentHotspots} from '../src/engine/fixed-items.ts';
+import {fixedCentre, hotspotDefinition, presentHotspots} from '../src/engine/fixed-items.ts';
 import {chapterNeeds} from '../src/engine/analysis.ts';
 import {observe} from '../src/playtest/observe.ts';
 import {detailedObjects} from '../src/playtest/detailed.ts';
@@ -158,4 +158,47 @@ test('recipe opportunity lint checks alternatives individually even when their s
   assert(!diagnostics.some(d=>d.severity==='error'),JSON.stringify(diagnostics));
   assert(diagnostics.some(d=>d.code==='no-recipe-opportunity'&&d.source.line===story.recipes[1].source.line));
   assert(!diagnostics.some(d=>d.code==='no-item-opportunity'&&d.message.startsWith('C ')));
+});
+
+test('rebuff belongs to a fixed presentation, including inherited scenery', () => {
+  const story = parse('**Items**\n- "Bay (center)"\n**Hotspots**\n- `port` "Fuel (in)" (rebuff bad drops) (center 100.5px, 300px)\n- "Bay (center)" (rebuff bad drops)\n## Still here\n## Elsewhere\nbackground: ![new](other.png)\n**Hotspots**\n- `port` (center 80px, 90px)');
+  assert.deepEqual(story.diagnostics, []);
+  assert.equal(story.hotspots['name:Bay (center)'].rebuffBadDrops, true);
+  const port = hotspotDefinition(story, 1, 'id:port');
+  assert.equal(port.rebuffBadDrops, true);
+  assert.equal(port.name, 'Fuel (in)');
+  assert.equal(port.x, 100.5);
+  assert.equal(hotspotDefinition(story, 2, 'id:port').rebuffBadDrops, undefined);
+});
+
+test('bad hotspot suffixes keep the name and identify the offending annotation', () => {
+  const start = '# Workshop\r\n## Kitchen\r\n**Hotspots**\r\n- Stove ';
+  const mark = '(rebuff bad drops)', center = '(center 100.5px, 200px)';
+  for (const [suffix, code, invalid] of [
+    ['(rebuff)', 'syntax', '(rebuff)'], [mark+' '+mark, 'duplicate', mark],
+    [center+' '+center, 'duplicate', center], [center+' '+mark, 'order', mark],
+  ]) {
+    const text = start + suffix, story = parseStory(text);
+    assert.deepEqual(Object.keys(story.hotspots), ['name:Stove']);
+    assert.equal(story.diagnostics.length, 1);
+    const [error] = story.diagnostics;
+    assert.equal(error.code, 'hotspot-annotation-' + code);
+    assert.equal(error.span.from, text.lastIndexOf(invalid));
+    assert.equal(text.slice(error.span.from, error.span.to), invalid);
+    assert.match(error.message, /\(rebuff bad drops\).*\(center Xpx, Ypx\)/);
+    if (code === 'order') {
+      const edit = error.fixes![0].edits[0];
+      const fixed = text.slice(0, edit.span.from) + edit.text + text.slice(edit.span.to);
+      assert.equal(fixed, start + mark + ' ' + center);
+      assert.deepEqual(parseStory(fixed).diagnostics, []);
+    }
+  }
+});
+
+test('rebuff is reserved for the Hotspots declaration', () => {
+  for (const line of ['**Items**\n- Stove', '**Hotspots**\n- Stove\n  - icon: ![oven](oven.svg)',
+    '**Combinations**\n- A [consume] @ Stove', '**Goals**\n- Prepare -- A @ Stove']) {
+    const text = line + ' (rebuff bad drops)' + (line.startsWith('**Combinations') ? ' -> B' : '');
+    assert(errors(text).some(d => d.code === 'hotspot-annotation-context'), text);
+  }
 });

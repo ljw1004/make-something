@@ -67,7 +67,7 @@ test('icons use intrinsic quarter sizes, partner name badges and circular select
 });
 
 test('automatic arrivals avoid an upper station and rejected drops stay clear across reload', async ({page}) => {
-  await openFixture(page, manuscript.replace('**Items**', '**Hotspots**\n- Workbench (center 195px, 278.52px)\n  - icon: ![fixed workbench](assets/location-empty.svg)\n\n**Items**\n- Workbench\n'));
+  await openFixture(page, manuscript.replace('**Items**', '**Hotspots**\n- Workbench (rebuff bad drops) (center 195px, 278.52px)\n  - icon: ![fixed workbench](assets/location-empty.svg)\n\n**Items**\n- Workbench\n'));
   const station=page.locator('[data-hotspot="name:Workbench"]');
   const target=(await station.boundingBox())!;
   for(const item of await page.locator('.thing').all()){
@@ -396,7 +396,7 @@ Let the dough rise in the warm cellar.
 - Wild starter [preserve] + Dough [transform] @ Warm cellar -> Risen dough
 `;
 
-for(const icons of [true,false])test(`${icons?'icon':'text'} hotspot hints connect both ingredients before placement and keep context required`,async({page})=>{
+for(const icons of [true,false])test(`${icons?'icon':'text'} pickups show the cellar but pressing it keeps ingredients hidden`,async({page})=>{
   await openFixture(page,icons?cellarManuscript:cellarManuscript.replace(/^  - icon:.*\n/gm,''));
   const dough=page.locator('[data-item="name:Dough"]'),starter=page.locator('[data-item="name:Wild starter"]'),cellar=page.locator('[data-hotspot="name:Warm cellar"]'),salt=page.locator('[data-item="name:Salt"]'),risen=page.locator('[data-item="name:Risen dough"]');
   for(const [selected,partner] of [[dough,starter],[starter,dough]]){
@@ -415,8 +415,9 @@ for(const icons of [true,false])test(`${icons?'icon':'text'} hotspot hints conne
     await expect(starter.locator('.icon-name')).toBeHidden();
   }
   await page.mouse.down();
-  await expect(dough).toHaveClass(/possible/);await expect(starter).toHaveClass(/possible/);
-  if(icons){await expect(dough.locator('.icon-name')).toBeVisible();await expect(starter.locator('.icon-name')).toBeVisible();}
+  await expect(cellar).toHaveClass(/pressed/);
+  await expect(page.locator('.possible')).toHaveCount(0);
+  if(icons){await expect(dough.locator('.icon-name')).toBeHidden();await expect(starter.locator('.icon-name')).toBeHidden();}
   await page.mouse.up();
   await expect(dough).not.toHaveClass(/possible/);
   await expect(cellar).toHaveClass(/pressed/);
@@ -450,7 +451,7 @@ test('placing Dough in the cellar prepares a later combination before Wild start
   await openFixture(page,preparation);
   const dough=page.locator('[data-item="name:Dough"]'),flour=page.locator('[data-item="name:Flour"]'),starter=page.locator('[data-item="name:Wild starter"]'),cellar=page.locator('[data-hotspot="name:Warm cellar"]');
   await expect(starter).toHaveCount(0);
-  await cellar.click();await expect(dough).toHaveClass(/possible/);await expect(flour).not.toHaveClass(/possible/);
+  await cellar.click();await expect(page.locator('.possible')).toHaveCount(0);
   await dough.hover();await page.mouse.down();await expect(cellar).toHaveClass(/possible/);
   const target=(await cellar.boundingBox())!;
   await page.mouse.move(target.x+target.width/2,target.y+target.height/2);
@@ -463,20 +464,26 @@ test('placing Dough in the cellar prepares a later combination before Wild start
   await starter.dragTo(dough);await expect(page.locator('[data-item="name:Risen dough"]')).toBeVisible();
 });
 
-test('touching a hotspot shows ingredient hints through release and clears them on cancellation',async({browser})=>{
+test('a touch identifies only the hotspot through release and clears it on cancellation',async({browser})=>{
   const context=await browser.newContext({viewport:{width:320,height:740},isMobile:true,hasTouch:true});
   const page=await context.newPage();await openFixture(page,cellarManuscript);
   const cellar=page.locator('[data-hotspot="name:Warm cellar"]'),dough=page.locator('[data-item="name:Dough"]'),starter=page.locator('[data-item="name:Wild starter"]'),before=(await cellar.boundingBox())!;
   const cdp=await context.newCDPSession(page),point={x:before.x+before.width/2,y:before.y+before.height/2};
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
-  await expect(dough).toHaveClass(/possible/);await expect(starter).toHaveClass(/possible/);
+  await expect(cellar).toHaveClass(/pressed/);
+  await expect(page.locator('.possible')).toHaveCount(0);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await expect(dough).toHaveClass(/possible/);await expect(dough).not.toHaveClass(/possible/);
+  await expect(cellar).toHaveClass(/pressed/);
+  await expect(page.locator('.possible')).toHaveCount(0);
+  await expect(cellar).not.toHaveClass(/pressed/);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
-  await expect(dough).toHaveClass(/possible/);
+  await expect(cellar).toHaveClass(/pressed/);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
   await expect(dough).not.toHaveClass(/possible/);await expect(starter).not.toHaveClass(/possible/);
+  await expect(cellar).not.toHaveClass(/pressed/);
   expect(await cellar.boundingBox()).toEqual(before);
+  await dough.tap();
+  await expect(cellar).toHaveClass(/possible/);
   await context.close();
 });
 

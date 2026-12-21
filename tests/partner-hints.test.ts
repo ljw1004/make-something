@@ -122,10 +122,10 @@ test('Dough prepares the cellar before Wild starter exists, while Flour is only 
 
 test('Settlement bread chapter hints Dough before creating its Wild starter',()=>{
   const {story:settlement}=loadStory('settlement');
-  const chapter=settlement.chapters.findIndex(c=>c.name==='Bread for the journey'),state=checkpoint(settlement,chapter);
+  const chapter=settlement.chapters.findIndex(c=>c.hotspots.includes('name:Warm cellar')),state=checkpoint(settlement,chapter);
   assert.equal(state.tokens['name:Dough']?.status,'available');
   assert.equal(state.tokens['name:Flour']?.status,'available');
   assert(!state.tokens['name:Wild starter']);
-  const hints=partnerHints(settlement,state,hotspot('Warm cellar'));
-  assert(hints.items.has('name:Dough'));assert(!hints.items.has('name:Flour'));
+  assert(partnerHints(settlement,state,item('Dough')).hotspots.has('name:Warm cellar'));
+  assert(!partnerHints(settlement,state,item('Flour')).hotspots.has('name:Warm cellar'));
 });

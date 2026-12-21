@@ -1,4 +1,4 @@
-import type { Story, Source, Ref, Item, Icon, Recipe, Ingredient, Fate, Chapter, Goal, Condition, FateSite, ChapterReference } from './types.ts';
+import type { Story, DiagnosticFix, Source, Ref, Item, Icon, Recipe, Ingredient, Fate, Chapter, Goal, Condition, FateSite, ChapterReference } from './types.ts';
 import {sourceMap} from './source-map.ts';
 import type {ReferenceRole, SourceReference} from './source-reference.ts';
 import {chapterHeading, chapterSymbolID, matchingChapters} from './chapters.ts';
@@ -84,9 +84,50 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     error(`${directive}-context`, `${directive}: belongs directly beneath a Hotspots declaration.`, line, text);
     return true;
   }
+  const centerMarker = /^\(center (-?\d+(?:\.\d+)?)px,\s*(-?\d+(?:\.\d+)?)px\)$/;
+  const rebuffMarker = '(rebuff bad drops)';
+  const rebuffContext = 'Put (rebuff bad drops) on the Hotspots declaration, before any (center Xpx, Ypx).';
+  function hotspotDeclaration(node: Bullet) {
+    const {text, line} = node, start = startOf(text, line);
+    const parts = splitLocated(text.replace(/\t/g, ' '), ' ').filter(part => part.text);
+    const first = parts.findIndex(part => part.text.startsWith('('));
+    const markers = first < 0 ? [] : parts.slice(first);
+    const name = text.slice(0, markers[0]?.from).trimEnd();
+    const h = ref(name, line, 'hotspot', 'hotspot-declaration', 'declaration', start);
+    const usage = 'Use (rebuff bad drops) or (center Xpx, Ypx), or both in that order, each at most once.';
+    let rebuff = false, coordinate: RegExpExecArray | null = null;
+    for (const part of markers) {
+      const location = locations.range(start + part.from, start + part.to);
+      const report = (code: string, message: string, fixes?: DiagnosticFix[]) =>
+        story.diagnostics.push({severity:'error', code, message, source:location, span:location.span!, stage:'fast', fixes});
+      if (part.text === rebuffMarker) {
+        if (rebuff) report('hotspot-annotation-duplicate', 'Repeated (rebuff bad drops). ' + usage);
+        else if (coordinate) {
+          const fixes = markers.length === 2 ? [{label:'Move (rebuff bad drops) before the center', edits:[{
+            span:{from:start + markers[0].from, to:start + part.to}, text:rebuffMarker + ' ' + markers[0].text,
+          }]}] : undefined;
+          report('hotspot-annotation-order', 'Write (rebuff bad drops) before (center Xpx, Ypx).', fixes);
+        }
+        rebuff = true;
+        continue;
+      }
+      const center = centerMarker.exec(part.text);
+      if (center) {
+        if (coordinate) report('hotspot-annotation-duplicate', 'Repeated center. ' + usage);
+        else coordinate = center;
+      } else if (/^\((?:at|center)\b/.test(part.text)) {
+        report('coordinate-syntax', 'Give the center in background-image pixels. ' + usage);
+      } else report('hotspot-annotation-syntax', 'Unknown hotspot annotation. ' + usage);
+    }
+    return {h, coordinate, rebuff};
+  }
   function ref(raw: string, line: number, kind: 'item' | 'hotspot' = 'item', mode: 'reference' | 'hotspot-declaration' | DestinationDirective | 'appearance' | 'appearance-name' = 'reference', role: ReferenceRole = 'reference', from = startOf(raw, line)): Ref {
     const field = mode === 'appearance' ? 'icon' : mode === 'appearance-name' ? 'name' : undefined;
     const referenceOnly = mode === 'place' || mode === 'create' || !!field;
+    if (mode !== 'hotspot-declaration' && /(?:^|\s)\(rebuff bad drops\)\s*$/.test(raw)) {
+      error('hotspot-annotation-context', rebuffContext, line, rebuffMarker);
+      raw = raw.trimEnd().slice(0, -rebuffMarker.length);
+    }
     let text = unquote(raw.trim()), exclusive: string | undefined, compound = false;
     from += Math.max(0, raw.indexOf(text));
     let exclusiveFrom = from;
@@ -97,16 +138,10 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
       text = text.slice(0, match.index);
     }
     if (/\s+\(compound\)$/.test(text)) { compound = true; text = text.replace(/\s+\(compound\)$/, ''); }
-    const coordinate = /\s+\(center (-?\d+(?:\.\d+)?)px,\s*(-?\d+(?:\.\d+)?)px\)$/.exec(text);
-    if (coordinate) {
-      text = text.slice(0, coordinate.index);
-      if (mode !== 'hotspot-declaration') error('coordinate-context', 'Hotspot coordinates belong on its Hotspots declaration. Item destinations belong in a place: or create: child.', line, raw);
-    } else {
-      const invalid = /\s+\((?:at|center)\b[^)]*\)$/.exec(text);
-      if (invalid) {
-        error('coordinate-syntax', 'Use (center Xpx, Ypx) in background-image pixels; at and percentages are no longer supported.', line, invalid[0].trim());
-        text = text.slice(0, invalid.index);
-      }
+    if (mode !== 'hotspot-declaration' && raw.trimEnd().endsWith(')') && (match = /\s+\((?:at|center)\b[^)]*\)$/.exec(text))) {
+      if (!centerMarker.test(match[0].trim())) error('coordinate-syntax', 'Use (center Xpx, Ypx) in background-image pixels.', line, match[0].trim());
+      else error('coordinate-context', 'Hotspot coordinates belong on its Hotspots declaration. Item destinations belong in a place: or create: child.', line, match[0].trim());
+      text = text.slice(0, match.index);
     }
     let slots: string[] = [];
     if ((match = /\[([^\[\]]*)\]$/.exec(text))) {
@@ -265,6 +300,11 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
     }
     let tail = match[2].trim(), circular = false, position: Icon['position'];
     while (tail) {
+      if (tail.startsWith(rebuffMarker)) {
+        error('hotspot-annotation-context', rebuffContext, line, rebuffMarker);
+        tail = tail.slice(rebuffMarker.length).trim();
+        continue;
+      }
       const marker = /^(\(circular\)|\(center (-?\d+(?:\.\d+)?)px,\s*(-?\d+(?:\.\d+)?)px\))/.exec(tail);
       if (!marker || (marker[1] === '(circular)' ? circular : position !== undefined)) { invalid(); return; }
       if (marker[1] === '(circular)') circular = true;
@@ -572,12 +612,13 @@ export function parseStory(markdown: string, options: { id?: string; file?: stri
       const field = discoveryField(node.text);
       if (field) { misplacedDiscovery(node, field); continue; }
       if (/^(?:from|after)\s+chapter\b/.test(node.text)) { error('from-chapter-context', 'from chapter belongs directly beneath a standalone item declaration.', node.line, node.text); continue; }
-      const h = ref(node.text, node.line, 'hotspot', 'hotspot-declaration', 'declaration'); chapter.hotspots.push(h.id);
-      const coordinate = /\(center (-?\d+(?:\.\d+)?)px,\s*(-?\d+(?:\.\d+)?)px\)$/.exec(node.text);
+      const {h, coordinate, rebuff} = hotspotDeclaration(node);
+      chapter.hotspots.push(h.id);
       const previous = chapter.hotspotDefinitions?.[h.id];
       if (previous && coordinate && (previous.x !== +coordinate[1] || previous.y !== +coordinate[2])) error('conflicting-hotspot-position', 'The same fixed item has different positions in this chapter.', node.line, node.text);
       const definition = (chapter.hotspotDefinitions ??= {})[h.id] ??= {id: h.id, name: story.items[h.id].name, source: source(node.line),
         ...(coordinate ? {x: +coordinate[1], y: +coordinate[2]} : {})};
+      if (rebuff) definition.rebuffBadDrops = true;
       wonder(story.items[h.id], node.prose, node.line);
       for (const child of node.children) {
         const directive = destinationDirective(child.text);

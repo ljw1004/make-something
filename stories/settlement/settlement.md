@@ -343,9 +343,9 @@ The mill now supplies flour for regular baking. Bread will feed the settlement.
 > NOTE: Hotspot **Warm cellar** is centred at (86%, 34.5%) from the background’s top-left: (671, 582) pixels in the 780×1688 asset. The background itself depicts the stone cellar entrance cut into the existing right-hand earth bank. Its separate 352×376 icon is 100% transparent and defines only the 88×94 hit area on the 390px board. Hover, focus and compatible drags reveal its name and outline; no separate miniature is drawn over the scenery.
 
 **Hotspots**
-- Bread oven (center 98px, 304px)
+- Bread oven (rebuff bad drops) (center 98px, 304px)
   - icon: ![Bread oven](assets/hotspots/warm-cellar.png)
-- Warm cellar (center 670.8px, 582.36px)
+- Warm cellar (rebuff bad drops) (center 670.8px, 582.36px)
   - icon: ![Warm cellar](assets/hotspots/warm-cellar.png)
 
 **Items**
@@ -401,7 +401,7 @@ Cooking and storing food call for sturdy vessels. Firing clay in the potter's ki
 > NOTE: Hotspot **Kiln yard** is centred at (83%, 26%) from the background’s top-left: (647, 439) pixels in the 780×1688 asset. The background itself depicts the full-sized brick kiln standing beside the pottery shed against its right-hand wall. Its separate 448×400 icon is 100% transparent and defines only the 112×100 hit area on the 390px board. Hover, focus and compatible drags reveal its name and outline; no separate miniature is drawn over the scenery.
 
 **Hotspots**
-- Kiln yard (center 647.4px, 438.88px)
+- Kiln yard (rebuff bad drops) (center 647.4px, 438.88px)
   - icon: ![Kiln yard](assets/hotspots/kiln-yard.png)
 
 **Items**
@@ -560,7 +560,7 @@ There's iron ore here in the ground. We'll smelt it in a charcoal-fired furnace 
 > NOTE: Hotspot **Iron quarry** is centred at (86%, 22%) from the background’s top-left: (671, 371) pixels in the 780×1688 asset. The background itself depicts the rust-red iron seam in the actual quarry face, in the same position on both visits. Its separate 352×512 icon is 100% transparent and defines only the 88×128 hit area on the 390px board. Hover, focus and compatible drags reveal its name and outline; no separate miniature is drawn over the scenery.
 
 **Hotspots**
-- Iron quarry (center 670.8px, 371.36px)
+- Iron quarry (rebuff bad drops) (center 670.8px, 371.36px)
   - icon: ![Iron quarry](assets/hotspots/iron-quarry.png)
 
 **Items**
@@ -1710,11 +1710,11 @@ We'll compile all that we've learned into an encyclopedia.
 - next: Bind the encyclopedia -- Encyclopedia
 
 **Hotspots**
-- Binding table (center 330px, 465px)
+- Binding table (rebuff bad drops) (center 330px, 465px)
   - icon: ![Binding table](assets/hotspots/binding-table.png)
   - hitbox: (center 330px, 430px) (size 320px, 213px)
-- Binding boards (center 330px, 430px)
-- Encyclopedia (center 330px, 430px)
+- Binding boards (rebuff bad drops) (center 330px, 430px)
+- Encyclopedia (rebuff bad drops) (center 330px, 430px)
 
 **Items**
 - Binding table

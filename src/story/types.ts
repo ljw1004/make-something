@@ -34,6 +34,7 @@ export interface ConditionalIcon { after: Ref; icon: Icon; source: Source }
 /** x/y are background pixels. relativePosition is internal metadata for inherited automatic anchors only. */
 export interface Hotspot {
   id: string; name: string; x?: number; y?: number; relativePosition?: true;
+  rebuffBadDrops?: true;
   icon?: Icon; iconChanges?: ConditionalIcon[]; hitbox?: HotspotHitbox;
   placements?: Placement[]; creations?: Placement[]; source: Source;
 }

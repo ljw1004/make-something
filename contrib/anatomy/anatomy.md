@@ -264,7 +264,7 @@ Return to the embryo and examine two other precursor groups, retaining the famil
 - next: Wrap the long extensions with those cells -- `school-neurons`[`neural-wrapping-cells`]
 
 **Hotspots**
-- `neural-wrapping-messengers` (center 780px, 600px)
+- `neural-wrapping-messengers` (rebuff bad drops) (center 780px, 600px)
 
 **Items**
 - `school-muscle-signals`
@@ -1041,8 +1041,8 @@ Some bacteria escape the first defenses. How can a lymph node help clear them? I
 
 **Hotspots**
 
-- Living lymph node (center 780px, 1000px)
-- Responding lymph node (center 780px, 1000px)
+- Living lymph node (rebuff bad drops) (center 780px, 1000px)
+- Responding lymph node (rebuff bad drops) (center 780px, 1000px)
 
 **Items**
 
@@ -1294,8 +1294,8 @@ Blood carries glucose from the intestine to the liver. Compare two groups of pan
 - next: Use the between-meal message to release glucose -- `meal-released-glucose`
 
 **Hotspots**
-- `meal-insulin-cells` (center 400px, 750px)
-- `meal-glucagon-cells` (center 1160px, 750px)
+- `meal-insulin-cells` (rebuff bad drops) (center 400px, 750px)
+- `meal-glucagon-cells` (rebuff bad drops) (center 1160px, 750px)
 
 **Items**
 - Liver cells
@@ -1420,8 +1420,8 @@ Blood carries useful substances and wastes together. A kidney filter lets many s
 - Connect the kidneys to the bladder -- Urinary system[Ureters, Bladder]
 
 **Hotspots**
-- Kidney filter (center 370px, 1180px)
-- Kidney recovery tube (center 1160px, 1170px)
+- Kidney filter (rebuff bad drops) (center 370px, 1180px)
+- Kidney recovery tube (rebuff bad drops) (center 1160px, 1170px)
 
 **Items**
 - Urinary system (compound)
@@ -1479,7 +1479,7 @@ The blood now contains less water relative to its dissolved substances, and wate
 
 **Hotspots**
 - Urinary system (center 430px, 900px)
-- `water-gut-capillary` (center 1160px, 1050px)
+- `water-gut-capillary` (rebuff bad drops) (center 1160px, 1050px)
   - hitbox: (center 1135px, 1130px) (size 300px, 240px)
 
 **Items**
@@ -1592,7 +1592,7 @@ Return to the skin cross-section. A rough edge breaks its surface and a tiny blo
 - next: Stop the bleeding -- Skin with a reinforced clot
 
 **Hotspots**
-- Rough edge (center 1170px, 700px)
+- Rough edge (rebuff bad drops) (center 1170px, 700px)
 
 **Items**
 - Rough edge
