@@ -4,7 +4,7 @@
 
 We want players to see what they could make, form an idea and enjoy finding out whether it works. The [first player](#first-feedback) enjoyed learning about cooking from scratch. The [second player](#second-feedback) found a way to finish Breakfast without noticing what they were trying to make. Neither discovered the other stories.
 
-These are the changes we agreed to make. The collection opening, alternating arrow cues and partner hints on pickup or press are implemented. The linked sections of [UX](../../docs/ux.md) own the interaction details.
+These are the changes we agreed to make. The collection opening, alternating arrow cues, partner hints on pickup or press and chapter introduction checklists are implemented. The linked sections of [UX](../../docs/ux.md) own the interaction details.
 
 ### Make the result of a drop clear
 
@@ -21,6 +21,8 @@ Keep names and the encyclopedia cue on hover. Reveal compatible partners when th
 ### Put the task in the chapter introduction
 
 The player missed the goals while concentrating on the ingredients. Show the chapter’s opening goals in the introduction, usually one or two and all three in Breakfast. On **Begin**, move that same checklist down to its place on the board. Show only one copy throughout. Adapt the opening tutorial so the player can act on a goal and learn how to explore by picking something up. [Goals and readings](../../docs/ux.md#goals-and-readings) · [Tutorials](../../docs/ux.md#contextual-tutorials)
+
+The [chapter opening review](chapter-openings.md) records which cuts and captions were adopted and where the original wording stays.
 
 ### Show the whole collection
 

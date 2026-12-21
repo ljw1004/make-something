@@ -889,7 +889,7 @@ Air and blood stay in separate spaces inside the lungs. At an enlarged local sca
 
 ## `full-moving-the-lungs` Making room for a breath
 background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
-The lungs need both fresh air and flowing blood. Connect them to the circulation while building the chest that moves air. Chest muscles enlarge the space around the lungs, so the lungs expand and air flows in.
+The lungs need both fresh air and flowing blood. Chest muscles enlarge the space around the lungs, so the lungs expand and air flows in.
 
 The paired whole lungs contain many of the lobules just examined. They are now supplied at the same thoracic scale as the heart, ribs and diaphragm; this is a change of anatomical view, not the enlargement of one literal lobule.
 
@@ -1413,7 +1413,7 @@ The large intestine receives a wet remainder after much of a meal has been absor
 ## `full-nutrition-kidney` Filter, then take back
 background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
 
-Blood carries useful substances and wastes together. A kidney filter lets many small substances through, including some the body needs. Follow what the kidney takes back while building the route that carries the remaining urine to the bladder.
+Blood carries useful substances and wastes together. A kidney filter lets many small substances through, including some the body needs.
 
 **Goals**
 - Filter blood, then recover useful substances -- Urine
@@ -1510,7 +1510,7 @@ The blood now contains less water relative to its dissolved substances, and wate
 
 ## `full-a-living-surface` A living surface
 background: ![Unprinted ivory atlas paper](assets/chapter-paper.webp)
-Skin holds water in and helps keep unwelcome things out. This cross-section stays in the body: beneath its outer surface are living cells, blood vessels, glands and nerves. Build its protective layers and give sweat a way out.
+Skin holds water in and helps keep unwelcome things out. This cross-section stays in the body: beneath its outer surface are living cells, blood vessels, glands and nerves.
 
 **Goals**
 - Build skin's protective and living layers -- Skin segment

@@ -30,6 +30,8 @@ A scene’s chosen year locates its imagined action; the underlying text may hav
 
 Every historical chapter heading and opening begins with person or speakers, place, and year. The ending stays with the bishops at Trent. Acknowledge the good faith of those who will continue to disagree, and close with the bishops’ historical response to prayer. On the final board the open manuscript carries that response. Its presence fulfils the goal on arrival, and opening it gives the historical account of the acclamation. The opening orientation line is italic and appears after the background image, because the browser does not generate it from the chapter heading. At the first chapter of a new perspective, briefly introduce who the person is and the relevant historical situation, then give a hook for the question occupying them. Subsequent chapters in the same run keep the orientation line but advance the thought without repeating the biography. A return to a previous voice needs only a brief reminder and its new question.
 
+Let the checklist pose the questions that drive the dispute. Keep an opening question when it adds a distinct issue, as at Marburg, where the presence of Christ’s body in the meal explains why agreement is difficult.
+
 Introduce recurring cases before asking the player to reason with them. Explain the object, the people concerned and why the question matters. In the relic dispute, distinguish exposing a false claim from deciding whether genuine remains deserve religious honour. Give Trent’s positive reasons as well as Calvin’s objection. Identify an author’s reported incident as a report without making the player perform a historical inspection or inventing a council verdict on that object.
 
 ## Two ways to understand the story

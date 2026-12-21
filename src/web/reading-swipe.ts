@@ -42,7 +42,7 @@ export class ReadingSwipe {
   private reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   constructor(private root: HTMLElement, private page: () => ReadingView | undefined,
-    private turn: (detail: boolean) => void, private close: () => void, signal: AbortSignal) {
+    private turn: (detail: boolean) => void, private close: () => void, signal: AbortSignal, private startSlideOut: () => void) {
     document.addEventListener('pointerdown', event => {
       if (this.swipe && event.pointerId !== this.swipe.pointer) { this.cancel(); return; }
       if (event.isPrimary) this.suppressClick = false;
@@ -120,7 +120,7 @@ export class ReadingSwipe {
     const distance = page === 'popup' ? layoutRect(track, scale).width
       : layoutRect(track.querySelector('.encyclopedia-detail')!, scale).left - layoutRect(track.querySelector('.encyclopedia-index')!, scale).left;
     const vertical = page === 'popup';
-    const scroller = !mouse && vertical && track.contains(target) ? target.closest<HTMLElement>(':is(.chapter-popup,.wonder) .reading-text') ?? track : undefined;
+    const scroller = !mouse && vertical && track.contains(target) ? target.closest<HTMLElement>(':is(.intertitle,.wonder) .reading-text, .intro-goals') ?? track : undefined;
     this.swipe = {
       pointer: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp,
       page, track, distance,
@@ -194,6 +194,7 @@ export class ReadingSwipe {
     // Refresh/resize/Close can cancel this animation without a stale callback.
     track.style.transition = 'none';
     track.style.transform = from;
+    this.startSlideOut();
     const animation = track.animate([{ transform: from }, { transform: `translate${swipe.axis}(${destination}px)` }],
       { duration: 220, easing: 'ease-out', fill: 'forwards' });
     this.dismissal = { track, animation };

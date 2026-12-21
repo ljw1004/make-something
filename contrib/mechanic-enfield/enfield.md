@@ -1699,7 +1699,7 @@ The oil in the fork keeps the bike from bouncing after a bump.
 
 background: ![Work surface](assets/jali.webp)
 
-*Frame and rear suspension*
+*The swinging arm*
 
 When the back wheel hits a bump, the swinging arm lets it rise under the saddle.
 

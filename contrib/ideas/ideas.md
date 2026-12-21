@@ -2599,7 +2599,7 @@ background: ![Electromagnetic bench](assets/atlas-electrical-darkroom.webp)
 
 *Ørsted, Faraday and Maxwell, European laboratories, 1820–1865 CE*
 
-Ørsted’s compass and Faraday’s induction experiments connect electricity with magnetism; Maxwell seeks a mathematical account. What must change to produce a current, and what could those effects have to do with light?
+Ørsted’s compass and Faraday’s induction experiments connect electricity with magnetism; Maxwell seeks a mathematical account.
 
 **Goals**
 - What must change to induce a current? -- "A magnetic field describes influence throughout space"
@@ -3101,7 +3101,7 @@ background: ![Communication records](assets/atlas-code-and-feedback-laboratory.w
 
 *Communication and coding theory, United States and beyond, 1948 onward*
 
-A distant clock can receive a signal perfectly and still be told the wrong time. First isolate the simpler problem: recovering a bit damaged on its journey.
+A distant clock can receive a signal perfectly and still be told the wrong time.
 
 **Goals**
 - Recover the damaged bit under a stated error limit -- "A message designed to recover from specified errors"

@@ -1058,7 +1058,7 @@ background: ![Fuel from air and water](assets/live-feedback/fuel/fuel-scene.webp
 
 “Hydrogen and carbon dioxide can make methane. Keep the oxygen separate. Use the station's power, and leave its essential loads running.”
 
-One of the iron tanks makes the reaction chamber. Now it needs both gases and power.
+One of the iron tanks makes the reaction chamber.
 
 > NOTE: Preparing the site includes adapting one of the same locally made empty tanks as the plain reaction chamber. The gas analyzer's nonessential carbon-analysis channel donates its nickel methanizer catalyst, small heater/sensor and sample-drying fittings; those original measurements stop. The microscope and specimen cooling remain intact. The existing shared controller and a simple water trap complete the equipment. A clear pale hand-marked CH₄ identifies the main converter body and remains visible as its feeds and power are fitted. Small ceramic pieces or found rocks keep the hot chamber clear of the ground. No new metal stock, supplied fuel plant, table, mounting frame or solar field appears.
 

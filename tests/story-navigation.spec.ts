@@ -88,6 +88,70 @@ test('carousel arrows alternate until browsing, then Start alone survives a fail
   await expectArrowCues(page, false, false);
 });
 
+test('Breakfast carries one visible checklist from the introduction to the board before teaching pickup', async ({page}) => {
+  await page.goto('/');
+  await card(page).click();
+  const goals = ['Cook flatbread.', 'Press apple juice.', 'Cook porridge.'];
+  const visible = page.locator('.objective-line:visible .goal-text');
+  const panel = page.locator('.objective-overlay');
+  await expect(page.locator('dialog .goal-text')).toHaveText(goals);
+  await expect(visible).toHaveText(goals);
+  await expect(panel).toBeHidden();
+  const start = await offset(visible.first());
+  await begin(page).evaluate(button => {
+    (button as HTMLElement).click();
+    const flight = document.querySelector('#app > .intro-goals')!.getAnimations()[0];
+    flight.pause();
+    flight.currentTime = 200;
+  });
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(visible).toHaveText(goals);
+  await expect(panel).toBeHidden();
+  await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  const halfway = await offset(visible.first());
+  expect(halfway).toBeGreaterThan(start);
+  await page.locator('#app > .intro-goals').evaluate(el => el.getAnimations()[0].play());
+  await expect(panel).toBeVisible();
+  await expect(visible).toHaveText(goals);
+  expect(await offset(visible.first())).toBeGreaterThan(halfway);
+  await expect(page.locator('.tutorial-overlay')).toBeVisible();
+  await panel.click();
+  await expect(page.locator('dialog .intro-task')).toHaveCount(0);
+  await expect(panel).toBeVisible();
+});
+
+test('Continue shows checked goals and current stages, then omits a finished checklist', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.setViewportSize({width:320,height:568});
+  await serveStory(page, fixture.replace('Build -- Kit', 'Build -- Kit\n- Prepare -- Kit\n- next: Polish -- Polished kit')
+    .replace('-> Kit', '-> Kit\n- Kit + Tool -> Polished kit') + '\n## Next chapter\nUse it.\n**Goals**\n- Finish -- Result\n**Combinations**\n- Polished kit + Frame -> Result\n');
+  const enter = async () => {
+    await page.goto('/');
+    await card(page).click();
+    await expect(begin(page)).toBeVisible();
+  };
+  const task = page.locator('dialog .intro-task');
+  const tool = page.locator('[data-item="name:Tool"]');
+  await enter();
+  await expect(task.locator('.goal-text')).toHaveText(['Build','Prepare']);
+  await begin(page).click();
+  await page.locator('[data-item="name:Frame"]').dragTo(tool);
+  await enter();
+  await expect(task.locator('.goal-text')).toHaveText(['Build','Polish']);
+  await expect(task.locator('.done .goal-checkbox')).toHaveText('✓');
+  await expect(page.locator('.objective-overlay')).toBeHidden();
+  await begin(page).click();
+  await expect(page.locator('#app > .intro-goals')).toHaveCount(0);
+  await expect(page.locator('.objective-overlay .done .goal-text')).toHaveText('Build');
+  await page.locator('[data-item="name:Kit"]').dragTo(tool);
+  await enter();
+  await expect(task).toHaveCount(0);
+  await begin(page).click();
+  await page.getByRole('button',{name:'Continue story'}).click();
+  await expect(task.locator('.goal-text')).toHaveText('Finish');
+  await expect(page.locator('.scene-page[data-active] .objective-overlay')).toBeHidden();
+});
+
 test('playing Cookbook leaves browsing hints on the next launch until a cover change', async ({page}) => {
   await serveStory(page);
   await page.goto('/');

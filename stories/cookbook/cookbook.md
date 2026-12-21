@@ -887,7 +887,7 @@ background: ![A vegetable supper](assets/cooks-pen/backgrounds/cauliflower-to-gr
 ## Bottling and canning
 background: ![What keeping really means](assets/cooks-pen/backgrounds/fruit-kept-for-another-day.webp)
 
-*Bottling and canning*
+*For the pantry*
 
 **Goals**
 - Bottle apples in syrup. -- Processed fruit jar
@@ -940,7 +940,7 @@ background: ![What keeping really means](assets/cooks-pen/backgrounds/fruit-kept
 ## Jam tart and breadcrumb crumble
 background: ![Tarts from earlier pages](assets/cooks-pen/backgrounds/jam-tart-and-apple-crumble.webp)
 
-*Jam tart and crumble*
+*Baking with preserves*
 
 **Goals**
 - Bake a jam tart. -- Jam tart
@@ -1249,7 +1249,7 @@ background: ![Inside a choux bun](assets/cooks-pen/backgrounds/cream-in-the-holl
 ## Trifle
 background: ![Sponge cubes and a spoonful](assets/cooks-pen/backgrounds/jam-spirals-and-trifle.webp)
 
-*Trifle*
+*Dessert in layers*
 
 **Goals**
 - Assemble a cream-topped trifle.
@@ -1375,7 +1375,7 @@ background: ![Chocolate, three finishes](assets/cooks-pen/backgrounds/three-choc
 ## Muffins and soda bread
 background: ![Bread without waiting](assets/cooks-pen/backgrounds/soda-bread-and-fruit-muffins.webp)
 
-*Muffins and soda bread*
+*Baking without yeast*
 
 **Goals**
 - Bake fruit muffins. -- Fruit muffins
@@ -1478,7 +1478,7 @@ background: ![Cold changes things](assets/cooks-pen/backgrounds/three-kinds-of-f
 ## Meringues and macarons
 background: ![The egg-white pages](assets/cooks-pen/backgrounds/egg-whites-almonds-and-air.webp)
 
-*Meringues and macarons*
+*Whisked egg whites*
 
 **Goals**
 - Fill fruit meringue nests.
@@ -1538,7 +1538,7 @@ background: ![The egg-white pages](assets/cooks-pen/backgrounds/egg-whites-almon
 ## Sundaes and Baked Alaska
 background: ![Ice cream dressed for dinner](assets/cooks-pen/backgrounds/baked-alaska-and-a-sundae.webp)
 
-*Sundaes and Baked Alaska*
+*Ice cream for dinner*
 
 “The meringue protects the ice cream at the center from melting in the heat of the oven.” — Andrea Geary, [Cook’s Illustrated](https://americastestkitchen.github.io/pdfs/Article_BakedAlaska.pdf#page=2)
 

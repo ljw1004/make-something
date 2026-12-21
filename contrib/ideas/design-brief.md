@@ -31,6 +31,8 @@ Introduce a new perspective through its people or community, place, approximate 
 
 Let an idea earn its appeal through the problem it addresses, its premises and what it explains or enables. A reply should expose a particular difficulty or offer a distinct account, without presenting history as a procession of foolish mistakes. A worthwhile endpoint may remain an open philosophical question or a new way of noticing something.
 
+On the electromagnetic bench, introduce the experiments and leave the questions about current and light to the goals. In the communication chapter, let the clock example set up the damaged-bit task.
+
 Desk clearing is implicit. Do not narrate a cleared table, cleared worktable or reset workspace to justify a chapter transition. A thinker may return the next day when that passage of time matters to the story.
 
 Keep valuable qualifications where they change what can be concluded. Incorporate repeated caveats into the result they qualify. Supply a promised trial outcome or discrepancy; do not complete an experimental goal with a statement that experiments are useful.

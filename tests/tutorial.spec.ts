@@ -502,7 +502,7 @@ test('in iPad portrait, Sun lands beside the item blocking its authored point', 
 test('an unmarked first combination carries exploration into another story, and a second retires it across both stories', async ({page}) => {
   await open(page);
   const button = (name: string) => page.getByRole('button', {name, exact:true});
-  const idle = cue(page, 'explore').getByText('These are your goals. Try picking up any item', {exact:true});
+  const idle = cue(page, 'explore').getByText('Choose a goal. Pick up something that might help.', {exact:true});
   await combine(page, 'A', 'D');
   await expect(tile(page, 'E')).toBeVisible();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
@@ -628,7 +628,7 @@ Make something.
   await open(page, fixture);
   await combine(page, 'A', 'B');
   const explore = cue(page, 'explore');
-  const idle = explore.getByText('These are your goals. Try picking up any item', {exact:true});
+  const idle = explore.getByText('Choose a goal. Pick up something that might help.', {exact:true});
   const targets = explore.locator('.tutorial-partner-target');
   await expect(idle).toBeVisible();
   const pickUp = async (name: string) => {
@@ -737,7 +737,7 @@ test('touch Start selects a contact ring and a real touch drag remains unobstruc
   await page.getByRole('button', {name:'Continue story'}).tap();
   await expect(page.locator('.game-surface')).not.toHaveClass(/chapter-sliding/);
   await page.getByRole('button', {name:'Begin',exact:true}).tap();
-  const label = cue(page, 'explore').getByText('These are your goals. Try picking up any item', {exact:true});
+  const label = cue(page, 'explore').getByText('Choose a goal. Pick up something that might help.', {exact:true});
   await expect(label).toBeVisible();
   await page.emulateMedia({reducedMotion: 'reduce'});
   await expect(label).toBeVisible();
@@ -832,16 +832,18 @@ Keep exploring.
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
 });
 
-test('Creation keeps the opening prompt until any successful combination and restores it on restart', async ({page}) => {
+test('Creation puts the vault command only in the checklist on arrival and restart', async ({page}) => {
   await page.goto('/index.html?story=stories/creation/creation.md');
   const button = (name: string) => page.getByRole('button', {name, exact: true});
   const reading = page.locator('dialog');
   const hint = reading.getByText('Let there be a vault in the heavens', {exact: true});
   await button('Start').click();
-  await expect(hint).toBeVisible();
+  await expect(hint).toHaveCount(1);
+  await expect(reading.locator('.intro-goals .goal-text').first()).toHaveText('Let there be a vault in the heavens');
   await button('Begin').click();
   await button('Read this chapter').click();
-  await expect(hint).toBeVisible();
+  await expect(hint).toHaveCount(0);
+  await expect(page.locator('.objective-overlay .goal-text').first()).toHaveText('Let there be a vault in the heavens');
   await button('Close').click();
   await drag(page, tile(page, 'Earth'), page.locator('[data-hotspot="name:Waters of the deep"]'));
   await expect(tile(page, 'Asteroids')).toBeVisible();

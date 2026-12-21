@@ -697,7 +697,7 @@ background: ![The walled garden](assets/backgrounds/12.webp)
 
 > NOTE: Scene continuity: Walled garden on our home bank. Same apple trees, low stone wall and cream plaster ochre-thatch cottage at upper right. Bare beds along far upper edge; no supported trellis, greenhouse or irrigation system yet. Wide open earth courtyard.
 
-Our climbing plants need support, and young seedlings need shelter from the weather. We'll make them a greenhouse.
+Our climbing plants need support, and young seedlings need shelter from the weather.
 
 **Goals**
 - Make Supported garden -- Supported garden
@@ -1274,7 +1274,7 @@ background: ![Making musical instruments](assets/backgrounds/17.webp)
 
 > NOTE: Scene continuity: Same village square: crooked elm left, red-tile communal hall upper centre, washing corner right. A rustic cloth canopy and simple coloured bunting now span only the upper edge. No stage or bandstand, no instruments yet. Broad empty pale paving.
 
-There'll be music and dancing at the festival. Make some instruments.
+There'll be music and dancing at the festival.
 
 **Goals**
 - (three goals are a lot but okay here because flute, drum, and bandstand form one legible music-making scene; the reviewed construction stayed clear and supported optional curiosity with all three goals visible)

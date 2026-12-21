@@ -11,12 +11,6 @@ background: ![The primordial waters](assets/backgrounds/c01-deep.webp)
 
 In the beginning, the Earth was without form, and void.
 
-*Let there be a vault in the heavens*
-
---
-
-In the beginning, the Earth was without form, and void.
-
 **Goals**
 - Let there be a vault in the heavens -- Void
 - next: Let there be light -- Sun
@@ -2064,7 +2058,7 @@ Cycles in the Earth's orbit leave northern summers too weak to melt all the wint
 
 background: ![Land after ice](assets/backgrounds/c27-land-after-ice.webp)
 
-Seeds survive cold seasons without growing. Animals scatter them, and those that reach warm, damp soil can sprout. New woods spread onto the ground left by the ice.
+Seeds survive cold seasons without growing. Animals scatter them, and those that reach warm, damp soil can sprout. New woods spread.
 
 [If skipped] New forests grow on land left by the ice, feeding and sheltering wildlife.
 

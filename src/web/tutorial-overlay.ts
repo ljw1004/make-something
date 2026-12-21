@@ -83,7 +83,7 @@ export class TutorialOverlay {
       case 'options': text = mouse ? 'Click here for options' : 'Tap here for options'; break;
       case 'remaining-goals': text = 'Complete remaining goals'; break;
       case 'explore':
-        if (!cue.partners) text = 'These are your goals. Try picking up any item';
+        if (!cue.partners) text = 'Choose a goal. Pick up something that might help.';
         else if (!cue.partners.length) text = "This one can't combine yet: try another";
         else text = 'The outline means you can combine it here';
     }

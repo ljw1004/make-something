@@ -1011,7 +1011,7 @@ background: ![Aquinas’s baptism study](assets/theology-baptism-bench.webp)
 
 *Thomas Aquinas, Naples, 1273 AD*
 
-Aquinas is now in Naples, writing about baptism. Water washes the body, but he says God also uses it to give new life to the soul. *How could water do that?*
+Aquinas is now in Naples, writing about baptism. Water washes the body, but he says God also uses it to give new life to the soul.
 
 > NOTE: Source context: Back to Aquinas · Summa III q.62.
 
@@ -1643,7 +1643,7 @@ background: ![Marburg records](assets/theology-confessions-table.webp)
 
 *Luther and Zwingli, Marburg, 1529*
 
-Huldrych Zwingli, the reformer of Zürich, meets Luther and other reformers at Marburg. They want an agreement, but disagree about Communion, the Christian meal of bread and wine. *Is Christ’s body present in the meal? What can they agree on if they cannot settle that?*
+Huldrych Zwingli, the reformer of Zürich, meets Luther and other reformers at Marburg. They want an agreement, but disagree about Communion, the Christian meal of bread and wine. *Is Christ’s body present in the meal?*
 
 > NOTE: Source context: Marburg · 1526–1529 texts beside the signed articles.
 
@@ -1959,7 +1959,7 @@ background: ![Trent records — later session](assets/theology-trent-decree-desk
 
 *Catholic bishops, Trent, 1547*
 
-Catholic bishops meet at Trent to set out their church’s teaching during the Reformation. God gives the help that makes a person right with him. *Does accepting that help mean earning it? And what can good deeds change afterwards?*
+Catholic bishops meet at Trent to set out their church’s teaching during the Reformation. God gives the help that makes a person right with him.
 
 > NOTE: Source context: Council of Trent · Catholic bishops, 1547; earlier texts reopened.
 
@@ -2109,9 +2109,9 @@ background: ![Reformation study](assets/theology-prayer-and-provenance-bench.web
 
 *John Calvin, Geneva, 1559*
 
-John Calvin is a reformer in Geneva, revising his Institutes of the Christian Religion. Augustine once asked the departed Stephen and Paul to pray for the Church. Calvin allows believers to ask one another for prayer, but objects to addressing dead saints. *Why should the listener matter?*
+John Calvin is a reformer in Geneva, revising his Institutes of the Christian Religion. Augustine once asked the departed Stephen and Paul to pray for the Church. Calvin allows believers to ask one another for prayer, but objects to addressing dead saints.
 
-Calvin also reports two troubling examples: images of Stephen’s attackers honoured as saints, and Peter’s supposed brain exposed as a stone. Saints’ remains honoured in worship are called *relics*. Would correcting mistakes like these make the devotion right?
+Calvin also reports two troubling examples: images of Stephen’s attackers honoured as saints, and Peter’s supposed brain exposed as a stone. Saints’ remains honoured in worship are called *relics*.
 
 > NOTE: Source context: Calvin · Institutes, 1559; his 1543 relic treatise reopened.
 
@@ -2361,8 +2361,6 @@ background: ![Reformation study — next day](assets/theology-reply-records-desk
 *Catholic bishops, Trent, 1563*
 
 The bishops at Trent defend asking saints to pray and honouring images and relics. They also demand an end to superstition and abuses. Saints served God through their bodies, and those bodies await resurrection.
-
-Calvin's reported mistakes raise a sharper question: *should false claims end the practice, or call for its reform?*
 
 [If skipped] Trent rejects abuses while defending honour for saints' images and remains. Calvin rejects the religious devotion even when the object is correctly identified. Better identification does not settle that disagreement.
 

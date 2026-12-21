@@ -245,7 +245,11 @@ test.describe('reading scroll', () => {
       const illustration = dialog.locator('img').first();
       await illustration.evaluate(image => (image as HTMLImageElement).decode());
       await settleReading(page);
-      const scroller = button === 'Continue' ? dialog.locator('.reading-text') : dialog;
+      const scroller = dialog.locator('.reading-text');
+      if (button === 'Begin') {
+        await expect(dialog.locator('.intro-goals')).toBeInViewport({ratio:1});
+        await expect(dialog.getByRole('button', {name:button})).toBeInViewport({ratio:1});
+      }
       expect(await scroller.evaluate(element => element.scrollHeight)).toBeGreaterThan(await scroller.evaluate(element => element.clientHeight));
       await expect.poll(() => scroller.evaluate(element => element.scrollTop)).toBe(0);
       const imageBox = (await illustration.boundingBox())!;
