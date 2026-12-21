@@ -65,11 +65,11 @@
   border-radius: 50%; pointer-events: auto;
 }
 .hotspot-icon::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
-.hotspot-icon:is(:hover:not(:where(.after-slip *)), :active, .pressed, .possible, .will-create, .will-place)::after {
+.hotspot-icon:is(:hover:not(:where(.hover-paused *)), :active, .pressed, .possible, .will-create, .will-place)::after {
   border: 2px dotted #000; box-shadow: none;
 }
 .hotspot-icon:is(.will-create, .will-place)::after {
   border: 3px solid var(--drop-highlight-edge);
   box-shadow: 0 0 0 2px var(--drop-highlight-ring), 0 0 14px 4px var(--drop-highlight-glow);
 }
-.hotspot-icon:is(:hover:not(:where(.after-slip *)), :active, .pressed, .possible, .will-create, .will-place) .icon-name { display: block; }
+.hotspot-icon:is(:hover:not(:where(.hover-paused *)), :active, .pressed, .possible, .will-create, .will-place) .icon-name { display: block; }

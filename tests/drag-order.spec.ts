@@ -230,6 +230,31 @@ test('Stars can move freely within Waters of the deep and across to Void', async
   }
 });
 
+test('a neutral drop keeps exposed Waters quiet until the mouse moves', async ({page}) => {
+  // Fitting Stars inside the safe area leaves the pointer over water, without a slide.
+  const session = await page.context().newCDPSession(page);
+  await session.send('Emulation.setSafeAreaInsetsOverride', {insets:{left:44}});
+  await openChapterOne(page, 'creation');
+  const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
+  await item(page, 'Air').dragTo(waters);
+  await page.getByRole('button', {name:'Continue', exact:true}).click();
+  await item(page, 'Fire').dragTo(waters, {targetPosition:{x:40, y:40}});
+  const stars = item(page, 'Stars'), label = waters.locator('.icon-name');
+  await stars.hover();
+  await page.mouse.down();
+  await page.mouse.move(32, 410, {steps:4});
+  await expect(label).toBeHidden();
+  await page.mouse.up();
+  expect((await stars.boundingBox())!.x).toBeCloseTo(44, 0);
+  expect(await waters.evaluate(el => el.contains(document.elementFromPoint(32, 410)))).toBe(true);
+  expect(await label.isVisible()).toBe(false);
+  await expect(stars).not.toHaveClass(/pressed/);
+  expect(await waters.evaluate(el => getComputedStyle(el, '::after').borderStyle)).toBe('none');
+  await expect(label).toBeHidden();
+  await page.mouse.move(34, 410);
+  await expect(label).toBeVisible();
+});
+
 test('the spent Void lets incoming and nearby pieces land or slide off other pieces', async ({page}) => {
   await openChapterOne(page, 'creation');
   const waters = page.locator('[data-hotspot="name:Waters of the deep"]'), space = page.locator('[data-hotspot="name:Void"]');

@@ -1722,10 +1722,10 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function movedEnough(d:PointerPress,e:PointerEvent){return Math.hypot(e.clientX-d.startX,e.clientY-d.startY)>5*elementGeometry(d.el).scale*previewScale(app);}
   let hotspotPress:(PointerPress&{key:string})|undefined;
   const feedback=new ItemFeedback(highlight,()=>clearHighlights());
-  let slipPointer: {x:number; y:number} | undefined;
+  let hoverPausedAt: {x:number; y:number} | undefined;
   function resumeHover() {
-    slipPointer = undefined;
-    app.classList.remove('after-slip');
+    hoverPausedAt = undefined;
+    app.classList.remove('hover-paused');
   }
   let suppressReleaseClick=false;
   const historyTap = new HistoryTap();
@@ -1739,7 +1739,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   // See every contact before controls, capture or the primary-pointer filter can consume it.
   document.addEventListener('pointerdown', event => {
     suppressReleaseClick = false;
-    if (slipPointer && event.pointerType === 'mouse') resumeHover();
+    if (hoverPausedAt && event.pointerType === 'mouse') resumeHover();
     if (event.pointerType !== 'touch') return historyTap.cancel();
     const target = event.target;
     historyTap.down(event, boardReady() && !previewing && target instanceof Element &&
@@ -1866,7 +1866,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     updateTutorial();
   });
   document.addEventListener('pointermove',e=>{
-    if (slipPointer && e.pointerType === 'mouse' && Math.hypot(e.clientX - slipPointer.x, e.clientY - slipPointer.y) >= 2) {
+    if (hoverPausedAt && e.pointerType === 'mouse' && Math.hypot(e.clientX - hoverPausedAt.x, e.clientY - hoverPausedAt.y) >= 2) {
       resumeHover();
       // The mouse may still be inside the exposed piece, with no new pointerover.
       if (e.target instanceof Element && app.contains(e.target)) hoverTarget(e);
@@ -2003,12 +2003,13 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
           bounds, {x:d.startX - e.clientX, y:d.startY - e.clientY}, destination.pointer);
       }
       commit({type:'move', item:d.id, chapter:destination.chapter, ...(slip ?? release), ...(accepted ? {hotspot} : {})});
+      // Releasing capture can expose a neutral hotspot even without a slide.
+      // Wait for fresh mouse input before treating that as a hover.
+      if (e.pointerType === 'mouse' && (slip || (hotspot && !accepted))) {
+        hoverPausedAt = {x:e.clientX, y:e.clientY};
+        app.classList.add('hover-paused');
+      }
       if (slip) {
-        // A slide can generate pointerout/over and CSS :hover without mouse movement.
-        if (e.pointerType === 'mouse') {
-          slipPointer = {x:e.clientX, y:e.clientY};
-          app.classList.add('after-slip');
-        }
         const from = rejectStation ? destination.position : release;
         if (!reducedMotion.matches) tile(d.id)?.animate([{translate:`${from.x - slip.x}px ${from.y - slip.y}px`}, {translate:'0 0'}],
           {id:'drop-slip', duration:rejectStation ? 180 : 110, easing:rejectStation ? 'ease-out' : 'cubic-bezier(.12,.66,.32,1)'});
@@ -2048,13 +2049,13 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       (drag?.pointer===pointerId||hotspotPress?.pointer===pointerId||boardPress?.id===pointerId))cancelGesture('lost-pointer-capture');
   });
   function hoverTarget(e: PointerEvent) {
-    if (e.pointerType !== 'mouse' || slipPointer || drag || hotspotPress) return;
+    if (e.pointerType !== 'mouse' || hoverPausedAt || drag || hotspotPress) return;
     const el = (e.target as Element).closest<HTMLElement>('[data-item],[data-hotspot]');
     if (el && !document.querySelector('dialog')) feedback.hover(feedbackKey(el));
   }
   app.addEventListener('pointerover', hoverTarget);
   app.addEventListener('pointerout', e => {
-    if (e.pointerType !== 'mouse' || slipPointer || drag || hotspotPress) return;
+    if (e.pointerType !== 'mouse' || hoverPausedAt || drag || hotspotPress) return;
     const next = e.relatedTarget instanceof Element ? e.relatedTarget.closest<HTMLElement>('[data-item],[data-hotspot]') : null;
     feedback.hover(next && app.contains(next) ? feedbackKey(next) : undefined);
   });
