@@ -35,7 +35,7 @@
 .icon-thing:is(.pressed, .possible, .dragging, .will-create) .icon-name { opacity: 1 !important; }
 @keyframes creation-name { 0%, 88.235294% { opacity: 1; } 100% { opacity: 0; } }
 /* The reading cue sits just inside the icon so it cannot cover its name above. */
-.icon-thing .reading-indicator { top: 0; }
+.icon-thing .reading-indicator, .hotspot-icon .reading-indicator { top: 0; }
 .chapter-panel .icon-thing.born { animation: icon-arrival .6s ease-out; }
 @keyframes icon-arrival { from { scale: .8; filter: drop-shadow(0 0 12px #efbd5a); } to { scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .chapter-panel .icon-thing.born { animation: none; } }

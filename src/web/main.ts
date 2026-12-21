@@ -1514,10 +1514,18 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function fixedPresentation(chapter:number,id:string){
     return hotspotPresentation(story,state,chapter,id);
   }
+  function readingIndicator(id: string) {
+    return browserReadings(story, state, id).some(reading => reading.encyclopedia.trim())
+      ? `<span class="reading-indicator" aria-hidden="true">${openBook}</span>` : '';
+  }
   function fixedHTML(chapter:number,id:string){
     const h=fixedPresentation(chapter,id),item=story.items[id],token=state.tokens[id];
     const visual=itemArtwork.visual(item,token.slots,name,asset,undefined,h.icon,true);
-    const fixedVisual={...visual,className:visual.icon?visual.className.replace('icon-thing','hotspot-icon').replace('icon-circular','hotspot-circular'):''};
+    const fixedVisual = {
+      ...visual,
+      html: visual.html + readingIndicator(id),
+      className: visual.icon ? visual.className.replace('icon-thing','hotspot-icon').replace('icon-circular','hotspot-circular') : '',
+    };
     return hotspotHTML(h,activeHotspots(story,chapter).indexOf(id),fixedVisual,boardGeometry(chapter).bounds,boardGeometry(chapter).scene);
   }
   function chapterControls(chapter: number, goals: ReturnType<typeof displayedGoals>) {
@@ -1561,8 +1569,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const controls = chapterControls(chapter, chapter === state.chapter ? goals :
         displayedGoals(story,departure ? {...state,achieved:departure} : state,chapter));
       return {chapter,controls,image:background(story,chapter),label:`${story.title} scene ${position+1}`,content:`${presentHotspots(story,state,chapter).map(id=>fixedHTML(chapter,id)).join('')}${availableTokens(state).filter(t=>t.chapter===chapter&&!isFixed(story,t)).map(t=>{
-        const item=story.items[t.id],appearance=itemPresentation(story,state.chapter,t.id,state),applicable=browserReadings(story,state,t.id).some(reading=>reading.encyclopedia.trim()),selected=tile(t.id)?.classList.contains('reading-selected'),visual=itemArtwork.visual(item,t.slots,name,asset,geometry,appearance.icon);
-        return `<button class="thing ${visual.className} ${creationLabels.has(t.id)?'newly-created':''} ${selected?'reading-selected pressed':''} ${chapter===state.chapter&&gold.has(t.id)?'goal-met':''}" data-item="${escape(t.id)}" style="left:${t.x}px;top:${t.y}px;z-index:${3+itemOrder.indexOf(t.id)};${visual.style}" aria-label="${escape(name(t.id))}">${visual.html}${applicable?'<span class="reading-indicator" aria-hidden="true">' + openBook + '</span>':''}</button>`;
+        const item=story.items[t.id],appearance=itemPresentation(story,state.chapter,t.id,state),selected=tile(t.id)?.classList.contains('reading-selected'),visual=itemArtwork.visual(item,t.slots,name,asset,geometry,appearance.icon);
+        return `<button class="thing ${visual.className} ${creationLabels.has(t.id)?'newly-created':''} ${selected?'reading-selected pressed':''} ${chapter===state.chapter&&gold.has(t.id)?'goal-met':''}" data-item="${escape(t.id)}" style="left:${t.x}px;top:${t.y}px;z-index:${3+itemOrder.indexOf(t.id)};${visual.style}" aria-label="${escape(name(t.id))}">${visual.html}${readingIndicator(t.id)}</button>`;
       }).join('')}${chapter===state.chapter&&state.arrivalDivider&&state.newItems.length?`<div class="arrival-divider" style="top:${Math.max(65,Math.min(...state.newItems.map(id=>state.tokens[id]?.y??844))-18)}px"><span>new items</span></div>`:''}`};
     }))}</div>`);
     const viewport=app.querySelector<HTMLElement>('.viewport')!;viewport.onscroll=()=>{if(chapterSlide||boardPress||Number(app.querySelector<HTMLElement>('.world')?.dataset.panelWidth)!==app.clientWidth)return;scheduleTutorialUpdate();if(viewport.scrollLeft!==expectedScroll){expectedScroll=viewport.scrollLeft;save();}}
@@ -1591,11 +1599,12 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   // Item IDs are name:/id: identities; the separate prefix keeps hotspot feedback unambiguous.
   function feedbackKey(element:HTMLElement){return element.dataset.item??`hotspot:${element.dataset.hotspot}`;}
-  function highlight(key:string,pressed=false){
+  function highlight(key:string,pressed:boolean){
     const isHotspot=key.startsWith('hotspot:'),id=isHotspot?key.slice(8):key,selected=isHotspot?undefined:tile(id);
     clearHighlights(selected);selected?.classList.add('pressed');selected?.classList.toggle('reading-selected',pressed);
     const locations=[...app.querySelectorAll<HTMLElement>('[data-hotspot]')];
     if(isHotspot)locations.filter(el=>el.dataset.hotspot===id).forEach(el=>el.classList.add('pressed'));
+    if(!pressed)return;
     try{
       const hints=partnerHints(story,state,{kind:isHotspot?'hotspot':'item',id},drag?.id===id&&drag.moved?'from':'either');
       hints.items.forEach(item=>tile(item)?.classList.add('possible'));

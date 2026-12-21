@@ -29,6 +29,8 @@ final class GameWebView: WKWebView, WKNavigationDelegate, WKUIDelegate {
         configuration.setURLSchemeHandler(BundledWebsite(), forURLScheme: "msw")
         configuration.userContentController.add(CombinationHaptics(), name: "makeSomethingHaptics")
         super.init(frame: .zero, configuration: configuration)
+        isOpaque = false
+        backgroundColor = UIColor(named: "LaunchBackground")
         navigationDelegate = self
         uiDelegate = self
         scrollView.contentInsetAdjustmentBehavior = .never

@@ -4,7 +4,7 @@
 
 We want players to see what they could make, form an idea and enjoy finding out whether it works. The [first player](#first-feedback) enjoyed learning about cooking from scratch. The [second player](#second-feedback) found a way to finish Breakfast without noticing what they were trying to make. Neither discovered the other stories.
 
-These are the changes we agreed to make. Implementation is pending. The linked sections of [UX](../../docs/ux.md) own the interaction details.
+These are the changes we agreed to make. The collection opening, alternating arrow cues and partner hints on pickup or press are implemented. The linked sections of [UX](../../docs/ux.md) own the interaction details.
 
 ### Make the result of a drop clear
 
@@ -26,7 +26,7 @@ The player missed the goals while concentrating on the ingredients. Show the cha
 
 On each fresh catalogue launch, show **Make Something Worthwhile** with thumbnails of all available stories. As the title fades, zoom into the selected cover, initially the first story and subsequently the remembered selection. The player lands in the existing carousel without an extra menu or compulsory gesture. Generate the opening entirely from the Markdown catalogue, with no bespoke illustration, fixed lineup or story-specific code.
 
-On first use, pulse the left and right arrows together, alternating with the **Start** arrow. Stop the horizontal cue after the first story change and the Start cue after entering a story. The opening shows the breadth of the collection. The arrows show how to browse it.
+On first use, pulse the left and right arrows together, alternating with the **Start** arrow. Stop the horizontal cue after the first cover change and the Start cue after entering a story. Keep the horizontal cue across launches if the player has only played Cookbook without browsing. The opening shows the breadth of the collection. The arrows show how to browse it.
 
 Keep the current distinction between a fresh launch and resuming the app. On a warm resume, keep the screen the player left. Skip the opening animation on Home and direct story links. [Catalogue and launch behaviour](../../docs/ux.md#catalogue-and-story-identity)
 

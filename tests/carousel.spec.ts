@@ -17,6 +17,86 @@ Make a kit.
 The kit is ready.
 `;
 
+for (const mode of ['tab', 'standalone', 'iphone', 'ipad-a16-portrait']) {
+  test(`the opening zoom follows the remembered cover and fades controls in over the last 250 ms in ${mode} mode`, async ({page}) => {
+    const deviceTiming = mode !== 'tab';
+    if (mode === 'standalone') await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', {value:true}));
+    else if (deviceTiming) await page.addInitScript(id => localStorage.setItem('make-something-device-preview-v1', id), mode);
+    await page.setViewportSize({width:820, height:1180});
+    await page.addInitScript(() => localStorage.setItem('make-something-carousel-v1:/', 'stories/mars/mars.md'));
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    const opening = page.locator('.collection-opening');
+    await page.waitForFunction(() => {
+      if (!document.querySelector('.collection-opening.zooming')) return false;
+      for (const animation of document.getAnimations()) {
+        if (!(animation instanceof CSSAnimation)) animation.pause();
+      }
+      return true;
+    });
+    const check = await opening.evaluate((collection, total) => {
+      const slides = [...document.querySelectorAll<HTMLElement>('.carousel-slide')];
+      const selected = slides.findIndex(slide => !slide.hidden);
+      const covers = [...collection.querySelectorAll<HTMLImageElement>('.collection-covers img')];
+      const frame = document.querySelector<HTMLElement>('.carousel-frame')!;
+      const panel = slides[selected].querySelector<HTMLElement>('.carousel-panel')!;
+      const sample = (ms: number) => {
+        for (const animation of document.getAnimations()) if (animation.playState === 'paused') animation.currentTime = ms;
+        const tile = covers[selected].getBoundingClientRect(), card = frame.getBoundingClientRect();
+        const error = Math.max(Math.abs(tile.x - card.x), Math.abs(tile.y - card.y), Math.abs(tile.width - card.width), Math.abs(tile.height - card.height));
+        return {error, opacity:Number(getComputedStyle(panel).opacity), width:card.width};
+      };
+      sample(750);
+      const titleOpacity = Number(getComputedStyle(collection).opacity) * Number(getComputedStyle(collection.querySelector('.collection-title')!).opacity);
+      const start = sample(0);
+      const rowTop = covers[0].getBoundingClientRect().top;
+      const fits = covers.every(cover => {
+        const box = cover.getBoundingClientRect();
+        return box.top === rowTop && box.left >= 0 && box.top >= 0 && box.bottom <= innerHeight && box.right <= innerWidth &&
+          Math.abs(box.width / box.height - frame.clientWidth / frame.clientHeight) < .001;
+      });
+      return {fits, titleOpacity, complete:covers.length === slides.length && covers.every(cover => cover.naturalWidth > 0),
+        start, early:sample(100), middle:sample(total / 2), landing:sample(total - 125),
+        slowing:sample(total - 100), nearEnd:sample(total - 50), end:sample(total), width:frame.clientWidth};
+    }, deviceTiming ? 1000 : 500);
+    expect(check.complete && check.fits).toBe(true);
+    expect(check.start.error).toBeLessThan(1);
+    expect(check.middle.error).toBeLessThan(1);
+    if (deviceTiming) {
+      expect(check.early.width).toBeGreaterThan(check.start.width);
+      expect(check.titleOpacity).toBe(1);
+      expect(check.middle.width).toBeLessThan(check.end.width / 4);
+      expect(check.slowing.width).toBeGreaterThan(check.end.width * .9);
+      expect(check.end.width - check.nearEnd.width).toBeLessThan(check.nearEnd.width - check.slowing.width);
+    } else {
+      expect(check.early.width).toBeGreaterThan(check.start.width);
+      expect(check.early.width - check.start.width).toBeLessThan((check.middle.width - check.start.width) / 4);
+    }
+    expect(check.end.width).toBeCloseTo(check.width, 0);
+    expect(check.middle.opacity).toBe(0);
+    expect(check.landing.opacity).toBeCloseTo(.5);
+    await page.evaluate(() => document.getAnimations().forEach(animation => animation.play()));
+    await expect(opening).toHaveCount(0);
+    await expect(page.locator('.is-settled h2')).toHaveText('Mission to Mars');
+  });
+}
+
+test('the opening panel has its final contrast even when the cover loads after the zoom', async ({page}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', {value:true}));
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/cookbook/assets/cover.webp', async route => { await pending; await route.continue(); });
+  const slide = page.locator('.carousel-slide.is-settled');
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await page.waitForSelector('.collection-opening.zooming');
+    expect(await slide.getAttribute('data-ink')).toBe('dark');
+    await expect(page.locator('.collection-opening')).toHaveCount(0);
+    expect(await slide.getAttribute('data-ink')).toBe('dark');
+  } finally { release(); }
+  await slide.locator('.carousel-art').evaluate((image: HTMLImageElement) => image.decode());
+  await expect(slide).toHaveAttribute('data-ink', 'dark');
+});
+
 test('the automatic chapter popup previews live edits on reentry from the carousel', async ({page}) => {
   await page.setViewportSize({width:1100, height:800});
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -473,6 +553,8 @@ test('the carousel blur follows visible text and keeps long descriptions scrolla
       return {height:end - clip.top, margin:end - lastLine, pointer:getComputedStyle(canvas).pointerEvents};
     });
   };
+  // The painted backdrop now scales with the cover during the opening.
+  await expect(page.locator('.collection-opening')).toHaveCount(0);
   const short = await layer();
   expect(short.pointer).toBe('none');
   expect(short.margin).toBeGreaterThanOrEqual(7);

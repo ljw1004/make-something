@@ -61,13 +61,13 @@ test('carousel debug resets this catalogue’s tutorials and all listed stories 
   const open = page.getByRole('button', {name:'Toggle carousel debug panel'});
   await open.click();
   const panel = page.getByRole('dialog', {name:'Carousel debug'});
-  await expect(panel.getByRole('status')).toHaveText('5/7 tutorials shown');
+  await expect(panel.getByRole('status')).toHaveText('6/8 tutorials shown');
   const close = panel.getByRole('button', {name:'Close', exact:true});
   await expect(close).toBeFocused();
   const reset = panel.getByRole('button', {name:'Reset tutorials and stories', exact:true});
   expect((await close.boundingBox())!.y).toBeGreaterThan((await reset.boundingBox())!.y);
   await reset.click();
-  await expect(panel.getByRole('status')).toHaveText('1/7 tutorials shown');
+  await expect(panel.getByRole('status')).toHaveText('2/8 tutorials shown');
   await expect(launchLabels).toHaveText(Array(keys.storyCount).fill('Start'));
   expect(await page.evaluate(({clear, keep, opening}) => ({
     opening:localStorage.getItem(opening),
@@ -91,9 +91,9 @@ test('the right-hand pane fits beside a working carousel and adapts to a modal o
   const toggle = page.getByRole('button', {name:'Toggle carousel debug panel'});
   const panel = page.getByRole('dialog', {name:'Carousel debug'});
   await toggle.click();
-  await expect(panel.getByRole('status')).toHaveText('0/7 tutorials shown');
+  await expect(panel.getByRole('status')).toHaveText('0/8 tutorials shown');
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await expect(panel.getByRole('status')).toHaveText('1/7 tutorials shown');
+  await expect(panel.getByRole('status')).toHaveText('2/8 tutorials shown');
   await expect(page.locator('.story-carousel')).toHaveCSS('width', '390px');
   expect((await panel.boundingBox())!.x).toBe(390);
   await page.getByRole('button', {name:'History of ideas', exact:true}).click();
@@ -112,7 +112,7 @@ test('the right-hand pane fits beside a working carousel and adapts to a modal o
   await page.getByRole('button', {name:'Begin',exact:true}).click();
   await expect(page.locator('.tutorial-overlay[data-tutorial="drag"]')).toBeVisible();
   await page.goBack();
-  await expect(panel.getByRole('status')).toHaveText('2/7 tutorials shown');
+  await expect(panel.getByRole('status')).toHaveText('3/8 tutorials shown');
 });
 
 for (const reload of [false, true]) {

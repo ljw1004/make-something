@@ -35,43 +35,75 @@ async function verticalFlick(client: CDPSession, y: number, delta: number, x = 2
   await touch(client, 'touchEnd', 0, 0, start + .036);
 }
 
-test('the Start cue follows cover selection and survives a failed entry until a story starts', async ({page}) => {
+async function expectArrowCues(page: Page, browse: boolean, start: boolean) {
+  await expect(page.locator('.collection-opening')).toHaveCount(0);
+  const duration = browse && start ? '2.4s' : '1.2s';
+  const slide = page.locator('.is-settled');
+  await expect(slide.locator('.carousel-action svg')).toHaveCSS('animation-duration', start ? duration : '0s');
+  for (const button of ['prev', 'next']) {
+    await expect(slide.locator(`.carousel-${button} svg`)).toHaveCSS('animation-duration', browse ? duration : '0s');
+  }
+}
+
+test('carousel arrows alternate until browsing, then Start alone survives a failed entry', async ({page}) => {
   await serveStory(page);
   await page.route('**/stories/creation/creation.md', route => route.fulfill({status:503, body:'Unavailable'}));
   await page.goto('/');
   const action = page.locator('.carousel-slide:visible .carousel-action');
-  await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
+  const arrows = page.locator('.is-settled .carousel-bar svg');
+  await expectArrowCues(page, true, true);
   await expect(action).toHaveCSS('animation-name', 'none');
-  const arrow = action.locator('svg');
-  const pulse = await arrow.evaluate(el => {
-    const animation = el.getAnimations()[0];
+  const pulses = await arrows.evaluateAll(nodes => nodes.map(node => {
+    const animation = node.getAnimations()[0];
     animation.pause();
-    animation.currentTime = 0;
-    const resting = el.getBoundingClientRect().width;
-    const shaft = el.querySelector('path')!;
-    const thin = parseFloat(getComputedStyle(shaft).strokeWidth);
-    animation.currentTime = Number(animation.effect!.getTiming().duration) / 2;
-    return {growth:el.getBoundingClientRect().width / resting, heavier:parseFloat(getComputedStyle(shaft).strokeWidth) > thin};
-  });
-  expect(pulse.growth).toBeCloseTo(1.55, 2);
-  expect(pulse.heavier).toBe(true);
+    const sample = (ms: number) => {
+      animation.currentTime = ms;
+      return [Number(getComputedStyle(node).scale), parseFloat(getComputedStyle(node.querySelector('path')!).strokeWidth)];
+    };
+    return {start:!!node.closest('.carousel-action'), first:sample(600), second:sample(1800)};
+  }));
+  const peak = [1.55, 2.8], rest = [1, 1.5];
+  for (const pulse of pulses) {
+    expect(pulse.first).toEqual(pulse.start ? rest : peak);
+    expect(pulse.second).toEqual(pulse.start ? peak : rest);
+  }
+  await page.getByRole('button', {name:'Cookbook', exact:true}).click();
+  await expectArrowCues(page, true, true);
   await page.getByRole('button', {name:'Creation', exact:true}).click();
   await expect(action).toHaveText('Start');
-  await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
+  await expectArrowCues(page, false, true);
   await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(action.locator('svg')).toHaveCSS('animation-name', 'none');
+  await expectArrowCues(page, false, false);
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.locator('.carousel-slide:visible a[data-story]').click();
   await expect(page.getByRole('button', {name:'Try again'})).toBeVisible();
   await page.goBack();
-  await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
+  await expectArrowCues(page, false, true);
   await page.goto('/index.html?story=stories/cookbook/cookbook.md');
   await page.getByRole('button', {name:'Start', exact:true}).focus();
   await page.keyboard.press('Enter');
   await expect(begin(page)).toBeVisible();
   await page.goto('/');
   await expect(action).toHaveText('Start');
-  await expect(action.locator('svg')).toHaveCSS('animation-name', 'none');
+  await expectArrowCues(page, false, false);
+});
+
+test('playing Cookbook leaves browsing hints on the next launch until a cover change', async ({page}) => {
+  await serveStory(page);
+  await page.goto('/');
+  await card(page).click();
+  await begin(page).click();
+  await page.locator('[data-item="name:Frame"]').dragTo(page.locator('[data-item="name:Tool"]'));
+  await expect(page.locator('[data-item="name:Kit"]')).toBeVisible();
+
+  await page.goto('/');
+  await expect(card(page)).toContainText('Continue');
+  await expectArrowCues(page, true, false);
+  await page.getByRole('button', {name:'Next story'}).click();
+  await expect(page.locator('.is-settled h2')).toHaveText('Creation');
+  await expectArrowCues(page, false, false);
+  await page.reload();
+  await expectArrowCues(page, false, false);
 });
 
 test('returning after a real entry retires Start for the session when storage is full', async ({page}) => {
@@ -82,9 +114,9 @@ test('returning after a real entry retires Start for the session when storage is
   await serveStory(page);
   await page.goto('/');
   const action = card(page).locator('.carousel-action');
-  await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
+  await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-alternating-pulse');
   await page.getByRole('button', {name:'Toggle carousel debug panel'}).click();
-  await expect(page.getByRole('status')).toHaveText('1/7 tutorials shown');
+  await expect(page.getByRole('status')).toHaveText('2/8 tutorials shown');
   await card(page).click();
   await expect(begin(page)).toBeVisible();
   await page.goBack();
@@ -99,7 +131,7 @@ test('a pre-release save leaves the catalogue at Start', async ({page}) => {
   });
   await page.goto('/');
   await expect(card(page).locator('.carousel-action')).toHaveText('Start');
-  await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
+  await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'tutorial-alternating-pulse');
 });
 
 test('a Start swipe previews the introduction and a Continue swipe opens the board directly', async ({browser}) => {
@@ -109,6 +141,11 @@ test('a Start swipe previews the introduction and a Continue swipe opens the boa
     await serveStory(page);
     await page.goto('/');
     const client = await context.newCDPSession(page);
+    await touch(client,'touchStart',300,220);
+    await touch(client,'touchMove',140,220);
+    await expect(page.locator('.carousel-slide:visible')).toHaveCount(2);
+    await client.send('Input.dispatchTouchEvent', {type:'touchCancel',touchPoints:[]});
+    await expectArrowCues(page, true, true);
     await touch(client,'touchStart',20,690);
     await touch(client,'touchMove',20,390);
     await expect.poll(() => offset(catalogue(page))).toBe(-300);
@@ -128,7 +165,7 @@ test('a Start swipe previews the introduction and a Continue swipe opens the boa
     await expect(board(page)).toHaveCount(0);
     expect(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('combination-progress-v2:')))).toBe(false);
     await expect(page).toHaveURL('/');
-    await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'tutorial-start-pulse');
+    await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'tutorial-alternating-pulse');
 
     await verticalFlick(client, 690, -40);
     await expect(page).toHaveURL(storyURL);

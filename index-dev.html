@@ -95,6 +95,10 @@
       document.querySelector('link[rel="apple-touch-icon"]').remove();
       document.querySelector('meta[name="theme-color"]').content = '#172830';
     } else {
+      if (!location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        catalogue.classList.add('catalogue-starting');
+        setTimeout(() => catalogue.classList.remove('catalogue-starting'), 3000);
+      }
       catalogue.innerHTML = catalogue.querySelector('noscript').textContent;
     }
     player.remove();

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('ordinary item hover uses highlighting without a native drag tooltip', async ({page}) => {
+test('hover identifies a card without a native tooltip and pickup reveals its partner', async ({page}) => {
   const manuscript = `# Tooltip fixture
 ## Workshop
 Make a kit.
@@ -27,6 +27,10 @@ Make a kit.
   expect(await frame.getAttribute('title')).toBeNull();
   await expect(frame).toHaveAccessibleName('Frame');
   await expect(frame).toHaveClass(/\bpressed\b/);
-  await expect(page.locator('[data-item="name:Tool"]')).toHaveClass(/\bpossible\b/);
-  expect(await page.locator('[data-item="name:Tool"]').getAttribute('title')).toBeNull();
+  const tool = page.locator('[data-item="name:Tool"]');
+  await expect(tool).not.toHaveClass(/\bpossible\b/);
+  await page.mouse.down();
+  await expect(tool).toHaveClass(/\bpossible\b/);
+  expect(await tool.getAttribute('title')).toBeNull();
+  await page.mouse.up();
 });

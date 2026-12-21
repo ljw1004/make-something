@@ -50,11 +50,13 @@ test('icons use intrinsic quarter sizes, partner name badges and circular select
   await window.hover();
   await expect(window.locator('.icon-name')).toHaveText('Window');
   await expect(window.locator('.icon-name')).toBeVisible();
+  await expect(house.locator('.icon-name')).toBeHidden();
+  await page.mouse.down();
   await expect(house.locator('.icon-name')).toBeVisible();
   await expect(mat.locator('.icon-name')).toBeHidden();
   expect(await window.evaluate(element => ({style: getComputedStyle(element, '::after').borderStyle, radius: getComputedStyle(element, '::after').borderRadius}))).toEqual({style: 'dotted', radius: '50%'});
   expect(await house.evaluate(element => getComputedStyle(element, '::after').borderRadius)).toBe('8px');
-  await window.click(); await page.mouse.move(5, 600);
+  await page.mouse.up(); await page.mouse.move(5, 600);
   await expect(house.locator('.icon-name')).toBeVisible();
   await expect(house.locator('.icon-name')).toBeHidden({timeout: 1500});
   await house.focus();
@@ -340,9 +342,13 @@ for(const transparent of [false,true])test(`${transparent?'fully transparent':'p
   expect(before.x+before.width/2-board.x).toBeCloseTo(390*.77,1);
   expect(before.y+before.height/2-board.y).toBeCloseTo(844*.65,1);
   await page.locator('[data-item="name:Stone"]').hover();
+  await expect(hotspot.locator('.icon-name')).toBeHidden();
+  await page.mouse.down();
   await expect(hotspot).toHaveClass(/possible/);
   await expect(hotspot.locator('.icon-name')).toBeVisible();
-  await page.locator('[data-item="name:Stone"]').dragTo(hotspot);
+  await page.mouse.move(before.x+before.width/2,before.y+before.height/2);
+  await expect(hotspot).toHaveClass(/will-create/);
+  await page.mouse.up();
   const marker=page.locator('[data-item="name:Marker"]');
   await expect(marker).toBeVisible();
   expect(await image!.evaluate(node=>node.isConnected)).toBe(true);
@@ -392,12 +398,27 @@ for(const icons of [true,false])test(`${icons?'icon':'text'} hotspot hints conne
   await openFixture(page,icons?cellarManuscript:cellarManuscript.replace(/^  - icon:.*\n/gm,''));
   const dough=page.locator('[data-item="name:Dough"]'),starter=page.locator('[data-item="name:Wild starter"]'),cellar=page.locator('[data-hotspot="name:Warm cellar"]'),salt=page.locator('[data-item="name:Salt"]'),risen=page.locator('[data-item="name:Risen dough"]');
   for(const [selected,partner] of [[dough,starter],[starter,dough]]){
-    await selected.hover();await expect(cellar).toHaveClass(/possible/);await expect(partner).not.toHaveClass(/possible/);await expect(salt).not.toHaveClass(/possible/);
+    await selected.hover();
+    await expect(cellar).not.toHaveClass(/possible/);
+    await page.mouse.down();
+    await expect(cellar).toHaveClass(/possible/);await expect(partner).not.toHaveClass(/possible/);await expect(salt).not.toHaveClass(/possible/);
     if(icons)await expect(cellar.locator('.icon-name')).toBeVisible();
+    await page.mouse.up();
   }
-  await cellar.hover();await expect(dough).toHaveClass(/possible/);await expect(starter).toHaveClass(/possible/);
+  await cellar.hover();
+  await expect(page.locator('.possible')).toHaveCount(0);
+  if(icons){
+    await expect(cellar.locator('.icon-name')).toBeVisible();
+    await expect(dough.locator('.icon-name')).toBeHidden();
+    await expect(starter.locator('.icon-name')).toBeHidden();
+  }
+  await page.mouse.down();
+  await expect(dough).toHaveClass(/possible/);await expect(starter).toHaveClass(/possible/);
   if(icons){await expect(dough.locator('.icon-name')).toBeVisible();await expect(starter.locator('.icon-name')).toBeVisible();}
-  await page.mouse.move(5,700);await expect(dough).not.toHaveClass(/possible/);
+  await page.mouse.up();
+  await expect(dough).not.toHaveClass(/possible/);
+  await expect(cellar).toHaveClass(/pressed/);
+  await page.mouse.move(5,700);
   await cellar.focus();await expect(dough).not.toHaveClass(/possible/);await expect(starter).not.toHaveClass(/possible/);
   await expect(cellar).toHaveCSS('outline-style','none');
   if(icons)await expect(cellar.locator('.icon-name')).toBeHidden();
@@ -409,9 +430,10 @@ for(const icons of [true,false])test(`${icons?'icon':'text'} hotspot hints conne
   await expect(cellar).not.toHaveClass(/possible/);
   await expect(dough).not.toHaveClass(/reading-selected/); // The stationary mouse still supplies ordinary hover.
   await page.mouse.move(5,700);
-  await dough.hover();await expect(starter).toHaveClass(/possible/);
   const placed=(await dough.boundingBox())!;
-  await page.mouse.move(placed.x+5,placed.y+5);await page.mouse.down();await page.mouse.move(placed.x-20,placed.y+5);
+  await page.mouse.move(placed.x+5,placed.y+5);await page.mouse.down();
+  await expect(starter).toHaveClass(/possible/);
+  await page.mouse.move(placed.x-20,placed.y+5);
   await expect(starter).not.toHaveClass(/possible/);
   await page.mouse.move(placed.x+5,placed.y+5);await page.mouse.up();
   await starter.dragTo(dough);await expect(risen).toBeVisible();
@@ -426,13 +448,16 @@ test('placing Dough in the cellar prepares a later combination before Wild start
   await openFixture(page,preparation);
   const dough=page.locator('[data-item="name:Dough"]'),flour=page.locator('[data-item="name:Flour"]'),starter=page.locator('[data-item="name:Wild starter"]'),cellar=page.locator('[data-hotspot="name:Warm cellar"]');
   await expect(starter).toHaveCount(0);
-  await cellar.hover();await expect(dough).toHaveClass(/possible/);await expect(flour).not.toHaveClass(/possible/);
-  await dough.hover();await expect(cellar).toHaveClass(/possible/);
-  await dough.dragTo(cellar);await expect(cellar).not.toHaveClass(/possible/);await expect(starter).toHaveCount(0);
+  await cellar.click();await expect(dough).toHaveClass(/possible/);await expect(flour).not.toHaveClass(/possible/);
+  await dough.hover();await page.mouse.down();await expect(cellar).toHaveClass(/possible/);
+  const target=(await cellar.boundingBox())!;
+  await page.mouse.move(target.x+target.width/2,target.y+target.height/2);
+  await expect(cellar).toHaveClass(/will-place/);
+  await page.mouse.up();await expect(cellar).not.toHaveClass(/possible/);await expect(starter).toHaveCount(0);
   await flour.dragTo(page.locator('[data-item="name:Air"]'));
   await expect(starter).toBeVisible();
   await expect(flour).not.toHaveClass(/pressed/);
-  await starter.hover();await expect(dough).toHaveClass(/possible/);
+  await starter.click();await expect(dough).toHaveClass(/possible/);
   await starter.dragTo(dough);await expect(page.locator('[data-item="name:Risen dough"]')).toBeVisible();
 });
 

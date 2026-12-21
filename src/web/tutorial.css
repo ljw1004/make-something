@@ -54,14 +54,26 @@
 @media(prefers-reduced-motion:no-preference){
   .tutorial-label{animation:tutorial-label-pulse 5.2s ease-in-out infinite}
   .tutorial-idle-pickup .tutorial-label{animation:tutorial-lift 3.8s ease-in-out infinite}
-  #catalogue-app.tutorial-start:not([inert]):not(:has(+ .catalogue-player)) .carousel-slide.is-settled .carousel-action svg{
-    overflow:visible;animation:tutorial-start-pulse 1.2s ease-in-out infinite;
+  #catalogue-app:not([inert]):not(:has(+ .catalogue-player, .collection-opening)){
+    &.tutorial-browse .is-settled .carousel-arrow svg,
+    &.tutorial-start .is-settled .carousel-action svg{
+      overflow:visible;animation:var(--arrow-pulse,tutorial-arrow-pulse 1.2s) ease-in-out infinite;
+      & path{stroke-width:inherit}
+    }
+    &.tutorial-browse.tutorial-start{
+      --arrow-pulse:tutorial-alternating-pulse 2.4s;
+      /* Reverse the cycle so Start takes the second turn. */
+      & .carousel-action svg{animation-direction:reverse}
+    }
   }
-  .tutorial-start .carousel-action svg path{stroke-width:inherit}
 }
-@keyframes tutorial-start-pulse{
+@keyframes tutorial-arrow-pulse{
   0%,100%{scale:1;stroke-width:1.5}
   50%{scale:1.55;stroke-width:2.8}
+}
+@keyframes tutorial-alternating-pulse{
+  0%,50%,100%{scale:1;stroke-width:1.5}
+  25%{scale:1.55;stroke-width:2.8}
 }
 @keyframes tutorial-lift{0%,20%,100%{translate:0 0}10%{translate:0 -4px}}
 /* Echo the goal reminder's quick amber peak and 800ms fade at the label's edge. */

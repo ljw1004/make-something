@@ -109,16 +109,21 @@ function paintBackdrop(context: CanvasRenderingContext2D, art: HTMLImageElement,
 
 export function watchCarouselContrast(frame: HTMLElement) {
   const blocked = new WeakMap<HTMLImageElement, string>();
-  const refresh = () => {
+  const refresh = (preview?: HTMLImageElement) => {
     // Rectangles during a story's 3D turn are projected out of scene space.
+    if (frame.parentElement?.querySelector('.collection-opening.zooming')) return;
     if (frame.dataset.storyFlip && frame.dataset.storyFlip !== 'waiting') return;
     for (const slide of frame.querySelectorAll<HTMLElement>('.carousel-slide:not([hidden])')) {
-      const art = slide.querySelector<HTMLImageElement>('.carousel-art');
+      const cover = slide.querySelector<HTMLImageElement>('.carousel-art');
+      const art = preview ?? cover;
+      // A slow full-size image can outlast the opening. Preserve the preview's
+      // contrast until the decoded replacement can supply its own.
+      if (!preview && cover?.style.backgroundImage && slide.dataset.ink) continue;
       const description = slide.querySelector<HTMLElement>('.carousel-description');
       const canvas = slide.querySelector<HTMLCanvasElement>('.carousel-description-backdrop');
       if (!description || !canvas) continue;
       const clip = description.getBoundingClientRect();
-      const image = art?.getBoundingClientRect() ?? clip;
+      const image = cover?.getBoundingClientRect() ?? clip;
       const text = visibleText(description, clip, image);
       const context = canvas.getContext('2d', {willReadFrequently: true});
       if (!context || !text.length || !art?.complete || !art.naturalWidth || blocked.get(art) === art.currentSrc) {

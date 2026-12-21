@@ -98,6 +98,9 @@ test('hotspot mouse travel, including release-only and returning travel, never c
   await page.clock.pauseAt(new Date('2026-11-07T12:10:00Z'));
   const hotspot = station(page), box = (await hotspot.boundingBox())!, start = centre(box);
   const cdp = await page.context().newCDPSession(page);
+  await hotspot.hover();
+  await expect(hotspot.locator('.reading-indicator')).toBeVisible();
+  await expect(page.locator('.possible')).toHaveCount(0);
   for (const travel of ['outward', 'returning', 'release-only']) {
     await hotspot.click();
     await cdp.send('Input.dispatchMouseEvent', {type: 'mousePressed', ...start, button: 'left', buttons: 1, clickCount: 1});

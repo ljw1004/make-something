@@ -2,16 +2,19 @@ import { existsSync, statSync, readFileSync } from 'node:fs';
 import { resolve, relative, isAbsolute } from 'node:path';
 import type { Plugin } from 'vite';
 import { loadStory, storyIds } from '../story/load.ts';
+import {catalogueThumbnails} from './thumbnails.ts';
 import { renderCatalogue, renderTerminalCatalogue } from './catalogue.ts';
 
 /** Root HTML is generated output; development always reads the editable templates. */
 export function sitePages(): Plugin {
   let root: string;
+  let thumbnail: ReturnType<typeof catalogueThumbnails>;
   let nativeCatalogue: string;
   return {
     name: 'site-pages',
     configResolved(config) {
       root = config.root;
+      thumbnail = catalogueThumbnails(root);
       const output = resolve(root, config.build.outDir);
       const rootFromOutput = relative(output, root);
       const containsRoot = rootFromOutput === '' || (rootFromOutput !== '..' && !rootFromOutput.startsWith('../') && !isAbsolute(rootFromOutput));
@@ -55,17 +58,24 @@ export function sitePages(): Plugin {
     transformIndexHtml: {
       // Insert artwork after Vite's HTML processing so it stays an ordinary URL.
       order: 'post',
-      handler(html, context) {
+      async handler(html, context) {
         if (!html.includes('<!-- story-catalogue -->') && !html.includes('<!-- terminal-catalogue -->')) return html;
         const entries = storyIds(root).map(path => {
           const { story } = loadStory(resolve(root, path));
           return { path, title: story.title, cover: story.cover ?? story.chapters[0]?.image, description: story.description };
         });
-        if (html.includes('<!-- story-catalogue -->') && context.bundle) {
-          nativeCatalogue = renderCatalogue(entries.filter(entry => entry.path.startsWith('stories/')));
+        if (html.includes('<!-- terminal-catalogue -->')) {
+          return html.replace('<!-- terminal-catalogue -->', () => renderTerminalCatalogue(entries));
         }
-        return html.replace('<!-- story-catalogue -->', () => renderCatalogue(entries))
-          .replace('<!-- terminal-catalogue -->', () => renderTerminalCatalogue(entries));
+        const icon = thumbnail('assets/homescreen.png');
+        const illustrated = await Promise.all(entries.map(async entry => ({
+          ...entry, thumbnail: entry.cover && await thumbnail(entry.cover, entry.path),
+        })));
+        const logo = await icon;
+        if (context.bundle) {
+          nativeCatalogue = renderCatalogue(illustrated.filter(entry => entry.path.startsWith('stories/')), logo);
+        }
+        return html.replace('<!-- story-catalogue -->', () => renderCatalogue(illustrated, logo));
       },
     },
     generateBundle: {

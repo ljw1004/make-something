@@ -8,6 +8,7 @@ const openingKey = (url: string) => `combination-tutorial-opening-v1:${encodeURI
 const goalsOpenedKey = (catalogue: string) => `combination-tutorial-options-v1:${encodeURIComponent(catalogue)}`;
 const sessionGoalsOpened = new Set<string>();
 const oldDragPrefix = 'combination-tutorial-drag-v2:';
+const carouselKinds = ['browse', 'start'] as const;
 const tutorialKinds = ['drag', 'explore', 'remaining-goals', 'hotspot', 'encyclopedia', 'options'] as const;
 export type TutorialKind = typeof tutorialKinds[number];
 export function isTutorialKind(value: unknown): value is TutorialKind {
@@ -41,6 +42,20 @@ function previousOpeningCount(store: Store, catalogue: string, manuscript: strin
   return count;
 }
 
+const browseKey = (catalogue: string) => `combination-tutorial-browse-v1:${encodeURIComponent(catalogue)}`;
+const sessionBrowsed = new Set<string>();
+
+export function recordCoverChange(catalogue: string) {
+  try { localStorage.setItem(browseKey(catalogue), 'true'); }
+  catch { sessionBrowsed.add(catalogue); }
+}
+
+export function hasChangedCover(catalogue: string) {
+  if (sessionBrowsed.has(catalogue)) return true;
+  try { return localStorage.getItem(browseKey(catalogue)) === 'true'; }
+  catch { return false; }
+}
+
 const entryKey = (catalogue: string) => `combination-tutorial-entry-v1:${encodeURIComponent(catalogue)}`;
 const sessionEntries = new Set<string>();
 
@@ -64,7 +79,7 @@ export function hasEnteredStory(catalogue: string) {
 const sessionShown = new Set<string>();
 
 /** Return true on the first appearance, so a restored reminder stays quiet. */
-export function recordTutorialShown(scope: string, kind: TutorialKind | 'start') {
+export function recordTutorialShown(scope: string, kind: TutorialKind | typeof carouselKinds[number]) {
   const key = shownKey(scope, kind);
   try {
     if (localStorage.getItem(key) === 'true') return false;
@@ -79,11 +94,13 @@ export function recordTutorialShown(scope: string, kind: TutorialKind | 'start')
 export function catalogueTutorialCount(catalogue: string, manuscripts: readonly string[]) {
   const wasShown = (key: string) => sessionShown.has(key) || localStorage.getItem(key) === 'true';
   const shown = tutorialKinds.filter(kind => manuscripts.some(url => wasShown(shownKey(url, kind))));
-  const start = wasShown(shownKey(catalogue, 'start'));
-  return {shown: shown.length + Number(start), total: tutorialKinds.length + 1};
+  const carousel = carouselKinds.filter(kind => wasShown(shownKey(catalogue, kind)));
+  return {shown: shown.length + carousel.length, total: tutorialKinds.length + carouselKinds.length};
 }
 
 export function resetCatalogueTutorials(catalogue: string, manuscripts: readonly string[]) {
+  sessionBrowsed.delete(catalogue);
+  localStorage.removeItem(browseKey(catalogue));
   sessionGoalsOpened.delete(goalsOpenedKey(catalogue));
   localStorage.removeItem(goalsOpenedKey(catalogue));
   sessionEntries.delete(catalogue);
@@ -93,7 +110,7 @@ export function resetCatalogueTutorials(catalogue: string, manuscripts: readonly
     sessionShown.delete(key);
     localStorage.removeItem(key);
   };
-  clearShown(catalogue, 'start');
+  for (const kind of carouselKinds) clearShown(catalogue, kind);
   localStorage.setItem(openingKey(catalogue), '0');
   localStorage.removeItem(advancedKey(catalogue));
   for (const manuscript of manuscripts) {

@@ -183,21 +183,27 @@ for (const station of [false, true]) test(`a slide exposing a ${station ? 'hotsp
   await expect(target).not.toHaveClass(/pressed/);
   await expect(target.locator('.icon-name')).toBeHidden();
   await expect(item(page,'A')).not.toHaveClass(/possible/);
-  if (station) await page.mouse.down();
-  else await page.mouse.move(x + 2, y);
+  if (!station) {
+    await page.mouse.move(x + 2, y);
+    await expect(target.locator('.icon-name')).toBeVisible();
+    await expect(item(page,'A')).not.toHaveClass(/possible/);
+  }
+  await page.mouse.down();
   await expect(target).toHaveClass(/pressed/);
   await expect(item(page,'A')).toHaveClass(/possible/);
-  if (station) await page.mouse.up();
+  await page.mouse.up();
 });
 
 test('hovering another item replaces release feedback immediately and survives its former deadline',async({page})=>{
   await page.clock.install();await openFixture(page);
   const a=item(page,'A'),b=item(page,'B'),c=item(page,'C');
-  await a.click();await b.hover();
+  await a.click();
+  await expect(b).toHaveClass(/possible/);
+  await b.hover();
   expect(await b.evaluate(el=>el.classList.contains('pressed'))).toBe(true);
-  await expect(c).not.toHaveClass(/possible/);
+  expect(await page.locator('.possible').count()).toBe(0);
   await page.clock.runFor(450);
-  await expect(b).toHaveClass(/pressed/);await expect(a).toHaveClass(/possible/);
+  await expect(b).toHaveClass(/pressed/);await expect(a).not.toHaveClass(/possible/);
   await c.hover();await expect(c).toHaveClass(/pressed/);
 });
 

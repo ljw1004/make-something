@@ -2,7 +2,7 @@ import { posix } from 'node:path';
 import { escape, markdown } from '../web/markdown.ts';
 import { resolveStoryAsset, storyQuery } from '../web/story-document.ts';
 
-export interface CatalogueEntry { path: string; title: string; description: string; cover?: string }
+export interface CatalogueEntry { path: string; title: string; description: string; cover?: string; thumbnail?: string }
 
 /** Catalogue prose still belongs to its manuscript, not the catalogue directory. */
 function catalogueAsset(storyPath: string): (reference: string) => string {
@@ -31,7 +31,7 @@ const carouselOrder = [
   'stories/theology/theology.md',
 ];
 
-export function renderCatalogue(entries: CatalogueEntry[]): string {
+export function renderCatalogue(entries: CatalogueEntry[], icon?: string): string {
   if (!entries.length) return '<main class="chooser"><h1>Make Something Worthwhile</h1><p>No stories are available.</p></main>';
   const rank = (path: string) => {
     const index = carouselOrder.indexOf(path);
@@ -41,12 +41,12 @@ export function renderCatalogue(entries: CatalogueEntry[]): string {
   const orderedEntries = entries.toSorted((a, b) => rank(a.path) - rank(b.path));
   const arrow = (left: boolean) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${left ? 'm15 4-8 8 8 8' : 'm9 4 8 8-8 8'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const enter = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><path d="M12 6v11m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
-  return `<main class="story-carousel" aria-label="Make Something Worthwhile stories"><h1 class="sr-only">Make Something Worthwhile</h1><div class="carousel-frame">
+  return `<main class="story-carousel" aria-label="Make Something Worthwhile stories"><h1 class="sr-only"${icon ? ` data-icon="${escape(icon)}"` : ''}>Make Something Worthwhile</h1><div class="carousel-frame">
     ${orderedEntries.map((entry, index) => {
       const href = `index.html${storyQuery(entry.path)}`;
       const cover = entry.cover ? catalogueAsset(entry.path)(entry.cover) : '';
       return `<section class="carousel-slide"${index ? ' hidden' : ''} aria-label="${escape(entry.title)}">
-        ${cover ? `<img class="carousel-art" ${index ? 'loading="lazy"' : 'fetchpriority="high"'} src="${escape(cover)}" alt="" draggable="false">` : ''}
+        ${cover ? `<img class="carousel-art" loading="lazy"${entry.thumbnail ? ` data-thumbnail="${escape(entry.thumbnail)}"` : ''} src="${escape(cover)}" alt="" draggable="false">` : ''}
         <nav class="carousel-dots" aria-label="Choose a story">${orderedEntries.map((destination, dot) => `<button type="button" aria-label="${escape(destination.title)}" ${dot === index ? 'aria-current="true"' : ''}></button>`).join('')}</nav>
         <div class="carousel-panel">
           <div class="carousel-bar"><a href="${escape(href)}" data-story="${escape(entry.path)}"><h2 class="story-title">${escape(entry.title)}</h2><span class="carousel-action"><span data-launch-label>Start</span>${enter}</span></a>

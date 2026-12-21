@@ -38,7 +38,9 @@ export function setHomeScreenIdentity(identity: HomeScreenIdentity) {
   const touchIcon = document.createElement('link');
   touchIcon.rel = 'apple-touch-icon'; touchIcon.href = identity.icon;
   document.head.append(touchIcon);
-  const image = new Image(); image.src = identity.icon;
+  const image = new Image();
+  image.fetchPriority = 'low';
+  image.src = identity.icon;
   void image.decode().then(() => {
     if (generation !== update) return;
     const manifest = document.createElement('link'); manifest.rel = 'manifest';

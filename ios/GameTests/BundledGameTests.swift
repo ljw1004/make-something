@@ -25,7 +25,7 @@ final class BundledGameTests: XCTestCase {
     func testNativeArtworkAndStatusBarBlurUseTheWindowEdges() async throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let game = try XCTUnwrap(scene.windows.lazy.compactMap { self.findGame(in: $0) }.first)
-        try await wait("!!document.querySelector('.carousel-art')?.naturalWidth", in: game)
+        try await wait("!document.querySelector('.collection-opening') && !!document.querySelector('.is-settled .carousel-art')?.naturalWidth", in: game)
         let window = try XCTUnwrap(game.window)
         XCTAssertEqual(game.convert(game.bounds, to: window), window.bounds)
 

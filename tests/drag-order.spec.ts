@@ -53,7 +53,7 @@ for (const icons of [false, true]) test(`${icons ? 'icons' : 'cards'} keep incom
   expect(await topAt(page, overlap)).toBe('name:A');
   await page.waitForTimeout(450); // Let the release-feedback window end before hovering B.
   await page.mouse.move(exposed.x, exposed.y);
-  await expect(b).toHaveClass(/pressed/); await expect(c).toHaveClass(/possible/);
+  await expect(b).toHaveClass(/pressed/); await expect(c).not.toHaveClass(/possible/);
   expect(await topAt(page, overlap)).toBe('name:A');
   expect(await zIndex(b)).toBeLessThan(await zIndex(a));
   await b.focus();
@@ -74,6 +74,8 @@ for (const icons of [false, true]) test(`${icons ? 'icons' : 'cards'} keep incom
   // B is partly covered by A. Its amber combination cue must stay beneath A too.
   const ingredient = (await c.boundingBox())!;
   await page.mouse.move(ingredient.x + 10, ingredient.y + 10); await page.mouse.down();
+  await expect(b).toHaveClass(/possible/);
+  expect(await topAt(page, overlap)).toBe('name:A');
   await page.mouse.move(exposed.x, exposed.y, {steps: 4});
   await expect(b).toHaveClass(/will-create/);
   expect(await zIndex(b)).toBeLessThan(await zIndex(a));

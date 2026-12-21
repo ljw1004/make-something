@@ -1,4 +1,5 @@
-import {layoutRect, previewScale} from './device-preview.ts';
+import {openCollection} from './collection-opening.ts';
+import {layoutRect, previewScale, selectedDevice} from './device-preview.ts';
 import { escape } from './markdown.ts';
 import {mountCatalogueDebug} from './catalogue-debug.ts';
 import {isHomeScreenApp, setHomeScreenIdentity} from './home-screen.ts';
@@ -8,7 +9,7 @@ import {connectCataloguePlayer} from './catalogue-player.ts';
 import {viewportBoard} from './board-geometry.ts';
 import {catalogueStoryStatus} from './chapter-recovery.ts';
 import {storyProgressKey} from './progress-keys.ts';
-import {hasEnteredStory, recordTutorialShown} from './tutorial-progress.ts';
+import {hasChangedCover, hasEnteredStory, recordCoverChange, recordTutorialShown} from './tutorial-progress.ts';
 import {selectedStory, selectStory} from './carousel-selection.ts';
 import {completesSwipe, SwipeMotion} from './swipe.ts';
 
@@ -26,10 +27,13 @@ export function mountCatalogue(app: HTMLDivElement) {
   const catalogue = new URL('index.html', root).href;
   const manuscripts = storyLinks.map(link => new URL(link.dataset.story!, root).href);
   let debug: ReturnType<typeof mountCatalogueDebug>;
-  function recordStartCue() {
-    const arrow = app.querySelector('.is-settled .carousel-action svg');
-    if (arrow && !document.hidden && getComputedStyle(arrow).animationName === 'tutorial-start-pulse' && recordTutorialShown(catalogue, 'start')) {
-      debug?.refreshCountIfOpen();
+  function recordArrowCues() {
+    if (document.hidden) return;
+    for (const [kind, selector] of [['browse', '.carousel-prev'], ['start', '.carousel-action']] as const) {
+      const arrow = app.querySelector(`.is-settled ${selector} svg`);
+      if (arrow && getComputedStyle(arrow).animationName !== 'none' && recordTutorialShown(catalogue, kind)) {
+        debug?.refreshCountIfOpen();
+      }
     }
   }
   function refreshLinks() {
@@ -42,9 +46,9 @@ export function mountCatalogue(app: HTMLDivElement) {
       } catch { /* A blocked storage area should not block access to the stories. */ }
       link.querySelector('[data-launch-label]')!.textContent = canContinue ? 'Continue' : 'Start';
     });
-    const pending = !hasEnteredStory(catalogue);
-    app.classList.toggle('tutorial-start', pending);
-    if (pending) recordStartCue();
+    app.classList.toggle('tutorial-start', !hasEnteredStory(catalogue));
+    app.classList.toggle('tutorial-browse', slides.length > 1 && !hasChangedCover(catalogue));
+    recordArrowCues();
   }
 
   const bookmark = location.hash.slice(1);
@@ -99,6 +103,17 @@ export function mountCatalogue(app: HTMLDivElement) {
     frame.append(repeatArrows);
     const pendingSteps: {step: number; focus?: string}[] = [];
 
+    const returning = takeCatalogueReturn();
+    let opening = app.classList.contains('catalogue-starting') && !returning;
+    app.classList.remove('catalogue-starting');
+
+    function preloadNeighbors() {
+      for (const index of [wrap(current - 1), wrap(current + 1)]) {
+        const art = slides[index].querySelector<HTMLImageElement>('.carousel-art');
+        if (art) art.loading = 'eager';
+      }
+    }
+
     function show(index: number, remember = true) {
       clearTimeout(settling); settling = 0; incoming = undefined; repeatArrows.hidden = true;
       current = wrap(index);
@@ -108,11 +123,12 @@ export function mountCatalogue(app: HTMLDivElement) {
         slide.style.removeProperty('transform');
         slide.classList.remove('is-settling', 'is-arrow-settling');
       });
-      // Ask the browser for the immediate neighbors before the player swipes.
-      for (const index of [wrap(current - 1), wrap(current + 1)]) {
-        const art = slides[index].querySelector<HTMLImageElement>('.carousel-art');
-        if (art) art.loading = 'eager';
+      const art = slides[current].querySelector<HTMLImageElement>('.carousel-art');
+      if (art) {
+        art.fetchPriority = 'high';
+        art.loading = 'eager';
       }
+      if (!opening) preloadNeighbors();
       measure();
       contrast.schedule();
       if (remember) selectStory(root, storyLinks[current].dataset.story!);
@@ -136,10 +152,16 @@ export function mountCatalogue(app: HTMLDivElement) {
       translate(current, offset);
       translate(next, offset + direction * width);
     }
+    function finishBrowsingHint() {
+      if (!app.classList.contains('tutorial-browse')) return;
+      app.classList.remove('tutorial-browse');
+      recordCoverChange(catalogue);
+    }
     function settle(advance: boolean, delta: number, after?: () => void, releaseOffset?: number) {
       const direction = delta < 0 ? 1 : -1;
       if (releaseOffset !== undefined) track(releaseOffset, direction);
       if (incoming === undefined) return;
+      if (advance) finishBrowsingHint();
       const next = incoming;
       const destination = advance ? next : current;
       if (reducedMotion.matches) { show(destination, advance); after?.(); return; }
@@ -210,15 +232,13 @@ export function mountCatalogue(app: HTMLDivElement) {
       const legacy = saved < 0 ? find(new URL(location.href).searchParams.get('slide')) : -1;
       show(Math.max(0, saved, legacy), legacy >= 0);
     }
-    const returning = takeCatalogueReturn();
     if (returning?.animate) frame.dataset.homeSlide = 'waiting';
     restoreSlide();
-    refreshLinks();
     window.addEventListener('pageshow', refreshLinks);
     window.addEventListener('storage', refreshLinks);
-    document.addEventListener('visibilitychange', recordStartCue);
+    document.addEventListener('visibilitychange', recordArrowCues);
     carousel.addEventListener('animationstart', event => {
-      if (event.animationName === 'tutorial-start-pulse') recordStartCue();
+      if (event.animationName === 'tutorial-arrow-pulse' || event.animationName === 'tutorial-alternating-pulse') recordArrowCues();
     });
     debug = mountCatalogueDebug(app, frame, catalogue, manuscripts, refreshLinks);
     const player = connectCataloguePlayer(app, carousel, storyLinks, debug, link => {
@@ -226,9 +246,16 @@ export function mountCatalogue(app: HTMLDivElement) {
       else restoreSlide();
       refreshLinks(); catalogueIdentity();
     });
-    if (returning?.animate) {
+    if (opening) {
+      measure();
+      const deviceTiming = native || standalone || selectedDevice.id !== 'auto';
+      void openCollection(frame, slides, current, deviceTiming, reducedMotion, contrast.refresh).then(() => {
+        opening = false;
+        preloadNeighbors();
+        contrast.schedule();
+      });
+    } else if (returning?.animate) {
       const art = slides[current].querySelector<HTMLImageElement>('.carousel-art');
-      if (art) art.loading = 'eager';
       // Bound the wait if the selected cover is still decoding.
       const reveal = () => {
         contrast.refresh();
@@ -241,6 +268,7 @@ export function mountCatalogue(app: HTMLDivElement) {
         if (frame.dataset.homeSlide === 'waiting') reveal();
       });
     }
+    refreshLinks();
     window.addEventListener('pageshow', event => { if (event.persisted) restoreSlide(); });
     slides.forEach(slide => {
       const art = slide.querySelector<HTMLImageElement>('.carousel-art');
@@ -264,6 +292,7 @@ export function mountCatalogue(app: HTMLDivElement) {
       dot.addEventListener('click', () => {
         const focused = document.activeElement === dot;
         pendingSteps.length = 0;
+        if (index !== current) finishBrowsingHint();
         show(index);
         if (focused) slides[current].querySelector<HTMLButtonElement>('.carousel-dots [aria-current]')?.focus();
       });
