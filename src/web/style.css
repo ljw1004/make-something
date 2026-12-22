@@ -209,7 +209,7 @@ dialog button,dialog select{min-height:44px}
 .chapter-panel .thing,.chapter-panel .hotspot{pointer-events:auto}
 .chapter-panel .thing.dragging{pointer-events:none}
 .scene-panel,.chapter-panel{position:absolute;transform:scale(var(--board-scale,1));transform-origin:top left;width:var(--panel-width,390px);height:var(--panel-height,844px);overflow:visible;isolation:isolate}
-.scene-art{
+.scene-art,.scene-overlay{
   position:absolute;left:var(--scene-left,0px);top:0;width:390px;height:var(--scene-height,844px);
   object-fit:cover;object-position:center top;z-index:-2;
   clip-path:inset(0 calc(-1 * var(--scene-left,0px)) max(0px,calc(var(--scene-height,844px) - var(--panel-height,844px))));

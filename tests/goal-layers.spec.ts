@@ -81,6 +81,62 @@ for (const icons of [false, true]) test(`${icons ? 'icons' : 'cards'} stay above
   await expect(page.getByRole('button', {name: 'Close', exact: true})).toBeVisible();
 });
 
+test('a full-scene hotspot changes the scenery behind the goal and advance arrow', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('**/ice/story.md', route => route.fulfill({contentType:'text/markdown',body:`# Changing scenery
+## Ice
+background: ![Valley](dark.svg)
+Freeze the valley.
+**Goals**
+- Melt the ice -- Thaw
+**Hotspots**
+- Glacier (center 390px, 844px)
+  - icon: ![Ice](ice.svg)
+  - hitbox: (center 520px, 620px) (size 200px, 160px)
+**Items**
+- Snow
+- Sun
+- Glacier
+- Thaw
+**Combinations**
+- Snow [consume] + Sun [preserve] -> Glacier
+- Sun [consume] @ Glacier [preserve] -> Thaw
+## The End
+Spring returns.`}));
+  await page.route('**/ice/*.svg', route => {
+    const ice = route.request().url().endsWith('/ice.svg');
+    return route.fulfill({contentType:'image/svg+xml', body:`<svg xmlns="http://www.w3.org/2000/svg" width="${ice ? 1560 : 780}" height="${ice ? 3376 : 1688}">
+      <rect width="100%" height="100%" fill="${ice ? '#f6faff' : '#15202a'}"/></svg>`});
+  });
+  await page.goto('/index.html?story=ice/story.md');
+  await page.getByRole('button', {name:'Start', exact:true}).click();
+  await page.getByRole('button', {name:'Begin', exact:true}).click();
+  const scene = page.locator('.scene-page[data-active]');
+  await expect(scene).toHaveAttribute('data-goal-ink', 'light');
+  const sun = page.locator('[data-item="name:Sun"]');
+  await page.locator('[data-item="name:Snow"]').dragTo(sun);
+  const glacier = page.locator('[data-hotspot="name:Glacier"]');
+  await expect(glacier).toBeVisible();
+  expect(await glacier.boundingBox()).toEqual({x:210, y:270, width:100, height:80});
+
+  // An opaque image can obscure a control that still passes visibility and hit tests.
+  async function checkPaint(selector: string, clip?: {x:number; y:number; width:number; height:number}) {
+    clip ??= (await scene.locator(selector).boundingBox())!;
+    const style = '.tutorial-overlay {visibility:hidden}';
+    const shown = await page.screenshot({clip, style});
+    const hidden = await page.screenshot({clip, style: `${style} ${selector} {visibility:hidden!important}`});
+    expect(await pixelDifference(page, shown, hidden), selector).toBeGreaterThan(100);
+  }
+  await checkPaint('.goal-text');
+  await expect(scene).toHaveAttribute('data-goal-ink', 'dark');
+  await checkPaint('.scene-overlay', {x:10, y:700, width:20, height:20});
+  await sun.dragTo(glacier);
+  await expect(scene.locator('.chapter-next')).toBeVisible();
+  await checkPaint('.chapter-next span');
+  await scene.locator('.chapter-next').click();
+  await expect(page.locator('dialog')).toContainText('Spring returns.');
+});
+
 test('unfinished and checked goals keep contrast across opposing artwork and chapter scrollback', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.route('**/goal-contrast/story.md', route => route.fulfill({contentType: 'text/markdown', body: `# Goal contrast

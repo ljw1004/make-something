@@ -32,6 +32,13 @@ export function hotspotCentre(hotspot: Hotspot, index: number, bounds = referenc
     ? scenePoint(hotspot.hitbox, scene)
     : artworkCentre(hotspot,index,bounds,scene);
 }
+/** Compare the painting with the complete scene, before cropping for the viewport. */
+export function isSceneArtwork(hotspot: Hotspot, size: {width: number; height: number}, scene: SceneSize) {
+  if (!scene.image || !validHitbox(hotspot.hitbox, scene.image) || hotspot.icon?.circular) return false;
+  const coordinates = hotspot.relativePosition ? {width:1, height:1} : scene.image;
+  return hotspot.x === coordinates.width / 2 && hotspot.y === coordinates.height / 2 &&
+    size.width === scene.width && size.height === scene.height;
+}
 export function hotspotRect(hotspot: Hotspot, index: number, size: {width: number; height: number; circular?: boolean}, bounds = referenceBounds, scene: SceneSize = referenceBounds): HotspotRegion {
   const circular = size.circular ?? hotspot.icon?.circular;
   const centre = circular ? artworkCentre(hotspot,index,bounds,scene) : hotspotCentre(hotspot, index, bounds,scene);

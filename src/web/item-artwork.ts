@@ -30,8 +30,7 @@ export class ItemArtwork {
     return {width:size.width * fit, height:size.height * fit};
   }
 
-  private sizeStyle(icon: Icon, asset: (path: string) => string, frame?: MovableFrame, fixed = false) {
-    const {width, height} = this.displaySize(icon, asset, frame, fixed);
+  private sizeStyle({width, height}: {width: number; height: number}) {
     return `--icon-width:${width}px;--icon-height:${height}px;`;
   }
 
@@ -39,7 +38,7 @@ export class ItemArtwork {
     const icon = hotspot.icon;
     if (!icon || this.images.get(asset(icon.url))?.failed) return {className: '', style: '', html: escape(hotspot.name)};
     return {
-      className: `hotspot-icon${icon.circular ? ' hotspot-circular' : ''}`, style: this.sizeStyle(icon, asset, undefined, true),
+      className: `hotspot-icon${icon.circular ? ' hotspot-circular' : ''}`, style: this.sizeStyle(this.displaySize(icon, asset, undefined, true)),
       html: `<span class="icon-stack" aria-hidden="true"><img class="hotspot-art" src="${escape(asset(icon.url))}" alt="" draggable="false"></span><span class="icon-name" aria-hidden="true">${escape(hotspot.name)}</span>`,
     };
   }
@@ -49,13 +48,15 @@ export class ItemArtwork {
     const fitted = item.slots.filter(slot => filled.includes(slot.accepts));
     const usable = icon && !base?.failed && fitted.every(slot => slot.icon && !this.images.get(asset(slot.icon.url))?.failed);
     if (!usable) return {
-      icon: false, className: 'text-thing', style: '',
-      html: `<span class="item-label">${escape(name(item.id))}</span>${item.slots.map(slot => `<span class="slot ${filled.includes(slot.accepts) ? 'filled' : ''}">${escape(filled.includes(slot.accepts) ? name(slot.accepts) : slot.name ?? '\u00a0')}</span>`).join('')}`,
+      icon: false, className: 'text-thing', style: '', stack: '',
+      label: `<span class="item-label">${escape(name(item.id))}</span>${item.slots.map(slot => `<span class="slot ${filled.includes(slot.accepts) ? 'filled' : ''}">${escape(filled.includes(slot.accepts) ? name(slot.accepts) : slot.name ?? '\u00a0')}</span>`).join('')}`,
     };
+    const size = this.displaySize(icon, asset, frame, fixed);
     return {
       icon: true, className: `icon-thing${icon.circular ? ' icon-circular' : ''}`,
-      style: this.sizeStyle(icon, asset, frame, fixed),
-      html: `<span class="icon-stack" aria-hidden="true"><img class="item-icon" src="${escape(asset(icon.url))}" alt="" draggable="false">${fitted.map(slot => `<img class="slot-icon" data-icon-slot="${escape(slot.accepts)}" src="${escape(asset(slot.icon!.url))}" alt="" draggable="false">`).join('')}</span><span class="item-label icon-name" aria-hidden="true">${escape(name(item.id))}</span>`,
+      size, style: this.sizeStyle(size),
+      stack: `<span class="icon-stack" aria-hidden="true"><img class="item-icon" src="${escape(asset(icon.url))}" alt="" draggable="false">${fitted.map(slot => `<img class="slot-icon" data-icon-slot="${escape(slot.accepts)}" src="${escape(asset(slot.icon!.url))}" alt="" draggable="false">`).join('')}</span>`,
+      label: `<span class="item-label icon-name" aria-hidden="true">${escape(name(item.id))}</span>`,
     };
   }
 }

@@ -4,7 +4,7 @@ import {layoutRect, previewScale} from './device-preview.ts';
 type ImageRegion = [x: number, y: number, width: number, height: number];
 
 interface SceneSample {
-  art: HTMLImageElement;
+  layers: HTMLImageElement[];
   source: ImageRegion;
   destination: ImageRegion;
 }
@@ -12,7 +12,8 @@ interface SceneSample {
 function sceneSample(canvas: HTMLCanvasElement, panel: DOMRect, scale: number, margin: number): SceneSample | undefined {
   const art = canvas.closest('.scene-page')?.querySelector<HTMLImageElement>('.scene-art');
   if (!art?.complete || !art.naturalWidth) return;
-  const scene = layoutRect(art.parentElement!, scale);
+  const frame = art.parentElement!;
+  const scene = layoutRect(frame, scale);
   const left = Math.max(panel.left - margin, scene.left);
   const top = Math.max(panel.top - margin, scene.top);
   const right = Math.min(panel.right + margin, scene.right);
@@ -20,11 +21,13 @@ function sceneSample(canvas: HTMLCanvasElement, panel: DOMRect, scale: number, m
   if (left >= right || top >= bottom) return;
   const image = layoutRect(art, scale);
   const fit = Math.max(image.width / art.naturalWidth, image.height / art.naturalHeight);
-  // The scene uses a center/top crop, clipped to its own chapter frame.
-  const imageLeft = (image.left + image.right - art.naturalWidth * fit) / 2;
+  // All layers share the same crop, but their source resolutions may differ.
+  const width = art.naturalWidth * fit, height = art.naturalHeight * fit;
+  const imageLeft = (image.left + image.right - width) / 2;
+  const overlays = [...frame.querySelectorAll<HTMLImageElement>('.scene-overlay img')];
   return {
-    art,
-    source: [(left - imageLeft) / fit, (top - image.top) / fit, (right - left) / fit, (bottom - top) / fit],
+    layers: [art, ...overlays.filter(layer => layer.complete && layer.naturalWidth)],
+    source: [(left - imageLeft) / width, (top - image.top) / height, (right - left) / width, (bottom - top) / height],
     destination: [left - panel.left + margin, top - panel.top + margin, right - left, bottom - top],
   };
 }
@@ -140,8 +143,8 @@ export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
     const width = Math.ceil(panel.width * resolution), height = Math.ceil(panel.height * resolution);
     const scene = sceneSample(canvas, panel, scale, padding);
     const footprints = goalFootprints(canvas, scale, resolution, margin);
-    const signature = JSON.stringify([width, height, footprints, scene?.art.currentSrc,
-      scene && [...scene.source, ...scene.destination].map(value => Math.round(value * 4) / 4)]);
+    const signature = JSON.stringify([width, height, footprints, scene?.layers.map(layer => layer.currentSrc),
+      scene?.source, scene?.destination.map(value => Math.round(value * 4) / 4)]);
     if (samples.get(canvas) === signature) return;
     samples.set(canvas, signature);
     const output = canvas.getContext('2d');
@@ -151,8 +154,12 @@ export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
         sample.width = width + margin * 2; sample.height = height + margin * 2;
         painter.fillStyle = '#000';
         painter.fillRect(0, 0, sample.width, sample.height);
+        const [x, y, w, h] = scene.source;
         const [left, top, drawnWidth, drawnHeight] = scene.destination;
-        painter.drawImage(scene.art, ...scene.source, left * resolution, top * resolution, drawnWidth * resolution, drawnHeight * resolution);
+        for (const layer of scene.layers) {
+          painter.drawImage(layer, x * layer.naturalWidth, y * layer.naturalHeight, w * layer.naturalWidth, h * layer.naturalHeight,
+            left * resolution, top * resolution, drawnWidth * resolution, drawnHeight * resolution);
+        }
         const pixels = painter.getImageData(0, 0, sample.width, sample.height);
         blurBackdrop(pixels, margin);
         const ink = tintBackdrop(pixels, footprints);

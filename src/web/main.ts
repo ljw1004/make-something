@@ -44,7 +44,7 @@ import { partnerHints } from './partner-hints.ts';
 import {createDropResolver, immediateDropTargets, type DropResolution, type DropTarget} from './drop-target.ts';
 import {DragTrace} from './drag-trace.ts';
 import {DragEdgeScroll} from './drag-scroll.ts';
-import {containsPoint, hotspotCentre, hotspotRect, hotspotHTML, hotspotProbeHTML, measureHotspots} from './hotspot-view.ts';
+import {containsPoint, hotspotCentre, hotspotRect, isSceneArtwork, hotspotHTML, hotspotProbeHTML, measureHotspots} from './hotspot-view.ts';
 import {tutorialAction, hotspotTutorials, completesHotspotTutorial} from '../engine/tutorial.ts';
 import {storyProgressKey} from './progress-keys.ts';
 import {recordStoryEntry, recordTutorialShown, TutorialProgress, type TutorialKind} from './tutorial-progress.ts';
@@ -1442,13 +1442,13 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function frameControls(geometry: ReturnType<typeof boardGeometry>) {
     for (const [key,value] of Object.entries(frameProperties(geometry))) app.style.setProperty(`--${key}`,value);
   }
-  function worldHTML(scenes: {chapter: number; image?: string; content: string; label: string; controls?: string}[]) {
+  function worldHTML(scenes: {chapter: number; image?: string; overlays?: string; content: string; label: string; controls?: string}[]) {
     const frames = scenes.map(scene => ({...scene,geometry:imageGeometry(scene.image)}));
     // The page moves the fitted art and its unscaled controls together below all objects.
-    const scenery = frames.map(({chapter,image,geometry,controls},position) => `
+    const scenery = frames.map(({chapter,image,geometry,controls,overlays},position) => `
       <div class="scene-page" data-chapter="${chapter}" ${chapter === state.chapter ? 'data-active' : ''}
           style="left:${position * app.clientWidth}px;width:${app.clientWidth}px;--page-inset:${geometry.left}px;${Object.entries(frameProperties(geometry)).map(([key,value])=>`--${key}:${value}`).join(';')}">
-        <div class="scene-panel" data-chapter="${chapter}" style="${panelStyle(geometry,0)}">${image ? `<img class="scene-art" src="${escape(asset(image))}" alt="">` : ''}</div>
+        <div class="scene-panel" data-chapter="${chapter}" style="${panelStyle(geometry,0)}">${image ? `<img class="scene-art" src="${escape(asset(image))}" alt="">` : ''}${overlays ?? ''}</div>
         ${controls ?? ''}
       </div>`).join('');
     const chapters = frames.map(({chapter,content,label,geometry},position) => `<section class="chapter-panel" data-chapter="${chapter}" style="${panelStyle(geometry,position)}" aria-label="${escape(label)}"><div class="chapter-items-frame"><div class="chapter-items">${content}</div></div></section>`).join('');
@@ -1535,15 +1535,19 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     return browserReadings(story, state, id).some(reading => reading.encyclopedia.trim())
       ? `<span class="reading-indicator" aria-hidden="true">${openBook}</span>` : '';
   }
-  function fixedHTML(chapter:number,id:string){
+  function fixedHTML(chapter: number, id: string, {bounds, scene}: ReturnType<typeof boardGeometry>) {
     const h=fixedPresentation(chapter,id),item=story.items[id],token=state.tokens[id];
     const visual=itemArtwork.visual(item,token.slots,name,asset,undefined,h.icon,true);
+    const scenery = visual.size && isSceneArtwork(h, visual.size, scene);
     const fixedVisual = {
       ...visual,
-      html: visual.html + readingIndicator(id),
+      html: (scenery ? '' : visual.stack) + visual.label + readingIndicator(id),
       className: visual.icon ? visual.className.replace('icon-thing','hotspot-icon').replace('icon-circular','hotspot-circular') : '',
     };
-    return hotspotHTML(h,activeHotspots(story,chapter).indexOf(id),fixedVisual,boardGeometry(chapter).bounds,boardGeometry(chapter).scene);
+    return {
+      overlay: scenery ? `<div class="scene-overlay">${visual.stack}</div>` : '',
+      target: hotspotHTML(h, activeHotspots(story, chapter).indexOf(id), fixedVisual, bounds, scene),
+    };
   }
   function chapterControls(chapter: number, goals: ReturnType<typeof displayedGoals>) {
     const active = chapter === state.chapter;
@@ -1583,9 +1587,12 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const departure=run?.visits.get(chapter)?.departure;
       const controls = chapterControls(chapter, chapter === state.chapter ? goals :
         displayedGoals(story,departure ? {...state,achieved:departure} : state,chapter));
-      return {chapter,controls,image:background(story,chapter),label:`${story.title} scene ${position+1}`,content:`${presentHotspots(story,state,chapter).map(id=>fixedHTML(chapter,id)).join('')}${availableTokens(state).filter(t=>t.chapter===chapter&&!isFixed(story,t)).map(t=>{
+      const fixed = presentHotspots(story,state,chapter).map(id => fixedHTML(chapter, id, geometry));
+      return {chapter,controls,image:background(story,chapter),label:`${story.title} scene ${position+1}`,
+        overlays: fixed.map(h => h.overlay).join(''),
+        content:`${fixed.map(h => h.target).join('')}${availableTokens(state).filter(t=>t.chapter===chapter&&!isFixed(story,t)).map(t=>{
         const item=story.items[t.id],appearance=itemPresentation(story,state.chapter,t.id,state),selected=tile(t.id)?.classList.contains('reading-selected'),visual=itemArtwork.visual(item,t.slots,name,asset,geometry,appearance.icon);
-        return `<button class="thing ${visual.className} ${creationLabels.has(t.id)?'newly-created':''} ${selected?'reading-selected pressed':''} ${chapter===state.chapter&&gold.has(t.id)?'goal-met':''}" data-item="${escape(t.id)}" style="left:${t.x}px;top:${t.y}px;z-index:${3+itemOrder.indexOf(t.id)};${visual.style}" aria-label="${escape(name(t.id))}">${visual.html}${readingIndicator(t.id)}</button>`;
+        return `<button class="thing ${visual.className} ${creationLabels.has(t.id)?'newly-created':''} ${selected?'reading-selected pressed':''} ${chapter===state.chapter&&gold.has(t.id)?'goal-met':''}" data-item="${escape(t.id)}" style="left:${t.x}px;top:${t.y}px;z-index:${3+itemOrder.indexOf(t.id)};${visual.style}" aria-label="${escape(name(t.id))}">${visual.stack}${visual.label}${readingIndicator(t.id)}</button>`;
       }).join('')}${chapter===state.chapter&&state.arrivalDivider&&state.newItems.length?`<div class="arrival-divider" style="top:${Math.max(65,Math.min(...state.newItems.map(id=>state.tokens[id]?.y??844))-18)}px"><span>new items</span></div>`:''}`};
     }))}</div>`);
     const viewport=app.querySelector<HTMLElement>('.viewport')!;viewport.onscroll=()=>{if(chapterSlide||boardPress||Number(app.querySelector<HTMLElement>('.world')?.dataset.panelWidth)!==app.clientWidth)return;scheduleTutorialUpdate();if(viewport.scrollLeft!==expectedScroll){expectedScroll=viewport.scrollLeft;save();}}
