@@ -477,8 +477,9 @@ background: ![Preserving fruit](assets/backgrounds/07.webp)
 The orchard has more fruit than we can eat fresh. Preserves and cider will let us keep some of the harvest for later.
 
 **Goals**
-- Make a wooden jar lid -- Jar lid
-- next: Make Covered preserves -- Covered preserves
+- Fill a jar with jam -- Preserve jar
+- next: Make a wooden jar lid -- Jar lid
+- next: Cover the preserves -- Covered preserves
 - Pack cider to carry
   - either: Cider jar
   - or: Cider bottle
@@ -530,8 +531,8 @@ The orchard has more fruit than we can eat fresh. Preserves and cider will let u
 - Fruit [transform] + Fire -> Jam
 - Planks [transform] + Fired glazed jar -> Jar lid
 - Jam [consume] + Fired glazed jar [preserve] -> Preserve jar
-- Preserve jar [transform] + Jar lid [preserve] -> Covered preserves
-- Jam [consume] + Covered clay jar [preserve] -> Covered preserves
+- Planks [transform] + Preserve jar [preserve] -> Jar lid
+- Preserve jar [transform] + Jar lid [consume] -> Covered preserves
 - Wild starter + Fruit juice [transform] -> Cider
 - Cider [consume] + Fired glazed jar [preserve] -> Cider jar
 - Glass [transform] + Air -> Glass bottle
@@ -802,7 +803,8 @@ background: ![Water and sanitation](assets/backgrounds/waterworks.webp)
 Riverwater carries dirt with it. Soap and clean water help us stay healthy. We'll make a washing place.
 
 **Goals**
-- Prepare covered drinking water -- Covered water jar
+- Fill a jar with boiled water -- Filled water jar
+- next: Cover the water jar -- Covered water jar
 - Plumb the washstand -- Washstand
 - next: Supply soap for handwashing -- Wash station
 
@@ -848,8 +850,6 @@ Riverwater carries dirt with it. Soap and clean water help us stay healthy. We'l
 
   The vessel matters as well as the water: pouring treated water into an unclean container can contaminate it again. [CDC: household water treatment](https://www.cdc.gov/global-water-sanitation-hygiene/about/about-household-water-treatment.html).
 
-- Covered clay jar
-  - icon: ![Covered clay jar](assets/icons/covered-clay-jar.png)
 - Filled water jar
   - icon: ![Filled water jar](assets/icons/filled-water-jar.png)
 
@@ -909,17 +909,14 @@ Riverwater carries dirt with it. Soap and clean water help us stay healthy. We'l
 - Water + Water filter [preserve] -> Filtered water
 - Filtered water [transform] + Fire -> Boiled water
 - Boiled water [consume] + Fired glazed bowl [consume] -> Drinking-water bowl
-- Fired glazed jar [preserve] + Jar lid [preserve] -> Covered clay jar
-- Drinking-water bowl + Covered clay jar [preserve] -> Covered water jar
 - Fired glazed bowl [consume] + Table [transform] -> Unplumbed washstand
 - Boiled water [consume] + Fired glazed jar [preserve] -> Filled water jar
-- Drinking-water bowl + Fired glazed jar [preserve] -> Filled water jar
-- Filled water jar [transform] + Jar lid [preserve] -> Covered water jar
-- Boiled water [consume] + Covered clay jar [preserve] -> Covered water jar
+- Drinking-water bowl [consume] + Fired glazed jar [preserve] -> Filled water jar
+- Filled water jar [transform] + Jar lid [consume] -> Covered water jar
 
 > NOTE: Unplumbed washstand: The basin sits on its wooden stand, but the used-water outlet has not yet been fitted.
 
-> NOTE: Water storage and drainage: The bowl remains available after pouring; filling a covered jar includes lifting and replacing its lid. Fitting the drain includes a supported, sloped outlet separated from the drinking supply. No siting or construction specification is supplied.
+> NOTE: Water storage and drainage: Pouring empties the drinking-water bowl. Fit the lid after filling the jar. Fitting the drain includes a supported, sloped outlet separated from the drinking supply. No siting or construction specification is supplied.
 - Charcoal [transform] + Fire -> Ash
 - Ash [transform] + Water -> Lye
 - Lye [consume] + Seed oil [consume] -> Soap
@@ -1205,12 +1202,10 @@ Fresh fruit won't keep all winter, and grain must be stored dry. We need reserve
 - Grain [consume] + Empty grain bin [transform] -> Grain bin
 - Planks [consume] + Net [consume] -> Drying rack
 - Fruit [transform] + Drying rack [preserve] -> Dried fruit
-- Dried fruit [consume] + Covered clay jar [preserve] -> Fruit crock
+- Dried fruit [consume] + Fired glazed jar [transform] -> Fruit crock
 - Cider [transform] + Air -> Vinegar
 - Vinegar [consume] + Fruit [consume] -> Pickles
-- Pickles [consume] + Fired glazed jar [preserve] -> Pickle jar
-- Pickles [consume] + Covered clay jar [preserve] -> Pickle jar
-- Dried fruit [consume] + Fired glazed jar [preserve] -> Fruit crock
+- Pickles [consume] + Fired glazed jar [transform] -> Pickle jar
 
 > NOTE: Pickle jar: Reuse the matching covered ceramic-vessel artwork. The opaque glazed jar does not become transparent glass when filled; lid fitting uses the established vessel closures.
 
