@@ -1456,8 +1456,8 @@ Martin Luther is a friar and university teacher in Wittenberg, challenging indul
 
   The comparison concerns dependence on God, rather than identical accounts of religious action. Luther describes an authoritative declaration of forgiveness; Aquinas describes an instrument that actually conveys grace. In each account, participation in God’s work does not mean possessing divine power independently.
 
-- `luther-a-paid-guarantee-cannot-replace-a-changed-life` Buying promised release from punishment cannot replace your own repentance
-  - from chapter `trent-justification`: Luther: Buying promised release from punishment cannot replace your own repentance
+- `luther-a-paid-guarantee-cannot-replace-a-changed-life` Buying an indulgence cannot replace repentance
+  - from chapter `trent-justification`: Luther: Buying an indulgence cannot replace repentance
 
   Can paying for someone else's release from punishment replace your own repentance?
 
@@ -1465,7 +1465,7 @@ Martin Luther is a friar and university teacher in Wittenberg, challenging indul
 
   The dead person's release and your change of life are separate matters. Buying the promise guarantees neither.
 
-  *Buying promised release from punishment cannot replace your own repentance*
+  *Buying an indulgence cannot replace repentance*
 
   ---
 
@@ -1811,14 +1811,14 @@ Huldrych Zwingli, the reformer of Zürich, meets Luther and other reformers at M
 
   In The Babylonian Captivity of the Church, Luther argues that Christ’s body can be present with bread that remains bread. Christ’s identification of the bread with his body warrants belief in that presence without requiring the proposed change of substance. Their agreement about receiving Christ’s body therefore does not amount to agreement about transubstantiation. [The Babylonian Captivity of the Church, sections 2.35–36](https://www.projectwittenberg.org/etext/luther/babylonian/babylonian.htm).
 
-- `three-supper-accounts` Does the bread become Christ’s body, remain bread alongside his body, or point to him in heaven?
-  - from chapter `trent-justification`: Marburg: Does the bread become Christ’s body, remain bread alongside his body, or point to him in heaven?
+- `three-supper-accounts` Three accounts of Christ’s presence at Communion
+  - from chapter `trent-justification`: Marburg: Three accounts of Christ’s presence at Communion
 
   What happens to the bread at Communion?
 
   For Aquinas it becomes Christ’s body, keeping the look and taste of bread. For Luther it remains bread, and Christ gives his body with it. For Zwingli it remains bread and points to Christ’s body in heaven.
 
-  *Does the bread become Christ’s body, remain bread alongside his body, or point to him in heaven?*
+  *Three accounts of Christ’s presence at Communion*
 
   ---
 
@@ -1856,7 +1856,7 @@ Huldrych Zwingli, the reformer of Zürich, meets Luther and other reformers at M
 - `received-not-benefited` An unbelieving guest receives Christ’s body but misses the gift of forgiveness
   - from chapter `trent-justification`: Luther: An unbelieving guest receives Christ’s body but misses the gift of forgiveness
 
-  What does the unbelieving guest miss?
+  What difference does faith make at Communion?
 
   For Luther, Christ gives his body with the bread. He also promises forgiveness. To receive that benefit, the guest must trust that the promise is for them.
 
@@ -1912,14 +1912,14 @@ Huldrych Zwingli, the reformer of Zürich, meets Luther and other reformers at M
 
   Article 15 acknowledges the unresolved difference and calls for mutual Christian love “as far as each respective conscience allows” (Ellen Yutzy Glebe translation), together with prayer for understanding. The statement gives the signers a way to recognize common convictions and duties toward one another while leaving their disputed conviction intact. [Marburg Articles, Article 15](https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/ghdi:document-4311).
 
-- `luther-zwingli-contrast` Do we receive Christ’s body with the bread, or does the bread point to his body in heaven?
-  - from chapter `trent-justification`: Marburg: Do we receive Christ’s body with the bread, or does the bread point to his body in heaven?
+- `luther-zwingli-contrast` Do we receive Christ’s body with the bread?
+  - from chapter `trent-justification`: Marburg: Do we receive Christ’s body with the bread?
 
-  How should we understand Christ’s words over the bread?
+  How should we understand “This is my body”?
 
-  Luther trusts Christ to give his body with the bread. For Zwingli, bread can stand for Christ’s body in heaven, just as a ring can stand for the person it recalls.
+  For Luther, Christ gives his body with the bread. For Zwingli, the bread stands for Christ’s body in heaven, as a ring can stand for the person it recalls.
 
-  *Do we receive Christ’s body with the bread, or does the bread point to his body in heaven?*
+  *Do we receive Christ’s body with the bread?*
 
   ---
 
@@ -2036,7 +2036,7 @@ Catholic bishops meet at Trent to set out their church’s teaching during the R
   - from chapter `prayer-and-relics`: Trent: Accepting God’s help does not earn the first gift of being made right with God
   - from chapter `trent-reply`: Accepting God’s help does not earn the first gift of being made right with God
 
-  What part does an adult take in receiving God’s gift?
+  If God gives freely, what part do we play?
 
   God’s help comes first. It makes a willing response possible, though we can resist. Our consent is real, but neither believing nor doing good puts God in our debt.
 
@@ -2318,16 +2318,16 @@ Calvin also reports two troubling examples: images of Stephen’s attackers hono
 
   Calvin uses the episode to explain how an error could survive in a place where many people came to pay their respects. Each visitor could see that others accepted the relic. Yet if asking to inspect it seemed an insult to God, that agreement might arise even when nobody knew what the object was. In Calvin’s account, the object’s place on the altar helped the claim about Peter endure by discouraging the very inquiry that could test it. [Treatise on Relics, opening discussion](https://en.wikisource.org/wiki/An_Admonition_showing,_the_Advantages_which_Christendom_might_derive_from_an_Inventory_of_Relics).
 
-- `authenticity-not-permission` Replacing a false relic would not cure the wrongful devotion
-  - from chapter `trent-reply`: Calvin: Replacing a false relic would not cure the wrongful devotion
+- `authenticity-not-permission` Devotion even to genuine relics is idolatry
+  - from chapter `trent-reply`: Calvin: Devotion even to genuine relics is idolatry
 
-  Would replacing the stone with Peter's actual remains answer the objection?
+  What if we replaced the stone honoured as Peter’s brain with his actual remains?
 
-  Inspection exposes a false claim. But religious devotion to genuine relics also gives creatures the honour owed to God.
+  That would settle whose remains we had. Yet devotion to them would still give a creature the honour owed to God.
 
   Finding the right remains would correct the identity. It would not make this devotion right.
 
-  *Replacing a false relic would not cure the wrongful devotion*
+  *Devotion even to genuine relics is idolatry*
 
   ---
 
@@ -2472,9 +2472,9 @@ The bishops at Trent defend asking saints to pray and honouring images and relic
 
   What if the relic is genuine?
 
-  These are the remains of someone who served Christ in this body and will rise again. Expose false claims so saints’ bodies can receive their due honour.
+  Calvin would bury even genuine remains. He holds that devotion to them gives a creature the honour owed to God.
 
-  Calvin would bury even genuine remains. In his view, religious devotion to them gives a creature the honour owed to God.
+  We must expose false claims. But the saint served Christ in this very body, and God will raise it again.
 
   *Root out abuses and honour the genuine remains of saints*
 

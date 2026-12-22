@@ -1416,6 +1416,8 @@ background: ![Bread without waiting](assets/cooks-pen/backgrounds/soda-bread-and
 - Soda bread dough
   - icon: ![Soda bread dough](assets/cooks-pen/items/soda-bread-dough.png)
 
+  The acid in the yoghurt reacts with the baking soda, releasing bubbles of carbon dioxide. Get the loaf into the oven while the bubbles are still forming.
+
 **Combinations**
 - Eggs + Milk -> Beaten egg-and-milk mixture
 - Beaten egg-and-milk mixture [transform] + Butter -> Buttery muffin mixture
