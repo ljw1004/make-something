@@ -205,10 +205,11 @@ background: ![Across the brook](assets/backgrounds/04.webp)
 A river blocks the path. Build a footbridge to cross it, and a handcart to move supplies.
 
 **Goals**
+- Cut wood into planks -- Planks
+- next: Carve a wooden wheel -- Wheel
+- next: Make a handcart -- Handcart
 - Make rope -- Rope
 - next: Build a wooden footbridge -- Footbridge
-- Shape planks into a wheel with stone -- Wheel
-- next: Make Handcart -- Handcart
 
 **Items**
 - Footbridge
@@ -225,9 +226,11 @@ A river blocks the path. Build a footbridge to cross it, and a handcart to move 
 - Wheel
   - icon: ![Wheel](assets/icons/wheel.png)
 
-  A wheel can carry a load by rolling or transfer turning motion in a machine. Its shape makes new kinds of transport and work possible.
+  The axe cuts the planks into curved pieces for the rim. Wooden spokes connect the rim to the hub.
 
   ---
+
+  An axe gives the hub and spokes their rough shape. The trimmed ends of the spokes fit into sockets in the hub and rim. The curved sections of the rim are called felloes. Wooden pegs join neighbouring felloes end to end. [The Worshipful Company of Wheelwrights, Making a Wheel](https://wheelwrights.org/making-a-wheel/).
 
   A cart's wheels let its load roll instead of dragging across the ground. Wheels also transmit motion: a wheel fixed to an axle turns the shaft with it, and teeth around its rim let it drive another wheel. A cart shows another useful distinction. On a bend, the outside wheel travels farther than the inside one. If both are locked to the same axle, one must skid; allowing them to turn independently makes steering easier. [LEGO Education: wheels and axles](https://education.lego.com/en-us/lessons/advancing-with-spm/wheel-and-axle/).
 
@@ -235,7 +238,7 @@ A river blocks the path. Build a footbridge to cross it, and a handcart to move 
 - Wood [consume] + Stone [consume] -> Axe
 - Axe + Wood [transform] -> Planks
 - Planks [consume] + Rope [consume] -> Footbridge
-- Planks [transform] + Stone -> Wheel
+- Planks [transform] + Axe -> Wheel
 - Wheel [consume] + Wood [consume] -> Wheelset
 - Planks [consume] + Wheelset [consume] -> Handcart
 
