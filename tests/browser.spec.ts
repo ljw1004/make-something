@@ -10,7 +10,7 @@ test('real pointer combination transforms a fixed target, survives reload and re
   await expect(patch).toHaveCount(0);await expect(page.locator('[data-item="id:rock"]')).toHaveCount(1);
   await page.reload();await expect(page.locator('[data-hotspot="id:patched-habitat"]')).toHaveCount(1);
   await page.getByRole('button',{name:'Continue',exact:true}).click();
-  await expect(page.locator('.objective-line')).toContainText(['Stabilize the habitat','Stabilize the lander']);
+  await expect(page.locator('.objective-line')).toContainText(['Stabilise the habitat','Stabilise the lander']);
   await page.getByRole('button',{name:'Read this chapter'}).click();await page.getByRole('button', {name: 'Restart', exact: true}).click();
   await page.getByRole('button',{name:'Restart chapter'}).click();await expect(page.getByRole('button',{name:'Begin',exact:true})).toBeVisible();await expect(page.locator('dialog button')).toHaveCount(1);await expect(page.getByText('How to play',{exact:true})).toHaveCount(0);await expect(patch).toHaveCount(1);await expect(habitat).toHaveCount(1);await expect(page.locator('[data-hotspot="id:patched-habitat"]')).toHaveCount(0);
 });

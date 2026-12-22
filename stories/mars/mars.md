@@ -15,15 +15,15 @@ background: ![Crash landing](assets/live-feedback/lander-support-fit/crash-landi
 
 *Emergency*
 
-The stabilizer fin broke. I can't steer. We're coming in hot.
+The stabiliser fin broke. I can’t steer. We’re coming in hot.
 
 *Crash*
 
 > NOTE: The thin reinforced-fabric starter habitat begins partly deflated. A patch closes its puncture; stored breathing gas then expands it without switching on any lamp. Electric lights remain off until the power chapter. A selected subrounded 25–30 cm stone fits below a sound low cross-member; the original legs continue carrying the lander. The astronaut rolls this stone a short distance, rather than carrying a boulder. The stone fits the existing gap below the sound lower cross-member just right of the ladder. It is an unloaded catch against further settling: the astronaut does not lift, jack or change the lander height. It remains until the permanent support is fitted. The astronaut stays suited outside through the next chapter.
 
 **Goals**
-- Stabilize the habitat -- `breathable-habitat`
-- Stabilize the lander -- `rock-supported-lander`
+- Stabilise the habitat -- `breathable-habitat`
+- Stabilise the lander -- `rock-supported-lander`
 
 **Hotspots**
 - `deflated-habitat` (center 177.499998px, 350.000048px)
@@ -44,12 +44,12 @@ The stabilizer fin broke. I can't steer. We're coming in hot.
 - `patched-habitat` Patched habitat
   - icon: ![Patched habitat](assets/survival/items/crash-landing-patched-habitat.png)
 
-  The blast blew rocks into the hab, but I’ve sealed the holes. Now it needs air.
+  The blast drove stones through the fabric. The holes were close enough for one patch.
 
 - `breathable-habitat` Inflated habitat
   - icon: ![Inflated habitat](assets/survival/items/crash-landing-breathable-habitat.png)
 
-  The fabric lifts and pulls taut. The lamps are still dark.
+  The fabric pulls taut. The lamps are still dark.
 
 - `damaged-lander` Damaged landing support
   - icon: ![Damaged landing support](assets/survival/items/crash-landing-damaged-lander.png)
@@ -57,7 +57,7 @@ The stabilizer fin broke. I can't steer. We're coming in hot.
 - `rock-supported-lander` Lander with safety catch
   - icon: ![Lander with safety catch](assets/survival/items/crash-landing-rock-supported-lander.png)
 
-  I roll the stone into the gap beneath the lower cross-member. Nothing rises. If the damaged support settles farther, the stone will catch it.
+  There’s a little clearance under the cross-member. If the leg gives, the frame will come down on the stone.
 
 - `pressure-patch` Pressure patch
   - icon: ![Pressure patch](assets/survival/items/pressure-patch.png)
@@ -68,7 +68,7 @@ The stabilizer fin broke. I can't steer. We're coming in hot.
 - `rock` Rock
   - icon: ![Rock](assets/survival/items/rock.png)
 
-  A rounded stone with one broad bearing face. Too heavy to carry, but I can roll it a short distance.
+  One broad, flat face. Too heavy to carry, but I can roll it.
 
 **Combinations**
 - `pressure-patch` [consume] @ `deflated-habitat` [transform] -> `patched-habitat` (tutorial)
@@ -79,7 +79,7 @@ The stabilizer fin broke. I can't steer. We're coming in hot.
 
 background: ![Air](assets/survival/scenes/air.webp)
 
-I need to power the hab’s air scrubber before the air runs out.
+I’m still on suit air. I need the scrubber running before I move inside.
 
 > NOTE: The astronaut stays suited outside. The deployed and powered solar panels retain a tight receiving rectangle over the panels. Their full cable artwork can extend beyond that rectangle. The scrubber has its own complete cable overlay and equipment-sized receiver, so either cable can be connected without hiding the other. The power goals disclose solar, scrubber and reserve charging in that order; communications is an independent goal. Three fixed identities are present at most. Cables are compatible dedicated lengths. The original array stays left of the starter dome and the scrubber right. Small reclaimed components mentioned later come from spares, not from disabling this life-support equipment. The steel pin is recovered in the following water chapter, keeping it out of this chapter’s cable work.
 
@@ -122,7 +122,7 @@ I need to power the hab’s air scrubber before the air runs out.
 - `power-cable` Power cable
   - icon: ![Power cable](assets/items/power-cable.png)
 
-  Compatible lengths from the service supplies; each connection keeps its own cable.
+  A set of insulated leads from the repair kit. Long enough to reach either side of the hab.
 
 - `habitat-scrubber` Air scrubber (compound)
   - icon: ![Air scrubber](assets/live-feedback/air-targets/scrubber-base.png)
@@ -134,7 +134,7 @@ I need to power the hab’s air scrubber before the air runs out.
 
   [`unseated-antenna`] *Comms established*
 
-  “Mara here, mission control. That looked bad. What’s the damage?”
+  “Mara here, Mission Control. That looked bad. What’s the damage?”
 
 - `unseated-antenna` Unseated antenna
   - icon: ![Unseated antenna](assets/survival/reused/unseated-antenna.png)
@@ -142,12 +142,12 @@ I need to power the hab’s air scrubber before the air runs out.
 - `reserve-battery` Reserve battery
   - icon: ![Reserve battery](assets/fixed/items/reserve-battery.png)
 
-  A removable module from the station’s essential reserve.
+  The battery lifts out of the station’s reserve supply for charging.
 
 - `charged-reserve-battery` Charged reserve battery
   - icon: ![Charged reserve battery](assets/fixed/items/charged-reserve-battery.png)
 
-  This battery will power the air scrubber overnight.
+  That’ll run the scrubber overnight.
 
 **Combinations**
 - `solar-panels` [consume] @ `solar-array-base` [transform] -> `deployed-solar-array`
@@ -158,7 +158,7 @@ I need to power the hab’s air scrubber before the air runs out.
 
 background: ![Water](assets/survival/scenes/water.webp)
 
-After air, water. Pale ice shows beneath a dusty bank a short walk from the hab. The little battery heater is ready beside the path.
+There’s ice about fifteen metres from the hab. I can see a strip of it under the dust.
 
 > NOTE: The same low, stable, non-overhanging ice bank is about fifteen metres from the starter habitat and returns during source-core collection. Its rusty band, dusty cap and neighbouring rock identify it. Both pot routes are legal: load ice before putting the pot on the heater, or put the empty pot on the heater and add ice there. The heater survives both routes; only the separate pot-on-heater overlay retires when the second route produces portable meltwater. Collection, closing the original pressure-capable lid, controlled melting, carrying inside and opening are bundled operations. The open-pot pictures show the contents after opening. The cartridge is from drinking-water service; its suitability for this favourable source is an accepted mission premise. Routine repeated trips supply later work with the same small pot.
 
@@ -179,7 +179,7 @@ After air, water. Pale ice shows beneath a dusty bank a short walk from the hab.
 - `visible-ice` Visible ice
   - icon: ![Visible ice](assets/survival/items/water-visible-ice.png)
 
-  A low bank with a rusty band beneath its dusty cap. I can dig loose ice from the edge and leave the deeper layers untouched.
+  A rusty band runs through the ice below the dust. There’s plenty of loose ice at the edge.
 
 - `shovel`
 
@@ -189,7 +189,7 @@ After air, water. Pale ice shows beneath a dusty bank a short walk from the hab.
 - `empty-pot` Empty pot
   - icon: ![Empty pot](assets/live-feedback/pot-empty.png)
 
-  The small galley pot has a latched lid for melting outside. Its folding handles make it easy to carry.
+  The galley pot has folding handles and a lid I can lock down.
 
 - `pot-of-ice` Pot of ice
   - icon: ![Pot of ice](assets/live-feedback/pot-ice.png)
@@ -197,7 +197,7 @@ After air, water. Pale ice shows beneath a dusty bank a short walk from the hab.
 - `heater` Battery heater
   - icon: ![Battery heater](assets/live-feedback/battery-heater-base.png)
 
-  The battery-powered base stays here while I carry the pot. It can warm the closed pot without spilling water into the thin Martian air.
+  Out here the air pressure is too low for an open pot of liquid water. I can heat the sealed pot on this base and carry it inside.
 
 - `pot-on-heater` Empty pot on heater
   - icon: ![Empty pot on heater](assets/live-feedback/pot-empty.png)
@@ -205,32 +205,32 @@ After air, water. Pale ice shows beneath a dusty bank a short walk from the hab.
 - `meltwater` Pot of meltwater
   - icon: ![Pot of meltwater](assets/live-feedback/pot-meltwater.png)
 
-  The ice melts inside the closed pot. I carry it into the hab before opening the lid. Dust has turned the water brown.
+  I take the pot inside and release the catch. The water’s brown.
 
 - `fabric` Fabric
   - icon: ![Fabric](assets/survival/items/fabric.png)
 
-  Washable, low-lint cloth from the general supplies. I select fresh or properly cleaned pieces for food and water; used industrial cloth stays separate.
+  Washable cloth that sheds very little lint. I keep a clean supply for food and water.
 
 - `reclaimed-water-cartridge` Reclaimed water cartridge
   - icon: ![Reclaimed water cartridge](assets/survival/items/reclaimed-water-cartridge.png)
 
-  A small cartridge recovered from the lander’s drinking-water service.
+  I salvaged the cartridge from the lander’s drinking-water system.
 
 - `water-filter` Water filter
   - icon: ![Water filter](assets/survival/items/water-filter.png)
 
-  Cloth catches grit before water enters the cartridge. The cartridge treats dissolved contamination in this source. The compact funnel fits directly over the pot.
+  The cloth takes out the grit. The cartridge removes dissolved salts that pass straight through the cloth.
 
 - `clean-water` Pot of clean water
   - icon: ![Pot of clean water](assets/live-feedback/pot-clean-water.png)
 
-  The filter catches the brown grit; clear water returns to the rinsed pot, almost to its rim. Repeated trips will supply drinking, growing and making.
+  One pot of clear water. I’ll be making that trip several times a day.
 
 - `steel-pin` Steel pin
   - icon: ![Steel pin](assets/materials/items/steel-pin.png)
 
-  A small steel pin from a broken cargo restraint. I keep it with the salvage.
+  From a broken cargo restraint. The pin itself is straight.
 
 **Combinations**
 - `shovel` [preserve] @ `visible-ice` -> `ice-chunks`
@@ -245,7 +245,7 @@ After air, water. Pale ice shows beneath a dusty bank a short walk from the hab.
 
 background: ![`cave-shelter` Earth](assets/live-feedback/earth.webp)
 
-The rock offers shelter, but no air. I can build a small room inside it.
+The rock will shield me from radiation. There’s room inside the cave for the pressure tent.
 
 > NOTE: The entrance is smaller and less regular than the deeper chamber. Natural rock partly masks the tent front; the tent fits snugly rather than occupying a huge empty stage. The initial floor is rough with hand-clearable stones, never major structural boulders. Shovelling clears loose stones, levels the shallow footprint and checks for sharp points without cutting structural rock. The insulated pressure hab rests directly on that prepared ground; its original reinforced floor includes rated base protection. There is no brick pad, exterior apron, entrance baffle, perimeter wall or separate underlay item. This shelter is established before the solar furnace or ceramics exist. The folded state is compact but has enough visible fabric to plausibly fill the final footprint.
 
@@ -278,12 +278,12 @@ The rock offers shelter, but no air. I can build a small room inside it.
 - `cleared-cavern-bay` Cleared cavern bay
   - icon: ![Cleared cavern bay](assets/live-feedback/earth-cleared-cavern-bay.png)
 
-  Loose stones and grit lie in a small spoil pile. I level the footprint and clear the sharp edges before unfolding the hab.
+  I run a glove over the ground and knock off the last sharp edge.
 
 - `folded-pressure-envelope` Folded insulated hab
   - icon: ![Folded insulated hab](assets/survival/items/folded-pressure-envelope.png)
 
-  A compact insulated pressure tent from the habitat supplies, with its own reinforced protective floor, airlock and service fittings.
+  The insulated tent comes with a reinforced floor, an airlock and service fittings.
 
 - `sealed-growing-room` Unfolded pressure room
   - icon: ![Unfolded pressure room](assets/live-feedback/earth-sealed-growing-room.png)
@@ -291,7 +291,7 @@ The rock offers shelter, but no air. I can build a small room inside it.
 - `pressurized-growing-room` Inflated pressure room
   - icon: ![Inflated pressure room](assets/live-feedback/earth-pressurized-growing-room.png)
 
-  The fabric rises into the shelter of the cavern. Its doorway sits just behind the narrow mouth.
+  The roof clears the rock. I can open the airlock all the way.
 
 - `grow-light-rails` Grow-light rails
   - icon: ![Grow-light rails](assets/items/grow-light-rails.png)
@@ -299,7 +299,7 @@ The rock offers shelter, but no air. I can build a small room inside it.
 - `lit-growing-room` Lit growing room
   - icon: ![Lit growing room](assets/live-feedback/earth-lit-growing-room.png)
 
-  Warm light glows through the small window. The cave outside the doorway is still dark.
+  From outside the cave I can see the light in the little window.
 
 - `air-tanks`
 
@@ -313,7 +313,7 @@ The rock offers shelter, but no air. I can build a small room inside it.
 
 background: ![Fire](assets/live-feedback/fire.webp)
 
-The sheltered room is up. Now I need ceramic blocks for the berth and crop beds, and porous granules for their roots.
+I need bricks for a berth and three planting beds. The survey found material I can fire just outside the cave.
 
 > NOTE: The same outdoor solar furnace keeps its feet, reflector rim and receiver axis registered through assembly. Supported molds form bricks; a separate tray fires preformed loose granules for the garden. The selected local feed can make stable porous ceramic. No finished bricks are crushed for substrate. Later metal extraction adapts this furnace with high-temperature electrodes and controlled current; sunlight supplies heat, not chemical reduction.
 
@@ -341,7 +341,7 @@ The sheltered room is up. Now I need ceramic blocks for the berth and crop beds,
 - `open-reflector` Open reflector petals
   - icon: ![Open reflector petals](assets/live-feedback/fire-open-reflector.png)
 
-  As the petals open, their folded braces lift a ring into place. It holds the receiver where the reflected sunlight meets.
+  The braces lift a ring into place as the petals open. That’s where all the reflected sunlight meets.
 
 - `solar-furnace` Assembled solar furnace
   - icon: ![Assembled solar furnace](assets/live-feedback/fire-solar-furnace.png)
@@ -352,12 +352,12 @@ The sheltered room is up. Now I need ceramic blocks for the berth and crop beds,
 - `furnace-receiver` Furnace receiver
   - icon: ![Furnace receiver](assets/survival/items/furnace-receiver.png)
 
-  The furnace's plain refractory receiver holds the batch where the reflector concentrates sunlight.
+  A heat-resistant vessel for the material at the focus of the reflector.
 
 - `regolith` Regolith
   - icon: ![Regolith](assets/survival/reused/regolith.png)
 
-  Loose material from the surveyed surface deposit.
+  The loose dust, grains and broken rock covering the ground.
 
 - `regolith-sieve` Fine mesh sieve
   - icon: ![Fine mesh sieve](assets/items/regolith-sieve.png)
@@ -368,17 +368,17 @@ The sheltered room is up. Now I need ceramic blocks for the berth and crop beds,
 - `ceramic-blocks` Ceramic blocks
   - icon: ![Ceramic blocks](assets/items/ceramic-blocks.png)
 
-  A checked fired batch for floors and broad supports. These blocks do not contain pressure.
+  The first bricks have cooled. I put my weight on one. It holds.
 
 - `granule-charge` Granules ready to fire
   - icon: ![Granules ready to fire](assets/survival/items/granule-charge.png)
 
-  I dampen the screened material, form small granules and dry the batch.
+  For the beds I dampen the fine grains, roll them into pellets and leave them to dry.
 
 - `fired-granules` Fired granules
   - icon: ![Fired granules](assets/survival/items/fired-granules.png)
 
-  Porous ceramic granules, fired in their own shallow tray alongside the brick batches.
+  The pellets are hard and porous.
 
 - `clean-water`
 
@@ -394,7 +394,7 @@ The sheltered room is up. Now I need ceramic blocks for the berth and crop beds,
 
 background: ![A bed under the hill](assets/survival/scenes/a-bed-under-the-hill.webp)
 
-I can sleep beneath the rock. The laboratory can stay in the repaired starter habitat.
+I’ll leave the laboratory in the surface hab. I’m moving my bunk into the cave.
 
 > NOTE: This is the rear-left sleeping alcove of the cave pressure hab, viewed toward its soft opaque partition from the growing area. The opposite rear-right service bay is offscreen. This view has no second exterior door, window or sink. Those belong to the single entrance/service end shown from inside in the garden scenes. Build the ceramic deck at its actual alcove before adding reflective insulation, then the thin camping mattress. The insulation lies directly on the ceramic deck, beneath the mattress. Its close-set blocks rest continuously on the floor; there are no ceramic rails spanning a gap. The existing heater warms the room. Ordinary smoothing and edge protection belong to the block operation.
 
@@ -427,17 +427,17 @@ I can sleep beneath the rock. The laboratory can stay in the repaired starter ha
 - `cave-berth` Cave berth
   - icon: ![Cave berth](assets/survival/items/a-bed-under-the-hill-cave-berth.png)
 
-  I put my boots beside the low berth and stretch out; beyond the partition, the lamps shine on an empty floor.
+  I put my boots beside the berth and stretch out. Beyond the partition the lamps are shining on an empty floor.
 
 - `packing-foil` Packing foil
   - icon: ![Packing foil](assets/items/packing-foil.png)
 
-  Reflective cargo laminate redirects heat or light; it cannot create either.
+  The bright surface reflects radiant heat.
 
 - `insulation-felt` Insulation felt
   - icon: ![Insulation felt](assets/items/insulation-felt.png)
 
-  Light loose insulation from the general supplies. Keep its fibres outside food, roots and sample containment.
+  Loose fibres trap air. I keep them clear of the food and the samples.
 
 - `reflective-insulation` Reflective insulation
   - icon: ![Reflective insulation](assets/live-feedback/reflective-insulation.png)
@@ -452,7 +452,7 @@ I can sleep beneath the rock. The laboratory can stay in the repaired starter ha
 
 background: ![One room for roots](assets/live-feedback/garden/construction-with-service-header.webp)
 
-Potatoes on the left, soybeans against the far wall, lettuce on the right. Three small beds can turn this room into a place that grows food. Before I risk any seed, I’ll test each bed’s drip line to see that the granules get wet evenly.
+Potatoes on the left, soybeans against the far wall, lettuce on the right. Before I plant each bed I’ll run the drip line and check for dry patches.
 
 > NOTE: These are three independent crop locations. Each accepts its own ceramic walls, permeable Fabric underlining, prepared medium and individual drip branch, in that order. The ceramic trough base is the selected water-retaining construction premise; Fabric cushions and separates the medium, and is not a waterproof liner. The shared feed header is original room service plumbing. Each drip operation connects its own emitters to that header. Routine metering, nutrients and replenishment are included, without recirculation or a return pump.
 
@@ -509,7 +509,7 @@ Potatoes on the left, soybeans against the far wall, lettuce on the right. Three
 - `lined-potato-bed` Fabric-lined potato bed
   - icon: ![Fabric-lined potato bed](assets/live-feedback/garden/potato-fabric.png)
 
-  Clean permeable cloth cushions the granules inside the ceramic trough.
+  The cloth keeps the loose granules out of the joints between the bricks.
 
 - `filled-potato-bed` Filled potato bed
   - icon: ![Filled potato bed](assets/live-feedback/garden/potato-medium.png)
@@ -519,7 +519,7 @@ Potatoes on the left, soybeans against the far wall, lettuce on the right. Three
   - unnamed slot: accepts `foil-backed-cloth`, icon: ![Loose potato cover](assets/live-feedback/garden/potato-foil-overlay.png)
   - unnamed slot: accepts `seed-potatoes`, icon: ![Planted potato](assets/live-feedback/garden/potato-seed-overlay.png)
 
-  [`seed-potatoes`,`foil-backed-cloth`] Shoots emerge through the loose cover flaps. The leaves receive light while the future potatoes remain shaded.
+  [`seed-potatoes`,`foil-backed-cloth`] The shoots have found their way through the flaps. The leaves get the light. The tubers stay in the dark.
 
 - `soybean-plot` Soybean bed site
   - icon: ![Soybean bed site](assets/live-feedback/garden/soybean-floor.png)
@@ -530,8 +530,6 @@ Potatoes on the left, soybeans against the far wall, lettuce on the right. Three
 - `lined-soybean-bed` Fabric-lined soybean bed
   - icon: ![Fabric-lined soybean bed](assets/live-feedback/garden/soybean-fabric.png)
 
-  Clean permeable cloth cushions the granules inside the ceramic trough.
-
 - `filled-soybean-bed` Unwatered soybean bed
   - icon: ![Unwatered soybean bed](assets/live-feedback/garden/soybean-medium.png)
 
@@ -539,7 +537,7 @@ Potatoes on the left, soybeans against the far wall, lettuce on the right. Three
   - icon: ![Soybean bed](assets/live-feedback/garden/soybean-dripped.png)
   - unnamed slot: accepts `soybean-seeds`, icon: ![Planted soybean](assets/live-feedback/garden/soybean-seed-overlay.png)
 
-  [`soybean-seeds`] Small soybean leaves spread above their watered row.
+  [`soybean-seeds`] The first pair of leaves has opened on each stem.
 
 - `lettuce-plot` Lettuce bed site
   - icon: ![Lettuce bed site](assets/live-feedback/garden/lettuce-floor.png)
@@ -550,8 +548,6 @@ Potatoes on the left, soybeans against the far wall, lettuce on the right. Three
 - `lined-lettuce-bed` Fabric-lined lettuce bed
   - icon: ![Fabric-lined lettuce bed](assets/live-feedback/garden/lettuce-fabric.png)
 
-  Clean permeable cloth cushions the granules inside the ceramic trough.
-
 - `filled-lettuce-bed` Filled lettuce bed
   - icon: ![Filled lettuce bed](assets/live-feedback/garden/lettuce-medium.png)
 
@@ -559,27 +555,27 @@ Potatoes on the left, soybeans against the far wall, lettuce on the right. Three
   - icon: ![Watered lettuce bed](assets/live-feedback/garden/lettuce-dripped.png)
   - unnamed slot: accepts `lettuce-seeds`, icon: ![Planted lettuce](assets/live-feedback/garden/lettuce-seed-overlay.png)
 
-  [`lettuce-seeds`] The first lettuce leaves open close to the damp medium.
+  [`lettuce-seeds`] Two rows of seedlings, right down to the far end of the drip line.
 
 - `growing-medium` Growing medium
   - icon: ![Growing medium](assets/survival/items/growing-medium.png)
 
-  I grade and rinse the fired granules with clean water. Air remains between the porous grains; the drippers will deliver the nutrients.
+  I rinse the dust out of the granules. Water soaks into the pores. There’s room for air between the grains.
 
 - `drip-line` Drip line
   - icon: ![Drip line](assets/survival/items/drip-line.png)
 
-  Each bed gets its own small emitter branch, connected to the room's feed header. Supplied controls meter water and crop-specific nutrients, including soybean nitrogen.
+  Each bed has a separate feed. The drippers deliver water and dissolved nutrients in short pulses. The soybeans get nitrogen in their feed.
 
 - `seed-potatoes` Seed potatoes
   - icon: ![Seed potatoes](assets/items/seed-potatoes.png)
 
-  Certified sprouting tubers, with room for new potatoes beneath the foliage.
+  Small tubers with shoots already starting at the eyes.
 
 - `soybean-seeds` Soybean seeds
   - icon: ![Soybean seeds](assets/items/soybean-seeds.png)
 
-  A compact cultivar suited to this room.
+  A short variety. The plants should fit under the lights.
 
 - `lettuce-seeds` Lettuce seeds
   - icon: ![Lettuce seeds](assets/items/lettuce-seeds.png)
@@ -587,7 +583,7 @@ Potatoes on the left, soybeans against the far wall, lettuce on the right. Three
 - `foil-backed-cloth` Foil-backed fabric
   - icon: ![Foil-backed fabric](assets/items/foil-backed-cloth.png)
 
-  Fabric protects the opaque foil at its folds. Overlapping flaps leave room for shoots and planting.
+  I back the foil with cloth so it won’t tear along the folds.
 
 - `ceramic-blocks`
 - `fired-granules`
@@ -615,7 +611,7 @@ Potatoes on the left, soybeans against the far wall, lettuce on the right. Three
 
 background: ![Under the leaves](assets/survival/scenes/under-the-leaves.webp)
 
-The stems have grown. More medium will keep new potatoes out of the light; the filling soybean pods need support. The lettuce is ready for its first picking.
+The potato stems are up to the rim. The weight of the pods is pulling the soybeans over. I can take a few leaves off the lettuce now.
 
 > NOTE: These are the same planted crop zones, retaining their drip feeds. The original potato bed has enough unfilled depth for hilling; no collar or added wall is needed. Adding washed medium from the earlier batch includes lifting and replacing the existing loose cover around the stems. The chosen soybean cultivar benefits from support; a section of the salvaged synthetic cargo net hangs from the pressure hab's existing attachment tabs. No rods, rails, rings or wooden frame are fabricated. The two tending branches can be completed in either order.
 
@@ -649,37 +645,39 @@ The stems have grown. More medium will keep new potatoes out of the light; the f
 - `growing-potato-bed` Growing potato bed
   - icon: ![Growing potato bed](assets/survival/items/under-the-leaves-growing-potato-bed.png)
 
-  The same planted bed, with room below its rim for more medium around the growing stems.
+  There’s space below the rim for another layer of granules.
 
 - `growing-soybean-row` Growing soybean row
   - icon: ![Growing soybean row](assets/survival/items/under-the-leaves-growing-soybean-row.png)
 
-  The same soybean plants, now carrying pods that need support.
+  The stems bend where the pods are filling out.
 
 - `hilled-potato-bed` Hilled potato bed
   - icon: ![Hilled potato bed](assets/survival/items/under-the-leaves-hilled-potato-bed.png)
 
-  I lift the loose cover, mound more medium around the stems and replace it. The new tubers stay out of the light.
+  I lift the flaps and mound the granules round the stems. One small potato was already showing.
 
 - `supported-soybean-row` Supported soybean row
   - icon: ![Supported soybean row](assets/survival/items/under-the-leaves-supported-soybean-row.png)
 
-  The cargo net hangs from the room's existing attachment tabs and supports the filling pods.
+  I hang a length of cargo net above the row. The pods rest in the mesh.
 
 - `lined-harvest-basket` Lined harvest basket
   - icon: ![Lined harvest basket](assets/survival/items/lined-harvest-basket.png)
 
-  Folded and tied cargo net makes a light sling basket. Clean cloth lines it; I can empty and reuse it for each crop.
+  A knot at each end makes two handles. The lining will catch even the smallest seeds.
 
 - `cargo-mesh` Cargo net
   - icon: ![Cargo net](assets/survival/items/cargo-mesh.png)
 
-  Strong, light synthetic restraint net salvaged from the cargo packing. I set aside panels for the soybean support, one sling basket and low covers close above the three crops.
+  Enough netting for the beans, a basket and a piece to stretch over each bed.
 
 - `first-lettuce-harvest` Lettuce harvest
   - icon: ![Lettuce harvest](assets/survival/items/first-lettuce-harvest.png)
 
-  Their edges break with a crisp snap. I leave the small centre growing. Beyond the airlock, the landscape has supplied no green at all.
+  The outer leaves snap off cleanly. I leave the centre growing.
+
+  There’s nothing that colour outside.
 
 - `fabric`
 
@@ -697,7 +695,7 @@ The stems have grown. More medium will keep new potatoes out of the light; the f
 
 background: ![What the water carries](assets/live-feedback/shared-laboratory.webp)
 
-After the first harvest, I bring in another pot of meltwater. Brown sludge has clogged the cloth in the filter. A clean microscope slide will take just a trace of it.
+Halfway through the next pot the filter stops dripping. There’s a layer of brown sludge on the cloth.
 
 > NOTE: This is the same cloth/cartridge filter and the same small galley pot from Water. The funnel seats directly on the pot rim; there is no separate filter stand or specimen jar. Taking a small wet smear and fitting its coverslip is one operation. The ordinary slide icon is deliberately enlarged for recognition and dragging; only the microscope reading reveals detail. This first microscope field is wet filter sediment on glass, not ice. Tiny irregular brown grains and chips remain ambiguous between mineral structure and possible biological fragments; no recognizable anatomy or large plate establishes life. The later intact ice section uses the same rusty-brown material colour. The microscope faces the operator at the front of the table and the same registered background and receiver return in Something whole. This discovery follows the established farm and first harvest.
 
@@ -718,24 +716,26 @@ After the first harvest, I bring in another pot of meltwater. Brown sludge has c
 - `empty-microscope-slide` Microscope slide
   - icon: ![Microscope slide](assets/live-feedback/slide-empty.png)
 
-  A clean glass slide from the laboratory supplies.
-
 - `sludge-microscope-slide` Sludge microscope slide
   - icon: ![Sludge microscope slide](assets/live-feedback/slide-prepared.png)
 
-  A brown smear lies under the cover glass. I’ll change the clogged cloth before I filter another pot. First I want a closer look at this sample.
+  A thin smear under the cover glass. I’ll put fresh cloth in the filter before the next trip.
 
 - `laboratory-microscope` Laboratory microscope
   - icon: ![Laboratory microscope](assets/live-feedback/lab-microscope-hit.png)
 
-  The eyepieces face the working side of the table. Its cooled stage can also hold an ice slide below freezing.
+  The stage can hold a slide below freezing while I examine it.
 
 - `examined-sludge-slide` Examined sludge slide
   - icon: ![Examined sludge slide](assets/live-feedback/slide-prepared.png)
 
   ![Damaged fragments under magnification](assets/live-feedback/microscopy/filter-sediment.webp)
 
-  Two of the broken flakes have a curiously similar edge. Crystal fractures, perhaps. Melted, poured, caught in a filter—nothing has come through whole. I record the magnified view and send it to Earth.
+  Two flakes with the same pattern along one edge. Possibly a crystal fracture.
+
+  By the time I’ve melted the ice, poured it out and strained it, there’s very little left intact.
+
+  I send the recording to Earth.
 
 **Combinations**
 - `empty-microscope-slide` [consume] @ `water-filter` -> `sludge-microscope-slide`
@@ -745,11 +745,13 @@ After the first harvest, I bring in another pot of meltwater. Brown sludge has c
 
 background: ![The ground we know](assets/live-feedback/local-core-laboratory.webp)
 
-*Mara, NASA surface support — recorded message:*
+*Mara, Earth · Recorded message*
 
-“I've watched that record six times. Science wants ice that has never passed through the melter. First, a reference core from the untouched part of your water bank. Then the exposed layers beyond the wash—we can choose protected ice there, away from the station.”
+“I’ve watched that record six times.
 
-“The receiving laboratories can examine internal structure and chemistry that your microscope cannot resolve. Flight is looking at an earlier rendezvous.”
+“Can you get us ice from the same bank, clear of where you’ve been digging? We’d like a second core from across the gully. Same sort of layer, well away from the station.
+
+“Keep them frozen. The lab here can look at what’s in the ice on either side.”
 
 > NOTE: The source core penetrates untouched interior ice beside the hand-harvested edge. The narrow transparent receiver covers only the visible bank in the doorway. Collection includes sealing a thin clean liner; the earlier reflective insulation supplies a modest transfer wrap. Wrapping includes returning the sample to the existing laboratory cold storage, offscreen. Insulation delays warming and the sealed liner limits vapor loss; neither supplies cooling. Existing laboratory, rover and flight cold services maintain frozen specimens. There is no new refrigerated casket or storage fixture to build.
 
@@ -765,13 +767,13 @@ background: ![The ground we know](assets/live-feedback/local-core-laboratory.web
 - `sealed-source-core` Cut source core
   - icon: ![Cut source core](assets/live-feedback/compact-sample-rack/cut-source-core.png)
 
-  The clean barrel reaches ice beyond the hand-harvested edge. I seal the core in its thin liner before carrying it inside.
+  I seal the liner before I draw the core out of the barrel.
 
 - `stored-source-core` Insulated source core
   - icon: ![Insulated source core](assets/live-feedback/compact-sample-rack/insulated-source-core.png)
   - from chapter `specimen-stow`: Local ice core
 
-  A small piece of the same reflective insulation wraps the sealed liner. It slows warming during transfers; the laboratory’s existing cold store keeps the core frozen while I go farther from the bank.
+  The insulation buys me a few minutes to get the core into cold storage. I cut a second piece for the trip across the gully.
 
 - `visible-ice`
 
@@ -780,7 +782,7 @@ background: ![The ground we know](assets/live-feedback/local-core-laboratory.web
 - `core-drill` Core drill
   - icon: ![Core drill](assets/items/core-drill.png)
 
-  The clean chilled barrel takes interior ice without melting it. The liner seals before leaving the barrel.
+  The barrel stays cold while it cuts. I can take a core without disturbing the layers.
 
 **Combinations**
 - `core-drill` [preserve] @ `visible-ice` -> `sealed-source-core`
@@ -790,7 +792,7 @@ background: ![The ground we know](assets/live-feedback/local-core-laboratory.web
 
 background: ![Across the gully](assets/live-feedback/gully-revision/central-gully.webp)
 
-Broken ledges and loose rubble block the rover’s climb. I can scramble to sound rock above the central route and rig the winch. The ice band is a long drive beyond the ledge. I pack a piece of reflective insulation cut to fit the core.
+The rover can’t get up the last ledge under its own power. I can get up there on foot.
 
 > NOTE: The winch is anchored on sound rock at the central far ledge of a steep broken gully, with the ice well beyond it across an intervening plateau. A difficult surveyed foot scramble permits rigging and recovery. Its slack cable snakes down the central route, lying over the terrain and receding in perspective; it is not a straight hanging line. Rover arrival includes the winched climb, unhooking, reeling and the drive beyond the winch to the distant ice. The completed state retains the same winch and shows the same rover smaller, farther away than the winch and near the ice. Both states share an exact artwork canvas and centre. The reached receiver covers the actual brown-layer ice and nearby rover, and does not appear before the pull. The brown band matches the remote core; it supports a sampling association, not certainty about what formed it. Sampling includes a sealed clear liner, routine transfer insulation and existing rover cooling. Site stability, suited access and recovery rating remain qualified scene premises.
 
@@ -817,27 +819,29 @@ Broken ledges and loose rubble block the rover’s climb. I can scramble to soun
 - `anchored-winch` Winch with extended cable
   - icon: ![Winch with extended cable](assets/live-feedback/gully-revision/rigged-winch.png)
 
-  The cable lies over the rubble all the way down the broken slope. I can attach it to the rover’s front tow point.
+  I pay out the cable until it reaches the rover’s front tow point.
 
 - `rover-winch` Winch
   - icon: ![Winch](assets/survival/items/rover-winch.png)
 
-  A portable powered winch with its line, anchor sling and remote control.
+  I can anchor it above the slope and operate it from the driver’s seat.
 
 - `expedition-rover` Expedition rover
   - icon: ![Expedition rover](assets/live-feedback/expedition-rover-corrected.png) (center 351px, 911.52px)
 
-  The small science store behind the seat connects to the rover’s existing cold service. It will keep the wrapped core frozen on the journey home.
+  There’s a refrigerated sample compartment behind the seat.
 
 - `reached-ice-bank` Reached ice bank
   - icon: ![Rover beyond the winch at the distant ice bank](assets/live-feedback/gully-revision/reached-rover-and-ice.png)
 
-  The rover climbs the ledge. I unhook it, reel in the cable and drive on across the plateau to the ice. The brown layer is now within reach of the core drill; the winch stays anchored for the return.
+  I leave the winch anchored for the return trip. It’s a long drive from there to the ice.
+
+  The brown band is within reach of the drill.
 
 - `remote-ice-core` Remote ice core
   - icon: ![Remote ice core](assets/live-feedback/compact-sample-rack/remote-ice-core.png)
 
-  A brown band runs through the original core inside its thin sealed liner. I fold the insulation around the ends, secure the core in the rover’s cold store and retrace the gully. This ice has never passed through the water pot.
+  The band runs right through the core. I can follow it from one side of the liner to the other.
 
 - `core-drill`
 
@@ -850,7 +854,7 @@ Broken ledges and loose rubble block the rover’s climb. I can scramble to soun
 
 background: ![Something whole](assets/live-feedback/shared-laboratory.webp)
 
-The remote core is back in laboratory cooling. A small shaving on a glass slide will let light pass through the ice.
+Both cores are in the lab. I’ll take a shaving from the brown band in the second one, thin enough to let light through.
 
 > NOTE: The original remote core survives slide preparation and later boards the cabin as the remote specimen. Taking a small clear shaving with the existing clean laboratory tools, mounting it on a chilled slide, fitting its cover and returning the parent core to cold storage are one complete operation. No separate sectioning fixture is a player object. The microscope’s existing cooled stage holds the thin ice frozen during viewing. The ordinary slide icon carries a clearly visible brown sample patch but reveals no creature; magnification supplies the discovery. Both slides stay in the laboratory. The two original cores provide material for independent investigation; do not claim that leaving the examined shaving behind returns that exact individual inclusion. Morphology alone establishes neither age, chemistry nor origin.
 
@@ -873,18 +877,18 @@ The remote core is back in laboratory cooling. A small shaving on a glass slide 
 - `sectioned-ice-core` Ice microscope slide
   - icon: ![Ice microscope slide](assets/live-feedback/slide-prepared.png)
 
-  A thin shaving rests under the cover glass. I keep it cold and return the original core to storage. To my unaided eyes, the slide looks ordinary.
+  To the naked eye, a brown streak.
 
 - `examined-ice-core` Examined ice slide
   - icon: ![Examined ice slide](assets/live-feedback/slide-prepared.png)
 
   ![The complete outline in the ice section](assets/live-feedback/microscopy/whole-in-ice.webp)
 
-  Overlapping plates. Paired, jointed limbs. Where the sludge held scattered fragments, this outline stays together within the ice.
+  Overlapping plates. Paired, jointed limbs.
+
+  I send the picture to Earth.
 
   I leave the focus there for a long time.
-
-  I cannot tell how old it is, or where it came from. I record the view for Earth. The two original cores remain frozen for the receiving laboratories; they can investigate the material and its layers for themselves. The slides will stay here.
 
 **Combinations**
 - `empty-microscope-slide` [consume] + `remote-ice-core` [preserve] -> `sectioned-ice-core`
@@ -894,11 +898,13 @@ The remote core is back in laboratory cooling. A small shaving on a glass slide 
 
 background: ![Metal from the red ground](assets/live-feedback/metal-from-the-red-ground.webp)
 
-*Mara, Earth — recorded message:*
+*Mara, Earth · Recorded message*
 
-“Flight has approved an earlier return with the samples. The next fuel delivery cannot arrive in time.”
+“This is too important to wait for your scheduled return. Everyone here wants those two ice cores back as soon as possible.
 
-I need vessels for making fuel, and a new support for the lander. The red ground contains iron; getting it out will take heat and electric current.
+“Your fuel drop won’t get there in time. You’ll have to improvise.”
+
+I can make the fuel here. I’ll need iron to build the tanks and repair the lander.
 
 > NOTE: This is direct molten-oxide electrolysis before the water-electrolysis chapter. Solar heat melts the selected local oxide/silicate bath; controlled current releases iron-rich metal and oxygen. The first process oxygen is not a collected inventory supply. There is no prior hydrogen, imported carbon packet, refining-flux token, meteoritic iron or salvaged bulk-iron substitute.
 
@@ -933,37 +939,43 @@ I need vessels for making fuel, and a new support for the lander. The red ground
 - `laboratory-electrodes` High-temperature laboratory electrodes
   - icon: ![High-temperature laboratory electrodes](assets/survival/items/laboratory-electrodes.png)
 
-  The mineral-analysis experiment's small high-temperature electrode insert, suitable for the furnace receiver.
+  The electrode assembly from the mineral analysis experiment fits inside the furnace receiver.
 
 - `electrochemical-furnace` Furnace with electrodes
   - icon: ![Furnace with electrodes](assets/live-feedback/metal-from-the-red-ground-electrochemical-furnace.png)
 
-  I fit the laboratory electrodes inside the receiver.
+  The tips of both electrodes reach down into the receiver.
 
 - `powered-reduction-furnace` Powered reduction furnace
   - icon: ![Powered reduction furnace](assets/live-feedback/metal-from-the-red-ground-powered-reduction-furnace.png)
 
-  Sunlight heats the mineral bath. I connect the shared repair controller to drive the separation.
+  Sunlight supplies the heat to melt the minerals. The electrodes will pass a current through the melt.
 
 - `iron-bearing-regolith` Iron-bearing regolith
   - icon: ![Iron-bearing regolith](assets/items/iron-bearing-regolith.png)
 
-  The first batch went into bricks and growing granules. I’ve screened a fresh tray of regolith. The dark magnetic grains among the red ones contain iron.
+  A fresh tray from the same deposit I used for bricks. Among the red grains are dark, magnetic grains rich in iron oxide.
 
 - `separator-electromagnet` Separator electromagnet
   - icon: ![Separator electromagnet](assets/materials/items/separator-electromagnet.png)
 
-  I wind an insulated conductor around the saved pin. Current on: magnetic grains cling. Current off: they drop into the tray.
+  A few turns of insulated wire around the steel pin from the cargo restraint.
+
+  Current on. The dark grains cling.
+
+  Current off. They drop into the tray.
 
 - `iron-rich-concentrate` Iron-oxide concentrate
   - icon: ![Iron-oxide concentrate](assets/items/iron-rich-concentrate.png)
 
-  The darker mineral fraction is richer in iron. It is still mineral, not metal.
+  More iron in this handful than in a whole tray of red dust. Still locked up in the minerals.
 
 - `iron-stock` Iron
   - icon: ![Iron](assets/survival/items/iron-stock.png)
 
-  Electric current separates iron from its oxygen in the hot mineral bath. I cast and finish the iron into sheets and bars. Most of this useful metal came from the ground beneath my feet.
+  The current separates the iron from the oxygen bound to it. Liquid iron collects at the bottom of the receiver.
+
+  I cast the first bar.
 
 **Combinations**
 - `laboratory-electrodes` [consume] @ `solar-furnace` [transform] -> `electrochemical-furnace`
@@ -976,7 +988,7 @@ I need vessels for making fuel, and a new support for the lander. The red ground
 
 background: ![Two gases from water](assets/live-feedback/fuel/water-scene.webp)
 
-The iron gives me something to build with. A divided cell will supply hydrogen for methane, and oxygen to keep separate for the engine.
+The engine burns methane in oxygen. I can get the oxygen from water. I’ll need the hydrogen as well.
 
 > NOTE: The cell's body and the common Empty tank are locally formed Iron. The unused service insert from the regenerative-power experiment supplies the membrane, electrodes and separate gas paths; it is distinct from the furnace electrodes and does not cannibalize breathing equipment. Allocated gas-service spares provide the necessary short grey valves, seals and dedicated connectors. Local canister strength and useful gas delivery pressure are accepted game premises. The station lead connects to the shared controller. Protective caps come with the insert. The methane station still needs its own power connection.
 
@@ -1003,40 +1015,36 @@ The iron gives me something to build with. A divided cell will supply hydrogen f
   - create: `oxygen-cylinder` (center 430.000038px, 506.4px)
 
 **Items**
-- `salvaged-cell-internals` Reclaimed electrolyzer insert
-  - icon: ![Reclaimed electrolyzer insert](assets/live-feedback/fuel/cell-insert.png)
+- `salvaged-cell-internals` Reclaimed electrolyser insert
+  - icon: ![Reclaimed electrolyser insert](assets/live-feedback/fuel/cell-insert.png)
 
-  The unused service insert supplies the membrane and electrodes. I can form an iron body around it.
+  A spare from the power experiment. It has the electrodes and the membrane. I can make the casing.
 
 - `water-electrolysis-cell` Empty water cell
   - icon: ![Empty water cell](assets/live-feedback/fuel/cell-empty.png)
 
-  Both outlets are capped. Each side needs its own delivery of water.
+  A membrane divides the cell. Both outlets are capped.
 
 - `hydrogen-cell` H₂ outlet
   - icon: ![Hydrogen side](assets/live-feedback/fuel/cell-hydrogen.png)
 
-  Current from the station lead splits water into hydrogen and oxygen. I can collect hydrogen on the left now. The right outlet stays capped until the next water delivery.
+  The station current splits water into hydrogen and oxygen. I can draw off hydrogen on the left. The right side needs another pot of water.
 
 - `oxygen-outlet` O₂ outlet
   - icon: ![Oxygen side](assets/live-feedback/fuel/cell-oxygen-outlet.png)
 
-  Both sides are filled. I’ve uncapped the right outlet to collect oxygen separately.
+  Second pot in. I open the oxygen outlet on the right.
 
 - `empty-gas-tank` Empty tank
   - icon: ![Empty tank](assets/live-feedback/fuel/tank-empty.png)
 
-  A plain iron body with a small reclaimed service valve. I make the vessels alike, reserving separate clean fittings for each gas.
+  I fit a salvaged valve to each tank and mark it for one gas only.
 
 - `hydrogen-cylinder` H₂ tank
   - icon: ![H₂ tank](assets/live-feedback/fuel/tank-h2.png)
 
-  Hydrogen collected from its own side of the cell will feed the methane reaction.
-
 - `oxygen-cylinder` O₂ tank
   - icon: ![O₂ tank](assets/live-feedback/fuel/tank-o2.png)
-
-  Oxygen stays separate. It is the engine's oxidizer, never a feed for the methane plant.
 
 - `iron-stock`
 - `clean-water`
@@ -1054,11 +1062,11 @@ The iron gives me something to build with. A divided cell will supply hydrogen f
 
 background: ![Fuel from air and water](assets/live-feedback/fuel/fuel-scene.webp)
 
-*Mara, Earth — recorded message:*
+The lander runs on methane. I can make that by reacting hydrogen with carbon dioxide.
 
-“Hydrogen and carbon dioxide can make methane. Keep the oxygen separate. Use the station's power, and leave its essential loads running.”
+I’ve got the hydrogen. Most of the Martian atmosphere is carbon dioxide.
 
-One of the iron tanks makes the reaction chamber.
+I can use one of the iron tanks as a reaction chamber.
 
 > NOTE: Preparing the site includes adapting one of the same locally made empty tanks as the plain reaction chamber. The gas analyzer's nonessential carbon-analysis channel donates its nickel methanizer catalyst, small heater/sensor and sample-drying fittings; those original measurements stop. The microscope and specimen cooling remain intact. The existing shared controller and a simple water trap complete the equipment. A clear pale hand-marked CH₄ identifies the main converter body and remains visible as its feeds and power are fitted. Small ceramic pieces or found rocks keep the hot chamber clear of the ground. No new metal stock, supplied fuel plant, table, mounting frame or solar field appears.
 
@@ -1082,7 +1090,7 @@ One of the iron tanks makes the reaction chamber.
   - unnamed slot: accepts `hydrogen-cylinder`, icon: ![Hydrogen feed](assets/live-feedback/fuel/reactor-h2.png)
   - unnamed slot: accepts `carbon-dioxide-cylinder`, icon: ![Carbon dioxide feed](assets/live-feedback/fuel/reactor-co2.png)
 
-  [`hydrogen-cylinder`,`carbon-dioxide-cylinder`,`power-cable`] The iron chamber receives hydrogen and carbon dioxide through separate feeds. Its catalyst makes methane and water; the small trap and dryer keep the fuel outlet clean.
+  [`hydrogen-cylinder`,`carbon-dioxide-cylinder`,`power-cable`] Over the hot catalyst, hydrogen combines with carbon dioxide to make methane and water. Drops of water start collecting in the trap.
 
 - `habitat-scrubber`
 - `empty-gas-tank`
@@ -1090,12 +1098,12 @@ One of the iron tanks makes the reaction chamber.
 - `carbon-dioxide-cylinder` CO₂ tank
   - icon: ![CO₂ tank](assets/live-feedback/fuel/tank-co2.png)
 
-  The atmospheric branch collects carbon dioxide from Martian air. The breathing circuit keeps working.
+  I draw carbon dioxide from the outside intake on the scrubber. The cabin air stays on its own circuit.
 
 - `methane-cylinder` CH₄ tank
   - icon: ![CH₄ tank](assets/live-feedback/fuel/tank-ch4.png)
 
-  The plant runs through repeated batches. I collect dry methane and return the recovered water to the process.
+  First tank of methane. I feed the recovered water back to the cell and start another batch.
 
 - `hydrogen-cylinder`
 - `power-cable`
@@ -1108,11 +1116,13 @@ One of the iron tanks makes the reaction chamber.
 
 background: ![Amber noon](assets/live-feedback/storm-controls/amber-noon.webp)
 
-Back in the starter hab, the sky has turned amber.
+It’s noon. Through the window of the surface hab the sky is amber.
 
-*Mara, Earth — recorded message:*
+*Mara, Earth · Recorded message*
 
-“Storm alert. Science advises a major regional dust storm over your site. You may lose most of your solar power. The essential reserve covers the forecast interruption. Stop the industrial loads and protect the growing room.”
+“Dust storm moving in over your site. Expect very little from the array.
+
+“You’ve enough reserve to ride it out. Provided you stop making fuel.”
 
 > NOTE: This control visit takes place in the original surface starter habitat, which still houses the laboratory. Its round window looks onto the storm. A compact backing plate fits just two selectors, with no unused blank third bay. Their clear symbols are battery/lightning for power, and a tap and droplet for water service. The reusable key lies on the floor below. Selecting water reserve stops outdoor melting trips and switches the clean tank to essential use; there is no well to drain. Either reserve selector may be set first. The essential battery reserve carries air handling, reduced heat and laboratory cooling through the forecast. Hot processing stops; stored breathing gas and the scrubber remain available. Both selector states are required before proceeding. Pausing the manually operated gas batches is ordinary storm preparation, not a third control action.
 
@@ -1134,12 +1144,12 @@ Back in the starter hab, the sky has turned amber.
 - `restored-power` Station solar array
   - icon: ![Station solar array](assets/survival/items/sun-on-the-floor-restored-power.png)
 
-  The lamps brighten. The original array is supplying power again; I can resume the fuel batches and the regular water trips.
+  The lamps brighten before I’ve finished the last panel. I bring the heat back up and restart the fuel plant.
 
 - `service-key` Service key
   - icon: ![Service key](assets/fixed/items/service-key.png) (center 405.6px, 540.16px)
 
-  The removable operating key for the station’s service selectors. Turn the selector, then withdraw it for the next control.
+  One key fits both selectors. I can withdraw it after each turn.
 
 - `reserve-power-selector` Reserve power selector
   - icon: ![Reserve power selector](assets/survival/items/amber-noon-reserve-power-selector.png)
@@ -1148,7 +1158,7 @@ Back in the starter hab, the sky has turned amber.
   - icon: ![Reserve power selected](assets/survival/items/amber-noon-reserve-power-selected.png)
   - from chapter `lander-repair`: Station power selector
 
-  I pause the hot processing and leave air handling, reduced heat and laboratory cooling on the station reserve.
+  Scrubber running. Heat reduced. Both cores still at storage temperature.
 
 - `water-service-control` Water-service control
   - icon: ![Water-service control](assets/survival/items/amber-noon-water-service-control.png)
@@ -1157,7 +1167,7 @@ Back in the starter hab, the sky has turned amber.
   - icon: ![Water service secured](assets/survival/items/amber-noon-water-service-secured.png)
   - from chapter `lander-repair`: Water service control
 
-  I finish the fill and secure the clean tank. During the storm it will supply essential needs; outdoor melting trips can wait.
+  The tank’s full. I can stay off the ice bank until the dust clears.
 
 **Combinations**
 - `service-key` [preserve] @ `reserve-power-selector` [transform] -> `reserve-power-selected`
@@ -1167,7 +1177,7 @@ Back in the starter hab, the sky has turned amber.
 
 background: ![Keep the roots alive](assets/survival/scenes/keep-the-roots-alive.webp)
 
-I’ve stretched the cargo net I saved over the three beds. The plants need just enough warmth, light and water to stay alive until the solar supply recovers.
+The temperature at the beds is dropping. I’ve stretched the last of the cargo net just above the leaves.
 
 > NOTE: The entrance-end thermal screen uses original hab tabs and leaves the sink, door overlap and ventilation route usable. Separate lengths of dry, permeable Fabric cover the three crop beds, supported by the reserved cargo net only a hand-width above each crop's leaves. Their edges overlap the ceramic bed walls. Net ties reach original tabs; no poles, hoops, rails or new hardware are built. The net is taut on arrival. Fitting the Fabric adds the cloth at the same ties. Open the covers for shortened lamp periods and ordinary ventilation; the picture shows their closed arrangement. The original wall screen is drawn first and the crop covers afterward, preserving either installation order.
 
@@ -1191,22 +1201,22 @@ I’ve stretched the cargo net I saved over the three beds. The plants need just
 - `growing-room-service-rail` Entrance attachment tabs
   - icon: ![Entrance attachment tabs](assets/survival/items/keep-the-roots-alive-growing-room-service-rail.png)
 
-  Original attachment tabs along the room's entrance end can hold the thermal screen.
+  A row of tabs sewn into the fabric above the entrance.
 
 - `screened-growing-area` Screened growing area
   - icon: ![Screened growing area](assets/survival/items/keep-the-roots-alive-screened-growing-area.png)
 
-  The sink, door overlap and ventilation route remain usable.
+  Nice and cosy.
 
 - `crop-canopy-supports` Crop beds needing covers
   - icon: ![Crop beds needing covers](assets/live-feedback/garden/storm-cover-target.png)
 
-  Ties to the tabs above each bed hold the net a hand’s width above the leaves. It will carry the weight of the cloth.
+  The net is tied to the tabs above each bed. It can take the weight of a cloth cover.
 
 - `covered-crops` Covered crops
   - icon: ![Covered crops](assets/live-feedback/garden/storm-covered-crops.png)
 
-  The low covers slow the beds’ cooling while the reserve heater carries them through the storm. Mara’s forecast update has a sentence at the end: “It’s raining outside my window.”
+  The covers trap warm air around the plants. That slows heat loss while the heater runs on reserve power.
 
 - `farm-thermal-screen` Farm thermal screen
   - icon: ![Farm thermal screen](assets/live-feedback/farm-thermal-screen.png)
@@ -1222,7 +1232,7 @@ I’ve stretched the cargo net I saved over the three beds. The plants need just
 
 background: ![Sun on the floor](assets/survival/scenes/sun-on-the-floor.webp)
 
-A pale edge of sunlight returns. Under the dust, the panels are still connected.
+There’s a strip of sunlight on the floor of the hab. The array’s still giving me next to nothing.
 
 > NOTE: Show only the original array left of the starter habitat door, with the scrubber right, matching Air. Its cables stay attached. Wiping this array restores the station supply so scheduled fuel batches can resume with the shared controller. There is no later industrial array or underground well.
 
@@ -1249,7 +1259,7 @@ A pale edge of sunlight returns. Under the dust, the panels are still connected.
 
 background: ![`lander-repair` The leg that stays](assets/live-feedback/lander-support-fit/lander-repair-scene.webp)
 
-The plant is working again. Now I can finish the repair that will let this cabin leave.
+The stone’s still loose. The leg hasn’t moved since the landing.
 
 > NOTE: The original stone remains an unloaded catch. Two qualified low broad ceramic stacks secure either side of the sound cross-member while the original legs remain stable; a central footer shares their firm bearing surface. These blocks do not act as lifting jacks. The shovel operation includes rolling the loose stone away, never lifting the vehicle with the shovel. Only the resulting clear gap accepts iron.
 
@@ -1274,22 +1284,22 @@ The plant is working again. Now I can finish the repair that will let this cabin
 - `landing-footing-site` Lower-frame support site
   - icon: ![Lower-frame support site](assets/survival/items/the-leg-that-stays-landing-footing-site.png)
 
-  The rock still waits beneath the cross-member. The original legs carry the lander.
+  The original legs still carry the load. The cross-member above the stone is sound.
 
 - `ceramic-landing-footing` Ceramic blocking and footing
   - icon: ![Ceramic blocking and footing](assets/survival/items/the-leg-that-stays-ceramic-landing-footing.png)
 
-  Two broad stacks stand on either side of the stone beneath the sound frame. Between them, a low footer waits for the permanent support.
+  One stack on each side of the stone. If the frame settles now, the blocks will take the load.
 
 - `clear-support-gap` Clear support gap
   - icon: ![Clear support gap](assets/survival/items/the-leg-that-stays-clear-support-gap.png)
 
-  With the side blocks protecting the frame, I roll the loose stone out. The middle of the footing is clear.
+  The stone comes out with a push. There’s room now to fit the new leg.
 
 - `level-launch-platform` Supported launch frame
   - icon: ![Supported launch frame](assets/live-feedback/lander-support-fit/lander-permanent-leg.png)
 
-  The short iron strut fits between its broad foot and saddle beneath the cross-member. It is as substantial as the original legs. I clear away the temporary bricks; its broad foot bears on firm ground. This support will stay here when I leave.
+  The saddle fits snugly under the frame. I take out the last of the bricks and check the foot. It’s flat on solid ground.
 
 - `ceramic-blocks`
 
@@ -1306,7 +1316,7 @@ The plant is working again. Now I can finish the repair that will let this cabin
 
 background: ![Fuel for the return](assets/live-feedback/lander-support-fit/lander-ports-scene.webp)
 
-I bring over oxygen and methane in their separate cylinders. The lander’s cooling system collects each in its own flight tank.
+The lander can liquefy both gases on board. It takes a good many trips with the cylinders to fill the flight tanks.
 
 > NOTE: These are the same locally made oxygen cylinders from water electrolysis and methane cylinders from the reaction plant, with unchanged labels, necks and service fittings. They contain ambient-temperature gases. The lander's already-equipped active tank conditioning accepts the gases and liquefies them inside its actual flight tanks; that integration is a declared future mission premise. Repeated production, deliveries and elapsed time fill the tanks using these same cylinders: two small bottles do not contain an entire ascent load.
 
@@ -1334,7 +1344,7 @@ I bring over oxygen and methane in their separate cylinders. The lander’s cool
 - `methane-transferred` Methane transferred
   - icon: ![Methane transferred](assets/live-feedback/fuel/transfer-ch4.png)
 
-  The lander receives methane through its dedicated line and cools it into the fuel tank.
+  The lander cools the methane until it condenses. Fuel tank full.
 
 - `lander-oxygen-port` Lander oxygen port
   - icon: ![Lander oxygen port](assets/live-feedback/fuel/port-o2.png)
@@ -1342,7 +1352,7 @@ I bring over oxygen and methane in their separate cylinders. The lander’s cool
 - `oxygen-transferred` Oxygen transferred
   - icon: ![Oxygen transferred](assets/live-feedback/fuel/transfer-o2.png)
 
-  Oxygen follows its own clean line into the separate oxidizer system.
+  The oxygen goes through its own clean line. Oxidiser tank full.
 
 - `methane-cylinder`
 
@@ -1356,7 +1366,9 @@ I bring over oxygen and methane in their separate cylinders. The lander’s cool
 
 background: ![The harvest](assets/survival/scenes/supper-from-the-garden.webp)
 
-Mara confirms a hold for rendezvous alignment. The spacecraft is ready, the specimens are safe, and the farm has survived. I can gather supper.
+Mara says we’ve a few hours to wait for the rendezvous.
+
+I think I’ll make supper.
 
 > NOTE: Three independent harvest receivers occupy the same potato, soybean and lettuce beds. The sink remains visible scenery. One reusable lined basket gathers each crop in any order; each load is set aside on the clean counter before the next. Crop-result pictures illustrate collection with that same basket, not additional baskets. The later harvest identities are mature states of the established beds, not new plantings.
 
@@ -1392,37 +1404,33 @@ Mara confirms a hold for rendezvous alignment. The spacecraft is ready, the spec
 - `harvested-potatoes` Potato harvest
   - icon: ![Potato harvest](assets/survival/items/harvested-potatoes.png)
 
-  I lift the potatoes into the lined basket, then set them on the clean counter. The basket is ready for another crop.
+  I tip the granules out of the last fold in the cover. There’s another potato underneath.
 
 - `soybeans-on-fabric` Soybean harvest
   - icon: ![Soybean harvest](assets/survival/items/soybeans-on-fabric.png)
 
-  The dry pods release their seeds into the basket's clean lining. I set the beans aside and keep the basket ready.
-
 - `supper-lettuce` Lettuce harvest
   - icon: ![Lettuce harvest](assets/survival/items/supper-lettuce.png)
 
-  Crisp lettuce fills the same lined basket. I set the leaves aside for the meal.
+  The plant I picked from first has grown a full head.
 
 - `pot-of-potatoes` Potatoes in the pot
   - icon: ![Potatoes in the pot](assets/live-feedback/pot-potatoes.png)
 
-  Washed potato pieces settle into clean water in the galley pot. The beans can join them.
-
 - `pot-of-soybeans` Soybeans in the pot
   - icon: ![Soybeans in the pot](assets/live-feedback/pot-soybeans.png)
 
-  I wash and soak the beans, drain them and add fresh water to the galley pot. They are ready for potatoes and a thorough cook.
+  I drain the soaked beans and put them on in fresh water.
 
 - `potatoes-and-soybeans` Cooked potato and soybean stew
   - icon: ![Cooked potato and soybean stew](assets/live-feedback/pot-cooked-stew.png)
 
-  On the small heater, the cleaned galley pot brings the prepared beans and potatoes to a full cook. Soft potato and tender beans fill the familiar vessel.
-
 - `stew-and-lettuce-supper` Stew and lettuce supper
   - icon: ![Stew and lettuce supper](assets/live-feedback/pot-supper.png)
 
-  At the berth, the hot stew makes me pause. Crisp leaves snap against the soft potato. These are the crops I kept alive beneath the rock. For once, the message I record for Earth is about supper.
+  The lettuce snaps between my teeth. The potatoes are soft.
+
+  I send Mara the menu.
 
 - `lined-harvest-basket`
 - `clean-water`
@@ -1441,7 +1449,7 @@ Mara confirms a hold for rendezvous alignment. The spacecraft is ready, the spec
 
 background: ![The things we take](assets/live-feedback/compact-sample-rack/the-things-we-take.webp)
 
-Rendezvous clearance. The mission’s sample rack has room for four cores. I secure just two: one from home, one from across the gully. The other two places will go home empty.
+Flight has cleared me for rendezvous. I leave the slides in the lab.
 
 > NOTE: Returning ice cores was part of the original mission. One compact cold rack has four close-spaced horizontal places in a two-by-two arrangement, with thin padding and simple restraints. The entire compartment is one receiving target: either original core may be installed first, then the other. Both remain visible in the upper places; the lower two remain empty because the mission ends early. All portable and fitted cores use a purely side-on horizontal profile without perspective or a visible circular end face. The laboratory slides and microscope stay behind. Each core stays in its thin sealed liner, with reused insulation for transfers between existing laboratory/rover cooling and the flight cold rack. The remote icon shows the ice exposed for identification in the cooled rack; removing and replacing its transfer wrap is bundled. Insulation only slows heat transfer; the established refrigeration keeps the samples cold. Fastening and connecting flight cooling are bundled in each drag. No new carrier-building step or examined-slice package is introduced.
 
@@ -1458,7 +1466,7 @@ Rendezvous clearance. The mission’s sample rack has room for four cores. I sec
   - unnamed slot: accepts `stored-source-core`, icon: ![Local core secured](assets/live-feedback/compact-sample-rack/stowed-source-core.png)
   - unnamed slot: accepts `remote-ice-core`, icon: ![Remote core secured](assets/live-feedback/compact-sample-rack/stowed-remote-core.png)
 
-  [`stored-source-core`,`remote-ice-core`] Both original cores are secured on flight cooling, each in its own sealed liner. Two places remain empty. The small shaving and its microscope slide remain in the laboratory.
+  [`stored-source-core`,`remote-ice-core`] One from home, one from across the gully.
 
 - `stored-source-core`
 - `remote-ice-core`
@@ -1467,7 +1475,7 @@ Rendezvous clearance. The mission’s sample rack has room for four cores. I sec
 
 background: ![My hand on the switch](assets/survival/scenes/my-hand-on-the-switch.webp)
 
-I take the pilot’s seat and close the hatch. The last command is mine.
+I take the pilot’s seat and close the hatch.
 
 > NOTE: The removable arming plug is real physical flight hardware, kept separate during surface operations. Spacecraft arming plugs have actual precedent; this crew-accessible Mars-ascent enable socket is an explicit fictional adaptation, not a claim about an Apollo ignition key. The single combination is the complete deliberate launch operation: insert the plug, confirm arming, then press the existing START control. Insertion alone does not ignite the engine or power the entire cabin. Normal interlocks and ascent checks are bundled. Earlier goals establish repair, separate propellants and both original cores aboard. Only the dashboard is the receiving area; the windows are outside it. The completed appearance retains the physical plug protruding from its socket.
 
@@ -1487,12 +1495,12 @@ I take the pilot’s seat and close the hatch. The last command is mine.
 - `arming-plug` Arming plug
   - icon: ![Arming plug](assets/survival/items/arming-plug.png)
 
-  Enables the launch command circuit. Fit it, confirm ARMED, then press START.
+  The plug completes the launch circuit. Check for ARMED before pressing START.
 
 - `ascent-underway` Ascent underway
   - icon: ![Ascent underway](assets/survival/items/my-hand-on-the-switch-ascent-underway.png)
 
-  I lock the plug's collar. ARMED. I lift the guard and press START. The engine pushes me into the seat; the lower stage and its new leg stay behind.
+  IGNITION. The engine pushes me back into the seat.
 
 **Combinations**
 - `arming-plug` [consume] @ `flight-console` [transform] -> `ascent-underway`
@@ -1501,10 +1509,6 @@ I take the pilot’s seat and close the hatch. The last command is mine.
 
 background: ![The End](assets/live-feedback/lander-support-fit/the-end.webp)
 
-The cabin climbs above the base. The lower stage, its new leg and the small cave mouth draw together below me. Light still glows where the garden is.
-
-In the cold locker, the two original cores fit snugly in the mission’s four-place compartment: one from the water bank beside home, one from across the gully. The surrounding layers are coming with us.
-
-Earth will have more than a picture to examine.
+“Mara, I’m on my way. Got a little Martian with me.”
 
 > NOTE: Show the ascent cabin roughly 30–60 metres above the surface, viewed from just above it toward the completed base or in a wide scene that includes both. Preserve the recognizable cabin, lower stage and new support, original array, cave and nearby ice. This is ascent above the base, not an orbital rendezvous or Earth arrival. The player has already made the launch command.
