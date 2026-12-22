@@ -50,6 +50,7 @@ test('icons use intrinsic quarter sizes, partner name badges and circular select
   await window.hover();
   await expect(window.locator('.icon-name')).toHaveText('Window');
   await expect(window.locator('.icon-name')).toBeVisible();
+  expect(await window.evaluate(el => getComputedStyle(el, '::after').borderStyle)).toBe('none');
   await expect(house.locator('.icon-name')).toBeHidden();
   await page.mouse.down();
   await expect(house.locator('.icon-name')).toBeVisible();
@@ -409,12 +410,15 @@ for(const icons of [true,false])test(`${icons?'icon':'text'} pickups show the ce
   }
   await cellar.hover();
   await expect(page.locator('.possible')).toHaveCount(0);
+  const outline = () => cellar.evaluate((el, icon) => icon ? getComputedStyle(el, '::after').borderStyle : getComputedStyle(el).outlineStyle, icons);
+  expect(await outline()).toBe('none');
   if(icons){
     await expect(cellar.locator('.icon-name')).toBeVisible();
     await expect(dough.locator('.icon-name')).toBeHidden();
     await expect(starter.locator('.icon-name')).toBeHidden();
   }
   await page.mouse.down();
+  expect(await outline()).toBe('dotted');
   await expect(cellar).toHaveClass(/pressed/);
   await expect(page.locator('.possible')).toHaveCount(0);
   if(icons){await expect(dough.locator('.icon-name')).toBeHidden();await expect(starter.locator('.icon-name')).toBeHidden();}

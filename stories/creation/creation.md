@@ -1606,7 +1606,7 @@ Grass feeds herds, and scent on the wind helps hunters find them. Insects feed o
   Grazing herds gather at the water's edge to drink. Hunters also visit because prey are concentrated here. The same water supply supports both groups and brings them into contact.
 
 **Combinations**
-- Grassland [transform] + Limbed vertebrates [transform] -> Grazing herds
+- Grassland [transform] + Small furred animals [transform] -> Grazing herds
 - Small furred animals [transform] + Air -> Scent tracking
 - Scent tracking [transform] + Grazing herds [transform] -> Predator and prey
 - Scent tracking [transform] + Watering place [transform] -> Predator and prey
@@ -2108,7 +2108,7 @@ Seeds survive cold seasons without growing. Animals scatter them, and those that
 - Seeds [transform] + Seasons [transform] -> Dormant seeds
 - Dormant seeds [transform] + Seed dispersal [transform] -> Scattered seeds
 - Scattered seeds [transform] + Soil [transform] -> Young grove
-- Young grove [transform] + World after the ice [preserve] -> New forests
+- Young grove [transform] + World after the ice [consume] -> New forests
 
 ## Learning and shared warnings
 

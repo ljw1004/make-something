@@ -24,7 +24,7 @@ Address the creator in plain, clear English. Use concrete subjects and active ve
 
 Open with “In the beginning, the Earth was without form, and void.” Let the checklist alone issue the command to make the vault in the heavens. Keep the same opening sentence when the player returns.
 
-In **New forests**, keep the explanation of how seeds survive and sprout. End with “New woods spread.” The goal locates the new forests on the land left by the ice.
+In **New forests**, keep the explanation of how seeds survive and sprout. End with “New woods spread.” The goal locates the new forests on the land left by the ice. When the young grove spreads, **New forests** replaces **World after the ice** on the board. The two pictures show the same valley at different times.
 
 When the player sets the conditions and a creature or natural force does the work, prefer a goal beginning with **Let**. In “Let corals build a limestone reef,” *let* addresses the creator and *build* belongs to the corals. This voice works in the practical chapters as well as the opening.
 
@@ -91,6 +91,10 @@ Every inventory image is a symbolic illustrated token, including populations, pl
 Variation first appears as an ordinary-size movable circular icon, with a large compact horizontal pencil-outline DNA double helix against cream. This retains the inventory's circular language while distinguishing a concept from painted physical subjects. Later environmental hotspots use a smaller unframed horizontal pencil helix in the same graphite language, borrowing Cookbook's distinction between outlined hotspots and painted objects. The habitat itself remains painted scenery and receives the item. The emblem identifies it as an appearance of Variation. Keep the full habitat available for arranging pieces in all four scenes, just as in Waters of the deep. Use the actual marine shallows, woodland margin, separated coastal habitat and vegetated foothills, all made from earlier creations. The helix is a modern visual shorthand for inherited differences, not a claim that the chemistry of life's origin is solved. Preserve the distinction between inherited differences and the environmental conditions that affect their survival; do not imply that an environment deliberately produces a needed mutation. Keep the first concept movable and later natural receivers fixed through existing story semantics.
 
 Use a plain painted royal-blue ground for most inventory icons. Keep identifying shapes clear at 64px and include surroundings only when they help identify the subject.
+
+In **Vertebrates move onto land**, distinguish the animals by posture at 64px. The air-breathing fish points up through the surface. **Limbed vertebrates** faces the viewer at an angle, with a broad, flat head and both forefeet braced on mud while the tail trails in shallow water. Bring the head close enough for both amber eyes to read at playing size. Light the face, feet and yellow-green back brightly enough for the whole animal to stand out against the bank and water. Keep the toes and the bend of the tail inside the frame. **Reptiles** stands tall in profile on dry rock.
+
+In **Grassland food webs**, use **Small furred animals** for both the grazing and scent-tracking branches. Let players discover either first. This keeps the shoreline animal in the chapter where its limbs matter and carries the mammal lineage forward into the herds.
 
 Eyes first shows a fish. From *Flowers, fruit and seed dispersal* onward, show an adult grey mouse lemur with its muzzle pointing left. At playing size its open eye should be at least as large as the fish’s. Leave blue space between the circular rim and the nose and mouth so the tapered muzzle is visible. The eye can sit a little farther right than the fish’s. Match the warm painted fur of Attention and Fear. In both Eyes icons a diagonal ray enters from the upper left and fans out across the brow and eye.
 

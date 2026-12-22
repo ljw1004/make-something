@@ -1623,9 +1623,14 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function feedbackKey(element:HTMLElement){return element.dataset.item??`hotspot:${element.dataset.hotspot}`;}
   function highlight(key:string,pressed:boolean){
     const isHotspot=key.startsWith('hotspot:'),id=isHotspot?key.slice(8):key,selected=isHotspot?undefined:tile(id);
-    clearHighlights(selected);selected?.classList.add('pressed');selected?.classList.toggle('reading-selected',pressed);
+    clearHighlights(selected);
     const locations=[...app.querySelectorAll<HTMLElement>('[data-hotspot]')];
-    if(isHotspot)locations.filter(el=>el.dataset.hotspot===id).forEach(el=>el.classList.add('pressed'));
+    const identify = (el: HTMLElement) => {
+      el.classList.add('pressed');
+      el.classList.toggle('reading-selected', pressed);
+    };
+    if (selected) identify(selected);
+    if (isHotspot) locations.filter(el => el.dataset.hotspot === id).forEach(identify);
     if(!pressed||isHotspot)return;
     try{
       const hints=partnerHints(story,state,{kind:'item',id},drag?.id===id&&drag.moved?'from':'either');

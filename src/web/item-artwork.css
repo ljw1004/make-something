@@ -16,7 +16,7 @@
   inset: auto; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%;
   width: min(var(--icon-width), var(--icon-height)); height: min(var(--icon-width), var(--icon-height));
 }
-.icon-thing:is(.pressed, .possible, .dragging)::after {
+.icon-thing:is(.reading-selected, .possible, .dragging)::after {
   border: 2px dotted #fffaf0; box-shadow: 0 0 0 1px #142a36bf, 0 0 6px #142a36;
 }
 .icon-thing:is(.will-create, .will-place)::after {
@@ -66,7 +66,7 @@
 }
 .hotspot-icon::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
 /* Use pointer feedback for hover and presses. Touch can leave CSS :hover stuck on a hotspot. */
-.hotspot-icon:is(.pressed, .possible, .will-create, .will-place)::after {
+.hotspot-icon:is(.reading-selected, .possible, .will-create, .will-place)::after {
   border: 2px dotted #000; box-shadow: none;
 }
 .hotspot-icon:is(.will-create, .will-place)::after {

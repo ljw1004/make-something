@@ -26,6 +26,7 @@ On 10 November, the user selected [the simpler light-and-wave icon](production/2
 | 8 December 2026 | [Tides and the intertidal shore](production/2026.12.08-tidal-flats/README.md) pairs the planetary tidal bulges with a rocky shore at low water and records the earlier sand-flat painting. |
 | 9 December 2026 | [Creation ancestry artwork](production/2026.12.09-ancestry/README.md) pairs the five revised icons with their earlier paintings and records their sources and export geometry. |
 | 14 December 2026 | [Five learnt-consistency icons](production/2026.12.14-learnt-consistency/README.md) preserve the paintings, requests and recovery of the shared circular frame. |
+| 21 December 2026 | [Limbed vertebrates](production/2026.12.21-limbed-vertebrates/README.md) shows the forefeet braced on mud and the tail in water. The record includes the new painting, framing and recognition check. |
 
 The original and revised campaigns share [playtests/](playtests/) and [art-review/](art-review/), retaining their existing timestamped directories. [Original runner instructions](tools/README.md) and [revision runner instructions](tools/2026.11.05-revision/README.md) describe their respective historical versions. The retained [revision manuscript](creation.md) and adjacent `assets/` are the completed 5 November study reference; edit the live story for subsequent changes.
 
