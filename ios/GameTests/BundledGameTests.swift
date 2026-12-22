@@ -93,6 +93,7 @@ final class BundledGameTests: XCTestCase {
         defer { window.isHidden = true }
         game.openCatalogue()
         try await wait("!!document.querySelector('link[rel=manifest]')", in: game)
+        assertFixedScale(game)
         let hasDebug = try await game.evaluateJavaScript("!!document.querySelector('.debug-button')")
         XCTAssertEqual(hasDebug as? Bool, false)
         for title in ["Cookbook", "Settlement"] {
@@ -116,7 +117,15 @@ final class BundledGameTests: XCTestCase {
             try await wait("!!document.querySelector('dialog[open] button')", in: game)
             _ = try await game.evaluateJavaScript("document.querySelector('dialog[open] button').click()")
             try await wait("!!document.querySelector('[data-item]') && !document.querySelector('.debug-toggle')", in: game)
+            assertFixedScale(game)
         }
+    }
+
+    private func assertFixedScale(_ game: GameWebView) {
+        XCTAssertEqual(game.scrollView.minimumZoomScale, 1)
+        XCTAssertEqual(game.scrollView.maximumZoomScale, 1)
+        XCTAssertEqual(game.scrollView.zoomScale, 1)
+        XCTAssertFalse(game.scrollView.bouncesZoom)
     }
 
     func testCatalogueHandoffWorkerStorageAndExternalLinks() async throws {

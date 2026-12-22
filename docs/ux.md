@@ -63,6 +63,8 @@ On a fresh launch, show the [catalogue opening](#catalogue-and-story-identity) a
 
 Extend the catalogue and player backgrounds behind the system status bar and home indicator. Use a light, untinted blur to soften sharp details behind the clock and system icons. Taper the blur to zero within the top safe area. Keep the artwork below it clear and the home indicator area clear of controls.
 
+Keep the bundled page at 1× across the catalogue, boards and readings. Even a brief stretch during a pinch can move a target under the player’s finger. Preserve scrolling and the [game’s own gestures](#work-surface-and-dragging).
+
 A successful combination gives a light native impact on supported hardware. **Haptics** is on by default. Players can turn it off in **Settings → Apps → Make Something**. Keep this occasional preference in iOS Settings to leave the carousel uncluttered. A change applies to the next combination when play resumes.
 
 ## Artwork loading

@@ -63,7 +63,8 @@ def audit(root):
 
 def prepare_native_page(root):
     viewport = '<meta name="viewport" content="width=device-width, initial-scale=1">'
-    native_viewport = viewport.replace('">', ', viewport-fit=cover">')
+    native_viewport = viewport.replace(
+        '">', ', minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">')
     stylesheet = Path(__file__).with_name("native-layout.css").read_text()
     page = root / "index.html"
     html = page.read_text()

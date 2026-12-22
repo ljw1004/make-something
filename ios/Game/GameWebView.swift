@@ -35,6 +35,7 @@ final class GameWebView: WKWebView, WKNavigationDelegate, WKUIDelegate {
         uiDelegate = self
         scrollView.contentInsetAdjustmentBehavior = .never
         scrollView.bounces = false
+        scrollView.bouncesZoom = false
         if #available(iOS 26.0, *) {
             scrollView.topEdgeEffect.isHidden = true
             scrollView.bottomEdgeEffect.isHidden = true
