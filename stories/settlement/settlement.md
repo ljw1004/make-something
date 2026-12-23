@@ -1396,11 +1396,11 @@ After the festival, some of us turn to art and craft.
 
 background: ![The printing press](assets/backgrounds/art-studio.webp)
 
-We’ll carve a fresh block and use a press to print copies. With gears and a pendulum we can also make a clock.
+We’ll carve a fresh block and use a press to print a page. With gears and a pendulum we can also make a clock.
 
 **Goals**
 - Build a printing press -- Printing press
-- next: Print a page -- Printed pages
+- next: Print a page -- Printed page
 - Make a clock -- Clock
 
 **Items**
@@ -1419,24 +1419,28 @@ We’ll carve a fresh block and use a press to print copies. With gears and a pe
 
   A carved relief block prints from the areas left standing above the cut-away background. The whole image remains on one block; movable type instead uses separate pieces that can be rearranged.
 
-- Uninked press (exclusive with Inked press)
+- `uninked-press` Uninked press (exclusive with `inked-press`)
   - icon: ![Uninked press](assets/icons/uninked-press-v2.png)
+  - name after creating Printed page: Printing press
+  - icon after creating Printed page: ![Printing press](assets/icons/printing-press-v2.png)
 
   Paper is ready in the press, but the carved block still needs ink. Lift the sheet while inking the block, then lower it for printing.
 
   ---
 
-- Inked press (exclusive with Uninked press)
+- `inked-press` Inked press (exclusive with `uninked-press`)
   - icon: ![Inked press](assets/icons/inked-press-v2.png)
+  - name after creating Printed page: Printing press
+  - icon after creating Printed page: ![Printing press](assets/icons/printing-press-v2.png)
 
   Ink coats the raised surface of the carved block. The press is ready for a sheet of paper.
 
   ---
 
-- Printed pages
-  - icon: ![Printed pages](assets/icons/printed-pages-v3.png)
+- Printed page
+  - icon: ![Printed page](assets/icons/printed-page.png)
 
-  The fresh prints lie flat while the ink dries.
+  The fresh print lies flat while the ink dries.
 
   ---
 
@@ -1475,14 +1479,14 @@ We’ll carve a fresh block and use a press to print copies. With gears and a pe
 - Charcoal [transform] + Water -> Ink
 - Chisel + Planks [transform] -> Printing block
 - Printing block [transform] + Iron [consume] -> Printing press
-- Printing press [transform] + Paper [consume] -> Uninked press
-- Printing press [transform] + Ink [consume] -> Inked press
-- Uninked press [transform] + Ink [consume] -> Printed pages
-- Inked press [transform] + Paper [consume] -> Printed pages
+- Printing press [transform] + Paper [consume] -> `uninked-press`
+- Printing press [transform] + Ink [consume] -> `inked-press`
+- `uninked-press` [preserve] + Ink [consume] -> Printed page
+- `inked-press` [preserve] + Paper [transform] -> Printed page
 
 > NOTE: Printing press: The frame draws on the established plank supply; thread cutting, jointing and finishing use the existing woodworking and forge capabilities. The carved block remains a relief surface, not movable type. These omitted craft steps do not need additional inventory items.
 
-> NOTE: Partial press states: Uninked press means paper prepared without ink; Inked press means ink prepared without paper. They are alternative first preparations of the same machine, not competing inventions. Both routes end in the same printing operation and printed output. The completed press retires from the working inventory after the operation; it is not a material turned into paper. Inking, paper handling, pressure and lifting the printed sheet remain compressed into the final combination.
+> NOTE: Partial press states: Uninked press means paper prepared without ink; Inked press means ink prepared without paper. They are alternative first preparations of the same machine, not competing inventions. After either route the press stays on the board with the sheet lifted off and the block cleaned. Inking, paper handling, pressure and lifting the printed sheet remain compressed into the final combination.
 
 - Sand [consume] + Glass bottle [transform] -> Hourglass
 - Stone [consume] + Rope [consume] -> Pendulum
@@ -1546,7 +1550,8 @@ We want to look closer at our world. *Microscopes*.
 
 **Goals**
 - Make a microscope -- Microscope
-- next: Examine the pond slide -- Pond life study
+- next: Get a slide of pondwater -- Pond slide
+- next: Examine slide under microscope -- Pond life study
 
 > NOTE: Hotspot **Mill pond** is centred at (74%, 28%) from the background’s top-left: (577, 473) pixels in the 780×1688 asset. The background itself depicts the mill pond water between the working wheel and the right-hand rushes. Its separate 416×320 icon is 100% transparent and defines only the 104×80 hit area on the 390px board. Hover, focus and compatible drags reveal its name and outline; no separate miniature is drawn over the scenery.
 
@@ -1718,7 +1723,7 @@ background: ![Binding by lamplight](assets/backgrounds/binding-studio.webp)
 We'll compile all that we've learned into an encyclopedia.
 
 **Goals**
-- Bind the artwork and studies -- Binding boards[Printed pages, Pressed plant specimen, Botanical drawing, Pond life study, Rain record, Wind record, Star chart]
+- Bind the artwork and studies -- Binding boards[Printed page, Pressed plant specimen, Botanical drawing, Pond life study, Rain record, Wind record, Star chart]
 - next: Sew the encyclopedia together -- Encyclopedia
 
 **Hotspots**
@@ -1732,7 +1737,7 @@ We'll compile all that we've learned into an encyclopedia.
 - Binding table
 - Binding boards (compound)
   - icon: ![Binding boards](assets/icons/binding-boards-v2.png)
-  - slot: Art, accepts Printed pages, icon: ![Art section](assets/icons/binding-art.png)
+  - slot: Art, accepts Printed page, icon: ![Art section](assets/icons/binding-art.png)
   - slot: Specimen, accepts Pressed plant specimen, icon: ![Pressed specimen section](assets/icons/binding-specimen.png)
   - slot: Drawing, accepts Botanical drawing, icon: ![Botanical drawing section](assets/icons/binding-plants.png)
   - slot: Pond life, accepts Pond life study, icon: ![Pond section](assets/icons/binding-pond.png)
@@ -1759,7 +1764,7 @@ We'll compile all that we've learned into an encyclopedia.
 
 **Combinations**
 - Paper [consume] + Planks [transform] @ Binding table -> Binding boards
-- Binding boards[Printed pages, Pressed plant specimen, Botanical drawing, Pond life study, Rain record, Wind record, Star chart] [transform] + Thread [consume] -> Encyclopedia
+- Binding boards[Printed page, Pressed plant specimen, Botanical drawing, Pond life study, Rain record, Wind record, Star chart] [transform] + Thread [consume] -> Encyclopedia
 
 > NOTE: Encyclopedia: Seven separate contributions fit directly in any order. No botanical or weather bundle is made earlier. The printed artwork supplies arts and culture without inserting a new record-making errand into the festival. Binding returns to the studio from a different angle at night, with an oil lamp; the table is a workspace gate preventing early binding during the investigations. Cutting, folding, attaching boards and sewing remain one craft action. The first volume represents the settlement's accumulated work, not exhaustive human knowledge.
 

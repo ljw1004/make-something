@@ -2,6 +2,7 @@
 
 The user declared Settlement complete on **9 November 2026** and requested archiving and pushing the finished work. This is the single archive home, retaining the date of the first background study. The live [manuscript](../../stories/settlement/settlement.md), runtime artwork and [design brief](../../stories/settlement/design-brief.md) remain under `stories/settlement/`.
 
+- **23 December 2026** — [Single printed page](artwork/README.md#23-december-2026--single-printed-page) for the press and the encyclopedia.
 - **22 December 2026** — [Glazed tiles, the shared meal and drawing paper](artwork/2026.12.22-craft/README.md) includes the tile master, request and exporter for the fitted artwork.
 - **14 December 2026** — [Three learnt-consistency woodcuts](artwork/2026.12.14-learnt-consistency/README.md) retain the selected masters, requests and PNG exporter.
 - **2 December — movable encyclopedia:** [final room artwork and placement](artwork/night-and-record/README.md#2-december-2026--moving-the-encyclopedia).

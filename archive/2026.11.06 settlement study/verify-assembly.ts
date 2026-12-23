@@ -40,7 +40,7 @@ assert.deepEqual(replay(story, end.actions), end);
 let base = dismiss(arrive('An encyclopedia'));
 base = act(story, base, {type: 'move', item: id('Planks'), chapter: base.chapter, x: 165, y: 232.5, hotspot: id('Binding table')});
 base = make(base, 'Binding boards');
-const components = ['Printed pages', 'Pressed plant specimen', 'Botanical drawing', 'Pond life study', 'Rain record', 'Wind record', 'Star chart'];
+const components = ['Printed page', 'Pressed plant specimen', 'Botanical drawing', 'Pond life study', 'Rain record', 'Wind record', 'Star chart'];
 const states = new Map<number, State>([[0, base]]);
 let edges = 0;
 for (let mask = 0; mask < 128; mask++) {
@@ -92,12 +92,13 @@ for (const first of ['Ink', 'Paper']) {
       let action = {type: 'combine' as const, a: id('Printing press'), b: id(first)};
       if (reverseFirst) [action.a, action.b] = [action.b, action.a];
       state = dismiss(act(story, state, action));
-      const partial = first === 'Ink' ? 'Inked press' : 'Uninked press';
+      const partial = first === 'Ink' ? 'id:inked-press' : 'id:uninked-press';
       const second = first === 'Ink' ? 'Paper' : 'Ink';
-      action = {type: 'combine', a: id(partial), b: id(second)};
+      action = {type: 'combine', a: partial, b: id(second)};
       if (reverseSecond) [action.a, action.b] = [action.b, action.a];
       state = dismiss(act(story, state, action));
-      assert(state.tokens[id('Printed pages')]);
+      assert.equal(state.tokens[id('Printed page')].status, 'available');
+      assert.equal(state.tokens[partial].status, 'available');
       assert.deepEqual(replay(story, state.actions), state);
       printRoutes++;
     }
