@@ -21,8 +21,8 @@ background: ![Stone and brick](assets/backgrounds/01.webp)
 We have chosen a place beside the river. We'll need solid building materials for a settlement here.
 
 **Goals**
-- Make Stone -- Stone
-- Make Brick -- Brick
+- Make stone -- Stone
+- Make a brick -- Brick
 
 **Items**
 - Stone
@@ -56,8 +56,8 @@ We need a meal before we can get back to work. We will grow plants, fruit and gr
 
 **Goals**
 - Grow plants -- Plant
-- next: Make Flatbread -- Flatbread
-- Make Fruit juice -- Fruit juice
+- next: Make flatbread -- Flatbread
+- Make fruit juice -- Fruit juice
 
 **Items**
 - Flatbread
@@ -120,7 +120,7 @@ Here by the river would be a good place to build a house.
 - Crush plant stems into fiber -- Plant fiber
 - next: Weave thread on a wooden frame -- Cloth
 - next: Stuff a sleeping mat with fiber -- Sleeping mat
-- next: Fit window and sleeping mat -- House[Window, Sleeping mat]
+- next: Fit the window and sleeping mat -- House[Window, Sleeping mat]
 
 **Items**
 - Window
@@ -252,8 +252,8 @@ The moving stream can power a mill. Grind grain for the village and press the ga
 
 **Goals**
 - (three goals are a lot but okay here because building the mill, obtaining flour, and discovering seed oil are related but distinct uses of the bend; the review found coherent machinery and an oil-press surprise without an established benefit from staging)
-- Make Grain mill -- Grain mill
-- Make Flour sack -- Flour sack
+- Build a grain mill -- Grain mill
+- Fill a flour sack -- Flour sack
 - Press seed oil -- Seed oil
 
 **Items**
@@ -393,13 +393,14 @@ background: ![The potter's yard](assets/backgrounds/08.webp)
 
 > NOTE: Scene continuity: An earnest rural potter’s yard. Rough timber shed and clay-red brick wall across top third, stacked unfired pots only at extreme upper left. Bare broad ochre courtyard. A full-sized brick firing kiln stands beside the shed against the right-hand wall, painted into the scene.
 
-Cooking and storing food call for sturdy vessels. Firing clay in the potter's kiln will give us bowls and jars for everyday use.
+Cooking and storing food call for sturdy vessels. The potter’s kiln can also fire tiles for a tabletop.
 
 **Goals**
-- Fire and glaze a bowl and jars
+- Glaze and fire a bowl and jars
   - both: Fired glazed bowl
   - and: Fired glazed jar
-- Make Tiled table -- Tiled table
+- Glaze and fire tiles -- Glazed tiles
+- next: Make a tiled table -- Tiled table
 
 > NOTE: Hotspot **Kiln yard** is centred at (83%, 26%) from the background’s top-left: (647, 439) pixels in the 780×1688 asset. The background itself depicts the full-sized brick kiln standing beside the pottery shed against its right-hand wall. Its separate 448×400 icon is 100% transparent and defines only the 112×100 hit area on the 390px board. Hover, focus and compatible drags reveal its name and outline; no separate miniature is drawn over the scenery.
 
@@ -415,12 +416,20 @@ Cooking and storing food call for sturdy vessels. Firing clay in the potter's ki
   ---
 
   Firing changes a shaped clay bowl into hard pottery. A suitable glaze melts during firing and forms a glassy surface as it cools. Some potters fire the clay first and glaze it for a second firing; others glaze unfired clay and fire both together. [V&A: Lucie Rie's ceramics and single firing](https://www.vam.ac.uk/articles/lucy-rie-british-studio-potter/).
-- Tiled table
-  - icon: ![Tiled table](assets/icons/tiled-table.png)
-- Tile
-  - icon: ![Tile](assets/icons/tile.png)
+- Tiled table (compound)
+  - icon: ![Tiled table](assets/icons/meal-table.png)
+  - unnamed slot: accepts Bread, icon: ![Bread on the table](assets/icons/meal-bread.png)
+  - unnamed slot: accepts Fruit compote, icon: ![Fruit compote on the table](assets/icons/meal-fruit-compote.png)
+  - unnamed slot: accepts Porridge, icon: ![Porridge on the table](assets/icons/meal-porridge.png)
+- Clay tile
+  - icon: ![Clay tile](assets/icons/tile.png)
 
-  The board shapes a flat clay slab. Drying and firing make it hard enough to set into the tabletop.
+  A board helps flatten the clay into an even slab. The tile needs to dry before firing.
+
+- Glazed tiles
+  - icon: ![Glazed tiles](assets/icons/glazed-tiles.png)
+
+  The kiln hardens the clay and melts the glaze. As the tiles cool, the glaze forms a smooth, glassy surface.
 
 - Table
   - icon: ![Table](assets/icons/table.png)
@@ -428,7 +437,7 @@ Cooking and storing food call for sturdy vessels. Firing clay in the potter's ki
 - Formed clay bowl
   - icon: ![Formed clay bowl](assets/icons/formed-clay-bowl.png)
 
-  On the potter's wheel, the clay turns beneath your hands. Steady pressure shapes an even, round bowl. It is still soft enough to build up the rim with more clay.
+  The clay turns on the potter’s wheel. Steady pressure shapes an even, round bowl. It is still soft enough to build up the rim with more clay.
 
   ---
 
@@ -464,10 +473,11 @@ Cooking and storing food call for sturdy vessels. Firing clay in the potter's ki
 - Sand [consume] + Clay [consume] -> Glaze mixture
 - Clay [consume] + Formed clay bowl [transform] -> Clay jar
 - Clay [transform] + Wheel -> Formed clay bowl
-- Clay [transform] + Planks -> Tile
+- Clay [transform] + Planks -> Clay tile
+- Clay tile [transform] + Glaze mixture [consume] @ Kiln yard -> Glazed tiles
 - Formed clay bowl [transform] + Glaze mixture [consume] @ Kiln yard -> Fired glazed bowl
 - Planks [consume] + Wood [consume] -> Table
-- Table [transform] + Tile [preserve] -> Tiled table
+- Table [transform] + Glazed tiles [preserve] -> Tiled table
 
 > NOTE: Pottery: Wheel stands for the turning pottery tool, not a complete cart-wheel conversion procedure. The formed bowl becomes part of the coiled jar; it is not a reusable mould. Drying, suitable glaze selection, coating, firing and cooling are compressed into the relevant craft actions. The fictional glaze has no implied food-contact or heat-resistance certification.
 
@@ -559,7 +569,8 @@ There's iron ore here in the ground. We'll smelt it in a charcoal-fired furnace 
 - next: Get it hotter -- Forge
 - next: Make a pickaxe for breaking hard ground -- Pickaxe
 - next: Shape hot iron into nails at the forge -- Nails
-- next: Build a wooden tool chest -- Wooden chest
+- next: Nail planks into a box -- Wooden box
+- next: Fit a hinged lid to make a tool chest -- Wooden chest
 
 > NOTE: Hotspot **Iron quarry** is centred at (86%, 22%) from the background’s top-left: (671, 371) pixels in the 780×1688 asset. The background itself depicts the rust-red iron seam in the actual quarry face, in the same position on both visits. Its separate 352×512 icon is 100% transparent and defines only the 88×128 hit area on the 390px board. Hover, focus and compatible drags reveal its name and outline; no separate miniature is drawn over the scenery.
 
@@ -578,6 +589,8 @@ There's iron ore here in the ground. We'll smelt it in a charcoal-fired furnace 
 - Iron quarry
 - Pickaxe
   - icon: ![Pickaxe](assets/icons/pickaxe.png)
+- Wooden box
+  - icon: ![Wooden box](assets/icons/empty-grain-bin-v2.png)
 - Wooden chest
   - icon: ![Wooden chest](assets/icons/wooden-chest.png)
 - Kiln
@@ -633,7 +646,7 @@ There's iron ore here in the ground. We'll smelt it in a charcoal-fired furnace 
 - Nails
   - icon: ![Nails](assets/icons/nails.png)
 
-  The forge heats the iron for hammering into pointed shafts with flat heads. The nails will fasten the chest's planks together.
+  The forge heats the iron for hammering into pointed shafts with flat heads. The nails hold the sides and base of a wooden box together.
 
   ---
 
@@ -688,10 +701,11 @@ There's iron ore here in the ground. We'll smelt it in a charcoal-fired furnace 
 - Iron [transform] + Stone -> Chisel
 - Iron [transform] + Forge -> Nails
 - Iron [consume] + Nails [consume] -> Hinge
-- Planks [consume] + Nails [consume] -> Wooden chest
+- Planks [consume] + Nails [consume] -> Wooden box
+- Wooden box [transform] + Hinge [consume] -> Wooden chest
 - Stone @ Iron quarry -> Iron ore
 
-> NOTE: Ironworking abstractions: Stone + Water selects a river-worn hammer; quarry actions chip an exposed seam. Iron + Stone includes shaping, hardening and grinding a metal-capable chisel. Saw and nail manufacture include the smith's tools and finishing work. Forge represents the equipped ironworking workshop across smelting and smithing; construction, flux, separation and refining are not separate game steps.
+> NOTE: Ironworking abstractions: Stone + Water selects a river-worn hammer; quarry actions chip an exposed seam. Iron + Stone includes shaping, hardening and grinding a metal-capable chisel. Saw and nail manufacture include the smith's tools and finishing work. Box making includes cutting planks for the lid. A hinge attaches the lid to one box. Another box stays open for grain. Forge represents the equipped ironworking workshop across smelting and smithing; construction, flux, separation and refining are not separate game steps.
 
 > NOTE: Bellows: Cloth stands for suitably airtight flexible material. Preparing it, fitting boards, valve and nozzle, and sealing joins are implicit. Keep this intentional simplification without adding animals or leather.
 
@@ -704,8 +718,8 @@ background: ![The walled garden](assets/backgrounds/12.webp)
 Our climbing plants need support, and young seedlings need shelter from the weather.
 
 **Goals**
-- Make Supported garden -- Supported garden
-- Make Greenhouse -- Greenhouse
+- Support the climbing plants -- Supported garden
+- Build a greenhouse -- Greenhouse
 
 **Items**
 - Supported garden
@@ -732,9 +746,11 @@ background: ![Irrigating the garden](assets/backgrounds/13.webp)
 The stream is below the growing beds. Use the current to lift water into a raised basin, then bring it to the garden without carrying every bucket uphill.
 
 **Goals**
+- Build a brick reservoir -- Reservoir
+- next: Lift stream water into the reservoir -- Filled reservoir
 - Make a chisel for shaping tools -- Chisel
 - next: Cut saw teeth in an iron blade -- Saw
-- next: Lift stream water into a reservoir -- Filled reservoir
+- next: Cut a wooden water channel -- Water channel
 - next: Carry water to the garden -- Irrigated garden
 
 **Items**
@@ -806,7 +822,8 @@ background: ![Water and sanitation](assets/backgrounds/waterworks.webp)
 Riverwater carries dirt with it. Soap and clean water help us stay healthy. We'll make a washing place.
 
 **Goals**
-- Fill a jar with boiled water -- Filled water jar
+- Make a charcoal filter -- Water filter
+- next: Boil filtered water and fill a jar -- Filled water jar
 - next: Cover the water jar -- Covered water jar
 - Plumb the washstand -- Washstand
 - next: Supply soap for handwashing -- Wash station
@@ -940,7 +957,7 @@ People working in the fields and workshops need a meal.
 - next: Cook porridge and fruit compote
   - both: Porridge
   - and: Fruit compote
-- next: Lay a feast table -- Feast table
+- next: Set the table with bread, porridge and compote -- Tiled table[Bread, Porridge, Fruit compote]
 
 **Items**
 - Porridge
@@ -957,8 +974,6 @@ People working in the fields and workshops need a meal.
 
   A compote is fruit cooked until it softens in its juices or a syrup. The fruit remains part of the dish rather than being strained away as in a clear juice.
 
-- Feast table
-  - icon: ![Feast table](assets/icons/feast-table.png)
 - Stove
   - icon: ![Stove](assets/icons/stove-base-v2.png)
 - Cooking stove
@@ -977,22 +992,14 @@ People working in the fields and workshops need a meal.
 
   Making a pot from worked iron involves shaping the body, fitting a bottom and attaching a handle. The joins must hold liquid as well as support the vessel. Heating helps the metalworker shape the iron; shaping and joining still require tools and skilled work.
 
-- Feast
-  - icon: ![Feast](assets/icons/feast.png)
-
 **Combinations**
 - Brick [consume] + Iron [consume] -> Stove
 - Iron [transform] + Stove -> Cooking pot
 - Stove [transform] + Cooking pot [consume] -> Cooking stove
 - Grain [transform] + Cooking stove -> Porridge
 - Fruit [transform] + Cooking stove -> Fruit compote
-- Bread [consume] + Fruit [consume] -> Feast
-- Feast [consume] + Tiled table [transform] -> Feast table
-- Porridge [consume] + Fruit compote [consume] -> Feast
 
 > NOTE: Cooking pot: The stove supplies workshop heat. Use a worked-iron vessel with a fitted bottom and handle, not a cast pot or a transformed glazed bowl.
-
-> NOTE: Feast: Bowls of warm porridge and fruit compote make a meal to share. The bread-and-fruit feast is still welcome, too.
 
 ## A dock and sailboat
 
@@ -1004,7 +1011,7 @@ This river is good for fishing and trade. A dock and sailboat will let us bring 
 
 **Goals**
 - Build a dock -- Dock
-- Make Sailboat -- Sailboat
+- Build a sailboat -- Sailboat
 
 **Items**
 - Dock
@@ -1043,7 +1050,7 @@ At the river mouth, boats need to find the harbour after dark. A light above the
 **Goals**
 - Make an oil lamp for the tower -- Oil lamp
 - next: Protect the flame with glass -- Lantern
-- next: Light the harbour entrance -- Lighthouse
+- next: Build a brick lighthouse on the headland -- Lighthouse
 - Make a buoy for mooring boats -- Mooring buoy
 
 > NOTE: Hotspot **Harbour headland** is centred at (678.6, 350) pixels in the 780×1688 asset. The background itself depicts the actual grassy cape and rock face projecting into the sea at upper right; still without a lighthouse. Its separate 352×480 icon is 100% transparent and defines only the 88×120 hit area on the 390px board. Hover, focus and compatible drags reveal its name and outline; no separate miniature is drawn over the scenery.
@@ -1120,7 +1127,7 @@ It's time to prepare food for winter. Smoking our fish will help them keep longe
 [If skipped] Smoked fish is ready for storage.
 
 **Goals**
-- Make Smoked fish -- Smoked fish
+- Smoke fish -- Smoked fish
 
 > NOTE: Hotspot **Fishing waters** is centred at (546, 278) pixels in the 780×1688 asset. The receiver lies over open sea beyond the shore. Its separate 496×344 icon is 100% transparent and defines only the 124×86 hit area on the 390px board. Hover, focus and compatible drags reveal its name and outline; no separate miniature is drawn over the scenery.
 
@@ -1166,14 +1173,11 @@ background: ![Storing food for winter](assets/backgrounds/26.webp)
 Fresh fruit won't keep all winter, and grain must be stored dry. We need reserves that will last until the next harvest.
 
 **Goals**
-- Build an empty grain bin -- Empty grain bin
-- next: Store the grain -- Grain bin
+- Store grain in a wooden box -- Grain bin
 - Dry fruit and store it in a jar -- Fruit crock
 - next: Make a jar of pickles -- Pickle jar
 
 **Items**
-- Empty grain bin
-  - icon: ![Empty grain bin](assets/icons/empty-grain-bin-v2.png)
 - Grain bin
   - icon: ![Grain bin](assets/icons/grain-bin.png)
 
@@ -1201,8 +1205,7 @@ Fresh fruit won't keep all winter, and grain must be stored dry. We need reserve
   - icon: ![Dried fruit](assets/icons/dried-fruit.png)
 
 **Combinations**
-- Planks [consume] + Wooden chest [transform] -> Empty grain bin
-- Grain [consume] + Empty grain bin [transform] -> Grain bin
+- Grain [consume] + Wooden box [transform] -> Grain bin
 - Planks [consume] + Net [consume] -> Drying rack
 - Fruit [transform] + Drying rack [preserve] -> Dried fruit
 - Dried fruit [consume] + Fired glazed jar [transform] -> Fruit crock
@@ -1221,8 +1224,14 @@ background: ![Dyeing and weaving](assets/backgrounds/14.webp)
 It's time to celebrate at Harvest Festival! Let's decorate the square with colourful cloths.
 
 **Goals**
-- Make Cloth banner -- Cloth banner
-- Make Canopy -- Canopy
+- Make a loom or dye cloth
+  - either: Loom
+  - or: Dyed cloth
+- next: Weave dyed thread
+  - either: Patterned cloth
+  - or: Dyed cloth
+- next: Make a cloth banner -- Cloth banner
+- Make a canopy -- Canopy
 
 **Items**
 - Cloth banner
@@ -1275,10 +1284,10 @@ background: ![Making musical instruments](assets/backgrounds/17.webp)
 There'll be music and dancing at the festival.
 
 **Goals**
-- (three goals are a lot but okay here because flute, drum, and bandstand form one legible music-making scene; the reviewed construction stayed clear and supported optional curiosity with all three goals visible)
-- Make Flute -- Flute
-- Make Drum -- Drum
-- Make Bandstand -- Bandstand
+- (three goals are a lot but okay here because the two instruments and their covered stage are independent projects for the same performance)
+- Carve a wooden flute -- Flute
+- Make a drum -- Drum
+- Build a wooden bandstand -- Bandstand
 
 **Items**
 - Flute
@@ -1286,7 +1295,7 @@ There'll be music and dancing at the festival.
 - Drum
   - icon: ![Drum](assets/icons/drum.png)
 
-  The potter dries and fires the jar. Once it cools, a cloth stretched tightly across its mouth makes a drumhead.
+  The jar dries before firing. The kiln hardens the clay. Once it cools, a cloth stretched tightly across its mouth makes a drumhead.
 
   ---
 
@@ -1299,15 +1308,12 @@ There'll be music and dancing at the festival.
 
   The chisel shapes the wood; boring and smoothing leave a narrow passage through it. This slender tube is suitable for an instrument or a small housing.
 
-- Platform
-  - icon: ![Platform](assets/icons/platform.png)
 
 **Combinations**
 - Wood [transform] + Chisel -> Wooden tube
 - Wooden tube [transform] + Air -> Flute
 - Cloth [consume] + Clay jar [transform] -> Drum
-- Planks [consume] + Brick [consume] -> Platform
-- Platform [transform] + Canopy [consume] -> Bandstand
+- Planks [consume] + Canopy [transform] -> Bandstand
 
 ## A puppet theatre
 
@@ -1318,7 +1324,7 @@ background: ![A puppet theatre](assets/backgrounds/18.webp)
 For the children at the festival, a puppet theatre.
 
 **Goals**
-- Make Puppet theatre -- Puppet theatre
+- Build a puppet theatre -- Puppet theatre
 
 **Items**
 - Puppet theatre
@@ -1339,7 +1345,7 @@ For the children at the festival, a puppet theatre.
 **Combinations**
 - Wood [consume] + Cloth [consume] -> Puppet
 - Dyed cloth [transform] + Rope [consume] -> Curtain
-- Curtain [consume] + Platform [transform] -> Stage
+- Curtain [consume] + Planks [transform] -> Stage
 - Stage [transform] + Puppet [consume] -> Puppet theatre
 
 ## The art studio
@@ -1349,7 +1355,8 @@ background: ![The art studio](assets/backgrounds/art-studio.webp)
 After the festival, some of us turn to art and craft.
 
 **Goals**
-- Paint a picture -- Picture
+- Make paper from plant fiber -- Paper
+- next: Paint a picture -- Picture
 - Make a mosaic -- Mosaic
 
 **Items**
@@ -1366,7 +1373,7 @@ After the festival, some of us turn to art and craft.
 - Mosaic
   - icon: ![Mosaic](assets/icons/mosaic.png)
 
-  Small pieces of coloured glass or tile are set into clay to make a picture.
+  Small pieces of coloured glass or glazed tile are set into clay to make a picture.
 
   ---
 
@@ -1382,14 +1389,14 @@ After the festival, some of us turn to art and craft.
 - Plant fiber [consume] + Wooden tube [consume] -> Brush
 - Paint [consume] + Paper [consume] -> Picture
 - Glass [transform] + Stone -> Mosaic pieces
-- Tile [transform] + Stone -> Mosaic pieces
+- Glazed tiles [transform] + Stone -> Mosaic pieces
 - Mosaic pieces [consume] + Clay [consume] -> Mosaic
 
 ## The mechanical workshop
 
 background: ![The printing press](assets/backgrounds/art-studio.webp)
 
-We’ll carve a fresh block showing the harbour and use a press to print copies. With gears and a pendulum we can also make a clock.
+We’ll carve a fresh block and use a press to print copies. With gears and a pendulum we can also make a clock.
 
 **Goals**
 - Build a printing press -- Printing press
@@ -1429,7 +1436,7 @@ We’ll carve a fresh block showing the harbour and use a press to print copies.
 - Printed pages
   - icon: ![Printed pages](assets/icons/printed-pages-v3.png)
 
-  The same illustration appears on each sheet. Leave the prints flat to dry before hanging them up.
+  The fresh prints lie flat while the ink dries.
 
   ---
 
@@ -1496,7 +1503,8 @@ Some of us turn to studying the world around us. We're fascinated by the plants.
 
 **Goals**
 - Press a plant specimen -- Pressed plant specimen
-- Draw the leaf -- Botanical drawing
+- Make a lens -- Lens
+- next: Draw a close-up of the leaf -- Botanical drawing
 
 **Items**
 - Pressed plant specimen
@@ -1505,6 +1513,8 @@ Some of us turn to studying the world around us. We're fascinated by the plants.
   ---
 
   Pressing and drying a plant preserves material that can be examined after its growing season. Mounted specimens keep leaves, stems and sometimes flowers together for comparison. Loose sheets can be rearranged as a collection grows. [Kew's history of plants in books](https://www.kew.org/read-and-watch/a-brief-history-of-plants-in-books) describes the move from bound plant albums to the separate sheets used in herbaria today.
+- Paper and lens
+  - icon: ![Paper and lens](assets/icons/paper-with-lens.png)
 - Leaf study
   - icon: ![Leaf study](assets/icons/leaf-study-v2.png)
 - Botanical drawing
@@ -1516,10 +1526,13 @@ Some of us turn to studying the world around us. We're fascinated by the plants.
 
 **Combinations**
 - Plant + Paper [transform] -> Pressed plant specimen
+- Lens + Paper [transform] -> Paper and lens
+- Paper and lens [transform] + Plant -> Botanical drawing
+- Paper and lens [transform] + Pressed plant specimen [preserve] -> Botanical drawing
 - Lens + Plant -> Leaf study
 - Lens + Pressed plant specimen [preserve] -> Leaf study
 - Leaf study [consume] + Paper [transform] -> Botanical drawing
-
+- Leaf study [consume] + Paper and lens [transform] -> Botanical drawing
 
 > NOTE: Botanical records remain separate until binding. Pressing, drying and mounting are included in the specimen operation; drawing uses the workshop's existing ink without another preparation step.
 
@@ -1532,7 +1545,8 @@ background: ![Examining pond water](assets/backgrounds/19.webp)
 We want to look closer at our world. *Microscopes*.
 
 **Goals**
-- Examine pond slide -- Pond life study
+- Make a microscope -- Microscope
+- next: Examine the pond slide -- Pond life study
 
 > NOTE: Hotspot **Mill pond** is centred at (74%, 28%) from the background’s top-left: (577, 473) pixels in the 780×1688 asset. The background itself depicts the mill pond water between the working wheel and the right-hand rushes. Its separate 416×320 icon is 100% transparent and defines only the 104×80 hit area on the 390px board. Hover, focus and compatible drags reveal its name and outline; no separate miniature is drawn over the scenery.
 
@@ -1674,7 +1688,7 @@ background: ![Charting the stars](assets/backgrounds/astronomy-night-v2.webp)
 Out here under the night sky, we are drawn to study the stars. *Astronomy*.
 
 **Goals**
-- Make Mounted telescope -- Mounted telescope
+- Mount a telescope -- Mounted telescope
 - next: Chart the stars -- Star chart
 
 **Items**
@@ -1704,8 +1718,8 @@ background: ![Binding by lamplight](assets/backgrounds/binding-studio.webp)
 We'll compile all that we've learned into an encyclopedia.
 
 **Goals**
-- Gather the artwork and studies -- Binding boards[Printed pages, Pressed plant specimen, Botanical drawing, Pond life study, Rain record, Wind record, Star chart]
-- next: Bind the encyclopedia -- Encyclopedia
+- Bind the artwork and studies -- Binding boards[Printed pages, Pressed plant specimen, Botanical drawing, Pond life study, Rain record, Wind record, Star chart]
+- next: Sew the encyclopedia together -- Encyclopedia
 
 **Hotspots**
 - Binding table (rebuff bad drops) (center 330px, 465px)
