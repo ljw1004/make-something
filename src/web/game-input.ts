@@ -9,14 +9,18 @@ export function guardGameInput(root: HTMLElement) {
   root.addEventListener('contextmenu', outsideReading);
   root.addEventListener('dragstart', prevent);
 
-  // Safari exposes pinch gestures separately from pointer events. Cancel only
-  // multi-touch defaults: single-finger scrolling, selection and taps stay native.
+  // Safari exposes pinch gestures separately from pointer events.
   for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
     root.addEventListener(type, prevent, { passive: false });
   }
   for (const type of ['touchstart', 'touchmove'] as const) {
     root.addEventListener(type, event => {
-      if (event.touches.length > 1) event.preventDefault();
+      // WebKit bug 296492: tap-then-hold can show the loupe despite user-select:none.
+      // Board gestures use pointer events. Leave native taps on controls and readings.
+      const target = event.target;
+      const boardPress = type === 'touchstart' && target instanceof Element &&
+        target.closest('.viewport') && !target.closest('[data-command], .hud-stack, a[href]');
+      if (event.touches.length > 1 || boardPress) event.preventDefault();
     }, { passive: false });
   }
 }

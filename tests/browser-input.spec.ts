@@ -335,7 +335,7 @@ test('only chapter and wonder prose can be selected in all four reading views', 
   expect(await selectedByDoubleClick(page, page.locator('.encyclopedia-detail strong'))).toBe('flour');
 });
 
-test('Safari gesture guards preserve reading selection and single touches, including the mobile picker', async ({ page }) => {
+test('Safari gesture guards block board touchstart while preserving controls and reading selection', async ({ page }) => {
   await openFixture(page);
   async function defaults(target: Locator) {
     return target.evaluate(element => {
@@ -363,6 +363,10 @@ test('Safari gesture guards preserve reading selection and single touches, inclu
   expect(await defaults(page.locator('.reading-text strong'))).toEqual({ ...blocked, selection: true, callout: true });
   expect(await defaults(page.locator('.reading-text img'))).toEqual(blocked);
   await page.getByRole('button', { name: 'Begin', exact: true }).click();
+  const board = { ...blocked, single: [false, true] };
+  expect(await defaults(page.locator('.world'))).toEqual(board);
+  expect(await defaults(page.locator('[data-item="name:Grain"] .item-label'))).toEqual(board);
+  expect(await defaults(page.locator('.objective-overlay .objectives'))).toEqual(blocked);
   await page.locator('.debug-toggle').click();
   expect(await defaults(page.locator('.mobile-debug h2'))).toEqual(blocked);
 });
