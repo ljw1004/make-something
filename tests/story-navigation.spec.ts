@@ -13,6 +13,18 @@ Make a kit.
 - Frame [preserve] + Tool [preserve] -> Kit
 `;
 
+const twoChapters = fixture + `
+## Outside
+Try the kit.
+**Items**
+- Wood
+- Shelf
+**Goals**
+- Fit a shelf -- Shelf
+**Combinations**
+- Kit + Wood -> Shelf
+`;
+
 const storyURL = /index.html\?story=stories\/cookbook\/cookbook\.md$/;
 const catalogue = (page: Page) => page.locator('.story-carousel');
 const board = (page: Page) => page.locator('.game-surface');
@@ -332,18 +344,8 @@ test('pulling down on the introduction or backdrop moves the whole story and pre
 test('Home preserves an earlier reading on swipe entry and restart protects later work in redo', async ({page}) => {
   await page.addInitScript(() => Object.defineProperty(navigator,'platform',{value:'Win32'}));
   await page.emulateMedia({reducedMotion:'reduce'});
-  const source = fixture.replace('Make a kit.', 'Make a kit.\n--\n' + 'Check the finished kit.\n\n'.repeat(30));
-  await serveStory(page, source + `
-## Outside
-Try the kit.
-**Items**
-- Wood
-- Shelf
-**Goals**
-- Fit a shelf -- Shelf
-**Combinations**
-- Kit + Wood -> Shelf
-`);
+  const source = twoChapters.replace('Make a kit.', 'Make a kit.\n--\n' + 'Check the finished kit.\n\n'.repeat(30));
+  await serveStory(page, source);
   const button = (name: string) => page.getByRole('button', {name, exact:true});
   const first = page.locator('.scene-page[data-chapter="0"]');
   const prose = page.locator('.chapter-popup .reading-text');
@@ -382,6 +384,41 @@ Try the kit.
   await page.keyboard.press('Control+y');
   await expect(first).toBeInViewport();
   await expect(page.locator('[data-item="name:Wood"]')).toHaveCount(1);
+});
+
+test('swiping away from a restart question never resets progress or reopens the question', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await serveStory(page, twoChapters);
+  const button = (name: string) => page.getByRole('button', {name, exact:true});
+  const drag = async (x: number, y: number, dx: number, dy: number) => {
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+dx,y+dy,{steps:4});
+    await page.mouse.up();
+  };
+  const ask = async () => {
+    await button('Restart').click();
+    await button('Restart story...').click();
+    return (await page.locator('.restart-confirm .reading-band').boundingBox())!;
+  };
+  await page.goto('/');
+  await card(page).click();
+  await begin(page).click();
+  await button('Frame').dragTo(button('Tool'));
+  await button('Continue story').click();
+  await begin(page).click();
+  await button('Read this chapter').click();
+  const first = await ask();
+  await drag(60,first.y+12,0,130);
+  await expect(card(page)).toBeFocused();
+  await drag(60,650,0,-150);
+  await expect(page.locator('.chapter-popup')).toContainText('Try the kit.');
+  const second = await ask();
+  await drag(60,second.y+12,130,0);
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await expect(page.locator('.scene-page[data-chapter="0"]')).toBeInViewport();
+  await page.keyboard.press('ArrowRight');
+  await expect(button('Wood')).toBeInViewport();
 });
 
 test('long readings scroll and only a fresh downward swipe at the top returns to the carousel', async ({browser}) => {

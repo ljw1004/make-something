@@ -385,7 +385,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   let landGoals: (() => void) | undefined;
   function readingScene() {
-    const chapter = dialogContext?.kind === 'chapter' ? dialogContext.chapter : state.chapter;
+    const chapter = dialogContext?.kind === 'chapter' || dialogContext?.kind === 'confirm' ? dialogContext.chapter : state.chapter;
     return surface.querySelector<HTMLElement>(`.scene-page[data-chapter="${chapter}"]`);
   }
   function syncReadingInk() {
@@ -950,10 +950,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function captureCarouselResume(): CarouselResume | undefined {
     const kind = dialogContext?.kind;
-    const scrollTop = readingScrollContainer()?.scrollTop ?? 0;
+    // A swipe away from a restart question resumes the reading it replaced.
+    const scrollTop = dialogContext?.kind === 'confirm' ? dialogContext.scrollTop : readingScrollContainer()?.scrollTop ?? 0;
     if ((kind === 'pending' || pendingEndingOpen()) && state.pending[0]) return {kind:'pending', key:state.pending[0].key, scrollTop};
     if (kind === 'entry') return {kind, scrollTop};
-    if (dialogContext?.kind === 'chapter') return {kind:'chapter', chapter:dialogContext.chapter, scrollTop};
+    if (dialogContext?.kind === 'chapter' || dialogContext?.kind === 'confirm') return {kind:'chapter', chapter:dialogContext.chapter, scrollTop};
     if (!kind) return state.pending[0] ? {kind:'pending', key:state.pending[0].key, scrollTop:0} : {kind:'board'};
   }
   function goHome(cause: 'swipe' | 'home', offset = 0) {
@@ -1007,7 +1008,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (dialogContext?.kind === 'encyclopedia') encyclopediaScroll = dialog.querySelector('.encyclopedia-list')?.scrollTop ?? 0;
     if (kind !== 'wonder') discovery.giveBack();
     dialog.className = kind;
-    if ((context.kind === 'encyclopedia' || context.kind === 'confirm') && story.dialogs) {
+    if (context.kind === 'encyclopedia' && story.dialogs) {
       dialog.classList.add('story-dialog-texture');
       dialog.style.setProperty('--story-dialog-image', `url(${JSON.stringify(asset(story.dialogs))})`);
     } else dialog.style.removeProperty('--story-dialog-image');
@@ -1030,7 +1031,10 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     // New readings start at the top; live updates retain the reader's position.
     const scroller = readingScrollContainer();
     if (scroller) scroller.scrollTop = changing ? 0 : scroll;
-    dialog.setAttribute('aria-label', context.kind === 'encyclopedia' ? 'Encyclopedia' : 'Story reading');
+    const question = dialog.querySelector('.restart-question');
+    dialog.setAttribute('aria-label', question?.textContent || (context.kind === 'encyclopedia' ? 'Encyclopedia' : 'Story reading'));
+    if (question) dialog.setAttribute('aria-describedby', 'restart-warning');
+    else dialog.removeAttribute('aria-describedby');
     if (context.kind === 'encyclopedia') {
       bookResize.observe(app); syncBookLayout();
       const list = dialog.querySelector('.encyclopedia-list'); if (list) list.scrollTop = encyclopediaScroll;
@@ -1062,7 +1066,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   // The first ending is a queued chapter notice. Reopening Goals has no notice to consume.
   function pendingEndingOpen() {
-    return dialogContext?.kind === 'chapter' && dialogContext.chapter === state.chapter &&
+    return (dialogContext?.kind === 'chapter' || dialogContext?.kind === 'confirm') && dialogContext.chapter === state.chapter &&
       state.completed && state.pending[0]?.kind === 'chapter';
   }
   function acknowledgeEnding() {
@@ -1208,15 +1212,16 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (!loadFailed && dialogContext?.kind !== 'chapter') return;
     const chapter = dialogContext?.kind === 'chapter' ? dialogContext.chapter : state.chapter;
     const context: DialogContext = {kind:'confirm', chapter, restart, scrollTop:readingScrollContainer()?.scrollTop ?? 0};
-    const cancel = '<button data-command="cancel-restart">Cancel</button>';
-    if (restart === 'chapter') {
-      modal(`<h1>Restart from this chapter?</h1><p>This discards your work in this chapter and all later chapters. You keep your progress in earlier chapters. This cannot be undone.</p><div class="dialog-actions">${cancel}<button class="danger" data-command="restart-from-chapter">Restart from this chapter</button></div>`, 'ordinary', context);
-      return;
-    }
-    const lessons = entryContext?.fromCarousel
-      ? 'Your tutorial progress carries over.'
-      : 'The opening tutorials carry over. This story’s hotspot and encyclopedia tutorials start over.';
-    modal(`<h1>Restart this story?</h1><p>This removes all progress in this story on this device, including completed chapters, discoveries and item positions. ${lessons} Your Markdown draft is kept. You will return to the first chapter’s introduction. This cannot be undone. Your other stories are unchanged.</p><div class="dialog-actions">${cancel}<button class="danger" data-command="reset-story">Restart story</button></div>`, 'ordinary', context);
+    const wholeStory = restart === 'story';
+    const question = wholeStory ? 'Restart this story?' : 'Restart from this chapter?';
+    const loss = wholeStory ? 'You’ll lose all your progress in this story.' : 'You’ll lose your work in this chapter and all later chapters.';
+    const message = `<div class="reading-text"><h1 class="restart-question">${question}</h1>
+      <div id="restart-warning"><p>${loss}</p><p>This cannot be undone.</p></div></div>`;
+    const actions = `<div class="dialog-actions">
+      <button data-command="cancel-restart">Cancel</button>
+      <button class="danger" data-command="${wholeStory ? 'reset-story' : 'restart-from-chapter'}"
+        aria-label="${wholeStory ? 'Restart story' : 'Restart from this chapter'}">Restart</button></div>`;
+    modal(readingBand(message + actions, ''), 'intertitle restart-confirm', context);
   }
   const bookSwipe = new BookSwipe(dialogLayer,
     () => dialogContext?.kind === 'encyclopedia' ? bookIsSpread() ? 'spread' : dialogContext.detail ? 'detail' : 'index' : undefined,
@@ -1963,8 +1968,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       endBoard(undefined, true);
       if (!el) return;
     }
-    const kind = dialogContext?.kind;
-    const popup = (kind === 'entry' || kind === 'chapter' || kind === 'pending') && isReadingSurface(e.target);
+    const popup = !loadFailed && isReadingSurface(e.target);
     if ((emptyBoard || popup) && !boardPress && !drag && !hotspotPress && !pendingArtwork && e.isPrimary && e.button === 0) {
       const reading = popup ? readingDrag(e, dialogLayer) : undefined;
       if (popup && !reading) return;
@@ -2283,6 +2287,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       leaving = false;
       dialogLayer.inert = false;
       if (dialogLayer.querySelector('dialog.wonder')) { discovery.reset(); closeDialog(); }
+      if (dialogContext?.kind === 'confirm') cancelRestart();
       carouselResume = undefined;
       showPending();
       save();
@@ -2304,6 +2309,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   dialogLayer.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); if (!event.repeat) escapeDialog(); } });
   function isReadingSurface(target: EventTarget | null) {
+    const kind = dialogContext?.kind;
+    if (kind !== 'entry' && kind !== 'chapter' && kind !== 'pending' && kind !== 'confirm') return false;
     return target instanceof Element && (target === dialogBackdrop || !!target.closest('dialog.intertitle, dialog.wonder')) &&
       !target.closest('button, a, .restart-control');
   }
@@ -2334,7 +2341,6 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     readingTap = false;
     if (!tap || !event.detail || !isReadingSurface(event.target)) return;
     const context = dialogContext;
-    if (context?.kind !== 'entry' && context?.kind !== 'chapter' && context?.kind !== 'pending') return;
     const dismiss = () => {
       if (context !== dialogContext || signal.aborted || (event.target !== dialogBackdrop && !getSelection()?.isCollapsed)) return;
       flushPreview();

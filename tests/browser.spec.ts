@@ -122,7 +122,7 @@ test('Goals offers both restarts at chapter entry and dismisses the choices on o
   await expect(story).toBeHidden();
   await restart.click();
   await story.click();
-  await expect(page.getByText(/This removes all progress in this story/)).toBeVisible();
+  await expect(page.getByText('You’ll lose all your progress in this story.')).toBeVisible();
   await expect(button('Restart story')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await button('Cancel').click();
   await expect(restart).toBeVisible();

@@ -5,7 +5,7 @@ import {sceneSample, tintBackdrop, type GoalFootprint} from './goal-contrast.ts'
 function footprints(band: HTMLElement, factor: number, margin: number) {
   const box = band.getBoundingClientRect(), range = document.createRange();
   const areas: GoalFootprint[] = [];
-  for (const part of band.querySelectorAll('.reading-text,.intro-goals,.reading-close,.chapter-actions,.wonder-actions')) {
+  for (const part of band.querySelectorAll('.reading-text,.intro-goals,.reading-close,.chapter-actions,.wonder-actions,.dialog-actions')) {
     const clip = part.getBoundingClientRect();
     function add(rect: DOMRect, done: boolean) {
       const left = Math.max(rect.left, clip.left), top = Math.max(rect.top, clip.top);

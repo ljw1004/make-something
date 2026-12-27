@@ -121,6 +121,7 @@ Bake the bread.
     };
     await ask();
     await expect(dialog).not.toContainText(/\d/);
+    await expect(dialog).toContainText('this chapter and all later chapters');
     const confirm = button('Restart from this chapter');
     await expect(confirm).toHaveCSS('background-color','rgb(135, 45, 56)');
     await expect(confirm).toHaveCSS('color','rgb(255, 255, 255)');
@@ -145,9 +146,24 @@ Bake the bread.
     const button = (name: string) => page.getByRole('button', {name, exact:true});
     await button('Begin').tap();
     await button('Read this chapter').tap();
-    await button('Restart').tap();
-    await button('Restart story...').tap();
-    await expect(page.getByRole('heading', {name:'Restart this story?'})).toBeVisible();
+    const ask = async () => {
+      await button('Restart').tap();
+      await button('Restart story...').tap();
+      await expect(page.getByRole('heading', {name:'Restart this story?'})).toBeVisible();
+    };
+    await ask();
+    const band = page.locator('dialog .reading-band');
+    await expect(band).toHaveCount(1);
+    await expect(page.locator('dialog .reading-footer')).toHaveCount(0);
+    await expect(page.locator('.game-dialog-layer')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(band.getByRole('button')).toHaveText(['Cancel', 'Restart']);
+    await expect(button('Cancel')).toBeFocused();
+    await band.getByText('This cannot be undone.').tap();
+    await expect(button('Restart')).toBeVisible();
+    await ask();
+    await page.touchscreen.tap(15, 70);
+    await expect(button('Restart')).toBeVisible();
+    await ask();
     await button('Restart story').tap();
     await expect(button('Begin')).toBeVisible();
   });
