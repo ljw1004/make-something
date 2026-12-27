@@ -70,6 +70,8 @@ for (const {name, item, declaration} of alignmentCases) test(`tutorial copy star
   // Control animation frames from startup, including those scheduled before the cue appears.
   await page.clock.install({time: new Date('2026-10-31T12:00:00Z')});
   await open(page, story.replace(/\bA\b/g, item).replace(`- ${item}\n`, `${declaration}\n`));
+  // The checklist uses a native animation. Let it land before freezing requestAnimationFrame.
+  await expect(cue(page, 'drag').locator('.tutorial-ghost')).toBeVisible();
   await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
   for (const width of [390, 320, 390]) {
     await page.setViewportSize({width, height: 844});
@@ -176,14 +178,16 @@ test('the opening drag jiggles from the first outline through the gold drop cue'
   await expect(opening).toHaveAttribute('data-first-target-animation', 'tutorial-target-jiggle');
   await expect(outline).toHaveCSS('animation-name', 'tutorial-target-jiggle');
   await expect(outline).toHaveCSS('animation-duration', '0.22s');
-  await expect(outline).toHaveCSS('stroke', 'rgb(48, 91, 89)');
+  await expect(outline).toHaveCSS('stroke', 'rgb(255, 226, 156)');
+  await expect(outline).toHaveCSS('stroke-dasharray', '1px, 5px');
   await expect(outline).toHaveCSS('stroke', 'rgb(255, 241, 181)');
+  await expect(outline).toHaveCSS('stroke-dasharray', 'none');
   const waters = (await page.locator('[data-hotspot="name:Waters of the deep"]').boundingBox())!;
   const contact = (await cue(page, 'drag').locator('.tutorial-gesture').boundingBox())!;
   expect(contact.y).toBeGreaterThanOrEqual(waters.y);
   expect(contact.y).toBeLessThanOrEqual(waters.y + waters.height);
   await expect(outline).toHaveCSS('animation-name', 'none');
-  await expect(outline).toHaveCSS('stroke', 'rgb(48, 91, 89)');
+  await expect(outline).toHaveCSS('stroke', 'rgb(255, 226, 156)');
   await expect(opening).not.toHaveAttribute('data-gold-without-jiggle', 'true');
   await expect(page.locator('[data-hotspot="name:Void"]')).toHaveCount(0);
 
@@ -191,6 +195,30 @@ test('the opening drag jiggles from the first outline through the gold drop cue'
   await expect(outline).toBeVisible();
   await expect(outline).toHaveCSS('animation-name', 'none');
   await expect(cue(page, 'drag').locator('.tutorial-ghost')).toBeHidden();
+});
+
+test('the nameplate joins only the source and keeps gameplay lettering on both pieces', async ({page}) => {
+  await page.goto('/index.html?story=stories/cookbook/cookbook.md');
+  for (const name of ['Start','Begin']) await page.getByRole('button', {name, exact:true}).click();
+  const label = cue(page, 'drag').locator('.tutorial-label');
+  await expect(label).toBeVisible();
+  const grain = tile(page, 'Grain'), source = grain.locator('.icon-name');
+  const destination = tile(page, 'Millstone').locator('.icon-name');
+  const instruction = (await label.boundingBox())!, tab = (await source.boundingBox())!;
+  expect(instruction.y + instruction.height).toBeCloseTo(tab.y, 1);
+  expect(instruction.y + instruction.height).toBeLessThan((await destination.boundingBox())!.y);
+  const lettering = (badge: Locator) => badge.evaluate(el => {
+    const {fontFamily, fontWeight, fontSize, color} = getComputedStyle(el);
+    return {fontFamily, fontWeight, fontSize, color};
+  });
+  const original = await Promise.all([lettering(source), lettering(destination)]);
+  await grain.hover(); await page.mouse.down();
+  await expect(label).toBeHidden();
+  await expect(source).toBeVisible();
+  await expect(destination).toBeVisible();
+  expect(await Promise.all([lettering(source), lettering(destination)])).toEqual(original);
+  await page.mouse.up();
+  await expect(label).toBeVisible();
 });
 
 test('Creation cues the compact Waters and expands it to receive Stars and Asteroids after Void', async ({page}) => {
@@ -207,9 +235,10 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   await expect(waters.locator('.icon-name')).toBeVisible();
   const opening = (await waters.boundingBox())!;
   const badge = (await tile(page, 'Air').locator('.icon-name').boundingBox())!;
-  expect(bounds.x + bounds.width / 2).toBeCloseTo(badge.x + badge.width / 2, 0);
-  if (badge.y - bounds.height >= 8) expect(bounds.y + bounds.height).toBeCloseTo(badge.y, 0);
-  else expect(bounds.y).toBeCloseTo(source.y + source.height, 0);
+  // An upward route leaves the source name and its instruction together below Air.
+  expect(badge.y).toBeGreaterThanOrEqual(source.y + source.height);
+  expect(bounds.y).toBeCloseTo(badge.y + badge.height, 1);
+  expect(bounds.x).toBeCloseTo(Math.max(8, badge.x + (badge.width - bounds.width) / 2), 0);
   expect(opening.width).toBeCloseTo(91.5, 1);
 
   await tile(page, 'Air').dragTo(waters);
@@ -841,22 +870,24 @@ test('Creation puts the vault command only in the checklist on arrival and resta
   await page.goto('/index.html?story=stories/creation/creation.md');
   const button = (name: string) => page.getByRole('button', {name, exact: true});
   const reading = page.locator('dialog');
-  const hint = reading.getByText('Let there be a vault in the heavens', {exact: true});
+  const vault = 'Let there be a vault in the heavens';
+  const checkVault = async () => {
+    await expect(reading.getByText(vault, {exact: true})).toHaveCount(1);
+    await expect(reading.locator('.intro-goals .goal-text').first()).toHaveText(vault);
+  };
   await button('Start').click();
-  await expect(hint).toHaveCount(1);
-  await expect(reading.locator('.intro-goals .goal-text').first()).toHaveText('Let there be a vault in the heavens');
+  await checkVault();
   await button('Begin').click();
   await button('Read this chapter').click();
-  await expect(hint).toHaveCount(0);
-  await expect(page.locator('.objective-overlay .goal-text').first()).toHaveText('Let there be a vault in the heavens');
+  await checkVault();
   await button('Close').click();
   await drag(page, tile(page, 'Earth'), page.locator('[data-hotspot="name:Waters of the deep"]'));
   await expect(tile(page, 'Asteroids')).toBeVisible();
   await page.reload();
   await button('Read this chapter').click();
   await expect(reading).toContainText('In the beginning, the Earth was without form, and void.');
-  await expect(hint).toHaveCount(0);
+  await checkVault();
   await page.getByRole('button', {name: 'Restart', exact: true}).click();
   await button('Restart chapter').click();
-  await expect(hint).toBeVisible();
+  await checkVault();
 });

@@ -430,6 +430,8 @@ test('Introductions, Goals and wonders dismiss on taps without mistaking selecti
   await page.mouse.move(prose.x + 10, prose.y + 10); await page.mouse.down();
   await page.mouse.move(4, 4); await page.mouse.up();
   await expect(dialog).toBeVisible();
+  // Start below the band so the reverse drag into the text isn't a swipe down to Home.
+  await page.mouse.move(4, popup.y + popup.height + 4);
   await page.mouse.down(); await page.mouse.move(prose.x + 10, prose.y + 10); await page.mouse.up();
   await expect(dialog).toBeVisible();
   await outside();

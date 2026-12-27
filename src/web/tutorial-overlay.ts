@@ -13,12 +13,13 @@ export type TutorialCue = {kind: 'drag'; source: HTMLElement; target: HTMLElemen
 type BoardCue = Extract<TutorialCue, {kind:'explore' | 'remaining-goals' | 'options'}>;
 const isBoardCue = (cue: TutorialCue): cue is BoardCue =>
   cue.kind === 'explore' || cue.kind === 'remaining-goals' || cue.kind === 'options';
+const nameGap = 6;
 const travelStart = .18;
 const travelDuration = .4;
 const fadeStart = .65;
 const fadeEnd = .78;
 interface Point {x: number; y: number}
-interface Track {ghost: HTMLDivElement; path: SVGPathElement; edging: SVGPathElement; arrow: SVGPathElement}
+interface Track {ghost: HTMLDivElement; path: SVGPathElement; edging: SVGPathElement; arrow: SVGPathElement; arrowEdge: SVGPathElement}
 const svgNS = 'http://www.w3.org/2000/svg';
 const sources = (cue?: TutorialCue): HTMLElement[] => cue?.kind === 'drag' ? [cue.source] : cue?.kind === 'hotspot' ? cue.sources : [];
 const namedItems = (cue?: TutorialCue): HTMLElement[] =>
@@ -106,7 +107,11 @@ export class TutorialOverlay {
     }
     const names = namedItems(cue);
     for (const element of namedItems(this.cue)) {
-      if (!names.includes(element)) element.classList.remove('tutorial-named', 'tutorial-reading');
+      if (!names.includes(element)) {
+        element.classList.remove('tutorial-named', 'tutorial-reading', 'tutorial-below', 'tutorial-spaced');
+        element.style.removeProperty('--plate-left');
+        element.style.removeProperty('--plate-top');
+      }
     }
     for (const element of names) {
       element.classList.toggle('tutorial-named', !this.interacting);
@@ -135,6 +140,7 @@ export class TutorialOverlay {
     this.root.classList.toggle('tutorial-idle-pickup', cue.kind === 'explore' && !cue.partners);
     if (changed) {
       this.epoch = performance.now(); this.clearTracks();
+      this.label.classList.remove('tutorial-joined', 'tutorial-below');
       elements.forEach(source => {
         const path = (className: string) => {
           const node = document.createElementNS(svgNS, 'path'); node.setAttribute('class', className);
@@ -147,7 +153,8 @@ export class TutorialOverlay {
         }
         copy.querySelectorAll('.reading-indicator,.icon-name').forEach(element => element.remove());
         ghost.append(copy); this.root.insertBefore(ghost, this.gesture);
-        this.tracks.push({ghost, edging: path('tutorial-path-edge'), path: path('tutorial-path'), arrow: path('tutorial-arrow')});
+        this.tracks.push({ghost, edging: path('tutorial-path-edge'), path: path('tutorial-path'),
+          arrowEdge: path('tutorial-arrow-edge'), arrow: path('tutorial-arrow')});
       });
     }
     elements.forEach((source, index) => {
@@ -181,7 +188,9 @@ export class TutorialOverlay {
   }
 
   private clearTracks() {
-    this.tracks.forEach(({ghost, path, edging, arrow}) => {ghost.remove(); path.remove(); edging.remove(); arrow.remove();});
+    for (const {ghost, edging, path, arrowEdge, arrow} of this.tracks) {
+      ghost.remove(); edging.remove(); path.remove(); arrowEdge.remove(); arrow.remove();
+    }
     this.tracks = [];
   }
 
@@ -221,16 +230,31 @@ export class TutorialOverlay {
     // Let the browser wrap and balance the text, then shrink the frame to the rendered lines.
     label.style.setProperty('--label-room', `${room}px`);
     label.style.removeProperty('width');
-    const text = document.createRange();
-    text.selectNodeContents(label);
-    const textWidth = text.getBoundingClientRect().width / previewScale(this.host);
-    const bordersAndPadding = [style.paddingLeft, style.paddingRight, style.borderLeftWidth, style.borderRightWidth]
-      .reduce((total, edge) => total + parseFloat(edge), 0);
-    label.style.width = `${Math.ceil(textWidth + bordersAndPadding)}px`;
+    if (this.cue?.kind !== 'drag') {
+      const text = document.createRange();
+      text.selectNodeContents(label);
+      const textWidth = text.getBoundingClientRect().width / previewScale(this.host);
+      const bordersAndPadding = [style.paddingLeft, style.paddingRight, style.borderLeftWidth, style.borderRightWidth]
+        .reduce((total, edge) => total + parseFloat(edge), 0);
+      label.style.width = `${Math.ceil(textWidth + bordersAndPadding)}px`;
+    }
     const {width, height} = this.rect(label);
     const fit = {text: label.textContent, room, fontSize, width, height};
     this.labelFits.set(label, fit);
     return fit;
+  }
+
+  /** Keep the live name and its gameplay lettering. Only the tutorial moves its backing. */
+  private positionName(item: HTMLElement, bounds: DOMRect, host: DOMRect, scene: DOMRect, below = false) {
+    const name = item.querySelector('.icon-name');
+    if (!name) return;
+    const {width, height} = this.rect(name);
+    const left = Math.max(host.left, scene.left), right = Math.min(host.right, scene.right);
+    const x = Math.max(left, Math.min(right - width, bounds.left + (bounds.width - width) / 2));
+    const y = below ? bounds.bottom + nameGap : Math.max(host.top, scene.top, bounds.top - height - nameGap);
+    item.style.setProperty('--plate-left', `${x - bounds.left}px`);
+    item.style.setProperty('--plate-top', `${y - bounds.top}px`);
+    return new DOMRect(x, y, width, height);
   }
 
   private positionLabel(cue: TutorialCue, host: DOMRect, scene: DOMRect, point: Point, target: DOMRect) {
@@ -242,28 +266,43 @@ export class TutorialOverlay {
     const yMin = Math.max(0, sceneTop) + margin;
     const yMax = Math.min(host.height, sceneTop + scene.height) - margin;
     const {width, height} = this.fitLabel(label, Math.max(0, Math.floor(xMax - xMin)));
-    let centerX = point.x;
-    let aboveClearance = dragContactRadius + 2;
-    let belowClearance = 44 + gap;
+    const leftFor = (center: number) => Math.max(xMin, Math.min(xMax - width, center - width / 2));
+    let left = leftFor(point.x), top: number;
     if (cue.kind === 'drag' || cue.kind === 'encyclopedia') {
       const item = instructionOwner(cue);
       const bounds = this.rect(item);
-      const name = item.querySelector(cue.kind === 'drag' ? '.icon-name' : '.item-label');
-      const anchor = name ? this.rect(name) : bounds;
-      centerX = anchor.left + anchor.width / 2 - host.left;
-      aboveClearance = point.y - (anchor.top - host.top);
-      belowClearance = bounds.bottom - host.top - point.y;
+      const destination = cue.kind === 'drag' && this.positionName(cue.target, target, host, scene);
+      const badge = item.querySelector('.icon-name');
+      const nameHeight = badge ? this.rect(badge).height + nameGap : 0;
+      const roomAbove = bounds.top - host.top - yMin, roomBelow = yMax - (bounds.bottom - host.top);
+      // Keep an upward demonstration clear, and leave a gap above a neighbouring name
+      // so only the source appears joined to the instruction.
+      const below = roomBelow >= height + nameHeight &&
+        (roomAbove < height + nameHeight || (cue.kind === 'drag' && target.bottom <= bounds.top));
+      const spaced = !!(badge && destination && !below && roomAbove >= height + 35 + nameGap &&
+        Math.abs(bounds.top - target.top) < 6 && Math.abs(destination.x + destination.width / 2 -
+          (bounds.x + bounds.width / 2)) < (width + destination.width) / 2);
+      item.classList.toggle('tutorial-spaced', spaced);
+      item.classList.toggle('tutorial-below', below);
+      const name = this.positionName(item, bounds, host, scene, below);
+      const text = cue.kind === 'encyclopedia' && item.querySelector('.item-label');
+      const anchor = name ?? (text ? this.rect(text) : bounds);
+      const centerX = anchor.left + anchor.width / 2 - host.left;
+      left = leftFor(centerX);
+      top = (below ? anchor.bottom : anchor.top - height) - host.top;
+      label.classList.toggle('tutorial-joined', !!name);
+      label.classList.toggle('tutorial-below', below);
+      if (name) {
+        label.style.setProperty('--plate-center', `${centerX - left}px`);
+        label.style.setProperty('--plate-rule', `${Math.min(47, name.width - 4)}px`);
+      }
+    } else {
+      const offset = isBoardCue(cue) ? target.height / 2 + gap : dragContactRadius + 2;
+      top = point.y - offset - height;
+      if (isBoardCue(cue) && top < yMin && point.y + offset + height <= yMax) top = point.y + offset;
     }
-    if (isBoardCue(cue)) {
-      aboveClearance = belowClearance = target.height / 2 + gap;
-    }
-    const left = Math.max(xMin, Math.min(xMax - width, centerX - width / 2));
-    const above = point.y - aboveClearance - height;
-    const below = point.y + belowClearance;
-    const placeBelow = cue.kind !== 'hotspot' && above < yMin && below + height <= yMax;
-    label.style.visibility = cue.kind === 'drag' && above < yMin && !placeBelow ? 'hidden' : '';
-    const top = Math.max(yMin, Math.min(yMax - height, placeBelow ? below : above));
-    label.style.transform = `translate(${left}px, ${top}px)`;
+    label.style.visibility = cue.kind === 'drag' && top < yMin ? 'hidden' : '';
+    label.style.transform = `translate(${left}px, ${Math.max(yMin, Math.min(yMax - height, top))}px)`;
   }
 
   private positionOutline(outline: SVGRectElement, target: DOMRect, host: DOMRect) {
@@ -360,7 +399,8 @@ export class TutorialOverlay {
         const path = `M${start.x} ${start.y} Q${control.x} ${control.y} ${end.x} ${end.y}`;
         track.path.setAttribute('d', path); track.edging.setAttribute('d', path);
         const angle = Math.atan2(end.y - control.y, end.x - control.x), wing = 8;
-        track.arrow.setAttribute('d', `M${end.x-wing*Math.cos(angle-.55)} ${end.y-wing*Math.sin(angle-.55)} L${end.x} ${end.y} L${end.x-wing*Math.cos(angle+.55)} ${end.y-wing*Math.sin(angle+.55)}`);
+        const arrow = `M${end.x-wing*Math.cos(angle-.55)} ${end.y-wing*Math.sin(angle-.55)} L${end.x} ${end.y} L${end.x-wing*Math.cos(angle+.55)} ${end.y-wing*Math.sin(angle+.55)}`;
+        track.arrowEdge.setAttribute('d', arrow); track.arrow.setAttribute('d', arrow);
         const localPhase = (elapsed - index * 2800) / 3400;
         const travel = Math.max(0, Math.min(1, (localPhase - travelStart) / travelDuration));
         const position = point(travel * travel * (3 - 2 * travel));

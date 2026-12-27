@@ -7,11 +7,17 @@
 )}
 .tutorial-overlay *{pointer-events:none!important}
 .tutorial-overlay>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tutorial-path-edge{stroke:#fffaf0;stroke-width:5;opacity:.8}
-.tutorial-path{stroke:#305b59;stroke-width:2;stroke-dasharray:5 6}
-.tutorial-arrow{stroke:#305b59;stroke-width:2.5;filter:drop-shadow(0 0 2px #fffaf0)}
-.tutorial-target{stroke:#305b59;stroke-width:2;fill:none;filter:drop-shadow(0 0 2px #fffaf0)}
-.tutorial-overlay:not([data-tutorial="drag"]) .tutorial-target{stroke:#946918}
+.tutorial-overlay,.tutorial-named{--tutorial-panel:#151921f7;--tutorial-gold:#ffe29c;--tutorial-rim:#261e18}
+.tutorial-path-edge,.tutorial-path{stroke-dasharray:5 8}
+.tutorial-path-edge{stroke:var(--tutorial-rim);stroke-width:5.5}
+.tutorial-path{stroke:var(--tutorial-gold);stroke-width:2.8}
+.tutorial-arrow-edge{stroke:var(--tutorial-rim);stroke-width:6}
+.tutorial-arrow{stroke:var(--tutorial-gold);stroke-width:3.3}
+.tutorial-target{
+  stroke:var(--tutorial-gold);stroke-width:3;fill:none;
+  filter:drop-shadow(0 0 1px var(--tutorial-rim)) drop-shadow(0 0 2px var(--tutorial-rim))
+}
+.tutorial-target:not(.tutorial-target-gold,.tutorial-partner-target){stroke-dasharray:1 5}
 @media(prefers-reduced-motion:no-preference){
   .tutorial-target-jiggling{
     transform-box:fill-box;transform-origin:center;animation:tutorial-target-jiggle .22s ease-in-out infinite;
@@ -26,13 +32,34 @@
   stroke:var(--drop-highlight-edge);stroke-width:3;
   filter:drop-shadow(0 0 1px var(--drop-highlight-ring)) drop-shadow(0 0 6px var(--drop-highlight-glow)) drop-shadow(0 0 9px var(--drop-highlight-glow));
 }
-.tutorial-named:is(.icon-thing,.hotspot-icon) .icon-name{display:block;opacity:1!important}
+/* Keep the gameplay lettering. Override only the resting badge geometry while demonstrating. */
+.tutorial-named:is(.icon-thing,.hotspot-icon) .icon-name{
+  /* The panel scales with the board. Match the unscaled instruction around it. */
+  --plate-px:calc(1px / var(--board-scale,1));
+  --plate-radius:calc(9 * var(--plate-px));
+  display:grid;place-items:center;opacity:1!important;
+  left:calc(var(--plate-left) / var(--board-scale,1))!important;
+  top:calc(var(--plate-top) / var(--board-scale,1))!important;bottom:auto!important;
+  padding:calc(3 * var(--plate-px)) calc(11 * var(--plate-px));
+  min-height:calc(24 * var(--plate-px));max-width:calc(140 * var(--plate-px));
+  border:0;border-radius:calc(8 * var(--plate-px));background:var(--tutorial-panel)
+}
+.tutorial-named[aria-describedby="tutorial-instruction"] .icon-name{
+  border-radius:0 0 var(--plate-radius) var(--plate-radius);
+}
+.tutorial-named[aria-describedby="tutorial-instruction"] .icon-name::after{
+  content:"";position:absolute;top:calc(100% - var(--plate-px));left:50%;transform:translateX(-50%);
+  border:calc(7 * var(--plate-px)) solid transparent;border-top-color:var(--tutorial-panel);
+}
+.tutorial-named.tutorial-below[aria-describedby] .icon-name{border-radius:var(--plate-radius) var(--plate-radius) 0 0}
+.tutorial-named.tutorial-below[aria-describedby] .icon-name::after{
+  top:auto;bottom:calc(100% - var(--plate-px));transform:translateX(-50%) rotate(180deg)
+}
+.tutorial-named.tutorial-spaced .icon-name{min-height:calc(35 * var(--plate-px));padding-top:calc(10 * var(--plate-px))}
 .tutorial-named.tutorial-reading .reading-indicator{display:block}
 .tutorial-book-word{white-space:nowrap}
 .tutorial-book-word .open-book{width:1.1em;height:auto;vertical-align:-.12em;margin-inline-end:.18em}
-.tutorial-overlay:is([data-tutorial="explore"],[data-tutorial="remaining-goals"],[data-tutorial="options"]) .tutorial-target{
-  stroke:#ab710e;filter:drop-shadow(0 0 2px #ffdc75) drop-shadow(0 0 5px #ffb841)
-}
+.tutorial-overlay:is([data-tutorial="explore"],[data-tutorial="remaining-goals"],[data-tutorial="options"]) .tutorial-target{stroke-dasharray:none}
 .tutorial-overlay:is([data-tutorial="explore"],[data-tutorial="remaining-goals"],[data-tutorial="options"]) .tutorial-gesture,.tutorial-empty-pickup>svg{display:none}
 @media(prefers-reduced-motion:no-preference){
   .tutorial-new-reminder>svg{animation:tutorial-outline-pulse 1.8s ease-in-out 1}
@@ -45,12 +72,18 @@
 .tutorial-overlay .tutorial-copy{display:flex;flex-direction:column;justify-content:center;position:static!important;margin:0!important;transform-origin:0 0;animation:none!important;transition:none!important;outline:none!important}
 .tutorial-label{
   position:absolute;top:0;left:0;width:max-content;max-width:min(var(--label-max-width,18rem),var(--label-room,calc(100% - 16px)));
-  padding:4px 8px;border:1px solid #ae812c;border-inline-start:3px solid #dba32d;border-radius:3px;
-  --label-shadow:0 0 5px 1px rgb(0 0 0 / 32%);
-  background:#fff3d1;color:#302000;box-shadow:var(--label-shadow);
-  font-size:var(--goal-font-size);line-height:1.4;text-align:center;text-wrap:balance;
+  padding:7px 10px;border-radius:13px;background:var(--tutorial-panel);color:#fffdf5;
+  font-size:var(--goal-font-size);line-height:1.24;text-align:center;text-wrap:balance;
 }
-.tutorial-overlay[data-tutorial="drag"]{--label-max-width:14em}
+.tutorial-overlay[data-tutorial="drag"] .tutorial-label{
+  font-size:clamp(1rem,calc(var(--frame-width,100cqw) * .0462),1.125rem);
+  width:12.667em;padding-block:11px 10px;
+}
+.tutorial-label.tutorial-joined::after{
+  content:"";position:absolute;bottom:0;left:var(--plate-center);transform:translateX(-50%);
+  width:var(--plate-rule);height:1px;background:#ffde956b;
+}
+.tutorial-label.tutorial-below::after{top:0}
 @media(prefers-reduced-motion:no-preference){
   .tutorial-label{animation:tutorial-label-pulse 5.2s ease-in-out infinite}
   .tutorial-idle-pickup .tutorial-label{animation:tutorial-lift 3.8s ease-in-out infinite}
@@ -78,12 +111,12 @@
 @keyframes tutorial-lift{0%,20%,100%{translate:0 0}10%{translate:0 -4px}}
 /* Echo the goal reminder's quick amber peak and 800ms fade at the label's edge. */
 @keyframes tutorial-label-pulse{
-  0%,15.4%,100%{box-shadow:0 0 0 0 #ffd24a00,0 0 0 0 #ffc94d00,var(--label-shadow)}
-  3.4%{box-shadow:0 0 0 2px #ffd24a,0 0 8px 2px #ffc94d99,var(--label-shadow)}
+  0%,15.4%,100%{filter:drop-shadow(0 0 0 #ffd24a00)}
+  3.4%{filter:drop-shadow(0 0 2px #ffd24a) drop-shadow(0 0 8px #ffbe30)}
 }
 .tutorial-gesture{position:absolute;left:0;top:0;width:0;height:0}
 .tutorial-gesture>svg{position:absolute;width:64px;height:64px;left:-20px;top:-20px;overflow:visible;filter:drop-shadow(0 1px 2px #17282066)}
-.tutorial-contact{fill:#fffaf055;stroke:#fffaf0;stroke-width:2.5;transform-origin:0 0;transition:transform .18s,fill .18s}
+.tutorial-contact{fill:#fffaf055;stroke:#fff9df;stroke-width:3;filter:drop-shadow(0 0 1.4px #15110a) drop-shadow(0 0 2px #282414);transform-origin:0 0;transition:transform .18s,fill .18s}
 .tutorial-cursor{display:none;fill:#fffaf0;stroke:#284b49;stroke-width:1.5;transform-origin:0 0;transition:transform .18s}
 .tutorial-hand{display:none;fill:#fffaf0;stroke:#284b49;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tutorial-ripple{display:none;fill:#305b5910;stroke:#305b59;stroke-width:2;vector-effect:non-scaling-stroke;transform-origin:0 0}
