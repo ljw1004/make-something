@@ -27,6 +27,7 @@ On 10 November, the user selected [the simpler light-and-wave icon](production/2
 | 9 December 2026 | [Creation ancestry artwork](production/2026.12.09-ancestry/README.md) pairs the five revised icons with their earlier paintings and records their sources and export geometry. |
 | 14 December 2026 | [Five learnt-consistency icons](production/2026.12.14-learnt-consistency/README.md) preserve the paintings, requests and recovery of the shared circular frame. |
 | 21 December 2026 | [Limbed vertebrates](production/2026.12.21-limbed-vertebrates/README.md) shows the forefeet braced on mud and the tail in water. The record includes the new painting, framing and recognition check. |
+| 27 December 2026 | [Cave registration](production/2026.12.27-cave-registration/export.mjs) aligns the dark ledge and adds the deer and stars to one lit cave. |
 
 The original and revised campaigns share [playtests/](playtests/) and [art-review/](art-review/), retaining their existing timestamped directories. [Original runner instructions](tools/README.md) and [revision runner instructions](tools/2026.11.05-revision/README.md) describe their respective historical versions. The retained [revision manuscript](creation.md) and adjacent `assets/` are the completed 5 November study reference; edit the live story for subsequent changes.
 
@@ -39,3 +40,11 @@ Historical `projects/creation-study` paths, request input paths, source hashes a
 The [night-sky reference record](production/2026.11.06-night-sky/review-brief.md) distinguishes the supplied conversation attachments, which had no retained local originals or URLs, from the eleven checked-in inspiration files. Its survey downloads and intermediate composition inputs were deliberately discarded during that earlier work; this consolidation does not recover those materials. The final artwork and its photographic attribution are retained.
 
 Reports retain their original evidence limits and are not continuous human playthroughs or replayable sessions. Unresolved work stays in the [backlog](../../projects/backlog.md). Future additions follow the [archive policy](../README.md#project-evidence).
+
+## 27 December 2026 cave registration
+
+Run `node "archive/2026.11.05 creation study/production/2026.12.27-cave-registration/export.mjs"` from the repository root to rebuild the four live `c25-*.webp` files under `stories/creation/assets/`. The inputs are the frozen 5 November exports in this study’s [assets](assets/). The [original layout](production/2026.11.05-revision/scene-state-layout.json) supplies the common crop and floor fade. The new exporter records the registration mesh and pigment masks. All three 1560 × 3376 hotspots remain centred at (390, 844) on the 780 × 1688 background.
+
+The torch ledge in the dark painting extended beyond the lit ledge. The later paintings also shifted the torch, rock and antlers slightly. The exporter maps the dark contours onto their lit positions and uses one lit image beneath both pigment additions. Lossless encoding after a shared WebP prefilter keeps the surrounding scene identical. This adds 4.6 MB to the four exports combined.
+
+Reviewed all four states at 390 × 844. Decoded comparisons at 1×, 2× and 4× confined the change from deer to stars to the eleven dot masks. Creation lint reported zero errors and fourteen warnings about item fates, placement and the fixed analysis limit.

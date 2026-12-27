@@ -31,7 +31,7 @@ import {browserItemText} from '../story/text-only.ts';
 import {browserReadings, dismissTextOnlyWonders, hasEncyclopediaExtension} from './item-readings.ts';
 import {wonderIcon} from './wonder-icon.ts';
 import {watchReadingContrast} from './reading-contrast.ts';
-import { closeButton, readingAction, readingBody, readingClose, goalPresentation, type GoalPresentation } from './presentation.ts';
+import { storyEntryArrow, closeButton, readingAction, readingBody, readingClose, goalPresentation, type GoalPresentation } from './presentation.ts';
 import { captureChapter, isNoopMove, noteChapterAction, displayedGoals, type ChapterSession } from './chapter-session.ts';
 import { DraftStore, fingerprint, loadStoryDocument, resolveStoryURL, resolveStoryAsset, storyQuery } from './story-document.ts';
 import { AuthoringSession } from './authoring.ts';
@@ -395,10 +395,10 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (ink) dialogLayer.dataset.goalInk = ink;
     else delete dialogLayer.dataset.goalInk;
   }
-  function releaseGoals() {
+  function moveGoals(destination: 'board' | 'reading') {
     if (landGoals || reducedMotion.matches || document.hidden || !dialogContext) return;
     const opener = dialogOpener;
-    landGoals = flyOpeningGoals(app, readingScene(), () => {
+    landGoals = flyOpeningGoals(app, readingScene(), destination, () => {
       landGoals = undefined;
       // The board button was hidden when closeDialog tried to restore focus.
       if (document.activeElement === document.body && opener?.matches('.objective-overlay')) {
@@ -1056,12 +1056,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   }
   const popupRestartIcon = popupIcon('<path d="M3.5 10a8.6 8.6 0 1 1 1.7 7.4"/><path d="M3 4.4v6.1h6.1"/>');
-  const popupHomeIcon = popupIcon('<path d="m2 11 10-8.5L22 11m-17-1v10h5v-6h4v6h5V10"/><path d="M16 5V3.3h2.8v4"/>');
   const popupBookIcon = popupIcon('<path d="M2 4q5-2 10 1.5Q17 2 22 4v15q-5-2-10 1-5-3-10-1zM12 5.5V20M5 8q2-.2 4 1m6 0q2-1.2 4-1M5 12q2-.3 4 1m6 0q2-1.3 4-1"/>');
   const encyclopediaLabel = `<span class="chapter-book-icon popup-action-icon" aria-hidden="true">${popupBookIcon}</span><span class="chapter-book-label popup-action-label">Encyclopedia</span>`;
   function popupHome() {
     return entryContext?.fromCarousel
-      ? `<a class="popup-home" href="${escape(catalogueURL.href)}">${popupHomeIcon}<span class="popup-action-label">Home</span></a>`
+      ? `<a class="popup-home" href="${escape(catalogueURL.href)}">${storyEntryArrow}<span class="popup-action-label">Stories</span></a>`
       : '';
   }
   // The first ending is a queued chapter notice. Reopening Goals has no notice to consume.
@@ -1087,7 +1086,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (piece && slot) discovery.borrow(piece, slot);
     else discovery.reset();
   }
-  function readingBand(content: string, actions: string) {
+  function readingBand(content: string, actions = '') {
     const backing = '<canvas class="reading-backdrop" aria-hidden="true"></canvas>';
     return `<div class="reading-band">${backing}${content}</div>` +
       (actions ? `<div class="reading-footer">${backing}${actions}</div>` : '');
@@ -1101,8 +1100,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const icon = readingImages(text).length ? '' : wonderTile()?.querySelector('.icon-stack')?.outerHTML ?? '';
     const bookLink = id && hasEncyclopediaExtension(story, state, id, notice.key)
       ? `<a class="wonder-book-link" href="#encyclopedia-detail" data-command="wonder-entry">${encyclopediaLabel}</a>` : '';
-    return readingBand(closeButton('dismiss') + icon + readingBody(text, asset),
-      bookLink ? `<div class="wonder-actions">${bookLink}</div>` : '');
+    const actions = bookLink ? `<div class="wonder-actions">${bookLink}</div>` : '';
+    return readingBand(closeButton('dismiss') + icon + readingBody(text, asset) + actions);
   }
   function chapterIntroduction(chapter = state.chapter) {
     const visit = chapter === state.chapter ? chapterSession : chapterVisit(chapter);
@@ -1221,7 +1220,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       <button data-command="cancel-restart">Cancel</button>
       <button class="danger" data-command="${wholeStory ? 'reset-story' : 'restart-from-chapter'}"
         aria-label="${wholeStory ? 'Restart story' : 'Restart from this chapter'}">Restart</button></div>`;
-    modal(readingBand(message + actions, ''), 'intertitle restart-confirm', context);
+    modal(readingBand(message + actions), 'intertitle restart-confirm', context);
   }
   const bookSwipe = new BookSwipe(dialogLayer,
     () => dialogContext?.kind === 'encyclopedia' ? bookIsSpread() ? 'spread' : dialogContext.detail ? 'detail' : 'index' : undefined,
@@ -1289,8 +1288,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (dialogContext?.kind === 'encyclopedia') openEncyclopedia(dialogContext.item, false);
   }
   function dismissReading() {
+    landGoals?.();
     acknowledgeEnding();
-    releaseGoals();
+    moveGoals('board');
     closeDialog(); showPending(); save();
   }
   function read(id: string) {
@@ -1437,7 +1437,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const wonderItem = presentation.openWonderEntry && before.pending[0]?.item;
       if (wonderItem) openEncyclopedia(wonderItem, true);
       else {
-        if (action.type === 'dismiss') releaseGoals();
+        if (action.type === 'dismiss') moveGoals('board');
         closeDialog();
       }
       if (action.type === 'advance' && previous !== state.chapter && !reducedMotion.matches && !document.hidden) {
@@ -1958,7 +1958,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }, {signal});
   app.addEventListener('pointerdown',e=>{
     if (leaving || chapterSlide || !committed || (!entranceSettled && !starting)) return;
-    if (!dialogContext) landGoals?.();
+    landGoals?.();
     tutorialOverlay.modality(e.pointerType);
     const el=(e.target as Element).closest<HTMLElement>('[data-item],[data-hotspot]');
     const emptyBoard = onEmptyBoard(e.target as Element);
@@ -2269,7 +2269,10 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       const chapter = Number(target.closest<HTMLElement>('.scene-page')?.dataset.chapter);
       if (!canReadChapter(chapter)) return;
       if (!previewing) tutorialProgress?.openedGoals();
-      goalPulses.resetCounter(); showChapterReading(chapter); save();
+      goalPulses.resetCounter();
+      showChapterReading(chapter);
+      moveGoals('reading');
+      save();
     }
     else if(command==='encyclopedia') { acknowledgeEnding(); openEncyclopedia(); }
     else if(command==='encyclopedia-read') {
@@ -2314,6 +2317,18 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     return target instanceof Element && (target === dialogBackdrop || !!target.closest('dialog.intertitle, dialog.wonder')) &&
       !target.closest('button, a, .restart-control');
   }
+  function hitsWonderArrow(event: MouseEvent) {
+    if (event.target !== dialogBackdrop || !wonderOpen()) return false;
+    const arrow = surface.querySelector('.scene-page[data-active] .chapter-next');
+    if (!arrow || !containsPoint(arrow.getBoundingClientRect(), {x:event.clientX, y:event.clientY})) return false;
+    // Include the board in this synchronous hit test only. The browser accounts
+    // for the moving arrow's rounded edge and any pieces painted above it.
+    const inert = surface.inert;
+    surface.inert = false;
+    try {
+      return document.elementsFromPoint(event.clientX, event.clientY).find(el => surface.contains(el)) === arrow;
+    } finally { surface.inert = inert; }
+  }
   let readingPress: {id: number; x: number; y: number; time: number} | undefined;
   let readingTap = false;
   let mouseDismiss: number | undefined;
@@ -2344,6 +2359,13 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const dismiss = () => {
       if (context !== dialogContext || signal.aborted || (event.target !== dialogBackdrop && !getSelection()?.isCollapsed)) return;
       flushPreview();
+      if (hitsWonderArrow(event)) {
+        while (state.pending[0]?.kind === 'wonder') dismissNotice();
+        discovery.reset();
+        closeDialog();
+        commit({type:'advance'});
+        return;
+      }
       escapeDialog();
     };
     // Give a second mouse click on prose time to select a word.

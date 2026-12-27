@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 
+const cookbookCatalogue = '/?slide=stories/cookbook/cookbook.md';
 const story = `# Workshop
 ## First chapter
 Make a kit.
@@ -123,7 +124,7 @@ test('the opening panel has its final contrast even when the cover loads after t
   await page.route('**/cookbook/assets/cover.webp', async route => { await pending; await route.continue(); });
   const slide = page.locator('.carousel-slide.is-settled');
   try {
-    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await page.goto(cookbookCatalogue, {waitUntil:'domcontentloaded'});
     await page.waitForSelector('.collection-opening.zooming');
     expect(await slide.getAttribute('data-ink')).toBe('dark');
     await expect(page.locator('.collection-opening')).toHaveCount(0);
@@ -144,7 +145,7 @@ test('the automatic chapter popup previews live edits on reentry from the carous
   await page.getByRole('button', {name:'Begin', exact:true}).click();
   await page.getByRole('button', {name:'Toggle debug panel'}).click();
   await page.getByRole('button', {name:'Read this chapter'}).click();
-  await page.getByRole('link', {name:'Home', exact:true}).click();
+  await page.getByRole('link', {name:'Stories', exact:true}).click();
   await expect(page).toHaveURL(/index\.html$/);
   await launch.click();
   const popup = page.getByRole('dialog', {name:'Story reading'});
@@ -159,7 +160,7 @@ test('the automatic chapter popup previews live edits on reentry from the carous
   await expect(popup).toHaveCount(0);
 });
 
-test('Start skips the cover, final Home preserves progress, and Restart keeps shared tutorial flags', async ({page}) => {
+test('Start skips the cover, returning to Stories preserves progress, and Restart keeps shared tutorial flags', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.route('**/stories/cookbook/cookbook.md', route => route.fulfill({contentType:'text/markdown', body:story}));
   const withBook = story.replace('- Frame\n', '- Frame\n\n  A frame reading.\n\n');
@@ -180,13 +181,13 @@ test('Start skips the cover, final Home preserves progress, and Restart keeps sh
   const footer = popup.locator('.chapter-actions');
   const close = popup.getByRole('button',{name:'Close',exact:true});
   await expect(close).toBeFocused();
-  await expect(footer.locator('.popup-action-label')).toHaveText(['Restart','Home','Encyclopedia']);
+  await expect(footer.locator('.popup-action-label')).toHaveText(['Restart','Stories','Encyclopedia']);
   await footer.getByRole('button', {name:'Restart', exact:true}).click();
   await page.getByRole('button', {name:'Restart story...', exact:true}).click();
   await page.getByRole('button', {name:'Cancel', exact:true}).click();
   await expect(popup).toContainText('The kit is ready.');
   await page.evaluate(() => localStorage.setItem('make-something-carousel-v1:/', 'stories/cookbook/cookbook.md'));
-  await page.getByRole('link', {name:'Home', exact:true}).click();
+  await page.getByRole('link', {name:'Stories', exact:true}).click();
   await expect(page).toHaveURL(/\/index.html$/);
   await expect(active.getByRole('heading')).toHaveText('Mission to Mars');
   await expect(launch).toContainText('Continue');
@@ -195,10 +196,10 @@ test('Start skips the cover, final Home preserves progress, and Restart keeps sh
   await close.click();
   await expect(page.getByText('The End', {exact:true})).toBeVisible();
   await page.getByRole('button', {name:'Read this chapter'}).click();
-  const home = page.getByRole('link', {name:'Home', exact:true});
+  const home = page.getByRole('link', {name:'Stories', exact:true});
   const restart = page.getByRole('button', {name:'Restart', exact:true});
   await expect(home).toBeVisible();
-  await expect(footer.locator('.popup-action-label')).toHaveText(['Restart','Home','Encyclopedia']);
+  await expect(footer.locator('.popup-action-label')).toHaveText(['Restart','Stories','Encyclopedia']);
   await restart.click();
   await expect(page.getByRole('button', {name:'Restart chapter', exact:true})).toBeEnabled();
   await expect(page.getByRole('button', {name:'Restart story...', exact:true})).toBeEnabled();
@@ -232,7 +233,7 @@ test('carousel wraps, swipes across the artwork, and launches a touch tutorial',
   try {
     const page = await context.newPage();
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.goto('/?utm_source=example');
+    await page.goto('/?utm_source=example&slide=stories/cookbook/cookbook.md');
     const address = page.url();
     const active = page.locator('.carousel-slide:visible');
     const title = active.getByRole('heading');
@@ -342,7 +343,7 @@ test('all carousel covers are 780 × 1688 pixels and keep the same frame in a wi
 
 test('the cover, story, controls and board share the bundled Pagella family', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   const cover = page.locator('.carousel-slide:not([inert]) a[data-story]');
   await expect(cover.locator('h2')).toHaveCSS('font-family', /MSW Pagella/);
   await cover.click();
@@ -414,9 +415,23 @@ test('the carousel banner follows the cover scale and leaves room for the Theolo
   }
 });
 
+for (const [draw, title] of [[0.49999, 'Creation'], [0.5, 'Settlement']] as const) {
+  test(`first launch picks ${title} and remembers it without a swipe`, async ({page}) => {
+    await page.addInitScript(value => {
+      Math.random = () => sessionStorage.getItem('relaunch') ? (value < 0.5 ? 0.9 : 0.1) : value;
+    }, draw);
+    await page.goto('/');
+    const heading = page.locator('.carousel-slide.is-settled h2');
+    await expect(heading).toHaveText(title);
+    await page.evaluate(() => sessionStorage.setItem('relaunch', 'true'));
+    await page.reload();
+    await expect(heading).toHaveText(title);
+  });
+}
+
 test('carousel selections preserve the address and history and persist by manuscript path', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/index.html?utm_source=example');
+  await page.goto('/index.html?utm_source=example&slide=stories/cookbook/cookbook.md');
   const address = page.url();
   const active = page.locator('.carousel-slide:visible');
   expect(await active.locator('.carousel-dots button').evaluateAll(dots =>
@@ -454,7 +469,7 @@ test('carousel continues navigating when storage is blocked', async ({page}) => 
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('the direct ending uses Goals without Home and stays dismissed on reload', async ({page}) => {
+test('the direct ending uses Goals without Stories and stays dismissed on reload', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.route('**/stories/mars/mars.md', route => route.fulfill({contentType:'text/markdown', body:story}));
   await page.goto('/index.html?story=stories/mars/mars.md');
@@ -463,7 +478,7 @@ test('the direct ending uses Goals without Home and stays dismissed on reload', 
   await page.getByRole('button', {name:'Begin', exact:true}).click();
   await page.locator('[data-item="name:Frame"]').dragTo(page.locator('[data-item="name:Tool"]'));
   await page.getByRole('button', {name:'Continue story'}).click();
-  await expect(page.getByRole('link', {name:'Home', exact:true})).toHaveCount(0);
+  await expect(page.getByRole('link', {name:'Stories', exact:true})).toHaveCount(0);
   const popup = page.locator('dialog.chapter-popup');
   await expect(popup.locator('.popup-action-label')).toHaveText(['Restart']);
   await expect(popup.getByRole('button', {name:'End', exact:true})).toHaveCount(0);
@@ -475,7 +490,7 @@ test('the direct ending uses Goals without Home and stays dismissed on reload', 
   await expect(page.getByText('The End', {exact:true})).toBeVisible();
   await expect(page).toHaveURL(address);
   await page.getByRole('button', {name:'Read this chapter'}).click();
-  await expect(page.getByRole('link', {name:'Home', exact:true})).toHaveCount(0);
+  await expect(page.getByRole('link', {name:'Stories', exact:true})).toHaveCount(0);
   await expect(page.getByRole('button', {name:'Restart', exact:true})).toBeVisible();
 });
 
@@ -504,6 +519,7 @@ test('the ending can open Encyclopedia without requeuing the reading on close', 
 });
 
 test('arrow buttons slide in both directions quickly, retain focus and accept repeat clicks', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('make-something-carousel-v1:/', 'stories/cookbook/cookbook.md'));
   await page.goto('/');
   const visible = page.locator('.carousel-slide:not([hidden])');
   const active = page.locator('.carousel-slide:not([inert]) h2');
@@ -584,7 +600,7 @@ test('the development carousel keeps its footer above the edge and opens links s
 test('the carousel blur follows visible text and keeps long descriptions scrollable', async ({page}) => {
   // Give the whole Theology abstract room before checking the clipped version.
   await page.setViewportSize({width:320,height:740});
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   const active = page.locator('.carousel-slide:not([inert])');
   const backdrop = active.locator('.carousel-description-backdrop');
   const layer = async () => {
@@ -649,7 +665,7 @@ test('the subtitle chooses ink for the card and the footer links have separate b
   await page.route('**/settlement/assets/cover.webp', route => route.fulfill({contentType:'image/svg+xml', body:cover(`
     <rect width="390" height="844" fill="black"/>
     <rect x="185" width="20" height="650" fill="white"/>`)}));
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   const active = page.locator('.carousel-slide:not([hidden])');
   const description = active.locator('.carousel-description');
   const support = active.getByRole('link', {name:'Support'});
@@ -693,7 +709,7 @@ test('a move-only first chapter says Start but keeps saved positions; combining 
     .replace('- Build -- Kit','- Build -- Kit\n- Find -- Spare')
     .replace('-> Kit','-> Kit\n- Kit [preserve] + Tool [preserve] -> Spare');
   await page.route('**/stories/cookbook/cookbook.md', route => route.fulfill({contentType:'text/markdown',body:unfinished}));
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   const card = page.locator('a[data-story="stories/cookbook/cookbook.md"]');
   await expect(card).toContainText('Start');
   await card.click();
@@ -707,7 +723,7 @@ test('a move-only first chapter says Start but keeps saved positions; combining 
   const moved = (await item.boundingBox())!;
   expect(Math.abs(moved.y - starting.y)).toBeGreaterThan(30);
   const goals = page.getByRole('button',{name:'Read this chapter'});
-  const home = page.getByRole('link',{name:'Home',exact:true});
+  const home = page.getByRole('link',{name:'Stories',exact:true});
   await goals.click();
   await expect(page.getByRole('button',{name:'Restart',exact:true})).toBeVisible();
   await home.click();

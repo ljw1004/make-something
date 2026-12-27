@@ -130,7 +130,7 @@ test('confirmed story restart in a new chapter clears earlier progress and opens
   await expect(page.locator('[data-item="name:Kit"]')).toHaveCount(0);
   await expect(page.locator('[data-item="name:Frame"]')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Stories', exact: true })).toHaveCount(0);
   expect(await progressKeys(page)).toHaveLength(1);
   await page.reload();
   await expect(page.getByRole('button', { name: 'Begin', exact: true })).toBeVisible();

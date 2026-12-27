@@ -187,7 +187,7 @@ test('reduced motion transfers the icon immediately and restores it on opening t
   await expect(tile).toBeVisible();
 });
 
-test('pulling a wonder moves its icon, footer and other pieces together', async ({page}) => {
+test('pulling a wonder moves its icon, book link and other pieces together', async ({page}) => {
   const tile = await makeIllustratedWonder(page);
   const other = page.locator('[data-item="name:Tool"]');
   const original = await other.boundingBox();
@@ -197,10 +197,10 @@ test('pulling a wonder moves its icon, footer and other pieces together', async 
   const box = (await icon.boundingBox())!;
   await page.mouse.move(box.x - 25, box.y + box.height/2);
   await page.mouse.down();
-  const footer = page.locator('.wonder .reading-footer');
-  const footerTop = (await footer.boundingBox())!.y;
+  const link = page.locator('.wonder .reading-band .wonder-book-link');
+  const linkTop = (await link.boundingBox())!.y;
   await page.mouse.move(box.x - 25, box.y + box.height/2 + 110, {steps:4});
-  expect((await footer.boundingBox())!.y).toBeCloseTo(footerTop + 110, 0);
+  expect((await link.boundingBox())!.y).toBeCloseTo(linkTop + 110, 0);
   expect((await icon.boundingBox())!.y).toBeCloseTo(box.y + 110, 0);
   expect((await other.boundingBox())!.y).toBeCloseTo(original!.y + 110, 0);
   await page.mouse.move(box.x - 25, box.y + box.height/2, {steps:4});
@@ -333,9 +333,10 @@ test('cancelling a pickup after a wonder reveals the next reading and restores t
 test('only the band over a text card gets stronger blur and tint', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});
-  await makeIllustratedWonder(page);
-  const band = page.locator('.wonder .reading-band');
-  const footer = page.locator('.wonder .reading-footer');
+  await openFixture(page);
+  await page.getByRole('button', {name:'Read this chapter'}).click();
+  const band = page.locator('.chapter-popup .reading-band');
+  const footer = page.locator('.chapter-popup .reading-footer');
   await expect(band).toHaveAttribute('data-ink', /dark|light/);
   await page.locator('[data-item="name:Tool"]').evaluate(card => {
     card.style.top = '50%';
@@ -352,7 +353,7 @@ test('the divider controls the link for each queued wonder, even with identical 
   await openFixture(page, manuscript.replace('A flour explanation.', wonders));
   await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
   const more = page.getByRole('link', {name:'Encyclopedia',exact:true});
-  const footer = page.locator('.wonder-actions');
+  await expect(page.locator('.wonder .reading-footer')).toHaveCount(0);
   const band = page.locator('.wonder .reading-band');
   const dismiss = band.getByRole('button', {name:'Close', exact:true});
   await expect(dismiss).toBeFocused();
@@ -360,13 +361,14 @@ test('the divider controls the link for each queued wonder, even with identical 
   await expect(dismiss).toHaveCSS('font-weight', '400');
   await expect(dismiss).toHaveCSS('text-transform', 'none');
   await expect(page.locator('dialog.wonder button')).toHaveCount(1);
-  const row = (await footer.boundingBox())!, button = (await dismiss.boundingBox())!, target = (await more.boundingBox())!;
+  const row = (await band.boundingBox())!, button = (await dismiss.boundingBox())!, target = (await more.boundingBox())!;
   expect(button.height).toBeGreaterThanOrEqual(44);
-  expect(button.x + button.width).toBeGreaterThan(row.x + row.width - 8);
+  expect(button.x + button.width).toBeCloseTo(row.x + row.width - 8, 0);
   expect(target.height).toBeGreaterThanOrEqual(44);
   expect(target.x + target.width/2).toBeCloseTo(row.x + row.width/2, 0);
   expect(target.y).toBeGreaterThan(button.y + button.height);
-  expect(row.height).toBe(44);
+  expect(target.y).toBeGreaterThanOrEqual(await band.locator('.reading-text').evaluate(el => el.getBoundingClientRect().bottom));
+  expect(target.y + target.height).toBeLessThanOrEqual(row.y + row.height);
   await expect(more.locator('svg')).toBeVisible();
   await expect(more).toHaveText('Encyclopedia');
   await more.click({position:{x:2,y:2}});

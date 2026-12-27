@@ -17,7 +17,8 @@ test('production pages work beneath a prefix with only HTML, icons, fonts and st
     }
   });
   await page.goto('/standalone/index.html');
-  await expect(page.locator('.carousel-slide:visible h2')).toHaveText('Cookbook');
+  await expect(page.locator('.carousel-slide:visible h2')).toHaveText(/^(Creation|Settlement)$/);
+  await page.getByRole('button', {name:'Cookbook', exact:true}).click();
   const card = page.locator('.carousel-slide:visible a[data-story]');
   expect(requests.filter(path => path.endsWith('.md'))).toEqual([]);
   await card.click();

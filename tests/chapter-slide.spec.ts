@@ -171,7 +171,7 @@ for (const dismissal of ['Begin', 'Escape'] as const) {
   });
 }
 
-test('Home from the immediate ending reading settles the board before navigation', async ({page}) => {
+test('Choosing Stories from the immediate ending reading settles the board before navigation', async ({page}) => {
   await page.addInitScript(() => {
     if (new URL(location.href).searchParams.get('story') !== 'slide-fixture/story.md') return;
     history.replaceState({makeSomethingCarouselEntry:{

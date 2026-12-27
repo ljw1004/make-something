@@ -2865,3 +2865,15 @@ Regenerated the [demo and both device previews](#22-december-2026--gameplay-demo
 ## 23 December 2026 — Citroën 2CV email teaser
 
 The [looping GIF](assets/citroen-2cv-gameplay.gif) opens on the field crossing. Cuts show the ring and crank, the last barrel and animated Boxer twin entry, then the folding window on the egg farmer’s door. The same sign appears on the car as the drive continues through the loop. The local capture in `runs/2cv-mail/` uses the game’s touch gestures and decoded WebP poses. For this export the encyclopedia copy fits on one screen and the final goal appears without “The End”. The GIF decoded fully at 390 × 518 over 13.8 seconds.
+
+## 27 December 2026 — Gameplay recordings after the interface update
+
+Re-recorded the [three gameplay videos](#22-december-2026--gameplay-demo-and-device-previews) and [2CV teaser](#23-december-2026--citroën-2cv-email-teaser) in Chromium with the updated typography and interface. The chapter introduction now enters with the board. The local opening script subtracts the sliding layer’s offset to aim the touch ring at the resting position of **Begin** and checks that position after the slide.
+
+All three MP4s decoded through frame 870 with the original dimensions, timing, AAC audio and credits. The 390 × 518 GIF decoded in full and loops every 13.8 seconds.
+
+## 27 December 2026 — Creation demo and device previews
+
+The [main demo](assets/make-something-worthwhile-demo.mp4) uses the approved A10 video and audio streams. It opens in Creation, cuts from the Moon reading to Settlement, shows the 2CV gearbox and returns to Creation to paint the deer and stars. The nine drops land at frames 132, 197, 262, 365, 430, 506, 571, 675 and 740.
+
+The [iPhone](assets/make-something-worthwhile-iphone-preview.mp4) and [iPad](assets/make-something-worthwhile-ipad-preview.mp4) previews follow the same timing in separate Chromium captures. The local scripts in `runs/a10-devices/` use the [device export settings](#22-december-2026--gameplay-demo-and-device-previews). All three videos decoded through 870 frames with identical AAC audio and music credits. The [2CV teaser](assets/citroen-2cv-gameplay.gif) was recorded again with the current interface and decoded through its 13.8-second loop.

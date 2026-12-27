@@ -85,11 +85,11 @@ test('sixth pickup pulses immediately while held and rapid dragging cannot starv
   expect((await pulses(page)).map(p => p.row)).toEqual(['1']);
   const animation = await row(page,1).evaluate(element => {
     const animation = element.getAnimations().find(a => a.id === 'goal-pulse')!;
-    animation.pause(); animation.currentTime = 176;
+    animation.pause(); animation.currentTime = 264;
     return {matrix:getComputedStyle(element).transform,background:getComputedStyle(element).backgroundColor,iterations:animation.effect!.getTiming().iterations};
   });
-  expect(animation.iterations).toBe(1); expect(animation.matrix).toContain('1.2');
-  expect(animation.background).toBe('rgb(255, 210, 74)');
+  expect(animation.iterations).toBe(1); expect(animation.matrix).toContain('1.8');
+  expect(animation.background).toBe('rgb(255, 253, 241)');
   await page.mouse.move(a.x+a.width/2+35,a.y+a.height/2+35,{steps:3});
   const dragged = await tile(page,'A').boundingBox();
   expect(await row(page,1).evaluate(el => el.getAnimations().some(a => a.id === 'goal-pulse'))).toBe(true);
@@ -178,10 +178,10 @@ test('opening drag and subsequent free play allow reminders, changed goals and f
   await pickup(page,6); expect((await pulses(page)).length).toBe(5);
   const highlight = await row(page,1).evaluate(element => {
     const animation = element.getAnimations().find(a => a.id === 'goal-pulse')!;
-    animation.pause(); animation.currentTime = 176;
+    animation.pause(); animation.currentTime = 264;
     return getComputedStyle(element).backgroundColor;
   });
-  expect(highlight).toBe('rgb(255, 210, 74)');
+  expect(highlight).toBe('rgb(255, 253, 241)');
   await drag(page,tile(page,'E'),tile(page,'Tool'));
   expect((await pulses(page)).map(p => p.row).slice(5)).toEqual(['1']);
   expect(await row(page,1).evaluate(element => element.getAnimations().some(a => a.id === 'goal-pulse'))).toBe(true);
@@ -191,12 +191,13 @@ test('opening drag and subsequent free play allow reminders, changed goals and f
 });
 
 test('chapter completion replaces a reminder with a final pulse concurrent with the usable arrow',async ({page}) => {
-  await open(page,manuscript.replace('- Make the quick part -- E\n- next: Finish the quick job -- F\n',''));
+  await open(page,manuscript.replace('- Make the quick part -- E\n- next: Finish the quick job -- F\n','')
+    .replace('Finish the longer job','Finish the longer job in the workshop'));
   await pickup(page,5);
   await drag(page,tile(page,'A'),tile(page,'B'));
   const active = await row(page,0).evaluateHandle(element => {
     const animation = element.getAnimations().find(a => a.id === 'goal-pulse')!;
-    animation.pause(); return animation;
+    animation.pause(); animation.currentTime = 0; return animation;
   });
   const before = (await row(page,0).boundingBox())!;
   await drag(page,tile(page,'C'),tile(page,'Tool'));
@@ -204,9 +205,13 @@ test('chapter completion replaces a reminder with a final pulse concurrent with 
   expect((await pulses(page)).length).toBe(2);
   const final = await row(page,0).evaluateHandle(element => {
     const animation = element.getAnimations().find(a => a.id === 'goal-pulse')!;
-    animation.pause(); animation.currentTime = 176; return animation;
+    animation.pause(); animation.currentTime = 264; return animation;
   });
+  expect(await final.evaluate(animation => animation.effect!.getTiming().duration)).toBe(1200);
+  await expect(row(page,0)).toHaveCSS('background-color','rgb(255, 253, 241)');
   const during = (await row(page,0).boundingBox())!;
+  expect(during.width).toBeCloseTo(before.width*1.8,2);
+  expect(during.x).toBeLessThan(0);
   expect(during.x+during.width/2).toBeCloseTo(before.x+before.width/2,3);
   expect(during.y+during.height/2).toBeCloseTo(before.y+before.height/2,3);
   const arrow = page.getByRole('button',{name:'Continue story'});
@@ -216,7 +221,7 @@ test('chapter completion replaces a reminder with a final pulse concurrent with 
   const layers = await page.evaluate(() => ['.chapter-next','.goals-leaving','.board.fixed-locations'].map(selector => Number(getComputedStyle(document.querySelector(selector)!).zIndex)));
   expect(layers[0]).toBeLessThan(layers[1]); expect(layers[1]).toBeLessThan(layers[2]);
   const fade = await page.locator('.goals-leaving').evaluate(element => {
-    const animation = element.getAnimations()[0]; animation.pause(); animation.currentTime = 400;
+    const animation = element.getAnimations()[0]; animation.pause(); animation.currentTime = 600;
     const before = getComputedStyle(element).opacity, app = document.querySelector('#app')!;
     app.classList.add('is-dragging');
     const during = getComputedStyle(element).opacity; app.classList.remove('is-dragging');
@@ -238,8 +243,9 @@ test('final wonders allow navigation immediately and a new chapter starts a fres
   await expect(page.locator('.chapter-next.entering')).toHaveCount(1);
   expect(await page.locator('.game-surface').evaluate((element: HTMLElement) => element.inert)).toBe(true);
   expect(await row(page,0).evaluate(element => element.getAnimations().some(a => a.id === 'goal-pulse'))).toBe(true);
-  await page.getByRole('button',{name:'Close',exact:true}).click();
-  await page.getByRole('button',{name:'Continue story'}).click();
+  const arrow = (await page.locator('.chapter-next').boundingBox())!;
+  await page.mouse.click(arrow.x + arrow.width/2, arrow.y + arrow.height/2);
+  await expect(page.getByRole('dialog')).toContainText('Keep making things.');
   await page.getByRole('button',{name:'Begin',exact:true}).click();
   await pickup(page); await page.clock.runFor(750); expect((await pulses(page)).length).toBe(1);
   await pickup(page,5); await expect.poll(async () => (await pulses(page)).length).toBe(2);

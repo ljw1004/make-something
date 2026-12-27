@@ -1,9 +1,10 @@
 /** Shared by the catalogue and its player, including installations in subdirectories. */
 const selectionKey = (page: URL) => `make-something-carousel-v1:${new URL('./', page).pathname}`;
 
-export function selectedStory(page: URL): string | null {
+/** Only a successful read with no saved path (null) signals a first launch. */
+export function selectedStory(page: URL): string | null | undefined {
   try { return localStorage.getItem(selectionKey(page)); }
-  catch { return null; }
+  catch { return undefined; }
 }
 
 export function selectStory(page: URL, path: string | null) {

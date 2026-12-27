@@ -237,11 +237,18 @@ export function mountCatalogue(app: HTMLDivElement) {
 
     function restoreSlide() {
       pendingSteps.length = 0;
-      const find = (path: string | null) => storyLinks.findIndex(link => link.dataset.story === path);
-      const saved = find(selectedStory(root));
+      const find = (path: string | null | undefined) => storyLinks.findIndex(link => link.dataset.story === path);
+      const path = selectedStory(root);
+      const saved = find(path);
+      if (saved >= 0) return show(saved, false);
       // Old links can seed a fresh carousel without mutating their address.
-      const legacy = saved < 0 ? find(new URL(location.href).searchParams.get('slide')) : -1;
-      show(Math.max(0, saved, legacy), legacy >= 0);
+      const legacy = find(new URL(location.href).searchParams.get('slide'));
+      if (legacy >= 0) return show(legacy);
+      if (path === null) {
+        const first = find(Math.random() < 0.5 ? 'stories/creation/creation.md' : 'stories/settlement/settlement.md');
+        if (first >= 0) return show(first);
+      }
+      show(0, false);
     }
     if (returning?.animate) frame.dataset.homeSlide = 'waiting';
     restoreSlide();

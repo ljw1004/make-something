@@ -116,7 +116,7 @@ test('the right-hand pane fits beside a working carousel and adapts to a modal o
 });
 
 for (const reload of [false, true]) {
-  test(`Home keeps an open story sidebar on its carousel card${reload ? ' after reload' : ''}`, async ({page}) => {
+  test(`Choosing Stories keeps an open story sidebar on its carousel card${reload ? ' after reload' : ''}`, async ({page}) => {
     await serveBuild(page);
     await page.setViewportSize({width:1100, height:800});
     if (reload) await page.emulateMedia({reducedMotion:'reduce'});
@@ -128,7 +128,7 @@ for (const reload of [false, true]) {
     if (reload) await page.reload();
     await expect(page.getByRole('textbox', {name:'Story Markdown'})).toBeVisible();
     await page.getByRole('button', {name:'Read this chapter'}).click();
-    await page.getByRole('link', {name:'Home', exact:true}).click();
+    await page.getByRole('link', {name:'Stories', exact:true}).click();
     await expect(page).toHaveURL('/index.html');
     const sidebar = page.getByRole('dialog', {name:'Carousel debug'});
     await expect(sidebar.getByRole('button', {name:'Reset tutorials and stories', exact:true})).toBeVisible();
@@ -246,7 +246,7 @@ test('Start and Continue keep the sidebar boundary while the story loads at iPad
   await page.locator('[data-item="name:Seed"]').dragTo(page.locator('[data-item="name:Brush"]'));
   await expect(page.locator('[data-item="name:Paint"]')).toBeVisible();
   await page.getByRole('button',{name:'Read this chapter'}).click();
-  await page.getByRole('link',{name:'Home',exact:true}).click();
+  await page.getByRole('link',{name:'Stories',exact:true}).click();
   await expect(card).toContainText('Continue');
   expect(await cover.boundingBox()).toEqual(pane);
   await card.click();

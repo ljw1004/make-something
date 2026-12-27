@@ -1,5 +1,7 @@
 import { markdown } from './markdown.ts';
 
+export const storyEntryArrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><path d="M12 6v11m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+
 export function readingAction(label: 'Start' | 'Begin', command: 'start-story' | 'dismiss' | 'close') {
   return `<button class="reading-action${command === 'start-story' ? ' story-start' : ''}" data-command="${command}" aria-label="${label}"><span>${label}</span></button>`;
 }

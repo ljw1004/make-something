@@ -57,7 +57,7 @@ test('Chromium accepts inline catalogue and story manifests with existing icons 
   expect((await browserManifest(page)).id).not.toBe(first.id);
 });
 
-test('ordinary carousel click gives in-progress goals a Home link that survives reload and back', async ({page}) => {
+test('ordinary carousel click gives in-progress goals a Stories link that survives reload and back', async ({page}) => {
   const unfinished = manuscript
     .replace('- Kit\n', '- Kit\n- Spare\n')
     .replace('- Build -- Kit', '- Build -- Kit\n- Find -- Spare')
@@ -74,12 +74,12 @@ test('ordinary carousel click gives in-progress goals a Home link that survives 
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await page.locator('[data-item="name:Frame"]').dragTo(page.locator('[data-item="name:Tool"]'));
   await expect(page.locator('[data-item="name:Kit"]')).toBeVisible();
-  await expect(page.getByRole('link', {name: 'Home', exact: true})).toHaveCount(0);
+  await expect(page.getByRole('link', {name: 'Stories', exact: true})).toHaveCount(0);
   await expect(page.locator('.story-home')).toHaveCount(0);
   const goals = page.getByRole('button', {name: 'Read this chapter'});
   await page.reload();
   await goals.click();
-  const home = page.getByRole('link', {name: 'Home', exact: true});
+  const home = page.getByRole('link', {name: 'Stories', exact: true});
   const restart = page.getByRole('button', {name: 'Restart', exact: true});
   await expect(home).toBeVisible();
   const left = (await restart.boundingBox())!, center = (await home.boundingBox())!;
@@ -116,7 +116,7 @@ test('fresh direct and legacy bookmark story visits open the cover without carou
   await page.getByRole('button', {name: 'Start', exact: true}).click();
   await page.getByRole('button', {name: 'Begin', exact: true}).click();
   await page.getByRole('button', {name: 'Read this chapter'}).click();
-  await expect(page.getByRole('link', {name: 'Home', exact: true})).toHaveCount(0);
+  await expect(page.getByRole('link', {name: 'Stories', exact: true})).toHaveCount(0);
 });
 
 test('a stale launch token cannot start a fresh direct visit', async ({page}) => {
@@ -161,20 +161,20 @@ test('live title edits replace installation metadata without waiting for older i
   } finally { release(); }
 });
 
-test('Goals keeps Restart, Home and Encyclopedia in one adaptive row', async ({page}) => {
+test('Goals keeps Restart, Stories and Encyclopedia in one adaptive row', async ({page}) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.setViewportSize({width:390,height:844});
   const library = manuscript.replace('- Frame\n- Tool\n', '- Frame\n\n  Frame explanation.\n\n- Tool\n\n  Tool explanation.\n\n- Guide\n\n  Guide explanation.\n\n');
   await page.route('**/stories/cookbook/cookbook.md', route => route.fulfill({contentType:'text/markdown',body:library}));
-  await page.goto('/');
+  await page.goto('/?slide=stories/cookbook/cookbook.md');
   await page.locator('.carousel-slide:not([inert]) a[data-story]').click();
   await page.getByRole('button',{name:'Begin',exact:true}).click();
   const goals = page.getByRole('button',{name:'Read this chapter'});
   await goals.click();
   const footer = page.locator('.chapter-actions');
   const restart = footer.getByRole('button',{name:'Restart',exact:true});
-  const home = footer.getByRole('link',{name:'Home',exact:true});
+  const home = footer.getByRole('link',{name:'Stories',exact:true});
   const book = footer.getByRole('button',{name:'Encyclopedia',exact:true});
   for (const control of [restart, home, book]) await expect(control).toBeVisible();
   const [row, left, center, right] = (await Promise.all([footer,restart,home,book].map(el=>el.boundingBox()))).map(box=>box!);

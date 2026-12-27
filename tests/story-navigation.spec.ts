@@ -25,6 +25,7 @@ Try the kit.
 - Kit + Wood -> Shelf
 `;
 
+const cookbookCatalogue = '/?slide=stories/cookbook/cookbook.md';
 const storyURL = /index.html\?story=stories\/cookbook\/cookbook\.md$/;
 const catalogue = (page: Page) => page.locator('.story-carousel');
 const board = (page: Page) => page.locator('.game-surface');
@@ -60,7 +61,7 @@ async function expectArrowCues(page: Page, browse: boolean, start: boolean) {
 test('carousel arrows alternate until browsing, then Start alone survives a failed entry', async ({page}) => {
   await serveStory(page);
   await page.route('**/stories/creation/creation.md', route => route.fulfill({status:503, body:'Unavailable'}));
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   const action = page.locator('.carousel-slide:visible .carousel-action');
   const arrows = page.locator('.is-settled .carousel-bar svg');
   await expectArrowCues(page, true, true);
@@ -101,7 +102,7 @@ test('carousel arrows alternate until browsing, then Start alone survives a fail
 });
 
 test('Breakfast carries one visible checklist from the introduction to the board before teaching pickup', async ({page}) => {
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   await card(page).click();
   const goals = ['Cook flatbread.', 'Press apple juice.', 'Cook porridge.'];
   const visible = page.locator('.objective-line:visible .goal-text');
@@ -134,7 +135,19 @@ test('Breakfast carries one visible checklist from the introduction to the board
   await expect(visible.first()).toHaveCSS('color', ink);
   expect(await offset(visible.first())).toBeGreaterThan(halfway);
   await expect(page.locator('.tutorial-overlay')).toBeVisible();
-  await panel.click();
+  const boardTop = await offset(visible.first());
+  await panel.evaluate(button => {
+    (button as HTMLElement).click();
+    const flight = document.querySelector('#app > .intro-goals')!.getAnimations()[0];
+    flight.pause();
+    flight.currentTime = 200;
+  });
+  await expect(visible).toHaveText(goals);
+  const rising = await offset(visible.first());
+  expect(rising).toBeLessThan(boardTop);
+  await page.locator('#app > .intro-goals').evaluate(el => el.getAnimations()[0].play());
+  await expect(page.locator('dialog .intro-goals')).toBeVisible();
+  expect(await offset(visible.first())).toBeLessThan(rising);
   await expect(page.locator('.opening-band')).toHaveCount(0);
   await expect(pieces).toHaveCount(4);
   await expect(page.locator('dialog .intro-task .goal-text')).toHaveText(goals);
@@ -151,7 +164,7 @@ test('Continue shows checked goals and current stages, then omits a finished che
   await serveStory(page, fixture.replace('Build -- Kit', 'Build -- Kit\n- Prepare -- Kit\n- next: Polish -- Polished kit')
     .replace('-> Kit', '-> Kit\n- Kit + Tool -> Polished kit') + '\n## Next chapter\nUse it.\n**Goals**\n- Finish -- Result\n**Combinations**\n- Polished kit + Frame -> Result\n');
   const enter = async () => {
-    await page.goto('/');
+    await page.goto(cookbookCatalogue);
     await card(page).click();
     await expect(begin(page)).toBeVisible();
   };
@@ -181,7 +194,7 @@ test('Continue shows checked goals and current stages, then omits a finished che
 
 test('playing Cookbook leaves browsing hints on the next launch until a cover change', async ({page}) => {
   await serveStory(page);
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   await card(page).click();
   await begin(page).click();
   await page.locator('[data-item="name:Frame"]').dragTo(page.locator('[data-item="name:Tool"]'));
@@ -203,7 +216,7 @@ test('returning after a real entry retires Start for the session when storage is
   });
   await page.setViewportSize({width:1100, height:800});
   await serveStory(page);
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   const action = card(page).locator('.carousel-action');
   await expect(action.locator('svg')).toHaveCSS('animation-name', 'tutorial-alternating-pulse');
   await page.getByRole('button', {name:'Toggle carousel debug panel'}).click();
@@ -220,7 +233,7 @@ test('a pre-release save leaves the catalogue at Start', async ({page}) => {
     const url = new URL('stories/cookbook/cookbook.md', location.href).href;
     localStorage.setItem('combination-progress-v2:' + encodeURIComponent(url), JSON.stringify({hash:'old',state:{version:1,chapter:0, actions:[]}}));
   });
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   await expect(card(page).locator('.carousel-action')).toHaveText('Start');
   await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'tutorial-alternating-pulse');
 });
@@ -230,7 +243,7 @@ test('a Start swipe previews the introduction and a Continue swipe opens the boa
   try {
     const page = await context.newPage();
     await serveStory(page);
-    await page.goto('/');
+    await page.goto(cookbookCatalogue);
     const client = await context.newCDPSession(page);
     await touch(client,'touchStart',300,220);
     await touch(client,'touchMove',140,220);
@@ -255,7 +268,7 @@ test('a Start swipe previews the introduction and a Continue swipe opens the boa
     await touch(client,'touchEnd');
     await expect(board(page)).toHaveCount(0);
     expect(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('combination-progress-v2:')))).toBe(false);
-    await expect(page).toHaveURL('/');
+    await expect(page).toHaveURL(cookbookCatalogue);
     await expect(card(page).locator('.carousel-action svg')).toHaveCSS('animation-name', 'tutorial-alternating-pulse');
 
     await verticalFlick(client, 690, -40);
@@ -288,7 +301,7 @@ test('pulling down on the introduction or backdrop moves the whole story and pre
     const page = await context.newPage();
     const prose = Array.from({length:20}, (_, i) => `Workshop instruction ${i + 1}. Read the plans carefully.`).join('\n\n');
     await serveStory(page, fixture.replace('Make a kit.', prose));
-    await page.goto('/');
+    await page.goto(cookbookCatalogue);
     await card(page).tap();
     const reading = page.getByRole('dialog');
     await expect(begin(page)).toBeFocused();
@@ -341,7 +354,7 @@ test('pulling down on the introduction or backdrop moves the whole story and pre
   } finally { await context.close(); }
 });
 
-test('Home preserves an earlier reading on swipe entry and restart protects later work in redo', async ({page}) => {
+test('Returning to Stories preserves an earlier reading on swipe entry and restart protects later work in redo', async ({page}) => {
   await page.addInitScript(() => Object.defineProperty(navigator,'platform',{value:'Win32'}));
   await page.emulateMedia({reducedMotion:'reduce'});
   const source = twoChapters.replace('Make a kit.', 'Make a kit.\n--\n' + 'Check the finished kit.\n\n'.repeat(30));
@@ -349,7 +362,7 @@ test('Home preserves an earlier reading on swipe entry and restart protects late
   const button = (name: string) => page.getByRole('button', {name, exact:true});
   const first = page.locator('.scene-page[data-chapter="0"]');
   const prose = page.locator('.chapter-popup .reading-text');
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   await card(page).click();
   await begin(page).click();
   await button('Frame').dragTo(button('Tool'));
@@ -358,7 +371,7 @@ test('Home preserves an earlier reading on swipe entry and restart protects late
   await page.keyboard.press('ArrowLeft');
   await first.getByRole('button').click();
   await prose.evaluate(el => { el.scrollTop = 120; });
-  await page.getByRole('link', {name:'Home'}).click();
+  await page.getByRole('link', {name:'Stories'}).click();
   await expect(card(page)).toBeVisible();
   await page.mouse.move(20,650);
   await page.mouse.down();
@@ -401,7 +414,7 @@ test('swiping away from a restart question never resets progress or reopens the 
     await button('Restart story...').click();
     return (await page.locator('.restart-confirm .reading-band').boundingBox())!;
   };
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   await card(page).click();
   await begin(page).click();
   await button('Frame').dragTo(button('Tool'));
@@ -426,7 +439,7 @@ test('long readings scroll and only a fresh downward swipe at the top returns to
   try {
     const page = await context.newPage();
     await serveStory(page, fixture.replace('Make a kit.', 'Read the workshop instructions.\n\n'.repeat(60)));
-    await page.goto('/');
+    await page.goto(cookbookCatalogue);
     await card(page).tap();
     const client = await context.newCDPSession(page);
     const reading = page.getByRole('dialog');
@@ -466,7 +479,7 @@ test('tap slides in both directions and Back and Forward restore the correspondi
     window.requestAnimationFrame = callback => frame(time => callback(time - 120));
   });
   await serveStory(page);
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   await card(page).focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(storyURL);
@@ -481,7 +494,7 @@ test('tap slides in both directions and Back and Forward restore the correspondi
   expect(await offset(reading)).toBe(0);
   await begin(page).click();
   await page.getByRole('button',{name:'Read this chapter'}).click();
-  await page.getByRole('link',{name:'Home',exact:true}).click();
+  await page.getByRole('link',{name:'Stories',exact:true}).click();
   await expect.poll(() => offset(board(page))).toBeGreaterThan(0);
   await expect(page).toHaveURL(/\/index.html$/);
   await expect(card(page)).toBeFocused();
@@ -503,7 +516,7 @@ test('entering with slow artwork reaches the black loading view before revealing
     await route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844"/>'});
   });
   try {
-    await page.goto('/');
+    await page.goto(cookbookCatalogue);
     await card(page).click();
     await expect(page).toHaveURL(storyURL);
     await expect.poll(() => offset(board(page))).toBe(0);
@@ -532,7 +545,7 @@ for (const resource of ['bundle', 'manuscript'] as const) {
           await route.fulfill({contentType:'text/markdown',body:fixture}).catch(() => {});
         });
       }
-      await page.goto('/');
+      await page.goto(cookbookCatalogue);
       const client = await context.newCDPSession(page);
       await touch(client,'touchStart',20,690);
       await touch(client,'touchMove',20,440);
@@ -562,18 +575,18 @@ test('reduced motion enters and returns immediately, and a direct story still st
   await serveStory(page);
   await page.goto('/index.html?story=stories/cookbook/cookbook.md');
   await expect(page.getByRole('button',{name:'Start',exact:true})).toBeVisible();
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   await card(page).click();
   await expect(begin(page)).toBeVisible();
   expect(await offset(board(page))).toBe(0);
   await begin(page).click();
   await page.getByRole('button',{name:'Read this chapter'}).click();
-  await page.getByRole('link',{name:'Home',exact:true}).click();
+  await page.getByRole('link',{name:'Stories',exact:true}).click();
   await expect(page).toHaveURL(/\/index.html$/);
   await expect(board(page)).toHaveCount(0);
 });
 
-test('Home after a story reload restores the same card without showing the default card first', async ({page}) => {
+test('Choosing Stories after a reload restores the same card without showing the default card first', async ({page}) => {
   await page.route('**/stories/mars/mars.md', route => route.fulfill({contentType:'text/markdown', body:fixture}));
   await page.goto('/');
   await page.getByRole('button',{name:'Mission to Mars',exact:true}).click();
@@ -587,7 +600,7 @@ test('Home after a story reload restores the same card without showing the defau
   const pending = new Promise<void>(resolve => {release = resolve;});
   await page.route('**/src/web/catalogue.ts', async route => {await pending; await route.continue();});
   try {
-    await page.getByRole('link',{name:'Home',exact:true}).click();
+    await page.getByRole('link',{name:'Stories',exact:true}).click();
     await page.waitForURL(/\/index.html$/, {waitUntil:'commit'});
     await expect(page.locator('html')).toHaveClass(/carousel-home-bootstrap/);
     await expect(card(page)).toBeHidden();
@@ -598,7 +611,7 @@ test('Home after a story reload restores the same card without showing the defau
 
 test('vertical mouse drags snap back at 64 CSS pixels and complete at 65', async ({page}) => {
   await serveStory(page);
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   await page.mouse.move(20,650);
   await page.mouse.down();
   await page.mouse.move(20,586,{steps:4});
@@ -607,7 +620,7 @@ test('vertical mouse drags snap back at 64 CSS pixels and complete at 65', async
   await page.mouse.up();
   await expect.poll(() => offset(catalogue(page))).toBe(0);
   await expect(board(page)).toHaveCount(0);
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL(cookbookCatalogue);
 
   await page.mouse.move(20,650);
   await page.mouse.down();
@@ -644,18 +657,18 @@ test('vertical mouse drags snap back at 64 CSS pixels and complete at 65', async
 test('wheel input scrolls a cover description and leaves the current page in place', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await serveStory(page);
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   const description = page.locator('.carousel-slide:not([hidden]) .carousel-description');
   await description.evaluate(node => { node.textContent = 'The description continues. '.repeat(300); });
   await description.hover();
   await page.mouse.wheel(0,140);
   await expect.poll(() => description.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL(cookbookCatalogue);
 
   await page.mouse.move(20,160);
   await page.mouse.wheel(0,120);
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL(cookbookCatalogue);
   await expect(board(page)).toHaveCount(0);
   await card(page).click();
   await begin(page).click();
@@ -669,7 +682,7 @@ test('wheel input scrolls a cover description and leaves the current page in pla
 test('advancing after a Continue swipe still opens the next chapter introduction on reload', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await serveStory(page, fixture + '\n## Next chapter\nA new introduction.\n');
-  await page.goto('/');
+  await page.goto(cookbookCatalogue);
   await card(page).click();
   await begin(page).click();
   await page.locator('[data-item="name:Frame"]').dragTo(page.locator('[data-item="name:Tool"]'));

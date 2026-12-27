@@ -7,7 +7,7 @@ import {displayedGoals} from './chapter-session.ts';
 
 interface Environment {blocked: boolean; reducedMotion: boolean}
 const reminderPickups = 6;
-export const goalPulseDuration = 800;
+export const goalPulseDuration = 1200;
 
 /** Session-only attention feedback, concurrent with play and disposable on change. */
 export class GoalPulses {
@@ -124,15 +124,12 @@ export class GoalPulses {
     for (const index of indices) {
       const row = scene.querySelector<HTMLElement>(`[data-goal-row="${index}"]`);
       if (!row) continue;
-      const style = getComputedStyle(row), bounds = row.getBoundingClientRect(), host = this.root.getBoundingClientRect();
-      // Long goals stay inside the game pane at full expansion; no text reflows.
-      const room = Math.max(0,Math.min(bounds.left-host.left,host.right-bounds.right)-4);
-      const scale = Math.min(1.2,1+2*room/Math.max(1,bounds.width));
+      const style = getComputedStyle(row);
       const restTone = {backgroundColor:style.backgroundColor,color:style.color};
-      const peakTone = {backgroundColor:'#ffd24a',color:'#302000'};
+      const peakTone = {backgroundColor:'#fffdf1',color:'#282316'};
       const rest: Keyframe = {...restTone,boxShadow:style.boxShadow};
-      const peak: Keyframe = {...peakTone,boxShadow:'0 0 18px 5px #ffc94d99'};
-      if (!reduced) {rest.transform = 'scale(1)'; peak.transform = `scale(${scale})`;}
+      const peak: Keyframe = {...peakTone,boxShadow:'0 0 0 1px #493c29, 0 0 18px 5px #fffbe699'};
+      if (!reduced) {rest.transform = 'scale(1)'; peak.transform = 'scale(1.8)';}
       const start = {...rest,offset:0,easing:'ease-out'}, flash = {...peak,offset:.22,easing:'ease-in-out'};
       const end = {...rest,offset:1};
       // Switch light ink and its backing together while the glow and scale ease.
