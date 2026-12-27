@@ -48,10 +48,18 @@ def resource(root, source, address):
 def audit(root):
     if {path.name for path in root.iterdir()} != {"index.html", "assets", "stories"}:
         raise ValueError("Unexpected files in the packaged website")
-    if {path.name for path in (root / "assets").iterdir()} != {"appicon.png", "homescreen.png"}:
-        raise ValueError("Expected only the two app icons in assets/")
+    if {path.name for path in (root / "assets").iterdir()} != {"appicon.png", "homescreen.png", "pagella"}:
+        raise ValueError("Expected the two app icons and the player fonts in assets/")
+    fonts = root / "assets/pagella"
+    faces = {"regular.woff2", "italic.woff2", "bold.woff2", "bolditalic.woff2"}
+    if {p.name for p in fonts.iterdir() if p.is_file()} != faces | {"NOTICE.txt", "GUST-FONT-LICENSE.txt", "LPPL.txt"}:
+        raise ValueError("Expected four Pagella faces and their licence notices")
     page = GamePage(root / "index.html", root)
-    page.feed(page.path.read_text())
+    html = page.path.read_text()
+    page.feed(html)
+    for face in faces:
+        if f'url("./assets/pagella/{face}")' not in html:
+            raise ValueError(f"Missing Pagella face in the game stylesheet: {face}")
     stories = page.stories
     manuscripts = {p for p in (root / "stories").rglob("*.md") if p.name.lower() != "design-brief.md"}
     if not stories or stories != manuscripts:
@@ -100,7 +108,7 @@ if __name__ == "__main__":
     subprocess.run([
         "/usr/bin/rsync", "-a", "--delete", "--delete-excluded", "--exclude=.DS_Store", "--exclude=._*",
         "--include=/index.html", "--include=/assets/", "--include=/assets/appicon.png",
-        "--include=/assets/homescreen.png", "--include=/stories/***", "--exclude=*",
+        "--include=/assets/homescreen.png", "--include=/assets/pagella/***", "--include=/stories/***", "--exclude=*",
         str(repo) + "/", str(website),
     ], check=True)
     prepare_native_page(website)

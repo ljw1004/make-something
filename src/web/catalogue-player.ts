@@ -39,10 +39,6 @@ export function connectCataloguePlayer(cover: HTMLElement, carousel: HTMLElement
       ? (entry.committed && !entry.leaving ? 1 : 0) : progress;
     carousel.style.transform = `translateY(${-100 * y}%)`;
     entry.workspace.style.setProperty('--entry-board-offset', `${100 * (1 - y)}%`);
-    if (!entry.leaving) {
-      if (y >= .5) entry.player?.previewEntryReading();
-      else entry.player?.hideEntryReadingPreview();
-    }
   }
 
   function stop(entry: Visit) { cancelAnimationFrame(entry.frame); entry.frame = 0; }
@@ -116,7 +112,7 @@ export function connectCataloguePlayer(cover: HTMLElement, carousel: HTMLElement
         if (visit !== entry) return;
         clearTimeout(entry.loading); status.remove();
         position(entry, entry.progress);
-        if (entry.committed && entry.progress >= .5) player.focusEntry();
+        if (entry.committed) player.focusEntry();
       });
     }).catch(() => {
       module = undefined;
@@ -186,7 +182,7 @@ export function connectCataloguePlayer(cover: HTMLElement, carousel: HTMLElement
     entry.workspace.inert = false; cover.inert = true;
     entry.player?.setEntryOverlay(false);
     entry.player?.commitEntry();
-    if (entry.progress >= .5) entry.player?.focusEntry();
+    entry.player?.focusEntry();
     if (push) animate(entry, 1, () => finish(entry));
     else { position(entry, 1); finish(entry); }
   }

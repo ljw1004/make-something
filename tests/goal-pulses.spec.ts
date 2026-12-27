@@ -128,7 +128,7 @@ test('a wonder suppresses reminders until the second subsequent pickup',async ({
   await drag(page,tile(page,'A'),tile(page,'B'));
   await expect(page.getByRole('dialog')).toContainText('A useful discovery.');
   expect(await pulses(page)).toEqual([]);
-  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('button',{name:'Close',exact:true}).click();
   expect(await pulses(page)).toEqual([]);
   await pickup(page); expect(await pulses(page)).toEqual([]);
   const a = (await tile(page,'A').boundingBox())!;
@@ -238,7 +238,7 @@ test('final wonders allow navigation immediately and a new chapter starts a fres
   await expect(page.locator('.chapter-next.entering')).toHaveCount(1);
   expect(await page.locator('.game-surface').evaluate((element: HTMLElement) => element.inert)).toBe(true);
   expect(await row(page,0).evaluate(element => element.getAnimations().some(a => a.id === 'goal-pulse'))).toBe(true);
-  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('button',{name:'Close',exact:true}).click();
   await page.getByRole('button',{name:'Continue story'}).click();
   await page.getByRole('button',{name:'Begin',exact:true}).click();
   await pickup(page); await page.clock.runFor(750); expect((await pulses(page)).length).toBe(1);

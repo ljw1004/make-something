@@ -204,7 +204,7 @@ test('the iPad Creation opening caps the movable elements and keeps a row clear 
     expect(item.bottom).toBeLessThan(goals.y);
   }
   await page.locator('[data-item="name:Air"]').dragTo(waters);
-  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('button',{name:'Close',exact:true}).click();
   const expanded = (await waters.boundingBox())!;
   const panel = (await page.locator('.objective-overlay').boundingBox())!;
   expect(expanded.y + expanded.height).toBeLessThan(panel.y);

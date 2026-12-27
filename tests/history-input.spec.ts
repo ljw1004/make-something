@@ -55,7 +55,7 @@ async function open(page: Page) {
 }
 async function grind(page: Page) {
   await item(page,'Grain').dragTo(item(page,'Stone'));
-  await button(page,'Continue').click();
+  await button(page,'Close').click();
   await button(page,'Continue story').click();
   await button(page,'Begin').click();
   await expect(page.locator('.game-surface')).not.toHaveClass(/chapter-sliding/);
@@ -102,8 +102,8 @@ test('undo spans chapters and restores the pre-pickup stack, redo survives moves
   await page.keyboard.press('Control+z');
   await grain.dragTo(stone);
   await page.keyboard.press('Control+z');
-  await expect(button(page,'Continue')).toBeVisible();
-  await button(page,'Continue').click();
+  await expect(button(page,'Close')).toBeVisible();
+  await button(page,'Close').click();
   await page.keyboard.press('Control+y');
   await expect(button(page,'Continue story')).toBeVisible();
   await expect(dough).toHaveCount(0);

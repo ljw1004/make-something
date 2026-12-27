@@ -4,5 +4,6 @@
 - [History of ideas](ideas-study/README.md) follows ideas and discoveries across time.
 - [Theology](theology-study/README.md) develops and evaluates *Disputed Questions*.
 - [On Trial](trial-study/README.md) explores historical courtroom dramas.
+- [Interface study](interface-study/README.md) compares the carousel, readings, goals and encyclopedia with other games.
 
 See the [editorial and research backlog](backlog.md) for work outside these projects.

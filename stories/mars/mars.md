@@ -729,7 +729,7 @@ Halfway through the next pot the filter stops dripping. There’s a layer of bro
 - `examined-sludge-slide` Examined sludge slide
   - icon: ![Examined sludge slide](assets/live-feedback/slide-prepared.png)
 
-  ![Damaged fragments under magnification](assets/live-feedback/microscopy/filter-sediment.webp)
+  ![Damaged fragments under magnification](assets/live-feedback/microscopy/filter-sediment.circle.webp)
 
   Two flakes with the same pattern along one edge. Possibly a crystal fracture.
 
@@ -882,7 +882,7 @@ Both cores are in the lab. I’ll take a shaving from the brown band in the seco
 - `examined-ice-core` Examined ice slide
   - icon: ![Examined ice slide](assets/live-feedback/slide-prepared.png)
 
-  ![The complete outline in the ice section](assets/live-feedback/microscopy/whole-in-ice.webp)
+  ![The complete outline in the ice section](assets/live-feedback/microscopy/whole-in-ice.circle.webp)
 
   Overlapping plates. Paired, jointed limbs.
 

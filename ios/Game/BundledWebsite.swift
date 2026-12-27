@@ -30,6 +30,7 @@ final class BundledWebsite: NSObject, WKURLSchemeHandler {
             switch file.pathExtension.lowercased() {
             case "js": mime = "text/javascript"
             case "md": mime = "text/markdown"
+            case "woff2": mime = "font/woff2"
             default: mime = UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
             }
             let headers = [

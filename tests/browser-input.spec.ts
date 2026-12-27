@@ -108,6 +108,7 @@ Bake the bread.
     await bakery.getByRole('button').tap();
     await expect(prose).toContainText('The flour is ready.');
     await expect(prose).toContainText('The dough is resting.');
+    await expect(dialog.locator('.intro-task .done .goal-text')).toHaveText(['Mix']);
     await button('Encyclopedia').tap();
     await button('Close').tap();
     await expect(bakery).toBeInViewport();
@@ -155,41 +156,39 @@ Bake the bread.
 test.describe('reading popup swipes', () => {
   test.use({hasTouch:true});
   for (const input of ['mouse', 'touch'] as const) {
-    test(`${input} dismisses introductions, goals and wonders with horizontal and vertical swipes`, async ({page, browserName}) => {
+    test(`${input} keeps readings attached to the first chapter and pulls the story down to leave`, async ({page, browserName}) => {
       test.skip(input === 'touch' && browserName !== 'chromium', 'Touch injection uses Chromium CDP.');
       await openFixture(page, input === 'touch');
-      if (input === 'mouse') await page.emulateMedia({reducedMotion:'no-preference'});
+      await page.emulateMedia({reducedMotion:'no-preference'});
       const popup = page.getByRole('dialog', {name:'Story reading'});
       const client = input === 'touch' ? await page.context().newCDPSession(page) : undefined;
       async function drag(dx: number, dy = 0) {
-        // Finger gestures can start on text. Mouse drags on the paper leave
-        // the same text available for selection.
+        // Start mouse swipes in the line spacing so drags on letters still select.
         const box = (await popup.locator('.reading-text p').first().boundingBox())!;
-        const x = client ? box.x + box.width / 2 : dx <= 0 ? box.x + box.width - 3 : box.x + 3;
-        const y = box.y + box.height / 2;
+        const x = box.x + box.width / 2;
+        const y = box.y + (client ? box.height / 2 : 1);
+        const board = page.locator('.game-surface');
+        const top = (await popup.boundingBox())!.y;
         if (client) {
           await client.send('Input.dispatchTouchEvent', {type:'touchStart', touchPoints:[{x,y}]});
           await client.send('Input.dispatchTouchEvent', {type:'touchMove', touchPoints:[{x:x+dx,y:y+dy}]});
-          await client.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
         } else {
           await page.mouse.move(x,y);
           await page.mouse.down();
           await page.mouse.move(x+dx,y+dy,{steps:4});
-          const offset = await popup.evaluate(el => {
-            const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
-            return [matrix.m41, matrix.m42];
-          });
-          expect(offset[0]).toBeCloseTo(dx, 0);
-          expect(offset[1]).toBeCloseTo(dy, 0);
-          await page.mouse.up();
         }
+        const offset = Math.max(0, dy);
+        await expect.poll(async () => Math.round((await board.boundingBox())!.y)).toBe(offset);
+        expect((await popup.boundingBox())!.y - top).toBeCloseTo(offset, 0);
+        expect((await popup.boundingBox())!.x).toBe(0);
+        if (client) await client.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
+        else await page.mouse.up();
       }
       await expect(popup).toContainText('workshop introduction');
-      await drag(24);
-      await expect(popup).toBeVisible();
-      await expect.poll(() => popup.evaluate(el => el.getAnimations().length)).toBe(0);
+      await drag(120);
       await drag(-120);
-      await expect(popup).toHaveCount(0);
+      await expect(popup).toBeVisible();
+      await popup.getByRole('button', {name:'Begin'}).click();
       const goals = page.getByRole('button', {name:'Read this chapter'});
       await goals.click();
       if (input === 'mouse') {
@@ -201,22 +200,22 @@ test.describe('reading popup swipes', () => {
         await page.mouse.up();
         expect(await page.evaluate(() => getSelection()?.toString())).toBe('workshop');
       }
-      const prose = popup.locator('.reading-text');
-      if (client) await prose.tap(); else await prose.click();
+      if (client) {
+        await popup.locator('.reading-text').tap();
+        await expect(popup).toHaveCount(0);
+        await goals.click();
+      } else {
+        await popup.locator('.reading-text').click();
+        await expect(popup).toBeVisible();
+      }
+      await drag(0, -120);
       await expect(popup).toBeVisible();
-      const paper = {position:{x:26, y:10}};
-      if (client) await popup.tap(paper); else await popup.click(paper);
-      await expect(popup).toBeVisible();
-      await drag(0, 120);
-      await expect(popup).toHaveCount(0);
-      await goals.click();
-      await drag(120);
-      await expect(popup).toHaveCount(0);
+      await popup.getByRole('button', {name:'Close', exact:true}).click();
       await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
       await expect(popup).toContainText('flour explanation');
-      await drag(0, -120);
-      await expect(popup).toHaveCount(0);
-      await page.reload();
+      await drag(0, 120);
+      await expect(page.locator('.story-carousel')).toBeVisible();
+      await page.goto('/index.html?story=input-fixture/story.md');
       await expect(page.locator('[data-item="name:Flour"]')).toBeVisible();
       await expect(popup).toHaveCount(0);
     });
@@ -261,17 +260,17 @@ test.describe('reading scroll', () => {
     await expectReadingStart('Begin');
     await page.keyboard.press('Enter');
     await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
-    await expectReadingStart('Continue');
+    await expectReadingStart('Close');
     await page.locator('dialog.wonder .reading-text').evaluate(element => { element.scrollTop = element.scrollHeight; });
-    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
     await page.getByRole('button', { name: 'Continue story', exact: true }).click();
     await page.getByRole('button', { name: 'Begin', exact: true }).click();
     const viewport = page.locator('.viewport');
     const before = await viewport.evaluate(element => element.scrollLeft);
     expect(before).toBeGreaterThan(0);
     await page.locator('[data-item="name:Flour"]').last().dragTo(page.locator('[data-item="name:Tool"]').last());
-    await expectReadingStart('Continue');
-    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await expectReadingStart('Close');
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
     expect(await viewport.evaluate(element => element.scrollLeft)).toBe(before);
   });
 
@@ -328,7 +327,7 @@ test('only chapter and wonder prose can be selected in all four reading views', 
   await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
   await expect(page.locator('dialog.wonder')).toBeVisible();
   expect(await selectedByDoubleClick(page, prose.locator('strong'))).toBe('flour');
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.locator('[data-item="name:Flour"]').dblclick();
   await expect(page.locator('dialog.encyclopedia')).toBeVisible();
   expect(await selectedByDoubleClick(page, page.locator('.encyclopedia-index h1'))).toBe('');

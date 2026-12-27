@@ -132,7 +132,7 @@ Spring returns.`}));
   await checkPaint('.scene-overlay', {x:10, y:700, width:20, height:20});
   await sun.dragTo(glacier);
   await expect(scene.locator('.chapter-next')).toBeVisible();
-  await checkPaint('.chapter-next span');
+  await checkPaint('.chapter-next svg');
   await scene.locator('.chapter-next').click();
   await expect(page.locator('dialog')).toContainText('Spring returns.');
 });

@@ -9,8 +9,8 @@ interface SceneSample {
   destination: ImageRegion;
 }
 
-function sceneSample(canvas: HTMLCanvasElement, panel: DOMRect, scale: number, margin: number): SceneSample | undefined {
-  const art = canvas.closest('.scene-page')?.querySelector<HTMLImageElement>('.scene-art');
+export function sceneSample(page: HTMLElement, panel: DOMRect, scale: number, margin: number): SceneSample | undefined {
+  const art = page.querySelector<HTMLImageElement>('.scene-art');
   if (!art?.complete || !art.naturalWidth) return;
   const frame = art.parentElement!;
   const scene = layoutRect(frame, scale);
@@ -32,7 +32,7 @@ function sceneSample(canvas: HTMLCanvasElement, panel: DOMRect, scale: number, m
   };
 }
 
-interface GoalFootprint {
+export interface GoalFootprint {
   left: number;
   top: number;
   right: number;
@@ -70,7 +70,8 @@ function goalFootprints(canvas: HTMLCanvasElement, scale: number, resolution: nu
   return footprints;
 }
 
-function tintBackdrop({data, width, height}: ImageData, footprints: GoalFootprint[]): Ink {
+export function tintBackdrop({data, width, height}: ImageData, footprints: GoalFootprint[],
+  reading?: {ink?: Ink; textBehind: boolean}): Ink {
   // Checked goals use muted ink and need its own contrast limits.
   const floor = (done: boolean) => done ? .315 : .225;
   const ceiling = (done: boolean) => done ? .145 : .171;
@@ -84,12 +85,14 @@ function tintBackdrop({data, width, height}: ImageData, footprints: GoalFootprin
       }
     }
   }
-  const ink = lift <= darken ? 'dark' : 'light';
-  const tint = ink === 'dark' ? [255, 246, 229] : [109, 119, 115];
+  const ink = reading?.ink ?? (lift <= darken ? 'dark' : 'light');
+  if (reading?.textBehind) return ink;
+  const tint = ink === 'dark' ? [255, 246, 229] : reading ? [0, 0, 0] : [109, 119, 115];
+  const amount = reading ? .4 : .05;
   for (let i = 0; i < data.length; i += 4) {
-    for (let channel = 0; channel < 3; channel++) data[i + channel] = data[i + channel] * .95 + tint[channel] * .05;
+    for (let channel = 0; channel < 3; channel++) data[i + channel] = data[i + channel] * (1 - amount) + tint[channel] * amount;
   }
-  const feather = 5;
+  const feather = reading ? 12 : 5;
   const correction = new Float32Array(width * height);
   for (const {left, top, right, bottom, done} of footprints) {
     const limit = ink === 'dark' ? floor(done) : ceiling(done);
@@ -108,6 +111,7 @@ function tintBackdrop({data, width, height}: ImageData, footprints: GoalFootprin
   for (let pixel = 0; pixel < correction.length; pixel++) {
     if (!correction[pixel]) continue;
     const offset = pixel * 4;
+    data[offset + 3] = 255;
     const value = luminance(data, offset);
     clampLuminance(data, offset, ink, ink === 'dark' ? value + correction[pixel] : value - correction[pixel]);
   }
@@ -115,7 +119,7 @@ function tintBackdrop({data, width, height}: ImageData, footprints: GoalFootprin
 }
 
 /** Sample the scenery only, so objects can pass over the goals without changing their ink. */
-export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
+export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal, afterRefresh: () => void) {
   const sample = document.createElement('canvas');
   const painter = sample.getContext('2d', {willReadFrequently: true});
   const samples = new WeakMap<HTMLCanvasElement, string>();
@@ -132,6 +136,7 @@ export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
       const canvas = page?.querySelector<HTMLCanvasElement>('.objective-backdrop');
       if (page && canvas) paint(page, canvas, scale);
     }
+    afterRefresh();
   }
   function paint(page: HTMLElement, canvas: HTMLCanvasElement, scale: number) {
     if (!painter) return;
@@ -141,7 +146,7 @@ export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
     const margin = Math.max(1, Math.round(2.5 * resolution));
     const padding = margin / resolution;
     const width = Math.ceil(panel.width * resolution), height = Math.ceil(panel.height * resolution);
-    const scene = sceneSample(canvas, panel, scale, padding);
+    const scene = sceneSample(page, panel, scale, padding);
     const footprints = goalFootprints(canvas, scale, resolution, margin);
     const signature = JSON.stringify([width, height, footprints, scene?.layers.map(layer => layer.currentSrc),
       scene?.source, scene?.destination.map(value => Math.round(value * 4) / 4)]);
@@ -181,5 +186,9 @@ export function watchGoalContrast(surface: HTMLElement, signal: AbortSignal) {
   surface.addEventListener('load', schedule, {capture: true, signal});
   surface.addEventListener('scroll', schedule, {capture: true, signal});
   signal.addEventListener('abort', () => cancelAnimationFrame(frame), {once: true});
-  return schedule;
+  function prepare(page: HTMLElement) {
+    const canvas = page.querySelector<HTMLCanvasElement>('.objective-backdrop');
+    if (canvas) paint(page, canvas, previewScale(surface));
+  }
+  return {schedule, prepare};
 }

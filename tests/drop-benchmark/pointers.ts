@@ -47,7 +47,7 @@ export async function makeYoghurt(page: Page, first: 'Milk' | 'Yoghurt starter')
 export async function retries(page: Page, results: Results) {
   const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
   const space = page.locator('[data-hotspot="name:Void"]');
-  const next = page.getByRole('button',{name:'Continue',exact:true});
+  const next = page.getByRole('button',{name:'Close',exact:true});
   const fire = item(page,'name:Fire'), world = item(page,'id:primordial-world');
   await item(page,'name:Air').dragTo(waters);
   await next.click();

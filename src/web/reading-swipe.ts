@@ -1,5 +1,5 @@
 import {layoutRect, previewScale} from './device-preview.ts';
-type ReadingView = 'popup' | 'index' | 'detail' | 'spread';
+type ReadingView = 'index' | 'detail' | 'spread';
 
 interface Swipe {
   pointer: number;
@@ -10,9 +10,7 @@ interface Swipe {
   track: HTMLElement;
   distance: number;
   origin: DOMMatrixReadOnly;
-  axis?: 'X' | 'Y';
-  dismissUp: boolean;
-  dismissDown: boolean;
+  dragging?: boolean;
 }
 
 // A paragraph's box spans the paper even when its line contains only a word.
@@ -30,32 +28,40 @@ function hitsText(target: Element, event: PointerEvent) {
   return false;
 }
 
-function verticalDismissal(swipe: Swipe, dy: number) {
-  return dy > 0 ? swipe.dismissDown : swipe.dismissUp;
+function hasSelection(root: HTMLElement) {
+  const selection = getSelection();
+  return selection && !selection.isCollapsed &&
+    (root.contains(selection.anchorNode) || root.contains(selection.focusNode));
 }
 
-/** Swipe to dismiss a reading or turn an encyclopedia page. */
-export class ReadingSwipe {
+/** Reserve selection and native scrolling before handing a reading drag to the board. */
+export function readingDrag(event: PointerEvent, root: HTMLElement) {
+  const target = event.target as Element;
+  if (event.pointerType === 'touch') {
+    if (hasSelection(root)) return;
+    const scroller = target.closest<HTMLElement>('.reading-text, .intro-goals');
+    if (scroller && scroller.scrollTop > 1) return 'horizontal';
+  } else if (event.pointerType === 'mouse' && target.closest('.reading-text')) {
+    if (hitsText(target, event)) return;
+    event.preventDefault();
+  }
+  return 'both';
+}
+
+/** Turn or close the encyclopedia. Story readings move with the board. */
+export class BookSwipe {
   private swipe?: Swipe;
   private dismissal?: { track: HTMLElement; animation: Animation };
   private suppressClick = false;
   private reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   constructor(private root: HTMLElement, private page: () => ReadingView | undefined,
-    private turn: (detail: boolean) => void, private close: () => void, signal: AbortSignal, private startSlideOut: () => void) {
+    private turn: (detail: boolean) => void, private close: () => void, signal: AbortSignal) {
     document.addEventListener('pointerdown', event => {
       if (this.swipe && event.pointerId !== this.swipe.pointer) { this.cancel(); return; }
       if (event.isPrimary) this.suppressClick = false;
     }, {capture:true, signal});
     root.addEventListener('pointerdown', this.begin, {signal});
-    // Keep the browser from cancelling the pointer for an outward swipe.
-    // An inward drag on scrollable prose stays native, including momentum.
-    root.addEventListener('touchmove', event => {
-      const swipe = this.swipe;
-      if (!swipe || swipe.page !== 'popup' || event.touches.length !== 1 || !event.cancelable) return;
-      const finger = event.touches[0], dy = finger.clientY - swipe.y;
-      if (swipe.axis || (Math.abs(dy) > Math.abs(finger.clientX - swipe.x) * 1.5 && verticalDismissal(swipe, dy))) event.preventDefault();
-    }, {passive:false, signal});
     document.addEventListener('pointermove', this.move, {signal});
     document.addEventListener('pointerup', this.end, {signal});
     document.addEventListener('pointercancel', event => {
@@ -96,37 +102,20 @@ export class ReadingSwipe {
     if (swipe && this.root.hasPointerCapture(swipe.pointer)) this.root.releasePointerCapture(swipe.pointer);
   }
 
-  private hasSelection() {
-    const selection = getSelection();
-    return selection && !selection.isCollapsed &&
-      (this.root.contains(selection.anchorNode) || this.root.contains(selection.focusNode));
-  }
-
   private begin = (event: PointerEvent) => {
     const mouse = event.pointerType === 'mouse';
     if ((!mouse && event.pointerType !== 'touch') || !event.isPrimary || event.button !== 0 || this.swipe || this.dismissal) return;
     const page = this.page(), target = event.target instanceof Element ? event.target : undefined;
     if (!page || !target || target.closest('button, input, textarea, select, [contenteditable]')) return;
-    if (page === 'popup' && target.closest('a[href], summary')) return;
-    if (!mouse && this.hasSelection()) return;
-    if (mouse && target.closest('.reading-text')) {
-      if (page !== 'popup' || hitsText(target, event)) return;
-      // Keep empty space between and beside lines from starting a selection.
-      event.preventDefault();
-    }
-    const track = target.closest<HTMLElement>(page === 'popup' ? 'dialog' : '.encyclopedia-track');
+    if (mouse ? target.closest('.reading-text') : hasSelection(this.root)) return;
+    const track = target.closest<HTMLElement>('.encyclopedia-track');
     if (!track) return;
     const scale = previewScale(this.root);
-    const distance = page === 'popup' ? layoutRect(track, scale).width
-      : layoutRect(track.querySelector('.encyclopedia-detail')!, scale).left - layoutRect(track.querySelector('.encyclopedia-index')!, scale).left;
-    const vertical = page === 'popup';
-    const scroller = !mouse && vertical && track.contains(target) ? target.closest<HTMLElement>(':is(.intertitle,.wonder) .reading-text, .intro-goals') ?? track : undefined;
+    const distance = layoutRect(track.querySelector('.encyclopedia-detail')!, scale).left - layoutRect(track.querySelector('.encyclopedia-index')!, scale).left;
     this.swipe = {
       pointer: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp,
       page, track, distance,
       origin: new DOMMatrixReadOnly(getComputedStyle(track).transform),
-      dismissDown: vertical && (!scroller || scroller.scrollTop <= 1),
-      dismissUp: vertical && (!scroller || scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1),
     };
   };
 
@@ -134,17 +123,16 @@ export class ReadingSwipe {
     const swipe = this.swipe;
     if (!swipe || event.pointerId !== swipe.pointer) return;
     const touch = event.pointerType === 'touch';
-    if (this.page() !== swipe.page || !swipe.track.isConnected || (touch && this.hasSelection())) { this.cancel(); return; }
+    if (this.page() !== swipe.page || !swipe.track.isConnected || (touch && hasSelection(this.root))) { this.cancel(); return; }
     const scale = previewScale(this.root);
     const dx = (event.clientX - swipe.x) / scale, dy = (event.clientY - swipe.y) / scale;
-    if (!swipe.axis) {
+    if (!swipe.dragging) {
       // Leave long presses to native selection and lock one axis per drag.
       if (touch && event.timeStamp - swipe.time > 400) { this.cancel(); return; }
       if (Math.hypot(dx, dy) < 10) return;
-      if (Math.abs(dx) >= Math.abs(dy) * 1.5) swipe.axis = 'X';
-      else if (Math.abs(dy) >= Math.abs(dx) * 1.5 && verticalDismissal(swipe, dy)) swipe.axis = 'Y';
-      else { this.cancel(); return; }
-      if (!touch && this.hasSelection()) getSelection()?.removeAllRanges();
+      if (Math.abs(dx) < Math.abs(dy) * 1.5) { this.cancel(); return; }
+      swipe.dragging = true;
+      if (!touch && hasSelection(this.root)) getSelection()?.removeAllRanges();
       this.suppressClick = true;
       this.root.setPointerCapture(swipe.pointer);
     }
@@ -152,11 +140,11 @@ export class ReadingSwipe {
     if (!this.reducedMotion.matches) {
       // An inward drag stops on the facing page. It cannot also dismiss the
       // book in the same gesture, even if it crosses that page's resting point.
-      let position = swipe.axis === 'X' ? swipe.origin.m41 + dx : swipe.origin.m42 + dy;
+      let position = swipe.origin.m41 + dx;
       if (swipe.page === 'index') position = Math.max(-swipe.distance, position);
       if (swipe.page === 'detail') position = Math.min(0, position);
       swipe.track.style.transition = 'none';
-      swipe.track.style.transform = `translate${swipe.axis}(${position}px)`;
+      swipe.track.style.transform = `translateX(${position}px)`;
     }
   };
 
@@ -166,12 +154,12 @@ export class ReadingSwipe {
     this.move(event);
     const swipe = this.swipe;
     if (!swipe) return;
-    const travel = swipe.axis === 'Y' ? event.clientY - swipe.y : event.clientX - swipe.x;
-    const commit = swipe.axis && Math.abs(travel) / previewScale(this.root) >= Math.min(80, swipe.distance * .22);
+    const travel = event.clientX - swipe.x;
+    const commit = swipe.dragging && Math.abs(travel) / previewScale(this.root) >= Math.min(80, swipe.distance * .22);
     // Resolve the last dragged position before restoring the CSS transition.
     // Reconciliation can then change pages without snapping to an intermediate end.
-    if (swipe.axis) swipe.track.getBoundingClientRect();
-    if (commit && (swipe.page === 'popup' || swipe.page === 'spread' || (travel > 0) === (swipe.page === 'index'))) {
+    if (swipe.dragging) swipe.track.getBoundingClientRect();
+    if (commit && (swipe.page === 'spread' || (travel > 0) === (swipe.page === 'index'))) {
       this.slideOut(swipe, travel > 0 ? 1 : -1);
       return;
     }
@@ -185,17 +173,14 @@ export class ReadingSwipe {
     const scale = previewScale(this.root);
     const bounds = layoutRect(track, scale), viewport = layoutRect(this.root, scale);
     const matrix = new DOMMatrixReadOnly(from);
-    const destination = swipe.axis === 'Y'
-      ? matrix.m42 + (direction > 0 ? viewport.bottom - bounds.top : viewport.top - bounds.bottom)
-      : matrix.m41 + (direction > 0 ? viewport.right - bounds.left : viewport.left - bounds.right);
+    const destination = matrix.m41 + (direction > 0 ? viewport.right - bounds.left : viewport.left - bounds.right);
     this.cancel();
     if (this.reducedMotion.matches) { this.close(); return; }
     // Keep the dialog's input barrier until the whole reading has left the pane.
     // Refresh/resize/Close can cancel this animation without a stale callback.
     track.style.transition = 'none';
     track.style.transform = from;
-    this.startSlideOut();
-    const animation = track.animate([{ transform: from }, { transform: `translate${swipe.axis}(${destination}px)` }],
+    const animation = track.animate([{ transform: from }, { transform: `translateX(${destination}px)` }],
       { duration: 220, easing: 'ease-out', fill: 'forwards' });
     this.dismissal = { track, animation };
     void animation.finished.then(() => {

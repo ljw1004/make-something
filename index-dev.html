@@ -11,6 +11,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="apple-touch-icon" href="./assets/homescreen.png" vite-ignore>
   <title>Make Something Worthwhile</title>
+  <link rel="preload" href="./assets/pagella/regular.woff2" as="font" type="font/woff2" crossorigin vite-ignore>
+  <!-- player-fonts -->
+  <script>
+    // Cover art and the embedded title can paint immediately. Keep the static
+    // catalogue usable even if the player module itself never starts.
+    if (document.fonts) {
+      const root = document.documentElement;
+      root.classList.add('fonts-pending');
+      const reveal = ready => {
+        if (!root.classList.contains('fonts-pending')) return;
+        clearTimeout(limit);
+        if (!ready) document.querySelectorAll('style[id^="pagella-"]').forEach(style => style.remove());
+        root.classList.remove('fonts-pending');
+        document.dispatchEvent(new Event('player-fonts-settled'));
+      };
+      const limit = setTimeout(() => reveal(false), 2000);
+      document.fonts.load('16px "MSW Pagella"').then(faces => reveal(faces.length > 0), () => reveal(false));
+    }
+  </script>
   <link rel="stylesheet" href="/src/web/style.css">
   <style>
   :root.carousel-home-bootstrap{background:#000}
@@ -48,7 +67,7 @@
   </style>
   </noscript>
   <style>
-    .story-loading { position:absolute; inset:0; display:grid; place-items:center; margin:0; background:#f3eddf; color:#35382f; font:16px/1.5 system-ui,sans-serif; text-align:center; }
+    .story-loading { position:absolute; inset:0; display:grid; place-items:center; margin:0; background:#f3eddf; color:#35382f; font:16px/1.5 var(--player-font); text-align:center; }
     :root.story-entry-bootstrap { background:#000; }
     :root.story-entry-bootstrap .story-loading { background:#000; color:transparent; }
     :root.story-entry-bootstrap .story-loading::after {

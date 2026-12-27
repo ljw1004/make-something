@@ -101,7 +101,7 @@ test('a selected hotspot lesson leaves the chapter quiet after completion', asyn
   expect((await accomplishments(page)).encyclopediaDone).not.toBe(true);
   await drag(page, tile(page, 'D'), station(page, 'Bench'));
   await drag(page, tile(page, 'E'), tile(page, 'D'));
-  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await page.getByRole('button', {name: 'Close', exact: true}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await expect(tile(page, 'C')).toBeVisible();
   expect((await accomplishments(page)).encyclopediaDone).not.toBe(true);

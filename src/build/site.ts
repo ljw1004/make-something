@@ -5,6 +5,19 @@ import { loadStory, storyIds } from '../story/load.ts';
 import {catalogueThumbnails} from './thumbnails.ts';
 import { renderCatalogue, renderTerminalCatalogue } from './catalogue.ts';
 
+// Keep fonts beside the page so browsers can cache them across game updates.
+// The dev server also supports nested story URLs.
+function playerFonts(root: string, base: string) {
+  const faces = ['regular', 'italic', 'bold', 'bolditalic'].map(face => {
+    const path = `assets/pagella/${face}.woff2`;
+    if (!existsSync(resolve(root, path))) throw new Error(`Missing player font: ${path}`);
+    const weight = face.startsWith('bold') ? 700 : 400;
+    const style = face.endsWith('italic') ? 'italic' : 'normal';
+    return `<style id="pagella-${face}">@font-face{font-family:"MSW Pagella";font-weight:${weight};font-style:${style};font-display:block;src:url("${base}${path}") format("woff2")}</style>`;
+  });
+  return faces.join('\n');
+}
+
 /** Root HTML is generated output; development always reads the editable templates. */
 export function sitePages(): Plugin {
   let root: string;
@@ -60,6 +73,9 @@ export function sitePages(): Plugin {
       order: 'post',
       async handler(html, context) {
         if (!html.includes('<!-- story-catalogue -->') && !html.includes('<!-- terminal-catalogue -->')) return html;
+        if (html.includes('<!-- player-fonts -->')) {
+          html = html.replace('<!-- player-fonts -->', playerFonts(root, context.bundle ? './' : '/'));
+        }
         const entries = storyIds(root).map(path => {
           const { story } = loadStory(resolve(root, path));
           return { path, title: story.title, cover: story.cover ?? story.chapters[0]?.image, description: story.description };

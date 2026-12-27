@@ -1,6 +1,21 @@
-:root{font-family:system-ui,sans-serif;color:#35382f;background:#f3eddf;font-synthesis:none}
+:root{--player-fallback:Palatino,"Palatino Linotype","Iowan Old Style",Georgia,serif;--player-font:"MSW Pagella",var(--player-fallback);font-family:system-ui,sans-serif;color:#35382f;background:#f3eddf;font-synthesis:none}
+#app,#catalogue-app,.tutorial-overlay{font-family:var(--player-font)}
+.catalogue-debug-panel,.mobile-debug{font-family:system-ui,sans-serif}
+.reading-text em,.carousel-description em{letter-spacing:.02em}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-width:0;overflow:hidden}
+/* Let the opening artwork zoom while the text and its controls wait. */
+.fonts-pending :is(.carousel-slide > :not(.carousel-art),.chooser,.catalogue-debug,.story-loading,.load-error){
+  visibility:hidden;
+}
+.fonts-pending .story-carousel{pointer-events:none}
+.story-carousel > h1{font-weight:400}
+.italic-failed :is(.reading-text,.carousel-description) em,
+.bold-failed :is(.reading-text,.carousel-description) strong,
+.bolditalic-failed :is(.reading-text,.carousel-description) :is(em strong,strong em){font-family:var(--player-fallback)}
+.italic-pending :is(.reading-text,.carousel-description):has(em),
+.bold-pending :is(.reading-text,.carousel-description):has(strong),
+.bolditalic-pending :is(.reading-text,.carousel-description):has(em strong,strong em){visibility:hidden}
 /* iOS samples a fixed top edge to replace its Home Screen blur with a colour.
    The empty text clip supplies Canvas without painting over the game. 11px
    clears WebKit's sampling threshold; iOS owns the actual status-bar height. */
@@ -57,9 +72,13 @@ button,select{font:inherit;color:inherit}button{cursor:pointer}
   z-index:2;position:absolute;left:50%;transform:translateX(-50%);
   bottom:calc(var(--frame-top,0px) + max(20px,env(safe-area-inset-bottom)) * var(--hud-scale,1));
   user-select:none;-webkit-user-select:none;pointer-events:none;
+}
+.hud-stack,.game-dialog-layer,#app>.intro-goals{
+  --reading-shade:rgb(0 0 0 / 65%);
   --goal-ink:#fffdf8;--goal-done-ink:#eef1ee;--goal-surface:#222825;
 }
-.scene-page[data-goal-ink="dark"] .hud-stack{
+.scene-page[data-goal-ink="dark"] .hud-stack,.game-dialog-layer[data-goal-ink="dark"],#app>.intro-goals[data-goal-ink="dark"]{
+  --reading-shade:rgb(255 248 231 / 76%);
   --goal-ink:#151817;--goal-done-ink:#2a302d;--goal-surface:#f5eddf;
 }
 .debug-button{z-index:4}
@@ -91,7 +110,7 @@ button,select{font:inherit;color:inherit}button{cursor:pointer}
 .is-dragging .save-alert{opacity:.15;pointer-events:none}
 .is-dragging .debug-toggle,.is-dragging .hud-stack *{pointer-events:none!important}
 .feedback{position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:calc(100% - 20px);width:max-content;pointer-events:none;z-index:34;padding:6px 9px;background:#fff8e7ee;font-size:12px;border-radius:6px;margin:0}
-dialog{--dialog-paper:#fffaf0;width:min(92vw,470px);border:1px solid #c6b99e;border-radius:12px;padding:22px;background:var(--dialog-paper);color:inherit;max-height:88dvh;overflow:auto}dialog::backdrop{background:#26372f88}dialog .speaker{text-transform:uppercase;letter-spacing:.1em;font-size:10px;color:#6c735d}dialog h1{font-size:23px;margin:8px 0 15px}dialog p{line-height:1.55;font-size:14px}dialog ul{font-size:13px;line-height:1.6;padding-left:20px}dialog button{border:1px solid #718571;border-radius:7px;padding:9px 13px;background:#e6edde;font-size:14px}dialog .secondary{background:transparent;margin-left:7px;font-size:12px}.cache{border-left:3px solid #b8a781;padding-left:12px}
+dialog{--dialog-paper:#fffaf0;width:min(92vw,470px);border:1px solid #c6b99e;border-radius:12px;padding:22px;background:var(--dialog-paper);color:inherit;max-height:88dvh;overflow:auto}dialog::backdrop{background:#26372f88}dialog .speaker{text-transform:uppercase;letter-spacing:.1em;font-size:10px;color:#6c735d}dialog h1{font-weight:400;font-size:23px;margin:8px 0 15px}dialog p{line-height:1.55;font-size:14px}dialog ul{font-size:13px;line-height:1.6;padding-left:20px}dialog button{border:1px solid #718571;border-radius:7px;padding:9px 13px;background:#e6edde;font-size:14px}dialog .secondary{background:transparent;margin-left:7px;font-size:12px}.cache{border-left:3px solid #b8a781;padding-left:12px}
 dialog button,dialog select{min-height:44px}
 .dialog-actions{display:flex;flex-wrap:wrap;gap:8px}.dialog-actions button{max-width:100%;overflow-wrap:anywhere}dialog .dialog-actions .secondary{margin-left:0}
 .completion-story{line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
@@ -100,7 +119,7 @@ dialog button,dialog select{min-height:44px}
 /* The catalogue scrolls at the browser edge around its centered content. */
 #app.catalogue-page{overflow-y:auto;background:#f3eddf;overscroll-behavior:contain}
 .chooser{min-height:100%;width:min(100%,600px);margin:0 auto;padding:24px 12px 40px}
-.chooser .story-title{font:normal 24px/1.2 Georgia,serif;margin:0}
+.chooser .story-title{font:normal 24px/1.2 var(--player-font);margin:0}
 .chooser .story-title img{display:inline;width:64px;height:64px;object-fit:contain;vertical-align:baseline}
 .chooser a{display:block;margin:10px 0;padding:14px;border:1px solid #b5a58a;border-radius:8px;color:inherit;text-decoration:none;background:#fffaf0}.chooser p{line-height:1.5;font-size:14px}.chooser a,.chooser p{overflow-wrap:anywhere}
 @container game (max-height:420px){dialog{max-height:94cqh;padding:16px}}
@@ -111,12 +130,12 @@ dialog button,dialog select{min-height:44px}
 .source-marker{display:block;height:12px;line-height:12px;text-align:right;color:#6c735d;pointer-events:none}
 #source-reader{width:min(92vw,430px);padding:18px;max-height:82dvh}
 .reader-dismiss{float:right;width:44px;min-width:44px;height:44px;padding:0;margin:-4px -4px 8px 12px;font-size:22px;background:transparent}
-#source-reader .reading-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;font-family:Georgia,serif;font-size:17px;line-height:1.65}
+#source-reader .reading-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;font-size:17px;line-height:1.65}
 
 
 /* Explicit long-label lines share the engine's 14px line box and 10px
    padding/border allowance. Only real readings add a 12px source marker. */
-.text-thing{font-family:Arial,Helvetica,sans-serif;line-height:14px}
+.text-thing{line-height:14px}
 .item-label,.item-label-line{display:block}.item-label-line{white-space:pre}
 
 /* Chapter-entry grouping is scenery, not a tile, goal, or interaction target. */
@@ -133,8 +152,8 @@ dialog button,dialog select{min-height:44px}
 .milestone-object{width:clamp(144px,38vw,206px);max-width:100%;padding:18px;border:1px solid #a98b55;border-radius:12px;background:#fffaf0;box-shadow:0 8px 48px #ba92583d;animation:milestone-reveal 1.1s ease-out both}
 .milestone-item-label{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
 .milestone-component{display:block;margin-top:8px;border:1px solid #b5a58a;border-radius:5px;padding:5px 8px;background:#ebe9dc;font-size:12px;line-height:1.3;overflow-wrap:anywhere;animation:milestone-fit .65s ease-out both;animation-delay:calc(.15s + var(--part)*.12s)}
-#milestone h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,7vw,46px);line-height:1.12;max-width:100%;overflow-wrap:anywhere;margin:30px 0 14px}
-#milestone #milestone-text{font-family:Georgia,serif;font-size:clamp(17px,4vw,21px);line-height:1.6;max-width:29em;margin:0 0 28px;overflow-wrap:anywhere}
+#milestone h1{font-weight:400;font-size:clamp(30px,7vw,46px);line-height:1.12;max-width:100%;overflow-wrap:anywhere;margin:30px 0 14px}
+#milestone #milestone-text{font-size:clamp(17px,4vw,21px);line-height:1.6;max-width:29em;margin:0 0 28px;overflow-wrap:anywhere}
 #milestone-continue{min-width:140px;min-height:48px;background:#52694f;color:#fffaf0;border-color:#52694f}
 @keyframes milestone-reveal{from{opacity:0;transform:scale(.78);box-shadow:0 0 0 #ba925800}to{opacity:1;transform:scale(1);box-shadow:0 8px 48px #ba92583d}}
 @keyframes milestone-fit{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -158,7 +177,7 @@ dialog button,dialog select{min-height:44px}
 /* Ordinary story beats are a single tappable intertitle, not a second goals UI.
    The prose itself is the native button: pointer, Enter, Space and Escape work. */
 #mission.intertitle{padding:0;border-radius:8px}
-#mission.intertitle .intertitle-dismiss{display:block;width:100%;min-height:100px;border:0;border-radius:8px;padding:30px 26px;background:transparent;text-align:center;font-family:Georgia,serif;font-size:clamp(18px,4.6vw,23px);line-height:1.55;white-space:pre-line}
+#mission.intertitle .intertitle-dismiss{display:block;width:100%;min-height:100px;border:0;border-radius:8px;padding:30px 26px;background:transparent;text-align:center;font-size:clamp(18px,4.6vw,23px);line-height:1.55;white-space:pre-line}
 /* Solid object cards carry label contrast; art does not need a blanket wash. */
 .fixed-locations .thing{background:#fffaf0;box-shadow:0 2px 5px #302b2533}
 .fixed-locations .thing.goal-met{background:#fff1c6}
@@ -181,15 +200,14 @@ dialog button,dialog select{min-height:44px}
 .objective-overlay,.objective-overlay *{user-select:none;-webkit-user-select:none}
 .context-heading{display:block;margin-bottom:1em;font-size:.82em;line-height:1.35;font-weight:400}
 /* Readiness is not navigation. The player chooses when to leave a creation. */
-.chapter-next{position:absolute;z-index:35;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:52px;height:52px;border:2px solid #334f45;border-radius:50%;padding:0;background:#fffaf0;color:#173e32;box-shadow:0 2px 9px #172b3366;font-size:35px;line-height:1;display:grid;place-items:center;animation:next-button 1.3s ease-in-out infinite}
-.chapter-next span{display:block;animation:next-right 1.3s ease-in-out infinite}
-@keyframes next-right{0%,100%{transform:translateX(-3px)}50%{transform:translateX(4px)}}
+.chapter-next{position:absolute;z-index:35;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:52px;height:52px;border:2px solid #334f45;border-radius:50%;padding:0;background:#fffaf0;color:#173e32;box-shadow:0 2px 9px #172b3366;display:grid;place-items:center;animation:next-button 1.3s ease-in-out infinite}
+.chapter-next svg{display:block;pointer-events:none}
 @keyframes next-button{0%,100%{box-shadow:0 2px 9px #172b3366}50%{box-shadow:0 0 0 4px #fffaf0b3,0 2px 9px #172b3366}}
-@media(prefers-reduced-motion:reduce){.chapter-next,.chapter-next span{animation:none}}
+@media(prefers-reduced-motion:reduce){.chapter-next{animation:none}}
 
 /* A note explains itself before naming the result. Its caption is the live item
    label, not a second rhetorical title or a source attribution. */
-.result-caption{display:block;clear:both;font-family:Georgia,serif;font-size:16px;line-height:1.5;font-weight:400;font-style:italic;overflow-wrap:anywhere}
+.result-caption{display:block;clear:both;font-size:16px;line-height:1.5;font-weight:400;overflow-wrap:anywhere}
 #source-reader .result-caption{margin:18px 0 2px}
 #milestone.explanation-milestone .milestone-content{align-items:stretch;text-align:left;max-width:530px}
 #milestone.explanation-milestone #milestone-text{margin:0;font-size:clamp(18px,4vw,22px);line-height:1.6;max-width:none;white-space:pre-line}
@@ -214,64 +232,127 @@ dialog button,dialog select{min-height:44px}
   object-fit:cover;object-position:center top;z-index:-2;
   clip-path:inset(0 calc(-1 * var(--scene-left,0px)) max(0px,calc(var(--scene-height,844px) - var(--panel-height,844px))));
 }
-.chapter-panel .thing{transform:none;width:112px;padding:7px 6px;line-height:1.2;min-height:44px;font-size:12px;overflow-wrap:normal}.thing .slot{font-size:9px;line-height:17px;height:19px;text-overflow:ellipsis}.item-label{white-space:normal}.chapter-panel .hotspot{width:108px;min-height:76px;height:auto;background:#f3eddfd9}.chapter-panel .thing.born{animation:markdown-arrival .6s ease-out}.reading-text{font-family:Georgia,serif;font-size:20px;line-height:1.55}.reading-text p{font-size:inherit;line-height:inherit}.reading-text img{max-width:100%;max-height:45cqh;object-fit:contain;border-radius:6px}.intertitle{text-align:center}.wonder{--dialog-paper:#fff9e9}.wonder .result-caption{margin:22px 0}.dialog-actions{justify-content:center;margin-top:22px}dialog details{font-size:12px;margin-top:24px}dialog details ul{padding-left:16px;max-height:40vh;overflow:auto}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px!important;color:#716858}.chooser{max-width:560px;padding:42px 20px}.chooser h1{font:normal 38px/1.13 Georgia,serif;letter-spacing:-.03em;margin:20px 0}.chooser nav{margin-top:28px}.chooser a{padding:20px;border-radius:10px}.chooser a strong{font:normal 24px Georgia,serif}.chooser a p{font-size:13px;margin-bottom:0;color:#666656}.debug-button{right:max(8px,calc((100vw - 390px)/2 + 8px),env(safe-area-inset-right));background:transparent;border-radius:0;width:44px;height:44px;padding:10px;color:#605b50b3;display:grid;place-items:center;filter:drop-shadow(0 1px 1px #fffaf0b3)}.debug-button svg{width:22px;height:22px}.debug-button:hover{color:#35382f}.chapter-next{bottom:20px}.arrival-divider{z-index:0}.chapter-panel:has(.dragging){z-index:100}.is-dragging .hud-stack:not(.goals-leaving){opacity:1!important}.crowded::after{content:' ';display:block}@keyframes markdown-arrival{from{scale:.8;background:#ffe3a3;box-shadow:0 0 18px #d58b36}to{scale:1}}@media(prefers-reduced-motion:reduce){.thing.born{animation:none!important}}
+.chapter-panel .thing{transform:none;width:112px;padding:7px 6px;line-height:1.2;min-height:44px;font-size:12px;overflow-wrap:normal}.thing .slot{font-size:9px;line-height:17px;height:19px;text-overflow:ellipsis}.item-label{white-space:normal}.chapter-panel .hotspot{width:108px;min-height:76px;height:auto;background:#f3eddfd9}.chapter-panel .thing.born{animation:markdown-arrival .6s ease-out}.reading-text{font-size:20px;line-height:1.55}.reading-text p{font-size:inherit;line-height:inherit}.reading-text img{max-width:100%;max-height:45cqh;object-fit:contain;border-radius:6px}.dialog-actions{justify-content:center;margin-top:22px}dialog details{font-size:12px;margin-top:24px}dialog details ul{padding-left:16px;max-height:40vh;overflow:auto}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px!important;color:#716858}.chooser{max-width:560px;padding:42px 20px}.chooser h1{font:normal 38px/1.13 var(--player-font);letter-spacing:-.03em;margin:20px 0}.chooser nav{margin-top:28px}.chooser a{padding:20px;border-radius:10px}.chooser a strong{font:normal 24px var(--player-font)}.chooser a p{font-size:13px;margin-bottom:0;color:#666656}.debug-button{right:max(8px,calc((100vw - 390px)/2 + 8px),env(safe-area-inset-right));background:transparent;border-radius:0;width:44px;height:44px;padding:10px;color:#605b50b3;display:grid;place-items:center;filter:drop-shadow(0 1px 1px #fffaf0b3)}.debug-button svg{width:22px;height:22px}.debug-button:hover{color:#35382f}.chapter-next{bottom:20px}.arrival-divider{z-index:0}.chapter-panel:has(.dragging){z-index:100}.is-dragging .hud-stack:not(.goals-leaving){opacity:1!important}.crowded::after{content:' ';display:block}@keyframes markdown-arrival{from{scale:.8;background:#ffe3a3;box-shadow:0 0 18px #d58b36}to{scale:1}}@media(prefers-reduced-motion:reduce){.thing.born{animation:none!important}}
 .chapter-panel .thing{width:calc(112px * var(--card-scale,1));font-size:calc(12px * var(--label-scale,1));min-height:calc(44px * var(--label-scale,1))}.chapter-panel .slot{font-size:calc(9px * var(--label-scale,1));height:calc(19px * var(--label-scale,1));line-height:calc(17px * var(--label-scale,1))}.chapter-panel .hotspot{font-size:calc(11px * var(--label-scale,1))}.scene-art{-webkit-user-drag:none;pointer-events:none}
 
-.game-dialog-layer dialog:is(.intertitle,.wonder){transform:translateX(0);padding:33px 44px 12px;color:#271e15}
-:is(.intertitle,.wonder) .dialog-actions{margin-top:14px}
-:is(.intertitle,.wonder) .reading-text{overflow-wrap:anywhere}
+/* The scene remains visible behind readings. Leave empty space to backdrop swipes. */
+#app:has(dialog:is(.intertitle,.wonder)) .hud-stack{visibility:hidden}
+.game-dialog-layer:has(>dialog:is(.intertitle,.wonder)){
+  padding:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);
+  background:transparent;
+}
+.game-dialog-layer dialog:is(.intertitle,.wonder){
+  --side:max(min(6cqw,32px),env(safe-area-inset-left),env(safe-area-inset-right));
+  --bottom:max(min(3cqh,26px),env(safe-area-inset-bottom));
+  --top:max(min(2cqh,16px),env(safe-area-inset-top));
+  display:flex;flex-direction:column;justify-content:center;pointer-events:none;
+  width:min(100%,580px);height:100%;max-height:100%;transform:translateX(0);
+  padding:calc(var(--top) + 52px) calc(var(--side) + min(3cqw,16px)) calc(var(--bottom) + 52px);
+  overflow:hidden;border:0;border-radius:0;background:transparent;color:white;
+  font:400 clamp(19px,5.4cqw,23px)/1.45 var(--player-font);text-align:left;
+}
+/* Reveal the incoming chapter's pieces when the player leaves its introduction.
+   Keep their layout intact and the outgoing chapter visible during a slide. */
+#app:has(.opening-band) .chapter-panel:last-child :is(.thing,.arrival-divider),
+#app:has(.opening-band) .scene-page[data-active] .chapter-next{visibility:hidden;opacity:0}
+#app:has(>.intro-goals) .chapter-panel:last-child .thing{transition:opacity .2s ease-in}
+.game-dialog-layer dialog.intertitle:has(.opening-band){
+  /* Center the band while reserving room below for Begin even on short screens. */
+  --begin-gap:min(2cqh,14px);
+  width:100%;padding:max(var(--top),var(--bottom)) 0;
+  display:grid;grid-template-columns:100%;grid-template-rows:1fr minmax(0,auto) minmax(calc(44px + var(--begin-gap)),1fr);
+}
+.intertitle>.opening-band{
+  grid-row:2;display:flex;flex-direction:column;min-height:0;pointer-events:none;
+  padding:min(4cqh,34px) calc(max(0px,50% - 290px) + var(--side) + min(3cqw,16px)) min(3.1cqh,26px);
+  background:var(--reading-shade);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.opening-band>*{pointer-events:auto}
+.opening-band+.reading-action{grid-row:3;place-self:start center;margin-top:var(--begin-gap)}
+#app:has(>.intro-goals) :is(.opening-band,.reading-band){background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Keep a selection drag inside the reading as it crosses the prose edge. */
+.game-dialog-layer dialog:is(.intertitle,.wonder):has(.reading-text:active),
+:is(.intertitle,.wonder)>*{pointer-events:auto}
+:is(.intertitle,.wonder) .reading-text{
+  font:inherit;min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;text-wrap:pretty;
+}
+:is(.intertitle,.wonder) :is(a,h1){color:inherit;font-weight:400}
 :is(.intertitle,.wonder) .reading-text>:first-child{margin-top:0}
 :is(.intertitle,.wonder) .reading-text>:last-child{margin-bottom:0}
-@media(prefers-reduced-motion:no-preference){.game-dialog-layer dialog:is(.intertitle,.wonder){transition:transform .18s ease-out}}
-/* Keep Close and the footer available while the reading scrolls. */
-.game-dialog-layer dialog:is(.intertitle,.wonder){display:flex;flex-direction:column;overflow:hidden}
-.game-dialog-layer dialog.chapter-popup{--side-pad:16px;padding-inline:var(--side-pad);padding-bottom:0}
+.wonder .reading-text{text-align:center;text-wrap:balance}
+.reading-text img[src$=".circle.webp"]{clip-path:circle(47.5%)}
+.wonder .reading-text p+p{margin-top:.55em}
+.wonder .reading-text p{margin-bottom:0}
+.wonder .icon-stack{flex:none;width:min(33cqw,18cqh,150px);height:auto;aspect-ratio:1;margin:0 auto min(3cqh,26px);pointer-events:auto;touch-action:none;cursor:grab}
+.wonder .icon-stack img,.wonder-flight img{border-radius:0;object-fit:contain}
+#app>.wonder-flight{position:absolute;z-index:52;transform-origin:top left;pointer-events:none}
+#app:has(dialog.encyclopedia)>.wonder-flight{z-index:49}
 .reading-close{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:transparent}
-.reading-close svg,.chapter-actions svg{color:#76572c}
-.reading-close svg{width:16px;height:16px}
-.chapter-popup .reading-close{position:absolute;top:1px;right:0}
-:is(.intertitle,.wonder) .reading-text{min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.intertitle .dialog-actions{flex:none}
-.intro-task{flex:none;display:flex;justify-content:center;margin-top:18px;padding-top:10px}
-.intro-task,.chapter-actions::before{border-top:1px solid #76552b38}
-.intro-task+.dialog-actions{margin-top:7px}
+.reading-close svg{width:16px;height:16px;color:#76572c}
+/* Keep the board sharp and in place outside the reading and its controls. */
+.game-dialog-layer dialog:is(.chapter-popup,.wonder){
+  width:100%;padding:var(--top) 0 0;display:grid;grid-template-columns:100%;
+  grid-template-rows:minmax(0,1fr) auto;
+}
+.reading-band,.reading-footer{
+  position:relative;isolation:isolate;color:var(--goal-ink);
+  background:var(--reading-shade);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+}
+:is(.reading-band,.reading-footer)[data-over-text]{--band-tint:65%;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+:is(.reading-band,.reading-footer)[data-ink=light]{background:rgb(0 0 0 / var(--band-tint,40%));color:#fffdf8}
+:is(.reading-band,.reading-footer)[data-ink=dark]{background:rgb(255 246 229 / var(--band-tint,40%));color:#151817}
+.reading-backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.reading-band{
+  grid-row:1;align-self:center;max-height:100%;min-height:0;display:flex;flex-direction:column;
+  padding:min(5.5cqh,46px) calc(max(0px,50% - 290px) + var(--side) + min(3cqw,16px)) min(3.1cqh,26px);
+}
+.wonder .reading-band:has(.icon-stack){padding-block:min(4cqh,35px)}
+.reading-footer{grid-row:2;align-self:end;padding:0 var(--side) env(safe-area-inset-bottom)}
+.reading-band .reading-close{position:absolute;top:1px;right:max(8px,env(safe-area-inset-right))}
+.reading-band .reading-close svg{width:24px;height:24px;color:inherit}
+.game-dialog-layer dialog.intertitle:has(.intro-task){color:var(--goal-ink)}
+.intro-task{
+  flex:none;display:flex;margin-top:clamp(14px,3.3cqh,28px);padding-top:clamp(7px,2.4cqh,21px);
+  border-top:1px solid color-mix(in srgb,currentColor 55%,transparent);
+}
 .intro-goals{
-  flex:none;display:flex;flex-direction:column;justify-content:safe center;
-  color:#271e15;--goal-done-ink:#58534c;max-height:max(44px,35cqh);overflow-y:auto;overscroll-behavior:contain;
+  flex:none;display:flex;flex-direction:column;justify-content:safe center;max-width:100%;padding-inline:0;
+  color:var(--goal-ink);max-height:max(44px,35cqh);overflow-y:auto;overscroll-behavior:contain;
+  font:400 clamp(17px,4.65cqw,20px)/1.3 var(--player-font);
 }
 .intro-goals .objective-line{flex:none}
-#app:has(.intro-goals) .scene-page[data-active] .hud-stack{visibility:hidden}
-#app>.intro-goals{position:absolute;z-index:51;pointer-events:none;background:#fffaf0eb}
-.chapter-popup .reading-text,.chapter-actions::before{margin-inline:calc(44px - var(--side-pad))}
-.chapter-actions{position:relative;display:flex;align-items:center;justify-content:center;flex:none;gap:min(7cqw,33px);margin-top:33px}
-@container game (max-width:426px){.chapter-actions{gap:5cqw}}
-.chapter-actions::before{content:"";position:absolute;top:0;inset-inline:0;pointer-events:none}
-.chapter-actions button,.popup-home{border:0;background:transparent;box-shadow:none;color:inherit;font-size:12px;padding:4px 0}
-.chapter-encyclopedia,.recovery-action,.popup-home{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none}
+#app:has(>.intro-goals) .hud-stack{visibility:hidden}
+#app>.intro-goals{position:absolute;z-index:51;pointer-events:none;background:var(--reading-shade);max-width:none;overflow:hidden}
+/* Allow for fractional glyph widths while the type shrinks, or a word can wrap for a single frame. */
+#app>.intro-goals .objective-line{position:relative;margin-right:-1px}
+#app:has(>.intro-goals) .reading-backdrop{visibility:hidden}
+.chapter-actions,.wonder-actions{
+  margin:0 auto;min-height:44px;max-width:580px;
+  display:flex;align-items:center;justify-content:space-between;gap:min(4cqw,24px);flex-wrap:nowrap;
+  font:400 14px/1.3 var(--player-font);
+}
+.wonder-actions{justify-content:center}
+.chapter-actions button,.popup-home,.wonder-book-link{border:0;background:transparent;color:inherit;font:inherit;padding:4px 0}
+.chapter-encyclopedia,.recovery-action,.popup-home,.wonder-book-link{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none;
+}
 .chapter-actions :is(button,a){flex:none;text-align:left;white-space:nowrap}
-.chapter-actions svg{flex:none;width:19px;height:19px}
-.chapter-actions.icons-only{gap:clamp(8px,3cqw,14px)}
+.chapter-actions svg,.wonder-book-link svg{flex:none;width:19px;height:19px}
+.chapter-actions.icons-only{justify-content:space-around;gap:8px}
 .chapter-actions.icons-only :is(button,a){min-width:44px;justify-content:center}
 .chapter-actions.icons-only .popup-action-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .restart-control{position:relative}
+.restart-control:only-child{margin:auto}
 .restart-control:only-child .restart-options{left:50%;transform:translateX(-50%)}
-.restart-options{position:absolute;z-index:1;bottom:100%;left:0;display:grid;width:max-content;padding:4px;border:1px solid #c6b99e;border-radius:8px;background:var(--dialog-paper);box-shadow:0 3px 12px #352b2033}
+.restart-options{position:absolute;z-index:1;bottom:100%;left:0;display:grid;width:max-content;padding:4px;border:1px solid #fff6;border-radius:8px;background:#151515;color:white}
 .recovery-action[aria-expanded="false"]+.restart-options{display:none}
-.game-dialog-layer dialog.chapter-popup:has(.recovery-action[aria-expanded="true"]){overflow:visible}
-.chapter-actions .restart-options button{padding:8px 12px;color:#352e24;font-size:14px;text-align:start}
-.restart-options button:is(:hover,:focus-visible){background:#49392212}
+.chapter-actions .restart-options button{padding:8px 12px;text-align:start}
+.restart-options button:is(:hover,:focus-visible){background:#fff2}
 .popup-action-icon{display:grid;place-items:center;flex:none}
-.wonder-book-link .open-book{width:26px;height:23px;filter:saturate(.45)}
-:is(.chapter-encyclopedia,.recovery-action,.popup-home):hover{color:#35382f}
-.game-dialog-layer dialog.wonder:has(.wonder-book-link){overflow:visible;max-height:calc(100cqh - 44px)}
-.wonder-book-link{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center}
-.wonder-actions{flex:none}
-@container game (max-width:359px){.game-dialog-layer dialog.chapter-popup{--side-pad:12px}}
 /* The final goal stays anchored above the incoming arrow, fading without blocking it. */
 .goals-leaving{animation:goals-depart var(--goal-exit-duration) ease-out both;pointer-events:none}
 .goals-leaving *{pointer-events:none!important}
 .chapter-next.entering{z-index:1;animation:arrow-arrive .4s cubic-bezier(.2,.8,.2,1) both}
-.chapter-next.entering span{animation-delay:.4s}
 @keyframes goals-depart{0%,22%{opacity:1}100%{opacity:0}}
 @keyframes arrow-arrive{from{opacity:0;translate:0 16px;scale:.65}to{opacity:1;translate:0 0;scale:1}}
 @media(prefers-reduced-motion:reduce){.goals-leaving,.chapter-next.entering{animation:none}}
@@ -298,13 +379,13 @@ dialog button,dialog select{min-height:44px}
 }
 .encyclopedia-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:14px 16px 10px;min-height:68px}
 .encyclopedia-header .reading-close{margin-left:auto}
-.encyclopedia-header h1{font:normal 25px/1.2 Georgia,serif;margin:0}
+.encyclopedia-header h1{font:normal 25px/1.2 var(--player-font);margin:0}
 .encyclopedia-pages{flex:1;min-height:0;overflow:hidden;isolation:isolate}
 .encyclopedia-track{display:flex;width:calc(2 * var(--book-page-width) + 14px);height:100%;margin-left:calc((100% - var(--book-page-width))/2 - 1px);border:1px solid #c6b99e;border-radius:8px;overflow:hidden;background:#fff;transform:translateX(0);transition:transform .24s ease-in-out}
 .encyclopedia-index,.encyclopedia-detail{flex:1;min-width:0;min-height:0;height:100%;background:#fff;position:relative}
 .encyclopedia-index{display:flex;flex-direction:column}
 .encyclopedia .encyclopedia-list{flex:1;min-height:0;touch-action:pan-y;margin:0;overflow-anchor:none;overflow-y:auto;padding:4px 16px 16px;scrollbar-gutter:stable;overscroll-behavior:contain}
-.encyclopedia-chapter h2{font:normal 17px/1.3 Georgia,serif;margin:16px 0 5px;color:#65553e}
+.encyclopedia-chapter h2{font:normal 17px/1.3 var(--player-font);margin:16px 0 5px;color:#65553e}
 .encyclopedia-chapter:first-child h2{margin-top:0}
 .encyclopedia-chapter ul{padding:0 0 0 16px;margin:0;list-style:none}
 .encyclopedia-list a{display:block;color:inherit;text-decoration:none;overflow-wrap:anywhere;min-height:28px;padding:3px 4px;font-size:14px;line-height:22px;border-radius:2px}
@@ -321,9 +402,9 @@ dialog button,dialog select{min-height:44px}
 .encyclopedia-reading{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 18px}
 .encyclopedia-reading .reading-text{font-size:19px;line-height:1.5;overflow-wrap:anywhere}
 .encyclopedia-reading .reading-text>:first-child{margin-top:8px}
-.encyclopedia-placeholder{color:#857b69;font:italic 17px/1.5 Georgia,serif;margin-top:16px}
+.encyclopedia-placeholder{color:#857b69;font:normal 17px/1.5 var(--player-font);margin-top:16px}
 .game-dialog-layer dialog.story-dialog-texture:not(.intertitle,.wonder) { color: #000; }
-.story-dialog-texture:not(.encyclopedia), .story-dialog-texture :is(.encyclopedia-track, .restart-options) {
+.story-dialog-texture:not(.encyclopedia), .story-dialog-texture .encyclopedia-track {
   background-image: var(--story-dialog-image);
   background-repeat: repeat;
 }
@@ -360,9 +441,8 @@ body:has(> #catalogue-app){background:#000}
   transform:translateY(var(--entry-board-offset,100%));
   background:#000; pointer-events:auto; touch-action:none;
 }
-.catalogue-player #app > .story-entry-loading { transform:translateY(var(--entry-board-offset,100%)); }
+.catalogue-player .game-dialog-layer, .catalogue-player #app > .story-entry-loading { transform:translateY(var(--entry-board-offset,100%)); }
 .catalogue-player .game-dialog-layer, .catalogue-player .debug-toggle, .catalogue-player .story-editor { pointer-events:auto; }
-.catalogue-player.entry-settled .game-dialog-layer { transform:translateY(var(--entry-board-offset,0%)); }
 .story-entry-loading {
   position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; color:#f6efe2;
 }
@@ -387,12 +467,12 @@ body:has(> #catalogue-app){background:#000}
 .collection-opening:not(.ready) > :not(.collection-backdrop){visibility:hidden}
 .collection-opening + .carousel-frame{pointer-events:none}
 .collection-opening:not(.zooming) + .carousel-frame{opacity:0}
-.collection-opening > img{
+.collection-opening > img:not(.collection-title){
   flex:none;width:min(29cqw,14cqh);aspect-ratio:1;border-radius:20%;box-shadow:0 8px 36px #011a1e55;
 }
 .collection-title{
-  flex:none;margin:1.9cqh 0 3.6cqh;text-align:center;max-width:8em;letter-spacing:-.037em;
-  font:normal min(11.8cqw,5.75cqh)/1.02 Baskerville,Georgia,serif;
+  flex:none;margin:1.9cqh 0 3.6cqh;width:8em;height:2.04em;object-fit:contain;
+  font-size:min(11.8cqw,5.75cqh);
 }
 .collection-covers{
   width:100%;flex:1;min-height:0;display:flex;justify-content:center;gap:calc(var(--tile) * .1);
@@ -423,8 +503,8 @@ body:has(> #catalogue-app){background:#000}
 .carousel-slide:has(> .carousel-footer:not([hidden])) {
   --carousel-footer-space: calc(var(--carousel-footer-height) + var(--carousel-footer-bottom));
 }
-.carousel-slide{
-  position:absolute;inset:0;
+.carousel-slide{position:absolute;inset:0}
+.carousel-slide,.game-dialog-layer:not([data-goal-ink="dark"]) .opening-band+.reading-action{
   --carousel-ink:#fff9ee;
   --carousel-paper:#1a130e;
 }
@@ -436,7 +516,7 @@ body:has(> #catalogue-app){background:#000}
 .carousel-panel{
   position:absolute;top:var(--carousel-bar-top);inset-inline:0;z-index:0;
   max-height:calc(100% - var(--carousel-bar-top) - max(2cqh, var(--carousel-footer-space, 0px)));
-  display:flex;flex-direction:column;color:var(--carousel-ink);font-family:"Avenir Next",system-ui,sans-serif;
+  display:flex;flex-direction:column;color:var(--carousel-ink);
 }
 /* Feather the wash over the artwork and the per-line contrast correction. */
 .carousel-panel::before{
@@ -459,28 +539,15 @@ body:has(> #catalogue-app){background:#000}
 }
 .carousel-bar h2{
   margin:0;width:max-content;white-space:nowrap;letter-spacing:-.025em;
-  font:500 var(--carousel-title-size)/1.06 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font:400 var(--carousel-title-size)/1.06 var(--player-font);
 }
 /* Keep the full tap target around the compact face of each reading button. */
 .reading-action{
   display:grid;place-items:center;min-height:44px;min-width:44px;padding:0;border:0;background:none;
-  font-family:"Avenir Next",system-ui,sans-serif;
 }
-.dialog-actions .reading-action span{
-  --tracking:.1575em;
-  display:grid;place-items:center;min-width:69px;height:40px;padding:0 9.5px 0 calc(9.5px + var(--tracking));
-  font:500 14px/1.2 system-ui,sans-serif;letter-spacing:var(--tracking);text-transform:uppercase;
-  position:relative;isolation:isolate;color:rgb(0 0 0 / 63%);
-}
-/* Filter only the paper. WebKit can skip backdrop filters inside a button. */
-.dialog-actions .reading-action span::before{
-  content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;
-  background:var(--dialog-paper) var(--story-dialog-image,none);
-  filter:saturate(1.65) brightness(.9);
-}
-.carousel-action,.story-start span{
+.carousel-action,.story-start span,.opening-band+.reading-action span{
   display:flex;align-items:center;gap:.38em;padding:.58em 1.48em;border-radius:.3em;
-  font-size:var(--carousel-action-size);font-weight:600;line-height:1.2;letter-spacing:.11em;text-transform:uppercase;
+  font-size:var(--carousel-action-size);font-weight:400;line-height:1.2;letter-spacing:.11em;text-transform:uppercase;
   background:var(--carousel-ink,#271e15);color:var(--carousel-paper,#f8f6ef);
 }
 .carousel-action svg{width:1.23em;height:1.23em}

@@ -200,7 +200,7 @@ test('Settlement chapter one slips Air and Plant in either order after making Gr
   const air = item(page, 'Air'), plant = item(page, 'Plant');
   await air.dragTo(item(page, 'Water'));
   await item(page, 'Earth').dragTo(item(page, 'Rain'));
-  const next = page.getByRole('button', {name:'Continue', exact:true});
+  const next = page.getByRole('button', {name:'Close', exact:true});
   await next.click();
   await expect(plant).toBeVisible();
   await moveTo(page, plant, 170, 530);
@@ -217,7 +217,7 @@ test('Stars can move freely within Waters of the deep and across to Void', async
   await openChapterOne(page, 'creation');
   const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
   await item(page, 'Air').dragTo(waters);
-  await page.getByRole('button', {name:'Continue', exact:true}).click();
+  await page.getByRole('button', {name:'Close', exact:true}).click();
   await item(page, 'Fire').dragTo(waters, {targetPosition:{x:40, y:40}});
   const stars = item(page, 'Stars'), start = (await stars.boundingBox())!;
   const space = (await page.locator('[data-hotspot="name:Void"]').boundingBox())!;
@@ -237,7 +237,7 @@ test('a neutral drop keeps exposed Waters quiet until the mouse moves', async ({
   await openChapterOne(page, 'creation');
   const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
   await item(page, 'Air').dragTo(waters);
-  await page.getByRole('button', {name:'Continue', exact:true}).click();
+  await page.getByRole('button', {name:'Close', exact:true}).click();
   await item(page, 'Fire').dragTo(waters, {targetPosition:{x:40, y:40}});
   const stars = item(page, 'Stars'), label = waters.locator('.icon-name');
   await stars.hover();
@@ -259,7 +259,7 @@ test('the spent Void lets incoming and nearby pieces land or slide off other pie
   await openChapterOne(page, 'creation');
   const waters = page.locator('[data-hotspot="name:Waters of the deep"]'), space = page.locator('[data-hotspot="name:Void"]');
   const fire = item(page, 'Fire'), world = page.locator('[data-item="id:primordial-world"]');
-  const next = page.getByRole('button', {name:'Continue', exact:true});
+  const next = page.getByRole('button', {name:'Close', exact:true});
   await item(page, 'Air').dragTo(waters);
   await next.click();
   // Exhaust both of Fire's station recipes before testing an ordinary drop over the Void.

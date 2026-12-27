@@ -110,7 +110,7 @@ Both modes are built into `simulator.html`. Fast mode is the default (`?mode=fas
 
 ### GitHub Pages publication
 
-Keep the generated `index.html`, `simulator.html` and both icons in `assets/` in Git alongside the source and original stories. Configure GitHub **Settings → Pages → Build and deployment → Deploy from a branch**, selecting **main** and **/(root)**. The catalogue is served at `https://ljw1004.github.io/make-something/`; for example, Mars opens at `index.html?story=stories/mars/mars.md` beneath that address.
+Keep the generated `index.html` and `simulator.html`, both icons and the [Pagella files and licence notices](assets/pagella/NOTICE.txt) in Git alongside the source and original stories. Configure GitHub **Settings → Pages → Build and deployment → Deploy from a branch**, selecting **main** and **/(root)**. The catalogue is served at `https://ljw1004.github.io/make-something/`; for example, Mars opens at `index.html?story=stories/mars/mars.md` beneath that address.
 
 Browser progress, drafts and tutorial completion for the previous `/combination-challenge/` site remain under their original manuscript-URL keys; they are not automatically moved to `/make-something/`. The repository rename changes the hosted story paths, following the [story identity rule](docs/ux.md#catalogue-and-story-identity). Updating the local Git remote and package name does not change localhost story URLs. GitHub redirects the renamed repository's Git URLs, but [project-site URLs are excluded from that redirect](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository).
 

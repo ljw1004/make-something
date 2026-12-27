@@ -45,13 +45,17 @@ const view = (page: Page) => page.evaluate(() => ({
   popup: !document.querySelector<HTMLElement>('.game-dialog-layer')!.hidden,
 }));
 
-test('advance scrolls the real viewport behind an immediate stationary popup and ignores repeated activation', async ({page}) => {
+test('advance slides the popup with the destination scene and ignores repeated activation', async ({page}) => {
   await open(page); await advance(page);
   expect(await view(page)).toMatchObject({sliding:true,popup:true,panels:2});
-  const dialog=page.getByRole('dialog'), initial=await dialog.boundingBox();
+  const alignment = () => page.evaluate(() => {
+    const scene = document.querySelector('.scene-page[data-active]')!.getBoundingClientRect();
+    const popup = document.querySelector('dialog')!.getBoundingClientRect();
+    return popup.x + popup.width / 2 - scene.x - scene.width / 2;
+  });
   await expect.poll(async () => (await view(page)).left).toBeGreaterThan(0);
   const middle=await view(page); expect(middle.left).toBeGreaterThan(0); expect(middle.left).toBeLessThan(middle.width);
-  expect(await dialog.boundingBox()).toEqual(initial);
+  expect(await alignment()).toBeCloseTo(0, 1);
   await advance(page); // current chapter is already complete, but cannot advance again
   const repeat = await page.getByRole('button',{name:'Begin',exact:true}).evaluate(button => ({
     keyboard: button.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter',repeat:true,bubbles:true,cancelable:true})),
@@ -61,13 +65,43 @@ test('advance scrolls the real viewport behind an immediate stationary popup and
   await expect.poll(async () => (await view(page)).sliding).toBe(false);
   await expect(page.getByRole('button',{name:'Begin',exact:true})).toBeVisible();
   const end=await view(page); expect(end).toMatchObject({sliding:false,popup:true,panels:2}); expect(end.left).toBe(end.width);
+  expect(await alignment()).toBeCloseTo(0, 1);
   await page.getByRole('button',{name:'Begin',exact:true}).click();
   await expect(page.locator('[data-item="name:B"]')).toBeVisible();
-  await expect(page.locator('[data-command="advance"]')).toHaveText('→');
+  const arrow = page.locator('.chapter-next svg path');
+  await expect(arrow).toBeVisible();
+  const center = await arrow.evaluate(path => {
+    const icon = path.getBoundingClientRect(), button = path.closest('button')!.getBoundingClientRect();
+    return [icon.x + icon.width/2 - button.x - button.width/2, icon.y + icon.height/2 - button.y - button.height/2];
+  });
+  expect(center).toEqual([0,0]);
   await advance(page); expect(await view(page)).toMatchObject({sliding:true,popup:true,panels:3});
   await expect.poll(async () => (await view(page)).sliding).toBe(false);
   await expect(page.getByRole('button',{name:'Begin',exact:true})).toBeVisible();
   expect((await view(page)).left).toBe(2*(await view(page)).width);
+});
+
+test('a right drag on the introduction carries it back with its scene until both leave', async ({page}) => {
+  await open(page); await advance(page);
+  await expect.poll(async () => (await view(page)).sliding).toBe(false);
+  const band = page.locator('.opening-band');
+  const box = (await band.boundingBox())!;
+  const aligned = () => page.evaluate(() => {
+    const scene = document.querySelector('.scene-page[data-active]')!.getBoundingClientRect();
+    return document.querySelector('.opening-band')!.getBoundingClientRect().left - scene.left;
+  });
+  await page.mouse.move(80, box.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(200, box.y + 8, {steps:5});
+  expect((await view(page)).left).toBe(box.width - 120);
+  expect(await aligned()).toBeCloseTo(0, 1);
+  await page.mouse.up();
+  expect(await aligned()).toBeCloseTo(0, 1);
+  await expect.poll(async () => (await view(page)).sliding).toBe(false);
+  expect(await view(page)).toMatchObject({left:0, popup:false, locked:false});
+  await page.reload();
+  await expect(page.locator('[data-item="name:A"]')).toBeInViewport();
+  await expect(page.locator('dialog')).toHaveCount(0);
 });
 
 test('resize during arrival keeps its destination and reload does not replay the slide', async ({page}) => {
@@ -198,7 +232,7 @@ Build a kit in the next room.
   }
 });
 
-test('a left swipe advances a ready chapter and shows its pinned intro, while visiting history opens no popup', async ({browser}) => {
+test('a left swipe advances with the incoming intro, while visiting history opens no popup', async ({browser}) => {
   const context = await browser.newContext({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
   try {
     const page = await context.newPage();
@@ -209,16 +243,19 @@ test('a left swipe advances a ready chapter and shows its pinned intro, while vi
       await input.send('Input.dispatchTouchEvent', {type:'touchMove',touchPoints:[{x:to,y:70}]});
       await input.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
     }
-    await expect(page.getByRole('button',{name:'Continue story'})).toHaveText('→');
+    await expect(page.getByRole('button',{name:'Continue story'}).locator('svg')).toBeVisible();
     await swipe(280,120);
     const dialog = page.getByRole('dialog');
     await expect(dialog).toContainText('Second introduction.');
-    const pinned = await dialog.boundingBox();
-    const moving = await view(page);
-    expect(moving.left).toBeGreaterThan(0);
-    expect(moving.left).toBeLessThan(moving.width);
+    const moving = await dialog.evaluate(node => ({
+      x: node.getBoundingClientRect().x,
+      sceneX: document.querySelector('.scene-page[data-active]')!.getBoundingClientRect().x,
+    }));
+    expect(moving.x).toBeGreaterThan(0);
+    expect(moving.x).toBeLessThan(390);
+    expect(moving.x).toBeCloseTo(moving.sceneX, 0);
     await expect.poll(async () => (await view(page)).left).toBe(390);
-    expect(await dialog.boundingBox()).toEqual(pinned);
+    expect((await dialog.boundingBox())!.x).toBe(0);
     await page.getByRole('button',{name:'Begin',exact:true}).tap();
     await swipe(120,280);
     await expect.poll(async () => (await view(page)).left).toBe(0);
@@ -309,4 +346,14 @@ test('wide chapter swipes carry the goals away and back with their artwork', asy
   expect(await goals.boundingBox()).toEqual(goalPosition);
   await goals.getByRole('button').click();
   await expect(page.getByRole('dialog')).toContainText('Second introduction.');
+  const band = page.locator('.reading-band');
+  const reading = (await band.boundingBox())!;
+  await page.mouse.move(480, reading.y + 12);
+  await page.mouse.down();
+  await page.mouse.move(675, reading.y + 12, {steps:5});
+  expect((await band.boundingBox())!.x).toBeCloseTo(reading.x + 195, 1);
+  expect((await goals.boundingBox())!.x).toBeCloseTo(goalPosition.x + 195, 1);
+  await page.mouse.up();
+  await expect.poll(async () => (await view(page)).sliding).toBe(false);
+  expect(await view(page)).toMatchObject({left:0, popup:false, locked:false});
 });

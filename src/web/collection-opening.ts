@@ -1,3 +1,4 @@
+import titleImage from './collection-title.png?inline';
 import {layoutRect, previewScale} from './device-preview.ts';
 
 const controlsFade = 250;
@@ -20,9 +21,10 @@ export async function openCollection(frame: HTMLElement, slides: HTMLElement[], 
   backdrop.className = 'collection-backdrop';
   const icon = new Image();
   icon.src = heading.dataset.icon;
-  const title = document.createElement('div');
+  const title = new Image();
   title.className = 'collection-title';
-  title.textContent = heading.textContent;
+  title.alt = ''; // The catalogue h1 supplies the accessible name.
+  title.src = titleImage;
   const row = document.createElement('div');
   row.className = 'collection-covers';
   const tiles = slides.map(slide => {
@@ -64,7 +66,7 @@ export async function openCollection(frame: HTMLElement, slides: HTMLElement[], 
     row.style.flex = 'none';
     row.style.setProperty('--tile', tileWidth + 'px');
     row.style.setProperty('--ratio', String(ratio));
-    await Promise.all([icon, ...tiles].map(image => image.decode()));
+    await Promise.all([icon, title, ...tiles].map(image => image.decode()));
     if (!collection.isConnected) return;
     // Choose the panel colours at full size before the zoom freezes its geometry.
     refreshContrast(!decoded && art.dataset.thumbnail ? tiles[current] : undefined);

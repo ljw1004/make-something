@@ -1,7 +1,7 @@
 import {expect, test} from '@playwright/test';
 import {resolve} from 'node:path';
 
-test('production pages work beneath a prefix with only HTML, icons and story files', async ({page}) => {
+test('production pages work beneath a prefix with only HTML, icons, fonts and story files', async ({page}) => {
   const requests: string[] = [];
   const unexpected: string[] = [];
   const errors: string[] = [];
@@ -9,7 +9,7 @@ test('production pages work beneath a prefix with only HTML, icons and story fil
   await page.route('**/standalone/**', async route => {
     const file = new URL(route.request().url()).pathname.slice('/standalone/'.length);
     requests.push(file);
-    if (['index.html', 'simulator.html', 'assets/appicon.png', 'assets/homescreen.png'].includes(file) || file.startsWith('stories/') || file.startsWith('contrib/')) {
+    if (['index.html', 'simulator.html', 'assets/appicon.png', 'assets/homescreen.png'].includes(file) || file.startsWith('assets/pagella/') || file.startsWith('stories/') || file.startsWith('contrib/')) {
       await route.fulfill({path: resolve(file)});
     } else {
       unexpected.push(file);

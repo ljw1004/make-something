@@ -61,7 +61,7 @@ for (const variant of [
         await page.getByRole('button', {name:'Close', exact:true}).click();
       } else {
         await expect(more).toHaveCount(0);
-        await page.getByRole('button', {name: 'Continue', exact: true}).click();
+        await page.getByRole('button', {name: 'Close', exact: true}).click();
       }
     } else {
       await expect(page.locator('dialog')).toHaveCount(0);
@@ -121,40 +121,261 @@ test('an unfinished encyclopedia cue survives reload with reduced motion and a d
   await expect(label).toBeHidden();
 });
 
+async function makeIllustratedWonder(page: Page, transparent = false, popup = 'A flour explanation.') {
+  await page.route('**/library-fixture/flour.svg', route => route.fulfill({contentType:'image/svg+xml',
+    body:`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">${transparent ? '' : '<circle cx="100" cy="100" r="88" fill="gold"/>'}</svg>`}));
+  await openFixture(page, manuscript.replace('- Flour\n', '- Flour\n  - icon: ![Flour](flour.svg)\n')
+    .replace('A flour explanation.', popup + '\n  ---\n  More about flour.\n\n  ![Grain detail](flour.svg)'));
+  await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
+  await expect(page.locator('dialog.wonder')).toBeVisible();
+  return page.locator('[data-item="name:Flour"]');
+}
+
+test('a wonder borrows one movable icon and returns to its board position even on early dismissal', async ({page}) => {
+  await page.addInitScript(() => {
+    new MutationObserver(records => {
+      for (const record of records) for (const node of record.addedNodes) {
+        if (node instanceof Element && node.matches('.wonder-flight')) node.getAnimations()[0]?.pause();
+      }
+    }).observe(document, {subtree:true, childList:true});
+  });
+  const tile = await makeIllustratedWonder(page);
+  const flight = page.locator('.wonder-flight');
+  await expect(flight).toBeVisible();
+  await expect(tile).toBeHidden();
+  await expect(page.locator('[data-item="name:Tool"]')).toBeVisible();
+  const position = await tile.evaluate(el => [el.getBoundingClientRect().x, el.getBoundingClientRect().y]);
+  await flight.evaluate(el => { el.getAnimations()[0].currentTime = 85; });
+  const midway = (await flight.boundingBox())!;
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog')).toHaveCount(0);
+  const returning = (await flight.boundingBox())!;
+  expect(returning.x).toBeCloseTo(midway.x, 0);
+  expect(returning.y).toBeCloseTo(midway.y, 0);
+  await flight.evaluate(el => el.getAnimations()[0].finish());
+  await expect(flight).toHaveCount(0);
+  await expect(tile).toBeVisible();
+  const back = (await tile.boundingBox())!;
+  expect([back.x, back.y]).toEqual(position);
+});
+
+test('an illustration after the popup prose leaves the movable piece on the board', async ({page}) => {
+  const tile = await makeIllustratedWonder(page, false, 'A flour explanation.\n\n  ![Flour detail](flour.svg)');
+  await expect(page.locator('dialog.wonder img')).toHaveAttribute('alt', 'Flour detail');
+  await expect(page.locator('dialog.wonder .icon-stack,.wonder-flight')).toHaveCount(0);
+  await expect(tile).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.wonder-flight')).toHaveCount(0);
+  await expect(tile).toBeVisible();
+});
+
+test('a transparent result leaves no icon space in the reading', async ({page}) => {
+  const tile = await makeIllustratedWonder(page, true);
+  await expect(tile).toBeVisible();
+  await expect(page.locator('dialog.wonder .icon-stack,.wonder-flight')).toHaveCount(0);
+  await expect(page.locator('dialog.wonder .reading-text')).toHaveText('A flour explanation.');
+});
+
+test('reduced motion transfers the icon immediately and restores it on opening the book', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const tile = await makeIllustratedWonder(page);
+  await expect(page.locator('.wonder .item-icon')).toBeVisible();
+  await expect(page.locator('.wonder-flight')).toHaveCount(0);
+  await expect(tile).toBeHidden();
+  await page.locator('.wonder-book-link').click();
+  await expect(page.locator('.encyclopedia-reading')).toContainText('More about flour.');
+  await expect(tile).toBeVisible();
+});
+
+test('pulling a wonder moves its icon, footer and other pieces together', async ({page}) => {
+  const tile = await makeIllustratedWonder(page);
+  const other = page.locator('[data-item="name:Tool"]');
+  const original = await other.boundingBox();
+  const icon = page.locator('.wonder .icon-stack');
+  await expect(icon).toBeVisible();
+  await expect(tile).toBeHidden();
+  const box = (await icon.boundingBox())!;
+  await page.mouse.move(box.x - 25, box.y + box.height/2);
+  await page.mouse.down();
+  const footer = page.locator('.wonder .reading-footer');
+  const footerTop = (await footer.boundingBox())!.y;
+  await page.mouse.move(box.x - 25, box.y + box.height/2 + 110, {steps:4});
+  expect((await footer.boundingBox())!.y).toBeCloseTo(footerTop + 110, 0);
+  expect((await icon.boundingBox())!.y).toBeCloseTo(box.y + 110, 0);
+  expect((await other.boundingBox())!.y).toBeCloseTo(original!.y + 110, 0);
+  await page.mouse.move(box.x - 25, box.y + box.height/2, {steps:4});
+  await page.mouse.up();
+  await expect(icon).toBeVisible();
+  await page.mouse.click(box.x + box.width/2, box.y + box.height/2);
+  await expect(page.locator('dialog.wonder,.wonder-flight')).toHaveCount(0);
+  await expect(tile).toBeVisible();
+  expect(await other.boundingBox()).toEqual(original);
+});
+
+test('dragging the enlarged wonder icon picks up the board piece at the same point and combines it', async ({page}) => {
+  const flour = await makeIllustratedWonder(page);
+  const icon = page.locator('.wonder .icon-stack');
+  await expect(icon).toBeVisible();
+  const box = (await icon.boundingBox())!;
+  const size = (await flour.boundingBox())!;
+  const x = Math.round(box.x + box.width * .3), y = Math.round(box.y + box.height * .65);
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x+2,y);
+  await expect(icon).toBeVisible();
+  await page.mouse.move(x+30,y+60);
+  await expect(page.locator('dialog,.wonder-flight')).toHaveCount(0);
+  await expect(flour).toHaveClass(/dragging/);
+  const held = (await flour.boundingBox())!;
+  expect(held.width).toBe(size.width);
+  expect(held.height).toBe(size.height);
+  expect(held.x + held.width * .3).toBeCloseTo(x + 30, 0);
+  expect(held.y + held.height * .65).toBeCloseTo(y + 60, 0);
+  const tool = page.locator('[data-item="name:Tool"]');
+  const target = (await tool.boundingBox())!;
+  await page.mouse.move(target.x + target.width/2, target.y + target.height/2);
+  await expect(tool).toHaveClass(/will-create/);
+  await page.mouse.up();
+  await expect(page.locator('[data-item="name:Final"]')).toBeVisible();
+});
+
+test('a downward touch drag on a wonder icon moves the piece and stays in the story', async ({browser}) => {
+  const page = await browser.newPage({viewport:{width:390,height:844}, isMobile:true, hasTouch:true, reducedMotion:'reduce'});
+  try {
+    const flour = await makeIllustratedWonder(page);
+    const box = (await page.locator('.wonder .icon-stack').boundingBox())!;
+    const x = box.x + box.width/2, y = box.y + box.height/2;
+    const client = await page.context().newCDPSession(page);
+    await client.send('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:[{x,y}]});
+    await client.send('Input.dispatchTouchEvent', {type:'touchMove',touchPoints:[{x,y:y+100}]});
+    await expect(page.locator('dialog,.wonder-flight')).toHaveCount(0);
+    await expect(flour).toHaveClass(/dragging/);
+    await client.send('Input.dispatchTouchEvent', {type:'touchMove',touchPoints:[{x:200,y:610}]});
+    await client.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
+    const placed = (await flour.boundingBox())!;
+    expect(placed.x + placed.width/2).toBeCloseTo(200,0);
+    expect(placed.y + placed.height/2).toBeCloseTo(610,0);
+    await page.reload();
+    await expect(page.locator('dialog')).toHaveCount(0);
+    expect(await flour.boundingBox()).toEqual(placed);
+  } finally { await page.close(); }
+});
+
+test('dragging another piece combines with a returning wonder in one mouse gesture', async ({page}) => {
+  const flour = await makeIllustratedWonder(page);
+  const tool = page.locator('[data-item="name:Tool"]');
+  await expect(page.locator('.wonder .icon-stack')).toBeVisible();
+  const start = (await tool.boundingBox())!, target = (await flour.boundingBox())!;
+  await page.mouse.move(start.x + 14, start.y + 12);
+  await page.mouse.down();
+  await page.mouse.move(start.x + 12, start.y + 12);
+  await expect(page.locator('dialog.wonder')).toBeVisible();
+  await page.mouse.move(start.x - 26, start.y - 12);
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await expect(tool).toHaveClass(/dragging/);
+  await expect(page.locator('.wonder-flight')).toBeVisible();
+  const held = (await tool.boundingBox())!;
+  expect(held.x).toBeCloseTo(start.x - 40, 0);
+  expect(held.y).toBeCloseTo(start.y - 24, 0);
+  await page.mouse.move(target.x + target.width/2, target.y + target.height/2);
+  await expect(flour).toHaveClass(/will-create/);
+  await page.mouse.up();
+  await expect(page.locator('[data-item="name:Final"]')).toBeVisible();
+  await expect(flour).toBeVisible();
+  await page.reload();
+  await expect(page.locator('[data-item="name:Final"]')).toBeVisible();
+  await expect(page.locator('dialog')).toHaveCount(0);
+});
+
+test('touch drags from reopened Goals and a wonder can each make the next combination', async ({browser}) => {
+  const page = await browser.newPage({viewport:{width:390,height:844}, isMobile:true, hasTouch:true, reducedMotion:'reduce'});
+  try {
+    await openFixture(page, manuscript);
+    const client = await page.context().newCDPSession(page);
+    const piece = (name:string) => page.locator(`[data-item="name:${name}"]`);
+    async function combine(from:string, to:string) {
+      const start = (await piece(from).boundingBox())!, end = (await piece(to).boundingBox())!;
+      await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:start.x+24,y:start.y+20}]});
+      await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:start.x+24,y:start.y-30}]});
+      await expect(page.locator('dialog')).toHaveCount(0);
+      await expect(piece(from)).toHaveClass(/dragging/);
+      await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:end.x+end.width/2,y:end.y+end.height/2}]});
+      await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    }
+    await page.getByRole('button',{name:'Read this chapter'}).tap();
+    await expect(page.locator('.chapter-popup')).toBeVisible();
+    await combine('Grain','Stone');
+    await expect(page.locator('dialog.wonder')).toBeVisible();
+    await combine('Tool','Flour');
+    await expect(piece('Final')).toBeVisible();
+  } finally { await page.close(); }
+});
+
+test('cancelling a pickup after a wonder reveals the next reading and restores the piece', async ({page}) => {
+  await openFixture(page, manuscript.replace('A flour explanation.', 'First discovery.\n\n- Flour\n  Second discovery.'));
+  await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
+  const tool = page.locator('[data-item="name:Tool"]'), reading = page.locator('dialog.wonder');
+  await expect(reading).toContainText('First discovery.');
+  const start = (await tool.boundingBox())!;
+  await page.mouse.move(start.x + 20, start.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(start.x + 20, start.y - 100);
+  await expect(reading).toHaveCount(0);
+  await expect(tool).toHaveClass(/dragging/);
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await page.mouse.up();
+  await expect(reading).toContainText('Second discovery.');
+  expect(await tool.boundingBox()).toEqual(start);
+  await page.reload();
+  await expect(reading).toContainText('Second discovery.');
+});
+
+test('only the band over a text card gets stronger blur and tint', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await makeIllustratedWonder(page);
+  const band = page.locator('.wonder .reading-band');
+  const footer = page.locator('.wonder .reading-footer');
+  await expect(band).toHaveAttribute('data-ink', /dark|light/);
+  await page.locator('[data-item="name:Tool"]').evaluate(card => {
+    card.style.top = '50%';
+    card.dispatchEvent(new Event('load'));
+  });
+  await expect(band).toHaveCSS('backdrop-filter', 'blur(8px)');
+  await expect(band).toHaveCSS('background-color', /0\.65\)/);
+  await expect(footer).toHaveCSS('backdrop-filter', 'blur(5px)');
+  await expect(footer).toHaveCSS('background-color', /0\.4\)/);
+});
+
 test('the divider controls the link for each queued wonder, even with identical halves', async ({page}) => {
   const wonders = 'A shared reading.\n  ---\n  A shared reading.\n\n- Flour\n  A second unsplit reading.';
   await openFixture(page, manuscript.replace('A flour explanation.', wonders));
   await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
   const more = page.getByRole('link', {name:'Encyclopedia',exact:true});
   const footer = page.locator('.wonder-actions');
-  const dismiss = footer.getByRole('button', {name:'Continue', exact:true});
+  const band = page.locator('.wonder .reading-band');
+  const dismiss = band.getByRole('button', {name:'Close', exact:true});
   await expect(dismiss).toBeFocused();
-  await expect(page.locator('dialog.wonder')).toHaveCSS('padding', '33px 44px 12px');
-  await expect(footer).toHaveCSS('margin-top', '14px');
-  const paperFilter = await dismiss.locator('span').evaluate(el => getComputedStyle(el, '::before').filter);
-  expect(paperFilter).toBe('saturate(1.65) brightness(0.9)');
-  await expect(dismiss.locator('span')).toHaveCSS('height', '40px');
-  await expect(dismiss.locator('span')).toHaveCSS('text-transform', 'uppercase');
+  await expect(band).toHaveAttribute('data-ink', /light|dark/);
+  await expect(dismiss).toHaveCSS('font-weight', '400');
+  await expect(dismiss).toHaveCSS('text-transform', 'none');
   await expect(page.locator('dialog.wonder button')).toHaveCount(1);
   const row = (await footer.boundingBox())!, button = (await dismiss.boundingBox())!, target = (await more.boundingBox())!;
   expect(button.height).toBeGreaterThanOrEqual(44);
-  expect(button.x + button.width / 2).toBeCloseTo(row.x + row.width / 2, 0);
-  const paper = (await page.locator('dialog.wonder').boundingBox())!;
-  expect(target.width).toBe(44);
-  expect(target.height).toBe(44);
-  expect(target.x + target.width / 2).toBeCloseTo(paper.x + paper.width / 2, 0);
-  expect(Math.abs(target.y + target.height / 2 - paper.y)).toBeLessThanOrEqual(1);
-  const icon = more.locator('.open-book');
-  await expect(icon).toBeVisible();
-  await expect(icon).toHaveCSS('width', '26px');
-  await expect(icon).toHaveCSS('height', '23px');
-  // The outer corner sits on the backdrop, beyond the visible book glyph.
+  expect(button.x + button.width).toBeGreaterThan(row.x + row.width - 8);
+  expect(target.height).toBeGreaterThanOrEqual(44);
+  expect(target.x + target.width/2).toBeCloseTo(row.x + row.width/2, 0);
+  expect(target.y).toBeGreaterThan(button.y + button.height);
+  expect(row.height).toBe(44);
+  await expect(more.locator('svg')).toBeVisible();
+  await expect(more).toHaveText('Encyclopedia');
   await more.click({position:{x:2,y:2}});
   await expect(page.locator('.encyclopedia-reading')).toContainText('A shared reading.');
   await page.getByRole('button', {name:'Close',exact:true}).click();
   await expect(page.locator('dialog.wonder .reading-text')).toHaveText('A second unsplit reading.');
   await expect(more).toHaveCount(0);
-  await page.getByRole('button', {name:'Continue',exact:true}).click();
+  await expect(page.locator('.reading-footer')).toHaveCount(0);
+  await page.getByRole('button', {name:'Close',exact:true}).click();
   await page.reload();
   await expect(page.locator('dialog')).toHaveCount(0);
 });
@@ -168,42 +389,44 @@ test('goals offer the encyclopedia once an item with a reading is encountered', 
   await page.getByRole('button', {name:'Close', exact:true}).click();
   await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
   await expect(page.locator('dialog.wonder').getByRole('link', {name:'Encyclopedia'})).toHaveCount(0);
-  await page.getByRole('button', {name:'Continue', exact:true}).click();
+  await page.getByRole('button', {name:'Close', exact:true}).click();
   await goals.click();
   await book.click();
   await expect(page.locator('.encyclopedia-list a')).toHaveText(['Flour']);
 });
 
-test('Goals and wonders dismiss on backdrop taps and the chapter introduction stays open', async ({ page }) => {
+test('Introductions, Goals and wonders dismiss on taps without mistaking selection for a tap', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 600 });
   await page.route('**/library-fixture/story.md', route => route.fulfill({ contentType: 'text/markdown', body: manuscript }));
   await page.goto('/index.html?story=library-fixture/story.md');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   const backdrop = page.locator('.game-dialog-layer');
   const outside = () => backdrop.click({ position: { x: 4, y: 4 } });
-  await outside();
   await expect(page.getByRole('button', { name: 'Begin', exact: true })).toBeVisible();
-  await expect(page.locator('dialog button')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Begin', exact: true }).click();
+  await outside();
+  await expect(page.locator('dialog')).toHaveCount(0);
   const goals = page.getByRole('button', { name: 'Read this chapter' });
   await goals.click();
   const dialog = page.locator('dialog'), close = page.getByRole('button', { name: 'Close', exact: true });
   await expect(close.locator('svg')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Encyclopedia', exact: true })).toBeVisible();
-  const popup = (await dialog.boundingBox())!, x = (await close.boundingBox())!;
+  const popup = (await dialog.locator('.reading-band').boundingBox())!, x = (await close.boundingBox())!;
   expect([x.width, x.height]).toEqual([44, 44]);
-  expect(x.x + x.width).toBeCloseTo(popup.x + popup.width - 1, 0);
-  expect(x.y - popup.y).toBeLessThan(12);
+  expect(x.x + x.width).toBeLessThanOrEqual(popup.x + popup.width);
+  expect(x.y - popup.y).toBeLessThan(30);
   const footer = (await page.locator('.chapter-actions').boundingBox())!;
   expect(footer.height).toBe(44);
-  expect(footer.y + footer.height).toBeCloseTo(popup.y + popup.height - 1, 0);
+  expect(footer.y).toBeGreaterThanOrEqual(popup.y + popup.height);
+  expect(footer.y + footer.height).toBe(600);
   await page.locator('.chapter-popup .reading-text').click();
-  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveCount(0);
+  await goals.click();
   // A text-selection gesture ending outside must not become a backdrop dismissal.
   const prose = (await page.locator('.chapter-popup .reading-text').boundingBox())!;
-  expect(prose.x + prose.width).toBeLessThanOrEqual(x.x);
   expect(prose.x + prose.width / 2).toBeCloseTo(popup.x + popup.width / 2, 0);
-  expect(prose.y - popup.y - 1).toBeCloseTo(footer.y - prose.y - prose.height, 0);
+  const task = (await page.locator('.chapter-popup .intro-task').boundingBox())!;
+  expect(task.y).toBeGreaterThan(prose.y + prose.height);
+  expect(task.y + task.height).toBeLessThan(popup.y + popup.height);
   await page.mouse.move(prose.x + 10, prose.y + 10); await page.mouse.down();
   await page.mouse.move(4, 4); await page.mouse.up();
   await expect(dialog).toBeVisible();
@@ -215,10 +438,8 @@ test('Goals and wonders dismiss on backdrop taps and the chapter introduction st
   await goals.click(); await close.click();
   await expect(dialog).toHaveCount(0);
   await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
-  await expect(dialog.getByRole('button', {name:'Continue', exact:true})).toBeFocused();
+  await expect(dialog.getByRole('button', {name:'Close', exact:true})).toBeFocused();
   await dialog.locator('.reading-text').click();
-  await expect(dialog).toBeVisible();
-  await outside();
   await expect(dialog).toHaveCount(0);
   await goals.click();
   await expect(page.getByRole('button', { name: 'Restart' })).toBeVisible();
@@ -241,7 +462,7 @@ test('the compact chapter row opens the book through either its icon or label an
   await expect(book).toBeInViewport();
   const bookBox = (await book.boundingBox())!, row = (await page.locator('.chapter-actions').boundingBox())!;
   const restart = (await page.getByRole('button', { name: 'Restart', exact: true }).boundingBox())!;
-  expect(restart.x).toBeGreaterThan(row.x);
+  expect(restart.x).toBeCloseTo(row.x, 0);
   expect((restart.x + bookBox.x + bookBox.width) / 2).toBeCloseTo(row.x + row.width / 2, 0);
   expect(bookBox.y + bookBox.height / 2).toBeCloseTo(restart.y + restart.height / 2, 0);
   const prose = (await body.boundingBox())!;
@@ -295,7 +516,7 @@ test('The encyclopedia includes retired discoveries in the index; reading, Index
   await expect(page.locator('dialog.wonder')).toBeVisible();
   await expect(page.locator('dialog button')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Index', exact: true })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.reload();
   await page.getByRole('button', { name: 'Read this chapter' }).click();
   await page.getByRole('button', { name: 'Encyclopedia', exact: true }).click();
@@ -613,7 +834,7 @@ test('chapter opening chooses first, previous selection, then latest shown wonde
   await expect(selected).toHaveText('Stone');
   await close();
   await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.locator('[data-item="name:Extra"]').dblclick();
   await expect(selected).toHaveText('Extra');
   await expect(page.locator('.encyclopedia-reading')).toHaveText('Extra description.');
@@ -627,7 +848,7 @@ test('chapter opening chooses first, previous selection, then latest shown wonde
   await expect(page.locator('.encyclopedia-detail')).toHaveAttribute('inert', '');
   await close();
   await page.locator('[data-item="name:Flour"]').dragTo(page.locator('[data-item="name:Tool"]'));
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.setViewportSize({ width: 1000, height: 800 });
   await page.locator('[data-item="name:Extra"]').dblclick();
   await expect(selected).toHaveText('Extra');
@@ -642,7 +863,7 @@ test('story restart clears wonder history and the previous selection', async ({ 
     .replace('- Tool\n', '- Extra\n\n  Extra description.\n\n- Tool\n');
   await openFixture(page, text);
   await page.locator('[data-item="name:Grain"]').dragTo(page.locator('[data-item="name:Stone"]'));
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.locator('[data-item="name:Stone"]').dblclick();
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.getByRole('button', { name: 'Read this chapter' }).click();

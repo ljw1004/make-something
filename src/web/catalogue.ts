@@ -1,3 +1,4 @@
+import {playerFontsReady, prepareEmphasis} from './player-fonts.ts';
 import {openCollection} from './collection-opening.ts';
 import {layoutRect, previewScale, selectedDevice} from './device-preview.ts';
 import { escape } from './markdown.ts';
@@ -71,17 +72,24 @@ export function mountCatalogue(app: HTMLDivElement) {
       if (standalone && !native) frame.querySelectorAll('.carousel-footer a').forEach(link => link.removeAttribute('target'));
     }
     const contrast = watchCarouselContrast(frame);
+    void playerFontsReady.then(contrast.schedule);
 
     // The link's content box excludes the arrow gutters. Scaling the heading
     // leaves its natural width measurable and keeps the launch button still.
     const fitTitles = new ResizeObserver(entries => {
-      for (const {target, contentRect} of entries) {
-        const title = target.querySelector('h2')!;
-        if (!contentRect.width || !title.offsetWidth) continue;
-        title.style.scale = String(Math.min(1, contentRect.width / title.offsetWidth));
+      for (const {target} of entries) {
+        const link = target.closest('a')!;
+        const title = link.querySelector('h2')!;
+        const style = getComputedStyle(link);
+        const room = link.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        if (room > 0 && title.offsetWidth) title.style.scale = String(Math.min(1, room / title.offsetWidth));
       }
     });
-    storyLinks.forEach(link => fitTitles.observe(link));
+    // The title width can change independently when the bundled font arrives.
+    storyLinks.forEach(link => {
+      fitTitles.observe(link);
+      fitTitles.observe(link.querySelector('h2')!);
+    });
 
     let current = 0;
     function measure() {
@@ -117,6 +125,7 @@ export function mountCatalogue(app: HTMLDivElement) {
     function show(index: number, remember = true) {
       clearTimeout(settling); settling = 0; incoming = undefined; repeatArrows.hidden = true;
       current = wrap(index);
+      prepareEmphasis(slides[current]);
       slides.forEach((slide, position) => {
         slide.hidden = slide.inert = position !== current;
         slide.classList.toggle('is-settled', position === current);
@@ -144,6 +153,7 @@ export function mountCatalogue(app: HTMLDivElement) {
       if (incoming !== next) {
         if (incoming !== undefined) slides[incoming].hidden = true;
         incoming = next;
+        prepareEmphasis(slides[next]);
         slides[next].hidden = false;
         contrast.schedule();
       }
@@ -170,6 +180,7 @@ export function mountCatalogue(app: HTMLDivElement) {
       const reversing = releaseOffset !== undefined && releaseOffset * delta < 0 && other !== next && other !== current;
       if (reversing) {
         // Keep the previously exposed card alongside the cover until it crosses center.
+        prepareEmphasis(slides[other]);
         slides[other].hidden = false;
         translate(other, Math.max(-Math.abs(travel), Math.min(Math.abs(travel), releaseOffset)) - travel);
         slides[other].classList.add('is-settling');

@@ -80,6 +80,42 @@ for (const mode of ['tab', 'standalone', 'iphone', 'ipad-a16-portrait']) {
   });
 }
 
+test('the opening image zooms while Pagella is pending and live text waits', async ({page}) => {
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', {value:true}));
+  await page.route('**/pagella/regular.woff2', async route => { await pending; await route.continue(); });
+  const card = page.locator('.carousel-slide.is-settled .carousel-panel');
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    const title = page.locator('.collection-opening.zooming img.collection-title');
+    await expect(title).toBeVisible();
+    expect(await title.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(card).toHaveCSS('visibility', 'hidden');
+    await expect(page.locator('.collection-opening')).toHaveCount(0);
+    await expect(card).toHaveCSS('visibility', 'hidden');
+  } finally { release(); }
+  await expect(card).toBeVisible();
+  expect(await page.evaluate(() => document.fonts.check('16px "MSW Pagella"'))).toBe(true);
+});
+
+test('a font arriving after the deadline cannot replace visible text', async ({page}) => {
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/pagella/regular.woff2', async route => { await pending; await route.continue(); });
+  try {
+    await page.goto('/index.html?story=stories/cookbook/cookbook.md', {waitUntil:'domcontentloaded'});
+    const start = page.getByRole('button', {name:'Start', exact:true});
+    await expect(start).toBeVisible();
+    await expect(page.locator('style#pagella-regular')).toHaveCount(0);
+    const before = await start.boundingBox();
+    release();
+    await page.waitForLoadState('load');
+    expect(await start.boundingBox()).toEqual(before);
+    expect(await page.evaluate(() => [...document.fonts].some(f => f.family.includes('MSW Pagella')))).toBe(false);
+  } finally { release(); }
+});
+
 test('the opening panel has its final contrast even when the cover loads after the zoom', async ({page}) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', {value:true}));
   let release!: () => void;
@@ -302,6 +338,30 @@ test('all carousel covers are 780 × 1688 pixels and keep the same frame in a wi
   await page.setViewportSize({width:1032, height:1376});
   await expect(art).toHaveCSS('object-position', '50% 0%');
   await expect.poll(async () => (await art.boundingBox())?.y).toBe(0);
+});
+
+test('the cover, story, controls and board share the bundled Pagella family', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  const cover = page.locator('.carousel-slide:not([inert]) a[data-story]');
+  await expect(cover.locator('h2')).toHaveCSS('font-family', /MSW Pagella/);
+  await cover.click();
+  const begin = page.getByRole('button', {name:'Begin', exact:true});
+  await expect(begin).toHaveCSS('font-family', /MSW Pagella/);
+  const italic = page.locator('dialog .reading-text em').first();
+  await expect(italic).toHaveCSS('font-family', /MSW Pagella/);
+  expect(await italic.evaluate(el => {
+    const css = getComputedStyle(el);
+    return parseFloat(css.letterSpacing) / parseFloat(css.fontSize);
+  })).toBeCloseTo(.02, 3);
+  const loaded = await page.evaluate(async () => {
+    const faces = [...document.fonts].filter(face => face.family.includes('MSW Pagella'));
+    await Promise.all(faces.map(face => face.load()));
+    return faces.map(face => face.weight + ' ' + face.style).sort();
+  });
+  expect(loaded).toEqual(['400 italic','400 normal','700 italic','700 normal']);
+  await begin.click();
+  await expect(page.locator('.objective-overlay')).toHaveCSS('font-family', /MSW Pagella/);
 });
 
 test('long carousel titles fit on one line between the arrows and regain their size on wider covers', async ({page}) => {

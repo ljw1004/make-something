@@ -36,7 +36,7 @@ test('text-only item passages never show blank popups or empty reading controls,
  await expect(page.getByRole('dialog')).toHaveCount(0);
  await page.locator('[data-item="name:C"]').dragTo(page.locator('[data-item="name:Part"]'));
  await expect(page.locator('dialog.wonder .reading-text')).toHaveText('Finished.');
- await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await page.getByRole('button',{name:'Close',exact:true}).click();
  await page.locator('[data-item="name:D"]').dblclick();
  await expect(page.locator('.encyclopedia-reading')).toHaveText('Read the source.');
  await expect(page.locator('.encyclopedia-reading a')).toHaveAttribute('href','https://example.com');
@@ -72,7 +72,7 @@ test('live edits can hide and restore a pending reading without losing the const
  await replace(source);
  await expect(page.locator('dialog.wonder .reading-text')).toHaveText('Visible result.');
  await expect(editor).toBeFocused();
- await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await page.getByRole('button',{name:'Close',exact:true}).click();
  await page.reload();
  await expect(page.locator('[data-item="name:C"]')).toBeVisible();
  // Dismissing a disposable preview does not acknowledge the published wonder.

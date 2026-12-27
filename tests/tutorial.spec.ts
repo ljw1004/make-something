@@ -213,7 +213,7 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   expect(opening.width).toBeCloseTo(91.5, 1);
 
   await tile(page, 'Air').dragTo(waters);
-  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await page.getByRole('button', {name: 'Close', exact: true}).click();
   const expanded = (await waters.boundingBox())!;
   const board = (await page.locator('.chapter-panel').boundingBox())!;
   expect(expanded.x - board.x).toBeCloseTo(board.x + board.width - expanded.x - expanded.width, 1);
@@ -261,19 +261,22 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
 
   await drag(page, tile(page, 'Fire'), voidReceiver);
   const sun = tile(page, 'Sun');
+  await expect(sun).toBeHidden();
+  await page.getByRole('button', {name: 'Close', exact: true}).click();
   await expect(sun).toBeVisible();
   const sunBounds = (await sun.boundingBox())!;
   expect(sunBounds.width).toBeCloseTo(96, 1);
   expect(sunBounds.height).toBeCloseTo(96, 1);
   expect(sunBounds.x + sunBounds.width / 2 - board.x).toBeCloseTo(creationSunPoint.x, 1);
   expect(sunBounds.y + sunBounds.height / 2 - board.y).toBeCloseTo(creationSunPoint.y, 1);
-  await page.getByRole('button', {name: 'Continue', exact: true}).click();
   await expect(page.locator('.objective-line').first()).toContainText('Let the dry ground appear');
 
   await tile(page, 'Earth').dragTo(voidReceiver, {
     targetPosition: {x: voidBounds.width - 10, y: voidBounds.height / 2},
   });
   const world = page.locator('[data-item="id:primordial-world"]');
+  await expect(world).toBeHidden();
+  await page.getByRole('button', {name: 'Close', exact: true}).click();
   await expect(world).toBeVisible();
   await expect(world).toHaveAccessibleName('Proto-Earth');
   const worldBounds = (await world.boundingBox())!;
@@ -281,13 +284,12 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   expect(worldBounds.y + worldBounds.height / 2).toBeCloseTo(339.5, 1);
   expect(worldBounds.width).toBeCloseTo(64, 1);
   expect(worldBounds.height).toBeCloseTo(64, 1);
-  await page.getByRole('button', {name: 'Continue', exact: true}).click();
 
   await drag(page, tile(page, 'Asteroids'), world);
   await expect(world).toHaveAccessibleName('Shattered Earth');
   await expect(world.locator('img')).toHaveAttribute('src', /\/shattered-earth\.webp$/);
   expect(await world.boundingBox()).toEqual(worldBounds);
-  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await page.getByRole('button', {name: 'Close', exact: true}).click();
   await page.reload();
   await expect(world).toHaveAccessibleName('Shattered Earth');
   await expect(world.locator('img')).toHaveAttribute('src', /\/shattered-earth\.webp$/);
@@ -297,10 +299,11 @@ test('Creation cues the compact Waters and expands it to receive Stars and Aster
   expect(moved.y).toBeGreaterThan(worldBounds.y + 80);
   await drag(page, tile(page, 'Moon'), world);
   const steadied = page.locator('[data-item="id:steadied-world"]');
+  await expect(steadied).toBeHidden();
+  await page.getByRole('button', {name: 'Close', exact: true}).click();
   await expect(steadied).toBeVisible();
   await expect(steadied).toHaveAccessibleName('Steady tilted world');
   expect(await steadied.boundingBox()).toEqual(moved);
-  await page.getByRole('button', {name: 'Continue', exact: true}).click();
 
   await page.reload();
   await expect(waters).toBeVisible();
@@ -351,7 +354,7 @@ test('Creation places both early Waters results near their occupied creation poi
   for (const name of ['Start', 'Begin']) await button(name).click();
   const waters = page.locator('[data-hotspot="name:Waters of the deep"]');
   await drag(page, tile(page, 'Air'), waters);
-  for (const name of ['Continue', 'Read this chapter', 'Restart', 'Restart chapter', 'Begin']) await button(name).click();
+  for (const name of ['Close', 'Read this chapter', 'Restart', 'Restart chapter', 'Begin']) await button(name).click();
 
   const moveTo = async (name: string, x: number, y: number) => {
     const from = (await tile(page, name).boundingBox())!;
@@ -392,9 +395,9 @@ test('Goals options waits for the second combination in its chapter and retires 
   const goals = button('Read this chapter');
   const reachSecondChapter = async () => {
     await combine(page, 'A', 'B');
-    await button('Continue').click();
+    await button('Close').click();
     await combine(page, 'A', 'D');
-    await button('Continue').click();
+    await button('Close').click();
     await button('Continue story').click();
     await button('Begin').click();
   };
@@ -444,9 +447,9 @@ test('Creation keeps the Sun name flush beneath its encyclopedia cue', async ({p
   const button = (name: string) => page.getByRole('button', {name, exact: true});
   for (const name of ['Start', 'Begin']) await button(name).click();
   await drag(page, tile(page, 'Air'), page.locator('[data-hotspot="name:Waters of the deep"]'));
-  await button('Continue').click();
+  await button('Close').click();
   await drag(page, tile(page, 'Fire'), page.locator('[data-hotspot="name:Void"]'));
-  await button('Continue').click();
+  await button('Close').click();
   const sun = tile(page, 'Sun');
   const label = cue(page, 'encyclopedia').locator('.tutorial-label');
   const name = sun.locator('.icon-name');
@@ -474,10 +477,10 @@ test('in iPad portrait, Sun lands beside the item blocking its authored point', 
   for (const name of ['Start','Begin']) await button(name).click();
 
   await drag(page, tile(page, 'Air'), page.locator('[data-hotspot="name:Waters of the deep"]'));
-  await button('Continue').click();
+  await button('Close').click();
   const voidReceiver = page.locator('[data-hotspot="name:Void"]');
   await drag(page, tile(page, 'Earth'), voidReceiver);
-  await button('Continue').click();
+  await button('Close').click();
   const cavity = (await voidReceiver.boundingBox())!;
   const scene = (await page.locator('.scene-art').boundingBox())!;
   const authoredX = scene.x + creationSunPoint.x * scene.width / 390;
@@ -491,6 +494,8 @@ test('in iPad portrait, Sun lands beside the item blocking its authored point', 
 
   await drag(page, tile(page, 'Fire'), voidReceiver);
   const sun = tile(page, 'Sun');
+  await expect(sun).toBeHidden();
+  await button('Close').click();
   await expect(sun).toBeVisible();
   const landing = (await sun.boundingBox())!;
   const dx = Math.abs(landing.x + landing.width / 2 - authoredX);
@@ -507,7 +512,7 @@ test('an unmarked first combination carries exploration into another story, and 
   await expect(tile(page, 'E')).toBeVisible();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.reload();
-  await button('Continue').click();
+  await button('Close').click();
   await expect(idle).toBeVisible();
   await button('Read this chapter').click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
@@ -521,7 +526,7 @@ test('an unmarked first combination carries exploration into another story, and 
   await expect(idle).toBeVisible();
   await combine(page, 'A', 'B');
   await expect(cue(page, 'remaining-goals')).toBeHidden();
-  await button('Continue').click();
+  await button('Close').click();
   await expect(cue(page, 'remaining-goals').getByText('Complete remaining goals', {exact:true})).toBeVisible();
   await page.goto('/index.html?story=tutorial-one/story.md');
   await expect(tile(page, 'A')).toBeVisible();
@@ -532,7 +537,7 @@ test('the chapter arrow takes over when the second combination finishes chapter 
   await open(page);
   for (const partner of ['B','D']) {
     await combine(page, 'A', partner);
-    await page.getByRole('button', {name:'Continue', exact:true}).click();
+    await page.getByRole('button', {name:'Close', exact:true}).click();
   }
   await expect(page.getByRole('button', {name:'Continue story'})).toBeVisible();
   await expect(cue(page,'remaining-goals')).toBeHidden();
@@ -542,7 +547,7 @@ test('remaining goals survives ordinary play, opening Goals and reload until a g
   const fixture = story.replace('- Make E -- E', '- Make H -- H\n- Make J -- J')
     .replace('## Second', '- E + B [preserve] -> Filler\n- Filler + C [preserve] -> H\n- H + D -> J\n## Second');
   await open(page, fixture);
-  const next = page.getByRole('button', {name:'Continue', exact:true});
+  const next = page.getByRole('button', {name:'Close', exact:true});
   const reminder = cue(page, 'remaining-goals');
   await combine(page, 'A', 'D'); await next.click();
   await combine(page, 'A', 'B'); // The milestone itself earns the C goal.
@@ -663,7 +668,7 @@ Make something.
 for (const reducedMotion of ['no-preference','reduce'] as const) test(`goals retain their backing and contrast during pickup and dragging (${reducedMotion})`, async ({page}) => {
   await page.emulateMedia({reducedMotion});
   await open(page, story.replace('- Make E -- E\n', '').replace('Keep exploring.', 'Keep exploring.\n**Items**\n- Plain tool')); await combine(page, 'A', 'B');
-  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await page.getByRole('button', {name: 'Close', exact: true}).click();
   await page.getByRole('button', {name:'Continue story'}).click();
   await page.getByRole('button', {name:'Begin', exact:true}).click();
   await expect(cue(page, 'explore')).toBeVisible();
@@ -698,7 +703,7 @@ for (const reducedMotion of ['no-preference','reduce'] as const) test(`goals ret
 test('exploration follows a short opening into the next chapter and suppresses an advanced cue there after reload', async ({page}) => {
   await open(page, story.replace('- Make E -- E\n', '').replace('- Practice\n', '- Practice\n- Practice result\n\n  ---\n\n  An encyclopedia entry.\n\n'));
   await combine(page, 'A', 'B');
-  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await page.getByRole('button', {name: 'Close', exact: true}).click();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
   await page.getByRole('button', {name:'Continue story'}).click();
   await page.getByRole('button', {name:'Begin',exact:true}).click();
@@ -733,7 +738,7 @@ test('touch Start selects a contact ring and a real touch drag remains unobstruc
   await expect(page.locator('.tutorial-path')).toBeHidden();
   await session.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
   await expect(tile(page, 'C')).toHaveCount(1);
-  await page.getByRole('button', {name: 'Continue', exact: true}).tap();
+  await page.getByRole('button', {name: 'Close', exact: true}).tap();
   await page.getByRole('button', {name:'Continue story'}).tap();
   await expect(page.locator('.game-surface')).not.toHaveClass(/chapter-sliding/);
   await page.getByRole('button', {name:'Begin',exact:true}).tap();
@@ -769,7 +774,7 @@ test('a tutorial-only storage failure remains visible after a successful game sa
     };
   });
   await open(page); await combine(page, 'A', 'B');
-  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await page.getByRole('button', {name: 'Close', exact: true}).click();
   await expect(page.locator('.save-alert')).toContainText('Tutorial progress could not be saved');
   await expect(cue(page, 'explore')).toBeVisible();
 });
@@ -806,7 +811,7 @@ Keep exploring.
   await page.getByRole('button', {name:'Read this chapter'}).click();
   await page.getByRole('button', {name:'Close', exact:true}).click();
   await combine(page, 'A', 'B');
-  await page.getByRole('button', {name:'Continue', exact:true}).click();
+  await page.getByRole('button', {name:'Close', exact:true}).click();
   const advance = async () => {
     await page.getByRole('button', {name:'Continue story'}).click();
     await page.getByRole('button', {name:'Begin', exact:true}).click();

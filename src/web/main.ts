@@ -1,3 +1,4 @@
+import {playerFontsReady, prepareEmphasis} from './player-fonts.ts';
 import {layoutRect, previewScale} from './device-preview.ts';
 import { combinationHaptic } from './haptics.ts';
 import {validCentre} from '../story/coordinates.ts';
@@ -22,13 +23,15 @@ import { reconcile } from './reconcile.ts';
 import { saveProgress, Progress } from './persistence.ts';
 import {Run, type Pickup, type View} from './history.ts';
 import { encyclopediaBook } from './encyclopedia-book.ts';
-import { ReadingSwipe } from './reading-swipe.ts';
+import { BookSwipe, readingDrag } from './reading-swipe.ts';
 import { encyclopediaEntries, openBook, restoreEncyclopediaHistory, type EncyclopediaHistory } from './encyclopedia.ts';
 import { ItemFeedback } from './item-feedback.ts';
 import { restoreItemOrder } from './item-order.ts';
 import {browserItemText} from '../story/text-only.ts';
 import {browserReadings, dismissTextOnlyWonders, hasEncyclopediaExtension} from './item-readings.ts';
-import { readingAction, readingBody, readingClose, goalPresentation, type GoalPresentation } from './presentation.ts';
+import {wonderIcon} from './wonder-icon.ts';
+import {watchReadingContrast} from './reading-contrast.ts';
+import { closeButton, readingAction, readingBody, readingClose, goalPresentation, type GoalPresentation } from './presentation.ts';
 import { captureChapter, isNoopMove, noteChapterAction, displayedGoals, type ChapterSession } from './chapter-session.ts';
 import { DraftStore, fingerprint, loadStoryDocument, resolveStoryURL, resolveStoryAsset, storyQuery } from './story-document.ts';
 import { AuthoringSession } from './authoring.ts';
@@ -86,7 +89,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   const iconNames = new IconNames();
   let inputTrace:DragTrace|undefined;
   const surface = app.querySelector<HTMLDivElement>('.game-surface')!;
-  const scheduleGoalContrast = watchGoalContrast(surface, signal);
+  const goalContrast = watchGoalContrast(surface, signal, syncReadingInk);
   const dialogLayer = document.createElement('div'); dialogLayer.className = 'game-dialog-layer'; dialogLayer.hidden = true;
   const dialogBackdrop = document.createElement('div'); dialogBackdrop.className = 'game-dialog-backdrop';
   dialogLayer.append(dialogBackdrop);
@@ -112,7 +115,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   let expectedScroll = 0;
   // Presentation only: engine progression and arrival layout are committed once,
   // before scrolling. Keep fractions so resize/redraw can replace the viewport.
-  let chapterSlide: {state: State; story: Story; from: number; to: number; position: number; started: number; frame: number} | undefined;
+  let chapterSlide: {state: State; story: Story; from: number; to: number; position: number; started: number; frame: number; outgoingReading?: number} | undefined;
   let previewTimer: ReturnType<typeof setTimeout> | undefined;
   let goalView: GoalPresentation | undefined, goalTimers: ReturnType<typeof setTimeout>[] = [];
   let storyStarted = false;
@@ -131,6 +134,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   let createAuthoring: (() => AuthoringSession) | undefined;
   const itemArtwork = new ItemArtwork();
   const slipArtwork = new SlipArtwork();
+  const discovery = wonderIcon(app, slipArtwork, reducedMotion, signal, scheduleTutorialUpdate);
+  const readingContrast = watchReadingContrast(surface, dialogLayer, readingScene, signal);
   let starting = true;
   let pendingArtwork: object | undefined;
   let artworkStatusTimer: ReturnType<typeof setTimeout> | undefined;
@@ -254,6 +259,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     state = act(story,state,{type:'dismiss'});
     if (!previewing) run?.record(state,{type:'dismiss'});
   }
+  // A departure or pickup can leave the next reading queued without opening it yet.
+  function acknowledgeReading() {
+    dismissNotice();
+    while (state.pending[0]?.kind === 'wonder' && !browserItemText(state.pending[0].markdown)) dismissNotice();
+  }
   function installRun(candidate:Run,view:View) {
     run=candidate; state=run.state; itemOrder=run.order;
     chapterSession=run.session;
@@ -374,10 +384,26 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     presentRun(candidate,{chapterView:candidate.state.visited.length-1,encyclopedia:{...encyclopediaHistory}},true);
   }
   let landGoals: (() => void) | undefined;
+  function readingScene() {
+    const chapter = dialogContext?.kind === 'chapter' ? dialogContext.chapter : state.chapter;
+    return surface.querySelector<HTMLElement>(`.scene-page[data-chapter="${chapter}"]`);
+  }
+  function syncReadingInk() {
+    const ink = dialogLayer.querySelector('dialog .intro-goals') ? readingScene()?.dataset.goalInk : undefined;
+    if (dialogLayer.dataset.goalInk === ink) return;
+    readingContrast.schedule();
+    if (ink) dialogLayer.dataset.goalInk = ink;
+    else delete dialogLayer.dataset.goalInk;
+  }
   function releaseGoals() {
     if (landGoals || reducedMotion.matches || document.hidden || !dialogContext) return;
-    landGoals = flyOpeningGoals(app, () => {
+    const opener = dialogOpener;
+    landGoals = flyOpeningGoals(app, readingScene(), () => {
       landGoals = undefined;
+      // The board button was hidden when closeDialog tried to restore focus.
+      if (document.activeElement === document.body && opener?.matches('.objective-overlay')) {
+        opener.focus({preventScroll:true});
+      }
       scheduleTutorialUpdate();
     });
   }
@@ -387,7 +413,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function updateTutorialCue() {
     tutorialOverlay.dragging(!!drag || !!hotspotPress);
-    if (previewing || landGoals || chapterSlide || !entranceSettled || !storyStarted || !tutorialProgress || dialogContext || state.pending.length || mobileDebug.isOpen) {
+    if (previewing || landGoals || discovery.moving || chapterSlide || !entranceSettled || !storyStarted || !tutorialProgress || dialogContext || state.pending.length || mobileDebug.isOpen) {
       tutorialOverlay.show(); return;
     }
     const {combinations, completion} = tutorialProgress;
@@ -601,7 +627,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   function setScroll(left: number) {
     const viewport = app.querySelector<HTMLElement>('.viewport');
     if (viewport) { viewport.scrollLeft = left; expectedScroll = viewport.scrollLeft; }
-    scheduleGoalContrast();
+    goalContrast.schedule();
   }
   function scrollToCurrentChapter() { setScroll(Math.max(0, (state.visited.length - 1) * app.clientWidth)); }
 
@@ -638,6 +664,22 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     setScroll(position * width);
     const from = Math.floor(position), to = Math.ceil(position);
     const outgoingWidth = chapterWidth(from), incomingWidth = chapterWidth(to);
+    // The reading belongs to the chapter on the right, whether entering or leaving.
+    const anchor = chapterSlide?.outgoingReading ?? chapterSlide?.to ?? (boardPress?.reading ? boardPress.index : undefined);
+    if (anchor !== undefined && !dialogLayer.hidden) {
+      const destinationWidth = anchor === to ? incomingWidth : chapterWidth(anchor);
+      const remaining = anchor - position;
+      const travel = (outgoingWidth + destinationWidth) / 2;
+      const shift = travel === width ? anchor * width - expectedScroll : remaining * travel;
+      dialogLayer.style.translate = `${shift}px`;
+      // On wide screens start at the artwork seam and reveal the side margins
+      // as the reading settles into its full-screen position.
+      if (travel < width) {
+        const left = Math.min((width - destinationWidth) / 2, remaining * (width - travel));
+        const right = shift + remaining * (width - outgoingWidth) / 2;
+        dialogLayer.style.clipPath = `inset(0 ${right}px 0 ${left}px)`;
+      } else dialogLayer.style.removeProperty('clip-path');
+    }
     if (outgoingWidth >= width && incomingWidth >= width) { clearChapterMotion(); return; }
 
     // Bring art edges together while keeping the logical viewport slots.
@@ -674,11 +716,21 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     }
   }
 
+  function resetReadingPosition() {
+    dialogLayer.style.removeProperty('translate');
+    dialogLayer.style.removeProperty('clip-path');
+  }
   function finishChapterSlide(arrive = true) {
     const slide = chapterSlide;
     if (!slide) return;
     cancelAnimationFrame(slide.frame); chapterSlide = undefined;
+    resetReadingPosition();
     clearChapterMotion();
+    if (slide.outgoingReading !== undefined) {
+      dialogLayer.inert = false;
+      discovery.reset();
+      closeDialog();
+    }
     surface.inert = !!dialogContext || !!pendingArtwork;
     surface.classList.remove('chapter-sliding');
     if (arrive && state === slide.state && story === slide.story) {
@@ -704,15 +756,15 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     };
     slide.frame = requestAnimationFrame(tick);
   }
-  function browseChapter(position: number) {
+  function browseChapter(position: number, outgoingReading?: number) {
     const to = Math.max(0, Math.min(state.visited.length - 1, position));
-    const from = expectedScroll;
-    if (reducedMotion.matches || from === to * app.clientWidth) {
-      setScroll(to * app.clientWidth); save(); scheduleTutorialUpdate();
-      return;
+    const from = expectedScroll / app.clientWidth;
+    if (outgoingReading !== undefined) {
+      if (dialogContext?.kind === 'pending' || pendingEndingOpen()) acknowledgeReading();
+      dialogLayer.inert = true;
     }
-    const fraction = from / app.clientWidth;
-    chapterSlide = {state, story, from:fraction, to, position:fraction, started:0, frame:0};
+    chapterSlide = {state, story, from, to, position:from, started:0, frame:0, outgoingReading};
+    if (reducedMotion.matches || from === to) { finishChapterSlide(); return; }
     animateChapterSlide();
     save();
   }
@@ -822,7 +874,9 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         savedView && activation!=='tap' ? state.visited[Math.round(savedView.chapterView)] : undefined;
       if (resumeChapter!==undefined && resumeChapter!==state.chapter) paths.push(...boardArtwork(story,state,resumeChapter));
       if (run) paths.push(...layoutArtwork(run));
-      await itemArtwork.prepare(paths, asset);
+      // Fetch the story and its art in parallel with the fonts. Measure the
+      // first board only after the typeface is final, including on direct links.
+      await Promise.all([itemArtwork.prepare(paths, asset), playerFontsReady]);
       if (signal.aborted || leaving) return;
       starting = false; loadFailed = false;
       clearTimeout(loading);
@@ -838,12 +892,12 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       if (entryResume?.kind==='chapter') setScroll(state.visited.indexOf(entryResume.chapter)*app.clientWidth);
       else if (!savedView || activation==='tap' || (fromCarousel && state.completed && !entryResume)) scrollToCurrentChapter();
       else setScroll(savedView.chapterView * app.clientWidth);
+      previewEntryReading();
       if (options) {
         if (committed) persistEntry();
         if (entranceSettled) finishEntry();
         return;
       }
-      previewEntryReading();
       if (!entryShown) showPending();
       if (storyStarted && !previewing) recordStoryEntry(catalogueURL.href);
       save();
@@ -871,11 +925,6 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     else if (entryResume.kind === 'chapter') showChapterReading(entryResume.chapter);
     const readingScroll = readingScrollContainer();
     if (readingScroll && entryResume && entryResume.kind !== 'board') readingScroll.scrollTop = entryResume.scrollTop;
-  }
-  function hideEntryReadingPreview() {
-    if (committed || !entryShown) return;
-    entryShown = false;
-    closeDialog();
   }
   function persistEntry() {
     if (starting || loadFailed) return;
@@ -914,11 +963,10 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       flushPreview();
       finishChapterSlide();
       if (cause === 'swipe' && wonderOpen()) {
-        dismissNotice();
-        while (state.pending[0]?.kind==='wonder' && !browserItemText(state.pending[0].markdown)) dismissNotice();
-        closeDialog();
-      }
-      if (cause === 'home' && pendingEndingOpen()) {
+        // Leave the visible reading on the departing board, but resume after it.
+        acknowledgeReading();
+        carouselResume = state.pending[0] ? {kind:'pending', key:state.pending[0].key, scrollTop:0} : {kind:'board'};
+      } else if (cause === 'home' && pendingEndingOpen()) {
         dismissNotice();
         carouselResume = {kind:'board'};
       } else carouselResume = captureCarouselResume();
@@ -934,8 +982,10 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     }
   }
   function closeDialog() {
-    if (boardPress?.backdrop) endBoard(undefined, true);
-    readingSwipe.cancel();
+    cancelReadingDrag();
+    bookSwipe.cancel();
+    discovery.giveBack();
+    readingContrast.stop();
     const editing = document.activeElement?.closest('.story-editor');
     if (dialogContext?.kind === 'encyclopedia') encyclopediaScroll = dialogLayer.querySelector('.encyclopedia-list')?.scrollTop ?? 0;
     bookResize.disconnect();
@@ -946,8 +996,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     updateTutorial();
   }
   function modal(content: string, kind = 'ordinary', context: DialogContext = { kind: 'error' }) {
-    if (boardPress?.backdrop) endBoard(undefined, true);
-    readingSwipe.cancel();
+    cancelReadingDrag();
+    bookSwipe.cancel();
     landGoals?.();
     feedback.clear();
     let dialog = dialogLayer.querySelector('dialog');
@@ -955,14 +1005,20 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const changing = dialogContext?.kind !== context.kind;
     if (!dialog) { dialogOpener = focused ?? undefined; dialog = document.createElement('dialog'); dialog.addEventListener('cancel', event => { event.preventDefault(); escapeDialog(); }); dialogLayer.append(dialog); }
     if (dialogContext?.kind === 'encyclopedia') encyclopediaScroll = dialog.querySelector('.encyclopedia-list')?.scrollTop ?? 0;
+    if (kind !== 'wonder') discovery.giveBack();
     dialog.className = kind;
-    if (context.kind !== 'error' && story.dialogs) {
+    if ((context.kind === 'encyclopedia' || context.kind === 'confirm') && story.dialogs) {
       dialog.classList.add('story-dialog-texture');
       dialog.style.setProperty('--story-dialog-image', `url(${JSON.stringify(asset(story.dialogs))})`);
     } else dialog.style.removeProperty('--story-dialog-image');
     const scroll = readingScrollContainer()?.scrollTop ?? 0;
     reconcile(dialog, content);
+    prepareEmphasis(dialog);
     dialogContext = context; dialogLayer.hidden = false; surface.inert = true;
+    // Sample before the first paint, including when the destination is still offscreen.
+    const scene = dialog.querySelector('.intro-goals') && readingScene();
+    if (scene) goalContrast.prepare(scene);
+    syncReadingInk();
     updateTutorial();
     if (!dialog.open) {
       // WebKit defers show()'s native focus scroll until layout. Suppress that
@@ -986,6 +1042,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       chapterFooterResize.observe(footer);
       for (const control of footer.children) chapterFooterResize.observe(control);
     }
+    if (kind === 'wonder') borrowDiscovery();
+    readingContrast.start(dialog);
     if (focused?.closest('.story-editor')) focused.focus({ preventScroll: true });
     else if (committed && (changing || !focused?.isConnected)) dialog.querySelector<HTMLElement>(kind === 'wonder' ? 'button[data-command="dismiss"]' : context.kind === 'chapter' ? '.reading-close' : 'button, a[href]')?.focus({ preventScroll: true });
     return dialog;
@@ -1013,13 +1071,34 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (chapterSlide) chapterSlide.state = state;
   }
   function wonderOpen() { return dialogContext?.kind === 'pending' && state.pending[0]?.kind === 'wonder'; }
+  function wonderTile() {
+    const id = state.pending[0]?.item;
+    // Only movable, illustrated pieces are rendered as .thing.icon-thing.
+    // A movable piece parked at a hotspot still has its own tile.
+    const piece = id && tile(id);
+    return piece && piece.matches('.thing.icon-thing') ? piece : undefined;
+  }
+  function borrowDiscovery() {
+    const piece = wonderTile(), slot = dialogLayer.querySelector<HTMLElement>('.wonder .icon-stack');
+    if (piece && slot) discovery.borrow(piece, slot);
+    else discovery.reset();
+  }
+  function readingBand(content: string, actions: string) {
+    const backing = '<canvas class="reading-backdrop" aria-hidden="true"></canvas>';
+    return `<div class="reading-band">${backing}${content}</div>` +
+      (actions ? `<div class="reading-footer">${backing}${actions}</div>` : '');
+  }
   function pendingContent() {
     const notice = state.pending[0];
     if (!notice) return '';
     if (notice.kind === 'chapter') return chapterEntryContent(notice.markdown, 'dismiss');
-    const bookLink = notice.item && hasEncyclopediaExtension(story, state, notice.item, notice.key)
-      ? `<a class="wonder-book-link chapter-book-icon" href="#encyclopedia-detail" data-command="wonder-entry" aria-label="Encyclopedia">${openBook}</a>` : '';
-    return `${readingBody(browserItemText(notice.markdown), asset)}<div class="dialog-actions wonder-actions">${readingAction('Continue', 'dismiss')}</div>${bookLink}`;
+    const id = notice.item;
+    const text = browserItemText(notice.markdown);
+    const icon = readingImages(text).length ? '' : wonderTile()?.querySelector('.icon-stack')?.outerHTML ?? '';
+    const bookLink = id && hasEncyclopediaExtension(story, state, id, notice.key)
+      ? `<a class="wonder-book-link" href="#encyclopedia-detail" data-command="wonder-entry">${encyclopediaLabel}</a>` : '';
+    return readingBand(closeButton('dismiss') + icon + readingBody(text, asset),
+      bookLink ? `<div class="wonder-actions">${bookLink}</div>` : '');
   }
   function chapterIntroduction(chapter = state.chapter) {
     const visit = chapter === state.chapter ? chapterSession : chapterVisit(chapter);
@@ -1027,7 +1106,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function chapterEntryContent(text: string, command: 'dismiss' | 'close') {
     const body = text.trim() ? readingBody(text, asset) : `<h1>${escape(story.chapters[state.chapter].name)}</h1>`;
-    return `${body}${openingGoals(displayedGoals(story, state))}<div class="dialog-actions">${readingAction('Begin', command)}</div>`;
+    return `<div class="opening-band">${body}${openingGoals(displayedGoals(story, state))}</div>${readingAction('Begin', command)}`;
   }
   function showChapterEntry(duringEntrance = false) {
     if (state.pending[0]?.kind === 'chapter') { showPending(duringEntrance); return; }
@@ -1038,7 +1117,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function showPending(duringEntrance = false) {
     if ((!entranceSettled && !duringEntrance) || !storyStarted || dialogContext || !state?.pending.length) return;
-    if (chapterSlide && state.pending[0].kind !== 'chapter') return;
+    if (drag || (chapterSlide && state.pending[0].kind !== 'chapter')) return;
     openPendingReading();
   }
   function openPendingReading() {
@@ -1047,6 +1126,10 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (notice.kind === 'wonder') goalPulses.wonder(notice.key);
     modal(pendingContent(), notice.kind === 'wonder' ? 'wonder' : 'intertitle', { kind: 'pending' });
     if (notice.kind === 'wonder') encyclopediaHistory.wonder = notice.item;
+  }
+  function goalsForChapter(chapter: number) {
+    const departure = chapter === state.chapter ? undefined : run?.visits.get(chapter)?.departure;
+    return displayedGoals(story, departure ? {...state, achieved:departure} : state, chapter);
   }
   function chapterContent(chapter: number) {
     // On arrival the new chapter session is recorded after its first render.
@@ -1061,7 +1144,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         <button data-command="reset-chapter" ${previewing && chapter!==state.chapter ? 'disabled' : ''}>${chapter === state.chapter ? 'Restart chapter' : 'Restart from this chapter...'}</button>
         <button data-command="confirm-reset-story">Restart story...</button>
       </div></div>`;
-    return `${readingClose}${readingBody(text, asset)}<div class="chapter-actions">${restart}${popupHome()}${encyclopedia}</div>`;
+    return readingBand(readingClose + readingBody(text, asset) + openingGoals(goalsForChapter(chapter), true),
+      `<div class="chapter-actions">${restart}${popupHome()}${encyclopedia}</div>`);
   }
   function closeRestartOptions(restoreFocus = false) {
     const trigger = dialogLayer.querySelector<HTMLButtonElement>('.recovery-action[aria-expanded="true"]');
@@ -1072,8 +1156,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   function dismissOutsideRestart(event: Event) {
     if (event.target instanceof Element && event.target.closest('.restart-control')) return;
-    if (closeRestartOptions() && event.type === 'pointerdown' && event.target === dialogBackdrop) {
-      // The first backdrop press dismisses just the restart choices.
+    if (closeRestartOptions() && event.type === 'pointerdown' && isReadingSurface(event.target)) {
+      // The first tap outside the menu dismisses just the restart choices.
       event.stopPropagation();
     }
   }
@@ -1134,20 +1218,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       : 'The opening tutorials carry over. This story’s hotspot and encyclopedia tutorials start over.';
     modal(`<h1>Restart this story?</h1><p>This removes all progress in this story on this device, including completed chapters, discoveries and item positions. ${lessons} Your Markdown draft is kept. You will return to the first chapter’s introduction. This cannot be undone. Your other stories are unchanged.</p><div class="dialog-actions">${cancel}<button class="danger" data-command="reset-story">Restart story</button></div>`, 'ordinary', context);
   }
-  const readingSwipe = new ReadingSwipe(dialogLayer,
-    () => {
-      switch (dialogContext?.kind) {
-        case 'entry': case 'pending': case 'chapter': return 'popup';
-        case 'encyclopedia': return bookIsSpread() ? 'spread' : dialogContext.detail ? 'detail' : 'index';
-      }
-    },
+  const bookSwipe = new BookSwipe(dialogLayer,
+    () => dialogContext?.kind === 'encyclopedia' ? bookIsSpread() ? 'spread' : dialogContext.detail ? 'detail' : 'index' : undefined,
     detail => { flushPreview(); if (dialogContext?.kind === 'encyclopedia' && dialogContext.item) openEncyclopedia(dialogContext.item, detail); },
-    () => {
-      flushPreview();
-      if (dialogContext?.kind === 'pending') commit({type:'dismiss'});
-      else if (dialogContext) dismissReading();
-    }, signal, releaseGoals);
-  const bookResize = new ResizeObserver(() => { readingSwipe.cancel(); syncBookLayout(); });
+    () => { flushPreview(); if (dialogContext?.kind === 'encyclopedia') dismissReading(); }, signal);
+  const bookResize = new ResizeObserver(() => { bookSwipe.cancel(); syncBookLayout(); });
   function bookIsSpread() {
     const dialog = dialogLayer.querySelector('dialog');
     return !!dialog && getComputedStyle(dialog).getPropertyValue('--book-spread').trim() === '1';
@@ -1314,7 +1389,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (kind === 'place') return placeAtCentre(centre, size, occupied, bounds);
     if (placeAtCentre(centre, size, [], bounds)) return placeNearCentre(centre, size, occupied, bounds, board);
   }
-  function commit(action: Action, presentation: {pickup?: Pickup; swipeFrom?: number; openWonderEntry?: boolean; browseTo?: number} = {}) { try {
+  function commit(action: Action, presentation: {pickup?: Pickup; swipeFrom?: number; openWonderEntry?: boolean} = {}) { try {
     if (!committed || pendingArtwork || (chapterSlide && !(action.type === 'dismiss' && dialogContext?.kind === 'pending' && state.pending[0]?.kind === 'chapter'))) return;
     inputTrace?.record('commit:start',{action});
     flushPreview();
@@ -1344,6 +1419,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         rememberChapterLesson('explore');
       }
       if (action.type === 'combine') {
+        // A fast drop may consume the piece while it is still flying back.
+        if (discovery.moving) discovery.reset();
         combinationHaptic();
         if (!previewing && tutorialProgress?.combined() && state.chapter === 0 && !chapterComplete(story, state)) {
           rememberChapterLesson('remaining-goals');
@@ -1362,11 +1439,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
         const from = advanceFrom;
         chapterSlide = {state, story, from, to: state.visited.length - 1, position: from, started: 0, frame: 0};
       }
-      render(previous !== state.chapter, presentation.browseTo === undefined, false, before);
-      if (presentation.browseTo !== undefined) {
-        browseChapter(presentation.browseTo);
-        showPending();
-      }
+      render(previous !== state.chapter, !born, false, before);
       if (action.type === 'advance') animateChapterSlide();
       if (born) {
         const token=state.tokens[born],element=tile(born);
@@ -1398,6 +1471,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
           scheduleTutorialUpdate();
         }
       }
+      // The wonder must leave from the settled creation position.
+      if (born) showPending();
       if (!previewing && run) {
         const boundary=action.type==='combine' ? presentation.pickup : undefined;
         // Hidden readings were dismissed before display. The measured placement
@@ -1554,7 +1629,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const leaving = active && goalView?.phase === 'leaving';
     const ending = active && state.completed;
     const arrow = active && !ending && goalView?.phase !== 'goals'
-      ? `<button class="chapter-next ${leaving ? 'entering' : ''}" data-command="advance" aria-label="Continue story"><span>→</span></button>` : '';
+      ? `<button class="chapter-next ${leaving ? 'entering' : ''}" data-command="advance" aria-label="Continue story">
+          <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 15h24m-7-7 7 7-7 7"/>
+          </svg>
+        </button>` : '';
     if (arrow && !leaving) return arrow;
     const label = active ? 'Read this chapter' : `Read ${story.chapters[chapter].name}`;
     return `<div class="hud-stack location-hud ${leaving ? 'goals-leaving' : ''}" style="--goal-exit-duration:${goalPulseDuration}ms" ${leaving ? 'aria-hidden="true"' : ''}>
@@ -1584,9 +1663,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     frameControls(geometry);
     reconcile(surface,`<div class="viewport">${worldHTML(state.visited.map((chapter,position)=>{
       const geometry=boardGeometry(chapter);
-      const departure=run?.visits.get(chapter)?.departure;
-      const controls = chapterControls(chapter, chapter === state.chapter ? goals :
-        displayedGoals(story,departure ? {...state,achieved:departure} : state,chapter));
+      const controls = chapterControls(chapter, chapter === state.chapter ? goals : goalsForChapter(chapter));
       const fixed = presentHotspots(story,state,chapter).map(id => fixedHTML(chapter, id, geometry));
       return {chapter,controls,image:background(story,chapter),label:`${story.title} scene ${position+1}`,
         overlays: fixed.map(h => h.overlay).join(''),
@@ -1652,35 +1729,78 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     tutorialChapter?:number;
   }
   let drag:Drag|undefined;
-  let boardPress: {id:number; x:number; y:number; motion:SwipeMotion; index:number; left:number; axis?:'x'|'y'; delta:number; backdrop:boolean} | undefined;
+  let boardPress: {
+    id:number; x:number; y:number; started:number; motion:SwipeMotion;
+    index:number; left:number; axis?:'x'|'y'; delta:number;
+    reading?:ReturnType<typeof readingDrag>; piece?:HTMLElement; iconBounds?:DOMRect; canGoHome:boolean;
+  } | undefined;
   function worldOffset(pixels: number) {
     const world = surface.querySelector<HTMLElement>('.world');
     if (world) world.style.transform = pixels ? `translateX(${-pixels}px)` : '';
-    scheduleGoalContrast();
+    goalContrast.schedule();
   }
-  function maySwipeHome() { return !!entryContext?.fromCarousel || wonderOpen(); }
+  function exposedPiece(event: PointerEvent, index: number) {
+    if (!wonderOpen() && (dialogContext?.kind !== 'chapter' || pendingEndingOpen())) return;
+    // The board stays inert until this becomes a drag. Hit-test visible movable
+    // tiles in paint order without enabling any buttons behind the reading.
+    const point = {x:event.clientX, y:event.clientY};
+    let front: HTMLElement | undefined;
+    for (const piece of panel(state.visited[index])?.querySelectorAll<HTMLElement>('.thing[data-item]') ?? []) {
+      if (front && Number(piece.style.zIndex) < Number(front.style.zIndex)) continue;
+      if (containsPoint(piece.getBoundingClientRect(), point) && getComputedStyle(piece).visibility === 'visible') front = piece;
+    }
+    return front;
+  }
   function trackBoard(event: PointerEvent) {
     const press = boardPress;
     if (!press || press.id !== event.pointerId) return;
+    if (press.piece) {
+      if (!movedEnough({el:press.piece, startX:press.x, startY:press.y}, event)) return;
+      boardPress = undefined;
+      readingPress = undefined;
+      readingTap = false;
+      suppressReleaseClick = true;
+      // A borrowed piece goes straight into the drag, without flying home first.
+      if (press.iconBounds) discovery.reset();
+      if (wonderOpen()) { acknowledgeReading(); closeDialog(); }
+      else dismissReading();
+      beginItemDrag(press.piece, event, press.x, press.y, press.iconBounds);
+      return;
+    }
     if (event.type === 'pointermove') press.motion.track(event);
     const scale = previewScale(app);
     const dx = (event.clientX - press.x) / scale, dy = (event.clientY - press.y) / scale;
     if (!press.axis) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < swipeSlop) return;
-      press.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      const horizontal = Math.abs(dx) > Math.abs(dy);
+      if (press.reading) {
+        // A scroll cannot turn into a departure when it reaches the edge.
+        if ((horizontal ? dx < 0 || press.index === 0 : dy < 0 || press.reading === 'horizontal') ||
+            (event.pointerType === 'touch' && event.timeStamp - press.started > 400)) {
+          boardPress = undefined;
+          return;
+        }
+        discovery.settle();
+      }
+      press.axis = horizontal ? 'x' : 'y';
       if (event.type === 'pointermove') app.setPointerCapture(event.pointerId);
     }
     press.delta = press.axis === 'x' ? dx : dy;
     if (reducedMotion.matches) return;
-    if (press.axis === 'y' && maySwipeHome()) {
+    if (press.axis === 'y' && press.canGoHome) {
       const offset = Math.max(0, Math.min(app.clientHeight, dy));
       if (options) options.trackHome(offset, false);
       else {
         surface.style.transform = `translateY(${offset}px)`;
-        if (press.backdrop) dialogLayer.style.transform = surface.style.transform;
+        if (press.reading) dialogLayer.style.transform = surface.style.transform;
       }
     }
-    if (press.backdrop || press.axis !== 'x' || starting || !storyStarted) return;
+    if (press.axis !== 'x' || starting || !storyStarted) return;
+    if (press.reading) {
+      const travel = chapterTravel(press.index, press.index - 1);
+      positionChapterMotion(press.index - Math.min(1, Math.max(0, dx / travel)));
+      return;
+    }
     const width = app.clientWidth;
     const last = state.visited.length - 1;
     const travel = chapterTravel(press.index, press.index - Math.sign(dx));
@@ -1690,22 +1810,33 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     const beyond = chapterComplete(story, state) && !state.completed ? Math.min(travel / 4, (position - last) * travel) : 0;
     worldOffset(Math.max(0, beyond));
   }
+  // Prevent native overscroll from cancelling a downward pull at the top of the prose.
+  dialogLayer.addEventListener('touchmove', event => {
+    const press = boardPress;
+    if (!press?.reading || event.touches.length !== 1 || !event.cancelable) return;
+    const finger = event.touches[0];
+    if (press.axis || (press.reading === 'both' && finger.clientY - press.y > Math.abs(finger.clientX - press.x))) event.preventDefault();
+  }, {passive:false, signal});
+  function cancelReadingDrag() { if (boardPress?.reading) endBoard(undefined, true); }
+  dialogLayer.addEventListener('selectstart', cancelReadingDrag, {signal});
+  dialogLayer.addEventListener('contextmenu', cancelReadingDrag, {signal});
   function endBoard(event?: PointerEvent, cancelled = false) {
     const press = boardPress;
     if (!press || (event && press.id !== event.pointerId)) return;
     if (event && !cancelled) trackBoard(event);
+    if (!boardPress) return; // The release itself can be the first movement of a pickup.
     boardPress = undefined;
     releaseCapture(press.id);
     const down = Math.max(0, press.delta);
     const projected = event && press.axis && !cancelled ? press.motion.project(event, press.axis) : 0;
-    if (press.axis === 'y' && maySwipeHome() && projected > 0 && completesSwipe(projected)) {
+    if (press.axis === 'y' && press.canGoHome && projected > 0 && completesSwipe(projected)) {
       suppressReleaseClick = true;
       goHome('swipe', down);
       return;
     }
-    if (press.axis === 'y' && options && maySwipeHome()) options.trackHome(0, !cancelled);
+    if (press.axis === 'y' && options && press.canGoHome) options.trackHome(0, !cancelled);
     if (!options && press.axis === 'y') {
-      for (const layer of press.backdrop ? [surface, dialogLayer] : [surface]) {
+      for (const layer of press.reading ? [surface, dialogLayer] : [surface]) {
         if (!layer.style.transform) continue;
         const transform = layer.style.transform;
         layer.style.removeProperty('transform');
@@ -1715,14 +1846,13 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     }
     worldOffset(0);
     if (press.axis) suppressReleaseClick = true;
-    if (press.backdrop) {
-      if (wonderOpen() && press.axis === 'x' && projected > 0 && completesSwipe(projected) && press.index > 0) {
-        commit({type:'dismiss'}, {browseTo:press.index - 1});
-      }
+    if (press.axis !== 'x' || !storyStarted || starting) return;
+    if (cancelled) { resetReadingPosition(); clearChapterMotion(); setScroll(press.left); return; }
+    if (press.reading) {
+      if (projected > 0 && completesSwipe(projected) && press.index > 0) browseChapter(press.index - 1, press.index);
+      else browseChapter(press.index);
       return;
     }
-    if (press.axis !== 'x' || !storyStarted || starting) return;
-    if (cancelled) { clearChapterMotion(); setScroll(press.left); return; }
     const direction = -Math.sign(projected);
     const to = press.index + (completesSwipe(projected) ? direction : 0);
     const trackedTravel = chapterTravel(press.index, press.index - Math.sign(press.delta));
@@ -1731,7 +1861,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (!chapterSlide) clearChapterMotion();
   }
   let traceTile:HTMLElement|undefined,tracePointer:number|undefined;
-  function movedEnough(d:PointerPress,e:PointerEvent){return Math.hypot(e.clientX-d.startX,e.clientY-d.startY)>5*elementGeometry(d.el).scale*previewScale(app);}
+  function movedEnough(d:Pick<PointerPress,'el'|'startX'|'startY'>,e:PointerEvent){return Math.hypot(e.clientX-d.startX,e.clientY-d.startY)>5*elementGeometry(d.el).scale*previewScale(app);}
   let hotspotPress:(PointerPress&{key:string})|undefined;
   const feedback=new ItemFeedback(highlight,()=>clearHighlights());
   let hoverPausedAt: {x:number; y:number} | undefined;
@@ -1834,11 +1964,16 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       if (!el) return;
     }
     const kind = dialogContext?.kind;
-    const backdrop = e.target === dialogBackdrop && maySwipeHome() &&
-      (kind === 'entry' || kind === 'chapter' || kind === 'pending');
-    if ((emptyBoard || backdrop) && !boardPress && !drag && !hotspotPress && !pendingArtwork && e.isPrimary && e.button === 0) {
-      boardPress = {id:e.pointerId, x:e.clientX, y:e.clientY, motion:new SwipeMotion(e, previewScale(app)), index:Math.round(expectedScroll / app.clientWidth),
-        left:expectedScroll, delta:0, backdrop};
+    const popup = (kind === 'entry' || kind === 'chapter' || kind === 'pending') && isReadingSurface(e.target);
+    if ((emptyBoard || popup) && !boardPress && !drag && !hotspotPress && !pendingArtwork && e.isPrimary && e.button === 0) {
+      const reading = popup ? readingDrag(e, dialogLayer) : undefined;
+      if (popup && !reading) return;
+      const index = Math.round(expectedScroll / app.clientWidth);
+      const icon = discovery.pickupAt(e);
+      const piece = e.target === dialogBackdrop ? exposedPiece(e, index) : icon?.tile;
+      boardPress = {id:e.pointerId, x:e.clientX, y:e.clientY, motion:new SwipeMotion(e, previewScale(app)), index,
+        left:expectedScroll, delta:0, reading, started:e.timeStamp, piece, iconBounds:icon?.bounds, canGoHome:popup || !!entryContext?.fromCarousel};
+      return;
     }
     if(!el||drag||hotspotPress||document.querySelector('dialog')||e.button!==0){
       inputTrace?.record('press:ignored',{reason:!el?'no-item':drag||hotspotPress?'gesture-active':e.button!==0?'other-button':'dialog-open'});return;
@@ -1847,16 +1982,19 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     // Pointer feedback owns this press; a compatibility click must not leave touch focus hovering.
     e.preventDefault();
     if(el.dataset.hotspot){hotspotPress={key:feedbackKey(el),pointer:e.pointerId,el,startX:e.clientX,startY:e.clientY,moved:false};feedback.begin(hotspotPress.key);app.setPointerCapture(e.pointerId);inputTrace?.record('hotspot:begin');updateTutorial();return;}
+    beginItemDrag(el,e);
+  });
+  function beginItemDrag(el:HTMLElement, e:PointerEvent, startX=e.clientX, startY=e.clientY, iconBounds?:DOMRect) {
     const id=el.dataset.item!;feedback.begin(id);
     const pickup = previewing ? undefined : run?.raise(id,currentView());
     itemOrder = pickup ? run!.order : [...itemOrder.filter(item => item !== id), id];
     app.querySelectorAll<HTMLElement>('[data-item]').forEach(item => { item.style.zIndex = String(3 + itemOrder.indexOf(item.dataset.item!)); });
     save();
-    const bounds=el.getBoundingClientRect(),boardScale=elementGeometry(el).scale*previewScale(app);
+    const bounds=iconBounds ?? el.getBoundingClientRect(),boardScale=elementGeometry(el).scale*previewScale(app);
     // Pickup location, not encounter history or the panel crossed mid-drag, owns the restriction.
     const pickupCentre = {x:bounds.x + bounds.width / 2, y:bounds.y + bounds.height / 2};
     const chapter = state.tokens[id].chapter;
-    drag={id,pickup,pickupCentre,pointer:e.pointerId,el,startX:e.clientX,startY:e.clientY,grabX:(e.clientX-bounds.left)/bounds.width,grabY:(e.clientY-bounds.top)/bounds.height,sizeChapter:chapter,moved:false,point:{clientX:e.clientX,clientY:e.clientY},lockedChapter:chapter===state.chapter?chapter:undefined};
+    drag={id,pickup,pickupCentre,pointer:e.pointerId,el,startX,startY,grabX:(startX-bounds.left)/bounds.width,grabY:(startY-bounds.top)/bounds.height,sizeChapter:chapter,moved:false,point:{clientX:e.clientX,clientY:e.clientY},lockedChapter:chapter===state.chapter?chapter:undefined};
     if(drag.lockedChapter===undefined){
       const gesture=drag;
       const viewport = app.querySelector<HTMLElement>('.viewport')!;
@@ -1868,11 +2006,11 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       }, distance => scrollHeldItem(gesture, viewport, distance), direction => settleHeldItem(gesture, direction));
     }
     // The stable app owns capture even if an artwork load or redraw updates the tile.
-    app.setPointerCapture(e.pointerId);
+    if (e.type !== 'pointerup') app.setPointerCapture(e.pointerId);
     inputTrace?.record('drag:begin',{rectangle:{x:bounds.x,y:bounds.y,width:bounds.width,height:bounds.height},boardScale});
     goalPulses.pickup();
     updateTutorial();
-  });
+  }
   document.addEventListener('pointermove',e=>{
     if (hoverPausedAt && e.pointerType === 'mouse' && Math.hypot(e.clientX - hoverPausedAt.x, e.clientY - hoverPausedAt.y) >= 2) {
       hoverPausedAt = undefined;
@@ -1966,6 +2104,8 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
       positionTile(d.el,token);
     }
     inputTrace?.record('drag:restored',{item:d.id});
+    // A cancelled or ambiguous drop has no commit to reveal the next wonder.
+    if (!pendingArtwork && state.pending[0]?.kind === 'wonder' && !dialogContext) showPending();
   }
   function endDrag(e:PointerEvent,cancel=false){
     inputTrace?.record('gesture:end-request',{pointer:e.pointerId,cancel});
@@ -2044,7 +2184,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   window.addEventListener('blur',()=>{cancelGesture('window-blur');feedback.clear();}, {signal});
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) historyTap.cancel();
-    if (document.hidden && boardPress?.backdrop) endBoard(undefined, true);
+    if (document.hidden) cancelReadingDrag();
     updateTutorial();
   }, {signal});
   app.addEventListener('lostpointercapture',e=>{
@@ -2142,6 +2282,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     if (event.persisted && leaving) {
       leaving = false;
       dialogLayer.inert = false;
+      if (dialogLayer.querySelector('dialog.wonder')) { discovery.reset(); closeDialog(); }
       carouselResume = undefined;
       showPending();
       save();
@@ -2162,30 +2303,47 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
     else dismissReading();
   }
   dialogLayer.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); if (!event.repeat) escapeDialog(); } });
-  let backdropPress: {id: number; x: number; y: number} | undefined;
-  let backdropTap = false;
+  function isReadingSurface(target: EventTarget | null) {
+    return target instanceof Element && (target === dialogBackdrop || !!target.closest('dialog.intertitle, dialog.wonder')) &&
+      !target.closest('button, a, .restart-control');
+  }
+  let readingPress: {id: number; x: number; y: number; time: number} | undefined;
+  let readingTap = false;
+  let mouseDismiss: number | undefined;
   dialogLayer.addEventListener('pointerdown', event => {
-    backdropTap = false;
-    backdropPress = event.isPrimary && event.button === 0 && (dialogContext?.kind === 'chapter' || wonderOpen()) && event.target === dialogBackdrop
-      ? {id:event.pointerId, x:event.clientX, y:event.clientY} : undefined;
+    clearTimeout(mouseDismiss);
+    readingTap = false;
+    // Tapping selected prose clears the selection. A separate backdrop tap still closes.
+    readingPress = event.isPrimary && event.button === 0 && isReadingSurface(event.target) &&
+      (event.target === dialogBackdrop || getSelection()?.isCollapsed)
+      ? {id:event.pointerId, x:event.clientX, y:event.clientY, time:event.timeStamp} : undefined;
   });
   dialogLayer.addEventListener('pointermove', event => {
-    if (backdropPress?.id === event.pointerId && Math.hypot(event.clientX - backdropPress.x, event.clientY - backdropPress.y) > 8) backdropPress = undefined;
+    if (readingPress?.id === event.pointerId && Math.hypot(event.clientX - readingPress.x, event.clientY - readingPress.y) > 8) readingPress = undefined;
   });
   dialogLayer.addEventListener('pointerup', event => {
-    if (backdropPress?.id !== event.pointerId) return;
-    backdropTap = event.target === dialogBackdrop && Math.hypot(event.clientX - backdropPress.x, event.clientY - backdropPress.y) <= 8;
-    backdropPress = undefined;
+    if (readingPress?.id !== event.pointerId) return;
+    readingTap = isReadingSurface(event.target) && event.timeStamp - readingPress.time < 500 &&
+      Math.hypot(event.clientX - readingPress.x, event.clientY - readingPress.y) <= 8;
+    readingPress = undefined;
   });
-  dialogLayer.addEventListener('pointercancel', () => { backdropPress = undefined; backdropTap = false; });
-  // Listen on the backdrop itself so touch hit testing includes its narrow edges.
-  dialogBackdrop.addEventListener('click', event => {
-    if (backdropTap && event.detail > 0) {
+  dialogLayer.addEventListener('pointercancel', () => { readingPress = undefined; readingTap = false; });
+  // Wait for the click so the same tap cannot activate the board underneath.
+  dialogLayer.addEventListener('click', event => {
+    const tap = readingTap;
+    readingTap = false;
+    if (!tap || !event.detail || !isReadingSurface(event.target)) return;
+    const context = dialogContext;
+    if (context?.kind !== 'entry' && context?.kind !== 'chapter' && context?.kind !== 'pending') return;
+    const dismiss = () => {
+      if (context !== dialogContext || signal.aborted || (event.target !== dialogBackdrop && !getSelection()?.isCollapsed)) return;
       flushPreview();
-      if (wonderOpen()) commit({type:'dismiss'});
-      else if (dialogContext?.kind === 'chapter') dismissReading();
-    }
-    backdropTap = false;
+      escapeDialog();
+    };
+    // Give a second mouse click on prose time to select a word.
+    if (event instanceof PointerEvent && event.pointerType === 'mouse' && event.target instanceof Element && event.target.closest('.reading-text')) {
+      mouseDismiss = window.setTimeout(dismiss, 280);
+    } else dismiss();
   });
   if(import.meta.env.DEV){
     inputTrace=new DragTrace(app,()=>{
@@ -2203,7 +2361,7 @@ export function mountPlayer(workspace: HTMLElement, options?: CataloguePlayerOpt
   }
   const ready = start();
   return {
-    ready, previewEntryReading, hideEntryReadingPreview, commitEntry, finishEntry,
+    ready, commitEntry, finishEntry,
     focusEntry() {
       app.querySelector<HTMLElement>('dialog button, .load-error button')?.focus({preventScroll:true});
     },

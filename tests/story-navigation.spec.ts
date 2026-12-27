@@ -95,8 +95,12 @@ test('Breakfast carries one visible checklist from the introduction to the board
   const visible = page.locator('.objective-line:visible .goal-text');
   const panel = page.locator('.objective-overlay');
   await expect(page.locator('dialog .goal-text')).toHaveText(goals);
+  await expect(page.locator('.opening-band + .reading-action')).toBeVisible();
+  const pieces = page.locator('.chapter-panel .thing:visible');
+  await expect(pieces).toHaveCount(0);
   await expect(visible).toHaveText(goals);
   await expect(panel).toBeHidden();
+  const ink = await visible.first().evaluate(el => getComputedStyle(el).color);
   const start = await offset(visible.first());
   await begin(page).evaluate(button => {
     (button as HTMLElement).click();
@@ -106,17 +110,26 @@ test('Breakfast carries one visible checklist from the introduction to the board
   });
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(visible).toHaveText(goals);
+  await expect(visible.first()).toHaveCSS('color', ink);
   await expect(panel).toBeHidden();
   await expect(page.locator('.tutorial-overlay')).toBeHidden();
+  await expect(pieces).toHaveCount(4);
   const halfway = await offset(visible.first());
   expect(halfway).toBeGreaterThan(start);
   await page.locator('#app > .intro-goals').evaluate(el => el.getAnimations()[0].play());
   await expect(panel).toBeVisible();
   await expect(visible).toHaveText(goals);
+  await expect(visible.first()).toHaveCSS('color', ink);
   expect(await offset(visible.first())).toBeGreaterThan(halfway);
   await expect(page.locator('.tutorial-overlay')).toBeVisible();
   await panel.click();
-  await expect(page.locator('dialog .intro-task')).toHaveCount(0);
+  await expect(page.locator('.opening-band')).toHaveCount(0);
+  await expect(pieces).toHaveCount(4);
+  await expect(page.locator('dialog .intro-task .goal-text')).toHaveText(goals);
+  await expect(visible).toHaveText(goals);
+  await expect(visible.first()).toHaveCSS('color', ink);
+  await expect(panel).toBeHidden();
+  await page.getByRole('button', {name:'Close', exact:true}).click();
   await expect(panel).toBeVisible();
 });
 
@@ -140,7 +153,9 @@ test('Continue shows checked goals and current stages, then omits a finished che
   await expect(task.locator('.goal-text')).toHaveText(['Build','Polish']);
   await expect(task.locator('.done .goal-checkbox')).toHaveText('✓');
   await expect(page.locator('.objective-overlay')).toBeHidden();
+  await expect(tool).toBeHidden();
   await begin(page).click();
+  await expect(tool).toBeVisible();
   await expect(page.locator('#app > .intro-goals')).toHaveCount(0);
   await expect(page.locator('.objective-overlay .done .goal-text')).toHaveText('Build');
   await page.locator('[data-item="name:Kit"]').dragTo(tool);
@@ -213,17 +228,17 @@ test('a Start swipe previews the introduction and a Continue swipe opens the boa
     await touch(client,'touchStart',20,690);
     await touch(client,'touchMove',20,390);
     await expect.poll(() => offset(catalogue(page))).toBe(-300);
-    await expect(page.locator('dialog')).toHaveCount(0);
+    const reading = page.locator('dialog[open]');
+    await expect.poll(() => offset(reading)).toBe(544);
     await expect(page.locator('[data-item="name:Frame"]')).toHaveCount(1);
     await expect.poll(() => offset(board(page))).toBe(544);
     await touch(client,'touchMove',20,225);
-    await expect(page.locator('dialog[open]')).toBeVisible();
-    const pinned = await page.locator('dialog[open]').boundingBox();
+    await expect.poll(() => offset(reading)).toBe(379);
     await touch(client,'touchMove',20,140);
     await expect.poll(() => offset(board(page))).toBe(294);
-    expect(await page.locator('dialog[open]').boundingBox()).toEqual(pinned);
+    expect(await offset(reading)).toBe(294);
     await touch(client,'touchMove',20,640);
-    await expect(page.locator('dialog')).toHaveCount(0);
+    await expect.poll(() => offset(reading)).toBe(794);
     await touch(client,'touchMove',20,676);
     await touch(client,'touchEnd');
     await expect(board(page)).toHaveCount(0);
@@ -255,7 +270,7 @@ test('a Start swipe previews the introduction and a Continue swipe opens the boa
   } finally { await context.close(); }
 });
 
-test('backdrop swipes leave and resume chapter readings without taking over gestures inside them', async ({browser}) => {
+test('pulling down on the introduction or backdrop moves the whole story and preserves reading position', async ({browser}) => {
   const context = await browser.newContext({viewport:{width:390,height:844}, isMobile:true, hasTouch:true});
   try {
     const page = await context.newPage();
@@ -269,8 +284,8 @@ test('backdrop swipes leave and resume chapter readings without taking over gest
     const client = await context.newCDPSession(page);
 
     const readingTop = await offset(reading);
-    await touch(client, 'touchStart', 7, 220);
-    await touch(client, 'touchMove', 7, 340);
+    await touch(client, 'touchStart', 190, 220);
+    await touch(client, 'touchMove', 190, 340);
     await expect.poll(() => offset(reading)).toBe(readingTop + 120);
     await expect.poll(() => offset(board(page))).toBe(120);
     await client.send('Input.dispatchTouchEvent', {type:'touchCancel',touchPoints:[]});
@@ -369,7 +384,7 @@ Try the kit.
   await expect(page.locator('[data-item="name:Wood"]')).toHaveCount(1);
 });
 
-test('vertical touch swipes scroll long readings and dismiss on a fresh swipe past an edge', async ({browser}) => {
+test('long readings scroll and only a fresh downward swipe at the top returns to the carousel', async ({browser}) => {
   const context = await browser.newContext({viewport:{width:390,height:844}, isMobile:true, hasTouch:true, reducedMotion:'reduce'});
   try {
     const page = await context.newPage();
@@ -380,11 +395,13 @@ test('vertical touch swipes scroll long readings and dismiss on a fresh swipe pa
     const reading = page.getByRole('dialog');
     await expect(begin(page)).toBeVisible();
     await verticalFlick(client, 360, 140, 190);
-    await expect(reading).toHaveCount(0);
+    await expect(card(page)).toBeFocused();
+    await card(page).tap();
+    await begin(page).tap();
     await page.getByRole('button', {name:'Read this chapter'}).tap();
     const prose = reading.locator('.reading-text');
     // Reach the end of the prose during the first drag. Only the next drag
-    // can dismiss it, even when the first finger travels beyond the edge.
+    // starts at the bottom. Neither gesture should dismiss the reading.
     await prose.evaluate(el => { el.scrollTop = el.scrollHeight - el.clientHeight - 50; });
     await touch(client, 'touchStart', 190, 550);
     await touch(client, 'touchMove', 190, 470);
@@ -395,8 +412,13 @@ test('vertical touch swipes scroll long readings and dismiss on a fresh swipe pa
     await expect(prose).toHaveAttribute('data-scroll-ended', '');
     await expect(reading).toBeVisible();
     await verticalFlick(client, 550, -160, 190);
-    await expect(reading).toHaveCount(0);
+    await expect(reading).toBeVisible();
     await expect(page).toHaveURL(storyURL);
+    // Reopen at the top, away from the previous gesture's native momentum.
+    await reading.getByRole('button', {name:'Close', exact:true}).tap();
+    await page.getByRole('button', {name:'Read this chapter'}).tap();
+    await verticalFlick(client, 350, 150, 190);
+    await expect(card(page)).toBeFocused();
   } finally { await context.close(); }
 });
 
@@ -412,10 +434,14 @@ test('tap slides in both directions and Back and Forward restore the correspondi
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(storyURL);
   await expect(begin(page)).toBeFocused();
-  const reading = page.getByRole('dialog'), pinned = await reading.boundingBox();
-  expect(await offset(board(page))).toBeGreaterThan(0);
+  const reading = page.getByRole('dialog');
+  const moving = await reading.evaluate(el => ({
+    popup:el.getBoundingClientRect().top, board:document.querySelector('.game-surface')!.getBoundingClientRect().top,
+  }));
+  expect(moving.board).toBeGreaterThan(0);
+  expect(moving.popup).toBeCloseTo(moving.board, 1);
   await expect.poll(() => offset(board(page))).toBe(0);
-  expect(await reading.boundingBox()).toEqual(pinned);
+  expect(await offset(reading)).toBe(0);
   await begin(page).click();
   await page.getByRole('button',{name:'Read this chapter'}).click();
   await page.getByRole('link',{name:'Home',exact:true}).click();

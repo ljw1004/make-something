@@ -8,8 +8,11 @@ test('real pointer combination transforms a fixed target, survives reload and re
   await openMars(page);const patch=page.locator('[data-item="id:pressure-patch"]'),habitat=page.locator('[data-hotspot="id:deflated-habitat"]');const a=(await patch.boundingBox())!,b=(await habitat.boundingBox())!;
   await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();await expect(habitat).toHaveClass(/possible/);await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:6});await expect(habitat).toHaveClass(/will-create/);await page.mouse.up();await expect(page.locator('[data-hotspot="id:patched-habitat"]')).toHaveCount(1);
   await expect(patch).toHaveCount(0);await expect(page.locator('[data-item="id:rock"]')).toHaveCount(1);
+  await expect(page.locator('dialog.wonder')).toBeVisible();
+  await expect(page.locator('[data-hotspot="id:patched-habitat"]')).toBeVisible();
+  await expect(page.locator('.wonder-flight, dialog.wonder .icon-stack, dialog.wonder .reading-footer')).toHaveCount(0);
   await page.reload();await expect(page.locator('[data-hotspot="id:patched-habitat"]')).toHaveCount(1);
-  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('button',{name:'Close',exact:true}).click();
   await expect(page.locator('.objective-line')).toContainText(['Stabilise the habitat','Stabilise the lander']);
   await page.getByRole('button',{name:'Read this chapter'}).click();await page.getByRole('button', {name: 'Restart', exact: true}).click();
   await page.getByRole('button',{name:'Restart chapter'}).click();await expect(page.getByRole('button',{name:'Begin',exact:true})).toBeVisible();await expect(page.locator('dialog button')).toHaveCount(1);await expect(page.getByText('How to play',{exact:true})).toHaveCount(0);await expect(patch).toHaveCount(1);await expect(habitat).toHaveCount(1);await expect(page.locator('[data-hotspot="id:patched-habitat"]')).toHaveCount(0);
@@ -96,9 +99,8 @@ test('Goals offers both restarts at chapter entry and dismisses the choices on o
   await restart.click();
   const paper = page.locator('.chapter-popup');
   const choices = page.getByRole('group', {name:'Restart options'});
-  for (const property of ['background-color', 'background-image']) {
-    await expect(choices).toHaveCSS(property, await paper.evaluate((el, prop) => getComputedStyle(el).getPropertyValue(prop), property));
-  }
+  await expect(choices).toHaveCSS('background-color', 'rgb(21, 21, 21)');
+  await expect(chapterChoice).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(chapterChoice).toBeEnabled();
   await expect(story).toBeEnabled();
   await page.keyboard.press('Escape');

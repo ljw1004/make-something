@@ -356,7 +356,7 @@ test('both Mars ports keep clear until filled, then allow ordinary parking', asy
   await cylinder('methane').dragTo(port('methane'));
   const filled = page.locator('[data-hotspot="id:methane-transferred"]');
   await expect(filled).toBeVisible();
-  const next = page.getByRole('button', {name:'Continue', exact:true});
+  const next = page.getByRole('button', {name:'Close', exact:true});
   if (await next.isVisible()) await next.click();
   await cylinder('oxygen').dragTo(filled);
   const a = (await cylinder('oxygen').boundingBox())!, b = (await filled.boundingBox())!;
