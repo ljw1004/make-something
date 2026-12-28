@@ -2,7 +2,7 @@
 
 [Watch the 29-second gameplay demo](assets/make-something-worthwhile-demo.mp4)
 
-The 29-second App Store previews are available for [iPhone (886 × 1920)](assets/make-something-worthwhile-iphone-preview.mp4) and [iPad (1200 × 1600)](assets/make-something-worthwhile-ipad-preview.mp4).
+The 29-second App Store previews are available for [iPhone (886 × 1920)](assets/screenshots/iphone/make-something-worthwhile-iphone-preview.mp4) and [iPad (1200 × 1600)](assets/screenshots/ipad/make-something-worthwhile-ipad-preview.mp4).
 
 All three videos use an excerpt of Kevin MacLeod’s [“Porch Swing Days - slower”](https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100715), with volume adjustment and fades, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
